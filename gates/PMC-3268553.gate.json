@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3268553",
+  "md_path": "streams/medicine/solved/2011-adjuvant-trastuzumab-in-her2-positive-breast-cancer-pmc-3268553.md",
+  "md_sha256": "e60259a4aebda17e9992f51c6247304e19d4f441390b25ae0ec00913c76d8303",
+  "source_sha256": "84bf5d492667da29cc989889e74c162c86c903268247bd04666ab721a8ac1c7f",
+  "canonical_title": "Adjuvant Trastuzumab in HER2-Positive Breast Cancer",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:17:12.676154+00:00"
+}
