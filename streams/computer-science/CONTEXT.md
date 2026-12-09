@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:35 UTC] `ARXIV-1812.04948` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:08 UTC] `ARXIV-2308.04079` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:11 UTC] `ARXIV-0912.3599` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-09 02:15 UTC] `ARXIV-0810.3286` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:32 UTC] `ARXIV-2203.07814` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=evolutionary_or_program_search)
 - [2026-12-09 02:33 UTC] `PMC-13668717` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.524', 'ungrounded_number_in_claim:0.641', 'untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:34 UTC] `PMC-5904216` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:35 UTC] `ARXIV-2402.07956` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an "updated and improved version of the previous one published in 2013" (s:002) that "reviews in a comprehensible an

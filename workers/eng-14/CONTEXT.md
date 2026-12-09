@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:20 UTC] `PMC-6010183` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:20 UTC] `PMC-8106971` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:21 UTC] `PMC-8951218` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a clinical practice guideline (ESHRE 2022) that synthesizes existing evidence into 109 recommendations on diagnosis and manage
 - [2026-12-09 02:25 UTC] `PMC-2856322` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large multi-center case-control association study that reports odds ratios and mutation frequencies of GBA mutations in Parki
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 02:31 UTC] `PMC-5436627` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a large-scale descriptive epidemiological report that compiles burden-of-disease estimates (YLLs, YLDs, DALYs, HALE) for the U
 - [2026-12-09 02:33 UTC] `PMC-3772525` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:35 UTC] `PMC-6590673` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:35 UTC] `PMC-3622225` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
