@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3060065",
+  "md_path": "streams/earth-climate/solved/2011-a-molecular-phylogeny-of-living-primates-pmc-3060065.md",
+  "md_sha256": "7f8ca2fe2b843a1f30c2e8de338122283dfcf5b6bccc3cd4c65c8ebcfd12f542",
+  "source_sha256": "2f8cf25085021fdb8839067fb6637eff6b447cd699452c86b1317d3aa71f8dc4",
+  "canonical_title": "A Molecular Phylogeny of Living Primates",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:23:34.045047+00:00"
+}
