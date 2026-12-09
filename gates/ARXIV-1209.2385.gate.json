@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1209.2385",
+  "md_path": "streams/computer-science/solved/2013-a-unified-convergence-analysis-of-block-successive-minimization-meth-arxiv-1209.2385.md",
+  "md_sha256": "95c343d8b35ee81a4767d507c23f928c032dd1c84b7454499dff5eec5afae8bb",
+  "source_sha256": "265ea0ff7977e9c0fef1201ee9a6cff52effa5799126d5c6cd609f0bc2befe60",
+  "canonical_title": "A Unified Convergence Analysis of Block Successive Minimization Methods for Nonsmooth Optimization",
+  "canonical_year": 2013,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:30:59.528608+00:00"
+}
