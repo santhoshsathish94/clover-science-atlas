@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2473009902",
+  "md_path": "streams/earth-climate/solved/2016-climate-driven-regime-shift-of-a-temperate-marine-ecosystem-w2473009902.md",
+  "md_sha256": "ae629e277868205a889fef080bbfcd3c3aaa0a2434701ab768ba892e0fc6ada0",
+  "source_sha256": "50d87a77d990d72e192a536e25999879995af61f80f736709d9a4e84d7a8c72b",
+  "canonical_title": "Climate-driven regime shift of a temperate marine ecosystem",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:32:35.418198+00:00"
+}
