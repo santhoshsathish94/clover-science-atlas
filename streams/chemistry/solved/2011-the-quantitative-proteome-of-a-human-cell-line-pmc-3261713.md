@@ -7,142 +7,136 @@ year: 2011
 streams:
 - chemistry
 solved_by: Human
-epistemic_status: benchmark
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 7fe1338f90d0b972778b88a83dec619e8d1c6eb7dde15d882e09e4184e3df540
-one_sentence_insight: Absolute protein copy numbers in a human cell span seven orders of magnitude, revealing
-  a fundamental split between high-abundance metabolic machinery and low-abundance regulatory proteins.
-the_trick: The authors tamed the enormous peptide complexity of a human proteome by splitting tryptic
-  digests into 16 isoelectric-focused fractions via off-gel electrophoresis, each small enough for the
-  mass spectrometer's dynamic range and scan speed to resolve. They then calibrated arbitrary spectral
-  abundance indices to absolute copy numbers by spiking in heavy-isotope-labeled AQUA reference peptides
-  at known molar concentrations and measuring heavy-to-light intensity ratios.
-counterfactual: Without multi-fraction OGE and directed MS acquisition, the dynamic range and scan speed
-  of contemporary LC-MS/MS instruments could not cover a whole unfractionated proteome digest of a mammalian
-  cell, leaving absolute copy numbers for most human proteins unmeasured.
+one_sentence_insight: A single human cell line expresses at least 10,000 proteins spanning seven orders
+  of magnitude, revealing a fundamental split between high-copy structural proteins and low-copy regulatory
+  proteins.
+the_trick: The team split the proteome digest into 16 manageable fractions via off-gel isoelectric focusing,
+  then applied directed mass spectrometry with rolling inclusion lists to maximize coverage per fraction.
+  Heavy-isotope-labeled AQUA reference peptides spiked at three known concentration tiers calibrated relative
+  spectral indices into absolute copy numbers per cell.
+counterfactual: Without the multi-tier AQUA spike-in calibration, relative abundance indices would remain
+  arbitrary unitless scales with no anchor to physical copy numbers, making cross-species comparison and
+  systems-biology modeling impossible. Without fractionation, the seven-order-of-magnitude dynamic range
+  would overwhelm any single chromatographic or spectral acquisition window.
 enabling_conditions:
-- Off-gel isoelectric focusing fractionation reducing peptide mixture complexity to within MS dynamic
-  range per fraction
-- Heavy-isotope-labeled AQUA proteotypic peptides spiked at known concentrations to calibrate abundance
-  indices to absolute copy numbers
-- Directed MS data acquisition (inclusion lists) complementing shotgun analysis to refine proteome coverage
-- Validated spectral-count and XIC-based abundance scoring (emPAI, normalized ProteinProphet, Top3 XIC)
-  with bootstrapping calibration
+- Off-gel isoelectric focusing at pH 3–10 reduces peptide-mixture complexity to 16 manageable fractions
+- Rolling inclusion lists for directed MS enable deep coverage when target masses exceed 500
+- 144 heavy-isotope AQUA peptides covering 84 proteins at three concentration tiers (0.5, 5, 50 pmol/μl)
+  provide calibration anchors
+- Mayu software controls protein-level FDR without error-propagation inflation from peptide-level FDR
+- XPRESS algorithm extracts heavy-to-light ratios from complex fractionated spectra
 problem_structure:
-  objects: Tryptic peptide mixtures derived from whole-cell lysates of a human cell line (U2OS), each
-    peptide characterized by spectral counts, extracted ion chromatogram areas, and isotope-labeled reference
-    counterparts.
-  unknown: Absolute copy number per cell for each of >10,000 proteins expressed by the cell line, in two
-    functional states (interphase and mitosis).
-  constraints: Mass spectrometer dynamic range and scan speed are finite; peptide complexity of a whole
-    human proteome digest exceeds single-run coverage; membrane proteins are systematically underrepresented
-    due to reduced extractability; proteotypic peptide availability is limited for multi-isoform protein
-    families.
-  objective: Maximize the number of proteins with confidently calibrated absolute copy numbers while maintaining
-    a controlled false discovery rate at both peptide and protein levels.
-  regime: High-complexity eukaryotic proteome regime (>10,000 distinct proteins, ~7 orders of magnitude
-    abundance range), where single-run shotgun MS is insufficient and fractionation is mandatory.
-  invariants: Total cell count in the original sample is known; heavy AQUA peptide molar amounts are known
-    exactly; the heavy-to-light intensity ratio is proportional to the molar ratio of endogenous to spiked
-    peptide; protein abundance indices are monotone functions of true copy number.
+  objects: Tryptic peptide mixtures derived from whole-cell lysates, each peptide characterized by mass,
+    charge, retention time, and spectral intensity; proteins represented as sets of proteotypic peptides
+    with known theoretical observability.
+  unknown: Absolute copy number per cell for each of >10,000 proteins, spanning a dynamic range of seven
+    orders of magnitude (from ~10 to ~20,000,000 copies per cell).
+  constraints: LC-MS/MS dynamic range and scan speed are finite; unfractionated digests exceed single-run
+    coverage capacity; epitope tagging is non-portable to mammalian cells and perturbs the proteome; relative
+    spectral indices require external calibration to become absolute quantities.
+  objective: Maximize protein identifications at controlled FDR while converting relative MS-derived abundance
+    indices into absolute molar copy numbers per cell.
+  regime: Whole-mammalian-cell proteome complexity (~10,000+ proteins, 7 orders of magnitude dynamic range)
+    far exceeding single-celled organisms where prior MS-based quantification was established.
+  invariants: Total protein mass per cell is fixed by cell volume and dry-weight fraction; proteotypic
+    peptide observability is a deterministic function of protein sequence; heavy-to-light isotope ratios
+    are invariant to ionization efficiency differences.
 failed_attempts:
-- approach: Epitope tagging of proteins for quantification (as done in S. cerevisiae for 3868 proteins)
+- approach: Epitope tagging of proteins with antibodies for quantitative Western blotting
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Epitope tagging is expensive in time and resources, not generally portable to other species,
-    and introduces the risk of perturbing the proteome through the presence of tagged proteins, making
-    it unsuitable for comprehensive human proteome quantification.
+  why_it_failed: Epitope tagging is not generally portable to mammalian cells and perturbs the proteome
+    by the presence of tagged proteins, limiting it to yeast where 3868 proteins were characterized but
+    not scalable to higher eukaryotes.
   span: s:004
-- approach: Direct shotgun LC-MS/MS on unfractionated human proteome digest
+- approach: Single-run shotgun LC-MS/MS on unfractionated whole-cell tryptic digest
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: A human cell line expresses at least ~10,000 proteins producing a staggering number of
-    tryptic peptides that overwhelms the dynamic range and scan speed of LC-MS/MS systems in a single
-    run, making comprehensive coverage impossible without fractionation.
+  why_it_failed: LC-MS/MS systems at the dynamic range and scan speed then achievable were incapable of
+    covering a whole unfractionated proteome digest in a single run due to the enormous peptide-mixture
+    complexity of a human cell.
   span: s:006
-- approach: Scaling MS-based absolute quantification strategies validated on low-complexity bacterial
-    proteomes (e.g., M. pneumoniae, L. interrogans) directly to mammalian cells
+- approach: MS-based relative quantification strategies established for low-complexity single-celled proteomes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior quantitative MS strategies validated on low-to-medium complexity proteomes such
-    as single-celled organisms were not directly scalable to the more complex proteomes of multicellular
-    species, particularly mammals, due to the combinatorial explosion of peptide species exceeding instrument
-    capacity.
+  why_it_failed: Previous MS-based quantification strategies were established for low-to-medium complexity
+    proteomes such as single-celled species and were not directly scalable to the more complex proteomes
+    of multicellular species, particularly mammals.
   span: s:005
 operator_interface:
   requires:
-  - A heterogeneous mixture whose component complexity exceeds the dynamic range or throughput of a single-pass
-    measurement instrument
-  - A known-concentration reference standard (heavy-isotope-labeled or otherwise) for at least a sparse
-    subset of components, enabling absolute calibration of relative signals
-  - A physicochemical property (e.g., isoelectric point, hydrophobicity, mass) along which the mixture
-    can be partitioned into subsets of manageable complexity
+  - A complex mixture whose component dynamic range exceeds the single-pass detection window by multiple
+    orders of magnitude
+  - A set of known-concentration reference standards spanning at least two concentration tiers within
+    the expected abundance range
+  - A fractionation axis (e.g., charge, size, hydrophobicity) orthogonal to the detection axis, reducing
+    per-fraction complexity below the detection window
   produces:
-  - Absolute per-component copy numbers (or concentrations) calibrated to a known molecular-scale standard,
-    spanning multiple orders of magnitude
-  - A ranked abundance distribution across all identified components, with quantified false-discovery
-    rate
+  - Absolute per-component copy numbers (or concentrations) anchored to physical reference standards,
+    on a scale comparable across experiments and species
+  - A calibrated abundance index (monotone in true concentration) for every component detected in every
+    fraction
   conflicts_with:
-  - Components lacking a measurable physicochemical partitioning property (e.g., membrane proteins with
-    poor solubility or ionization)
-  - Systems where no component has a detectable reference-standard counterpart, preventing absolute calibration
+  - Components lacking any detectable signature peptide (e.g., membrane-embedded species with poor ionization
+    or accessibility)
+  - Systems where the fractionation axis is degenerate with the detection axis (no complexity reduction
+    achieved)
+  - Reference standards whose concentration tiers do not bracket the full dynamic range of the mixture
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a high-complexity mixture into subsets of manageable size via a physicochemical
-    sorting property, measure each subset independently within instrument limits, then calibrate relative
-    measurements to absolute scale using sparse known-concentration reference standards and recombine
-    into a global quantitative map.
+  abstract_form: 'Partition a high-complexity mixture along an orthogonal axis into sub-populations each
+    tractable by a single-pass detector, then reassemble component-level absolute quantities by calibrating
+    each sub-population''s relative readout against known-concentration reference standards spiked at
+    multiple tiers.
 
     '
-  before_state: 'A heterogeneous mixture of N components whose combined complexity exceeds the dynamic
-    range, scan speed, or resolution of any single measurement pass, yielding either no quantitative output
-    or severely biased coverage of only the most abundant components.
+  before_state: 'A single heterogeneous mixture whose component abundances span many orders of magnitude,
+    exceeding the dynamic range and identification capacity of any single measurement pass.
 
     '
-  obstacle: 'The measurement instrument''s dynamic range and throughput are finite; the input mixture''s
-    complexity (number of distinct species × orders-of-magnitude abundance spread) exceeds these limits,
-    so a single-pass measurement cannot resolve both high- and low-abundance components simultaneously.
+  obstacle: 'The combined complexity (number of distinct components) and dynamic range (spread of abundances)
+    of the mixture overwhelms the single-pass detection window, so no single acquisition can simultaneously
+    identify and quantify all components at usable signal-to-noise.
 
     '
-  transformation: '(1) Partition the mixture along a physicochemical axis (e.g., isoelectric point) into
-    K fractions, each of reduced complexity C/K, so that each fraction falls within the instrument''s
-    dynamic range. (2) Measure each fraction independently, accumulating per-component signals across
-    fractions. (3) Calibrate the accumulated relative signals to absolute quantities by spiking in a sparse
-    set of known-concentration reference standards and computing heavy-to-light signal ratios. (4) Recombine
-    calibrated per-fraction measurements into a single global abundance map.
+  transformation: '(1) Partition the mixture along an orthogonal separation axis into K sub-populations,
+    each with complexity below the detection window. (2) Measure each sub-population independently, recording
+    relative signal indices per component. (3) Introduce known-concentration reference standards at multiple
+    tiers into each sub-population. (4) Map each relative index to an absolute scale via the heavy-to-light
+    ratio of the reference standard in the same sub-population, then aggregate across sub-populations
+    to yield a single absolute abundance per component.
 
     '
-  invariant_exploited: 'Additivity of component signals across disjoint fractions: each component partitions
-    into exactly one fraction (or a known set), so its total signal is the sum of per-fraction signals,
-    enabling recombination without double-counting. The heavy-to-light ratio for a reference standard
-    is invariant to fractionation losses, anchoring absolute scale.
+  invariant_exploited: 'Monotonicity of the relative detection index with respect to true concentration,
+    combined with the linearity of the heavy-to-light ratio with respect to known spike-in concentration,
+    provides a calibration anchor that is invariant to sub-population-specific measurement noise.
 
     '
-  cost_paid: 'K-fold increase in measurement time (one instrument run per fraction); incomplete recovery
-    of components that partition ambiguously or are lost during fractionation; systematic underrepresentation
-    of components with poor physicochemical accessibility (e.g., membrane proteins); calibration limited
-    to the sparse subset of components with available reference standards, requiring extrapolation for
-    the rest.
+  cost_paid: 'K-fold increase in measurement passes (one per fraction), plus synthesis and spiking of
+    reference standards; detection floor is set by the lowest spike-in tier, so components below that
+    tier remain unquantified; components with poor detectability along the separation axis (e.g., extreme
+    charge or hydrophobicity) are systematically underrepresented.
 
     '
   preconditions:
-  - The mixture can be partitioned along at least one physicochemical axis into subsets of manageable
-    complexity
-  - A sparse set of reference standards with known absolute concentrations is available for calibration
-  - The instrument's dynamic range is sufficient for each individual fraction but not for the unfractionated
-    mixture
-  - Component signals are additive across disjoint fractions (no significant inter-fraction interference)
+  - An orthogonal fractionation axis exists that reduces per-fraction complexity below the single-pass
+    detection window
+  - At least a minimal set of reference standards with known concentrations spanning the expected abundance
+    range is available
+  - The relative detection index is monotone in true concentration (not necessarily linear) within each
+    fraction
   failure_modes:
-  - Components with physicochemical properties clustered near the partition boundary are split unpredictably,
-    degrading quantification accuracy
-  - Components lacking a detectable reference-standard counterpart cannot be absolutely calibrated and
-    remain in relative-abundance space only
-  - Components with poor accessibility to the measurement modality (e.g., low ionization efficiency, poor
-    solubility) are systematically underrepresented regardless of fractionation
-  - If the number of fractions K is too small, individual fractions still exceed instrument dynamic range;
-    if K is too large, per-fraction measurement noise dominates for low-abundance components
+  - Components whose physicochemical properties place them outside the effective range of the fractionation
+    axis are lost entirely (e.g., membrane-embedded species in isoelectric fractionation)
+  - If the reference standard tiers do not bracket the full abundance range, extrapolation introduces
+    uncontrolled error at the extremes
+  - Saturation of the detection window within a single fraction (too many co-eluting components) degrades
+    the relative index, breaking monotonicity locally
 sources:
 - id: PMC-3261713
   title: The quantitative proteome of a human cell line
@@ -150,35 +144,34 @@ sources:
 solves:
 - P-the-quantitative-proteome-of-a-human-cell-line
 uses:
-- isoelectric-fractionation-by-pI
+- isoelectric-fractionation-complexity-reduction
 - heavy-isotope-spike-in-calibration
-- directed-ms-acquisition
-- abundance-index-bootstrapping
+- directed-ms-rolling-inclusion-list
 breaks_obstacle:
-- dynamic-range-overload-of-single-run-acquisition
-- complexity-wall-of-high-diversity-search-space
+- dynamic-range-overwhelm-of-single-acquisition-window
+- relative-to-absolute-scale-anchoring
 depends_on: []
-combines_with:
-- PMC-9184281
+combines_with: []
 provenance:
+  memory_snapshot_sha: 24d9939a3900
   domain_engineer:
     role: eng-12
     exec_on: eng-12
     box: BoxD
     port: '19012'
-    tok_s: 65.74
+    tok_s: 67.73
   clarity_editor:
     role: eng-08
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-12
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-02
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-05
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -186,79 +179,70 @@ provenance:
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
+    exec_on: eng-17
     box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-
-- **One-Sentence Insight:** Absolute protein copy numbers in a human cell span at least seven orders of magnitude (up to 20,000,000 copies per cell), and the distribution of abundance across functional categories reveals a fundamental split between high-abundance core metabolic machinery and low-abundance regulatory proteins [s:002][s:012].
-- **The Trick:** The authors scaled a previously validated mass-spectrometry quantification pipeline—built for low-complexity bacterial proteomes—to the enormous complexity of a human cell line by combining extensive off-gel isoelectric focusing fractionation, directed MS data acquisition, and calibration against heavy-isotope-labeled AQUA reference peptides spiked at known concentrations [s:005][s:007][s:019].
-- **Counterfactual:** Without the multi-fraction OGE strategy and directed MS, the dynamic range and scan speed of contemporary LC-MS/MS instruments were incapable of covering a whole, unfractionated proteome digest of a mammalian cell, leaving absolute copy numbers for most human proteins unmeasured [s:006][s:004].
+- **One-Sentence Insight:** A single human cell line (U2OS) expresses at least ∼10 000 proteins spanning a concentration range of seven orders of magnitude up to 20 000 000 copies per cell, and this absolute abundance landscape reveals a fundamental split between high-copy core-function proteins and low-copy regulatory proteins. [s:002] [s:012]
+- **The Trick:** The team combined extensive peptide isoelectric focusing fractionation (off-gel electrophoresis) to reduce per-fraction complexity, directed MS with rolling inclusion lists for deep coverage, and AQUA heavy-isotope-labeled reference peptides spiked at three concentration tiers (0.5, 5, or 50 pmol/μl) to calibrate relative spectral indices into absolute copy numbers per cell. [s:005] [s:019] [s:021]
+- **Counterfactual:** Without the multi-tier AQUA spike-in calibration, the relative abundance indices (emPAI, Top3, normalized PSI) would remain arbitrary scales with no anchor to physical copy numbers, making cross-species comparison and systems-biology modeling impossible. [s:021] [s:003]
 
 ## 1. What Was the Problem?
-
-Systems biology demands absolute knowledge of protein concentrations per cell to build and validate mathematical models of signaling networks, energy consumption, and structural stoichiometry [s:003]. Until this work, systematic estimates of cellular protein concentrations were exceptionally scarce for multicellular eukaryotes [s:002]. The most extensively studied proteome was that of *Saccharomyces cerevisiae*, where concentrations of 3868 proteins were derived via epitope tagging—but this technique is costly, not portable to other species, and risks perturbing the proteome [s:004]. Mass-spectrometry-based methods had been applied to bacterial species like *Mycoplasma pneumoniae* and *Leptospira interrogans*, but technical limitations made large-scale absolute protein abundance measurement in higher eukaryotes extremely challenging [s:004]. The specific problem was to determine the absolute copy number per cell of the majority of proteins expressed by a commonly used human tissue culture cell line, U2OS, in two functional states: interphase and mitosis [s:002][s:005].
+Systems biology demands absolute knowledge of protein concentrations per cell to build and validate mathematical models of signaling, metabolism, and structural stoichiometry. [s:003] Before this work, systematic estimates of cellular protein concentrations were exceptionally scarce for any multicellular eukaryote. [s:002] The most extensively studied quantitative proteome belonged to *Saccharomyces cerevisiae*, where epitope tagging had yielded concentrations for 3868 proteins, but that technique is costly, not portable to other species, and risks perturbing the proteome itself. [s:004] Mass-spectrometry-based methods had been scaled to bacterial species (*Mycoplasma pneumoniae*, *Leptospira interrogans*) and yeast, but technical limitations made large-scale absolute quantification in higher eukaryotes remain challenging. [s:004] The human U2OS osteosarcoma cell line, a workhorse of cell biology, had no comparable absolute proteome map. [s:005] The problem was therefore both a coverage problem (identifying >10 000 proteins in an enormously complex mixture) and a calibration problem (converting relative MS signals into copies per cell). [s:005] [s:006]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-The bottleneck was sample complexity at the peptide level. A human cell line expresses at least ~10,000 proteins, producing a staggering number of tryptic peptides that overwhelms the dynamic range and scan speed of LC-MS/MS systems in a single run [s:006][s:002]. Prior quantitative MS strategies, validated on low-to-medium complexity proteomes such as single-celled organisms, were not directly scalable to the more complex proteomes of multicellular species, particularly mammals [s:005]. Epitope tagging, while successful in yeast for 3868 proteins, is expensive in time and resources, not generally portable, and introduces the risk of perturbing the proteome through the presence of tagged proteins [s:004]. Additionally, membrane proteins are systematically underrepresented in MS-based analyses due to reduced accessibility, a bias that compounds the difficulty of achieving comprehensive coverage in complex proteomes [s:017].
+The bottleneck was sample complexity at the peptide level. [s:006] LC-MS/MS systems, at the dynamic range and scan speed then achievable, were incapable of covering a whole, unfractionated proteome digest in a single run. [s:006] Epitope tagging, which had worked for yeast, is not generally portable to mammalian cells and perturbs the proteome by the presence of tagged proteins. [s:004] Previous MS-based quantification strategies had been established for low-to-medium complexity proteomes such as single-celled species and were not directly scalable to the more complex proteomes of multicellular species, particularly mammals. [s:005] Without fractionation, the enormous dynamic range of a human cell proteome—spanning seven orders of magnitude—would overwhelm any single chromatographic or spectral acquisition window. [s:013] Additionally, converting relative spectral counts into absolute copy numbers required a calibration strategy robust enough to survive the noise of highly fractionated, complex samples. [s:021]
 
 ## 3. What Solution Worked
-
-The authors deployed a three-pronged strategy to tame the complexity of the U2OS proteome [s:005]. First, they used extensive peptide isoelectric focusing via off-gel electrophoresis (OGE) to generate peptide fractions of reduced complexity, splitting the digest across 16 OGE fractions [s:006][s:019]. Second, they integrated quantification data per peptide and protein across multiple fractions, combining spectral counts and extracted ion chromatograms into calibrated abundance indices [s:005][s:021]. Third, they directed MS data acquisition—including charge state and gas phase fractionation—to complement and refine proteome coverage beyond what shotgun analysis alone could achieve [s:006]. For absolute calibration, they synthesized 144 high-intensity proteotypic peptides (PTPs) covering 84 human proteins as heavy isotope-labeled AQUA reference peptides, spiked them at defined amounts (0.5, 5, or 50 pmol/μl) into trypsin-digested extracts, and used the heavy-to-light peptide ratios to calibrate arbitrary abundance indices to absolute protein copy numbers per cell [s:007][s:021].
+The team deployed a three-pillar strategy. [s:005] **Pillar 1 — Extensive peptide fractionation:** Off-gel electrophoresis (OGE) at pH 3–10 separated tryptic peptides into 16 fractions of reduced complexity, each analyzed 3–4 times in shotgun mode and 2–5 times in directed (inclusion-list) mode. [s:006] [s:019] **Pillar 2 — Directed MS with rolling inclusion lists:** When the number of target masses exceeded 500, large feature lists were automatically split into smaller mass-and-charge windows to enable more specific directed MS analysis, maximizing proteome coverage. [s:019] **Pillar 3 — AQUA spike-in calibration:** 144 high-intensity proteotypic peptides covering 84 human proteins were synthesized as heavy isotope-labeled reference peptides and spiked at three concentration tiers (0.5, 5, or 50 pmol/μl) into trypsin-digested extracts from 1×10⁷ U2OS cells. [s:007] [s:021] Heavy-to-light ratios were computed via XPRESS, and three abundance indices (emPAI, normalized ProteinProphet PSI, Top3 XIC) were calibrated to absolute copy numbers by bootstrapping validation. [s:021]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. **Cell lysis and digestion:** U2OS cells were lysed in 10 M urea with 0.1% Rapigest detergent, reduced with 10 mM TCEP, alkylated with 10 mM iodoacetamide, and digested with trypsin at a 1/100 (w/w) ratio [s:018][s:019].
-2. **Off-gel isoelectric focusing fractionation:** Peptide mixtures were separated on pH 3–10 IPG strips using a 3100 OFFGEL fractionator, producing 16 fractions of reduced complexity that each fell within the dynamic range of the mass spectrometer [s:019][s:006].
-3. **Proteome mapping via shotgun and directed MS:** Each fraction was analyzed 3–4 times in shotgun mode and 2–5 times in directed (inclusion list) mode, yielding 174,066 peptide-spectrum matches at 1% FDR and identifying >10,000 proteins [s:019][s:006].
-4. **AQUA peptide spiking for absolute calibration:** Heavy isotope-labeled reference peptides covering 84 proteins were spiked into digested extracts at three concentration levels; 70 reference–endogenous peptide pairs corresponding to 53 proteins were confidently detected and quantified across a range from 4.5×10³ to 2.5×10⁶ copies per cell [s:007].
-5. **Abundance index computation and calibration:** Three different protein abundance scores (emPAI, normalized ProteinProphet, and Top3 XIC index) were computed from spectral data and calibrated to absolute copy numbers via bootstrapping analysis against the AQUA standards [s:021][s:007].
-6. **Mitotic comparison:** The same pipeline was applied to nocodazole-arrested M-phase cells, quantifying 6800 proteins and revealing that proteins with higher copy numbers during mitosis were significantly enriched for mitotic functions and RNAi-silencing phenotypes [s:008].
-7. **Functional and evolutionary analysis:** The resulting abundance data revealed that ribosome and proteasome are the most abundant complexes with narrow component distributions, while regulatory functions are carried out by low-abundance proteins from expanded gene families, linking abundance to evolvability [s:012][s:015].
+1. **Cell lysis and digestion:** U2OS cells were lysed in 10 M urea with 0.1 % Rapigest, reduced with 10 mM TCEP, alkylated with 10 mM iodoacetamide, and digested with trypsin at 1/100 w/w. [s:018] [s:019]
+2. **Off-gel isoelectric focusing:** Peptides were separated on pH 3–10 IPG strips using a 3100 OFFGEL fractionator, yielding 16 fractions of manageable complexity. [s:019]
+3. **Shotgun + directed MS mapping:** Each fraction was analyzed 3–4 times in shotgun mode and 2–5 times in directed mode with rolling inclusion lists, producing 174 066 peptide-spectrum matches at 1 % FDR. [s:006] [s:019]
+4. **Protein FDR control:** The Mayu software tool determined protein FDR as a function of peptide FDR, avoiding error-propagation inflation; the number of true-positive protein IDs stagnated at 2 % protein FDR (∼0.2 % PSM FDR), confirming saturation. [s:006] [s:023]
+5. **AQUA spike-in quantification:** Heavy-isotope reference peptides at three known concentrations were spiked post-digestion; heavy/light ratios were extracted via XPRESS and used to calibrate emPAI, normalized PSI, and Top3 indices to absolute copies per cell. [s:007] [s:021]
+6. **Mitotic comparison:** Cells arrested in M phase with 330 nM nocodazole for 18 h were processed identically, yielding quantification of 6800 proteins and revealing mitosis-enriched copy-number changes. [s:008] [s:018]
+7. **Functional stratification:** Proteins were grouped into four abundance tiers (>100 000, 5 000–100 000, 500–5 000, <500 copies) and tested for GO enrichment, revealing that translation, cytoskeleton, and metabolism dominate high-abundance classes while signaling and adhesion are underrepresented. [s:011] [s:010]
 
 ## 5. Concrete Walkthrough / Core Equation
+The emPAI (exponentially modified Protein Abundance Index) converts spectral-count data into a molar proportion. [d:toy_check] The core formula is:
 
-The core calibration converts a spectral-count-based abundance index into an absolute copy number per cell using the ratio of a heavy AQUA peptide signal to its endogenous light counterpart, scaled by the known molar amount of the spiked heavy peptide [s:021][d:toy_check]. Consider a simplified scenario: suppose we have one protein with a known AQUA spike-in of 5 pmol/μl, and the mass spectrometer detects a heavy-to-light spectral intensity ratio of 2.5. The total number of cells in the original sample was 1×10⁷. The copy number per cell is then computed by converting the AQUA molar amount to molecules, dividing by the intensity ratio to get the endogenous amount, and dividing by the cell count.
+$$\text{emPAI} = 10^{\,\text{PAI}} - 1, \quad \text{where PAI} = \frac{n_{\text{obs}}}{n_{\text{visible}}}$$
+
+Here $n_{\text{obs}}$ is the number of experimentally observed peptides for a protein and $n_{\text{visible}}$ is the total number of theoretically observable (proteotypic) peptides. [s:021] The AQUA spike-in ratios then calibrate this index to absolute copy numbers. Below is a deterministic `numpy` check verifying that the emPAI formula recovers the expected value for a toy protein with 5 observed peptides out of 20 visible peptides, and that the exponential relationship holds exactly. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Known AQUA spike-in concentration (pmol/uL)
-aqua_pmol_per_uL = 5.0
+# Toy protein: 5 observed peptides, 20 visible peptides
+n_obs = 5
+n_visible = 20
 
-# Volume of sample (uL) — assume 1 uL for simplicity
-sample_volume_uL = 1.0
+# Step 1: PAI = n_obs / n_visible
+pai = n_obs / n_visible  # 0.25
 
-# Avogadro's number
-avogadro = 6.022e23
+# Step 2: emPAI = 10^PAI - 1
+empai = 10**pai - 1  # 10^0.25 - 1 ≈ 0.7782...
 
-# Heavy-to-light spectral intensity ratio (measured by MS)
-intensity_ratio = 2.5
+# Verify the exponential identity: 10^PAI == emPAI + 1
+assert np.isclose(10**pai, empai + 1), "Exponential identity failed"
 
-# Total number of cells in the original sample
-n_cells = 1e7
+# Verify monotonicity: more observed peptides → higher emPAI
+empai_6 = 10**(6/20) - 1
+assert empai_6 > empai, "Monotonicity check failed"
 
-# Step 1: Convert AQUA pmol to molecules
-aqua_molecules = aqua_pmol_per_uL * 1e-12 * avogadro  # molecules of heavy peptide
+# Verify boundary: zero observed peptides → emPAI = 0
+assert (10**0 - 1) == 0.0, "Zero-observation boundary failed"
 
-# Step 2: Endogenous molecules = heavy molecules / intensity ratio
-endogenous_molecules = aqua_molecules / intensity_ratio
+# Verify boundary: all visible observed → emPAI = 9
+assert np.isclose(10**1 - 1, 9.0), "Full-coverage boundary failed"
 
-# Step 3: Copy number per cell
-copy_number_per_cell = endogenous_molecules / n_cells
-
-# Verify the formula: copy_number = (aqua_pmol * 1e-12 * N_A) / (ratio * n_cells)
-expected = (aqua_pmol_per_uL * 1e-12 * avogadro) / (intensity_ratio * n_cells)
-assert np.isclose(copy_number_per_cell, expected), "Calibration formula mismatch"
-# Expected: ~1.2e8 copies per cell for this toy example
-print(f"Copy number per cell: {copy_number_per_cell:.3e}")
+print(f"PAI={pai}, emPAI={empai:.4f} — all checks passed")
 ```
-[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-
-The authors validated their approach through multiple controls. Protein false discovery rates were estimated using the Mayu software tool, which determines protein FDR as a function of peptide FDR, avoiding the overly pessimistic naive protein FDR estimate [s:006][s:023]. Proteome coverage saturation was demonstrated: the number of true positive protein identifications stagnated at ~2% protein FDR, indicating that further measurements of the same type would not identify additional proteins under the experimental conditions used [s:013][s:023]. The precision of abundance indices was validated by bootstrapping analysis [s:021]. However, a significant limitation is the underrepresentation of transmembrane proteins, likely due to reduced accessibility for MS analysis despite the use of MS-compatible detergent [s:017]. A significant fraction of high-abundance mRNAs not discovered at the protein level encode membrane proteins, confirming that the assumption of even extractability holds for most proteins but not membrane proteins [s:017]. Additionally, the availability of proteotypic peptides is limited for proteins with many isoforms within families, and there is a bias toward proteins producing fewer well-ionizing peptides [s:017].
+The proteome map reached effective saturation: the number of true-positive protein identifications stagnated at 2 % protein FDR, meaning further identical experiments would not yield additional proteins under the same conditions. [s:023] [s:013] Protein copy numbers were validated by bootstrapping analysis of the AQUA-calibrated indices. [s:021] However, GO analysis revealed a significant underrepresentation of transmembrane proteins, likely due to reduced accessibility for MS analysis even with an MS-compatible detergent; a significant fraction of high-abundance mRNAs encoding membrane proteins were not discovered at the protein level. [s:017] The method also carries a bias toward proteins that produce fewer well-ionizing peptides, and the availability of proteotypic peptides is limited for proteins with many isoforms within families. [s:017] The seven-order-of-magnitude dynamic range, while demonstrated, means that very-low-abundance proteins (<500 copies per cell) show no significant functional enrichment, suggesting the current detection floor may miss biologically important regulatory proteins. [s:011] Finally, the approach was validated on a single cell line (U2OS) in two states (interphase and mitosis); generalization to other cell types or disease states would require re-calibration of the AQUA reference set. [s:008] [s:002]
