@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1584244501",
+  "md_path": "streams/engineering/solved/2015-wideband-millimeter-wave-propagation-measurements-and-channel-models-w1584244501.md",
+  "md_sha256": "66b3afd254075efde089e63ab08fdc11b7fac4513cc6f7f7f03ca6cca4b1e09a",
+  "source_sha256": "831d09ac48334541d28b02f3bd7d79c8e271366f7e475eb2f29cc2a1e48691bd",
+  "canonical_title": "Wideband Millimeter-Wave Propagation Measurements and Channel Models for Future Wireless Communication System Design",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:33:01.209645+00:00"
+}
