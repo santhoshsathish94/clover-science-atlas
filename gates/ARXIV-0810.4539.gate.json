@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0810.4539",
+  "md_path": "streams/materials/solved/2009-strain-engineering-of-graphene-s-electronic-structure-arxiv-0810.4539.md",
+  "md_sha256": "cc2382a137b302d8694d8ac5800ef1480facb29282ab5903cdf3ce248c99f093",
+  "source_sha256": "58ee4418ab10a493aa3987a3e5c959a50bd2141abda6de2a2f599b5e6a6add0c",
+  "canonical_title": "Strain Engineering of Graphene\u2019s Electronic Structure",
+  "canonical_year": 2009,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:11:08.623140+00:00"
+}
