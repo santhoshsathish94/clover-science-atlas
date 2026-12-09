@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6441076",
+  "md_path": "streams/engineering/solved/2019-quantifying-the-triboelectric-series-pmc-6441076.md",
+  "md_sha256": "683a2fd1c2d7be8bec7d3a6dddb464785a1b19d10d32a9e85efc8f2d9d9df611",
+  "source_sha256": "fc733167cbaaeaaa057b7053ef1e70e96d600b6e8a6c990f6826e812cf918114",
+  "canonical_title": "Quantifying the triboelectric series",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:34:18.758526+00:00"
+}
