@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4012025",
+  "md_path": "streams/neuroscience/solved/2014-serial-dependence-in-visual-perception-pmc-4012025.md",
+  "md_sha256": "c381205f4644f4a23d481e25fc0aa29174f335d2e95fb43faee3f3d5e4386692",
+  "source_sha256": "a242f75801ce8d1c2ee9d1a7202be9f841188ee81baeddfa1e2c49d5e998dba3",
+  "canonical_title": "Serial dependence in visual perception",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:26:24.970902+00:00"
+}
