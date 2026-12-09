@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:22 UTC] `PMC-3632172` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The document is the ADA's annual "Standards of Medical Care in Diabetes—2012," a consensus guideline compilation that aggregates existing ev
 - [2026-12-09 03:23 UTC] `PMC-7050825` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a retrospective cohort study reporting incidence rates and risk factors for new persistent opioid use after surgery. It does n
 - [2026-12-09 03:23 UTC] `PMC-3404815` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is explicitly framed as a "perspective" (s:003: "the perspective that we propose is that too much sitting is distinct from too lit
 - [2026-12-09 03:23 UTC] `PMC-5323261` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a prospective descriptive cohort study characterizing the clinical spectrum of ZIKV infection in pregnant women and adverse fe
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 03:32 UTC] `PMC-6719291` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:34 UTC] `PMC-4290021` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:34 UTC] `PMC-4861155` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports national trends in unintended-pregnancy rates between 2008 and 2011 using existing survey and census data sources (NSFG, N
+- [2026-12-09 03:34 UTC] `PMC-10663390` (`rejected_triage`): eng-11 rejected (SURVEY): This document is an explicitly consensus-based practice guidance (s:002) that synthesizes existing literature on prevention, diagnosis, and
