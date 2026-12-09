@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5036527",
   "md_path": "streams/chemistry/solved/2015-panorama-of-ancient-metazoan-macromolecular-complexes-pmc-5036527.md",
-  "md_sha256": "21dfbd26d193d5c918f56d173fa4e403d0783df2d3275a940a0fa56fb5c18869",
+  "md_sha256": "2371c81f32a9d1c34ce7285486d864c6a0674a8c3885c26d6c86fa22338d7643",
   "source_sha256": "35f430dec1ca2a8db5d053b26bbcd795f2174aaac693bb20c713711467b1e1a0",
   "canonical_title": "Panorama of ancient metazoan macromolecular complexes",
   "canonical_year": 2015,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:09:48.601136+00:00"
+  "verified_at": "2026-12-09T08:36:34.123473+00:00"
 }
