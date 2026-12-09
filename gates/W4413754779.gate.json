@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4413754779",
+  "md_path": "streams/mathematics/solved/2025-two-way-fixed-effects-the-two-way-mundlak-regression-and-difference-w4413754779.md",
+  "md_sha256": "ac2b78d024582da03dba317a3174cfc149bfb5a5f3f81822ba515ec09b8f62f6",
+  "source_sha256": "dc7d418a625419ca82f24756980422e9a49570bfeecb619f4169f42bd82b39cc",
+  "canonical_title": "Two-way fixed effects, the two-way mundlak regression, and difference-in-differences estimators",
+  "canonical_year": 2025,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T04:30:56.935982+00:00"
+}
