@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1703.07789",
+  "md_path": "streams/physics/solved/2017-wanniertools-an-open-source-software-package-for-novel-topological-m-arxiv-1703.07789.md",
+  "md_sha256": "071467509e0d00f7bc8e048350b968177709428c2076fdbc39af16c032e3645e",
+  "source_sha256": "bc874577991bc7a4a93301ffceec1e5cce04183b339e8e901f940e45916b6241",
+  "canonical_title": "WannierTools: An open-source software package for novel topological materials",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:25:40.341368+00:00"
+}
