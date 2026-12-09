@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2156413587",
+  "md_path": "streams/ai-solved-science/solved/2014-sentiment-analysis-of-short-informal-texts-w2156413587.md",
+  "md_sha256": "a1c757f8806cc1480b9276447d5fed34c427222cc8d320464aeaa0f316a0f4b9",
+  "source_sha256": "32bb948d3f3f3a1653eb93d8a7d6026a4028d18380b0f1cbfee31512f0f142a9",
+  "canonical_title": "Sentiment Analysis of Short Informal Texts",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:10:13.146803+00:00"
+}
