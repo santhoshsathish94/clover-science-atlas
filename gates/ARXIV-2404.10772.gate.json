@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2404.10772",
+  "md_path": "streams/computer-science/solved/2024-gaussian-opacity-fields-efficient-adaptive-surface-reconstruction-in-arxiv-2404.10772.md",
+  "md_sha256": "9ff446a00e308555885c2efe5f1e7aedb9c29d4cb217ba9efa1354bef356edab",
+  "source_sha256": "9ab430608e98e06e5084c30e1495bf8f03f45ed052c1c7f3e7417fa233793254",
+  "canonical_title": "Gaussian Opacity Fields: Efficient Adaptive Surface Reconstruction in Unbounded Scenes",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:44:48.381108+00:00"
+}
