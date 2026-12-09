@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-6368436",
   "md_path": "streams/materials/solved/2019-new-tolerance-factor-to-predict-the-stability-of-perovskite-oxides-a-pmc-6368436.md",
-  "md_sha256": "5ee9832437658be5c7242bb3c26adca46b70a66056bd8ce35b85114fc7644a57",
+  "md_sha256": "bec2fb8c91d13e6b0ba7b79dce31708ca204347108ec2261fd0791d4521014bd",
   "source_sha256": "83b40951ce7dcecdb9f1da92aa752dad2dfb64b3d679b92c11f7d83d1cec341b",
   "canonical_title": "New tolerance factor to predict the stability of perovskite oxides and halides",
   "canonical_year": 2019,
-  "epistemic_status": "replicated",
+  "epistemic_status": "benchmark",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:18:52.768133+00:00"
+  "verified_at": "2026-12-09T06:03:55.689890+00:00"
 }
