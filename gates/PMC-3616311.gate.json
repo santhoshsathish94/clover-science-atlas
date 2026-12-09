@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3616311",
+  "md_path": "streams/biology-genetics/solved/2009-ampk-regulates-energy-expenditure-by-modulating-nad-metabolism-and-s-pmc-3616311.md",
+  "md_sha256": "97e74e9c62b222f0f58a2b4752176d27924858e245f95bea9222bedd1b54fd89",
+  "source_sha256": "2852ef9dc5956720572ce4c0bd5c728bdc93cecd788d83227f32d0ebeeb2fb4a",
+  "canonical_title": "AMPK regulates energy expenditure by modulating NAD+ metabolism and SIRT1 activity",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:26:46.058419+00:00"
+}
