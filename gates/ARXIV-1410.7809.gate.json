@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1410.7809",
   "md_path": "streams/engineering/solved/2015-direct-numerical-simulation-of-turbulent-channel-flow-up-to-arxiv-1410.7809.md",
-  "md_sha256": "895b11b4dfabbed49d7341f973e70757d60e297b44abcafcae2d9534e582844f",
+  "md_sha256": "3ea02afbd872a3186e507c66c42dd84bd117d66cbd414bdc7d6bee107ad2fca1",
   "source_sha256": "428b0e60a15859d16b522640dccc27f40e91fb634dd1ee505d540ed223cf4fa4",
   "canonical_title": "Direct numerical simulation of turbulent channel flow up to",
   "canonical_year": 2015,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:12:20.063690+00:00"
+  "verified_at": "2026-12-09T02:21:02.469575+00:00"
 }
