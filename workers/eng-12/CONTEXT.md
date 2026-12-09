@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:10 UTC] `PMC-3261713` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:10 UTC] `PMC-9525700` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 03:10 UTC] `PMC-3316730` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale comparative proteomic survey of 11 cell lines, reporting identification and quantification of ~11,731 proteins an
 - [2026-12-09 03:12 UTC] `PMC-6323926` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 03:20 UTC] `W3186755990` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:22 UTC] `PMC-4506746` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=empirical_bayes_shrinkage)
 - [2026-12-09 03:22 UTC] `PMC-7958188` (`rejected_triage`): eng-11 rejected (SURVEY): This is an Accounts of Chemical Research review article (CONSPECTUS, s:001) that summarizes and rationalizes multiple mechanistic studies on
+- [2026-12-09 03:22 UTC] `PMC-5566333` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a multi-laboratory reproducibility assessment (benchmark/evaluation study) of an existing method (SWATH-MS), not a novel soluti
