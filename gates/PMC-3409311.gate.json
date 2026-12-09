@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3409311",
+  "md_path": "streams/medicine/solved/2012-derivation-and-validation-of-the-systemic-lupus-international-collab-pmc-3409311.md",
+  "md_sha256": "984a7e9f9c7d415fb661073ec9fd54dc5ae52b823fbf18c29230d9b78c211ae8",
+  "source_sha256": "7196691ba78a7b6d8544410867f5608d4863563790f39b62c445d3b3e8a63903",
+  "canonical_title": "Derivation and validation of the Systemic Lupus International Collaborating Clinics classification criteria for systemic lupus erythematosus",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:25:59.719057+00:00"
+}
