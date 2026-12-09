@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3123568397",
+  "md_path": "streams/economics/solved/2013-the-political-resource-curse-w3123568397.md",
+  "md_sha256": "655f0100a2670976b05a2cec3649d3cc8cdf2ed5f8978419f5deabe0c1994413",
+  "source_sha256": "7ac918b2fe209a425ee594b793e17d97fbcab43d4a7a45555f54c3016efce07a",
+  "canonical_title": "The Political Resource Curse",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:19:04.082760+00:00"
+}
