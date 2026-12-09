@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0803.2786",
+  "md_path": "streams/physics/solved/2008-classification-of-topological-insulators-and-superconductors-in-thre-arxiv-0803.2786.md",
+  "md_sha256": "d5a1eca4d7187fc419f8884f948923fd0348c3921dea988242428fd210026d4a",
+  "source_sha256": "dcf423234d943a96831fe68bf8fd753d11fd8a6da9853c58a0a08ec741415a4d",
+  "canonical_title": "Classification of topological insulators and superconductors in three spatial dimensions",
+  "canonical_year": 2008,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:21:26.139638+00:00"
+}
