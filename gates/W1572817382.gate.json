@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1572817382",
+  "md_path": "streams/earth-climate/solved/2007-social-learning-and-water-resources-management-w1572817382.md",
+  "md_sha256": "c05a61acc098b4542b3d0a76ac0b156b956b35ff7139ba57bcf7223a58da6597",
+  "source_sha256": "538f523abf8089b08638cb430c8a09cdd47d68a407a02d21d41a3433d8565637",
+  "canonical_title": "Social Learning and Water Resources Management",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:00:54.657456+00:00"
+}
