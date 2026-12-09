@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2741335",
+  "md_path": "streams/economics/solved/2008-gaussian-predictive-process-models-for-large-spatial-data-sets-pmc-2741335.md",
+  "md_sha256": "c9c1c1a25bd4c54df98e0372bc09eab12a11250a690c74463fd1fb8f9193d3e4",
+  "source_sha256": "c5e958a2cefe4d6f7dcba869012ba626a3a4bad0fd8ad0e66ddec6177803e403",
+  "canonical_title": "Gaussian Predictive Process Models for Large Spatial Data Sets",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:18:52.816682+00:00"
+}
