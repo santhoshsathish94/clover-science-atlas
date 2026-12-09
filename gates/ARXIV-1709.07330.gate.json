@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1709.07330",
+  "md_path": "streams/computer-science/solved/2018-h-denseunet-hybrid-densely-connected-unet-for-liver-and-tumor-segmen-arxiv-1709.07330.md",
+  "md_sha256": "aa4aa21209b8b8c3872f787fd84ffd68dd49ea1b829404ec72fef1a667e1a79c",
+  "source_sha256": "2eda4b18b1b467339a766d03cce20e32d4716c610ce3da1a19d08f14224ed6e4",
+  "canonical_title": "H-DenseUNet: Hybrid Densely Connected UNet for Liver and Tumor Segmentation From CT Volumes",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:37:12.823436+00:00"
+}
