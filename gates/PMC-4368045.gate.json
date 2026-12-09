@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-4368045",
   "md_path": "streams/mathematics/solved/2014-extension-of-nakagawa-schielzeth-s-r2glmm-to-random-slopes-models-pmc-4368045.md",
-  "md_sha256": "8aff29a66e51c62d1d6af74b20ffafdc58a63614d4d3bfc0fd0636cd6d04bab9",
+  "md_sha256": "a68505c307670afb5df545b6128ca3f9fd0ddfc6a6dbad928fc46b5f61294f38",
   "source_sha256": "f3611fe77bf1d94647516d184f646ef71d1963e55fdd49b81d8f68980043a48a",
   "canonical_title": "Extension of Nakagawa & Schielzeth's R2GLMM to random slopes models",
   "canonical_year": 2014,
-  "epistemic_status": "replicated",
+  "epistemic_status": "proved",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 5,
-  "critic_score": 5,
+  "auditor_score": 4,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:46:38.410337+00:00"
+  "verified_at": "2026-12-09T05:25:31.497719+00:00"
 }
