@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2104.09864",
+  "md_path": "streams/ai-solved-science/solved/2023-roformer-enhanced-transformer-with-rotary-position-embedding-arxiv-2104.09864.md",
+  "md_sha256": "333ff6e039ab1df189ecd3259841ce57c9b53d9de5ec132a63a717319742b0c5",
+  "source_sha256": "dc3eb4b955040438a03821f567afbac4e2a840c8fc0d1ee31f025e4813f82d3a",
+  "canonical_title": "RoFormer: Enhanced transformer with Rotary Position Embedding",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:36:29.391014+00:00"
+}
