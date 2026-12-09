@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:34 UTC] `W3037737784` (`rejected_triage`): eng-11 rejected (SURVEY): This is a comprehensive review paper (Horodecki et al., 2007) surveying the entire field of quantum entanglement — its history, classificati
 - [2026-12-09 01:34 UTC] `W2781738013` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a forward-looking perspective/vision article that coins and defines the "NISQ" term, surveys the landscape of near-term quantum
 - [2026-12-09 01:37 UTC] `W2100507804` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:37 UTC] `ARXIV-0707.2088` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 01:53 UTC] `W1889142700` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:54 UTC] `W2034012235` (`rejected_triage`): eng-11 rejected (SURVEY): The paper explicitly describes itself as a review ("The phenomenon of Bose-Einstein condensation of dilute gases in traps is reviewed from a
 - [2026-12-09 01:54 UTC] `W2118265220` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 01:55 UTC] `W4288039037` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive literature review of PINNs ("This article provides a comprehensive review of the literature on PINNs
