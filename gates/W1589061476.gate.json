@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1589061476",
+  "md_path": "streams/chemistry/solved/1999-growth-of-nanostructures-by-cluster-deposition-experiments-and-simpl-w1589061476.md",
+  "md_sha256": "ac4e4b186f7077f22603fadf8162649f078abffd60d3a801e88b84341f1359e4",
+  "source_sha256": "b3e345858bd50f3507ada99bae350d5c414486269efeff61d496ee5128716225",
+  "canonical_title": "Growth of nanostructures by cluster deposition: Experiments and simple models",
+  "canonical_year": 1999,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:11:15.518985+00:00"
+}
