@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:44 UTC] `PMC-3138752` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
 - [2026-12-09 01:46 UTC] `PMC-3880190` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:46 UTC] `PMC-3763210` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a systematic review of existing epidemiological surveys (s:002, s:006), not a solution to a specific problem. It com
 - [2026-12-09 01:46 UTC] `PMC-5655781` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract circuit/coding/measurement bottleneck, exact neural computation or optic
 - [2026-12-09 01:47 UTC] `PMC-3021840` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:48 UTC] `PMC-5999559` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:48 UTC] `PMC-4951085` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 01:48 UTC] `PMC-12908160` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a review/perspective article (published in JAMA Neurology as a invited review) that synthesizes existing evidence linking amyl
