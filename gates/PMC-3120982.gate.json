@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3120982",
+  "md_path": "streams/mathematics/solved/2011-optimal-caliper-widths-for-propensity-score-matching-when-estimating-pmc-3120982.md",
+  "md_sha256": "87c520015a2b981a494a9ec291ef4b4f71c43cdea28bf0b0cf1fc7fb4dafeca9",
+  "source_sha256": "e85b6c07e8052b54978e19b788e1a61001aa3c4100e6605d1b1f47e6ea33070f",
+  "canonical_title": "Optimal caliper widths for propensity\u2010score matching when estimating differences in means and differences in proportions in observational studies",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:08:33.532652+00:00"
+}
