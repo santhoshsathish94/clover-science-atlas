@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:55 UTC] `ARXIV-2110.13900` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:56 UTC] `ARXIV-2106.07447` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:00 UTC] `ARXIV-1908.07873` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a broad overview and future-directions article. Span s:001 states "we discuss the unique characteristics and challen
 - [2026-12-09 02:02 UTC] `ARXIV-1708.02709` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("we review significant deep learning related models and methods", s:001; "We review major deep lea
@@ -27,3 +26,5 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-09 02:09 UTC] `PMC-12851929` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper introduces HLE, a curated benchmark of 2,500 expert-level questions designed to measure LLM capabilities at the frontier of human
 - [2026-12-09 02:11 UTC] `W2180885055` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:11 UTC] `ARXIV-2107.07511` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:11 UTC] `ARXIV-1902.04885` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a comprehensive survey and framework proposal, not a solved problem or novel mechanism.
+Span s:002 explicitly states "we provid

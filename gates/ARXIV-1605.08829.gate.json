@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1605.08829",
+  "md_path": "streams/physics/solved/2013-experimental-observation-of-the-quantum-anomalous-hall-effect-in-a-m-arxiv-1605.08829.md",
+  "md_sha256": "393c6053556ba050a81b91e05f52160ed439733e168dbff1d9ac52bb75ab8e55",
+  "source_sha256": "ae89e731c6bb86d992018ffdbdbb6f3cb72b1b0b58c7390f95f601979b9a4e0d",
+  "canonical_title": "Experimental Observation of the Quantum Anomalous Hall Effect in a Magnetic Topological Insulator",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:12:05.403290+00:00"
+}
