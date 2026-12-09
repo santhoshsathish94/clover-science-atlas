@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5815856",
+  "md_path": "streams/physics/solved/2015-strong-loophole-free-test-of-local-realism-pmc-5815856.md",
+  "md_sha256": "9da6f4e0ae01ac11bf04b0ae22afadf44e36b10cd965355fb4d6a9aa60901277",
+  "source_sha256": "71ab064ad07bf8660a49d06a4a371d4f9bc10908c0dad9509765110404e8793a",
+  "canonical_title": "Strong Loophole-Free Test of Local Realism",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:18:26.506470+00:00"
+}
