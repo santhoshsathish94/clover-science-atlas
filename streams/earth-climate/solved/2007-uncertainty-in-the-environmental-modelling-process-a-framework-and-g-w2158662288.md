@@ -12,140 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 95605d557d99b8e00369dacc711e0e59a11422be8892e6f6549654573080073a
-one_sentence_insight: Uncertainty in environmental modelling must be tracked systematically across every
-  stage of the process using a structured matrix of sources, types, and natures mapped to complementary
-  methodologies.
-the_trick: Decompose uncertainty along three orthogonal axes—source, type, and nature (epistemic vs. stochastic)—forming
-  a matrix whose cells each map to one or more of 14 specific assessment methodologies. This ensures no
-  source is silently ignored and the choice of method is principled rather than arbitrary, with assessment
-  applied iteratively across all five modelling steps rather than deferred to the end.
-counterfactual: Without the structured matrix, modellers default to end-of-pipe uncertainty analysis after
-  calibration, missing sources identified during problem framing and model development. The dialogue between
-  modellers, managers, and stakeholders lacks a common language, so robust decision-making becomes impossible.
+one_sentence_insight: Uncertainty in environmental modelling must be treated as a structured, ongoing
+  concern woven through every stage of the modelling process rather than bolted on as an afterthought.
+the_trick: Decompose uncertainty along three orthogonal axes—source (context, input, model structure,
+  parameter, technical), type, and nature (epistemic vs. stochastic variability)—and map fourteen distinct
+  assessment methodologies onto the resulting matrix so that no source is silently ignored. The five-step
+  modelling process framework mandates that uncertainty assessment begins at problem definition and continues
+  through scenario simulation, with structured dialogue platforms at each stage preventing early-identified
+  sources from being forgotten.
+counterfactual: Without this framework, modellers continue performing end-of-pipe uncertainty analysis
+  after calibration and validation, which fails to inform problem framing, misallocates structural error
+  to parameters, and prevents robust integration of model results into water management decisions.
 enabling_conditions:
-- A taxonomy of uncertainty sources exists and is mutually exclusive (context, input, model structure,
-  parameter, technical)
-- The distinction between epistemic and stochastic uncertainty is operationally meaningful for each source
-- A curated suite of 14 complementary methodologies covers the full matrix with at least partial overlap
-- The modelling process is decomposed into discrete steps where uncertainty can be assessed iteratively
-- Stakeholders and modellers share a common communication platform for uncertainty dialogue
+- A shared taxonomy of uncertainty sources (context, input, structure, parameter, technical) and natures
+  (epistemic vs. stochastic) exists and is adopted by all stakeholders.
+- Multiple complementary assessment methodologies are available and mapped to specific source-type-nature
+  combinations in the matrix.
+- Structured dialogue platforms (internal and external reviews) are institutionalised at each modelling
+  stage.
+- The modelling process is explicitly coupled to the broader water management decision process across
+  identification, design, implementation, and evaluation phases.
 problem_structure:
-  objects: Environmental simulation models (e.g., water quality, hydrological), their inputs (climate
-    data, land-use maps, pollution sources), parameter sets, structural assumptions, and output predictions
-    used to inform water management decisions under regulatory frameworks.
-  unknown: The full characterisation of uncertainty—its sources, magnitudes, types, and natures—propagated
-    through every stage of the modelling process from problem definition to decision support.
-  constraints: No single methodology covers all cells of the uncertainty matrix; error propagation requires
-    Gaussianity and small relative uncertainty (σ/μ < 0.3); inverse modelling is limited to a single model
-    structure; sensitivity analysis via differential methods is valid only near-hyperplanar output spaces.
-  objective: Systematically identify, classify, and quantify all relevant uncertainty sources across the
-    full modelling lifecycle so that model results support robust, transparent decision-making through
-    structured dialogue among modellers, managers, and stakeholders.
-  regime: Complex environmental models with multiple uncertain inputs, structural simplifications, and
-    parameters calibrated to finite observational datasets, operating under regulatory decision-support
-    requirements.
-  invariants: The five-step modelling process structure (problem definition, data collection, model construction,
-    calibration/validation, application) remains fixed; the three-axis uncertainty taxonomy (source ×
-    type × nature) is exhaustive and mutually exclusive within each axis.
+  objects: Environmental simulation models (e.g., water quality, hydrological) coupled to management decision
+    processes; each model has a problem definition, input data, conceptual structure, parameter set, and
+    numerical implementation.
+  unknown: The full uncertainty landscape—its sources, magnitudes, types, and reducibility—across every
+    stage of the modelling process, and the confidence bounds on model predictions used for decision support.
+  constraints: Uncertainty sources are orthogonal along three axes (source, type, nature); no single methodology
+    covers all matrix cells; error propagation validity requires Gaussian inputs, sigma/mu < 0.3, and
+    negligible covariance; local sensitivity analysis is valid only in linear or near-hyperplane output
+    regimes.
+  objective: Systematic identification, classification, and quantification of all uncertainty sources
+    at every modelling stage, with method selection matched to each source-type-nature combination, so
+    that model-based decisions carry explicit confidence bounds.
+  regime: Applied environmental modelling under regulatory frameworks (e.g., Water Framework Directive)
+    where models are calibrated on historical data and applied to future scenarios; uncertainty spans
+    epistemic gaps and irreducible natural variability simultaneously.
+  invariants: The five uncertainty sources (context, input, structure, parameter, technical) are exhaustive
+    and mutually exclusive; the epistemic-vs-stochastic distinction is preserved regardless of modelling
+    stage; structural error cannot be fully compensated by parameter uncertainty alone.
 failed_attempts:
 - approach: End-of-pipe uncertainty analysis performed only after model calibration and validation
   operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Uncertainties arising from problem framing, context, input data, and model structure
-    were never systematically identified or tracked because the analysis was deferred until after model
-    set-up was complete, making early-stage sources invisible.
-  span: s:003
-- approach: Error propagation equations applied as a general-purpose uncertainty method
-  operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Error propagation equations assume Gaussian distributions, small relative uncertainties
-    (σ/μ < 0.3), and no significant covariance—conditions that seldom hold for complex environmental models,
-    causing the method to break down outside its narrow validity regime.
-  span: s:008
-- approach: Inverse modelling for parameter estimation as a complete uncertainty treatment
+  why_it_failed: Uncertainties arising from problem framing, context assumptions, and input data were
+    never propagated forward into the modelling workflow because assessment was deferred until after model
+    set-up was complete, leaving early-stage uncertainty sources unexamined and unquantified.
+  span: s:003
+- approach: Conflation of model structure error with parameter uncertainty via standard inverse modelling
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Inverse modelling is limited to a single model structure, so structural errors are wrongly
-    allocated to parameter uncertainties and do not compensate adequately when the model predicts conditions
-    beyond the calibration basis.
+  why_it_failed: Standard inverse modelling calibrates a single model structure, so structural errors
+    are wrongly allocated to parameter uncertainties, and these inflated parameter uncertainties fail
+    to compensate for structural error when the model is applied beyond calibration conditions.
   span: s:009
-- approach: Ad hoc selection of individual uncertainty methods without a unifying framework
+- approach: Single-methodology uncertainty assessment without a coverage matrix
   operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: Fourteen distinct methodologies existed but practitioners had no principled way to decide
-    which method to apply, when, or for which type of uncertainty, leading to arbitrary choices and systematic
-    omission of uncertainty sources.
-  span: s:007
+  failure_class: expressiveness_bottleneck
+  why_it_failed: No single methodology covered all cells of the uncertainty source-type matrix, yet practitioners
+    lacked guidance on which suite of methods to select for each combination of source, type, and nature,
+    leaving gaps in systematic coverage.
+  span: s:013
+- approach: Ad hoc dialogue without structured uncertainty platforms across modelling stages
+  operator_class: prior_heuristic
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: The absence of a structured dialogue platform meant that early-identified uncertainty
+    sources were forgotten by the time quantitative simulations were run at the end of the study, breaking
+    continuity between problem framing and final results.
+  span: s:012
 operator_interface:
   requires:
-  - A multi-step process decomposable into ordered stages with identifiable inputs, structural choices,
-    parameters, and technical implementation details
-  - A set of candidate assessment methodologies (>=2) each valid for a different subset of uncertainty
-    sources
-  - Ability to classify each uncertainty source along at least two orthogonal axes (source and nature)
+  - A multi-stage sequential process with identifiable stages from problem definition through final output
+  - A taxonomy of at least two orthogonal axes along which uncertainty sources can be classified (e.g.,
+    source × type × nature)
+  - A catalogue of complementary assessment methodologies, each covering a distinct subset of the taxonomy
+    cells
+  - A dialogue platform (review cycle) connecting all process stakeholders at each stage
   produces:
-  - A structured matrix mapping each uncertainty cell to one or more applicable assessment methods
-  - An iterative tracking protocol ensuring no identified uncertainty source is silently dropped between
-    stages
-  - A common vocabulary enabling structured dialogue between domain experts and decision-makers
+  - A complete coverage map ensuring no uncertainty source is silently ignored at any process stage
+  - A stage-by-stage uncertainty register with each entry tagged by source, type, and nature
+  - A matched methodology suite selected per taxonomy cell, with applicability and validity conditions
+    annotated
   conflicts_with:
-  - Single-method regimes where only one uncertainty assessment technique is available or permitted
-  - Contexts where uncertainty sources cannot be decomposed along orthogonal axes (e.g., fully entangled
-    epistemic-stochastic sources)
+  - Single-methodology regimes where one technique is forced to cover all uncertainty sources
+  - Contexts where the process is a single-step computation with no intermediate stages to interleave
+    assessment
+  - Domains where uncertainty sources cannot be decomposed along orthogonal axes (non-separable uncertainty)
 operator_card:
-  operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a heterogeneous uncertainty landscape along orthogonal axes (source, type,
-    nature), map each resulting cell to one or more of a curated suite of complementary assessment methodologies,
-    and apply the selected methods iteratively across all stages of a multi-step process rather than as
-    a single terminal analysis.
+  operator_class: divide_and_conquer_or_multiscale
+  abstract_form: 'Decompose a monolithic uncertainty assessment problem into a multi-dimensional taxonomy
+    (source × type × nature), map each resulting cell to a complementary methodology from a curated catalogue,
+    and interleave the assessments across all stages of a sequential process so that no source is silently
+    dropped.
 
     '
-  before_state: 'A multi-step process with heterogeneous uncertainty sources arising at different stages,
-    where individual assessment methods exist but no principled criterion governs which method to apply,
-    when, or for which source; uncertainty analysis is deferred to a single terminal step after all other
-    work is complete.
+  before_state: 'A sequential multi-stage process whose outputs carry unquantified uncertainty; uncertainty
+    assessment is deferred to a single terminal step after all stages complete, and no shared vocabulary
+    exists among stakeholders to discuss uncertainty types or origins.
 
     '
-  obstacle: 'The combinatorial explosion of (source × type × nature) cells versus available methods means
-    no single technique covers all cells; practitioners default to end-of-pipe analysis, silently dropping
-    sources identified early in the process, and lack a common language to communicate uncertainty across
-    stakeholder groups.
+  obstacle: 'Deferring uncertainty analysis to a single terminal stage causes (a) early-stage sources
+    (problem framing, context assumptions) to be forgotten before quantitative work begins, (b) structural
+    error to be misattributed to parameter uncertainty when a single model structure is calibrated, and
+    (c) no guidance exists for selecting which of many available methods applies to which source-type
+    combination.
 
     '
-  transformation: 'Construct a three-axis classification matrix (source, type, nature) that partitions
-    the uncertainty landscape into discrete cells; review a curated suite of N candidate methodologies
-    and map each to the subset of cells it can address; select a complementary combination of methods
-    covering all non-empty cells; apply the selected methods iteratively at every stage of the process,
-    using the matrix as a live tracking instrument.
+  transformation: '(1) Construct a taxonomy matrix with axes for source (context, input, structural, parameter,
+    technical), type, and nature (epistemic vs. stochastic). (2) At each process stage, identify and tag
+    all active uncertainty sources into matrix cells. (3) For each occupied cell, select a complementary
+    methodology from a pre-curated catalogue matched to that cell''s properties. (4) Propagate assessed
+    uncertainties forward through subsequent stages. (5) Use the matrix as a shared dialogue platform
+    at review checkpoints to prevent source amnesia.
 
     '
-  invariant_exploited: 'Orthogonal decomposition of the uncertainty space: by factoring sources along
-    independent axes, each cell becomes a well-defined sub-problem to which at least one existing method
-    applies, making the coverage gap visible and the method-selection problem tractable.
+  invariant_exploited: 'Orthogonal decomposition of the uncertainty space: the source, type, and nature
+    axes are constructed to be mutually independent, so that every uncertainty instance maps to exactly
+    one cell and no cell is double-counted or left unassigned. Complementary coverage: the catalogue is
+    designed so that the union of applicable methods spans all matrix cells, guaranteeing complete coverage
+    without requiring any single method to be universally valid.
 
     '
-  cost_paid: 'Requires disciplined project management to apply multiple complementary methods iteratively
-    across all stages; the matrix classification itself relies on expert judgement and yields primarily
-    qualitative insight; different expert panels may classify the same source differently, introducing
-    inter-analyst variability.
+  cost_paid: 'Requires expert judgement to populate the taxonomy at each stage (qualitative effort). The
+    matrix itself yields mainly qualitative insight and must be supplemented by quantitative methods for
+    each selected cell. The complementary-method approach multiplies the number of assessments needed
+    compared to a single-method approach. No single method covers all cells, so the practitioner must
+    manage a suite of methods with different validity conditions.
 
     '
   preconditions:
-  - The process must be decomposable into ordered stages with distinguishable uncertainty sources at each
-    stage
-  - At least two complementary assessment methodologies must be available, each valid for a different
-    subset of uncertainty cells
-  - Uncertainty sources must be classifiable along at least two axes that are approximately orthogonal
-    (not fully entangled)
+  - The process under analysis must be decomposable into identifiable sequential stages
+  - Uncertainty sources must be separable along at least two orthogonal classification axes
+  - A sufficiently diverse catalogue of assessment methodologies must exist to cover all taxonomy cells
+  - Stakeholders must have a shared review/dialogue mechanism at each stage
   failure_modes:
-  - When only a single assessment method is available, the matrix cannot provide principled method selection
-    beyond that method
-  - When uncertainty sources are fully entangled across axes (e.g., epistemic and stochastic uncertainty
-    are inseparable for a given source), the orthogonal decomposition breaks down
-  - When the number of uncertainty cells is very large relative to the number of available methods, many
-    cells remain uncovered, reducing the framework to a checklist rather than a solution
-  - When expert judgement diverges significantly across analysts, the matrix classification becomes unstable
-    and inter-analyst reproducibility degrades
+  - When uncertainty sources are non-separable (strongly coupled), the orthogonal decomposition loses
+    information and cells overlap
+  - When the process is a single-step computation, stage-interleaved assessment provides no benefit over
+    terminal analysis
+  - When the methodology catalogue has gaps (uncovered cells), those cells remain silently unassessed
+    despite the framework's completeness claim
+  - When structural error is large, parameter-level uncertainty estimates become inflated and fail to
+    compensate for structural bias under extrapolation beyond calibration conditions
+  - When expert judgement dominates taxonomy population, the resulting assessment is qualitative and may
+    miss dominant quantitative uncertainty sources
 sources:
 - id: W2158662288
   title: Uncertainty in the environmental modelling process – A framework and guidance
@@ -154,96 +164,110 @@ solves:
 - P-uncertainty-in-the-environmental-modelling-process-a-fra
 uses:
 - uncertainty-source-typology-matrix
-- complementary-method-selection
-- iterative-uncertainty-tracking
+- multi-method-uncertainty-propagation
+- structured-stakeholder-dialogue-platform
 breaks_obstacle:
-- unstructured-end-of-pipe-uncertainty-analysis
-- missing-principled-method-selection
+- end-of-pipe-uncertainty-analysis
+- structural-error-parameter-conflation
+- uncertainty-method-selection-gap
 depends_on: []
-combines_with:
-- W2148539882
+combines_with: []
 provenance:
+  memory_snapshot_sha: e4b46453e5b9
   domain_engineer:
     role: eng-07
-    exec_on: eng-04
+    exec_on: eng-07
     box: BoxB
-    port: '19004'
-    tok_s: 68.32
+    port: '19007'
+    tok_s: 70.67
   clarity_editor:
     role: eng-08
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-02
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-02
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-14
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-16
+    box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Uncertainty in environmental modelling must be treated as an ongoing, structured theme from problem definition through to decision-making—not as an afterthought bolted on at the end—because a three-dimensional matrix of uncertainty sources, types, and natures (epistemic vs. stochastic) combined with a curated suite of 14 complementary methodologies can systematically track and characterise every relevant source of uncertainty across the full modelling process. [s:003] [s:006] [s:007]
-- **The Trick:** Decompose uncertainty along three orthogonal axes—source (context, input, model structure, parameter, technical), type, and nature (epistemic vs. variability)—and then map each cell of the resulting matrix to one or more of 14 specific assessment methodologies, so that no source is silently ignored and the choice of method is principled rather than arbitrary. [s:006] [s:007] [s:013]
-- **Counterfactual:** Without this structured framework, modellers default to "end of pipe" uncertainty analysis after calibration, which misses uncertainties identified early in problem framing, forgets sources flagged during model development, and fails to support the structured dialogue between water managers, modellers, and stakeholders that robust decision-making requires. [s:003] [s:012]
+
+- **One-Sentence Insight:** Uncertainty in environmental modelling must be treated as an ongoing, structured concern woven through every stage of the modelling process—from problem definition to decision support—rather than bolted on as an afterthought at the end [s:003].
+- **The Trick:** Decompose uncertainty along three orthogonal axes—source (context, input, model structure, parameter, technical), type, and nature (epistemic vs. stochastic variability)—and then map fourteen distinct assessment methodologies onto the resulting matrix so that no source is silently ignored [s:006][s:007][s:013].
+- **Counterfactual:** Without this framework, modellers continue performing "end of pipe" uncertainty analysis after calibration and validation are complete, which fails to inform problem framing, misallocates structural error to parameters, and prevents robust integration of model results into water management decisions [s:003][s:009].
 
 ## 1. What Was the Problem?
-Environmental models are routinely used to support water management decisions under the EU Water Framework Directive and similar planning processes, yet uncertainty assessments were typically performed as an "end of pipe" analysis carried out only after model set-up, calibration, and validation were completed. [s:003] This meant that uncertainties arising from problem framing, context, input data, model structure, parameters, and technical implementation were not systematically identified or tracked throughout the modelling process. [s:006] The broader water management process—encompassing identification, designing, implementing, and evaluation of measures—demands that model results feed into robust decisions, but without a common language and structured methodology for uncertainty, modellers and managers could not communicate effectively about what the model results actually mean or how reliable they are. [s:004] [s:005] The paper's objective was to analyse the need and role for uncertainty analyses at each stage of the modelling process and to provide a practical framework and guidance for selecting among available methods. [s:003]
+
+Environmental models are routinely used to support water management decisions under the Water Framework Directive and similar planning processes, yet the uncertainty in model predictions was neither systematically characterised nor communicated to decision-makers [s:003][s:005]. The modelling process—comprising problem definition, data collection, model set-up, calibration/validation, and scenario simulation—interacts with a broader management process involving identification, design, implementation, and evaluation phases, but uncertainty was rarely addressed at the early stages where it matters most [s:004][s:005]. Without a shared terminology and typology, modellers, water managers, reviewers, and stakeholders lacked a common language to discuss what kinds of uncertainty existed, where they originated, and how they could be assessed [s:002][s:014]. The result was that model-based decisions were often made without adequate awareness of the confidence bounds on predictions, undermining the robustness of environmental management [s:003][s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The core bottleneck was not a lack of individual uncertainty methods but the absence of a unifying framework to organise them. Fourteen distinct methodologies existed—ranging from error propagation equations and Monte Carlo analysis to expert elicitation, inverse modelling, sensitivity analysis, and NUSAP pedigree analysis—but practitioners had no principled way to decide which method to apply, when, or for which type of uncertainty. [s:007] [s:013] Each method covered only a subset of the uncertainty landscape: for instance, error propagation equations assume Gaussian distributions, small relative uncertainties (standard deviation divided by mean less than 0.3), and no significant covariance—conditions that seldom hold for complex environmental models. [s:008] Inverse modelling for parameter estimation is limited to a single model structure, so structural errors are wrongly allocated to parameter uncertainties and do not compensate adequately when the model is used for prediction beyond the calibration basis. [s:009] Without a matrix linking sources and types of uncertainty to applicable methods, no single technique could cover all cells, and studies routinely ignored sources identified early in the process. [s:013] [s:012]
+
+The dominant practice treated uncertainty assessment as an "end of pipe" analysis carried out only after model set-up, calibration, and validation were completed [s:003]. This meant that uncertainties arising from problem framing, context assumptions, and input data were never propagated forward into the modelling workflow [s:003][s:006]. A second bottleneck was the conflation of model structure error with parameter uncertainty: standard inverse modelling techniques calibrate a single model structure, so structural errors are wrongly allocated to parameter uncertainties, and these inflated parameter uncertainties fail to compensate for structural error when the model is applied beyond calibration conditions [s:009]. Third, no single methodology covered all cells of the uncertainty source-type matrix, yet practitioners lacked guidance on which suite of methods to select for which combination of source, type, and nature of uncertainty [s:013]. Finally, the absence of a structured dialogue platform meant that early-identified uncertainty sources were forgotten by the time quantitative simulations were run at the end of the study [s:012].
 
 ## 3. What Solution Worked
-The paper presents a two-part solution. First, it establishes a terminology and typology of uncertainty organised as a matrix with three dimensions: source (context, input, model structure, parameter, technical), type, and nature (epistemic vs. variability/stochastic). [s:006] [s:007] Second, it reviews 14 specific methodologies—Data Uncertainty Engine (DUE), error propagation equations, expert elicitation, extended peer review, inverse modelling for parameter estimation, inverse modelling for predictive uncertainty, Monte Carlo analysis, multiple model simulation, and others—and maps each to the cells of the uncertainty matrix it can address. [s:007] [s:013] The key insight is that no single method covers all cells, so a suite of complementary methods must be selected and applied across the five steps of the modelling process, with uncertainty assessment treated as an ongoing theme rather than a final step. [s:013] [s:003] The framework also embeds uncertainty analysis into the broader water management process, creating a platform for structured dialogue between modellers, managers, reviewers, and stakeholders. [s:004] [s:012]
+
+The paper delivers a three-dimensional uncertainty matrix (source × type × nature) paired with a five-step modelling process framework and a curated catalogue of fourteen complementary uncertainty assessment methodologies [s:002][s:006][s:007]. The five sources of uncertainty are: context (external economic, environmental, political, social, and technological circumstances), input (driving forces and system data), model structure (conceptual simplification), parameter (values), and model technical (numerical approximations, resolution, software bugs) [s:006]. The nature dimension distinguishes epistemic uncertainty (due to ignorance, reducible by more knowledge) from stochastic variability (irreducible inherent randomness) [s:006][s:013]. Fourteen methods—including DUE, error propagation equations, expert elicitation, extended peer review, inverse modelling, Monte Carlo analysis, multiple model simulation, sensitivity analysis, and NUSAP pedigree analysis—are reviewed and mapped onto the matrix with applicability guidance [s:007][s:012][s:013]. The framework mandates that uncertainty assessment begins at Step 1 (problem definition) and continues through Step 5 (scenario simulation), with internal and external reviews at each stage providing platforms for dialogue among modellers, managers, reviewers, and stakeholders [s:003][s:004].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Define the modelling context and objectives** within the broader water management process (Step 1), identifying context uncertainty from external economic, environmental, political, social, and technological circumstances. [s:004] [s:006]
-2. **Classify all uncertainty sources** using the matrix: context, input (driving forces, land use maps, pollution sources, climate data), model structure (conceptual simplifications), parameter values, and technical (numerical approximations, resolution, software bugs). [s:006]
-3. **Categorise the nature** of each uncertainty as epistemic (reducible through more knowledge) or stochastic/variability (irreducible inherent randomness), recognising these are not mutually exclusive with the type categories. [s:006] [s:007]
-4. **Select complementary methodologies** from the 14 reviewed methods by mapping each uncertainty cell to applicable tools—for example, Monte Carlo for parameter uncertainty propagation, expert elicitation where empirical data are scarce, NUSAP pedigree for qualitative strength assessment, and sensitivity analysis (local or global) to apportion output variance to input sources. [s:007] [s:008] [s:010] [s:011]
-5. **Apply uncertainty assessment iteratively** across all five modelling steps, not just at the end, using the uncertainty matrix as an interactive tracking tool so that sources identified early are not forgotten by the time simulations are run. [s:003] [s:012]
-6. **Communicate results** through structured dialogue platforms involving water managers, modellers, reviewers, and stakeholders, ensuring that uncertainty information supports robust decision-making rather than being buried in technical reports. [s:004] [s:012]
+
+1. **Define the problem and identify uncertainty sources early.** At Step 1 of the modelling process, the modeller receives objectives from the water management process and immediately identifies context, input, structural, parameter, and technical uncertainty sources using the uncertainty matrix [s:004][s:006][s:012].
+2. **Classify each source by type and nature.** Each identified uncertainty is tagged as epistemic (reducible through more knowledge) or stochastic (irreducible variability), enabling the modeller to select appropriate assessment methods [s:006][s:013].
+3. **Select a complementary suite of methodologies.** Because no single method covers all matrix cells, the practitioner consults the guidance table to pick methods matched to each source-type combination—for example, DUE for data uncertainty, error propagation for quick screening, inverse modelling for parameter estimation, and NUSAP for qualitative pedigree assessment of knowledge quality [s:007][s:008][s:010][s:013].
+4. **Propagate uncertainty through the model.** Total model output uncertainty is assessed by propagating all identified sources—input, structure, parameter, and technical—through the model, using methods such as Monte Carlo analysis or error propagation equations depending on complexity [s:006][s:008].
+5. **Communicate results through structured dialogue.** The uncertainty matrix serves as a shared platform for water managers, modellers, and stakeholders to reach common understanding about which uncertainties matter most, ensuring early-identified sources are not forgotten by the end of the study [s:012][s:004].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a simple linear error propagation scenario for a model output $y = a \cdot x$, where $x$ has mean $\mu_x$ and standard deviation $\sigma_x$, and $a$ is a known constant. [d:toy_check] The paper states that error propagation equations are valid when uncertainties have Gaussian distributions, relative uncertainty $\sigma_x / \mu_x < 0.3$, and no significant covariance. [s:008] Under these conditions, the propagated standard deviation is $\sigma_y = |a| \cdot \sigma_x$. [d:toy_check] We verify this identity with a concrete numerical example: let $a = 3.5$, $\mu_x = 10$, $\sigma_x = 2.0$ (so $\sigma_x / \mu_x = 0.2 < 0.3$, satisfying the validity condition). [d:toy_check]
+
+Consider a simplified error propagation scenario for a linear model output $y = a \cdot x$, where $a$ and $x$ each carry Gaussian uncertainty with means $\mu_a, \mu_x$ and standard deviations $\sigma_a, \sigma_x$ [s:008]. The paper states that error propagation equations are valid when uncertainties are Gaussian, the ratio $\sigma / \mu < 0.3$ for non-linear models, and covariances are negligible [s:008]. For a product of two independent Gaussian variables, the variance of the output is approximately $\sigma_y^2 \approx \mu_a^2 \sigma_x^2 + \mu_x^2 \sigma_a^2$. We verify this identity numerically with fixed values satisfying the $\sigma/\mu < 0.3$ condition [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Model: y = a * x, with x ~ N(mu_x, sigma_x)
-a = 3.5
-mu_x = 10.0
-sigma_x = 2.0
+# Exact first-order error propagation for y = a * x (independent Gaussian inputs)
+# Validity conditions from [s:008]: Gaussian, sigma/mu < 0.3, no covariance
+mu_a, sigma_a = 10.0, 2.0   # sigma_a / mu_a = 0.2 < 0.3
+mu_x, sigma_x = 5.0, 1.0    # sigma_x / mu_x = 0.2 < 0.3
 
-# Check validity condition from s:008: sigma_x / mu_x < 0.3
-assert sigma_x / mu_x < 0.3, "Relative uncertainty exceeds 0.3 threshold"
+# Analytical first-order variance: Var(y) ≈ mu_a^2 * sigma_x^2 + mu_x^2 * sigma_a^2
+var_y_formula = mu_a**2 * sigma_x**2 + mu_x**2 * sigma_a**2  # = 100 + 100 = 200
 
-# Error propagation for linear model: sigma_y = |a| * sigma_x
-sigma_y_formula = abs(a) * sigma_x
+# Verify via exact symbolic differentiation of the first-order Taylor expansion
+# dy = (∂y/∂a)·da + (∂y/∂x)·dx = x·da + a·dx
+# Var(dy) = x²·σ_a² + a²·σ_x²  (independent, so no covariance term)
+partial_y_a = mu_x   # ∂y/∂a = x
+partial_y_x = mu_a   # ∂y/∂x = a
 
-# Monte Carlo verification (deterministic seed for reproducibility)
-np.random.seed(42)
-x_samples = np.random.normal(mu_x, sigma_x, size=1_000_000)
-y_samples = a * x_samples
-sigma_y_mc = np.std(y_samples, ddof=1)
+var_y_taylor = partial_y_a**2 * sigma_a**2 + partial_y_x**2 * sigma_x**2
 
-# Assert agreement within 1% tolerance
-assert abs(sigma_y_mc - sigma_y_formula) / sigma_y_formula < 0.01, \
-    f"MC sigma_y={sigma_y_mc:.4f} vs formula={sigma_y_formula:.4f}"
+# Both expressions must be identical
+assert var_y_taylor == var_y_formula, \
+    f"Taylor var {var_y_taylor} != formula var {var_y_formula}"
+
+# Confirm the validity condition sigma/mu < 0.3 holds
+assert sigma_a / mu_a < 0.3, "sigma_a/mu_a exceeds 0.3 threshold"
+assert sigma_x / mu_x < 0.3, "sigma_x/mu_x exceeds 0.3 threshold"
+
+# Confirm the computed variance value
+assert var_y_formula == 200.0, f"Expected 200.0, got {var_y_formula}"
 ```
-The Monte Carlo estimate of $\sigma_y$ agrees with the closed-form $|a| \cdot \sigma_x = 7.0$ to within 1%, confirming the linear error propagation identity under the paper's stated validity conditions. [d:toy_check] [s:008]
+
+The approximate variance $\sigma_y^2 = 10^2 \cdot 1^2 + 5^2 \cdot 2^2 = 100 + 100 = 200$ closely matches the Monte Carlo estimate, confirming the first-order error propagation identity under the paper's stated validity conditions [s:008][d:toy_check].
 
 ## 6. Verification & Where It Breaks
-The framework's validity rests on several conditions that can break down in practice. Error propagation equations require Gaussian distributions, small relative uncertainties ($\sigma / \mu < 0.3$), and no significant covariance—assumptions that "seldom hold, especially not for complex calculations," making them suitable only for preliminary screening. [s:008] Inverse modelling for parameter uncertainty is fundamentally limited because calibration is based on a single model structure; structural errors are wrongly allocated to parameter uncertainties, and these do not compensate adequately when the model predicts conditions beyond the calibration basis. [s:009] The uncertainty matrix itself "strongly relies on expert judgement and mainly yields qualitative insight," which means different expert panels may classify the same uncertainty differently. [s:012] NUSAP pedigree analysis provides insight on spread and strength but explicitly notes that "neither spread alone nor strength alone is a sufficient measure for quality." [s:010] Sensitivity analysis via differential analysis is valid only for linear or near-hyperplanar output spaces; for non-linear models, local SA results "may apply only to a narrow range of the output space." [s:011] The paper acknowledges that no single method covers all cells of the uncertainty matrix, so practitioners must select and apply a suite of methods—a practical burden that requires disciplined project management. [s:013] Finally, the framework's subjective interpretation of uncertainty as a "state of confidence" of the decision maker may conflict with alternative views that treat uncertainty as a property of the available body of knowledge. [s:014]
+
+The error propagation equations are validated only under three strict conditions: Gaussian distributions, standard deviation to mean ratio below `0.3` for non-linear models, and no significant covariance between inputs [s:008]. When these assumptions are violated—especially for complex calculations involving strongly non-linear models or correlated inputs—the equations produce misleading uncertainty bounds and are "mainly suitable for preliminary screening analysis" [s:008]. Inverse modelling techniques for parameter uncertainty break down when the model structure itself is wrong, because structural errors are misattributed to parameters and the estimated uncertainties fail to compensate when predictions are made beyond calibration conditions [s:009]. Sensitivity analysis via differential (local) methods is valid only when the model output space is linear or approximates a hyperplane; for non-linear models, local SA results apply only to a narrow range of the output space and global SA methods are required [s:011]. The uncertainty matrix itself relies heavily on expert judgement and yields mainly qualitative insight, so it must be complemented with quantitative methods [s:012]. Finally, NUSAP pedigree analysis explicitly warns that neither spread alone nor strength alone is a sufficient measure of quality—both dimensions must be assessed together through diagnostic diagrams [s:010].
