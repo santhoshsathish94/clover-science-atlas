@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3049919",
+  "md_path": "streams/biology-genetics/solved/2010-long-non-coding-rna-hotair-reprograms-chromatin-state-to-promote-can-pmc-3049919.md",
+  "md_sha256": "acdda4df62a3f485170e9f318e1abb4c4dcb89da2ee4608fbdcbf80ff00ed438",
+  "source_sha256": "1e23bffcb155901fa860a55e416b9435fc836111426995b34160a97727e44503",
+  "canonical_title": "Long non-coding RNA HOTAIR reprograms chromatin state to promote cancer metastasis",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:26:13.699834+00:00"
+}
