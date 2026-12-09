@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4078027",
+  "md_path": "streams/neuroscience/solved/2013-structure-of-the-trpv1-ion-channel-determined-by-electron-cryo-micro-pmc-4078027.md",
+  "md_sha256": "a3875ce46b710e099cb386c397126dc70ab94c68e81d5106d02388417af335d3",
+  "source_sha256": "0126dcfb91df5423d042a98a2adc70918935669dac780819b719721312449582",
+  "canonical_title": "Structure of the TRPV1 ion channel determined by electron cryo-microscopy",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:45:56.454415+00:00"
+}
