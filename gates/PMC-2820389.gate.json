@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2820389",
   "md_path": "streams/medicine/solved/2008-an-integrated-genomic-analysis-of-human-glioblastoma-multiforme-pmc-2820389.md",
-  "md_sha256": "c0d6ad7454d32a2dca68b82c8808416958f03b42fd721e54521db18afaa0b5de",
+  "md_sha256": "5cbcf33aa55e68e2a919527b7156d238e3dd56830688eb8b9bc0d1c2fb8f3111",
   "source_sha256": "3c34d4faad410721014c87f5a99126ba52dfc83c0f5d5175ddc02c332d3b2ac4",
   "canonical_title": "An Integrated Genomic Analysis of Human Glioblastoma Multiforme",
   "canonical_year": 2008,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:59:11.199319+00:00"
+  "verified_at": "2026-12-09T05:36:49.787561+00:00"
 }
