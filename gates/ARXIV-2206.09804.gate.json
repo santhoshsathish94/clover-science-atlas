@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2206.09804",
+  "md_path": "streams/mathematics/solved/2022-the-cap-set-problem-up-to-dimension-7-arxiv-2206.09804.md",
+  "md_sha256": "166fb3ecab0ef4150bf05fe23803adf09526bee01b4e5630b81bb2b83755b236",
+  "source_sha256": "0b1ea49b3593a6421afb3903b85eaf0d40b173b09b0949c3a71ae66675387868",
+  "canonical_title": "The cap set problem: Up to dimension 7",
+  "canonical_year": 2022,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:46:24.632324+00:00"
+}
