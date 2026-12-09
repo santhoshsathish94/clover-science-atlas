@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4194460",
+  "md_path": "streams/mathematics/solved/2014-using-observation-level-random-effects-to-model-overdispersion-in-co-pmc-4194460.md",
+  "md_sha256": "87232875575cc9d48143214a95ee3d0b2b097ed83e3c71427f086cd2d83ef9d0",
+  "source_sha256": "281034ff70b4147e26d31d1e61cd71b92b5654385869d3b673dd1640ccf46d00",
+  "canonical_title": "Using observation-level random effects to model overdispersion in count data in ecology and evolution",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:14:57.716004+00:00"
+}
