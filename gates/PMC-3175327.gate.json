@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3175327",
+  "md_path": "streams/biology-genetics/solved/2011-lincrnas-act-in-the-circuitry-controlling-pluripotency-and-different-pmc-3175327.md",
+  "md_sha256": "2811b6db0884a83163b4369a5d7138f65d92e2936da83156a628e003384997fa",
+  "source_sha256": "5c5b9b7d9952d6a2fd1401755aa3962c27c5ebf6162e5e4fc92ea21c004f4ec0",
+  "canonical_title": "lincRNAs act in the circuitry controlling pluripotency and differentiation",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:56:37.408891+00:00"
+}
