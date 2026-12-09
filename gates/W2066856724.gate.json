@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2066856724",
+  "md_path": "streams/mathematics/solved/2014-on-the-rate-of-convergence-in-wasserstein-distance-of-the-empirical-w2066856724.md",
+  "md_sha256": "bca2037148be079b8bfbfb3846d3f9d272ad6a7da0c64d23ab7628206a8c5bce",
+  "source_sha256": "3ae0fe3a48d1a7e3e715e5aaa1e4a6d5ec2683d9085b5c4309f288659df77108",
+  "canonical_title": "On the rate of convergence in Wasserstein distance of the empirical measure",
+  "canonical_year": 2014,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:13:13.080698+00:00"
+}
