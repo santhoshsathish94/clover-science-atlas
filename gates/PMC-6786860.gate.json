@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6786860",
+  "md_path": "streams/neuroscience/solved/2019-brian-2-an-intuitive-and-efficient-neural-simulator-pmc-6786860.md",
+  "md_sha256": "fba48bd455cd0dd668cb53793ef82bae4bc90919718d2b25cc6018574805bd85",
+  "source_sha256": "f793f67c5878bb45838b9a9fb3b8bb18806d6149243c1b97533723016b62dfa6",
+  "canonical_title": "Brian 2, an intuitive and efficient neural simulator",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:23:00.020562+00:00"
+}
