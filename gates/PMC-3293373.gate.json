@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3293373",
+  "md_path": "streams/neuroscience/solved/2012-cross-frequency-phase-phase-coupling-between-theta-and-gamma-oscilla-pmc-3293373.md",
+  "md_sha256": "20f8d10f8a73a7e3a6b1a18af0e0465112dd6b716ed4a0032ad63b25910f6a65",
+  "source_sha256": "47b1bdcd69a6b7c3ef9464313f1a3ea436ad890990422be60aa3722bcaa2a0ed",
+  "canonical_title": "Cross-Frequency Phase\u2013Phase Coupling between Theta and Gamma Oscillations in the Hippocampus",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:33:29.060111+00:00"
+}
