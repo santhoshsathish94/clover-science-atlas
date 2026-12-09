@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1101.2755",
+  "md_path": "streams/physics/solved/2011-reactor-antineutrino-anomaly-arxiv-1101.2755.md",
+  "md_sha256": "aff5eb3a8a344efa2d7118e56c7561d881e29e2550255111841aa1fd2c06a4c8",
+  "source_sha256": "8e2bab99dd01648868bf9d99a18d241ec2ba3604cd0caebb9c53371739ff6f4f",
+  "canonical_title": "Reactor antineutrino anomaly",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:54:53.136423+00:00"
+}
