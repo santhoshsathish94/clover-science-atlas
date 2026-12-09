@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1991009982",
+  "md_path": "streams/economics/solved/1997-returns-to-scale-in-u-s-production-estimates-and-implications-w1991009982.md",
+  "md_sha256": "8f9635818e4dca18a47d01b50470f18da5f09bfccdc8688e28c6f9f7badd1ceb",
+  "source_sha256": "c4df1d45f5f861b2364dd56b30bda30eb6c3d3794d56097c43d2012a450178d5",
+  "canonical_title": "Returns to Scale in U.S. Production: Estimates and Implications",
+  "canonical_year": 1997,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:12:58.092570+00:00"
+}
