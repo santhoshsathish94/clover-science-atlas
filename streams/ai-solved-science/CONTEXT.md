@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:50 UTC] `W4321455981` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:50 UTC] `PMC-5820737` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:51 UTC] `W3030364939` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a continual learning survey" (s:001). Its stated contributions are (1) a taxonomy and extensive o
 - [2026-12-09 02:51 UTC] `PMC-9558020` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper maps and thematically analyses existing international organizational policies (UNESCO, OECD, EU, etc.) to identify consensus ethic
@@ -19,3 +18,4 @@ It reviews and synthesises existing DRL methods (DQN, TR
 - [2026-12-09 02:53 UTC] `ARXIV-2401.03428` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("This paper surveys current research to provide an in-depth overview of LLM-based intelligent agents", s:0
 - [2026-12-09 02:54 UTC] `PMC-10382961` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper systematically documents a bias in GPT detectors against non-native English writers through empirical evaluation (TOEFL essays vs.
 - [2026-12-09 02:54 UTC] `PMC-10869356` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:55 UTC] `ARXIV-2004.03705` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review/survey of 150+ existing deep learning models for text classification. It does not introduce a
