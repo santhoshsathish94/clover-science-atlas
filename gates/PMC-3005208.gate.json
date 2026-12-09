@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3005208",
+  "md_path": "streams/chemistry/solved/2010-the-palladium-catalyzed-trifluoromethylation-of-aryl-chlorides-pmc-3005208.md",
+  "md_sha256": "c7a39e3112d85b97a36e497e8b880bd5298dcf0c2a07d19f0c5269e8a41d0de8",
+  "source_sha256": "d25c0a28405855c92bc3f3568959d79d2db1852b2d4ff27506b927900aec52f5",
+  "canonical_title": "The Palladium-Catalyzed Trifluoromethylation of Aryl Chlorides",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:54:26.701632+00:00"
+}
