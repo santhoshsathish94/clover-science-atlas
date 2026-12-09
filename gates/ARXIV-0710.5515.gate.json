@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0710.5515",
+  "md_path": "streams/physics/solved/2008-magnetic-monopoles-in-spin-ice-arxiv-0710.5515.md",
+  "md_sha256": "4a79de3d3e1cbe55ae02eb72366a464f242dfc259f4a9bf142226f7923e22d71",
+  "source_sha256": "cd749cf453004a8b9f8b59b224b54eb12c823d8cc1b031322dc639341bbb054e",
+  "canonical_title": "Magnetic monopoles in spin ice",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:18:43.367713+00:00"
+}
