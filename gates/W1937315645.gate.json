@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1937315645",
   "md_path": "streams/economics/solved/2011-broadband-infrastructure-and-economic-growth-w1937315645.md",
-  "md_sha256": "f26a89c1aaaf6c02a955002cbcea94c0e2835d2a6d6425252644e953bed2e2c4",
+  "md_sha256": "8d7db5f837a990af3639594a997e33ea5b167f78501290d7340623ec23ce2c79",
   "source_sha256": "b5351197edf02b787fe8905c02896c593368ac06308c270639a03dc7675b29c6",
   "canonical_title": "Broadband Infrastructure and Economic Growth",
   "canonical_year": 2011,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:36:47.304358+00:00"
+  "verified_at": "2026-12-09T05:45:47.158187+00:00"
 }
