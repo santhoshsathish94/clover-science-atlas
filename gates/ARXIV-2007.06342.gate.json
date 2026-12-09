@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2007.06342",
+  "md_path": "streams/materials/solved/2020-nanoscale-confined-terahertz-polaritons-in-a-van-der-waals-crystal-arxiv-2007.06342.md",
+  "md_sha256": "ad9ac081d632be3fc9701e879da9b15a867ca3159e094ecb97c070c325d6d42f",
+  "source_sha256": "5b326e92763900c47ff3f87d66e54bfe7a931133205d93b6a661e5bb2d2ed65b",
+  "canonical_title": "Nanoscale-confined Terahertz Polaritons in a van der Waals Crystal",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:00:52.032986+00:00"
+}
