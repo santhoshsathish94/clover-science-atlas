@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6710621",
+  "md_path": "streams/mathematics/solved/2018-sample-size-for-binary-logistic-prediction-models-beyond-events-per-pmc-6710621.md",
+  "md_sha256": "b832e6ce9a05fb48602749a886391d71b62c3da9b28d60f1c8a963eb3e1582bf",
+  "source_sha256": "d24bcc25b4ea7422738e434590ee699f4058f1753be000ae913234f5576897f4",
+  "canonical_title": "Sample size for binary logistic prediction models: Beyond events per variable criteria",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:27:49.164912+00:00"
+}
