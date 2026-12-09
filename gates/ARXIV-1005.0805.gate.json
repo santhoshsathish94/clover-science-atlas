@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1005.0805",
+  "md_path": "streams/materials/solved/2010-best-practice-methods-for-determining-an-electrode-material-s-perfor-arxiv-1005.0805.md",
+  "md_sha256": "4ec9e43cf2a88077f8edf4f590ba44b44489bff588ff78daa587aa5378ef6ba3",
+  "source_sha256": "3b0a59e542cae570e564c15635c8335310bd5abd18d281078d75c2d9c7cf516c",
+  "canonical_title": "Best practice methods for determining an electrode material's performance for ultracapacitors",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:50:29.703025+00:00"
+}
