@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2308.09480",
+  "md_path": "streams/economics/solved/2026-the-inflation-attention-threshold-and-inflation-surges-arxiv-2308.09480.md",
+  "md_sha256": "3b13137e71671807423087cb594dac02ba7e9c3465f17173833220e6bd2f7633",
+  "source_sha256": "c1e0d19204a8dc19bd53e831b92b45c4e07bbfd60ea166530f21fa45f2e63158",
+  "canonical_title": "The Inflation Attention Threshold and Inflation Surges",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:38:53.551209+00:00"
+}
