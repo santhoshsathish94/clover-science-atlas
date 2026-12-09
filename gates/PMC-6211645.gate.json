@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6211645",
+  "md_path": "streams/biology-genetics/solved/2018-maftools-efficient-and-comprehensive-analysis-of-somatic-variants-in-pmc-6211645.md",
+  "md_sha256": "d1b68b8731c44a9ca3d7c4214cb4aebae87f11feb876601abf376c13b2d46133",
+  "source_sha256": "f9a3f954184273fed26cb18aeec2121c7cd2bdaa3d8d870a56cf9f35ce7ac2fa",
+  "canonical_title": "Maftools: efficient and comprehensive analysis of somatic variants in cancer",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:37:37.445305+00:00"
+}
