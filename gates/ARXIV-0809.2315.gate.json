@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0809.2315",
+  "md_path": "streams/computer-science/solved/2008-on-the-construction-of-skew-quasi-cyclic-codes-arxiv-0809.2315.md",
+  "md_sha256": "ae4cd1525495467658e8846e317bfacd80a29487fc2722c8569fd641995fbd30",
+  "source_sha256": "136298b64b90c92b9e52fefe57cf1f35223aba3bdf475ef731bc102a3a2ec636",
+  "canonical_title": "On the Construction of Skew Quasi-Cyclic Codes",
+  "canonical_year": 2008,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:00:52.030340+00:00"
+}
