@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1973025658",
+  "md_path": "streams/physics/solved/2008-numerical-renormalization-group-method-for-quantum-impurity-systems-w1973025658.md",
+  "md_sha256": "fe7f9190678ea24b5b6404509d96cd475a10e66e3a71781ae0065473f6b0cb8a",
+  "source_sha256": "419a5c3ac8cc9e8e0d10049ed52d91933d7c7550b6a959acda1f284bc712f7a2",
+  "canonical_title": "Numerical renormalization group method for quantum impurity systems",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 9,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:21:44.775378+00:00"
+}
