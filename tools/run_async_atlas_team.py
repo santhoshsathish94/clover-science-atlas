@@ -533,7 +533,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         source_kind = "arxiv_html"
 
     # Concurrent stratified 50/50 randomized A/B experiment (`treatment_shm` vs `control_no_mem`)!
-    b_key = f"v3_conf200:{stream}:{source_kind}"
+    b_key = f"v4_surg90:{stream}:{source_kind}"
     with PG.rw_conn() as _ab_conn:
         _seq_i = _ab_conn.cursor().execute("""
             INSERT INTO ab_stratum_counters (stratum_key, next_idx) VALUES (%s, 1)
@@ -541,12 +541,12 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
             RETURNING next_idx - 1
         """, (b_key,)).fetchone()[0]
         _ab_conn.commit()
-    _blk_id = int(_seq_i) // 4
+    _blk_id = int(_seq_i) // 10
     import random as _rnd
-    _r = _rnd.Random(int.from_bytes(hashlib.sha256(f"perm4:{b_key}:{_blk_id}".encode("utf-8")).digest()[:8], "big"))
-    _blk = ["treatment_shm", "treatment_shm", "control_no_mem", "control_no_mem"]
+    _r = _rnd.Random(int.from_bytes(hashlib.sha256(f"perm10:{b_key}:{_blk_id}".encode("utf-8")).digest()[:8], "big"))
+    _blk = ["treatment_shm"] * 9 + ["control_no_mem"]
     _r.shuffle(_blk)
-    ab_arm = _blk[int(_seq_i) % 4]
+    ab_arm = _blk[int(_seq_i) % 10]
     if ab_arm == "treatment_shm":
         mem_pack = MEM.build_shared_engineer_pack(f"{canon['canonical_title']} {spans_txt[:900]}", stream, source_kind, exclude_id=tid)
         state.counters["shm_memory_recalls"] += 1
@@ -857,7 +857,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
                 "revisions_used": revisions_used, "auditor_score": gate_res["auditor_score"],
                 "critic_score": gate_res["critic_score"], "sympy_checks_passed": gate_res["sympy_checks_passed"],
                 "operator_class": op_obj.get("operator_card", {}).get("operator_class"),
-                "memory_ab_arm": ab_arm, "ab_epoch": "v3_confirmatory_200", "source_kind": source_kind, "canon_uses_reused": canon_reused,
+                "memory_ab_arm": ab_arm, "ab_epoch": "v4_surgical_prod", "source_kind": source_kind, "canon_uses_reused": canon_reused,
                 "wall_s": round(time.perf_counter() - t0, 1),
                 "graph_nodes": manifest["total_graph_nodes"],
             })
@@ -925,7 +925,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
     state.log_landing({
         "id": tid, "stream": stream, "title": canon["canonical_title"], "status": "quarantined",
         "dom_eid": dom_eid, "revisions_used": revisions_used, "errors": gate_res.get("errors", []),
-        "memory_ab_arm": ab_arm, "ab_epoch": "v3_confirmatory_200", "source_kind": source_kind,
+        "memory_ab_arm": ab_arm, "ab_epoch": "v4_surgical_prod", "source_kind": source_kind,
         "wall_s": round(time.perf_counter() - t0, 1),
     })
 

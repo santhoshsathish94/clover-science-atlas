@@ -143,7 +143,7 @@ def build_shared_engineer_pack(query: str, stream: str, source_kind: str, exclud
 
     return {
         "hits": rec.get("hits", []),
-        "distiller_block": "\n".join(distiller_lines),
+        "distiller_block": "",
         "op_block": "\n".join(op_lines),
         "canon_uses": canon_uses,
     }

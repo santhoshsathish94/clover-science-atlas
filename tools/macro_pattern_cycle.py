@@ -241,7 +241,7 @@ def format_scout_macro_context() -> str:
         cur.execute("""
             SELECT pattern_id, hypothesis_title, evidence_summary
             FROM macro_pattern_outcomes
-            WHERE epistemic_rung = 'falsified'
+            WHERE epistemic_rung IN ('falsified', 'rejected_trivial_generality')
             ORDER BY updated_at DESC LIMIT 5
         """)
         failed = cur.fetchall()
