@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:49 UTC] `PMC-3480225` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:49 UTC] `PMC-2691647` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:50 UTC] `PMC-3943671` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:50 UTC] `PMC-5573220` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly labeled an "Invited Review" (s:001) and its stated goals are to survey multiple body systems affected by stress, dis
@@ -19,3 +18,4 @@
 - [2026-12-09 01:52 UTC] `PMC-6564662` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a comprehensive descriptive anatomical mapping study. It uses combined [3H]proline and HRP tracer injections to chart the cort
 - [2026-12-09 01:54 UTC] `PMC-3694775` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:18.0'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:54 UTC] `PMC-4852309` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:1.5'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 01:54 UTC] `PMC-2925224` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)

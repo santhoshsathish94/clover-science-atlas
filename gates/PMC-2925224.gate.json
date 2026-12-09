@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2925224",
+  "md_path": "streams/neuroscience/solved/2009-autism-genome-wide-copy-number-variation-reveals-ubiquitin-and-neuro-pmc-2925224.md",
+  "md_sha256": "7b8ad04950f3459506f96256dadbf834ee0375dfab9e4267018809ccded55e19",
+  "source_sha256": "516ee32b28f8e340c8838608e1ca111f1cb601af77a1258eabdf358fedadd22a",
+  "canonical_title": "Autism genome-wide copy number variation reveals ubiquitin and neuronal genes",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:54:53.559228+00:00"
+}
