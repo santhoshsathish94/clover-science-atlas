@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:19 UTC] `W3092363736` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review (42 pages) surveying ML techniques for predictive maintenance in Industry 4.0. Spans s:001–s:
 - [2026-12-09 03:19 UTC] `PMC-4646826` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:20 UTC] `W2023150460` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 03:22 UTC] `ARXIV-1907.02531` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 03:26 UTC] `W2068085190` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
 - [2026-12-09 03:27 UTC] `W1998830482` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=residual_or_identity_reparameterization)
 - [2026-12-09 03:30 UTC] `PMC-6197056` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.032', 'untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 03:30 UTC] `W1975568151` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
