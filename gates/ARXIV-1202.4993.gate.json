@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1202.4993",
   "md_path": "streams/physics/solved/2012-gate-tuning-of-graphene-plasmons-revealed-by-infrared-nano-imaging-arxiv-1202.4993.md",
-  "md_sha256": "7e0ed8d294573688472eb48485866928790681312d7e34bb4ecd0c50d56b0d5f",
+  "md_sha256": "299bf692fdb6094d4ed7a714e1962d5c37bc3fb28f94e2b2f8a39bea281a0be0",
   "source_sha256": "44b124e904e5feb0abd39c7215d614cd8398e69d0f5eeeec4e17804881893f5e",
   "canonical_title": "Gate-tuning of graphene plasmons revealed by infrared nano-imaging",
   "canonical_year": 2012,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:56:29.955137+00:00"
+  "verified_at": "2026-12-09T05:22:02.832526+00:00"
 }
