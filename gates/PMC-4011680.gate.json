@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4011680",
+  "md_path": "streams/earth-climate/solved/2014-a-unified-classification-of-alien-species-based-on-the-magnitude-of-pmc-4011680.md",
+  "md_sha256": "4ea1cfc2870cec4dcc4ba48a0e9c77133c8a79763d4cbf9914365cf2f7692175",
+  "source_sha256": "ce30b9a14778f2ff7051aea60509e9643822e09da5a6e248d400de53dd90bd23",
+  "canonical_title": "A Unified Classification of Alien Species Based on the Magnitude of their Environmental Impacts",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:32:59.525058+00:00"
+}
