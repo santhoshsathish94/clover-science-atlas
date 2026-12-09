@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2006455026",
   "md_path": "streams/mathematics/solved/2010-drift-diffusion-equations-with-fractional-diffusion-and-the-quasi-ge-w2006455026.md",
-  "md_sha256": "ca6066160a672b7ca8826bfef9bb086e5f32845a43eaaf9f0d5453646ab552c5",
+  "md_sha256": "0cdd124fc008e84d1799f7fa2b3c0e05e537bb4300a2d86c582e8b699a05bb08",
   "source_sha256": "1c3b43c7c8e8605d2362e9f7326272ecdb6a51d222a81c2f00c31abd02b182b9",
   "canonical_title": "Drift diffusion equations with fractional diffusion and the quasi-geostrophic equation",
   "canonical_year": 2010,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 4,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:38:08.751429+00:00"
+  "verified_at": "2026-12-09T05:26:28.007445+00:00"
 }
