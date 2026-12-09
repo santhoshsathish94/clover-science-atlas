@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5342654",
   "md_path": "streams/chemistry/solved/2017-wearable-disposable-sweat-based-glucose-monitoring-device-with-multi-pmc-5342654.md",
-  "md_sha256": "9a0e0edd600de7a43ccadb90988d582bfd59dc83e3fa2f4ae6405ba495c85fd0",
+  "md_sha256": "5d121744a77f687d8f4a68ce9e3beae9a01a03955b3420d403ba4b386f4a21c7",
   "source_sha256": "6efa441b0ae9656765dc08811c3dea26cedd2c63472caf543905479f3f25a6d3",
   "canonical_title": "Wearable/disposable sweat-based glucose monitoring device with multistage transdermal drug delivery module",
   "canonical_year": 2017,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:09:41.850636+00:00"
+  "verified_at": "2026-12-09T02:24:19.310432+00:00"
 }
