@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2611328865",
+  "md_path": "streams/computer-science/solved/2009-exact-matrix-completion-via-convex-optimization-w2611328865.md",
+  "md_sha256": "3dee82538fcd2a3283162e7e8a83609f86941cf493b7c47c53495456f8d69468",
+  "source_sha256": "1836959044d36dfddbf1d7ac2aa065887919383fc181b0c2fa31321c28dc4fe4",
+  "canonical_title": "Exact Matrix Completion via Convex Optimization",
+  "canonical_year": 2009,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:23:19.431657+00:00"
+}
