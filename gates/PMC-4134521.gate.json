@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4134521",
+  "md_path": "streams/medicine/solved/2014-ibrutinib-versus-ofatumumab-in-previously-treated-chronic-lymphoid-l-pmc-4134521.md",
+  "md_sha256": "b819f44805de136bf9a9583fe5737d8db897347e1a8cf7f0e6ba6f9e5e0d7486",
+  "source_sha256": "3ed3e2753d609a250a04b640f6668165030bcf9258669c98da8e6d26d26e2d43",
+  "canonical_title": "Ibrutinib versus Ofatumumab in Previously Treated Chronic Lymphoid Leukemia",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:51:12.976204+00:00"
+}
