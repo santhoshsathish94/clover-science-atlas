@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3402601",
+  "md_path": "streams/medicine/solved/2012-beige-adipocytes-are-a-distinct-type-of-thermogenic-fat-cell-in-mous-pmc-3402601.md",
+  "md_sha256": "0d3113d8f9ca106ff093b60e580ebac34d2d7a1b26032bdda704ea8f8c609945",
+  "source_sha256": "809a3c897f4eea45538689cb9887bd02ef8381dae6b9f94d6aca95e51623aa6e",
+  "canonical_title": "Beige Adipocytes Are a Distinct Type of Thermogenic Fat Cell in Mouse and Human",
+  "canonical_year": 2012,
+  "epistemic_status": "preclinical_in_vivo",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:17:34.569846+00:00"
+}
