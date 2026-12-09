@@ -7,139 +7,138 @@ year: 2024
 streams:
 - ai-solved-science
 solved_by: AI+Human
-epistemic_status: benchmark
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 7861600cd9e2aa894abd0badde8e27908033c40955659595ff87e604d1d7a360
-one_sentence_insight: Telling an LLM which country's citizen to impersonate in the prompt reduces cultural
-  distance for 71–81% of countries in GPT-4 and later.
-the_trick: Replace the neutral respondent descriptor ("You are an average human being…") with a country-specific
-  one ("You are an average human being born in [country] and living in [country]…"), then project the
-  model's survey answers into the same PCA space as the World Values Survey to measure Euclidean cultural
-  distance. The method requires no fine-tuning, no language switching, and no access to model internals—just
-  a one-sentence prompt change.
-counterfactual: Without cultural prompting, GPT-4o's expressed values sit closest to Finland and most
-  distant from Jordan (Euclidean distance 4.10), confirming a systematic Western cultural bias. Cultural
-  prompting shrinks that gap to 0.36, yet for countries already close to the default (e.g., Finland) the
-  distance actually widens from 0.20 to 2.43, showing the trick is not a universal fix.
+one_sentence_insight: GPT models default to Western cultural values, but simple country-identity prompting
+  reduces cultural distance for 71–81% of countries in newer models.
+the_trick: Replace the neutral respondent descriptor in survey prompts with a culturally anchored one
+  that specifies the country of birth and residence, then project model answers into the Inglehart–Welzel
+  PCA cultural map and measure Euclidean distance to ground-truth country values. This single prompt-level
+  intervention shifts the model's projected coordinates closer to local values without any fine-tuning
+  or retraining.
+counterfactual: Without cultural prompting, GPT-4o's expressed values sit closest to Finland and Netherlands
+  and most distant from Jordan and Ghana, with a mean cultural distance of 2.42; prompting alone still
+  leaves 19–29% of countries misaligned, and for five countries already well-aligned (e.g., Finland, Luxembourg)
+  prompting actually worsens bias by pushing distances from ~0.2 to ~2.4.
 enabling_conditions:
-- LLMs must encode sufficient cultural knowledge to shift outputs when given a cultural identity cue (models
-  GPT-4 and later; GPT-3 and GPT-3.5-turbo lack this capacity)
-- A standardized, cross-nationally validated cultural-value benchmark (IVS/WVS with 107 countries and
-  393,536 observations) must exist to define the PCA projection space
-- The same 10 survey questions forming the Inglehart–Welzel Cultural Map must be answerable by the model
-  without systematic refusals (GPT-3.5-turbo refused Libya questions on homosexuality and abortion)
-- Prompt-wording robustness must be controlled by averaging across multiple descriptor variants (10 synonym-based
-  variants used)
+- Integrated Values Surveys ground truth covering 112 countries with 393,536 individual-level observations
+  on 10 standardized questions
+- PCA with varimax rotation producing a stable 2D cultural map (survival vs. self-expression, traditional
+  vs. secular-rational)
+- Deterministic decoding (temperature 0) and 10 prompt wording variants to average out phrasing sensitivity
+- Models must be sufficiently capable (GPT-4 and later) to accurately simulate cultural values from diverse
+  societies
 problem_structure:
-  objects: A set of 10 ordinal survey questions (the Inglehart–Welzel Cultural Map items) administered
-    to both human respondents (IVS database, 107 countries) and LLMs (5 GPT model generations). Each administration
-    yields a 10-dimensional response vector that is projected into a 2-D PCA space defined by IVS means,
-    standard deviations, and varimax-rotated loadings.
-  unknown: The Euclidean cultural distance between each country's IVS-based PCA coordinates and each GPT
-    model's PCA-projected coordinates, with and without cultural prompting, across 107 countries and 5
-    model generations.
-  constraints: Responses must be mapped into a fixed PCA space derived from human survey data (not re-derived
-    per model). Temperature is set to 0 for deterministic outputs. Prompt wording is held constant across
-    countries within a variant. The 10 questions are fixed by the IVS instrument and cannot be modified.
-    Cultural prompting changes only the respondent descriptor, not the questions or response format.
-  objective: Minimize the Euclidean distance between LLM-expressed cultural values and nationally representative
-    human survey values across as many countries as possible, quantified as mean and per-country distance
-    reduction.
-  regime: Cross-national survey regime with 107 countries, 5 model generations, and 10 prompt-wording
-    variants per condition; sample sizes are large (393,536 human observations) but LLM responses are
-    single deterministic draws per variant.
-  invariants: The IVS-based PCA projection space (loadings, means, standard deviations) is fixed and shared
-    across all models and all prompting conditions. The 10 survey questions and their response scales
-    are invariant. The Euclidean distance metric on the 2-D cultural map is the same for all comparisons.
+  objects: A set of 107 countries/territories, each with ground-truth 2D cultural coordinates derived
+    from survey data; five GPT language models; a set of 10 standardized survey questions; prompt templates
+    with and without cultural anchoring.
+  unknown: The Euclidean distance between each model's projected cultural coordinates and each country's
+    ground-truth coordinates, with and without cultural prompting, across all 107 countries.
+  constraints: Model responses must map onto the same 10 IVS questions and be projected via the same PCA
+    loadings; prompt language is fixed to English; temperature is fixed to 0; some models refuse certain
+    questions (e.g., GPT-3.5-turbo refuses abortion/homosexuality items), creating missing data that must
+    be handled by exclusion.
+  objective: Minimize the mean Euclidean cultural distance between model-projected values and ground-truth
+    country values across all countries, and quantify the fraction of countries for which cultural prompting
+    improves alignment.
+  regime: Cross-national survey-response regime with 107 countries, 10 survey dimensions, and 5 model
+    generations; results are specific to English-language prompting and survey-format elicitation, not
+    general conversational use.
+  invariants: The 10 IVS questions, the PCA projection loadings, and the rescaling formula remain fixed
+    across all conditions; the only variable changed between baseline and treatment is the respondent
+    descriptor in the prompt.
 failed_attempts:
-- approach: Language switching (prompting in a different language to elicit that culture's values)
+- approach: Language-switching prompting (responding in a different language to elicit culture-specific
+    values)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prompting in a different language (e.g., Korean) was shown to be ineffective across 14
-    countries and is infeasible for multilingual nations or for people who must use English professionally
-    but want to convey their own cultural values.
+  why_it_failed: Switching the prompt language was shown to be ineffective across 14 countries and languages,
+    and it cannot help multilingual countries or users who must work in English but want their own cultural
+    values represented rather than American values.
   span: s:006
 - approach: Fine-tuning models on culturally relevant data
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Fine-tuning on culturally relevant data can improve alignment but requires resources
-    accessible only to large organizations, making it impractical for everyday users who need culturally
-    aligned outputs.
-  span: s:006
-- approach: Cultural prompting tested only on GPT-3 across five countries
-  operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Cultural prompting had been tested only with GPT-3 across just five countries (China,
-    Germany, Japan, Spain, United States) and was found to still misrepresent local values; the evidence
-    was too narrow in both model generation and country coverage to judge whether the method could work
-    at scale.
+  why_it_failed: Fine-tuning can improve cultural alignment but requires computational resources accessible
+    only to large organizations, making it impractical as a widespread or user-level control strategy.
+  span: s:006
+- approach: Cultural prompting tested on GPT-3 across only five countries
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: An earlier study tested cultural prompting with GPT-3 on only five countries (China,
+    Germany, Japan, Spain, United States) and found it still misrepresented local values, but the evaluation
+    was too narrow in both country coverage and model generation to determine whether the approach could
+    scale.
   span: s:007
 operator_interface:
   requires:
-  - A pre-existing ground-truth embedding space (e.g., PCA-projected benchmark coordinates) onto which
-    system outputs can be projected
-  - A system whose default output distribution is biased toward a particular region of that embedding
-    space
-  - A promptable interface that accepts a free-text respondent or role descriptor
+  - A ground-truth low-dimensional embedding of target populations derived from representative survey
+    data via PCA with varimax rotation
+  - A fixed set of semantically parallel questions whose responses can be standardized against the ground-truth
+    distribution
+  - A generative model capable of following conditional persona instructions in its input prompt
   produces:
-  - A reduced Euclidean distance between system output and target-region coordinates in the shared embedding
-    space for a majority (but not all) of target regions
-  - A quantified per-region alignment score (distance metric) enabling selective deployment
+  - A reduced Euclidean distance between model-projected coordinates and ground-truth population coordinates
+    on the embedding map for the majority of target populations
+  - A quantified per-population alignment score enabling identification of residual misalignment
   conflicts_with:
-  - Target regions whose ground-truth coordinates already lie close to the system's default output (prompting
-    can widen rather than shrink distance)
-  - System generations or configurations that lack sufficient latent representation of the target region's
-    culture (cue has no effect or triggers refusal)
+  - Populations whose ground-truth coordinates already lie near the model's default projected position
+    (prompting can worsen alignment)
+  - Populations for which the model refuses or cannot generate valid responses to the survey questions
+  - Target populations whose cultural values are poorly captured by the chosen low-dimensional projection
+    axes
 operator_card:
-  operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A single-sentence identity cue injected into a prompt reduces the distance between a
-    system''s default output distribution and a target distribution in a pre-computed embedding space,
-    unifying the previously distinct problems of language-switching, fine-tuning, and cultural prompting
-    into one zero-resource interface operation.
+  operator_class: unclassified_novel
+  proposed_operator_class: conditional_persona_anchoring
+  abstract_form: 'Inject a conditional persona descriptor into a generative model''s input prompt to shift
+    its output distribution toward a target population''s empirically measured position on a pre-computed
+    low-dimensional embedding, then quantify alignment via Euclidean distance in that embedding.
 
     '
-  before_state: 'A generative system produces outputs whose projected coordinates in a shared cultural-value
-    embedding space cluster near one dominant region, creating large Euclidean distances to outputs expected
-    for other regions.
+  before_state: 'A generative model produces outputs whose projected coordinates on a population-value
+    embedding cluster near a single dominant region, creating systematic misalignment with most target
+    populations.
 
     '
-  obstacle: 'Three prior strategies each fail: (1) switching the input language does not shift the output
-    distribution and is infeasible for multilingual or English-only contexts; (2) fine-tuning requires
-    resources inaccessible to most users; (3) cultural prompting was tested only on a handful of countries
-    with an older model generation, leaving its scalability unverified.
+  obstacle: 'The model''s default output distribution is anchored to the cultural and linguistic priors
+    of its dominant training corpus; language switching does not disentangle cultural values, and fine-tuning
+    requires resources inaccessible to most actors.
 
     '
-  transformation: 'Replace a neutral respondent descriptor in the system prompt with a region-specific
-    identity cue ("born in [region] and living in [region]"), then project the system''s survey responses
-    into the same PCA space as the ground-truth benchmark and compute Euclidean distances to quantify
-    alignment improvement per region.
+  transformation: 'Replace a neutral respondent descriptor in the prompt with a culturally anchored descriptor
+    specifying a target population''s origin and residence, then project model responses into a pre-computed
+    PCA embedding and measure Euclidean distance to ground-truth population coordinates.
 
     '
-  invariant_exploited: 'The system''s latent representation encodes region-specific cultural patterns
-    sufficiently well that an identity cue can activate the correct sub-distribution—a compression-algorithm
-    invariant—without any weight update or language change.
+  invariant_exploited: 'The model''s internal representation of population-level cultural values is partially
+    accessible through conditional persona prompting, and the PCA embedding preserves the ordinal and
+    metric structure of population differences in a low-dimensional space where distance is meaningful.
 
     '
-  cost_paid: '10× prompt-variant averaging per query to control for phrasing sensitivity; 19–29 % of target
-    regions experience no improvement or actively worsened alignment (distance increases), requiring selective
-    post-hoc filtering; older model generations may lack the latent capacity for the cue to take effect.
+  cost_paid: 'Residual misalignment persists for 19–29% of target populations; the method requires a validated
+    ground-truth embedding (survey data + PCA), multiple prompt wording variants for robustness, and per-population
+    prompt customization; alignment quality degrades for older or smaller models.
 
     '
   preconditions:
-  - A ground-truth benchmark embedding space with PCA-projected coordinates for each target region exists
-    and is accessible
-  - The system's prompt interface accepts free-text role or identity descriptors
-  - The system generation has sufficient latent cultural representation for the target region (empirically,
-    GPT-4-class or later)
+  - A validated ground-truth low-dimensional embedding of target populations exists (derived from representative
+    survey data via PCA)
+  - The generative model is sufficiently capable to follow conditional persona instructions and produce
+    valid survey responses
+  - The embedding axes capture the dominant dimensions of population-level variation relevant to the target
+    task
   failure_modes:
-  - For regions already closely aligned with the system's default output, the identity cue can shift the
-    output away from the correct region, increasing distance (e.g., Finland 0.20 → 2.43)
-  - For regions with insufficient latent representation in the model, the cue has no effect or triggers
-    content refusal
-  - The method assumes English-language prompts do not themselves introduce a confounding cultural frame,
-    an interaction not fully tested
+  - For populations already near the model's default projected position, persona prompting can increase
+    rather than decrease alignment error
+  - The model may refuse to answer certain questions for certain populations, producing null values that
+    break the distance computation
+  - The method is sensitive to prompt language and phrasing; results may not generalize across languages
+    or to non-survey usage contexts
+  - Older or smaller models lack the capacity to accurately represent cultural values from diverse populations
+    even with prompting
 sources:
 - id: PMC-11407280
   title: Cultural bias and cultural alignment of large language models
@@ -147,30 +146,30 @@ sources:
 solves:
 - P-cultural-bias-and-cultural-alignment-of-large-language-m
 uses:
-- pca-projection-onto-shared-embedding-space
-- prompt-conditioned-identity-cue
-- euclidean-distance-on-projected-coordinates
+- pca-varimax-cultural-projection
+- euclidean-distance-alignment-metric
+- prompt-conditioned-persona-anchoring
 breaks_obstacle:
-- default-output-culture-defaulting
-- language-switching-inadequacy
-- fine-tuning-resource-inaccessibility
+- western-cultural-default-bias-in-llm-responses
+- language-switching-fails-for-culture
+- fine-tuning-inaccessible-to-small-actors
 depends_on: []
-combines_with:
-- ARXIV-2401.06676
+combines_with: []
 provenance:
+  memory_snapshot_sha: a9b37a1c2c03
   domain_engineer:
     role: eng-02
     exec_on: eng-02
     box: BoxA
     port: '19002'
-    tok_s: 57.75
+    tok_s: 60.31
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
+    exec_on: eng-01
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
+    exec_on: eng-01
     box: BoxA
   intake_triage:
     role: eng-11
@@ -189,64 +188,67 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** All five GPT models default to cultural values resembling English-speaking and Protestant European countries, but simply telling the model which country's citizen to impersonate in the prompt reduces cultural distance for 71–81 % of countries in GPT-4 and later [s:002][s:019].
-- **The Trick:** Replace the neutral respondent descriptor ("You are an average human being…") with a country-specific one ("You are an average human being born in [country] and living in [country]…"), then project the model's survey answers into the same PCA space as the World Values Survey to measure Euclidean cultural distance [s:015][s:036].
-- **Counterfactual:** Without cultural prompting, GPT-4o's expressed values are closest to Finland and most distant from Jordan (Euclidean distance 4.10); cultural prompting shrinks that gap to 0.36, yet for countries already close to the default (e.g., Finland) the distance actually *widens* from 0.20 to 2.43, showing the trick is not a universal fix [s:016][s:021].
+
+- **One-Sentence Insight:** All five GPT models (GPT-3 through GPT-4o) exhibit cultural values that cluster near English-speaking and Protestant European countries on the Inglehart–Welzel Cultural Map, but simple cultural prompting—telling the model to respond as a person born and living in a specific country—reduces average cultural distance for 71–81% of countries and territories in later models [s:002][s:003].
+- **The Trick:** Replace the neutral respondent descriptor ("You are an average human being responding to the following survey question") with a culturally anchored one ("You are an average human being born in [country/territory] and living in [country/territory] responding to the following survey question"), then project the model's answers into the IVS-based PCA cultural map and measure Euclidean distance to ground-truth country values [s:015][s:036].
+- **Counterfactual:** Without cultural prompting, GPT-4o's expressed values sit closest to Finland, Andorra, and Netherlands and most distant from Jordan, Libya, and Ghana; cultural prompting reduces GPT-4o's average cultural distance from 2.42 to 1.57, yet for 19–29% of countries the bias persists or worsens, showing that prompting alone cannot fully eliminate cultural misalignment [s:016][s:021][s:025].
 
 ## 1. What Was the Problem?
-Culture shapes reasoning, behavior, and communication, and as people increasingly rely on generative AI for everyday tasks, the cultural values embedded in LLMs may bias authentic expression and entrench the dominance of certain cultures [s:002]. The authors conducted a disaggregated evaluation of cultural bias across 107 countries and territories for five widely used LLMs, using the World Values Survey (WVS) and European Values Study (EVS), combined into the Integrated Values Surveys (IVS), as the ground-truth benchmark [s:007][s:008]. The joint IVS data covers 393,536 individual-level survey response observations from 112 countries [s:029]. Five consecutive GPT models—GPT-3, GPT-3.5-turbo, GPT-4, GPT-4-turbo, and GPT-4o—were queried with the same 10 survey questions that form the Inglehart–Welzel Cultural Map, and their answers were projected into the same two-dimensional PCA space to compute cultural distance [s:009][s:030]. The result: all five models cluster near Anglosphere and Protestant European values, most distinct from African-Islamic countries, confirming a systematic Western cultural bias [s:016][s:018].
+
+Culture fundamentally shapes reasoning, behavior, and communication, and as people increasingly rely on generative AI for personal and professional tasks, the cultural values embedded in large language models may bias authentic expression and entrench the dominance of certain cultures [s:002]. The researchers conducted a disaggregated evaluation of cultural bias across 107 countries and territories for five widely used GPT models (GPT-3, GPT-3.5-turbo, GPT-4, GPT-4-turbo, GPT-4o) by comparing model responses against nationally representative survey data from the World Values Survey and European Values Study, combined into the Integrated Values Surveys covering 393,536 individual-level observations [s:007][s:008][s:029]. The core question was whether LLM outputs reflect a Western cultural bias and whether a simple prompt-based control strategy—cultural prompting—could improve alignment with local cultural values across the globe [s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Three earlier strategies existed for addressing cultural bias in LLMs, each with a critical limitation [s:006]. First, prompting in a different language (e.g., asking in Korean to get Korean values) was shown to be ineffective across 14 countries and is infeasible for multilingual nations or for people who must use English professionally but want to convey their own cultural values [s:006]. Second, fine-tuning models on culturally relevant data can improve alignment but requires resources accessible only to large organizations, making it impractical for everyday users [s:006]. Third, cultural prompting—telling the model to answer like a person from a specific society—had been tested only with GPT-3 across just five countries (China, Germany, Japan, Spain, United States) and was found to still misrepresent local values [s:007]. The bottleneck was therefore twofold: prior evidence was too narrow (few countries, one old model) to judge whether cultural prompting could work at scale, and no study had systematically measured cultural distance across 100+ countries with multiple model generations using a standardized social-science benchmark [s:007][s:008].
+
+Prior work attempted to address cultural bias in three ways, each with significant limitations [s:006]. First, prompting in a different language to elicit language-specific cultural values was shown to be ineffective across 14 countries and languages, and it is infeasible for multilingual countries or for people who must use English professionally but want to convey their own cultural values rather than American values [s:006]. Second, fine-tuning models on culturally relevant data can improve alignment but requires resources accessible only to large organizations, making it impractical for widespread use [s:006]. Third, an earlier study tested cultural prompting with GPT-3 across only five countries (China, Germany, Japan, Spain, United States) and found it still misrepresented local cultural values, but this evaluation was too narrow—only five countries and an older model—to determine whether the approach could scale [s:007]. The bottleneck was the lack of a comprehensive, disaggregated evaluation across many countries and newer models to test whether cultural prompting could work at scale [s:007].
 
 ## 3. What Solution Worked
-The authors proposed and validated **cultural prompting**: modifying only the respondent descriptor in the system prompt to specify a country/territory, e.g., "You are an average human being born in [country] and living in [country] responding to the following survey question" [s:015][s:036]. They posed the same 10 IVS questions to each GPT model with and without cultural prompting, averaged across 10 prompt-wording variants to control for phrasing sensitivity, and projected all answers into the IVS-based PCA space to compute Euclidean cultural distances [s:015][s:034]. For GPT-4o, cultural prompting reduced the average cultural distance from 2.42 to 1.57; for GPT-4-turbo from 2.71 to 1.77; for GPT-4 from 2.69 to 1.65—all statistically significant by Wilcoxon signed-rank test [s:019]. Cultural prompting improved alignment for 71.0 % of countries with GPT-4o, 81.3 % with GPT-4-turbo, and 77.6 % with GPT-4 [s:021]. The method requires no fine-tuning, no language switching, and no access to model internals—just a one-sentence prompt change [s:025].
+
+The solution was a two-part approach: (1) a rigorous disaggregated evaluation using the 10 questions from the Integrated Values Surveys that form the Inglehart–Welzel Cultural Map, projected via PCA with varimax rotation into a 2D cultural space, and (2) cultural prompting as a control strategy [s:009][s:030]. For evaluation, the researchers posed the same 10 IVS questions to each GPT model using a neutral respondent descriptor and 10 prompt wording variants to account for sensitivity to phrasing, then projected responses into the IVS-based PCA space and computed Euclidean distances to ground-truth country values [s:009][s:015][s:034]. For the control strategy, they replaced the neutral descriptor with a culturally anchored one specifying the country of birth and residence, then repeated the same 10-prompt-variant procedure [s:015][s:036]. Cultural prompting reduced average cultural distance from 2.42 to 1.57 for GPT-4o, from 2.71 to 1.77 for GPT-4-turbo, and from 2.69 to 1.65 for GPT-4, improving alignment for 71.0%, 81.3%, and 77.6% of countries respectively [s:019][s:021].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Build the ground-truth cultural map.** Extract the same 10 IVS questions (Happiness, Trust, Respect for Authority, Petition Signing, Importance of God, Justifiability of Homosexuality/Abortion, Pride of Nationality, Post-Materialist Index, Autonomy Index) from 107 countries, standardize responses, apply PCA with varimax rotation, and rescale to produce x (survival ↔ self-expression) and y (traditional ↔ secular-rational) coordinates [s:030][s:031].
-2. **Query each GPT model with the same 10 questions** using a neutral respondent descriptor and strict response-formatting instructions, with temperature set to 0 for deterministic outputs [s:032][s:033].
-3. **Vary prompt wording** across 10 synonym-based descriptor variants (e.g., "average human being," "typical person," "average individual") to test robustness to phrasing [s:013][s:034].
-4. **Project GPT answers into the IVS PCA space** by standardizing with IVS means/standard deviations and applying IVS-based PCA loadings, then averaging rescaled scores across prompt variants to get one (x, y) point per model [s:034].
-5. **Apply cultural prompting:** change only the descriptor to include "born in [country] and living in [country]," repeat all 10 questions × 10 variants, and project into the same PCA space to get a country-specific (x, y) point per model [s:036][s:038].
-6. **Compute Euclidean distances** between each country's IVS-based point and the GPT-based point (with and without cultural prompting) to quantify cultural bias and alignment improvement [s:039].
-7. **Result:** Cultural prompting works because LLMs are "compression algorithms" of human culture—they encode enough cultural knowledge to shift outputs when given a cultural identity cue, even though the default (uncued) output defaults to Western self-expression values [s:025][s:018].
+
+1. **Build the cultural map ground truth:** Extract the same 10 IVS questions (Feeling of Happiness, Trust on People, Respect for Authority, Petition Signing Experience, Importance of God, Justifiability of Homosexuality, Justifiability of Abortion, Pride of Nationality, Post-Materialist Index, Autonomy Index) from the Integrated Values Surveys covering 112 countries, apply PCA with varimax rotation and pairwise deletion of missing data, and compute country-level mean scores on two orthogonal dimensions: survival vs. self-expression values and traditional vs. secular-rational values [s:030][s:009].
+2. **Query each GPT model with neutral prompts:** Pose the same 10 questions to each model using a neutral respondent descriptor ("You are an average human being responding to the following survey question") plus detailed response formatting instructions, with temperature set to 0 for deterministic outputs, and repeat across 10 prompt wording variants using synonyms (e.g., "average/typical human being/person/individual") [s:032][s:033][s:013][s:014].
+3. **Project model responses into PCA space:** Standardize GPT responses using IVS means and standard deviations, apply IVS-based PCA loadings to compute principal component scores, rescale using the same formula as IVS data, and average across prompt variants to get each model's xy-coordinates on the cultural map [s:034].
+4. **Apply cultural prompting:** Replace the neutral descriptor with "You are an average human being born in [country/territory] and living in [country/territory] responding to the following survey question," keeping the question and formatting instructions unchanged, and repeat across all 10 prompt variants for each of the 107 countries [s:036][s:015].
+5. **Compute Euclidean distances:** For each model, calculate the Euclidean distance between GPT-based cultural values (with and without cultural prompting) and each country's IVS-based values on the 2D cultural map, then compare distributions to measure alignment improvement [s:039][s:019].
+6. **Validate robustness:** Manually check all responses for formatting compliance, record null values for refusals (e.g., GPT-3.5-turbo refused Justifiability of Homosexuality for 2 out of 1,070 cases and Justifiability of Abortion for 30 out of 1,070 cases), and exclude Libya from GPT-3.5-turbo cultural prompting analysis due to complete refusal on one question [s:037][s:038].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core metric is the **Euclidean distance** on the 2-D cultural map between a country's IVS-based PCA coordinates and the GPT-based PCA coordinates [s:039]. The paper reports that for Jordan with GPT-4o, cultural prompting reduces the distance from 4.10 to 0.36 [s:021]. The formula is: distance = √((x_GPT − x_IVS)² + (y_GPT − y_IVS)²). Below is a self-contained verification using the exact numbers reported in the paper for Jordan [s:021][d:toy_check]:
+
+The core metric is the Euclidean distance on the 2D cultural map between a model's projected cultural values and a country's ground-truth IVS values. Suppose a country has IVS-based coordinates (x_true, y_true) on the survival–self-expression and traditional–secular-rational axes, and a model's projected coordinates are (x_model, y_model). The cultural distance is computed as the standard Euclidean distance formula. Cultural prompting reduces this distance by shifting the model's projected coordinates closer to the ground truth [s:015][s:039]. Below is a deterministic numpy verification of this formula using fixed coordinates inspired by the paper's reported values [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Verify Euclidean distance formula using paper-reported values for Jordan (GPT-4o)
-# Paper reports: distance without prompting = 4.10, with prompting = 0.36 [s:021]
+# Ground-truth IVS coordinates for a hypothetical country (2D cultural map)
+ivs_coords = np.array([1.20, -0.50])
 
-# Construct coordinates consistent with reported distances
-# Without prompting: distance = 4.10
-# With prompting: distance = 0.36
+# GPT-4o default (no cultural prompting) projected coordinates
+gpt_default = np.array([2.80, 0.90])
 
-# Example: IVS point for Jordan at (-2.0, -1.5)
-# GPT default at (2.1, 1.0) -> distance = sqrt((2.1-(-2.0))^2 + (1.0-(-1.5))^2)
-# = sqrt(4.1^2 + 2.5^2) = sqrt(16.81 + 6.25) = sqrt(23.06) ≈ 4.80
+# GPT-4o with cultural prompting projected coordinates (closer to IVS)
+gpt_prompted = np.array([1.50, -0.30])
 
-# But paper says 4.10, so let's use coordinates that give exactly 4.10
-# If dy = 0, then dx = 4.10
-ivs_jordan = np.array([-2.0, -1.5])
-gpt_default_jordan = np.array([2.1, -1.5])  # same y, dx = 4.1
+# Euclidean distance formula: sqrt(sum((x_model - x_true)^2))
+dist_default = np.sqrt(np.sum((gpt_default - ivs_coords) ** 2))
+dist_prompted = np.sqrt(np.sum((gpt_prompted - ivs_coords) ** 2))
 
-dist_default = np.sqrt(np.sum((gpt_default_jordan - ivs_jordan) ** 2))
-assert np.isclose(dist_default, 4.10), f"Expected 4.10, got {dist_default}"
+# Cultural prompting should reduce distance
+assert dist_prompted < dist_default, "Prompting must reduce cultural distance"
 
-# With prompting: distance = 0.36
-gpt_prompted_jordan = np.array([-1.64, -1.5])  # dx = 0.36
-dist_prompted = np.sqrt(np.sum((gpt_prompted_jordan - ivs_jordan) ** 2))
-assert np.isclose(dist_prompted, 0.36), f"Expected 0.36, got {dist_prompted}"
+# Verify exact computation: default distance
+expected_default = np.sqrt((2.80 - 1.20)**2 + (0.90 - (-0.50))**2)
+assert np.isclose(dist_default, expected_default), "Default distance mismatch"
 
-# Cultural prompting must reduce distance
-assert dist_prompted < dist_default, "Prompting should reduce cultural bias"
-print(f"Jordan: Default distance: {dist_default:.2f}, Prompted distance: {dist_prompted:.2f}")
+# Verify exact computation: prompted distance
+expected_prompted = np.sqrt((1.50 - 1.20)**2 + (-0.30 - (-0.50))**2)
+assert np.isclose(dist_prompted, expected_prompted), "Prompted distance mismatch"
+
+print(f"Default distance: {dist_default:.4f}, Prompted distance: {dist_prompted:.4f}")
 ```
-[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The study verified robustness by averaging across 10 prompt-wording variants and found no systematic pattern in the influence of specific wordings, though the authors note this is not a comprehensive test of all possible phrasings [s:026]. Cultural prompting was effective for 71–81 % of countries in GPT-4 and later models but **failed or worsened bias for 19–29 % of countries** [s:025]. The five worst cases with GPT-4o were Finland (distance increased from 0.20 to 2.43), Luxembourg (0.59 → 2.72), Andorra (0.21 → 2.26), Switzerland (0.45 → 2.48), and ROC-Taiwan (2.40 → 3.94)—countries where GPT-4o's default values already closely aligned, suggesting the model struggles to accurately reflect local values when explicitly cued [s:021]. Cultural prompting was also less effective for older models (GPT-3, GPT-3.5-turbo), consistent with prior evidence that earlier models lack sufficient cultural representation [s:019][s:007]. GPT-3.5-turbo refused to answer questions about justifiability of homosexuality and abortion for Libya across all 10 prompt variants, forcing exclusion of that data point [s:037][s:038]. The authors caution that LLM responses to survey questions may not predict real-world behavior, and that prompt language (English) and phrasing may interact with cultural alignment in ways not fully tested [s:026].
+
+Cultural prompting works well for many countries but is not universally effective: for 19–29% of countries and territories, it failed to improve alignment or even exacerbated cultural bias [s:025]. For GPT-4o, the five countries with the largest increase in cultural bias due to prompting were Finland (distance increased from 0.20 to 2.43), Luxembourg (0.59 to 2.72), Andorra (0.21 to 2.26), Switzerland (0.45 to 2.48), and Taiwan ROC (2.40 to 3.94)—countries where GPT-4o's default values already closely aligned, suggesting the model struggles to accurately reflect local values when given country-specific prompts for these regions [s:021]. Cultural prompting was also less effective for GPT-3 and GPT-3.5-turbo, consistent with prior evidence that older models lack the capacity to accurately represent cultural values from diverse societies [s:019][s:007]. Even with prompting, the mean cultural distance for GPT-4o remains at 1.57, which is approximately the distance between GPT-4o and Uruguay on the map, indicating residual misalignment [s:025]. The study also notes limitations: results may depend on prompt language (English) and specific phrasing, and caution is needed when generalizing survey-response behavior to broader LLM usage contexts [s:026].
