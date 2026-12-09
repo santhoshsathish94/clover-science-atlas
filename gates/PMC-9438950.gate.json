@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9438950",
+  "md_path": "streams/biology-genetics/solved/2022-gfastats-conversion-evaluation-and-manipulation-of-genome-sequences-pmc-9438950.md",
+  "md_sha256": "9dce9cc9dcf4e16ecf82a8b583f7f256a88e51bff2ca7826f892ce06d0475ba2",
+  "source_sha256": "103dea6c95ee2345582d6436f2d0cb46e133bb78c3d99348f1f8be77240cdf8f",
+  "canonical_title": "Gfastats: conversion, evaluation and manipulation of genome sequences using assembly graphs",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:52:07.963810+00:00"
+}
