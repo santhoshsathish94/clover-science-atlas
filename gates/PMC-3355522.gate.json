@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3355522",
+  "md_path": "streams/chemistry/solved/2012-overcoming-the-oxidant-problem-strategies-to-use-o2-as-the-oxidant-i-pmc-3355522.md",
+  "md_sha256": "50fc4044458c92388e5403db26c60a7d8d91915db42deb32df8db8dfedbc50e6",
+  "source_sha256": "402d34c90b7771b43ae154a92c1d8a8768beb58565a7c9273b5331a00cd43dc1",
+  "canonical_title": "Overcoming the \u201cOxidant Problem\u201d: Strategies to Use O2 as the Oxidant in Organometallic C\u2013H Oxidation Reactions Catalyzed by Pd (and Cu)",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:52:23.466272+00:00"
+}
