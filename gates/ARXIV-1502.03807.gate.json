@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1502.03807",
+  "md_path": "streams/physics/solved/2015-discovery-of-a-weyl-fermion-semimetal-and-topological-fermi-arcs-arxiv-1502.03807.md",
+  "md_sha256": "36a0ad9cf087e5537c70483660e3770a963095477b2f4fe6436897dfbea909b8",
+  "source_sha256": "ce37c3ec194c2b5de358ef4f4c879a8fbe42389bfca051b03db9416430d1aa02",
+  "canonical_title": "Discovery of a Weyl fermion semimetal and topological Fermi arcs",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:37:50.666754+00:00"
+}
