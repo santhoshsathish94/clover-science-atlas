@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2062294426",
+  "md_path": "streams/mathematics/solved/1977-quasi-newton-methods-motivation-and-theory-w2062294426.md",
+  "md_sha256": "d0c5ad1e41641ce532214cb5f74a61b62968223df3a475aec45b673eb838b5e2",
+  "source_sha256": "34fe75ab9e8991c5d08313a4a8cfcaf9a41aa44ff808078d61eba50098ca5a6c",
+  "canonical_title": "Quasi-Newton Methods, Motivation and Theory",
+  "canonical_year": 1977,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:36:50.693307+00:00"
+}
