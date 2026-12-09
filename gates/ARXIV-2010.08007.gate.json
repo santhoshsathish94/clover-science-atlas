@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2010.08007",
+  "md_path": "streams/computer-science/solved/2020-continuum-armed-bandits-a-function-space-perspective-arxiv-2010.08007.md",
+  "md_sha256": "186c4bbf24a1964c51f3ba17bbb701a0e997d8abedf4814eff4393ed2b9b85ea",
+  "source_sha256": "81721e20e50b7c20f9f0018c54d871a2e4032e2c2e675c52693938df5a103145",
+  "canonical_title": "Continuum-Armed Bandits: A Function Space Perspective",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:05:32.823693+00:00"
+}
