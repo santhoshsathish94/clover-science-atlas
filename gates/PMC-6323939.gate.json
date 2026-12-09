@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6323939",
+  "md_path": "streams/biology-genetics/solved/2018-panther-version-14-more-genomes-a-new-panther-go-slim-and-improvemen-pmc-6323939.md",
+  "md_sha256": "53bd1a37d8d47fee10775bb45a0ae1d871c4413754c23ac5b328762d03c39b66",
+  "source_sha256": "c220b3bef717096370229a913e4948b73c21c3e510b56c1e066a7df09475d451",
+  "canonical_title": "PANTHER version 14: more genomes, a new PANTHER GO-slim and improvements in enrichment analysis tools",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:46:12.112308+00:00"
+}
