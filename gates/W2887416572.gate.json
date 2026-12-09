@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2887416572",
+  "md_path": "streams/economics/solved/2018-anticompetitive-effects-of-common-ownership-w2887416572.md",
+  "md_sha256": "9d05398247cccf4ed36ed59c7948d07179fe659644ab02e0d26e4781ce616222",
+  "source_sha256": "ea27dde7412a0e0720527e406d3ebf5208983b0431fe46127c60b73eab259857",
+  "canonical_title": "Anticompetitive Effects of Common Ownership",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:34:35.381352+00:00"
+}
