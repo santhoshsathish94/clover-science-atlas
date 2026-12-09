@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2121592635",
+  "md_path": "streams/earth-climate/solved/2006-regulation-of-microbial-populations-by-coral-surface-mucus-and-mucus-w2121592635.md",
+  "md_sha256": "12bd76edac5467881af2147590d43d9099017a4952b104e87007b56e56908e8e",
+  "source_sha256": "eda2894ed8c44ea4e86001da3ec9645452440e0e99c3d9281df95addd0c51cf2",
+  "canonical_title": "Regulation of microbial populations by coral surface mucus and mucus-associated bacteria",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 9,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:42:21.593193+00:00"
+}
