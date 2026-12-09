@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7619527",
+  "md_path": "streams/ai-solved-science/solved/2018-vector-based-navigation-using-grid-like-representations-in-artificia-pmc-7619527.md",
+  "md_sha256": "3013d7015be5ba4d9fae397160cc384fb7ee3c66d795a9829691fc93b7e9eee3",
+  "source_sha256": "8a3a9520cbfeeddb5504185e55a24e828b90663b7e636643e62cb243ca2238f1",
+  "canonical_title": "Vector-based navigation using grid-like representations in artificial agents",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:17:30.804100+00:00"
+}
