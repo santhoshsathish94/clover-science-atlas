@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:22 UTC] `ARXIV-2107.07511` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:25 UTC] `PMC-11186750` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:25 UTC] `ARXIV-2308.08747` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical study that observes and reports catastrophic forgetting phenomena across model scales, architectures, and tuning s
 - [2026-12-09 02:27 UTC] `W1854884267` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper presents SimLex-999, a gold-standard evaluation dataset for semantic similarity. Its core contribution is the compilation of a cur
@@ -27,3 +26,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-09 02:33 UTC] `ARXIV-2412.09315` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a randomised controlled experimental study comparing four support conditions (ChatGPT, human expert, writing analytics, no sup
 - [2026-12-09 02:34 UTC] `W2165897980` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:36 UTC] `W2893425640` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:36 UTC] `W2084046180` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
