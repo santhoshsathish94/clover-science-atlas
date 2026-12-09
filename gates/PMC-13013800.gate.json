@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13013800",
+  "md_path": "streams/engineering/solved/2026-dual-site-functional-orchestration-enables-synergistic-anodic-modula-pmc-13013800.md",
+  "md_sha256": "ebf3789bc5872ccc60ea7e3143230f01a4d32e575ea65a7b6312001c1221c6e9",
+  "source_sha256": "ca8ca45cc54b6639b471fe50b2090535d4a3203cf6145034845237fc85458274",
+  "canonical_title": "Dual-Site Functional Orchestration Enables Synergistic Anodic Modulation and Cathodic Mooring for Durable Zinc\u2013Iodine Batteries",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:26:01.494323+00:00"
+}
