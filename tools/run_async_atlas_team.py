@@ -887,7 +887,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
                 f"- Deterministic Gate Errors: {prose_errs}\n"
                 f"- Faithfulness Auditor (`eng-18`) Flagged Claims: {json.dumps(aud_obj.get('unsupported_claims', []))}\n\n"
                 "SURGICAL FIX INSTRUCTIONS:\n"
-                "1. Remove or rewrite ANY claim, prior-method name, or number not explicitly present in the cited `[s:NNN]` span.\n"
+                "1. Remove or rewrite ANY claim, prior-method name, or number not explicitly present in the cited `[s:NNN]` span (NEVER tag prose numbers in Sections 0-4 or 6 with `[d:toy_check]`; `[d:toy_check]` is ONLY valid inside Section 5!).\n"
                 "2. Ensure EVERY paragraph and bullet (>=45 chars) ends with `[s:NNN]` (or `[d:toy_check]` in Section 5).\n"
                 "3. Keep ALL 7 exact headings (`## 0.` through `## 6.`) and a passing ```python\\n# [d:toy_check]\\n...``` block.\n"
                 "Output ONLY the complete revised Markdown starting at `## 0. One-Sentence Insight & The Trick`."
@@ -1090,9 +1090,8 @@ def main() -> None:
                     print(f"[AUTO-HEAL] Respawned SSH tunnel for {b['box']}", flush=True)
             # Async batch compile_graph + GitHub push outside critical path!
             if state.counters.get("dirty_publish", 0) > 0:
-                with state.git_lock:
-                    state.counters["dirty_publish"] = 0
-                    CG.compile_graph(REPO_ROOT, GRAPH_DIR, strict=True)
+                state.counters["dirty_publish"] = 0
+                CG.compile_graph(REPO_ROOT, GRAPH_DIR, strict=True)
                 env = os.environ.copy()
                 env["GIT_ASKPASS"] = "/root/.clover_secrets/memory_git_askpass"
                 env["GIT_TERMINAL_PROMPT"] = "0"

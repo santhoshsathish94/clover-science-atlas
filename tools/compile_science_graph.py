@@ -469,24 +469,25 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
     conn.close()
 
     with PG.rw_conn() as pg:
-        cur = pg.cursor()
-        for tbl, cols, pk_cols, rows_data in [
-            ("nodes", ["id","kind","title","year","streams_json","solved_by","epistemic_status","distillation_status","license","source_sha256","path","one_sentence_insight","summary","operator_json"], ["id"], node_rows),
-            ("problem_structures", ["problem_id","stream","objects","unknown","constraints","objective","regime","invariants"], ["problem_id"], ps_rows),
-            ("edges", ["src","rel","dst","meta_json"], ["src","rel","dst"], ed_rows),
-            ("failed_attempts", ["id","problem_id","stream","approach","operator_class","failure_class","why_it_failed","span"], ["id"], fa_rows),
-            ("operator_interfaces", ["problem_id","stream","operator_class","requires_json","produces_json","conflicts_with_json"], ["problem_id"], oi_rows),
-            ("hypotheses", ["id","title","source_ids_json","streams_json","operator_class","structural_alignment_json","slot_match_score","prediction","test_protocol","test_result_json","prior_art_json","triviality_assessment","status"], ["id"], hy_rows),
-            ("tests", ["id","hypothesis_id","exit_code","stdout","executed_at"], ["id"], ts_rows),
-            ("gate_records", ["id","md_sha256","source_sha256","epistemic_status","auditor_score","critic_score","sympy_checks_passed","verified_at"], ["id"], gr_rows),
-        ]:
-            phs = ",".join(["%s"] * len(cols))
-            upd = ",".join(f"{c}=EXCLUDED.{c}" for c in cols if c not in pk_cols)
-            sql = f"INSERT INTO {tbl} ({','.join(cols)}) VALUES ({phs}) ON CONFLICT ({','.join(pk_cols)}) " + (f"DO UPDATE SET {upd}" if upd else "DO NOTHING")
-            if rows_data:
-                cur.executemany(sql, rows_data)
-            if len(pk_cols) == 1 and rows_data:
-                cur.execute(f"DELETE FROM {tbl} WHERE {pk_cols[0]} != ALL(%s)", ([r[0] for r in rows_data],))
+        with pg.pipeline():
+            cur = pg.cursor()
+            for tbl, cols, pk_cols, rows_data in [
+                ("nodes", ["id","kind","title","year","streams_json","solved_by","epistemic_status","distillation_status","license","source_sha256","path","one_sentence_insight","summary","operator_json"], ["id"], node_rows),
+                ("problem_structures", ["problem_id","stream","objects","unknown","constraints","objective","regime","invariants"], ["problem_id"], ps_rows),
+                ("edges", ["src","rel","dst","meta_json"], ["src","rel","dst"], ed_rows),
+                ("failed_attempts", ["id","problem_id","stream","approach","operator_class","failure_class","why_it_failed","span"], ["id"], fa_rows),
+                ("operator_interfaces", ["problem_id","stream","operator_class","requires_json","produces_json","conflicts_with_json"], ["problem_id"], oi_rows),
+                ("hypotheses", ["id","title","source_ids_json","streams_json","operator_class","structural_alignment_json","slot_match_score","prediction","test_protocol","test_result_json","prior_art_json","triviality_assessment","status"], ["id"], hy_rows),
+                ("tests", ["id","hypothesis_id","exit_code","stdout","executed_at"], ["id"], ts_rows),
+                ("gate_records", ["id","md_sha256","source_sha256","epistemic_status","auditor_score","critic_score","sympy_checks_passed","verified_at"], ["id"], gr_rows),
+            ]:
+                phs = ",".join(["%s"] * len(cols))
+                upd = ",".join(f"{c}=EXCLUDED.{c}" for c in cols if c not in pk_cols)
+                sql = f"INSERT INTO {tbl} ({','.join(cols)}) VALUES ({phs}) ON CONFLICT ({','.join(pk_cols)}) " + (f"DO UPDATE SET {upd}" if upd else "DO NOTHING")
+                if rows_data:
+                    cur.executemany(sql, rows_data)
+                if len(pk_cols) == 1 and rows_data:
+                    cur.execute(f"DELETE FROM {tbl} WHERE {pk_cols[0]} != ALL(%s)", ([r[0] for r in rows_data],))
         pg.commit()
 
     graph_digest = hashlib.sha256(json.dumps([r[0] for r in sorted(gr_rows)]).encode("utf-8")).hexdigest()

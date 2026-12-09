@@ -34,7 +34,7 @@ def get_rw_pool() -> ConnectionPool:
     with _POOL_LOCK:
         _reset_pools_if_forked()
         if _POOL_RW is None:
-            _POOL_RW = ConnectionPool(DSN_RW, min_size=2, max_size=10, timeout=15.0, open=True)
+            _POOL_RW = ConnectionPool(DSN_RW, min_size=2, max_size=10, timeout=15.0, check=ConnectionPool.check_connection, open=True)
         return _POOL_RW
 
 
@@ -43,7 +43,7 @@ def get_ro_pool() -> ConnectionPool:
     with _POOL_LOCK:
         _reset_pools_if_forked()
         if _POOL_RO is None:
-            _POOL_RO = ConnectionPool(DSN_RO, min_size=1, max_size=8, timeout=10.0, open=True)
+            _POOL_RO = ConnectionPool(DSN_RO, min_size=1, max_size=8, timeout=10.0, kwargs={"autocommit": True}, check=ConnectionPool.check_connection, open=True)
         return _POOL_RO
 
 
