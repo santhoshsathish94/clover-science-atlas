@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1907.09173",
+  "md_path": "streams/ai-solved-science/solved/2020-fedhealth-a-federated-transfer-learning-framework-for-wearable-healt-arxiv-1907.09173.md",
+  "md_sha256": "2a8e61a48d3929c07ec5e4bf9e4ff511d01267db536a730efe3340ea248480ef",
+  "source_sha256": "e8df10acc6b9ee2b63e4586be716c85b073f91b4e684a13f7d69b78b8fae94c9",
+  "canonical_title": "FedHealth: A Federated Transfer Learning Framework for Wearable Healthcare",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:38:00.403421+00:00"
+}
