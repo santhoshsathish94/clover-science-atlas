@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2004.01888",
+  "md_path": "streams/computer-science/solved/2021-fairmot-on-the-fairness-of-detection-and-re-identification-in-multip-arxiv-2004.01888.md",
+  "md_sha256": "ecd6684df1a715e48ae4104e56371bb37cf2a9f57721c63390e4fb66254e2012",
+  "source_sha256": "30f824f283053402db1e1754c13dbe4e399a4cf4a1347a557e349682a2afc587",
+  "canonical_title": "FairMOT: On the Fairness of Detection and Re-identification in Multiple Object Tracking",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:58:13.326185+00:00"
+}
