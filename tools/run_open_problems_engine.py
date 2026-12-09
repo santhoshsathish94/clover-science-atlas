@@ -381,8 +381,10 @@ def run_solver_script(py_code: str, best_witness: Any | None) -> tuple[bool, Any
             return False, None, "CPU solver timed out (>14.0s budget); tighten search loop or CP-SAT max_time_in_seconds=10.0"
         out = (r.stdout or "") + "\n" + (r.stderr or "")
         if r.returncode != 0:
-            tail = "\n".join(out.strip().splitlines()[-4:])[:280]
-            return False, None, f"Script runtime error: {tail}"
+            err_lns = [ln.strip() for ln in out.strip().splitlines() if ln.strip()]
+            last_exc = err_lns[-1] if err_lns else "nonzero_exit"
+            ctx_ln = err_lns[-2] if len(err_lns) >= 2 else ""
+            return False, None, f"Script runtime error: {last_exc} ({ctx_ln})"
         wf = td_p / "witness.json"
         if wf.is_file():
             try:
@@ -439,24 +441,27 @@ def build_cycle_prompt(prob: dict[str, Any], recent_attempts: list[tuple[Any, ..
             + (f"Relevant Verified Mechanisms from Clover Atlas:\n{atlas_block}\n\n" if atlas_block else "") +
             "IMMUTABLE THEOREM HEADER (MUST appear verbatim, word-for-word, in your file — NEVER alter types or add hypotheses, and NEVER use `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe`!):\n"
             f"```lean\n{spec['theorem_header']}\n```\n\n"
-            "Write a COMPLETE, self-contained core Lean 4.16.0 file (no Mathlib imports — core Lean 4 `Int`/`Nat`/`omega`/induction/case-splits on `k % 24` or `n % 24` work directly in Lean 4.16!). "
-            "Hint: In Lean 4.16, `omega` decides linear `Int`/`Nat` modular arithmetic (`% 2`, `% 3`, `% 24`), and for powers `2 ^ k` you can prove periodicity helper lemmas by induction on `k` (`(2 ^ (k + 24)) % M = (2 ^ k) % M` or directly `(2 ^ k) % p` period) and finish the finite residue cases with `omega` or `decide`!\n"
+            "Write a COMPLETE, self-contained core Lean 4.16.0 file (NO Mathlib imports! Mathlib tactics/lemmas like `ring`, `norm_num`, `linarith`, or unscoped `pow_add` DO NOT EXIST in core Lean 4.16!).\n"
+            "CORE LEAN 4.16.0 `Init` CHEAT-SHEET (these DO exist in core Lean 4.16):\n"
+            "- Tactics: `omega`, `decide`, `simp`, `rw [...]`, `induction k with | zero => ... | succ k ih => ...`, `rcases`, `exact`.\n"
+            "- Exact core lemmas: `Int.pow_succ`, `Nat.pow_succ`, `Int.add_emod`, `Int.sub_emod`, `Int.mul_emod`, `Nat.add_mod`, `Nat.mul_mod`.\n"
+            "- Tip for `(2 : Int) ^ k % p`: prove a tiny helper `theorem pow2_mod_period (k : Nat) : ((2 : Int) ^ (k + 24)) % 5592405 = ...` or prove `(2 : Int) ^ k % p` periodicity for each small prime `p ∈ {3,5,7,13,17,241}` by `induction k` using `Int.pow_succ` and `Int.mul_emod`, or split `k` as `24 * (k / 24) + k % 24` and finish all 24 concrete cases `k % 24 = 0..23` with `omega`!\n"
             "Output ONLY a single ```lean ... ``` block."
         )
 
     io_spec = {
-        "bklc_gf2": f"`witness.json` MUST be a JSON list of `k={spec['k']}` rows, each a list of `n={spec['n']}` ints in `{{0, 1}}`, forming a FULL-RANK generator matrix G over GF(2) maximizing exact minimum Hamming weight across all 2^k - 1 nonzero codewords.",
-        "covering_design": f"`witness.json` MUST be a JSON list of blocks, each a list of `k={spec['k']}` distinct ints in `0..{spec.get('v',0)-1}`, covering EVERY `t={spec.get('t',0)}`-subset with as FEW blocks as possible.",
-        "fmm_scheme": f"`witness.json` MUST be a JSON list of R rank-1 dicts `{{\"U\": {spec.get('n')}x{spec.get('m')}, \"V\": {spec.get('m')}x{spec.get('p')}, \"W\": {spec.get('n')}x{spec.get('p')}}}` using ONLY exact ints (or `'p/q'` strings if rationals allowed; NO floats!) satisfying all exact Brent equations for <{spec.get('n')}x{spec.get('m')}x{spec.get('p')}> matrix multiplication with minimal R.",
+        "bklc_gf2": f"`witness.json` MUST be a JSON list of `k={spec.get('k')}` rows, each a list of `n={spec.get('n')}` ints in `{{0, 1}}`, forming a FULL-RANK generator matrix G over GF(2) maximizing exact minimum Hamming weight across all 2^k - 1 nonzero codewords.",
+        "covering_design": f"`witness.json` MUST be a JSON list of blocks, each a list of `k={spec.get('k')}` distinct ints in `0..{spec.get('v',0)-1}`, covering EVERY `t={spec.get('t',0)}`-subset with as FEW blocks as possible.",
+        "fmm_scheme": f"`witness.json` MUST be a JSON list of R rank-1 dicts `{{\"U\": {spec.get('n')}x{spec.get('m')}, \"V\": {spec.get('m')}x{spec.get('p')}, \"W\": {spec.get('n')}x{spec.get('p')}}}` using ONLY exact Python `int`s (or `'p/q'` rational strings like `'1/2'` if rationals allowed — NEVER raw floats! If you use float ALS/gradient search, round/snap entries via `int(round(x))` or `str(Fraction(x).limit_denominator(8))` and ALWAYS write your lowest-error R={int(prob['target_goal_bound'])} tensor to `witness.json` even if >0 Brent equations remain!).",
         "capset": f"`witness.json` MUST be a JSON list of distinct points in `{{0,1,2}}^{spec.get('d')}` containing NO three distinct collinear points `x + y + z == 0 (mod 3)`, maximizing set size.",
         "sidon": f"`witness.json` MUST be a JSON list of distinct ints in `1..{spec.get('N_max')}` whose pairwise sums `a + b` (`a <= b`, INCLUDING `a + a`!) are ALL distinct, maximizing set size.",
-        "ramsey": f"`witness.json` MUST be an `n={spec.get('n')}` by `n={spec.get('n')}` symmetric 0/1 adjacency matrix (zero diagonal) with ZERO `{spec.get('s')}`-cliques (`K_{spec.get('s')}`) AND ZERO `{spec.get('t')}`-independent sets (`I_{spec.get('t')}`). (Tip: circulant / Paley / tabu-flipping edges that participate in the fewest violations works well within 10s!)",
+        "ramsey": f"`witness.json` MUST be an `n={spec.get('n')}` by `n={spec.get('n')}` symmetric 0/1 adjacency matrix (zero diagonal) with ZERO `{spec.get('s')}`-cliques (`K_{spec.get('s')}`) AND ZERO `{spec.get('t')}`-independent sets (`I_{spec.get('t')}`). ALWAYS write your lowest-violation n={spec.get('n')} matrix to `witness.json` before exiting so the elite pool checkpoints your progress!",
     }[kind]
 
     best_note = (
-        "`current_best_witness.json` is ALREADY saved in your working directory — load it (`json.load(open('current_best_witness.json'))`), inspect the colliding elements listed above, and improve it rather than starting from scratch!"
+        "`current_best_witness.json` is ALREADY mounted in your working directory (sampled from our top-5 diverse elite pool) — load it (`json.load(open('current_best_witness.json'))`), inspect the colliding elements listed above, and improve it!"
         if best_witness is not None else
-        "No valid witness saved yet (`current_best_witness.json` absent) — construct a clean valid initial witness and refine it within 10 seconds!"
+        "FRESH BASIN START (`current_best_witness.json` omitted intentionally for diversity or Cycle 1) — construct a fresh valid/low-violation witness and refine it within 10 seconds!"
     )
 
     return (
@@ -465,8 +470,9 @@ def build_cycle_prompt(prob: dict[str, Any], recent_attempts: list[tuple[Any, ..
         f"Recent Deterministic Verifier Observations (GOLDEN RULE — Look at what actually collided!):\n{hist_txt}\n\n"
         f"Best-Witness Checkpoint: {best_note}\n\n"
         + (f"Relevant Verified Mechanisms from Clover Atlas:\n{atlas_block}\n\n" if atlas_block else "") +
-        f"Exact Output Format: Write a self-contained Python 3 script (`<= 10.5s` runtime!) using `numpy`, `ortools.sat.python.cp_model`, `pysat`, `z3`, `sympy`, or `g++ -O3` that writes `witness.json` in the current directory.\n"
+        f"Exact Output Format: Write a CONCISE (<110 lines!), self-contained Python 3 script (`<= 10.5s` runtime!) using `numpy`, `ortools.sat.python.cp_model`, `pysat`, `z3`, `sympy`, or `g++ -O3` that writes `witness.json` in the current directory.\n"
         f"- {io_spec}\n"
+        "- CRITICAL: ALWAYS write your best candidate to `witness.json` in the current directory BEFORE exiting (even if partial/imperfect!), NEVER put self-aborting `assert` statements, and if compiling C++ ALWAYS compile to `./solver` in the current working directory (NEVER `/tmp/...` which collides across parallel workers!).\n"
         "- Do NOT generate duplicate constructions already listed in Recent Verification History.\n"
         "Output ONLY a single ```python ... ``` code block."
     )
@@ -511,7 +517,8 @@ def export_open_problems_ledger() -> None:
     ]
     for pid, ar, gs, title, kb, tg, sense, best, st, cyc, src in probs:
         b_str = f"{best:g}" if best is not None else "—"
-        lines.append(f"| `{pid}` | `{ar}` | `{gs}` | `{sense}` | `{kb:g}` | `{tg:g}` | **{b_str}** | {cyc} | `{st}` |")
+        st_disp = f"active (ties_known_best={kb:g})" if (st == "active" and best is not None and best == kb and gs == "gate2_open_world_gap") else st
+        lines.append(f"| `{pid}` | `{ar}` | `{gs}` | `{sense}` | `{kb:g}` | `{tg:g}` | **{b_str}** | {cyc} | `{st_disp}` |")
 
     lines.extend([
         "",
@@ -536,6 +543,66 @@ def export_open_problems_ledger() -> None:
         "candidate_world_records": cand_wins,
         "tools_used": dict(tool_rows),
     }, indent=2), encoding="utf-8")
+
+
+import random
+
+ELITE_DIR = Path("/mnt/nvme1/atlas-graph/elite_pool")
+ELITE_LOCK = threading.Lock()
+
+
+def _elite_rank_key(sense: str, valid_both: bool, score: float | None, obs: str) -> tuple[int, float]:
+    """Higher tuple is better. Valid witnesses always outrank invalid partial witnesses; among partial witnesses, fewer Verifier-A violations win!"""
+    if valid_both and score is not None:
+        return (1, float(score) if sense == "max" else -float(score))
+    m_v = re.search(r"violated\s+(\d+)/", obs) or re.search(r"\[min_viol=(\d+)\]", obs) or re.search(r":\s*(\d+)/\d+\s+\d+-subsets uncovered", obs)
+    if m_v:
+        return (0, -float(int(m_v.group(1))))
+    return (-1, -1e9)
+
+
+def sample_elite_witness(pid: str, fallback_best_path: str | None) -> tuple[Any | None, bool]:
+    """20% fresh restart to escape rigid local basins; 80% uniform sample from top-5 diverse Verifier-A elite pool."""
+    if random.random() < 0.20:
+        return None, True
+    ep = ELITE_DIR / f"{pid}.json"
+    with ELITE_LOCK:
+        if ep.is_file():
+            try:
+                pool = json.loads(ep.read_text(encoding="utf-8"))
+                if pool:
+                    picked = random.choice(pool[:5])
+                    return picked["witness"], False
+            except Exception:
+                pass
+    if fallback_best_path and (REPO_ROOT / fallback_best_path).is_file():
+        try:
+            return json.loads((REPO_ROOT / fallback_best_path).read_text(encoding="utf-8")), False
+        except Exception:
+            pass
+    return None, False
+
+
+def update_elite_pool(pid: str, sense: str, valid_both: bool, score: float | None, w_sha: str, obs: str, witness_payload: Any) -> None:
+    if witness_payload is None or w_sha == "invalid":
+        return
+    rk = _elite_rank_key(sense, valid_both, score, obs)
+    if rk[0] < 0:
+        return
+    ELITE_DIR.mkdir(parents=True, exist_ok=True)
+    ep = ELITE_DIR / f"{pid}.json"
+    with ELITE_LOCK:
+        pool = []
+        if ep.is_file():
+            try:
+                pool = json.loads(ep.read_text(encoding="utf-8"))
+            except Exception:
+                pool = []
+        if any(item.get("sha") == w_sha for item in pool):
+            return
+        pool.append({"sha": w_sha, "rk": list(rk), "obs": obs[:140], "witness": witness_payload})
+        pool.sort(key=lambda x: tuple(x["rk"]), reverse=True)
+        ep.write_text(json.dumps(pool[:5]), encoding="utf-8")
 
 
 def arena_worker_loop(fleet: OpenFleet, arena: str, slot_idx: int, stop_ev: threading.Event) -> None:
@@ -568,12 +635,7 @@ def arena_worker_loop(fleet: OpenFleet, arena: str, slot_idx: int, stop_ev: thre
                     FROM open_problem_attempts WHERE problem_id = %s ORDER BY attempt_id DESC LIMIT 6
                 """, (pid,)).fetchall()
 
-            best_witness = None
-            if prob["best_witness_path"] and (REPO_ROOT / prob["best_witness_path"]).is_file() and not is_lean:
-                try:
-                    best_witness = json.loads((REPO_ROOT / prob["best_witness_path"]).read_text(encoding="utf-8"))
-                except Exception:
-                    best_witness = None
+            best_witness, fresh_restart = (None, False) if is_lean else sample_elite_witness(pid, prob["best_witness_path"])
 
             atlas_block = ""
             recalled_ids: list[str] = []
@@ -587,17 +649,17 @@ def arena_worker_loop(fleet: OpenFleet, arena: str, slot_idx: int, stop_ev: thre
 
             t0 = time.perf_counter()
             prompt = build_cycle_prompt(prob, recent, best_witness, atlas_block)
-            reply, eid, box, tok_s = fleet.call_engineer(arena, prompt, session_id=f"open_{pid}_c{prob['cycles_run']+1}_{slot_idx}")
+            reply, eid, box, tok_s = fleet.call_engineer(arena, prompt, session_id=f"open_{pid}_c{prob['cycles_run']+1}_{slot_idx}", max_tokens=4400)
 
             if is_lean:
                 m_l = LEAN_BLOCK_RE.search(reply)
-                lean_src = m_l.group(1).strip() if m_l else reply.strip()
+                lean_src = m_l.group(1).strip() if m_l else re.sub(r"^```lean4?\s*\n?", "", reply.strip()).rstrip("`").strip()
                 tool_used, unused_tools = detect_tools_used(lean_src, is_lean=True)
                 ok_a, ok_b, score, w_sha, obs = V.verify_lean4_proof(lean_src, prob["spec"]["theorem_header"], prob["spec"]["theorem_name"])
                 witness_payload: Any = lean_src
             else:
                 m_p = PY_BLOCK_RE.search(reply)
-                py_src = m_p.group(1).strip() if m_p else reply.strip()
+                py_src = m_p.group(1).strip() if m_p else re.sub(r"^```python\s*\n?", "", reply.strip()).rstrip("`").strip()
                 tool_used, unused_tools = detect_tools_used(py_src, is_lean=False)
                 run_ok, witness_payload, run_msg = run_solver_script(py_src, best_witness)
                 if not run_ok:
@@ -607,6 +669,10 @@ def arena_worker_loop(fleet: OpenFleet, arena: str, slot_idx: int, stop_ev: thre
 
             wall_ms = (time.perf_counter() - t0) * 1000.0
             valid_both = bool(ok_a and ok_b)
+            if not is_lean and witness_payload is not None:
+                update_elite_pool(pid, prob["sense"], valid_both, score, w_sha, obs, witness_payload)
+            if fresh_restart:
+                obs = "[FRESH_RESTART] " + obs
 
             with PG.ro_conn() as conn:
                 dup = conn.cursor().execute("SELECT COUNT(*) FROM open_problem_attempts WHERE problem_id=%s AND witness_sha256=%s", (pid, w_sha)).fetchone()[0]

@@ -333,12 +333,39 @@ def verify_ramsey_witness(adj_matrix: list[list[int]], n: int, s: int, t: int) -
     full_m = (1 << n) - 1
     comp_masks = [(full_m ^ g_masks[i]) ^ (1 << i) for i in range(n)]
 
-    bad_clique = _find_k_clique_bitmask(g_masks, s)
-    if bad_clique is not None:
-        return False, False, 0.0, w_sha, f"Contains forbidden K_{s} clique on vertices {bad_clique}"
-    bad_indep = _find_k_clique_bitmask(comp_masks, t)
-    if bad_indep is not None:
-        return False, False, 0.0, w_sha, f"Contains forbidden independent set I_{t} on vertices {bad_indep}"
+    # Count up to 250 violating s-cliques / t-independent sets deterministically in Verifier A for elite-pool diagnostic!
+    def _sample_viols(masks: list[int], target_k: int, cap: int = 150) -> list[list[int]]:
+        out: list[list[int]] = []
+        def dfs(chosen: list[int], cand_mask: int) -> None:
+            if len(out) >= cap:
+                return
+            need = target_k - len(chosen)
+            if need == 0:
+                out.append(chosen)
+                return
+            if cand_mask.bit_count() < need:
+                return
+            cm = cand_mask
+            while cm and len(out) < cap:
+                lsb = cm & -cm
+                v = lsb.bit_length() - 1
+                cm ^= lsb
+                if cm.bit_count() + 1 < need:
+                    break
+                dfs(chosen + [v], cm & masks[v])
+        dfs([], (1 << n) - 1)
+        return out
+
+    bad_cliques = _sample_viols(g_masks, s, 150)
+    bad_indeps = _sample_viols(comp_masks, t, 150)
+    tot_v = len(bad_cliques) + len(bad_indeps)
+    if tot_v > 0:
+        parts = []
+        if bad_cliques:
+            parts.append(f"{len(bad_cliques)}{'+' if len(bad_cliques)>=150 else ''} K_{s} cliques (e.g. {bad_cliques[:2]})")
+        if bad_indeps:
+            parts.append(f"{len(bad_indeps)}{'+' if len(bad_indeps)>=150 else ''} I_{t} indep-sets (e.g. {bad_indeps[:2]})")
+        return False, False, -float(tot_v), w_sha, f"[min_viol={tot_v}] Graph on n={n} has " + " and ".join(parts)
 
     # Verifier B: Independent OR-Tools CP-SAT exact search for K_s or I_t!
     from ortools.sat.python import cp_model
