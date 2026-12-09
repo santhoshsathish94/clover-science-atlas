@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3121847382",
+  "md_path": "streams/economics/solved/2016-intangible-capital-and-the-investment-q-relation-w3121847382.md",
+  "md_sha256": "0bd26b7947fc7b0e4d486d4f9a4e2daf68d2e21c22abf8474841eed975b413f4",
+  "source_sha256": "d01aaeac5a03ce1c978942a85a63b5dfe2fbf026eb0b310818f17ecde453e9e3",
+  "canonical_title": "Intangible capital and the investment-q relation",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:26:02.148850+00:00"
+}
