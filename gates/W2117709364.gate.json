@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2117709364",
+  "md_path": "streams/physics/solved/1997-m-theory-as-a-matrix-model-a-conjecture-w2117709364.md",
+  "md_sha256": "7daed907de4aeb663b9d7c1d7eb1907ae0b669c1dff55b7aee9785226a1a1a6a",
+  "source_sha256": "2f37da1cad7e1ae2f1d73ab33676d38eb18c23de973b53b13ce3003d307c395b",
+  "canonical_title": "M theory as a matrix model: A conjecture",
+  "canonical_year": 1997,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:01:02.243732+00:00"
+}
