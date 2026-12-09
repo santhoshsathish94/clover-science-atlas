@@ -84,7 +84,7 @@ class TeamState:
         self.counters: dict[str, int] = defaultdict(int)
         self.eng_metrics: dict[str, dict[str, Any]] = {
             f"eng-{i:02d}": {"calls": 0, "tokens_decode_s_sum": 0.0, "active_task": "idle", "completed_items": 0, "revisions_run": 0}
-            for i in range(20)
+            for i in range(24)
         }
         self.last_scout_at_trusted = 0
 
