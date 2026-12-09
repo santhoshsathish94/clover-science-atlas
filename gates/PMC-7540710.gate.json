@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7540710",
+  "md_path": "streams/earth-climate/solved/2020-global-declines-in-human-driven-mangrove-loss-pmc-7540710.md",
+  "md_sha256": "11df06b2f54a2197300a3787f673f746d40bb7eb0d5dee66b2641801fe389e4c",
+  "source_sha256": "a79f68df69d36bf6e0e38f7fa4f038757154f168ed45f085aad3045a4c5b7159",
+  "canonical_title": "Global declines in human\u2010driven mangrove loss",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:05:12.084843+00:00"
+}
