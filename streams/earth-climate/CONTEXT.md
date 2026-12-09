@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:31 UTC] `W3145373632` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 02:33 UTC] `PMC-5467230` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:33 UTC] `W1989120577` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 02:33 UTC] `W2919496064` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a synthesis/review letter that quantifies global trends in marine heatwave
 frequency and intensity, compiles a meta-analysis of
@@ -19,3 +17,5 @@ frequency and intensity, compiles a meta-analysis of
 - [2026-12-09 02:42 UTC] `PMC-5316856` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive analysis of temporal trends in alien species first records. It compiles a database of 45,813 first re
 - [2026-12-09 02:42 UTC] `W3144689495` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale cost-estimation synthesis using the InvaCost database to quantify and model the economic costs of biological inva
 - [2026-12-09 02:44 UTC] `PMC-3290560` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:45 UTC] `PMC-3562447` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports large-scale observational correlations between tree species richness and multiple ecosystem services (biomass, soil carbon
+- [2026-12-09 02:45 UTC] `W2158662288` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
