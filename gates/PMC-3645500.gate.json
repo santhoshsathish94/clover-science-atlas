@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3645500",
+  "md_path": "streams/medicine/solved/2012-effect-of-physical-inactivity-on-major-non-communicable-diseases-wor-pmc-3645500.md",
+  "md_sha256": "333debd36d2e10ba6e0b35a9c6a33cc8facd12e481adbf94cc1e081e4546048a",
+  "source_sha256": "299432eac38eb3ac462c5b3c5cc990440f3d73d1c53d4bfcf8d5f658a4ff55d7",
+  "canonical_title": "Effect of physical inactivity on major non-communicable diseases worldwide: an analysis of burden of disease and life expectancy",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:48:30.175610+00:00"
+}
