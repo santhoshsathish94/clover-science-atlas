@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4740901",
   "md_path": "streams/engineering/solved/2016-exceptional-damage-tolerance-of-a-medium-entropy-alloy-crconi-at-cry-pmc-4740901.md",
-  "md_sha256": "69caf4d04140a3e6aedd21ae381e304a96b814e58843aa9f8580007f42a5c065",
+  "md_sha256": "ec7f94bc26b3789527696f1f45e97e9a21f76aa2705aa2dd5661fce62cfd0f68",
   "source_sha256": "785bfb97e836521f699ea3c7358f24d9910cb00d181042408639dbb275a404f2",
   "canonical_title": "Exceptional damage-tolerance of a medium-entropy alloy CrCoNi at cryogenic temperatures",
   "canonical_year": 2016,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 4,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:19:00.949036+00:00"
+  "verified_at": "2026-12-09T06:56:55.183922+00:00"
 }
