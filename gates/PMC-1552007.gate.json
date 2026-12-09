@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-1552007",
+  "md_path": "streams/earth-climate/solved/2006-translocation-of-inhaled-ultrafine-manganese-oxide-particles-to-the-pmc-1552007.md",
+  "md_sha256": "e8c8e1bf07c29353a5f98e878149c130426c9dcc5359d18406f81f1a70ea1348",
+  "source_sha256": "b2afcecdff17aace2769007fd1737499a6950e747ff18ea567e25f90b2f38d0d",
+  "canonical_title": "Translocation of Inhaled Ultrafine Manganese Oxide Particles to the Central Nervous System",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:30:09.934643+00:00"
+}
