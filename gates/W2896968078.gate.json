@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2896968078",
+  "md_path": "streams/materials/solved/2018-magnetic-hysteresis-up-to-80-kelvin-in-a-dysprosium-metallocene-sing-w2896968078.md",
+  "md_sha256": "821d6fb8737fe5740fd1ab504e574ec0fa003f785dd045411ff67f38d1fe6ca4",
+  "source_sha256": "ee569d7fa62a453aad2ed95bf936381d6b3e3963f150887d6de053fe467884bf",
+  "canonical_title": "Magnetic hysteresis up to 80 kelvin in a dysprosium metallocene single-molecule magnet",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:32:21.992789+00:00"
+}
