@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-11446842",
   "md_path": "streams/neuroscience/solved/2024-neuronal-wiring-diagram-of-an-adult-brain-pmc-11446842.md",
-  "md_sha256": "0fd38ce211320d2b401f886f9d515eb2343e8f9e1ceb309cbdd250ba98256905",
+  "md_sha256": "0a5edeff9debd6db7d510297078cfc3cad43834c426fed0eea56eb405c8917f4",
   "source_sha256": "408fa1ccf250d7913f6fa0361d6332611f4a0138fb5d5a46c5a2a96fa0920abe",
   "canonical_title": "Neuronal wiring diagram of an adult brain",
   "canonical_year": 2024,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:10:45.411678+00:00"
+  "verified_at": "2026-12-09T02:18:40.477106+00:00"
 }
