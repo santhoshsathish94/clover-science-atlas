@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5465511",
   "md_path": "streams/chemistry/solved/2017-scalable-electrochemical-oxidation-of-unactivated-c-h-bonds-pmc-5465511.md",
-  "md_sha256": "fe66eb360521a2762c1dc6ef151c161c2c8df98ab7afd301a5d53b0cb919669e",
+  "md_sha256": "37e40884a0dbc1f9d8c62e7d7c51da794fc1c45c2b0691a7999b2d214e02e2c4",
   "source_sha256": "f6b68db4c1647f82db1ba748575db551e490beea9411c614426a6145b1e03446",
   "canonical_title": "Scalable, Electrochemical Oxidation of Unactivated C\u2013H Bonds",
   "canonical_year": 2017,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:24:09.389112+00:00"
+  "verified_at": "2026-12-09T06:31:19.877530+00:00"
 }
