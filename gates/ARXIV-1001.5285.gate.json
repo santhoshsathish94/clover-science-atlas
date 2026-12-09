@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1001.5285",
+  "md_path": "streams/physics/solved/2010-identification-of-influential-spreaders-in-complex-networks-arxiv-1001.5285.md",
+  "md_sha256": "c66501c38f1f5eee4255d714c99f737713c2f4a24580ac104e2aa07e9e1fd787",
+  "source_sha256": "89257e34668c5644340e141282d8407179dec7a6457e33dbf2b19f1b1fb4db82",
+  "canonical_title": "Identification of influential spreaders in complex networks",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:29:48.848017+00:00"
+}
