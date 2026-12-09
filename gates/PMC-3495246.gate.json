@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3495246",
+  "md_path": "streams/biology-genetics/solved/2011-tet-proteins-can-convert-5-methylcytosine-to-5-formylcytosine-and-5-pmc-3495246.md",
+  "md_sha256": "95bfd9f8c2a527ceb7570c5854f1551103c4d41ae348a342e91f792f74de44e6",
+  "source_sha256": "f4732580c6edff01ef8631f44e90f6c993931c03ce0054aa824885b4b38f0da4",
+  "canonical_title": "Tet Proteins Can Convert 5-Methylcytosine to 5-Formylcytosine and 5-Carboxylcytosine",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:16:22.795406+00:00"
+}
