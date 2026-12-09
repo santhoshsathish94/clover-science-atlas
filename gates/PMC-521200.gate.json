@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-521200",
+  "md_path": "streams/mathematics/solved/2003-alternatives-for-logistic-regression-in-cross-sectional-studies-an-e-pmc-521200.md",
+  "md_sha256": "e6bed43cb257e7874a2c80005f869c8da6745120a18ca40671455524b6ef9199",
+  "source_sha256": "539b95c4d4d7bad0f3b32f72367f9da49998000e57febf88ca1f7cef7559cc2a",
+  "canonical_title": "Alternatives for logistic regression in cross-sectional studies: an empirical comparison of models that directly estimate the prevalence ratio",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:10:39.957588+00:00"
+}
