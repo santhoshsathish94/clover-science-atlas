@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13009196",
+  "md_path": "streams/engineering/solved/2026-a-self-powered-hydrogel-electronic-skin-with-decoupled-multimodal-se-pmc-13009196.md",
+  "md_sha256": "c43f91da31672b94bde2ce3cc42ea9270420327f23883b536f884742d1a0a579",
+  "source_sha256": "34425865188bb090c184098fdebb9865974492bb81857370ac681f6eea3f3f06",
+  "canonical_title": "A self-powered hydrogel electronic skin with decoupled multimodal sensing for closed-loop human-machine interactions",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:32:18.682072+00:00"
+}
