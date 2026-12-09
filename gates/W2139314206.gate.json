@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2139314206",
+  "md_path": "streams/earth-climate/solved/2011-development-and-evaluation-of-an-earth-system-model-hadgem2-w2139314206.md",
+  "md_sha256": "64e3efd7afe216f97918b425625f4275d5013d06c5c8ec0959e5e1ffb63e78af",
+  "source_sha256": "9c70b37f926120178fadd5a9be5509cd3c6a27bac344ea4c222cf78ca836c5d5",
+  "canonical_title": "Development and evaluation of an Earth-System model \u2013 HadGEM2",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:26:07.962056+00:00"
+}
