@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2185580901",
+  "md_path": "streams/economics/solved/2019-monetary-policy-and-the-redistribution-channel-w2185580901.md",
+  "md_sha256": "6132cbf4473bda75961d9542b8731f3b72c2fffba367bd10a87b948684a25f13",
+  "source_sha256": "cce41881a284cd78b966af4331bfad7a20ed3e7ceabf84d0c992b9ebe60adfeb",
+  "canonical_title": "Monetary Policy and the Redistribution Channel",
+  "canonical_year": 2019,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:52:49.260349+00:00"
+}
