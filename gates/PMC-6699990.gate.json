@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6699990",
+  "md_path": "streams/biology-genetics/solved/2019-supplementation-with-akkermansia-muciniphila-in-overweight-and-obese-pmc-6699990.md",
+  "md_sha256": "11b14968c036b0e204951b5b57b40e5bf1c9c7d797716b06baa29d34a7c837d9",
+  "source_sha256": "516117ce0a52e9c63dd64c4ae5474854e63e13fe2526ad61318772a947dc03f0",
+  "canonical_title": "Supplementation with Akkermansia muciniphila in overweight and obese human volunteers: a proof-of-concept exploratory study",
+  "canonical_year": 2019,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:51:02.457533+00:00"
+}
