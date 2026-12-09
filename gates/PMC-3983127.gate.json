@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3983127",
+  "md_path": "streams/chemistry/solved/2014-a-non-diazo-approach-to-oxo-gold-carbenes-via-gold-catalyzed-alkyne-pmc-3983127.md",
+  "md_sha256": "1b28b1451138405c0528e5c38072db9c5650dcbbd9c99bb57f7744fcdecf2519",
+  "source_sha256": "add695954f8d97af7ad8196b26ffb85f05a7f7743417402293c27bfae7152292",
+  "canonical_title": "A Non-Diazo Approach to \u03b1-Oxo Gold Carbenes via Gold-Catalyzed Alkyne Oxidation",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:06:02.028381+00:00"
+}
