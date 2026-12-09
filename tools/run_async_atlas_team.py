@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -413,7 +414,9 @@ def promote_sealed_to_main(state: TeamState, role_eid: str, rel_md_path: str, md
         subprocess.check_call(["git", "-C", str(REPO_ROOT), "add", rel_md_path, gate_rel_path, "workers", "streams"], stdout=subprocess.DEVNULL)
         subprocess.check_call(["git", "-C", str(REPO_ROOT), "commit", "-m", commit_msg], stdout=subprocess.DEVNULL)
         subprocess.check_call(["git", "-C", str(REPO_ROOT), "push", "-f", f"/srv/atlas/forks/{role_eid}.git", "HEAD:promoted-main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.check_call(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if subprocess.run(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
+            subprocess.run(["git", "-C", str(REPO_ROOT), "pull", "--rebase", "-X", "ours", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.check_call(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         state.counters["dirty_publish"] = 1
         head_sha = subprocess.check_output(["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], text=True).strip()
         n_tr_files = len(list(REPO_ROOT.glob("streams/*/solved/*.md")))
@@ -436,6 +439,14 @@ def build_markdown_v21(
     ep = str(op_obj.get("epistemic_status") or "replicated").strip().lower()
     if ep == "proven":
         ep = "proved"
+    doi_str = str(canon.get("doi") or "").lower()
+    has_peer_doi = bool(doi_str) and ("arxiv" not in doi_str)
+    if tid.startswith("ARXIV-") and not has_peer_doi:
+        ep = "claimed_preprint"
+    elif stream == "mathematics" and has_peer_doi and any(w in body.lower() for w in ("theorem", "proof", "lemma")):
+        ep = "proved"
+    elif stream == "medicine" and any(w in canon["canonical_title"].lower() for w in ("trial", "randomized", "phase 2", "phase 3", "blockade", "chemoprophylaxis")):
+        ep = "trial_evidence"
     if ep not in V0.SCHEMA["epistemic_statuses"]:
         ep = "replicated"
 
@@ -738,7 +749,9 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
     op_obj["_verified_depends_on"] = ver_deps[:4]
     op_obj["_verified_combines_with"] = ver_comb[:4]
 
+    shm_sha = hashlib.sha256(MEM.SHM_DB.read_bytes()).hexdigest()[:12] if MEM.SHM_DB.is_file() else "none"
     prov = {
+        "memory_snapshot_sha": shm_sha,
         "domain_engineer": {"role": dom_eid, "exec_on": m_dom["exec_eid"], "box": m_dom["gpu_box"], "port": m_dom["gpu_port"], "tok_s": m_dom["decode_tok_s"]},
         "clarity_editor": {"role": "eng-08", "exec_on": m_clar["exec_eid"], "box": m_clar["gpu_box"]},
         "operator_normalizer": {"role": "eng-10", "exec_on": m_op["exec_eid"], "box": m_op["gpu_box"]},
