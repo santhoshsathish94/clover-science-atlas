@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10910659",
+  "md_path": "streams/medicine/solved/2023-development-and-validation-of-the-american-heart-association-s-preve-pmc-10910659.md",
+  "md_sha256": "a8a9e2848f31c17ff12f72939934d326bd3398a2c09dbb7cdc28932ed3f5cc05",
+  "source_sha256": "2afae8fc7df6fe4815fd10e57ec2de96ba9023ee1c5b1ecec6be090f1d899159",
+  "canonical_title": "Development and Validation of the American Heart Association\u2019s PREVENT Equations",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:34:58.995591+00:00"
+}
