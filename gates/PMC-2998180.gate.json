@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2998180",
+  "md_path": "streams/medicine/solved/2009-inhibition-of-hedgehog-signaling-enhances-delivery-of-chemotherapy-i-pmc-2998180.md",
+  "md_sha256": "2700ee63c1d582b61e338c33e3aeebd78b22cfda4fca3abd008dd4b25fc42f6a",
+  "source_sha256": "77e69ed1cfc66220a17b9d21002f44f0e590206b10c303a30cc9f833b002c373",
+  "canonical_title": "Inhibition of Hedgehog Signaling Enhances Delivery of Chemotherapy in a Mouse Model of Pancreatic Cancer",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:29:01.472879+00:00"
+}
