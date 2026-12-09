@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2207055384",
+  "md_path": "streams/earth-climate/solved/2015-structure-from-motion-photogrammetry-in-physical-geography-w2207055384.md",
+  "md_sha256": "87399d471e291e2c608b8636c149a9ed31cb6cab7753ec5dc4ed45c856be8d22",
+  "source_sha256": "2bde78317df7ecc2d12bca433988c81d8d8141b15b88c2293f08ee74253163f4",
+  "canonical_title": "Structure from motion photogrammetry in physical geography",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:07:25.088007+00:00"
+}
