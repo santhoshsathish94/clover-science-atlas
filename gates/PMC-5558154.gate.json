@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5558154",
+  "md_path": "streams/neuroscience/solved/2017-discovering-event-structure-in-continuous-narrative-perception-and-m-pmc-5558154.md",
+  "md_sha256": "117a89d2ded48656332b7c1da47a1fe310f1235751f6abe9d5a21a2462143463",
+  "source_sha256": "b91fe3b1c2f702f7ae704b2ee5297b0f418b6676cd6cd83b7ac452e0e42eb1ac",
+  "canonical_title": "Discovering Event Structure in Continuous Narrative Perception and Memory",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:12:58.703459+00:00"
+}
