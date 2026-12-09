@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2750039",
+  "md_path": "streams/neuroscience/solved/2009-cortical-hubs-revealed-by-intrinsic-functional-connectivity-mapping-pmc-2750039.md",
+  "md_sha256": "6eb94b038828a63439e4b59935513081f71948eb1bf97362b6fa105b8722717c",
+  "source_sha256": "6ceefceb3bc8bfd10f24c6e671c923a8420352216bb12738882719197deaddf2",
+  "canonical_title": "Cortical Hubs Revealed by Intrinsic Functional Connectivity: Mapping, Assessment of Stability, and Relation to Alzheimer's Disease",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:20:19.553650+00:00"
+}
