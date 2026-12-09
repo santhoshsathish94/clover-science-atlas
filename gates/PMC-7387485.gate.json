@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7387485",
+  "md_path": "streams/ai-solved-science/solved/2020-federated-learning-in-medicine-facilitating-multi-institutional-coll-pmc-7387485.md",
+  "md_sha256": "9662946d5fb8b459faa2a542347fa676f4b99b10e5af02c0c38c85ec1d3330a1",
+  "source_sha256": "2270ec5a3f2a10daf0b03a9b18ff577538074f42630c74d37a5c0105cad93028",
+  "canonical_title": "Federated learning in medicine: facilitating multi-institutional collaborations without sharing patient data",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:33:55.875591+00:00"
+}
