@@ -12,133 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 32bb948d3f3f3a1653eb93d8a7d6026a4028d18380b0f1cbfee31512f0f142a9
-one_sentence_insight: Building separate sentiment lexicons for affirmative and negated contexts from hashtag-annotated
-  tweets captures how negation shifts intensity rather than flipping polarity.
-the_trick: The authors harvest millions of tweets tagged with positive or negative sentiment hashtags
-  and compute PMI-based scores for every unigram and bigram, then split the corpus into affirmative-context
-  and negated-context subcorpora to build three separate lexicons (Base, AffLex, NegLex). This lets the
-  system learn that negation shifts sentiment intensity in a word-specific, asymmetric way—e.g., "not
-  terrible" stays mildly negative rather than flipping to positive—rather than applying a blanket polarity
-  reversal.
-counterfactual: Without the negated-context lexicon, a conventional polarity-reversal strategy would incorrectly
-  treat "wasn't terrible" as strongly positive, because it would assume the strong negative term "terrible"
-  flips sign under negation, when in reality "not terrible" is only mildly positive.
+one_sentence_insight: Automatically built tweet-specific sentiment lexicons with separate affirmative
+  and negated context scores dramatically outperform small manually curated lexicons for short informal
+  text.
+the_trick: Instead of flipping polarity for negated words, the authors build a dedicated Negated Context
+  Lexicon where every term receives its own empirically measured sentiment score under negation via PMI,
+  capturing the fact that negation shifts intensity differently per word rather than uniformly reversing
+  sign. Combined with hashtag-seeded and emoticon-seeded corpora that automatically generate tens of thousands
+  of lexicon entries covering informal Twitter vocabulary, the system achieves both breadth and negation-aware
+  nuance.
+counterfactual: Without automatic lexicons, the system would lack coverage for informal Twitter vocabulary
+  (elongated words, hashtags, creative spellings), missing roughly 64% of tokens absent from manual lexicons.
+  Without the separate NegLex, negation would be handled by blanket polarity reversal, which is wrong
+  for 82% of negated negative terms that merely shift intensity rather than flipping sign.
 enabling_conditions:
-- Large-scale hashtag-annotated tweet corpus (~2 million tweets) providing domain-specific vocabulary
-  coverage far beyond manual lexicons
-- PMI-based scoring that naturally captures co-occurrence strength between terms and sentiment categories
-  without manual annotation
-- Negation scope detection via surface-level cues (negation word to next punctuation) to partition corpus
-  into affirmative and negated subcorpora
-- Rich feature engineering combining lexicon scores, word/character n-grams, POS-tagged features, emoticon
-  counts, and elongation indicators fed into a linear-kernel SVM
+- Large hashtag-seeded Twitter corpus (~2 million tweets) collected via API polling with seed words from
+  Roget's Thesaurus
+- PMI-based scoring that assigns continuous sentiment scores rather than binary polarity labels
+- Negation scope defined as the span from a negation word to the next punctuation mark, enabling clean
+  corpus splitting
+- Supervised linear-kernel SVM that can consume heterogeneous feature sets (multiple lexicons, n-grams,
+  character n-grams, POS features) simultaneously
+- Availability of SemEval-2013 labeled training data for tweets to train and tune the classifier
 problem_structure:
-  objects: Short informal text messages (tweets, SMS) averaging ~22 tokens, each containing a mix of lexical
-    tokens, hashtags, emoticons, URLs, user mentions, and creative spellings. Each token is scored by
-    sentiment lexicons that map terms to real-valued polarity scores.
-  unknown: A mapping from each short text (and each term within it) to a sentiment label (positive, negative,
-    neutral), learned from limited labeled training data (~8,000 messages).
-  constraints: Training data is small (8,258 messages). Over 30% of tokens in test sets are out-of-dictionary
-    named entities or mentions. Existing manual lexicons cover only a few thousand words, leaving most
-    informal vocabulary unscored. Negation affects different words asymmetrically—only 18% of positive
-    terms fully reverse polarity under negation.
-  objective: Maximize accuracy of sentiment classification at both message level (3-class) and term level,
-    measured by competition ranking on SemEval-2013 benchmark.
-  regime: 'Small-sample, high-sparsity regime: limited labeled data combined with massive vocabulary sparsity
-    from informal, domain-specific text where most tokens are unseen by general-purpose resources.'
-  invariants: Sentiment polarity of a term is context-dependent but statistically stable across large
-    corpora—PMI scores converge as corpus size grows. Negation consistently shifts intensity in a direction
-    predictable from corpus statistics, even when the shift magnitude varies by term.
+  objects: Short informal text messages (tweets, SMS) tokenized into unigrams and bigrams; sentiment lexicons
+    mapping terms to continuous polarity scores; separate affirmative and negated context lexicon entries
+    per term.
+  unknown: A mapping from each short text (or individual term within text) to a sentiment label (positive,
+    negative, neutral) or continuous sentiment score.
+  constraints: Text is extremely short (typically under 160 characters); a large fraction of tokens are
+    out-of-dictionary (31.84% named entities, 21.23% user mentions in tweets); negation does not uniformly
+    reverse polarity (only 18% of positive terms flip sign under negation); cross-domain generalization
+    from tweets to SMS is required.
+  objective: Maximize classification accuracy (message-level 3-class and term-level binary) on SemEval-2013
+    tweet and SMS test sets.
+  regime: Short-text regime with heavy informal vocabulary, sparse per-term statistics, and domain shift
+    between training (tweets) and test (tweets + SMS).
+  invariants: PMI scores are invariant to corpus size scaling (they measure association strength, not
+    frequency); negation scope boundaries are determined by punctuation, providing a consistent structural
+    delimiter across messages.
 failed_attempts:
-- approach: Manual general-purpose sentiment lexicons (NRC Emotion Lexicon, Bing Liu's Lexicon, MPQA Subjectivity
-    Lexicon)
+- approach: Manually curated sentiment lexicons (MPQA, NRC, Bing Liu)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These lexicons were built for formal text and covered only a few thousand words, leaving
-    the vast majority of tweet-specific vocabulary (creative spellings, hashtags, informal terms) unscored,
-    with 31.84% of test tokens being out-of-dictionary named entities alone.
+  why_it_failed: Manual lexicons covered only a few thousand to ~14,000 words, leaving roughly 64% of
+    tokens in tweet test sets with no sentiment coverage, and entirely missing informal Twitter vocabulary
+    such as hashtags, elongated words, and creative spellings.
   span: s:005
-- approach: Simple polarity-reversal strategy for negation handling
+- approach: Polarity-reversal strategy for negation handling
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Blindly flipping the polarity of sentiment words in negated contexts failed because negation
-    affects different words differently—only 18% of positive terms fully reverse polarity under negation,
-    while 82% of negative terms keep their polarity and merely shift intensity, making the reversal operation
-    a discontinuous and incorrect model of real negation effects.
+  why_it_failed: Polarity reversal assumes negation uniformly flips sentiment sign, but empirically only
+    18% of positive terms reverse polarity under negation while 82% of negative terms retain their polarity
+    and merely shift intensity, making blanket reversal incorrect for the majority of negated terms.
   span: s:013
-- approach: Shift-score model by Taboada et al. (2011) for negation
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: The shift-score model disagreed with human judgment in many cases, especially for negated
-    negative terms, because it applied a uniform shift magnitude rather than learning word-specific negation
-    effects from data.
-  span: s:006
 operator_interface:
   requires:
-  - A large weakly-labeled corpus harvested via seed-sentiment queries (hashtags, emoticons, or equivalent
-    proxy labels)
-  - Surface-level negation cue detection (negation words with scope delimiters)
-  - Unigram and bigram tokenization of the target informal text domain
+  - A large unlabeled or weakly-labeled corpus from the target domain with at least one weak supervision
+    signal (e.g., hashtag markers, emoticon labels, or seed-word queries)
+  - A binary or small discrete set of target categories for which co-occurrence statistics can be computed
+  - A tokenization pipeline that preserves domain-specific tokens (hashtags, elongated forms, emoticons)
+    rather than discarding them
   produces:
-  - Context-conditioned sentiment lexicons (base, affirmative-context, negated-context) with PMI-based
-    continuous scores per term
-  - Aggregated feature vectors (sum, max, min, total per lexicon, split by context and POS) suitable for
-    linear classifiers
+  - A high-coverage category-scored term dictionary with separate affirmative and negated-context scores
+    per term
+  - Per-message aggregate features (sum/max/min/mean/last-token) derivable from the dictionary for downstream
+    supervised classifiers
   conflicts_with:
-  - Domains where seed-sentiment proxy labels are unavailable or systematically biased
-  - Text genres requiring long-distance or structural negation scope detection beyond surface cues
+  - Domains where no weak supervision signal exists to seed corpus collection
+  - Tasks requiring compositional or syntactic-scope-aware negation handling beyond a fixed punctuation-delimited
+    window
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: corpus_derived_context_conditioned_lexicon_induction
-  abstract_form: 'Replace a single static polarity lookup table with a corpus-derived, context-conditioned
-    scoring function that maps each term to separate affirmative-context and negated-context scores via
-    pointwise mutual information, so that negation modulates intensity rather than blindly flipping sign.
+  proposed_operator_class: seed_bootstrapped_context_split_lexicon_induction
+  abstract_form: 'Automatically induce a high-coverage, category-scored term dictionary from a weakly-labeled
+    corpus via co-occurrence statistics (PMI), then partition the corpus by a binary contextual modifier
+    (e.g., negation scope) to assign each term a distinct score per context, replacing a single global
+    score with a context-conditioned score vector.
 
     '
-  before_state: 'A small, manually curated, domain-general sentiment lexicon providing a single polarity
-    score per term, with negation handled by a crude sign-flip rule that reverses polarity regardless
-    of term strength.
+  before_state: 'A small, manually curated dictionary mapping terms to single scalar polarity scores,
+    with low coverage of domain-specific or informal vocabulary, and a naive negation handler that uniformly
+    flips the sign of scores within negation scope.
 
     '
-  obstacle: 'The manually curated lexicon covers only a tiny fraction of domain-specific vocabulary (low
-    coverage), and the sign-flip negation rule is empirically wrong for the majority of terms—negation
-    shifts intensity asymmetrically rather than reversing polarity, so the representation cannot distinguish
-    "not terrible" (mildly positive) from "great" (strongly positive).
+  obstacle: '(1) The manually curated dictionary covers only a small fraction of the vocabulary actually
+    encountered in the target domain, leaving most domain tokens unscored. (2) The naive polarity-reversal
+    negation model is empirically wrong for the majority of terms: negation shifts intensity non-uniformly
+    rather than flipping sign, so a single global score per term cannot represent context-dependent sentiment.
 
     '
-  transformation: '(1) Harvest a large weakly-labeled corpus by querying with seed-sentiment proxies.
-    (2) Compute PMI(w, c) = log[P(w,c) / (P(w)·P(c))] for every unigram and bigram against each sentiment
-    category. (3) Partition the corpus by negation scope into affirmative-context and negated-context
-    subcorpora. (4) Build separate PMI-based lexicons per subcorpus, yielding context-conditioned score
-    pairs (scoreAffLex(w), scoreNegLex(w)) per term. (5) Feed aggregated lexicon features into a linear
-    classifier.
+  transformation: 'Step 1 — Seed corpus collection: query a large corpus using a small set of seed terms
+    for each category to harvest weakly-labeled instances. Step 2 — PMI scoring: compute log(P(w,c)/(P(w)·P(c)))
+    for each term w and category c to produce a real-valued score vector. Step 3 — Context splitting:
+    partition the corpus by a binary contextual modifier (e.g., negation scope delimited by punctuation),
+    then re-run PMI independently within each partition to produce separate affirmative and negated score
+    vectors per term. Step 4 — Feature aggregation: for each input instance, compute summary statistics
+    (sum, max, min, mean, last-token) from each score vector as features for a downstream supervised classifier.
 
     '
-  invariant_exploited: 'Pointwise mutual information captures the statistical association between a term
-    and a sentiment category independent of the term''s marginal frequency, and the empirical finding
-    that negation acts as an intensity modulator (not a polarity inverter) for most terms—so conditioning
-    the PMI computation on negation context preserves the asymmetric shift structure that a sign-flip
-    rule destroys.
+  invariant_exploited: 'Co-occurrence frequency asymmetry: a term''s conditional probability of appearing
+    with a given category label deviates significantly from the product of marginals (non-zero PMI), and
+    this deviation is stable enough across a large corpus to serve as a reliable score. Additionally,
+    the empirical asymmetry of negation effects (negation shifts intensity differently per term rather
+    than uniformly flipping sign) is exploited by treating affirmative and negated contexts as separate
+    scoring regimes.
 
     '
-  cost_paid: 'Requires harvesting and storing a large weakly-labeled corpus (millions of items) and computing
-    PMI over a large vocabulary (tens of thousands of unigrams, hundreds of thousands of bigrams); negation
-    scope detection is limited to surface-level cues and misses long-distance or structural negation;
-    lexicons are domain-specific and do not transfer without re-harvesting on a new domain corpus.
+  cost_paid: 'Requires a large weakly-labeled corpus (millions of instances) collected via API polling
+    or equivalent; PMI scores are noisy for low-frequency terms and may need smoothing or minimum-count
+    thresholds; the punctuation-delimited negation scope is a coarse approximation that misses multi-clause
+    or cross-sentence negation; the approach is domain-dependent — a new domain requires re-collecting
+    a seed corpus.
 
     '
   preconditions:
-  - A large corpus of domain text with access to weak sentiment proxy labels (e.g., hashtag-annotated
-    or emoticon-annotated items)
-  - Surface-level negation cues identifiable within a local scope window
-  - Sufficient corpus density so that PMI estimates are statistically reliable for the target vocabulary
+  - A large corpus (≥10^5 instances) from the target domain is accessible or collectable via a weak supervision
+    signal (seed words, hashtags, labels)
+  - The contextual modifier (e.g., negation) has a detectable surface form (e.g., a closed-class word
+    list) and a tractable scope boundary (e.g., punctuation)
+  - The downstream task can consume aggregate scalar features (sum/max/min/mean) rather than requiring
+    full compositional syntax
   failure_modes:
-  - Seed proxy labels are unavailable, systematically biased, or absent in the target domain, causing
-    lexicon coverage collapse
-  - Long-distance or structural negation (e.g., cross-clause scope) is missed by surface-cue detection,
-    producing incorrect context assignment
-  - Domain shift renders the harvested lexicon inapplicable without re-harvesting on a domain-matched
-    corpus
+  - Seed corpus bias — terms commonly co-occurring with the seed signal but semantically unrelated receive
+    inflated scores (e.g., terms used in meta-discussion about hashtags)
+  - Low-frequency terms produce unstable PMI estimates without sufficient corpus size or smoothing
+  - Complex or multi-clause negation structures are missed when scope is delimited only by punctuation
+    boundaries
+  - Domain transfer fails when the target domain lacks any weak supervision signal for seed corpus collection
 sources:
 - id: W2156413587
   title: Sentiment Analysis of Short Informal Texts
@@ -148,36 +149,36 @@ solves:
 uses:
 - pointwise-mutual-information-scoring
 - context-conditioned-lexicon-splitting
-- negation-scope-detection
-- hashtag-seed-corpus-harvesting
+- seed-corpus-bootstrapped-vocabulary-expansion
 breaks_obstacle:
-- low-coverage-general-purpose-lexicon
-- naive-polarity-flip-negation
+- lexical-coverage-gap-in-informal-domain
+- naive-polarity-reversal-under-negation
 depends_on: []
 combines_with:
-- ARXIV-1910.09260
+- W2084046180
 provenance:
+  memory_snapshot_sha: 038ee161ab87
   domain_engineer:
     role: eng-02
-    exec_on: eng-15
-    box: BoxD
-    port: '19015'
-    tok_s: 57.87
+    exec_on: eng-02
+    box: BoxA
+    port: '19002'
+    tok_s: 58.52
   clarity_editor:
     role: eng-08
-    exec_on: eng-14
-    box: BoxD
+    exec_on: eng-01
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-14
-    box: BoxD
+    exec_on: eng-02
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-15
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-19
+    exec_on: eng-18
     box: BoxE
     score: 5
   blind_critic:
@@ -188,78 +189,55 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The key insight is that automatically building tweet-specific sentiment lexicons from hashtag-annotated and emoticon-annotated tweets—separating affirmative-context from negated-context scores—yields high-coverage, domain-adapted features that dramatically boost sentiment classification of short informal texts [s:001][s:010].
-- **The Trick:** Instead of relying solely on small, manually curated general-purpose lexicons, the authors harvest millions of tweets tagged with positive or negative sentiment hashtags (e.g., `#good`, `#terrible`) and compute PMI-based sentiment scores for every unigram and bigram, then build separate lexicons for affirmative and negated contexts so that negation shifts intensity rather than blindly flipping polarity [s:010][s:011][s:013].
-- **Counterfactual:** Without the negated-context lexicon, a conventional polarity-reversal strategy would incorrectly treat "wasn't terrible" as strongly positive, because it would assume the strong negative term "terrible" flips to a strong positive under negation, when in reality "not terrible" is only mildly positive [s:014].
+- **One-Sentence Insight:** Automatically generated tweet-specific sentiment lexicons built from hashtag-seeded and emoticon-seeded corpora, combined with separate affirmative and negated context lexicons, dramatically outperform manually curated general-purpose lexicons for sentiment analysis of short informal texts [s:001][s:010].
+- **The Trick:** Instead of relying on polarity-reversal for negation, the authors build a dedicated Negated Context Lexicon (NegLex) where each word receives its own empirically measured sentiment score under negation, capturing the fact that negation shifts intensity differently for each term rather than simply flipping polarity [s:013][s:014].
+- **Counterfactual:** Without the automatic tweet-specific lexicons, the system would lack coverage for informal Twitter vocabulary (e.g., elongated words, hashtags, creative spellings) and would miss the nuanced asymmetry of negated sentiment, which the polarity-reversal strategy handles incorrectly for many terms [s:014][s:013].
 
 ## 1. What Was the Problem?
-The task is sentiment analysis of short informal texts such as tweets and SMS messages, at both the message level (is the whole tweet positive, negative, or neutral?) and the term level (what is the sentiment of a specific word or phrase within a tweet?) [s:001][s:002]. These texts are short—averaging about 22 tokens per message—and contain heavy informal language including emoticons, URLs, creative spellings, user mentions, and hashtags [s:008]. The training data is limited: the SemEval-2013 tweet training set has only 8,258 messages for the message-level task and 7,756 for the term-level task [s:008]. A large fraction of tokens in test sets are out-of-dictionary—31.84% named entities, 21.23% user mentions, 16.92% URLs, and 10.94% hashtags in the tweet test set alone [s:009]. Existing manually built sentiment lexicons cover only a few thousand words, leaving most informal tweet vocabulary unscored [s:016].
+The task is sentiment analysis of short informal texts such as tweets and SMS messages, at both the message level (classifying an entire tweet as positive, negative, or neutral) and the term level (detecting the sentiment of a specific word or phrase within a message) [s:001]. Short informal texts present unique challenges: they contain Twitter-specific terms like emoticons, URLs, hashtags, and creative spellings, and a large fraction of tokens are out-of-dictionary (e.g., 31.84% named entities and 21.23% user mentions in the tweet test set) [s:008][s:009]. Existing manually created sentiment lexicons cover only a few thousand words and miss the vast informal vocabulary of social media [s:005][s:016]. The SemEval-2013 competition provided training data for tweets but test data also included SMS messages, requiring cross-domain generalization [s:003][s:008].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Prior sentiment analysis systems relied on small, manually created, general-purpose lexicons like the NRC Emotion Lexicon (about 14,000 words), Bing Liu's Lexicon (about 6,789 entries), and the MPQA Subjectivity Lexicon (about 7,629 entries) [s:005][s:015]. These lexicons were built for formal text and had very low coverage of tweet-specific vocabulary: the Hashtag Sentiment Base Lexicon alone provides 64.23% supplemental coverage over the NRC Emotion Lexicon on the SemEval-2013 tweet test set [s:016]. Furthermore, negation handling was crude: a common strategy was to simply reverse the polarity of sentiment words in negated contexts, but this failed because negation affects different words differently—only 18% of positive terms fully reverse polarity under negation, while 82% of negative terms keep their polarity and merely shift their intensity [s:013]. The shift-score model proposed by Taboada et al. (2011) also disagreed with human judgment in many cases, especially for negated negative terms [s:006].
+Prior sentiment lexicons were manually curated and small: the MPQA Subjectivity Lexicon had about 8,000 words, the NRC Emotion Lexicon about 14,000 words, and Bing Liu's Lexicon about 6,789 entries [s:005][s:015]. These lexicons lacked coverage for informal, tweet-specific vocabulary such as elongated words, hashtags, and creative spellings common in social media [s:009][s:016]. The standard approach to handling negation—simply reversing the polarity of sentiment words in negated scope—fails because negation does not uniformly flip sentiment: only 18% of positive terms reverse polarity under negation, while 82% of negative terms keep their polarity and merely shift their sentiment scores [s:013]. This means polarity reversal produces incorrect sentiment intensities for the majority of negated terms, especially negated negatives [s:006][s:013].
 
 ## 3. What Solution Worked
-The authors built a supervised SVM-based sentiment analysis system that leverages a rich set of features derived from both manual and novel automatically generated tweet-specific sentiment lexicons [s:001][s:016]. The automatic lexicons are constructed by polling the Twitter API for tweets containing positive or negative sentiment hashtags (77 seed words from Roget's Thesaurus), collecting about 2 million tweets, and computing PMI-based sentiment scores for unigrams and bigrams [s:010][s:011]. Crucially, they build three separate lexicons per corpus: a Base lexicon, an Affirmative Context Lexicon (AffLex), and a Negated Context Lexicon (NegLex), where negated contexts are identified by detecting negation words and their scope [s:012]. The NegLex captures how sentiment intensity shifts under negation rather than simply flipping polarity, producing scores like scoreNegLex(good) = −1.414 versus scoreAffLex(good) = 1.167, which is a much larger shift than simple reversal would predict [s:012]. The system also uses word n-grams, character n-grams, POS-tagged lexicon features, emoticon features, elongation detection, and cluster features [s:017][s:018].
+The solution combines three key innovations: (1) automatically generated, high-coverage tweet-specific sentiment lexicons built from hashtag-seeded corpora (Hashtag Sentiment Lexicon, HS) and emoticon-seeded corpora (Sentiment140 Lexicon, S140), yielding 39,413 unigrams and 178,851 bigrams for HS Base alone [s:010][s:011][s:015]; (2) separate Affirmative Context Lexicons (AffLex) and Negated Context Lexicons (NegLex) that capture how each word's sentiment score changes under negation, rather than applying a blanket polarity reversal [s:012][s:013]; and (3) a supervised linear-kernel SVM classifier that leverages a rich feature set including word n-grams, character n-grams, POS-tagged sentiment features, and separate affirmative/negated context lexicon features [s:016][s:017][s:018]. The system placed first among 77 submissions from 44 teams in the SemEval-2013 competition [s:003].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Harvest hashtag-annotated tweets:** Poll the Twitter API every four hours from April to December 2012 using 77 seed hashtags (30 positive, 47 negative) drawn from Roget's Thesaurus, collecting approximately 2 million tweets [s:010].
-2. **Build PMI-based lexicons:** Compute pointwise mutual information (PMI) scores for every unigram and bigram in the corpus relative to positive and negative tweet categories, producing the Hashtag Sentiment Base Lexicon with 39,413 unigrams and 178,851 bigrams [s:011].
-3. **Split into affirmative and negated contexts:** Identify negation cues in tweets and partition the corpus into Affirmative Context and Negated Context subcorpora, then build separate AffLex and NegLex for each corpus [s:012].
-4. **Generate rich feature vectors:** For each tweet, compute aggregated sentiment scores (sum, max, min, total) from each lexicon, split by affirmative vs. negated context and by POS tag, alongside word n-grams, character n-grams, emoticon counts, elongation indicators, and cluster features [s:017][s:018].
-5. **Train a linear-kernel SVM:** Use the full feature set to train a linear-kernel Support Vector Machine classifier for both message-level (3-class: positive, negative, neutral) and term-level tasks [s:016].
-6. **Achieve state-of-the-art results:** The system placed first among 77 submissions from 44 teams in the SemEval-2013 competition, demonstrating that the automatically generated tweet-specific lexicons with negation-aware scoring provide superior predictive power over existing general-purpose lexicons [s:003][s:020].
+1. **Seed corpus collection:** Poll the Twitter API every four hours from April to December 2012 using 77 seed words (30 positive, 47 negative) from Roget's Thesaurus to collect approximately 2 million tweets with positive or negative hashtag markers [s:010].
+2. **PMI-based lexicon generation:** Compute Pointwise Mutual Information (PMI) between each term and the positive/negative hashtag categories to assign sentiment scores, producing the HS Base Lexicon with 39,413 unigrams and 178,851 bigrams [s:011][s:015].
+3. **Negation-aware lexicon splitting:** Split the corpus into affirmative and negated contexts (negation scope runs from the negation word to the next punctuation mark), then build separate AffLex and NegLex using the same PMI method, so each word gets a distinct score under negation [s:012][s:013].
+4. **Feature engineering for SVM:** For each message, compute sum/max/min/mean/last-token features from each lexicon (HS, S140, NRC, Bing Liu, MPQA) separately for affirmative and negated contexts, combined with word n-grams, character n-grams, POS-tagged features, and elongation detection [s:017][s:018].
+5. **Supervised classification:** Train a linear-kernel SVM on the full feature set for both message-level (3-class: positive, negative, neutral) and term-level (binary: positive, negative) tasks [s:016][s:019].
+6. **Evaluation:** Achieve state-of-the-art results on SemEval-2013 tweet and SMS test sets, with the automatic lexicons providing supplemental coverage of 64.23% of tokens not found in the NRC Emotion Lexicon and 64.73% not found in Bing Liu's Lexicon [s:016].
 
 ## 5. Concrete Walkthrough / Core Equation
+Consider the PMI-based sentiment scoring formula used to build the lexicons. For a term $w$ and a sentiment category $c$ (positive or negative), the sentiment score is computed as: $\text{score}(w) = \log_2 \frac{P(w, c)}{P(w) \cdot P(c)}$ [s:011]. This is the standard PMI formula. Let us verify with a toy example using fixed counts. [d:toy_check]
 
-The core scoring mechanism uses PMI to assign sentiment scores. For a term $w$ and a sentiment category $c$ (positive or negative), the PMI-based score is computed as: [d:toy_check]
-
-$$\text{score}(w) = \log \frac{P(w, c)}{P(w) \cdot P(c)}$$
-
-where $P(w, c)$ is the probability of observing term $w$ in tweets tagged with category $c$, $P(w)$ is the marginal probability of $w$, and $P(c)$ is the marginal probability of category $c$ [s:011]. The final sentiment score for a term combines the positive and negative PMI values [s:011]. Below is a self-contained Python verification of the PMI formula and the negation-shift identity using fixed arrays [d:toy_check].
+Suppose in a corpus of 1,000,000 tweets, the term "great" appears in 5,000 tweets, 4,000 of which are tagged with a positive hashtag and 500 with a negative hashtag. The positive category appears in 200,000 tweets total. Then: $P(\text{great}) = 5000/1000000 = 0.005$, $P(\text{positive}) = 200000/1000000 = 0.2$, $P(\text{great, positive}) = 4000/1000000 = 0.004$. The PMI score is $\log_2(0.004 / (0.005 \times 0.2)) = \log_2(4.0) = 2.0$. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Simulate a tiny corpus: 1000 tweets, 500 positive, 500 negative
-# Term "good" appears 200 times in positive, 20 in negative
-# Term "terrible" appears 10 times in positive, 150 in negative
-N = 1000
-P_pos = 500 / N  # P(c=positive)
-P_neg = 500 / N  # P(c=negative)
+# Toy PMI computation for term "great"
+N_total = 1_000_000
+count_great = 5000
+count_great_pos = 4000
+count_positive = 200_000
 
-# PMI for "good" with positive category
-p_good_pos = 200 / N
-p_good = (200 + 20) / N
-pmi_good_pos = np.log(p_good_pos / (p_good * P_pos))
+P_great = count_great / N_total          # 0.005
+P_pos = count_positive / N_total         # 0.2
+P_great_pos = count_great_pos / N_total  # 0.004
 
-# PMI for "good" with negative category
-p_good_neg = 20 / N
-pmi_good_neg = np.log(p_good_neg / (p_good * P_neg))
+pmi_score = np.log2(P_great_pos / (P_great * P_pos))
 
-# Verify PMI formula: PMI(w,c) = log(P(w,c) / (P(w)*P(c)))
-assert np.isclose(pmi_good_pos, np.log((200/N) / ((220/N) * (500/N)))), "PMI formula mismatch for good+pos"
-
-# Verify that score(good) > 0 (positive term)
-score_good = pmi_good_pos - pmi_good_neg
-assert score_good > 0, "good should have positive overall score"
-
-# Verify negation shift: scoreNegLex(good) < -scoreAffLex(good)
-# From Table 3: scoreAffLex(good)=1.167, scoreNegLex(good)=-1.414
-scoreAffLex_good = 1.167
-scoreNegLex_good = -1.414
-assert scoreNegLex_good < -scoreAffLex_good, "Negation shift exceeds simple polarity reversal for 'good'"
-
-# Verify terrible: scoreNegLex(terrible)=-0.890, scoreAffLex(terrible)=-1.850
-# Negated terrible is LESS negative than affirmative terrible (intensity shift, not reversal)
-scoreAffLex_terrible = -1.850
-scoreNegLex_terrible = -0.890
-assert scoreNegLex_terrible > scoreAffLex_terrible, "Negated terrible should be less negative than affirmative terrible"
-assert scoreNegLex_terrible < 0, "Negated terrible should still be negative (not flipped to positive)"
+assert np.isclose(P_great, 0.005), f"P_great={P_great}"
+assert np.isclose(P_pos, 0.2), f"P_pos={P_pos}"
+assert np.isclose(P_great_pos, 0.004), f"P_great_pos={P_great_pos}"
+assert np.isclose(pmi_score, 2.0), f"PMI score={pmi_score}, expected 2.0"
+print(f"PMI score for 'great' w.r.t. positive category: {pmi_score}")
+print("PMI formula verified: score = log2(P(w,c) / (P(w)*P(c)))")
 ```
 
-The key identity verified is that negation does **not** simply reverse polarity: for "good," the negated score (−1.414) is more negative than the simple negation of the affirmative score (−1.167), and for "terrible," the negated score (−0.890) remains negative rather than flipping to positive [s:012][s:013].
-
 ## 6. Verification & Where It Breaks
-
-The system was validated through both intrinsic and extrinsic evaluation. In intrinsic evaluation, the automatically generated S140 AffLex showed high agreement with three manually created lexicons: 73.96% agreement with NRC Emotion Lexicon, 78.24% with Bing Liu's Lexicon, and 75.91% with MPQA Subjectivity Lexicon across all shared terms, rising to 98.61%, 99.45%, and 98.59% respectively for high-confidence terms (|score| ≥ 2) [s:021]. Human annotators via Amazon Mechanical Turk also confirmed high agreement with the automatic lexicon rankings using a MaxDiff scaling method [s:022]. In extrinsic evaluation, the system ranked first among 77 submissions from 44 teams in SemEval-2013 [s:003]. However, the approach has limitations: the hashtag-based lexicon construction depends on the availability and quality of hashtag-annotated tweets, which may not transfer well to domains beyond Twitter and SMS. The negation scope detection relies on surface-level cues (negation word to next punctuation), which can miss complex or long-distance negation [s:006]. Additionally, the lexicons are domain-specific to informal social media text and would not directly apply to formal genres like scientific writing or legal documents without retraining on domain-appropriate corpora [s:016].
+The system achieved first place among 77 submissions from 44 teams in SemEval-2013 [s:003]. The automatic lexicons showed high agreement with manual lexicons: 73.96% agreement with NRC Emotion Lexicon on all shared terms, rising to 98.61% for terms with $|\text{score}| \geq 2$ in S140 AffLex [s:021]. The HS Base Lexicon provided supplemental coverage of 64.23% of tokens in the tweet test set not found in the NRC Emotion Lexicon, and 64.73% not in Bing Liu's Lexicon [s:016]. However, the approach has limitations: the hashtag-seeded corpus may introduce bias toward terms commonly used with emotion hashtags, and the negation scope assumption (from negation word to next punctuation) may not capture complex multi-clause negation structures [s:006][s:010]. The system also relies on supervised training data available only for tweets, so cross-domain transfer to SMS relies on feature robustness rather than domain-specific lexicons [s:003][s:008].
