@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2007.03528",
+  "md_path": "streams/mathematics/solved/2020-breaking-the-logarithmic-barrier-in-roth-s-theorem-on-arithmetic-pro-arxiv-2007.03528.md",
+  "md_sha256": "953984b7da16aeaf7d529bcd47d9457416ca90629cacec49968e35ab36317f2e",
+  "source_sha256": "c4db6a413d56a3160f9fe1981efe8c4f1dff602628c3c76bf3dda4bca80e72db",
+  "canonical_title": "Breaking the logarithmic barrier in Roth's theorem on arithmetic progressions",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:22:03.665612+00:00"
+}
