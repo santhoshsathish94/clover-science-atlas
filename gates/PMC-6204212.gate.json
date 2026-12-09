@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6204212",
+  "md_path": "streams/neuroscience/solved/2018-structures-of-filaments-from-pick-s-disease-reveal-a-novel-tau-prote-pmc-6204212.md",
+  "md_sha256": "24fef295f5f882cabb5ee0a9f0936665374114fc4f808ed584c68f8f3fe8c7f6",
+  "source_sha256": "9153ab67bbe7e39be92e57f0ce4bfbc1e60f42fbf4f4ce98271dfc6bf66051b1",
+  "canonical_title": "Structures of filaments from Pick\u2019s disease reveal a novel tau protein fold",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:35:19.010720+00:00"
+}
