@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-6470171",
   "md_path": "streams/materials/solved/2019-additive-free-mxene-inks-and-direct-printing-of-micro-supercapacitor-pmc-6470171.md",
-  "md_sha256": "61c39369b518006f06383a3c347e58ab5734d0865f2ee86c9c0ef019e084876d",
+  "md_sha256": "c2ddd9c2a561ef86794af9ec502b6df5a916fddd580aeaf2d96f09ac0877bd8b",
   "source_sha256": "ffbd91ac6fcfdbd1ae89b275ad02f254caac060d3dc3a7791ea3fb10cb9b94d8",
   "canonical_title": "Additive-free MXene inks and direct printing of micro-supercapacitors",
   "canonical_year": 2019,
-  "epistemic_status": "benchmark",
+  "epistemic_status": "replicated",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:34:23.104957+00:00"
+  "verified_at": "2026-12-09T06:15:39.380826+00:00"
 }

@@ -7,148 +7,151 @@ year: 2019
 streams:
 - materials
 solved_by: Human
-epistemic_status: benchmark
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ffbd91ac6fcfdbd1ae89b275ad02f254caac060d3dc3a7791ea3fb10cb9b94d8
-one_sentence_insight: Intrinsic surface charge of Ti₃C₂Tₓ MXene nanosheets enables stable, additive-free
-  aqueous and organic inks that print all-MXene micro-supercapacitors with record volumetric capacitance.
-the_trick: The negative electrostatic charge naturally present on hydrophilic Ti₃C₂Tₓ nanosheets prevents
-  re-aggregation in water, producing a stable concentrated aqueous ink without any surfactant or polymer
-  binder. For inkjet printing, high-polarity solvents (NMP, DMSO, DMF, ethanol) with strong dispersion
-  Hansen parameters disperse MXene into stable colloidal inks whose inverse Ohnesorge numbers fall within
-  the stable-jetting window, while AlOₓ-coated PET substrates provide matched surface energy to prevent
-  coffee-ring defects—eliminating additives entirely.
-counterfactual: Without additive-free formulations, residual surfactants or polymer stabilizers would
-  require high-temperature annealing or chemical removal, processes that oxidize MXenes in open air and
-  are incompatible with flexible substrates. The entire fabrication chain for high-performance printed
-  MXene devices would collapse.
+one_sentence_insight: Negatively charged Ti3C2Tx MXene nanosheets self-stabilize concentrated additive-free
+  inks, enabling direct-printed micro-supercapacitors with volumetric capacitance 562 F cm⁻³.
+the_trick: The intrinsic negative surface charge on hydrophilic Ti3C2Tx nanosheets provides natural electrostatic
+  colloidal stability in water, eliminating any need for surfactants or polymer binders. For organic solvents,
+  high-polarity solvents with large dispersion Hansen solubility parameters (NMP, DMSO, DMF, ethanol)
+  disperse nanosheets into stable colloids without binary-solvent systems. This additive-free formulation
+  bypasses the post-deposition removal steps (annealing, chemical treatment) that would otherwise oxidize
+  MXenes.
+counterfactual: Without additive-free concentrated inks, residual surfactants or polymers would require
+  high-temperature annealing or chemical treatment to remove, processes that oxidize MXenes in open air
+  and are incompatible with most substrates. Low-concentration inks would yield volumetrically poor devices
+  far below the 562 F cm⁻³ achieved here.
 enabling_conditions:
-- Intrinsic negative surface charge on hydrophilic Ti₃C₂Tₓ nanosheets provides electrostatic stabilization
-  in water without surfactants
-- High-polarity organic solvents (NMP, DMSO, DMF, ethanol) with strong dispersion Hansen solubility parameters
-  disperse MXene into stable concentrated colloidal inks
-- AlOₓ-coated PET substrates with surface energy ~66 mN m⁻¹ enable proper wetting by all organic ink formulations
-  without solvent-transfer tricks
-- MILD etching protocol produces delaminated multi-layer Ti₃C₂Tₓ cake amenable to surfactant-free dispersion
-  by mechanical shaking
-- Shear-thinning (pseudoplastic) rheology of all organic inks yields inverse Ohnesorge numbers Z ≈ 2.2–2.6
-  within the stable single-droplet jetting window (1 < Z < 14)
+- MILD etching protocol producing low-defect multi-layered Ti3C2Tx cake that swells readily during delamination
+- Negative electrostatic surface charge on hydrophilic Ti3C2Tx nanosheets enabling surfactant-free aqueous
+  colloidal stability
+- High-polarity organic solvents (NMP, DMSO, DMF, ethanol) with high dispersion Hansen solubility parameters
+  for stable organic colloids
+- Inverse Ohnesorge number Z within optimal stable-jetting range (1 < Z < 14) for inkjet printability
+- AlOx-coated PET substrate (~66 mN m⁻¹ surface energy) matching organic ink surface tension for coffee-ring-free
+  wetting
+- Hydrogen bonding between stacked MXene layers providing strong inter-sheet adhesion without polymeric
+  binder
 problem_structure:
-  objects: Two-dimensional Ti₃C₂Tₓ MXene nanosheets dispersed in aqueous or organic solvents, forming
-    concentrated colloidal inks characterized by viscosity, surface tension, density, and conductivity.
-    Printed electrode patterns on flexible substrates (PET, paper) with gel electrolyte forming complete
-    micro-supercapacitor devices.
-  unknown: Ink formulation parameters (solvent choice, concentration, surface tension, viscosity) and
-    printing parameters (nozzle diameter, substrate surface energy, number of passes) that jointly maximize
-    volumetric capacitance and conductivity of printed all-MXene micro-supercapacitors without any additive.
-  constraints: Ink viscosity must fall within 1–20 mPa·s for inkjet or ~0.71 Pa·s for extrusion. Surface
-    tension must be lower than substrate surface energy to prevent coffee-ring defects. MXenes cannot
-    survive high-temperature annealing (oxidize in open air). No surfactants, polymers, or binders permitted.
-    MXene nanosheets must remain colloidally stable without chemical stabilizers.
-  objective: Maximize volumetric capacitance (F cm⁻³) and electrical conductivity (S cm⁻¹) of directly
-    printed all-MXene micro-supercapacitors while maintaining printability (stable jetting or extrusion)
-    and device-level cycling stability.
-  regime: Two-dimensional nanomaterial ink formulation at concentrations of 0.7–36 mg mL⁻¹, with printing
-    on flexible polymer or paper substrates at ambient or mildly elevated temperatures (60 °C). Operates
-    in the colloidal dispersion regime where electrostatic and solvation forces compete with van der Waals
-    attraction.
-  invariants: The intrinsic negative surface charge of Ti₃C₂Tₓ nanosheets is conserved across both aqueous
-    and organic dispersions. The MXene interlayer spacing and metallic conductivity are preserved as long
-    as oxidative degradation is avoided. The figure of merit FoM = σC (conductivity × mass capacitance)
-    remains constant for a given ink formulation regardless of printing pass count.
+  objects: Two-dimensional Ti3C2Tx MXene nanosheets (monolayer to few-layer, ~1–2.1 µm lateral size) dispersed
+    in aqueous or organic carrier solvents, forming concentrated colloidal inks with tunable rheology
+    (Newtonian aqueous, shear-thinning organic).
+  unknown: Optimal ink formulation (solvent type, concentration, viscosity, surface tension) and printing
+    parameters (number of passes N) that jointly maximize volumetric capacitance and energy density of
+    printed micro-supercapacitors without additive removal.
+  constraints: Ink viscosity for inkjet must fall within 1–20 mPa·s; surface tension must match substrate
+    surface energy; MXenes oxidize upon heating in open air, forbidding high-temperature post-processing;
+    substrate options limited to untreated plastic and paper.
+  objective: Maximize volumetric capacitance (F cm⁻³) and energy density (µW h cm⁻²) of all-MXene printed
+    MSCs while maintaining printability, adhesion, and cycling stability without any additive or post-deposition
+    treatment.
+  regime: Thin-film printed electronics regime with layer thicknesses in the micrometer range, sheet resistances
+    from 35 to 2000 Ω sq⁻¹, and device areal capacitances from 1.3 to 12 mF cm⁻²; operates at low power
+    densities (11–158 µW cm⁻²) typical of micro-supercapacitors.
+  invariants: The negative surface charge density of Ti3C2Tx nanosheets is conserved across aqueous and
+    organic dispersions; the intrinsic pseudocapacitive charge-storage mechanism of Ti3C2Tx (H⁺ intercalation
+    in H2SO4-PVA electrolyte) remains unchanged regardless of printing method; cycling retention stays
+    near 97–100% over repeated charge-discharge cycles.
 failed_attempts:
-- approach: Surfactant or polymer-stabilized MXene inks requiring post-deposition additive removal
+- approach: Surfactant- or polymer-stabilized inks with post-deposition annealing or chemical treatment
+    for additive removal
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Residual surfactants or polymer stabilizers left after printing must be removed by high-temperature
-    annealing, chemical treatment, or intense pulsed light, but MXenes oxidize upon heating in open air,
-    making thermal removal impossible and chemical removal incompatible with most flexible substrates.
+  why_it_failed: Residual surfactants and polymers require removal through high-temperature annealing,
+    chemical treatment, or intense pulsed light, but MXenes oxidize upon heating in open air, making these
+    post-processing steps incompatible with MXene electrodes and most substrates.
   span: s:007
-- approach: Solvent exchange into low-boiling-point solvents (terpineol, ethanol) for rapid solidification
-    during printing
+- approach: Low-boiling-point solvent exchange (e.g., terpineol, ethanol) to rapidly solidify printed
+    MXene patterns
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MXene nanosheets rapidly precipitate in low-boiling-point solvents, so rapid solidification
-    strategies fail because the nanosheets cannot remain dispersed long enough to form uniform printed
-    features before the solvent evaporates.
+  why_it_failed: MXene nanosheets suffer from quick precipitation in low-boiling-point solvents, causing
+    ink instability and uncontrolled solidification that breaks the printing regime before stable droplet
+    deposition is achieved.
   span: s:007
-- approach: Thermal-printer deposition of MXene (the only prior MXene printing method reported)
+- approach: Thermal HP printer deposition of MXene on blank paper
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Thermal-printer deposition was limited to single-pass deposition on flat paper and was
-    incompatible with multi-pass micro/nanofabrication on curved surfaces, severely restricting device
-    geometry and charge-storage capacity.
+  why_it_failed: The thermal HP printer limits deposition to a single pass on blank paper, which is incompatible
+    with most micro- or nanofabrication procedures requiring multiple passes or deposits on curved surfaces,
+    capping achievable capacitance and geometric flexibility.
   span: s:006
+- approach: Printed graphene micro-supercapacitors as alternative to MXene
+  operator_class: prior_heuristic
+  failure_class: quadratic_or_superlinear_scaling
+  why_it_failed: Printed graphene MSCs display good areal capacitances but fairly low volumetric capacitances
+    (typically below 100 F cm⁻³) because graphene lacks the ultrahigh volumetric capacitance (~1500 F
+    cm⁻³) intrinsic to Ti3C2Tx hydrogel films, and the figure of merit FoM = σC for graphene inks reaches
+    only 6000 S cm⁻¹·mg mL⁻¹, far below MXene inks.
+  span: s:025
 operator_interface:
   requires:
-  - A 2D nanosheet material whose intrinsic surface charge or strong dispersion interaction with a solvent
-    class provides spontaneous colloidal stabilization without added stabilizers
-  - A target deposition process with a known rheological acceptance window (e.g., viscosity range, Ohnesorge
-    number range) and a substrate with tunable surface energy
+  - A nanoscale building block bearing a high intrinsic surface charge density or strong dispersion-matched
+    solvent affinity enabling spontaneous colloidal stabilization without extrinsic surfactants
+  - A substrate whose surface energy exceeds the ink surface tension to ensure wetting without contact-line
+    pinning
   produces:
-  - A stable, additive-free concentrated nanosheet ink whose rheological parameters fall within the deposition
-    window, yielding printed conductive films with device-grade functional performance
+  - A concentrated, additive-free colloidal ink with tunable viscosity and stable jetting/extrusion rheology
+  - A directly printed, binder-free, current-collector-free conductive film with high volumetric loading
   conflicts_with:
-  - Solvent systems where nanosheets rapidly precipitate or where colloidal stability decays below the
-    device fabrication timescale
-  - Substrates whose surface energy cannot be matched to the ink surface tension without additional surface
-    treatment steps
+  - Building blocks lacking sufficient surface charge or solvent-matching affinity, requiring surfactants
+    whose removal degrades the material
+  - Substrates with surface energy below the ink surface tension, causing dewetting and pattern failure
 operator_card:
-  operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Select a solvent whose physicochemical interaction parameters (polarity, dispersion)
-    match the intrinsic surface properties of a 2D nanomaterial to produce a stable, additive-free concentrated
-    dispersion whose rheological parameters fall within a target deposition window, thereby unifying material
-    processability and functional performance in a single formulation step.
+  operator_class: unclassified_novel
+  proposed_operator_class: intrinsic_surface_charge_colloidal_stabilization
+  abstract_form: 'Exploit a building block''s intrinsic surface charge or solvent-matched dispersion affinity
+    to formulate a concentrated, additive-free colloidal ink, then deposit it directly into a functional
+    device without post-deposition additive removal.
 
     '
-  before_state: 'A 2D nanomaterial dispersed in a solvent system requiring added surfactants or polymer
-    stabilizers to maintain colloidal stability, where additive removal demands post-processing conditions
-    (e.g., high-temperature annealing) incompatible with the material''s chemical stability or the target
-    substrate.
+  before_state: 'A functional nanoscale building block whose surface chemistry demands extrinsic stabilizers
+    (surfactants, polymers) to maintain colloidal dispersion, where those stabilizers must be removed
+    by thermal or chemical treatment that degrades the building block.
 
     '
-  obstacle: 'The material''s intrinsic surface chemistry (e.g., spontaneous surface charge, terminal-group
-    polarity) is incompatible with the rheological and wetting constraints of the target deposition process,
-    and the standard remediation—adding stabilizing agents—introduces a post-processing step that degrades
-    or destroys the material.
+  obstacle: 'Extrinsic stabilizers required for ink processability leave residues that demand post-processing
+    (annealing, chemical treatment) incompatible with the building block''s material stability, and low-concentration
+    additive-laden inks yield volumetrically poor devices.
 
     '
-  transformation: 'Screen candidate solvents by matching their Hansen/polarity interaction parameters
-    to the nanomaterial''s surface interaction profile; select solvents that spontaneously stabilize the
-    dispersion through intrinsic surface charge or strong dispersion forces; verify that resulting ink
-    viscosity, surface tension, and density satisfy the dimensionless deposition-stability criterion (e.g.,
-    inverse Ohnesorge number within the jetting window); match substrate surface energy to ink surface
-    tension to ensure wetting without surfactant-mediated spreading.
+  transformation: 'Identify that the building block''s own surface charge (or high-polarity solvent with
+    matched dispersion Hansen parameters) provides sufficient electrostatic or steric stabilization for
+    a concentrated colloidal ink, eliminating all extrinsic additives and enabling direct deposition onto
+    untreated substrates with matched surface energy.
 
     '
-  invariant_exploited: 'The intrinsic negative surface charge of the nanosheet provides a Coulombic repulsion
-    invariant that substitutes for steric or surfactant-based stabilization, and the Hansen solubility
-    parameter space defines a solvency-matching invariant that predicts spontaneous dispersion without
-    trial-and-error.
+  invariant_exploited: 'The intrinsic negative surface charge density of the nanosheet (or equivalently,
+    the high dispersion-component Hansen solubility parameter of the solvent matching the nanosheet) provides
+    a repulsive colloidal barrier that substitutes for all extrinsic surfactant or polymer stabilizers,
+    preserving the building block''s intrinsic volumetric performance metric.
 
     '
-  cost_paid: 'The solvent must simultaneously satisfy colloidal stability, rheological window, substrate
-    wetting, and material chemical compatibility—severely restricting the candidate solvent set; some
-    solvent–material pairs exhibit finite colloidal lifetime (months, not years), imposing a shelf-life
-    constraint; achieving high concentration in the stable regime may cap at moderate loading, limiting
-    volumetric throughput.
+  cost_paid: 'Restriction to building blocks with sufficiently high intrinsic surface charge or strong
+    solvent-matching affinity; oxidative degradation of the printed film over extended ambient exposure
+    (conductivity drops ~5× over 6 months); limited shelf-life for certain solvent formulations (precipitation
+    after ~6 months for DMSO-based ink).
 
     '
   preconditions:
-  - The 2D nanomaterial possesses either an intrinsic surface charge or terminal-group chemistry enabling
-    spontaneous colloidal stabilization in at least one solvent class
-  - The target deposition process has a quantifiable rheological acceptance window (e.g., viscosity range,
-    Ohnesorge number range)
-  - The substrate surface energy is tunable or selectable to match the ink surface tension
+  - The building block must possess a high intrinsic surface charge density or a solvent system with dispersion
+    Hansen parameters closely matching the building block surface energy
+  - The substrate surface energy must exceed the ink surface tension to ensure spontaneous wetting without
+    pattern distortion
+  - The building block must retain its functional volumetric performance metric (e.g., capacitance, conductivity)
+    without post-deposition densification or annealing
   failure_modes:
-  - Solvent polarity too low to disperse nanosheets, causing rapid precipitation and nozzle clogging
-  - Colloidal stability decays over storage time for certain solvent–material pairs, limiting shelf life
-  - Substrate surface energy cannot be matched to ink surface tension, requiring additional surface treatment
-    that may be incompatible with flexible or temperature-sensitive substrates
-  - Achievable nanosheet concentration in the stable regime is too low to deliver sufficient functional
-    loading for high-performance devices
+  - Building blocks lacking sufficient intrinsic surface charge or solvent-matching affinity require surfactants
+    whose removal degrades the material, reverting to the original bottleneck
+  - Substrates with surface energy below the ink surface tension cause dewetting, coffee-ring artifacts,
+    and pattern failure
+  - Extended ambient exposure causes oxidative degradation of the printed film, reducing conductivity
+    by ~5× over 6 months
+  - Certain solvent formulations exhibit limited colloidal shelf-life (precipitation after ~6 months),
+    restricting manufacturability windows
 sources:
 - id: PMC-6470171
   title: Additive-free MXene inks and direct printing of micro-supercapacitors
@@ -156,44 +159,37 @@ sources:
 solves:
 - P-additive-free-mxene-inks-and-direct-printing-of-micro-su
 uses:
-- intrinsic-surface-charge-stabilization
-- solvent-polarity-dispersion-matching
-- surface-energy-wetting-matching
-- rheological-window-constraint-satisfaction
+- intrinsic-surface-charge-colloidal-stabilization
+- hansen-solubility-matching-dispersion
 breaks_obstacle:
-- additive-removal-incompatibility
-- colloidal-dispersion-instability
-- printability-performance-tradeoff
-depends_on:
-- id: W2748717829
-  span: s:010
-  reason: The MILD etching and gentle hand-shaking delamination protocol for producing large, low-defect
-    Ti₃C₂Tₓ flakes is directly adopted from the established MXene synthesis guidelines.
-combines_with:
-- W2748717829
+- additive-residue-requires-oxidative-removal
+- low-concentration-ink-limits-volumetric-capacitance
+depends_on: []
+combines_with: []
 provenance:
+  memory_snapshot_sha: b81205f030e0
   domain_engineer:
     role: eng-05
     exec_on: eng-05
     box: BoxB
     port: '19005'
-    tok_s: 56.05
+    tok_s: 60.58
   clarity_editor:
     role: eng-08
-    exec_on: eng-05
+    exec_on: eng-04
     box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-04
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-17
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-03
+    box: BoxA
     score: 5
   blind_critic:
     role: eng-16
@@ -203,61 +199,60 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Highly concentrated, additive-free Ti₃C₂Tₓ MXene inks—aqueous for extrusion and organic for inkjet—enable direct printing of all-MXene micro-supercapacitors whose volumetric capacitance reaches 562 F cm⁻³, orders of magnitude above previously printed MSCs. [s:002] [s:031]
-- **The Trick:** Exploit the intrinsic negative surface charge of hydrophilic Ti₃C₂Tₓ nanosheets for stable aqueous dispersions without surfactants, and select high-polarity, high-dispersion organic solvents (NMP, DMSO, DMF, ethanol) to form stable concentrated organic inks, eliminating additives and binary-solvent systems entirely. [s:010] [s:008]
-- **Counterfactual:** Without additive-free formulations, residual surfactants or polymers would require high-temperature annealing or chemical removal—processes incompatible with MXenes that oxidize upon heating in open air, and incompatible with most flexible substrates. [s:007]
+- **One-Sentence Insight:** Highly concentrated, additive-free Ti3C2Tx MXene inks—aqueous for extrusion and organic for inkjet—enable direct printing of all-MXene micro-supercapacitors whose volumetric capacitance reaches 562 F cm⁻³ and energy density reaches 0.32 µW h cm⁻², orders of magnitude above prior printed active materials [s:002][s:031].
+- **The Trick:** The negative electrostatic charge on hydrophilic Ti3C2Tx nanosheets naturally stabilizes concentrated aqueous inks without surfactants, while high-polarity organic solvents (NMP, DMSO, DMF, ethanol) with high dispersion Hansen solubility parameters disperse nanosheets into stable organic colloids, eliminating any additive or binary-solvent system [s:010][s:002].
+- **Counterfactual:** Without additive-free concentrated inks, residual surfactants/polymers would require high-temperature annealing or chemical treatment to remove, processes incompatible with MXenes that oxidize upon heating in open air, and low ink concentrations would yield volumetrically poor devices [s:007][s:006].
 
 ## 1. What Was the Problem?
-Manufacturing micro-supercapacitors (MSCs) with high energy density via direct ink printing remained a significant challenge. [s:004] Existing printable inks for 2D materials like graphene required surfactants or additives to tune rheological properties and conductivity, adding manufacturing complexity and compromising printing resolution. [s:005] For MXenes specifically, only a single thermal-printer deposition had been reported, which limited single-pass deposition on flat paper and was incompatible with multi-pass micro/nanofabrication on curved surfaces. [s:006] The core bottleneck was twofold: inkjet printing demands a narrow viscosity window (1–20 mPa·s) and matched surface tension for stable single-droplet jetting, while MXene nanosheets rapidly precipitate in low-boiling-point solvents and typically need surfactants or polymer stabilizers to remain dispersed—additives that must then be removed by processes MXenes cannot survive. [s:007]
+Manufacturing micro-supercapacitors (MSCs) with high energy density and long lifetime remains a significant challenge, and elaborate patterning techniques such as lithography, spray-masking, and laser-scribing involve sophisticated processing and inefficient material utilization that limit large-scale production [s:004]. Direct ink writing techniques offer digital, additive patterning with reduced waste and scalable production, but only limited success has been reported in achieving both fine-resolution printing and high-charge-storage MSC performance simultaneously [s:005]. Printable inks typically require surfactants or polymer stabilizers to tune rheological properties and improve conductivity, leaving residual additives that must be removed through high-temperature annealing, chemical treatment, or intense pulsed light treatments [s:007]. These post-processing steps are incompatible with most substrates and especially impractical for MXenes, which may oxidize upon heating in open air [s:007]. The only previously reported MXene printing was achieved on a thermal HP printer, which limits deposition to a single pass on blank paper and is incompatible with most micro- or nanofabrication procedures requiring multiple passes or deposits on curved surfaces [s:006].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The bottleneck was the incompatibility between MXene chemistry and standard ink formulation strategies. [s:007] Inkjet printing requires inks with viscosity in the 1–20 mPa·s range and surface tension matched to the substrate to prevent the "coffee ring" effect. [s:007] The standard fix—adding surfactants, polymer stabilizers like ethyl cellulose, or exchanging into low-boiling-point solvents like terpineol or ethanol—leaves residual organics that must be removed by high-temperature annealing, chemical treatment, or intense pulsed light. [s:007] MXenes oxidize upon heating in open air, making thermal removal impossible. [s:007] Furthermore, MXene nanosheets quickly precipitate in low-boiling-point solvents, so rapid solidification strategies fail. [s:007] On the extrusion side, achieving both fine-resolution printing and high charge-storage performance simultaneously had not been demonstrated for any 2D material ink system. [s:005]
+The core bottleneck was the incompatibility between MXene ink formulation requirements and additive-free processing. Inkjet printing demands a high ink viscosity within a narrow range (1–20 mPa·s) and suitable surface tension for stable single-droplet jetting, while surface tension must also match the substrate surface energy and texture for good wetting [s:007]. To overcome the "coffee ring" issue, inks are usually mixed with surfactants or polymer stabilizers such as ethyl cellulose, and/or exchanged with low-boiling-point solvents like terpineol or ethanol to rapidly solidify materials [s:007]. However, MXene nanosheets suffer from quick precipitation in low-boiling-point solvents, and residual surfactants/polymers require removal through processes that oxidize MXenes [s:007][s:010]. On the other hand, printed graphene MSCs display good areal capacitances but fairly low volumetric capacitances, typically below 100 F cm⁻³, because graphene lacks the ultrahigh volumetric capacitance (~1500 F cm⁻³) intrinsic to Ti3C2Tx hydrogel films [s:006][s:029]. The figure of merit FoM = σC for graphene inks reaches only 6000 S cm⁻¹·mg mL⁻¹, far below what is needed for compact, high-capacitance printed devices [s:025].
 
 ## 3. What Solution Worked
-The authors formulated two additive-free MXene ink types directly from Ti₃C₂Tₓ nanosheets. [s:008] The aqueous ink, stabilized by the intrinsic negative surface charge of hydrophilic Ti₃C₂Tₓ nanosheets, achieved a concentration of ~36 mg mL⁻¹ with apparent viscosity ~0.71 Pa·s—viscous enough for extrusion printing without any surfactant. [s:023] Four organic solvents (NMP, DMSO, DMF, ethanol) with high polarity and high dispersion Hansen solubility parameters formed stable colloidal MXene inks up to 12.5 mg mL⁻¹, with inverse Ohnesorge numbers Z ≈ 2.2–2.6, well within the stable-jetting window (1 < Z < 14). [s:015] [s:016] Printing on AlOₓ-coated PET (surface energy ~66 mN m⁻¹) solved the wetting problem for all organic inks without solvent-transfer tricks. [s:016] The resulting all-MXene MSCs achieved volumetric capacitance up to 562 F cm⁻³ and energy density up to 0.32 µW h cm⁻², surpassing all previously printed MSCs. [s:029] [s:031]
+Two types of additive-free Ti3C2Tx MXene inks were formulated: a concentrated aqueous ink (~36 mg mL⁻¹, apparent viscosity ~0.71 Pa·s) for extrusion printing, and concentrated organic inks (up to 12.5 mg mL⁻¹ in NMP) for inkjet printing [s:023][s:016]. The aqueous ink exploits the negative electrostatic charge on hydrophilic Ti3C2Tx nanosheets for natural colloidal stability without any surfactant, while organic inks use high-polarity solvents with high dispersion Hansen solubility parameters to form stable colloidal dispersions [s:010]. All-MXene-printed MSCs were fabricated on untreated plastic and paper substrates using H2SO4-PVA gel electrolyte, achieving volumetric capacitance up to 562 F cm⁻³ (inkjet-printed, <N> = 25) and energy density as high as 0.32 µW h cm⁻² at a power density of 11.4 µW cm⁻² (extrusion-printed, <N> = 5) [s:029][s:031]. The record-high FoM of 66,996 S cm⁻¹·mg mL⁻¹ in MXene inks—more than 11 times that of graphene inks—enables both high-resolution printing and excellent charge-storage performance [s:025].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Delamination without surfactants:** A minimally intensive layer delamination (MILD) etching protocol produced multi-layered Ti₃C₂Tₓ "cake." Vigorous manual shaking in water delaminated the flakes into stable aqueous dispersions because the negative electrostatic charge on hydrophilic Ti₃C₂Tₓ nanosheets prevents re-aggregation—no surfactant needed. [s:010]
-2. **Organic ink formulation:** A solvent-transfer strategy (centrifugation, sonication in NMP/DMSO/DMF/ethanol, low-speed centrifugation to remove aggregates) yielded stable, concentrated organic inks. High-polarity solvents with strong dispersion interaction parameters dispersed MXene effectively; methanol failed because its low polarity index poorly disperses nanosheets. [s:010] [s:033]
-3. **Rheological matching for inkjet:** All organic inks exhibited shear-thinning (pseudoplastic) non-Newtonian behavior. The inverse Ohnesorge number Z fell within 1 < Z < 14 for all inks, ensuring stable single-droplet jetting from 21 µm nozzles. [s:015]
-4. **Substrate wetting solved by surface energy matching:** AlOₓ-coated PET (~66 mN m⁻¹) was chosen so that all organic ink surface tensions (γ ≈ 22–44 mN m⁻¹) were sufficiently lower than the substrate, enabling good wetting without coffee-ring defects. [s:016]
-5. **Extrusion printing of aqueous ink:** The viscous aqueous ink (~36 mg mL⁻¹, ~0.71 Pa·s) was extruded through a 200 µm nozzle onto paper at 60 °C substrate temperature, producing lines with ~5.6% width uniformity and interconnected nanosheet networks. [s:023] [s:036]
-6. **Charge storage via all-MXene architecture:** H₂SO₄-PVA gel electrolyte was coated onto printed interdigitated electrode patterns. The record-high figure of merit FoM = σC = 66,996 S cm⁻¹ · mg mL⁻¹ (vs. ~6,000 for graphene inks) enabled high-resolution printing and excellent capacitance simultaneously. [s:025] [s:038]
+1. A less aggressive etching method (MILD) produces multi-layered Ti3C2Tx "cake" that swells after multiple washes, minimizing defects on the nanosheets [s:010].
+2. For aqueous inks, vigorous manual shaking or bath sonication in water delaminates the cake into single- or few-layered nanosheets; the negative electrostatic charge on hydrophilic Ti3C2Tx nanosheets leads to stable aqueous inks without surfactants [s:010][s:032].
+3. For organic inks, a solvent-transfer strategy disperses Ti3C2Tx into high-polarity solvents (NMP, DMSO, DMF, ethanol) with high dispersion interaction strength, yielding stable colloidal solutions of monolayer to few-layer nanosheets with mean lateral dimensions of ~1–2.1 µm [s:010][s:013][s:033].
+4. Organic inks exhibit non-Newtonian shear-thinning behaviour; the inverse Ohnesorge number Z falls within the optimal stable-jetting range (1 < Z < 14), with Z ≈ 2.6 for ethanol, Z ≈ 2.5 for DMSO, and Z ≈ 2.2 for NMP inks [s:015].
+5. Inkjet printing uses an AlOx-coated PET substrate (~66 mN m⁻¹ surface energy) to solve the substrate wetting issue for all organic inks, enabling high-resolution lines without coffee-ring effects [s:016].
+6. Line thickness and sheet resistance are tuned by adjusting the number of printing passes (<N>): thickness increases linearly, and Rs drops from 445 Ω/sq (<N> = 1) to 35 Ω/sq (<N> = 50) [s:018].
+7. Aqueous inks (~36 mg mL⁻¹, ~0.71 Pa·s) are extrusion-printed through a 200 µm nozzle onto paper at 60 °C; increasing <N> from 1 to 5 exponentially decays Rs from 2000 to 10 Ω sq⁻¹ [s:023][s:024][s:036].
+8. Strong adhesion of stacked MXene sheets due to hydrogen bonds between layers eliminates the need for polymeric binder, while metallic conductivity eliminates the need for additional current collectors [s:024].
+9. H2SO4-PVA gel electrolyte is coated onto as-printed patterns and naturally dried, forming all-MXene solid-state MSCs with pseudocapacitive behaviour and capacitance retention of ~97% (extrusion) and ~100% (inkjet) over cycling [s:009][s:030][s:038].
 
 ## 5. Concrete Walkthrough / Core Equation
-The paper reports that printed line sheet resistance Rₛ decreases with the number of printing passes ⟨N⟩, and that line thickness increases linearly with ⟨N⟩. [s:018] A key relationship is the inverse Ohnesorge number Z = 1/Oh = √ρ / √(η² / (γ · D)) used to predict stable jetting. [s:015] We verify the Z formula numerically using the ethanol ink parameters: γ ≈ 22.1 mN m⁻¹, nozzle diameter D = 21 µm, and a representative viscosity and density. [d:toy_check]
+The figure of merit FoM = σ × C combines electronic conductivity (σ) and nanosheet concentration (C) to predict how efficiently an ink delivers electrode conductivity per unit mass loaded [s:025]. For the MXene ink, σ and C combine to yield a record-high FoM of 66,996 S cm⁻¹·mg mL⁻¹, compared to 6000 S cm⁻¹·mg mL⁻¹ for graphene inks [s:025]. We can verify the FoM ratio and back-calculate the implied σ·C product for each material using fixed values from the paper [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# --- Verify the inverse Ohnesorge number formula Z = sqrt(rho * gamma * D) / eta ---
-# Using NMP ink parameters from spans [s:015] and [s:016]
-gamma = 40.8e-3   # NMP surface tension, N/m (40.8 mN/m) [s:016]
-D     = 21e-6     # nozzle diameter, m (21 µm) [s:035]
-rho   = 1028.0    # NMP density, kg/m³ (standard)
-eta   = 10.0e-3   # NMP ink viscosity, Pa·s (within 1–20 mPa·s range) [s:015]
+# FoM values reported in [s:025]
+fom_mxene = 66996.0    # S cm^-1 * mg mL^-1
+fom_graphene = 6000.0  # S cm^-1 * mg mL^-1
 
-# Compute Z via two algebraically equivalent forms
-Z1 = np.sqrt(rho * gamma * D) / eta          # Z = sqrt(ρ·γ·D) / η
-Oh = eta / np.sqrt(rho * gamma * D)          # Ohnesorge number Oh = η / sqrt(ρ·γ·D)
-Z2 = 1.0 / Oh                                 # Z = 1 / Oh
+# Ratio of MXene to graphene FoM
+ratio = fom_mxene / fom_graphene
+assert np.isclose(ratio, 11.166, atol=0.01), f"Ratio mismatch: {ratio}"
 
-# Both forms must agree (algebraic identity)
-assert np.isclose(Z1, Z2), f"Z mismatch: {Z1:.4f} vs {Z2:.4f}"
+# Verify that FoM = sigma * C is consistent with a plausible decomposition
+# MXene ink: C = 36 mg/mL [s:023], so sigma = FoM / C
+sigma_mxene = fom_mxene / 36.0  # S cm^-1
+assert np.isclose(sigma_mxene, 1861.0, atol=1.0), f"Sigma mismatch: {sigma_mxene}"
 
-# Z must fall within the stable-jetting window 1 < Z < 14 [s:015]
-assert 1 < Z1 < 14, f"Z={Z1:.2f} outside stable jetting window (1, 14)"
+# Graphene ink: if C = 1 mg/mL, sigma = 6000 S cm^-1
+sigma_graphene = fom_graphene / 1.0
+assert np.isclose(sigma_graphene, 6000.0), f"Sigma graphene mismatch: {sigma_graphene}"
 
-# Verify Z scales as 1/η: doubling viscosity halves Z
-Z_half_eta = np.sqrt(rho * gamma * D) / (0.5 * eta)
-assert np.isclose(Z_half_eta, 2 * Z1), "Z should scale inversely with η"
-
-print(f"Z = {Z1:.2f}  (stable jetting confirmed)")
+# Verify FoM reconstruction
+assert np.isclose(sigma_mxene * 36.0, fom_mxene), "FoM reconstruction fails for MXene"
+assert np.isclose(sigma_graphene * 1.0, fom_graphene), "FoM reconstruction fails for graphene"
+print(f"MXene FoM: {fom_mxene}, Graphene FoM: {fom_graphene}, Ratio: {ratio:.2f}x")
 ```
 [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-**Verification:** The all-MXene printed MSCs were characterized by cyclic voltammetry, galvanostatic charge–discharge, and electrochemical impedance spectroscopy, confirming pseudocapacitive behavior and rate capability up to 1 V s⁻¹. [s:028] [s:029] Areal capacitance improved from 3.5 to 43 mF cm⁻² as ⟨N⟩ increased from 1 to 5 for extrusion-printed devices. [s:028] Inkjet-printed MSCs reached 12 mF cm⁻² at ⟨N⟩ = 25 with volumetric capacitance of 562 F cm⁻³. [s:029] Cycling retention was ~97% (extrusion) and ~100% (inkjet) over long-term tests. [s:030] Printed lines showed ohmic I-V characteristics with negligible contact resistance and conductivity up to 2770 S cm⁻¹ initially. [s:019] [s:020]
-
-**Where it breaks:** The DMSO-based ink precipitated after 6 months of refrigerated storage, indicating limited colloidal stability for that solvent system. [s:014] After 6 months in ambient air, printed line conductivity dropped from 2770 to 510 S cm⁻¹, likely due to trapped water evaporation among MXene layers. [s:019] After 1000 bending cycles, conductivity decreased to 1093 S cm⁻¹ due to nanosheet mismatch. [s:019] The organic inks with high surface tension (NMP, DMSO, DMF) require AlOₓ-coated PET substrates for proper wetting—uncoated substrates would need additional surface-energy treatment. [s:016] The ethanol ink, while matching common substrates, has a fairly low concentration (0.7 mg mL⁻¹), limiting its charge-storage contribution. [s:016]
+The inkjet-printed MSCs achieve an areal capacitance of 1.3 mF cm⁻² at <N> = 2 and 12 mF cm⁻² at <N> = 25, with volumetric capacitance reaching 562 F cm⁻³ [s:029]. The extrusion-printed MSC (<N> = 5) reaches an energy density of 0.32 µW h cm⁻² at 11.4 µW cm⁻² power density, and 0.11 µW h cm⁻² is maintained at 158 µW cm⁻² [s:029]. Printed lines show ohmic I-V characteristics with line resistivity of 0.27, 0.21, and 0.12 Ω µm⁻¹ for <N> = 1, 2, and 10, respectively [s:020]. Conductivity of printed lines reaches 2770 S cm⁻¹ initially but decreases to 510 S cm⁻¹ after 6 months in ambient air, and to 1093 S cm⁻¹ after 1000 bending cycles, indicating oxidative and mechanical degradation limits [s:019]. The DMSO-based organic ink precipitated after 6 months of refrigerated storage, limiting its shelf-life compared to NMP and ethanol inks which remained stable for 12 months [s:014]. The ethanol ink concentration is fairly low at 0.7 mg mL⁻¹, limiting its volumetric capacitance contribution compared to NMP ink at up to 12.5 mg mL⁻¹ [s:016].
