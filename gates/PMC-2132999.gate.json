@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2132999",
+  "md_path": "streams/neuroscience/solved/1998-claudin-1-and-2-novel-integral-membrane-proteins-localizing-at-tight-pmc-2132999.md",
+  "md_sha256": "cd0094c806aa54895217dbb3eb39ff8427f6d07d474a79e34419df3d142f2a9e",
+  "source_sha256": "146e925f2752ff46345a456cfe7889fe125232b010d66efa2960634a29590c8a",
+  "canonical_title": "Claudin-1 and -2: Novel Integral Membrane Proteins Localizing at Tight Junctions with No Sequence Similarity to Occludin",
+  "canonical_year": 1998,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:29:33.126006+00:00"
+}
