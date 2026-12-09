@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2699715",
   "md_path": "streams/medicine/solved/2009-international-expert-committee-report-on-the-role-of-the-a1c-assay-i-pmc-2699715.md",
-  "md_sha256": "74c3c643f29dfff859e47055b8c1ba8278b0227b63b9719ad9ee8d5145795dc6",
+  "md_sha256": "b9921be26625d89d6a405f6afe9659858d0710f28d03bf312e371baef5b2521d",
   "source_sha256": "80616db1962aa5e26e858f9e70a5bc9314523b5c388389abddae3e17230ea850",
   "canonical_title": "International Expert Committee Report on the Role of the A1C Assay in the Diagnosis of Diabetes",
   "canonical_year": 2009,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:37:57.058008+00:00"
+  "verified_at": "2026-12-09T06:58:45.336473+00:00"
 }
