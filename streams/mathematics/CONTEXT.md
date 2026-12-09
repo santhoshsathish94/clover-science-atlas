@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:52 UTC] `W1978490496` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:54 UTC] `PMC-3590441` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:58 UTC] `W1968781546` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 02:58 UTC] `PMC-5970551` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:3'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 03:11 UTC] `ARXIV-1804.03515` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 03:13 UTC] `PMC-4741409` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:14 UTC] `ARXIV-1507.07356` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:15 UTC] `W2163848058` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)

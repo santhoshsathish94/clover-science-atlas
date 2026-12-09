@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2163848058",
+  "md_path": "streams/mathematics/solved/2001-logistic-regression-in-rare-events-data-w2163848058.md",
+  "md_sha256": "704c3cc8371f447a863644cf5160d22c569afca408644e651ea208c266fea1c1",
+  "source_sha256": "6c8ae51b8db19cad790fa240af703639a00f8c8efb6287e75fed33b322d6cbd8",
+  "canonical_title": "Logistic Regression in Rare Events Data",
+  "canonical_year": 2001,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:15:41.410352+00:00"
+}
