@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7107002",
+  "md_path": "streams/medicine/solved/2015-targeting-bcl2-with-venetoclax-in-relapsed-chronic-lymphocytic-leuke-pmc-7107002.md",
+  "md_sha256": "1f79fbb98e4b999b326be2314a1173302e81fe697b6a28fbb3fbe6deda7d0344",
+  "source_sha256": "4fb2b99e785383f48971f33bc2d59d9613f04d6e1f18c059d52130d9424559eb",
+  "canonical_title": "Targeting BCL2 with Venetoclax in Relapsed Chronic Lymphocytic Leukemia",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:53:26.688133+00:00"
+}
