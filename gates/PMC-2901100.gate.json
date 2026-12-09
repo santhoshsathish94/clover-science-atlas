@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2901100",
+  "md_path": "streams/materials/solved/2010-graphene-nanomesh-pmc-2901100.md",
+  "md_sha256": "4f0ac7e8924dc0de117d609e2f9f6055da591d07a89b46ee407c33f226d69c19",
+  "source_sha256": "76f56e3a181cb18dc846d1df63d13b1b0e8963769e7efc3d0320da9d9be9f7b3",
+  "canonical_title": "Graphene nanomesh",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:30:29.051626+00:00"
+}
