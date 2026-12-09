@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3232052",
+  "md_path": "streams/biology-genetics/solved/2010-common-snps-explain-a-large-proportion-of-the-heritability-for-human-pmc-3232052.md",
+  "md_sha256": "7b09f0b96dca335ca99fc93fdf62021d42fe2f8123ce091f9dc61bfec5ab2c27",
+  "source_sha256": "ae30be18e59e756255e6c6f01611fa568067a1755ae6449867ea84da3c03c806",
+  "canonical_title": "Common SNPs explain a large proportion of the heritability for human height",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:19:42.877604+00:00"
+}
