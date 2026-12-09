@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1562701093",
+  "md_path": "streams/economics/solved/2016-uncertainty-shocks-are-aggregate-demand-shocks-w1562701093.md",
+  "md_sha256": "5d33180e1b8f2a5276da5ce719fcab446d56c7b2cc5acbeae0c8558276c1291e",
+  "source_sha256": "d7378bd2c4b5da846cb16b7f3855af17b65e4741a5aa0f1ce3af3b5719932651",
+  "canonical_title": "Uncertainty shocks are aggregate demand shocks",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:02:48.509582+00:00"
+}
