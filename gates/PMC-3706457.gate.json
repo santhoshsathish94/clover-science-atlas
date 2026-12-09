@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3706457",
+  "md_path": "streams/neuroscience/solved/2013-alzheimer-s-disease-risk-gene-cd33-inhibits-microglial-uptake-of-amy-pmc-3706457.md",
+  "md_sha256": "31c5ae2f73dca34acfa38e7b4ade0d6395943dd35aed48e75df7a1439ef5017d",
+  "source_sha256": "54a12f4b09cffed0617c35f3a0e080910950b8602a606c0f1536651ef46464d6",
+  "canonical_title": "Alzheimer\u2019s Disease Risk Gene CD33 Inhibits Microglial Uptake of Amyloid Beta",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:34:29.898784+00:00"
+}
