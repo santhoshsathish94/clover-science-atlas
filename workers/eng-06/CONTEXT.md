@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:09 UTC] `ARXIV-1903.05289` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a tutorial overview of the recent advances in UAV communications" (s:002). The opening spans cove
-- [2026-12-09 03:10 UTC] `ARXIV-1301.3592` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:10 UTC] `W2069957152` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an overview and analysis of existing environmental building assessment methods (BREEAM, etc.), examining their characteristics
 - [2026-12-09 03:11 UTC] `ARXIV-1009.0516` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 03:11 UTC] `ARXIV-2108.07581` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
@@ -27,3 +25,5 @@ Span s:001 states "This article presents an in-depth tu
 - [2026-12-09 03:15 UTC] `PMC-6089874` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:15 UTC] `W2998919826` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:18 UTC] `PMC-5916908` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
+- [2026-12-09 03:18 UTC] `W1994440383` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 03:18 UTC] `ARXIV-1902.07830` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/survey ("This review paper attempts to systematically summarize methodologies and discuss challenges", s:00
