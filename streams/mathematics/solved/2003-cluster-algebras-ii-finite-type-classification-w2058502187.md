@@ -77,78 +77,67 @@ failed_attempts:
   span: s:004
 operator_interface:
   requires:
-  - A finite-type root system Φ with its almost positive root set Φ_{≥−1}
-  - A simplicial complex (generalized associahedron) whose vertices are almost positive roots and whose
-    facets are maximal compatible sets
-  - A sign function ε on exchangeable pairs and a cluster-expansion coefficient map [·:·]_clus
-  - A starting seed (B°, p°) with B° a source-or-sink orientation of a finite-type Cartan matrix
+  - A finite-type root system Φ with known almost positive root set Φ_{≥−1}
+  - A compatibility relation on Φ_{≥−1} yielding maximal compatible subsets (clusters)
+  - A sign function ε on exchangeable pairs and cluster-expansion coefficients [·:·]_clus
   produces:
-  - A complete finite-type classification — every finite-type cluster algebra is strongly isomorphic to
-    one built from a finite-type Cartan matrix
+  - '{''A complete finite-type classification'': ''every finite-type cluster algebra is strongly isomorphic
+    to one from a finite-type Cartan matrix with source-or-sink orientation''}'
   - A bijection between cluster variables and almost positive roots
-  - A family of integer exchange matrices B(C), one per cluster, satisfying sign-skew-symmetry and the
-    mutation rule along every edge of the dual graph
   - Positivity of Laurent polynomial coefficients for all cluster variables
   conflicts_with:
-  - Affine or indefinite root systems where the Coxeter number h is undefined and the generalized associahedron
-    is infinite
-  - Root systems lacking a well-defined cluster-expansion coefficient map
+  - Affine or indefinite root systems where the associahedron is infinite and the Coxeter number h is
+    undefined
+  - Systems lacking a finite compatibility complex (no pseudomanifold structure on clusters)
 operator_card:
-  operator_class: problem_reduction_or_unified_interface
-  formal_reduction_or_ir: true
-  target_problem_or_ir: Classification of finite-type cluster algebras reduced to classification of finite-type
-    root systems via the generalized associahedron
-  abstract_form: 'An unbounded iterative combinatorial process (seed mutation) is shown to have a finite
-    orbit by constructing a bijective correspondence between its reachable states and the vertices of
-    a known finite combinatorial-geometric object (the generalized associahedron of a finite-type root
-    system), then verifying that the process''s transition rule is satisfied along every edge of that
-    object''s dual graph.
+  operator_class: unclassified_novel
+  proposed_operator_class: combinatorial_geometric_classification_via_mutation_compatibility
+  abstract_form: 'Attach a family of integer matrices to every vertex of a simplicial complex built from
+    a finite root system''s compatibility structure, define matrix entries via algebraic expansion coefficients
+    of root pairs, then verify that adjacent matrices satisfy a prescribed nonlinear transformation rule
+    along every edge—thereby proving the entire iterative generation process terminates with finitely
+    many elements and classifying all such systems.
 
     '
-  before_state: 'An iterative mutation process on algebraic seeds with no a priori bound on the number
-    of distinct reachable states; the transition rule is nonlinear and combinatorially explosive, making
-    exhaustive enumeration infeasible.
+  before_state: 'An iterative generation process (seed mutation) with no a priori bound on the number
+    of distinct outputs; the set of reachable states may be infinite, and no global organizing object
+    encodes all states and their inter-relations simultaneously.
 
     '
-  obstacle: 'The mutation process is inherently iterative with no structural termination criterion; without
-    a global organizing object encoding all reachable states and their pairwise transition relationships
-    simultaneously, there is no way to determine which initial configurations yield finitely many states.
+  obstacle: 'The nonlinear transformation rule governing state transitions is combinatorially explosive:
+    each step produces new elements with no termination criterion, making exhaustive classification of
+    finite cases impossible without a structural encoding of all reachable states and their adjacency
+    relations.
 
     '
-  transformation: '(1) Identify a finite simplicial complex whose vertices index all reachable states
-    and whose edges encode admissible transitions. (2) Define a matrix-valued map from each vertex via
-    a bilinear expansion formula on the underlying algebraic structure. (3) Verify three conditions on
-    this map: sign-skew-symmetry at every vertex, transition-rule consistency along every edge, and geodesic-loop
-    closure after a fixed number of steps. (4) Apply a uniqueness proposition to conclude the map is a
-    complete classification.
+  transformation: '(1) Construct a simplicial complex whose vertices are a known finite set (almost positive
+    roots) and whose facets are maximal compatible subsets. (2) For each facet, define an integer matrix
+    via expansion coefficients of root-pair decompositions. (3) Verify three conditions: sign-skew-symmetry
+    of all matrices, that adjacent facets'' matrices satisfy the prescribed nonlinear mutation rule, and
+    that geodesic loops close after a fixed number of steps. (4) Apply a realization proposition to conclude
+    finite type and establish a bijection with the vertex set.
 
     '
-  invariant_exploited: 'The sign-skew-symmetry of the exchange matrices and the cluster-expansion identity
-    that guarantees adjacent-cluster matrix entries satisfy the nonlinear mutation rule; additionally,
-    the finite order of the Coxeter transformation ensures geodesic loops close after exactly h steps.
+  invariant_exploited: 'The cluster-expansion coefficients of root-pair sums and unions encode exactly
+    the entries needed for the mutation rule to hold automatically; the sign-skew-symmetry of the resulting
+    matrices is forced by the algebraic identity that β+β'' and β⊔β'' share no common cluster components.
 
     '
-  cost_paid: 'Requires the full combinatorial machinery of the root system (almost positive roots, compatibility
-    degree, cluster expansions) to be available and well-defined; the induction on rank introduces a recursive
-    dependency on the rank-(n−1) subsystem; verification of conditions (2.5)–(2.7) must be carried out
-    case-by-case for exceptional roots in the highest-rank types (e.g., E₈).
+  cost_paid: 'Requires full knowledge of the root system''s almost positive roots, compatibility relation,
+    and cluster-expansion coefficients; the rank-induction proof requires verifying base cases for all
+    rank-2 root systems and reducing rank n to rank n−1 at each step.
 
     '
   preconditions:
-  - The underlying root system must be of finite type (positive root count is finite, Coxeter element
-    has finite order)
-  - A compatibility relation on almost positive roots must be available, yielding a pseudomanifold simplicial
-    complex
-  - Cluster-expansion coefficients [·:·]_clus must be well-defined and computable for all exchangeable
-    pairs
-  - The sign function ε on exchangeable pairs must be specified consistently
+  - A finite-type root system Φ with known almost positive root set Φ_{≥−1}
+  - A compatibility relation on Φ_{≥−1} satisfying pseudomanifold conditions (pure dimension, strong connectivity,
+    flag property)
+  - Cluster-expansion coefficients [·:·]_clus defined for all relevant root pairs
+  - A sign function ε on exchangeable pairs
   failure_modes:
-  - For affine or indefinite root systems the associahedron is infinite and the Coxeter number is undefined,
-    so the geodesic-loop closure condition (2.7) cannot be verified
-  - If the compatibility relation fails to produce a pseudomanifold (violating conditions 2.1–2.4), the
-    dual-graph construction breaks down
-  - The induction on rank requires the rank-(n−1) subsystem to itself be of finite type; if a parabolic
-    subsystem is affine, the induction step fails
+  - Affine or indefinite root systems where the associahedron is infinite and the Coxeter number is undefined
+  - Compatibility relations that fail pseudomanifold conditions (non-pure dimension or non-flag structure)
+  - Systems where cluster-expansion coefficients are not available or not computable in closed form
 sources:
 - id: W2058502187
   title: 'Cluster algebras II: Finite type classification'
@@ -158,24 +147,23 @@ solves:
 uses:
 - root-system-combinatorial-classification
 - matrix-mutation-rule-verification
-- induction-on-rank-via-subsystem-restriction
+- rank-induction-on-classification
 breaks_obstacle:
-- unbounded-iterative-mutation-no-termination-criterion
-- missing-global-organizing-object-for-mutation-orbit
+- unbounded-iterative-generation-no-termination-criterion
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: b73710700fd5
+  memory_snapshot_sha: 0b3caeebe07e
   domain_engineer:
     role: eng-00
-    exec_on: eng-00
-    box: BoxA
-    port: '19000'
-    tok_s: 59.02
+    exec_on: eng-17
+    box: BoxE
+    port: '19017'
+    tok_s: 58.97
   clarity_editor:
     role: eng-08
-    exec_on: eng-08
-    box: BoxC
+    exec_on: eng-00
+    box: BoxA
   operator_normalizer:
     role: eng-10
     exec_on: eng-00
@@ -186,13 +174,13 @@ provenance:
     box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-06
+    box: BoxB
     score: 4
   blind_critic:
     role: eng-16
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-06
+    box: BoxB
     score: 4
 ---
 

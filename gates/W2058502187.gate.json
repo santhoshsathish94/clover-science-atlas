@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2058502187",
   "md_path": "streams/mathematics/solved/2003-cluster-algebras-ii-finite-type-classification-w2058502187.md",
-  "md_sha256": "ec3206918a273d2085eef61b257cfa8bda0bf1f4457491bb546cf9d2bce378c1",
+  "md_sha256": "591c5da8399ecabf095d49a7b5f2cb93a74278bbbecce39a2c8bf49514d0ca23",
   "source_sha256": "b12a42d4f67ffc3631d592202ab3e8f5f096edf9b2ccd47e56481c23cf0cd07f",
   "canonical_title": "Cluster algebras II: Finite type classification",
   "canonical_year": 2003,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T10:38:45.152653+00:00"
+  "verified_at": "2026-12-09T10:46:08.389226+00:00"
 }
