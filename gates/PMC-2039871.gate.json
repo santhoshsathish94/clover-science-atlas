@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2039871",
+  "md_path": "streams/physics/solved/2007-optimization-of-parameters-for-semiempirical-methods-v-modification-pmc-2039871.md",
+  "md_sha256": "9424305d99f81ea0a3426a69a1955c7fc58653a0f2a89540aada09ec24733035",
+  "source_sha256": "09138456db2ad77c28c10b64dab9cb04d8cf20c2aa205d71e19d5aaaab12ff65",
+  "canonical_title": "Optimization of parameters for semiempirical methods V: Modification of NDDO approximations and application to 70 elements",
+  "canonical_year": 2007,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:17:54.845525+00:00"
+}
