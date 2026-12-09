@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6892540",
+  "md_path": "streams/earth-climate/solved/2019-inferring-the-mammal-tree-species-level-sets-of-phylogenies-for-ques-pmc-6892540.md",
+  "md_sha256": "3f894c74f5200a975caa3184701662137a1a661c77b9e30a35227858d478e4f6",
+  "source_sha256": "40784490970e7550cb6153b0c788a8b6f540ee7d2a9e6d2c1fb25de2fd360394",
+  "canonical_title": "Inferring the mammal tree: Species-level sets of phylogenies for questions in ecology, evolution, and conservation",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:52:53.415493+00:00"
+}
