@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W8131331",
+  "md_path": "streams/economics/solved/2017-wto-accession-and-performance-of-chinese-manufacturing-firms-w8131331.md",
+  "md_sha256": "83a0eb140e5d0c1cf297c4fc22da197c21d1d7396f9e1e8ba74e5c0e13055294",
+  "source_sha256": "d82b0a78a87d12de6dca9e8dbdfc09356bbb740e3651130814d7d0e24698a330",
+  "canonical_title": "WTO Accession and Performance of Chinese Manufacturing Firms",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:21:51.231972+00:00"
+}
