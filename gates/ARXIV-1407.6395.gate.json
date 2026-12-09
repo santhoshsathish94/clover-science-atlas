@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1407.6395",
+  "md_path": "streams/materials/solved/2014-ultrafast-charge-transfer-in-atomically-thin-mos2-ws2-heterostructur-arxiv-1407.6395.md",
+  "md_sha256": "a2451198532b2491d1a74756ce9838d3d3c27051e46718086536166900a84a65",
+  "source_sha256": "3b7b80b886533bede8427f4caa4e5c7bae7171f0ded2229b0bf7de74bb69a288",
+  "canonical_title": "Ultrafast charge transfer in atomically thin MoS2/WS2 heterostructures",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:29:55.614025+00:00"
+}
