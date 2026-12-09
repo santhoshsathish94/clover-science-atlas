@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1801.07698",
+  "md_path": "streams/computer-science/solved/2019-arcface-additive-angular-margin-loss-for-deep-face-recognition-arxiv-1801.07698.md",
+  "md_sha256": "fd9acb70023d2c1ec6ebec7eeb5497a2e3c521aa7a279dd18018a7fc0131ca6b",
+  "source_sha256": "cf79f26ffcd659b5bb8a0a41117d3052791648604f52be31561f851e40d1e755",
+  "canonical_title": "ArcFace: Additive Angular Margin Loss for Deep Face Recognition",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:32:25.260812+00:00"
+}

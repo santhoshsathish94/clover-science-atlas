@@ -176,9 +176,7 @@ uses:
 breaks_obstacle:
 - aggregate-metric-conceals-unit-level-crisis
 - no-unified-framework-for-unit-scale-assessment
-depends_on:
-- id: W2106963750
-  span: s:025
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: a9b37a1c2c03

@@ -215,19 +215,7 @@ breaks_obstacle:
 - motion-specific-reward-tuning-scalability
 - decoupled-planner-controller-mismatch
 - zero-shot-task-composition-without-retraining
-depends_on:
-- id: W3043971245
-  span: s:038
-- id: ARXIV-2101.08158
-  span: s:038
-- id: ARXIV-2310.02559
-  span: s:013
-- id: W2154010459
-  span: s:004
-- id: W2095705004
-  span: s:004
-- id: ARXIV-1806.06237
-  span: s:038
+depends_on: []
 combines_with:
 - ARXIV-2310.17832
 provenance:

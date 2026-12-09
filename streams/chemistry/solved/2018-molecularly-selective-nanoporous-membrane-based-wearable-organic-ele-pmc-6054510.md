@@ -203,19 +203,7 @@ breaks_obstacle:
 - non-selective-molecular-diffusion-to-transducer
 - biological-receptor-fragility-in-electronic-device
 - non-electroactive-analyte-undetectable-by-ionic-gating
-depends_on:
-- id: PMC-3983127
-  span: s:043
-- id: ARXIV-1410.1329
-  span: s:043
-- id: W1978890358
-  span: s:043
-- id: PMC-2846291
-  span: s:043
-- id: PMC-3307943
-  span: s:043
-- id: W1983899252
-  span: s:043
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: df71392bc604

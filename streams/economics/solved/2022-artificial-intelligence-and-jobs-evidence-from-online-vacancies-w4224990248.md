@@ -193,19 +193,7 @@ uses:
 breaks_obstacle:
 - confounded-treatment-adoption
 - aggregate-level-invisibility-of-displacement
-depends_on:
-- id: W2149530077
-  span: s:011
-- id: W2145038697
-  span: s:011
-- id: W2123627601
-  span: s:011
-- id: PMC-9605864
-  span: s:011
-- id: W2887416572
-  span: s:011
-- id: ARXIV-2110.02755
-  span: s:011
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 00090290309b

@@ -175,9 +175,7 @@ uses:
 breaks_obstacle:
 - bilateral-trust-chicken-and-egg
 - subject-recruitment-and-payment-verification
-depends_on:
-- id: W3122247972
-  span: s:021
+depends_on: []
 combines_with:
 - W4224990248
 provenance:

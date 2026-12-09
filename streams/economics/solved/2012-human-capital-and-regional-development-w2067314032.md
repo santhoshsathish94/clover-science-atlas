@@ -214,11 +214,7 @@ uses:
 breaks_obstacle:
 - cross-unit-confounding-of-endogenous-regressors
 - unidentifiable-multi-channel-mechanism
-depends_on:
-- id: W2149530077
-  span: s:033
-- id: PMC-3220807
-  span: s:033
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 7fe25dc47677

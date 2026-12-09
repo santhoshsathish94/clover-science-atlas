@@ -193,19 +193,7 @@ breaks_obstacle:
 - single-site-infrastructure-overload
 - large-file-transfer-bottleneck
 - metadata-fragmentation-across-repositories
-depends_on:
-- id: ARXIV-1812.10647
-  span: s:004
-- id: ARXIV-0706.0687
-  span: s:015
-- id: W1969360633
-  span: s:003
-- id: PMC-4506746
-  span: s:015
-- id: PMC-5431875
-  span: s:015
-- id: PMC-4159666
-  span: s:003
+depends_on: []
 combines_with:
 - PMC-5210571
 provenance:

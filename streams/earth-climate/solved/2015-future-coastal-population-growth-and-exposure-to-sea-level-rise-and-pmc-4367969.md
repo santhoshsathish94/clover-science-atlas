@@ -177,19 +177,7 @@ uses:
 breaks_obstacle:
 - uniform-rate-assumption-erases-subpopulation-differential
 - subregional-projection-violates-national-total-constraint
-depends_on:
-- id: ARXIV-1411.5564
-  span: s:005
-- id: PMC-2837382
-  span: s:005
-- id: W2027585432
-  span: s:005
-- id: W2116151775
-  span: s:005
-- id: W2207055384
-  span: s:005
-- id: PMC-1890991
-  span: s:005
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

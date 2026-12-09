@@ -178,19 +178,7 @@ uses:
 breaks_obstacle:
 - curse-of-dimensionality-in-quadratic-interaction-estimation
 - noise-propagation-through-high-dimensional-pass-through-formulas
-depends_on:
-- id: ARXIV-2403.17515
-  span: s:001
-- id: ARXIV-2008.12032
-  span: s:001
-- id: ARXIV-2006.00581
-  span: s:001
-- id: ARXIV-2002.07147
-  span: s:001
-- id: PMC-3635219
-  span: s:001
-- id: PMC-4781395
-  span: s:001
+depends_on: []
 combines_with:
 - ARXIV-2203.17232
 - ARXIV-2010.01079

@@ -187,15 +187,7 @@ uses:
 breaks_obstacle:
 - broad-integration-interference-under-compressed-separation
 - unaligned-reference-dimensions-block-deviation-scoring
-depends_on:
-- id: ARXIV-1801.04130
-  span: s:036
-- id: ARXIV-1809.06170
-  span: s:036
-- id: ARXIV-1207.0225
-  span: s:036
-- id: PMC-3943160
-  span: s:036
+depends_on: []
 combines_with:
 - PMC-6447622
 provenance:

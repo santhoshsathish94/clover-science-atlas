@@ -184,19 +184,7 @@ breaks_obstacle:
 - sparse-reward-hard-search-space
 - thin-test-coverage-false-positives
 - limited-submission-budget-wasted-on-duplicates
-depends_on:
-- id: ARXIV-1411.4038
-  span: s:035
-- id: ARXIV-1803.09010
-  span: s:032
-- id: ARXIV-2010.00064
-  span: s:033
-- id: PMC-6420413
-  span: s:032
-- id: ARXIV-0706.4138
-  span: s:033
-- id: ARXIV-1910.03751
-  span: s:032
+depends_on: []
 combines_with:
 - ARXIV-1910.03751
 provenance:

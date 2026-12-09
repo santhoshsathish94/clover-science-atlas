@@ -190,11 +190,7 @@ uses:
 breaks_obstacle:
 - confounded-dynamics-attribution
 - unobservable-preference-heterogeneity
-depends_on:
-- id: W3123190515
-  span: s:002
-- id: W1998800754
-  span: s:002
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 01156c06917e

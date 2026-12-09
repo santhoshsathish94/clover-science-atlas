@@ -220,19 +220,7 @@ uses:
 breaks_obstacle:
 - supervised-label-dependency-conflates-reasoning-with-memorization
 - information-processing-speed-mismatch-produces-systematic-underreaction
-depends_on:
-- id: W2149530077
-  span: s:043
-- id: ARXIV-2403.17515
-  span: s:043
-- id: ARXIV-2303.10130
-  span: s:042
-- id: ARXIV-2002.07147
-  span: s:043
-- id: ARXIV-2510.20606
-  span: s:042
-- id: ARXIV-2006.01022
-  span: s:042
+depends_on: []
 combines_with:
 - W3121401171
 provenance:

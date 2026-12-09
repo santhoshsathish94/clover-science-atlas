@@ -192,19 +192,7 @@ breaks_obstacle:
 - fragmented-toolchain-file-handoff
 - ml-prediction-domain-packing-error
 - slow-per-residue-validation-scoring
-depends_on:
-- id: PMC-6778852
-  span: s:012
-- id: PMC-2857523
-  span: s:012
-- id: PMC-7365738
-  span: s:012
-- id: PMC-3965103
-  span: s:012
-- id: PMC-10468394
-  span: s:012
-- id: PMC-3013737
-  span: s:012
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

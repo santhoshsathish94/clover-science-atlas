@@ -182,11 +182,7 @@ breaks_obstacle:
 - shared-bus-communication-bottleneck
 - centralized-memory-access-serialization
 - idle-energy-waste-in-always-on-processors
-depends_on:
-- id: ARXIV-1203.1005
-  span: s:011
-- id: W4239510810
-  span: s:011
+depends_on: []
 combines_with:
 - W2888532099
 - ARXIV-1908.07919

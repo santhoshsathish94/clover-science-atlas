@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1607.03218
 kind: solved_problem
-title: Achieving Geometric Convergence for Distributed Optimization Over Time-Varying Graphs
+title: Achieving Geometric Convergence for Distributed Optimization Over Time-Varying
+  Graphs
 year: 2017
 streams:
 - engineering
@@ -12,136 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f6402cce9e39ccdc23d3d54c8b68536dedb41b717cc12557ea41c94eaecd0b06
-one_sentence_insight: A dedicated gradient-tracking variable lets distributed agents achieve geometric
-  convergence on strongly convex problems over time-varying graphs without diminishing step-sizes.
-the_trick: Each agent maintains a secondary variable y_i(k) that tracks the network-average gradient through
-  local neighbor mixing plus a gradient-difference correction term. This two-variable structure decouples
-  consensus from optimality, allowing fixed step-sizes to drive all agents to the exact global minimizer
-  at an R-linear rate.
-counterfactual: Without gradient tracking, standard distributed gradient descent with fixed step-sizes
-  converges only to a neighborhood of the solution set because each agent's local gradient need not vanish
-  at consensus. Diminishing step-sizes restore convergence but sacrifice the geometric rate entirely.
+one_sentence_insight: A dedicated gradient-tracking variable lets distributed agents
+  achieve geometric convergence on strongly convex problems over time-varying graphs
+  without diminishing step-sizes.
+the_trick: Each agent maintains a secondary variable y_i(k) that tracks the network-average
+  gradient through local neighbor mixing plus a gradient-difference correction term.
+  This two-variable structure decouples consensus from optimality, allowing fixed
+  step-sizes to drive all agents to the exact global minimizer at an R-linear rate.
+counterfactual: Without gradient tracking, standard distributed gradient descent with
+  fixed step-sizes converges only to a neighborhood of the solution set because each
+  agent's local gradient need not vanish at consensus. Diminishing step-sizes restore
+  convergence but sacrifice the geometric rate entirely.
 enabling_conditions:
-- At least one local objective function is strongly convex, guaranteeing a unique global minimizer.
-- The graph sequence is B-connected, meaning the union of edges over any B-length interval forms a connected
-  graph.
-- Mixing matrices satisfy double stochasticity (undirected) or column stochasticity (directed via push-sum).
-- Step-sizes are bounded above by explicit thresholds derived from Lipschitz constant, strong convexity
-  parameter, network connectivity, and agent count.
+- At least one local objective function is strongly convex, guaranteeing a unique
+  global minimizer.
+- The graph sequence is B-connected, meaning the union of edges over any B-length
+  interval forms a connected graph.
+- Mixing matrices satisfy double stochasticity (undirected) or column stochasticity
+  (directed via push-sum).
+- Step-sizes are bounded above by explicit thresholds derived from Lipschitz constant,
+  strong convexity parameter, network connectivity, and agent count.
 - Local gradients are Lipschitz continuous.
 problem_structure:
-  objects: A network of n agents, each holding a private local convex objective f_i, communicating over
-    a time-varying directed or undirected graph with bounded interconnection intervals.
-  unknown: The global minimizer x* of the sum function F(x) = (1/n) sum_i f_i(x), reached asymptotically
-    by all agents' local estimates x_i(k).
-  constraints: Agents exchange information only with immediate neighbors; no central coordinator exists;
-    the graph topology changes over time but must remain jointly connected over bounded intervals; mixing
-    matrices must satisfy stochasticity conditions.
-  objective: Prove R-linear (geometric) convergence of all local iterates x_i(k) to the consensus global
-    minimizer x* under strong convexity and smoothness.
-  regime: Finite-agent, finite-dimensional, smooth strongly convex regime with time-varying but B-connected
-    network topology.
-  invariants: Under doubly stochastic mixing, the average of local iterates x_bar(k) = (1/n) sum_i x_i(k)
-    is preserved through the mixing step; the gradient tracking variable y_i(k) asymptotically tracks
-    the true average gradient (1/n) sum_i grad f_i(x_i(k)).
+  objects: A network of n agents, each holding a private local convex objective f_i,
+    communicating over a time-varying directed or undirected graph with bounded interconnection
+    intervals.
+  unknown: The global minimizer x* of the sum function F(x) = (1/n) sum_i f_i(x),
+    reached asymptotically by all agents' local estimates x_i(k).
+  constraints: Agents exchange information only with immediate neighbors; no central
+    coordinator exists; the graph topology changes over time but must remain jointly
+    connected over bounded intervals; mixing matrices must satisfy stochasticity conditions.
+  objective: Prove R-linear (geometric) convergence of all local iterates x_i(k) to
+    the consensus global minimizer x* under strong convexity and smoothness.
+  regime: Finite-agent, finite-dimensional, smooth strongly convex regime with time-varying
+    but B-connected network topology.
+  invariants: Under doubly stochastic mixing, the average of local iterates x_bar(k)
+    = (1/n) sum_i x_i(k) is preserved through the mixing step; the gradient tracking
+    variable y_i(k) asymptotically tracks the true average gradient (1/n) sum_i grad
+    f_i(x_i(k)).
 failed_attempts:
 - approach: Distributed subgradient methods over general time-varying networks
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These methods require diminishing step-sizes to converge, which forces sublinear convergence
-    rates even when the local functions are strongly convex and smooth, wasting the curvature information
-    that should enable geometric decay.
+  why_it_failed: These methods require diminishing step-sizes to converge, which forces
+    sublinear convergence rates even when the local functions are strongly convex
+    and smooth, wasting the curvature information that should enable geometric decay.
   span: s:007
 - approach: Fixed step-size distributed gradient descent without gradient tracking
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: With fixed step-sizes the iterates converge only to a neighborhood of the solution set
-    rather than the exact minimizer, because each agent updates using only its local gradient which need
-    not be zero at consensus.
+  why_it_failed: With fixed step-sizes the iterates converge only to a neighborhood
+    of the solution set rather than the exact minimizer, because each agent updates
+    using only its local gradient which need not be zero at consensus.
   span: s:007
 - approach: Subgradient-push algorithm for directed graphs
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The subgradient-push algorithm handled directed graph topologies but still relied on
-    diminishing step-sizes, inheriting the slow sublinear convergence rate that plagues all subgradient-based
-    approaches.
+  why_it_failed: The subgradient-push algorithm handled directed graph topologies
+    but still relied on diminishing step-sizes, inheriting the slow sublinear convergence
+    rate that plagues all subgradient-based approaches.
   span: s:009
 - approach: Extending fixed-graph linearly convergent methods to time-varying graphs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing proof techniques for fixed-graph linearly convergent methods could not be extended
-    to handle time-varying topologies, leaving the construction of a linearly convergent method over dynamic
-    graphs as an open problem.
+  why_it_failed: Existing proof techniques for fixed-graph linearly convergent methods
+    could not be extended to handle time-varying topologies, leaving the construction
+    of a linearly convergent method over dynamic graphs as an open problem.
   span: s:013
 operator_interface:
   requires:
-  - A network of agents exchanging messages over a time-varying graph whose B-length interval unions are
-    connected
-  - Each agent holds a local objective with Lipschitz-continuous gradients; at least one local function
-    is strongly convex
-  - Mixing weight matrices satisfy decentralization (zero for non-edges) and either double stochasticity
-    (undirected) or column stochasticity (directed via push-sum)
+  - A network of agents exchanging messages over a time-varying graph whose B-length
+    interval unions are connected
+  - Each agent holds a local objective with Lipschitz-continuous gradients; at least
+    one local function is strongly convex
+  - Mixing weight matrices satisfy decentralization (zero for non-edges) and either
+    double stochasticity (undirected) or column stochasticity (directed via push-sum)
   produces:
-  - R-linear (geometric) convergence of all agents to the exact global consensual minimizer under fixed
-    step-size
-  - Explicit convergence rate bounds parameterized by network connectivity, strong convexity, and smoothness
-    constants
+  - R-linear (geometric) convergence of all agents to the exact global consensual
+    minimizer under fixed step-size
+  - Explicit convergence rate bounds parameterized by network connectivity, strong
+    convexity, and smoothness constants
   conflicts_with:
-  - Objectives that are merely convex (not strongly convex) — geometric rate guarantee does not hold
-  - Step-sizes exceeding the explicit upper bound derived from L, mu_bar, delta, and n
+  - Objectives that are merely convex (not strongly convex) — geometric rate guarantee
+    does not hold
+  - Step-sizes exceeding the explicit upper bound derived from L, mu_bar, delta, and
+    n
   - Graph sequences that fail B-connectivity over bounded intervals
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A distributed feedback controller augments a consensus-based iterative solver with a
-    secondary tracking variable that estimates the aggregate gradient signal via local mixing plus local
-    difference corrections, enabling geometric convergence without a central coordinator or diminishing
-    step-sizes.
+  abstract_form: 'A distributed feedback controller augments a consensus-based iterative
+    solver with a secondary tracking variable that estimates the aggregate gradient
+    signal via local mixing plus local difference corrections, enabling geometric
+    convergence without a central coordinator or diminishing step-sizes.
 
     '
-  before_state: 'N agents on a time-varying graph, each holding a private local objective; agents can
-    only exchange information with immediate neighbors; no agent knows the global aggregate gradient.
+  before_state: 'N agents on a time-varying graph, each holding a private local objective;
+    agents can only exchange information with immediate neighbors; no agent knows
+    the global aggregate gradient.
 
     '
-  obstacle: 'Without a global gradient signal, fixed-step-size distributed gradient descent converges
-    only to a neighborhood of the solution (not the exact minimizer), while diminishing step-sizes that
-    guarantee exact convergence yield only sublinear rates — a fundamental speed-vs-accuracy tradeoff.
+  obstacle: 'Without a global gradient signal, fixed-step-size distributed gradient
+    descent converges only to a neighborhood of the solution (not the exact minimizer),
+    while diminishing step-sizes that guarantee exact convergence yield only sublinear
+    rates — a fundamental speed-vs-accuracy tradeoff.
 
     '
-  transformation: 'Introduce a secondary tracking variable y_i(k) updated by (1) mixing neighbors'' y
-    values with the same consensus weights used for x, then (2) adding the local gradient difference grad_i(x_i(k+1))
-    - grad_i(x_i(k)). This difference-correction feedback loop drives y_i to track the true average gradient
-    (1/n) sum grad_j(x_j) without any agent computing the global sum, converting the open-loop consensus
+  transformation: 'Introduce a secondary tracking variable y_i(k) updated by (1) mixing
+    neighbors'' y values with the same consensus weights used for x, then (2) adding
+    the local gradient difference grad_i(x_i(k+1)) - grad_i(x_i(k)). This difference-correction
+    feedback loop drives y_i to track the true average gradient (1/n) sum grad_j(x_j)
+    without any agent computing the global sum, converting the open-loop consensus
     iteration into a closed-loop controller with integral action on the gradient error.
 
     '
-  invariant_exploited: 'The average of the tracking variables y_bar(k) equals the average gradient of
-    the average iterate x_bar(k) at initialization and is preserved through the mixing step (doubly/column
-    stochastic weights preserve averages); the gradient-difference correction injects exactly the new
-    information needed to maintain this invariant as iterates evolve, analogous to integral control maintaining
+  invariant_exploited: 'The average of the tracking variables y_bar(k) equals the
+    average gradient of the average iterate x_bar(k) at initialization and is preserved
+    through the mixing step (doubly/column stochastic weights preserve averages);
+    the gradient-difference correction injects exactly the new information needed
+    to maintain this invariant as iterates evolve, analogous to integral control maintaining
     zero steady-state error.
 
     '
-  cost_paid: 'Each agent must store and communicate one additional vector (the tracking variable y_i),
-    doubling the per-agent memory and per-round communication payload; convergence rate depends polynomially
-    on the number of agents n and inversely on the graph connectivity parameter delta, so large sparse
-    networks pay a rate penalty.
+  cost_paid: 'Each agent must store and communicate one additional vector (the tracking
+    variable y_i), doubling the per-agent memory and per-round communication payload;
+    convergence rate depends polynomially on the number of agents n and inversely
+    on the graph connectivity parameter delta, so large sparse networks pay a rate
+    penalty.
 
     '
   preconditions:
-  - Time-varying graph is B-connected (union of edges over any B-length window is connected)
-  - At least one local objective is strongly convex; all local objectives have Lipschitz-continuous gradients
-  - Step-size alpha is bounded above by an explicit threshold depending on L, mu_bar, delta, and n
+  - Time-varying graph is B-connected (union of edges over any B-length window is
+    connected)
+  - At least one local objective is strongly convex; all local objectives have Lipschitz-continuous
+    gradients
+  - Step-size alpha is bounded above by an explicit threshold depending on L, mu_bar,
+    delta, and n
   - Mixing matrices satisfy decentralization and (double or column) stochasticity
   failure_modes:
-  - If all local objectives are merely convex (not strongly convex), geometric convergence is lost and
-    only sublinear rates hold
-  - If step-size exceeds the derived upper bound, the closed-loop feedback becomes unstable and iterates
-    diverge
-  - If the graph sequence fails B-connectivity, information cannot propagate and consensus is not reached
-  - The doubling of communication payload may be prohibitive in bandwidth-constrained networks
+  - If all local objectives are merely convex (not strongly convex), geometric convergence
+    is lost and only sublinear rates hold
+  - If step-size exceeds the derived upper bound, the closed-loop feedback becomes
+    unstable and iterates diverge
+  - If the graph sequence fails B-connectivity, information cannot propagate and consensus
+    is not reached
+  - The doubling of communication payload may be prohibitive in bandwidth-constrained
+    networks
 sources:
 - id: ARXIV-1607.03218
-  title: Achieving Geometric Convergence for Distributed Optimization Over Time-Varying Graphs
+  title: Achieving Geometric Convergence for Distributed Optimization Over Time-Varying
+    Graphs
   url: https://doi.org/10.1137/16m1084316
 solves:
 - P-achieving-geometric-convergence-for-distributed-optimiza
@@ -153,12 +173,7 @@ breaks_obstacle:
 - diminishing_step_size_sublinear_rate_barrier
 - fixed_step_size_neighborhood_only_convergence
 - directed_graph_doubly_stochastic_matrix_unavailability
-depends_on:
-- id: W2107396783
-  span: s:009
-  reason: Span s:009 discusses directed graph consensus and the subgradient-push algorithm; DIGing's Push-DIGing
-    variant explicitly incorporates the push-sum protocol (column-stochastic weight construction) pioneered
-    in that line of work on directed network consensus.
+depends_on: []
 combines_with:
 - ARXIV-0802.3922
 - ARXIV-2202.06105

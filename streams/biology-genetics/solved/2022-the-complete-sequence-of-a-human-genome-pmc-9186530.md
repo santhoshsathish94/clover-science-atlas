@@ -206,13 +206,7 @@ depends_on:
   reason: Span s:004 explicitly references the limitations of prior long-read and
     BAC-based approaches that left 8% of the genome unfinished, which this paper's
     combined HiFi + ultra-long-read strategy on a homozygous substrate resolves.
-- id: PMC-2719288
-  span: s:004
 - id: ARXIV-1011.0765
-  span: s:004
-- id: ARXIV-1111.2998
-  span: s:004
-- id: PMC-3795411
   span: s:004
 combines_with: []
 provenance:

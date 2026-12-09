@@ -161,19 +161,7 @@ uses:
 breaks_obstacle:
 - intractable_optimization_over_unconstrained_adversary_strategies
 - inability_to_model_open_ended_unknown_bias
-depends_on:
-- id: W3121401171
-  span: s:003
-- id: ARXIV-2006.05192
-  span: s:025
-- id: W3111554765
-  span: s:025
-- id: ARXIV-2006.04280
-  span: s:003
-- id: ARXIV-2303.10130
-  span: s:025
-- id: ARXIV-2002.07147
-  span: s:025
+depends_on: []
 combines_with:
 - ARXIV-2304.01385
 - ARXIV-2002.07147

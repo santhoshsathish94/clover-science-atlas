@@ -185,19 +185,7 @@ breaks_obstacle:
 - domain-specific-representation-lock-in
 - stereochemical-plausibility-via-handcrafted-loss
 - confidence-calibration-under-stochastic-generation
-depends_on:
-- id: PMC-4383874
-  span: s:007
-- id: PMC-5210571
-  span: s:007
-- id: PMC-6778852
-  span: s:007
-- id: PMC-7365738
-  span: s:017
-- id: PMC-3965103
-  span: s:007
-- id: PMC-10468394
-  span: s:007
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

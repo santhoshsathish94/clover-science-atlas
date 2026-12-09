@@ -189,19 +189,7 @@ breaks_obstacle:
 - predefined-database-blindness
 - circular-annotation-dependency
 - unmatched-signal-discarded-as-noise
-depends_on:
-- id: PMC-2765544
-  span: s:024
-- id: PMC-2864795
-  span: s:043
-- id: PMC-3651910
-  span: s:024
-- id: ARXIV-1410.1329
-  span: s:024
-- id: PMC-4159666
-  span: s:015
-- id: W1983899252
-  span: s:024
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: e4b46453e5b9

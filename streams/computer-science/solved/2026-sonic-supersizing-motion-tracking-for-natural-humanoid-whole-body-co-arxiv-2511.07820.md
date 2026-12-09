@@ -175,16 +175,6 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-2508.08241
   span: s:001
-- id: W2154010459
-  span: s:026
-- id: ARXIV-1107.3059
-  span: s:012
-- id: ARXIV-1009.4102
-  span: s:026
-- id: ARXIV-0912.3599
-  span: s:012
-- id: W4239510810
-  span: s:026
 combines_with: []
 provenance:
   memory_snapshot_sha: 53cade8a7b10

@@ -174,19 +174,7 @@ breaks_obstacle:
 - prior-automation-measures-explain-only-28-40pct-variance
 - prohibitive-cost-of-expert-labeling-at-scale
 - general-purpose-technology-has-no-single-application-boundary
-depends_on:
-- id: ARXIV-2111.03611
-  span: s:007
-- id: ARXIV-2403.17515
-  span: s:038
-- id: ARXIV-2006.14243
-  span: s:038
-- id: W2145038697
-  span: s:007
-- id: PMC-6525504
-  span: s:049
-- id: PMC-6697221
-  span: s:007
+depends_on: []
 combines_with:
 - ARXIV-2411.03026
 provenance:

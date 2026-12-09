@@ -175,9 +175,7 @@ breaks_obstacle:
 - intractable-explicit-high-dimensional-feature-space
 - no-generalization-criterion-for-separating-hyperplanes
 - non-separable-training-data-blocks-hard-margin
-depends_on:
-- id: W2149706766
-  span: s:054
+depends_on: []
 combines_with:
 - W2095705004
 provenance:

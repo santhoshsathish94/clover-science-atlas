@@ -183,17 +183,9 @@ breaks_obstacle:
 - cross-discipline-attribution-to-health-outcome-gap
 - missing-rigorous-counterfactual-climate-baseline
 depends_on:
-- id: ARXIV-1411.5564
-  span: s:003
-- id: ARXIV-0904.2853
-  span: s:003
 - id: PMC-4367969
   span: s:003
 - id: PMC-6156628
-  span: s:003
-- id: ARXIV-1911.02784
-  span: s:003
-- id: PMC-1890991
   span: s:003
 combines_with:
 - PMC-4356534

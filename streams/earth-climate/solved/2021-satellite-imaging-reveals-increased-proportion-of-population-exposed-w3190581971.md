@@ -180,19 +180,7 @@ breaks_obstacle:
 - modeled-hazard-map-underestimation
 - static-flood-zone-inability-to-capture-diverse-event-types
 - data-sparse-global-exposure-estimation
-depends_on:
-- id: W3157632309
-  span: s:016
-- id: W2015053255
-  span: s:016
-- id: ARXIV-1810.03596
-  span: s:016
-- id: W2002570697
-  span: s:016
-- id: W2883478268
-  span: s:016
-- id: PMC-3597245
-  span: s:016
+depends_on: []
 combines_with:
 - W2485420366
 provenance:

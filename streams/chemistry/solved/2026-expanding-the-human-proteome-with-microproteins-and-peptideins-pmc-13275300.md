@@ -200,19 +200,7 @@ uses:
 breaks_obstacle:
 - single-channel-detection-size-bias
 - binary-classification-uncertainty-gap
-depends_on:
-- id: PMC-3651910
-  span: s:004
-- id: PMC-4506746
-  span: s:004
-- id: PMC-6323926
-  span: s:004
-- id: PMC-8728291
-  span: s:007
-- id: PMC-7319900
-  span: s:007
-- id: PMC-9270362
-  span: s:007
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 8e60630911ba

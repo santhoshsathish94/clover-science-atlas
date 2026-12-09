@@ -187,13 +187,7 @@ uses:
 breaks_obstacle:
 - low_resolution_bottleneck_information_loss
 - irreversible_spatial_precision_destruction
-depends_on:
-- id: ARXIV-1107.3059
-  span: s:034
-- id: ARXIV-2011.08384
-  span: s:034
-- id: ARXIV-1708.02002
-  span: s:034
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: a9b37a1c2c03

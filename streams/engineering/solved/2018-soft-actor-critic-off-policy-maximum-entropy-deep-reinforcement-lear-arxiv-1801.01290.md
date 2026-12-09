@@ -190,19 +190,7 @@ breaks_obstacle:
 - premature-deterministic-policy-collapse
 - on-policy-sample-inefficiency
 - deterministic-actor-critic-instability
-depends_on:
-- id: ARXIV-1607.03218
-  span: s:007
-- id: PMC-4646826
-  span: s:007
-- id: ARXIV-1608.01828
-  span: s:007
-- id: ARXIV-1803.10448
-  span: s:028
-- id: ARXIV-1112.3810
-  span: s:007
-- id: ARXIV-1412.0611
-  span: s:028
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

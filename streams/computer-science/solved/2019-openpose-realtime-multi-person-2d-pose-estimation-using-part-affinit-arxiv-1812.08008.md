@@ -159,19 +159,7 @@ uses:
 breaks_obstacle:
 - part-to-instance-association-scaling
 - early-commitment-in-top-down-detection
-depends_on:
-- id: W2012329067
-  span: s:040
-- id: ARXIV-1107.3059
-  span: s:040
-- id: ARXIV-1009.4102
-  span: s:040
-- id: ARXIV-0912.3599
-  span: s:003
-- id: W2088049833
-  span: s:040
-- id: PMC-5904216
-  span: s:040
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 423e5b847697

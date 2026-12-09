@@ -175,15 +175,7 @@ breaks_obstacle:
 - missing_subglobal_boundary_resolution
 - unquantified_social_goals_in_biophysical_units
 depends_on:
-- id: ARXIV-1809.06467
-  span: s:004
-- id: ARXIV-1810.03596
-  span: s:004
 - id: PMC-3597245
-  span: s:004
-- id: PMC-2837382
-  span: s:004
-- id: ARXIV-1805.10849
   span: s:004
 - id: W3026378761
   span: s:004

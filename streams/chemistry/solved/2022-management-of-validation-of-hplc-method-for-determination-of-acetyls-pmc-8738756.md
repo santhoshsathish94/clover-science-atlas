@@ -202,19 +202,7 @@ breaks_obstacle:
 - co-eluting-interference-from-matrix-components
 - trace-analyte-specificity-under-variable-excipients
 - unvalidated-method-transfer-across-formulations
-depends_on:
-- id: ARXIV-1408.4510
-  span: s:005
-- id: ARXIV-1309.1187
-  span: s:005
-- id: PMC-3983127
-  span: s:005
-- id: ARXIV-1410.1329
-  span: s:001
-- id: PMC-6733524
-  span: s:001
-- id: PMC-6607890
-  span: s:005
+depends_on: []
 combines_with:
 - W2145538332
 provenance:

@@ -174,19 +174,7 @@ uses:
 breaks_obstacle:
 - unquantifiable-strategic-sacrifice
 - missing-bridge-between-optimal-play-and-human-deviation
-depends_on:
-- id: ARXIV-2006.05192
-  span: s:022
-- id: ARXIV-2006.14243
-  span: s:022
-- id: W3111554765
-  span: s:022
-- id: W2111404192
-  span: s:022
-- id: ARXIV-2008.08991
-  span: s:022
-- id: ARXIV-2002.07147
-  span: s:022
+depends_on: []
 combines_with:
 - ARXIV-2304.01385
 provenance:

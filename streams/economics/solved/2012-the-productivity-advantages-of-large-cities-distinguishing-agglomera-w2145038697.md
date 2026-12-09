@@ -167,14 +167,6 @@ uses:
 breaks_obstacle:
 - mean-only-identification-ambiguity
 depends_on:
-- id: W3122471154
-  span: s:005
-- id: W2123627601
-  span: s:005
-- id: W3123807625
-  span: s:005
-- id: W3123190515
-  span: s:005
 - id: W1998800754
   span: s:005
 combines_with:

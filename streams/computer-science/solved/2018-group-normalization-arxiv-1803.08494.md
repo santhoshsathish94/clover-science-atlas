@@ -12,130 +12,146 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 876403a7285fdafd8ea3472f55c24619168521f5377a2cb71439b242611dd9be
-one_sentence_insight: Batch normalization's accuracy collapses at small batch sizes because batch statistics
-  are poorly estimated, and grouping channels into fixed-size subsets eliminates this batch-size dependency
-  entirely.
-the_trick: Divide the channel dimension into G groups and compute mean and variance over each group's
-  channels and spatial axes for each individual sample, never aggregating across the batch axis. This
-  makes the normalization statistics identical regardless of batch size, so accuracy stays stable from
-  batch 32 down to batch 2.
-counterfactual: Without group normalization, practitioners are forced to use large batch sizes or freeze
-  batch normalization into a linear layer at fine-tuning time, which degrades accuracy dramatically —
-  at batch size 2, frozen BN's ResNet-50 error jumps to 34.7% versus GN's 24.1%.
+one_sentence_insight: Batch normalization's accuracy collapses at small batch sizes
+  because batch statistics are poorly estimated, and grouping channels into fixed-size
+  subsets eliminates this batch-size dependency entirely.
+the_trick: Divide the channel dimension into G groups and compute mean and variance
+  over each group's channels and spatial axes for each individual sample, never aggregating
+  across the batch axis. This makes the normalization statistics identical regardless
+  of batch size, so accuracy stays stable from batch 32 down to batch 2.
+counterfactual: Without group normalization, practitioners are forced to use large
+  batch sizes or freeze batch normalization into a linear layer at fine-tuning time,
+  which degrades accuracy dramatically — at batch size 2, frozen BN's ResNet-50 error
+  jumps to 34.7% versus GN's 24.1%.
 enabling_conditions:
-- Channel dimension must be divisible by the number of groups G so that equal-sized groups can be formed.
-- Spatial dimensions (H, W) must be non-trivial so that per-group statistics are estimated over enough
-  elements.
-- Learned per-channel affine parameters gamma and beta must be available to recover representational capacity
-  lost by grouping.
+- Channel dimension must be divisible by the number of groups G so that equal-sized
+  groups can be formed.
+- Spatial dimensions (H, W) must be non-trivial so that per-group statistics are estimated
+  over enough elements.
+- Learned per-channel affine parameters gamma and beta must be available to recover
+  representational capacity lost by grouping.
 problem_structure:
-  objects: A 4D feature tensor of shape (N, C, H, W) representing N samples, C channels, and H×W spatial
-    positions, along with learned affine parameters gamma and beta per channel.
-  unknown: The normalization statistics (mean and variance) to compute over a well-defined subset of the
-    tensor axes, and the resulting normalized activations that maintain accuracy independent of batch
-    size.
-  constraints: Statistics must be computed per-sample (no cross-sample aggregation) to avoid batch-size
-    dependency, yet must aggregate over enough channels and spatial positions to yield stable estimates.
-    The group size G controls the tradeoff between statistical stability and representational expressiveness.
-  objective: Minimize validation error on visual recognition tasks (ImageNet classification, COCO detection/segmentation,
-    Kinetics video classification) while remaining robust across a wide range of batch sizes from 32 down
-    to 1 or 2.
-  regime: Computer vision tasks with large inputs, 3D convolutions, or memory-intensive architectures
-    where batch sizes are forced to 1–2 per GPU, a regime where batch normalization's statistics estimation
-    breaks down.
-  invariants: The normalization computation is invariant to batch size N by construction — the set S_i
-    over which statistics are computed never includes the batch axis, so the output for any single sample
-    is identical regardless of how many other samples are in the batch.
+  objects: A 4D feature tensor of shape (N, C, H, W) representing N samples, C channels,
+    and H×W spatial positions, along with learned affine parameters gamma and beta
+    per channel.
+  unknown: The normalization statistics (mean and variance) to compute over a well-defined
+    subset of the tensor axes, and the resulting normalized activations that maintain
+    accuracy independent of batch size.
+  constraints: Statistics must be computed per-sample (no cross-sample aggregation)
+    to avoid batch-size dependency, yet must aggregate over enough channels and spatial
+    positions to yield stable estimates. The group size G controls the tradeoff between
+    statistical stability and representational expressiveness.
+  objective: Minimize validation error on visual recognition tasks (ImageNet classification,
+    COCO detection/segmentation, Kinetics video classification) while remaining robust
+    across a wide range of batch sizes from 32 down to 1 or 2.
+  regime: Computer vision tasks with large inputs, 3D convolutions, or memory-intensive
+    architectures where batch sizes are forced to 1–2 per GPU, a regime where batch
+    normalization's statistics estimation breaks down.
+  invariants: The normalization computation is invariant to batch size N by construction
+    — the set S_i over which statistics are computed never includes the batch axis,
+    so the output for any single sample is identical regardless of how many other
+    samples are in the batch.
 failed_attempts:
 - approach: Layer Normalization (LN)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: LN computes statistics over all channels together, assuming all channels make similar
-    contributions, which is a poor assumption for convolutional features where different channels encode
-    different semantic content, leading to a 1.7% accuracy degradation compared to BN at batch size 32.
+  why_it_failed: LN computes statistics over all channels together, assuming all channels
+    make similar contributions, which is a poor assumption for convolutional features
+    where different channels encode different semantic content, leading to a 1.7%
+    accuracy degradation compared to BN at batch size 32.
   span: s:023
 - approach: Instance Normalization (IN)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: IN computes statistics per single channel per sample over only spatial axes, missing
-    the opportunity to exploit channel dependence within a group, and is 4.8% worse than BN because it
-    discards too much cross-channel information.
+  why_it_failed: IN computes statistics per single channel per sample over only spatial
+    axes, missing the opportunity to exploit channel dependence within a group, and
+    is 4.8% worse than BN because it discards too much cross-channel information.
   span: s:024
 - approach: Batch Renormalization (BR)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: BR introduces extra parameters to constrain BN's statistics drift but remains fundamentally
-    batch-dependent, so at batch size 4 it still achieves 26.3% error, which is 2.1% higher than GN's
-    24.2%.
+  why_it_failed: BR introduces extra parameters to constrain BN's statistics drift
+    but remains fundamentally batch-dependent, so at batch size 4 it still achieves
+    26.3% error, which is 2.1% higher than GN's 24.2%.
   span: s:034
 - approach: Synchronized Batch Normalization across GPUs
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Synchronized BN migrates the algorithmic problem to a hardware demand by requiring all
-    GPUs to share statistics, which prevents using asynchronous solvers like ASGD and couples the algorithm
-    to multi-GPU infrastructure.
+  why_it_failed: Synchronized BN migrates the algorithmic problem to a hardware demand
+    by requiring all GPUs to share statistics, which prevents using asynchronous solvers
+    like ASGD and couples the algorithm to multi-GPU infrastructure.
   span: s:012
 operator_interface:
   requires:
-  - A feature tensor with a partitionable channel axis (C divisible by G) and at least one spatial axis
-    (H, W)
-  - Per-sample independence — no cross-sample information flow permitted in the normalization computation
+  - A feature tensor with a partitionable channel axis (C divisible by G) and at least
+    one spatial axis (H, W)
+  - Per-sample independence — no cross-sample information flow permitted in the normalization
+    computation
   produces:
-  - Per-sample normalized activations with zero mean and unit variance within each channel group, invariant
-    to batch size
-  - Batch-size-independent training and inference with no need to freeze or re-estimate statistics at
-    fine-tuning time
+  - Per-sample normalized activations with zero mean and unit variance within each
+    channel group, invariant to batch size
+  - Batch-size-independent training and inference with no need to freeze or re-estimate
+    statistics at fine-tuning time
   conflicts_with:
-  - Tasks that rely on batch-statistics-induced stochastic regularization (BN's implicit noise acts as
-    a regularizer; removing it may increase overfitting)
+  - Tasks that rely on batch-statistics-induced stochastic regularization (BN's implicit
+    noise acts as a regularizer; removing it may increase overfitting)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a multi-dimensional feature axis into G groups and compute per-group normalization
-    statistics independently for each sample, eliminating cross-sample statistical dependence while interpolating
-    between per-sample-all-channel and per-sample-single-channel normalization extremes.
+  abstract_form: 'Partition a multi-dimensional feature axis into G groups and compute
+    per-group normalization statistics independently for each sample, eliminating
+    cross-sample statistical dependence while interpolating between per-sample-all-channel
+    and per-sample-single-channel normalization extremes.
 
     '
-  before_state: 'A normalization operator whose statistics (mean, variance) are estimated across a batch
-    dimension, making the operator''s output distribution dependent on the composition and size of the
-    batch; at small batch sizes the statistics are noisy, degrading downstream accuracy.
+  before_state: 'A normalization operator whose statistics (mean, variance) are estimated
+    across a batch dimension, making the operator''s output distribution dependent
+    on the composition and size of the batch; at small batch sizes the statistics
+    are noisy, degrading downstream accuracy.
 
     '
-  obstacle: 'The batch-dimension coupling creates a hard dependency between normalization quality and
-    batch size: small batches yield high-variance statistics estimates, forcing either memory-prohibitive
-    batch sizes or freezing of statistics (losing normalization entirely at inference/fine-tuning time).
+  obstacle: 'The batch-dimension coupling creates a hard dependency between normalization
+    quality and batch size: small batches yield high-variance statistics estimates,
+    forcing either memory-prohibitive batch sizes or freezing of statistics (losing
+    normalization entirely at inference/fine-tuning time).
 
     '
-  transformation: 'Partition the C-channel axis into G contiguous groups of C/G channels each. For each
-    sample independently, compute mean and variance over each group''s C/G channels × H × W spatial elements.
-    Normalize each element by its group''s statistics, then apply learned per-channel affine parameters
-    γ, β. The two extremes G=1 and G=C recover Layer Normalization and Instance Normalization respectively,
+  transformation: 'Partition the C-channel axis into G contiguous groups of C/G channels
+    each. For each sample independently, compute mean and variance over each group''s
+    C/G channels × H × W spatial elements. Normalize each element by its group''s
+    statistics, then apply learned per-channel affine parameters γ, β. The two extremes
+    G=1 and G=C recover Layer Normalization and Instance Normalization respectively,
     making GN a continuous interpolation controlled by a single integer hyperparameter.
 
     '
-  invariant_exploited: 'Per-sample independence: by restricting the normalization set S_i to a single
-    sample index, the operator is invariant to batch composition and batch size. The group partition exploits
-    the empirical observation that channels within a convolutional layer exhibit correlated statistics
-    at intermediate granularity — finer than all-channels (LN) but coarser than single-channel (IN).
+  invariant_exploited: 'Per-sample independence: by restricting the normalization
+    set S_i to a single sample index, the operator is invariant to batch composition
+    and batch size. The group partition exploits the empirical observation that channels
+    within a convolutional layer exhibit correlated statistics at intermediate granularity
+    — finer than all-channels (LN) but coarser than single-channel (IN).
 
     '
-  cost_paid: 'Loss of batch-statistics-induced stochastic regularization (BN''s mini-batch noise acts
-    as implicit regularization; GN removes this, yielding ~0.5% higher error at large batch sizes). Introduction
-    of group-count hyperparameter G requiring tuning, though empirically robust across a wide range.
+  cost_paid: 'Loss of batch-statistics-induced stochastic regularization (BN''s mini-batch
+    noise acts as implicit regularization; GN removes this, yielding ~0.5% higher
+    error at large batch sizes). Introduction of group-count hyperparameter G requiring
+    tuning, though empirically robust across a wide range.
 
     '
   preconditions:
   - Channel dimension C must be divisible by group count G
-  - At least one spatial dimension (H, W) must be present to provide sufficient elements per group for
-    stable statistics estimation
-  - Feature channels within a group should share approximately similar distributional properties for the
-    group-level statistics to be meaningful
+  - At least one spatial dimension (H, W) must be present to provide sufficient elements
+    per group for stable statistics estimation
+  - Feature channels within a group should share approximately similar distributional
+    properties for the group-level statistics to be meaningful
   failure_modes:
-  - When G=1 (equivalent to LN), the assumption that all channels share similar statistics is too coarse,
-    degrading accuracy by ~1.7% relative to batch-dependent normalization at large batch sizes
-  - When spatial dimensions are very small (e.g., 1×1), each group has too few elements for reliable variance
-    estimation, though this is mitigated by the group partition providing C/G × H × W elements
-  - Tasks that depend on batch-level stochastic regularization may overfit without an alternative regularizer,
-    since GN's per-sample computation eliminates the mini-batch noise that BN inadvertently provides
+  - When G=1 (equivalent to LN), the assumption that all channels share similar statistics
+    is too coarse, degrading accuracy by ~1.7% relative to batch-dependent normalization
+    at large batch sizes
+  - When spatial dimensions are very small (e.g., 1×1), each group has too few elements
+    for reliable variance estimation, though this is mitigated by the group partition
+    providing C/G × H × W elements
+  - Tasks that depend on batch-level stochastic regularization may overfit without
+    an alternative regularizer, since GN's per-sample computation eliminates the mini-batch
+    noise that BN inadvertently provides
 sources:
 - id: ARXIV-1803.08494
   title: Group Normalization
@@ -146,11 +162,7 @@ uses:
 - batch-statistics-normalization
 breaks_obstacle:
 - batch-size-statistics-dependency
-depends_on:
-- id: ARXIV-1512.03385
-  span: s:002
-  reason: '[s:002] explicitly cites BN as foundational technique enabling very deep networks to converge;
-    GN is built as a direct replacement for BN inside ResNet architectures.'
+depends_on: []
 combines_with:
 - ARXIV-1512.03385
 provenance:

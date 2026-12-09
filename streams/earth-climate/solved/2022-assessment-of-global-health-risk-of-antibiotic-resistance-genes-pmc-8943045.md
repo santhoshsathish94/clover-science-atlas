@@ -174,18 +174,8 @@ breaks_obstacle:
 - undifferentiated-abundance-as-risk-conflation
 - single-dimension-risk-assessment-blindness
 depends_on:
-- id: W3157632309
-  span: s:027
 - id: W2015053255
   span: s:027
-- id: ARXIV-1810.03596
-  span: s:027
-- id: W2002570697
-  span: s:027
-- id: W2883478268
-  span: s:027
-- id: ARXIV-0904.2853
-  span: s:015
 combines_with: []
 provenance:
   memory_snapshot_sha: 4d1a1ec02707

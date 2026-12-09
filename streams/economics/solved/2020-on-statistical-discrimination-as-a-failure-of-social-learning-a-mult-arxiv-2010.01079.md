@@ -193,19 +193,7 @@ uses:
 breaks_obstacle:
 - self_reinforcing_data_scarcity_feedback_loop
 - linear_regret_from_population_imbalance
-depends_on:
-- id: ARXIV-2008.12032
-  span: s:002
-- id: ARXIV-2006.00581
-  span: s:002
-- id: W2123931028
-  span: s:002
-- id: W3123807625
-  span: s:002
-- id: PMC-4781395
-  span: s:002
-- id: W3123190515
-  span: s:002
+depends_on: []
 combines_with:
 - ARXIV-2510.20606
 provenance:

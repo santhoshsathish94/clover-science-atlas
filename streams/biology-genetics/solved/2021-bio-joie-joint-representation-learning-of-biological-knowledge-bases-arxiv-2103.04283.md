@@ -205,19 +205,7 @@ uses:
 breaks_obstacle:
 - single-domain-sparsity-insufficient-for-relation-prediction
 - prior-methods-neglect-complementary-domain-structure
-depends_on:
-- id: PMC-4383874
-  span: s:026
-- id: PMC-5210571
-  span: s:026
-- id: PMC-7365738
-  span: s:017
-- id: PMC-6883579
-  span: s:026
-- id: PMC-3965110
-  span: s:026
-- id: PMC-2672624
-  span: s:017
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

@@ -12,136 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: c4f1866929bd16d69b752d9e7afa80664d038cb4c5a71502b7c19a84cc3799f3
-one_sentence_insight: A single global carbon price applied across all 14 regions simultaneously drives
-  radiative forcing to stabilize at 4.5 W/m² by 2100 through cost-minimizing market dynamics.
-the_trick: The model imposes one uniform global price on all greenhouse gas emissions and land-use change,
-  letting market-clearing dynamics across 14 regions discover the least-cost abatement mix endogenously—fuel
-  switching, CCS, nuclear/renewables, and dietary shifts—rather than prescribing technology mandates or
-  regional quotas. This price signal causes CO₂ emissions to decline throughout the century, reaching
-  526 ppm by 2100 versus 792 ppm in the reference case, while stabilizing forcing at 4.5 W/m² by 2080.
-counterfactual: Without the explicit global carbon price, the GCAM reference scenario shows fossil fuels
-  continuing to dominate energy consumption, atmospheric CO₂ reaching 792 ppmv by 2100, and total radiative
-  forcing approaching 7 W/m², with no pollution controls beyond income-driven baseline assumptions.
+one_sentence_insight: A single global carbon price applied across all 14 regions simultaneously
+  drives radiative forcing to stabilize at 4.5 W/m² by 2100 through cost-minimizing
+  market dynamics.
+the_trick: The model imposes one uniform global price on all greenhouse gas emissions
+  and land-use change, letting market-clearing dynamics across 14 regions discover
+  the least-cost abatement mix endogenously—fuel switching, CCS, nuclear/renewables,
+  and dietary shifts—rather than prescribing technology mandates or regional quotas.
+  This price signal causes CO₂ emissions to decline throughout the century, reaching
+  526 ppm by 2100 versus 792 ppm in the reference case, while stabilizing forcing
+  at 4.5 W/m² by 2080.
+counterfactual: Without the explicit global carbon price, the GCAM reference scenario
+  shows fossil fuels continuing to dominate energy consumption, atmospheric CO₂ reaching
+  792 ppmv by 2100, and total radiative forcing approaching 7 W/m², with no pollution
+  controls beyond income-driven baseline assumptions.
 enabling_conditions:
-- Dynamic recursive economic model (GCAM) with market-clearing prices for energy, agriculture, and land
-  commodities across 14 regions at 15-year time steps
+- Dynamic recursive economic model (GCAM) with market-clearing prices for energy,
+  agriculture, and land commodities across 14 regions at 15-year time steps
 - Exogenous population and labor productivity assumptions driving demand-side dynamics
-- Inclusion of all forcing agents (CO₂, CH₄, halocarbons, tropospheric ozone, N₂O, sulfate aerosols) in
-  a single accounting framework
-- Large-scale CCS and bioenergy-with-CCS technologies available within the model's technology portfolio
-- Simultaneous global participation under a common price, eliminating free-rider or partial-participation
-  distortions
+- Inclusion of all forcing agents (CO₂, CH₄, halocarbons, tropospheric ozone, N₂O,
+  sulfate aerosols) in a single accounting framework
+- Large-scale CCS and bioenergy-with-CCS technologies available within the model's
+  technology portfolio
+- Simultaneous global participation under a common price, eliminating free-rider or
+  partial-participation distortions
 problem_structure:
-  objects: A dynamic recursive general-equilibrium economic model with 14 regions, each containing coupled
-    energy, agriculture, and land-use systems. Objects include commodity markets (energy, food, land),
-    technology portfolios (fossil fuels with CCS, nuclear, renewables, bioenergy), emissions inventories
-    spanning CO₂, CH₄, N₂O, halocarbons, ozone precursors, and SO₂, and a radiative forcing budget aggregating
+  objects: A dynamic recursive general-equilibrium economic model with 14 regions,
+    each containing coupled energy, agriculture, and land-use systems. Objects include
+    commodity markets (energy, food, land), technology portfolios (fossil fuels with
+    CCS, nuclear, renewables, bioenergy), emissions inventories spanning CO₂, CH₄,
+    N₂O, halocarbons, ozone precursors, and SO₂, and a radiative forcing budget aggregating
     all forcing agents.
-  unknown: The time-path of a single global carbon price and the resulting emissions trajectories for
-    all greenhouse gases and forcing agents across 14 regions, such that total radiative forcing stabilizes
-    at exactly 4.5 W/m² by 2100 without ever exceeding that target.
-  constraints: Radiative forcing must never exceed 4.5 W/m² at any point in time (overshoot is forbidden).
-    All nations participate simultaneously under a common global price. Global food demand must be met.
-    Market-clearing conditions must hold for all energy, agriculture, and land commodities. The pathway
-    must account for all forcing agents, not just Kyoto gases.
-  objective: Minimize total abatement cost across all regions and time periods subject to the stabilization
-    constraint, producing a cost-minimizing emissions pathway that is internally consistent across all
-    forcing agents and socioeconomic sectors.
-  regime: Century-scale (2010–2100) global emissions pathway under a moderate stabilization target (4.5
-    W/m²), with 15-year discrete time steps, exogenous demographic and productivity drivers, and endogenous
-    technology and fuel-mix responses to a price signal.
-  invariants: Total radiative forcing must equal 4.5 W/m² by 2100 and never exceed it. Cumulative CO₂
-    emissions are bounded (3010 GtCO₂ in the RCP4.5 pathway). The market-clearing identity holds across
-    all 14 regions at every time step. Food demand is fully satisfied at all times.
+  unknown: The time-path of a single global carbon price and the resulting emissions
+    trajectories for all greenhouse gases and forcing agents across 14 regions, such
+    that total radiative forcing stabilizes at exactly 4.5 W/m² by 2100 without ever
+    exceeding that target.
+  constraints: Radiative forcing must never exceed 4.5 W/m² at any point in time (overshoot
+    is forbidden). All nations participate simultaneously under a common global price.
+    Global food demand must be met. Market-clearing conditions must hold for all energy,
+    agriculture, and land commodities. The pathway must account for all forcing agents,
+    not just Kyoto gases.
+  objective: Minimize total abatement cost across all regions and time periods subject
+    to the stabilization constraint, producing a cost-minimizing emissions pathway
+    that is internally consistent across all forcing agents and socioeconomic sectors.
+  regime: Century-scale (2010–2100) global emissions pathway under a moderate stabilization
+    target (4.5 W/m²), with 15-year discrete time steps, exogenous demographic and
+    productivity drivers, and endogenous technology and fuel-mix responses to a price
+    signal.
+  invariants: Total radiative forcing must equal 4.5 W/m² by 2100 and never exceed
+    it. Cumulative CO₂ emissions are bounded (3010 GtCO₂ in the RCP4.5 pathway). The
+    market-clearing identity holds across all 14 regions at every time step. Food
+    demand is fully satisfied at all times.
 failed_attempts:
-- approach: CCSP 4.7 W/m² marker scenario (Clarke et al. 2007) and EMF 22 scenarios targeting Kyoto-gas
-    forcing only
+- approach: CCSP 4.7 W/m² marker scenario (Clarke et al. 2007) and EMF 22 scenarios
+    targeting Kyoto-gas forcing only
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These scenarios focused on Kyoto gas forcing rather than total radiative forcing, excluding
-    contributions of short-lived species like sulfate aerosols, tropospheric ozone, and halocarbons, meaning
-    they could not guarantee stabilization of the full radiative forcing budget that climate models actually
-    experience.
+  why_it_failed: These scenarios focused on Kyoto gas forcing rather than total radiative
+    forcing, excluding contributions of short-lived species like sulfate aerosols,
+    tropospheric ozone, and halocarbons, meaning they could not guarantee stabilization
+    of the full radiative forcing budget that climate models actually experience.
   span: s:009
 - approach: Prior IPCC scenarios constructed in the absence of climate policies
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior IPCC scenarios examined possible futures without climate policies, meaning they
-    did not incorporate the behavioral and technological transformations that a stabilization target would
-    actually require, leaving a gap in credible policy-driven emissions pathways.
+  why_it_failed: Prior IPCC scenarios examined possible futures without climate policies,
+    meaning they did not incorporate the behavioral and technological transformations
+    that a stabilization target would actually require, leaving a gap in credible
+    policy-driven emissions pathways.
   span: s:002
 - approach: Ad-hoc regional quotas and technology mandates across scenarios
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Across 28 comparable scenarios, carbon prices needed to reach 4.5 W/m² varied enormously
-    from $55/tCO₂ to $2141/tCO₂ in 2100, driven by differences in reference emissions, abatement cost
-    assumptions, capital stock turnover rates, and foresight assumptions, making results non-comparable
-    and non-reproducible without a transparent common-price mechanism.
+  why_it_failed: Across 28 comparable scenarios, carbon prices needed to reach 4.5
+    W/m² varied enormously from $55/tCO₂ to $2141/tCO₂ in 2100, driven by differences
+    in reference emissions, abatement cost assumptions, capital stock turnover rates,
+    and foresight assumptions, making results non-comparable and non-reproducible
+    without a transparent common-price mechanism.
   span: s:012
 operator_interface:
   requires:
-  - A set of heterogeneous agents or regions with distinct marginal cost functions over a shared decision
-    variable
-  - A scalar target constraint on an aggregate output (e.g., total forcing, total emissions)
+  - A set of heterogeneous agents or regions with distinct marginal cost functions
+    over a shared decision variable
+  - A scalar target constraint on an aggregate output (e.g., total forcing, total
+    emissions)
   - A market-clearing or price-mediated coordination mechanism across all agents simultaneously
   produces:
-  - A cost-minimizing allocation of abatement or effort across agents such that the aggregate constraint
-    is met at minimum total cost
-  - Endogenous technology and behavior shifts emerging from the price signal rather than exogenous mandates
+  - A cost-minimizing allocation of abatement or effort across agents such that the
+    aggregate constraint is met at minimum total cost
+  - Endogenous technology and behavior shifts emerging from the price signal rather
+    than exogenous mandates
   conflicts_with:
-  - When agents cannot participate simultaneously (e.g., free-riding or non-participation breaks the uniform
-    price equilibrium)
-  - When the aggregate constraint is non-convex in the allocation variables (multiple local optima break
-    the price-equilibration guarantee)
+  - When agents cannot participate simultaneously (e.g., free-riding or non-participation
+    breaks the uniform price equilibrium)
+  - When the aggregate constraint is non-convex in the allocation variables (multiple
+    local optima break the price-equilibration guarantee)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A single scalar price signal is imposed uniformly across heterogeneous agents, each
-    of whom independently optimizes their own cost function against that price, such that the aggregate
-    outcome meets a global constraint at minimum total system cost.
+  abstract_form: 'A single scalar price signal is imposed uniformly across heterogeneous
+    agents, each of whom independently optimizes their own cost function against that
+    price, such that the aggregate outcome meets a global constraint at minimum total
+    system cost.
 
     '
-  before_state: 'A set of N heterogeneous agents, each with distinct marginal cost curves and decision
-    variables, facing no coordination mechanism; the aggregate outcome is uncontrolled and typically exceeds
-    any desired global target.
+  before_state: 'A set of N heterogeneous agents, each with distinct marginal cost
+    curves and decision variables, facing no coordination mechanism; the aggregate
+    outcome is uncontrolled and typically exceeds any desired global target.
 
     '
-  obstacle: 'Heterogeneous agent cost structures and decentralized decision-making prevent any single
-    agent from achieving the global target, and ad-hoc regional quotas or technology mandates are brittle
-    and cost-inflating because they ignore cross-agent cost differentials.
+  obstacle: 'Heterogeneous agent cost structures and decentralized decision-making
+    prevent any single agent from achieving the global target, and ad-hoc regional
+    quotas or technology mandates are brittle and cost-inflating because they ignore
+    cross-agent cost differentials.
 
     '
-  transformation: 'Introduce a uniform scalar price p on the shared externality; each agent i independently
-    chooses abatement q_i = argmin [c_i(q_i) - p·q_i], equating marginal private cost to p; the market-clearing
-    condition sum_i q_i = Q_target determines p endogenously, yielding the cost-minimizing allocation.
+  transformation: 'Introduce a uniform scalar price p on the shared externality; each
+    agent i independently chooses abatement q_i = argmin [c_i(q_i) - p·q_i], equating
+    marginal private cost to p; the market-clearing condition sum_i q_i = Q_target
+    determines p endogenously, yielding the cost-minimizing allocation.
 
     '
-  invariant_exploited: 'Under a uniform price, the first-order condition c_i''(q_i) = p holds for all
-    agents simultaneously, which is the necessary and sufficient condition for cost-minimizing allocation
-    of a scalar constraint across heterogeneous agents (equalization of marginal costs — the equimarginal
-    principle).
+  invariant_exploited: 'Under a uniform price, the first-order condition c_i''(q_i)
+    = p holds for all agents simultaneously, which is the necessary and sufficient
+    condition for cost-minimizing allocation of a scalar constraint across heterogeneous
+    agents (equalization of marginal costs — the equimarginal principle).
 
     '
-  cost_paid: 'Requires all agents to participate simultaneously under the same price (no free-riding or
-    exit); requires the planner to know or calibrate each agent''s cost function; the resulting allocation
-    is sensitive to cost-function misspecification and capital-stock turnover assumptions.
+  cost_paid: 'Requires all agents to participate simultaneously under the same price
+    (no free-riding or exit); requires the planner to know or calibrate each agent''s
+    cost function; the resulting allocation is sensitive to cost-function misspecification
+    and capital-stock turnover assumptions.
 
     '
   preconditions:
-  - All agents face the same scalar price on the shared externality (no side payments or bilateral deals
-    that break uniformity)
-  - Each agent's cost function is convex in its decision variable (ensuring a unique interior optimum)
+  - All agents face the same scalar price on the shared externality (no side payments
+    or bilateral deals that break uniformity)
+  - Each agent's cost function is convex in its decision variable (ensuring a unique
+    interior optimum)
   - The aggregate constraint is expressible as a single scalar sum across agents
-  - Agents have sufficient foresight or recursive adjustment to respond to the price signal within the
-    time horizon
+  - Agents have sufficient foresight or recursive adjustment to respond to the price
+    signal within the time horizon
   failure_modes:
-  - Non-participation or free-riding by a subset of agents breaks the uniform-price equilibrium and inflates
-    total cost
-  - Non-convex cost functions (e.g., threshold technologies) produce multiple equilibria and break the
-    equimarginal guarantee
-  - Misspecification of agent cost functions (e.g., wrong capital turnover rates) shifts the equilibrium
-    price and allocation away from the true cost-minimum
-  - If the aggregate constraint is vector-valued (multiple simultaneous targets), a single scalar price
-    is insufficient and a multi-instrument mechanism is required
+  - Non-participation or free-riding by a subset of agents breaks the uniform-price
+    equilibrium and inflates total cost
+  - Non-convex cost functions (e.g., threshold technologies) produce multiple equilibria
+    and break the equimarginal guarantee
+  - Misspecification of agent cost functions (e.g., wrong capital turnover rates)
+    shifts the equilibrium price and allocation away from the true cost-minimum
+  - If the aggregate constraint is vector-valued (multiple simultaneous targets),
+    a single scalar price is insufficient and a multi-instrument mechanism is required
 sources:
 - id: W2067087368
   title: 'RCP4.5: a pathway for stabilization of radiative forcing by 2100'
@@ -155,11 +174,7 @@ uses:
 breaks_obstacle:
 - fragmented_scenario_inconsistency
 - heterogeneous_regional_cost_asymmetry
-depends_on:
-- id: W1991308688
-  span: s:001
-  reason: RCP4.5 is one of the four representative concentration pathways defined in the RCP overview
-    paper; span s:001 explicitly situates this work within that framework.
+depends_on: []
 combines_with:
 - ARXIV-2212.02628
 provenance:

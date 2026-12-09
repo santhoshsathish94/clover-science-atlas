@@ -158,19 +158,7 @@ uses:
 breaks_obstacle:
 - teleoperation-dependency-in-autonomous-behavior-generation
 - lack-of-consensus-on-psychological-constructs-for-robot-design
-depends_on:
-- id: ARXIV-1808.08271
-  span: s:003
-- id: ARXIV-1107.3059
-  span: s:003
-- id: ARXIV-0912.3599
-  span: s:001
-- id: W2088049833
-  span: s:003
-- id: ARXIV-1805.10611
-  span: s:001
-- id: ARXIV-2007.10976
-  span: s:003
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

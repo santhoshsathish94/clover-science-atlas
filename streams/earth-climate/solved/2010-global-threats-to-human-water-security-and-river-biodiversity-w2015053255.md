@@ -220,19 +220,7 @@ breaks_obstacle:
 - fragmented-single-stressor-assessment
 - missing-spatial-legacy-routing
 - no-unified-multi-perspective-framework
-depends_on:
-- id: W2158662288
-  span: s:001
-- id: W2113154377
-  span: s:009
-- id: W2002570697
-  span: s:001
-- id: W2883478268
-  span: s:001
-- id: PMC-2837382
-  span: s:001
-- id: W2006165291
-  span: s:001
+depends_on: []
 combines_with:
 - ARXIV-1311.6349
 provenance:

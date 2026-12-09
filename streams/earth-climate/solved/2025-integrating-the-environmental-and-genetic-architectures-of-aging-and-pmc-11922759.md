@@ -184,17 +184,7 @@ breaks_obstacle:
 - multicollinearity-among-correlated-exposures
 - proxy-confounding-of-independent-associations
 depends_on:
-- id: W3157632309
-  span: s:004
-- id: ARXIV-1607.06252
-  span: s:004
 - id: W2015053255
-  span: s:004
-- id: ARXIV-1810.03596
-  span: s:004
-- id: W2158662288
-  span: s:004
-- id: W2002570697
   span: s:004
 combines_with:
 - PMC-5940111

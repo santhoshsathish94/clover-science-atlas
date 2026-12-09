@@ -191,13 +191,7 @@ breaks_obstacle:
 - undeliberated-tradeoff-blindness
 - single-outcome-category-neglect
 depends_on:
-- id: W2158662288
-  span: s:023
 - id: PMC-3597245
-  span: s:025
-- id: PMC-2837382
-  span: s:018
-- id: ARXIV-0911.3184
   span: s:025
 combines_with: []
 provenance:

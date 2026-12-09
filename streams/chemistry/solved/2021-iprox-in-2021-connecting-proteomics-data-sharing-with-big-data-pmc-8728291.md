@@ -195,17 +195,7 @@ breaks_obstacle:
 - tight-coupling-blocking-concurrent-operations
 - unresolvable-record-identity-across-sources
 depends_on:
-- id: ARXIV-0706.0687
-  span: s:019
 - id: PMC-6323926
-  span: s:019
-- id: PMC-4159666
-  span: s:019
-- id: PMC-4403737
-  span: s:019
-- id: PMC-7839219
-  span: s:019
-- id: ARXIV-1801.04130
   span: s:019
 combines_with: []
 provenance:

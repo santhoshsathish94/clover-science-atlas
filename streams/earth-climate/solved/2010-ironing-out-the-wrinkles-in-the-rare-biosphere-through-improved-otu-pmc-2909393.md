@@ -180,9 +180,7 @@ uses:
 breaks_obstacle:
 - complete_linkage_fragmentation
 - multiple_sequence_alignment_artifact_inflation
-depends_on:
-- id: ARXIV-0904.2853
-  span: s:013
+depends_on: []
 combines_with:
 - PMC-4927377
 provenance:

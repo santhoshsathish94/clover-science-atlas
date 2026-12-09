@@ -181,17 +181,7 @@ breaks_obstacle:
 - unobservable_selection_into_treatment
 - cohort_comparability_across_ages
 - time_varying_composition_bias
-depends_on:
-- id: W3121401171
-  span: s:002
-- id: W3122247972
-  span: s:002
-- id: PMC-4781395
-  span: s:002
-- id: W1937315645
-  span: s:002
-- id: W1998800754
-  span: s:002
+depends_on: []
 combines_with:
 - W4224990248
 provenance:
