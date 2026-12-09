@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:18 UTC] `ARXIV-2502.18984` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 23:20 UTC] `ARXIV-1803.00607` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 36, in <module>\nAssertionError'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:22 UTC] `ARXIV-2110.02755` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 23:28 UTC] `ARXIV-2511.19828` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
@@ -19,3 +18,4 @@
 - [2026-12-09 00:11 UTC] `ARXIV-2404.15633` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-09 00:20 UTC] `ARXIV-2410.17444` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 28, in <module>\nAssertionError'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:22 UTC] `ARXIV-2411.03026` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
+- [2026-12-09 00:29 UTC] `ARXIV-2609.05318` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
