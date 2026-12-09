@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2756032",
+  "md_path": "streams/materials/solved/2009-photodegradable-hydrogels-for-dynamic-tuning-of-physical-and-chemica-pmc-2756032.md",
+  "md_sha256": "d882612cff50e63039140c01361191f4235defac3112bb22d34f0dac72465add",
+  "source_sha256": "a6e5e96345907e23bb192aac9b1cdda1c1b407bdcb064e50244cb5ed6c6c2a89",
+  "canonical_title": "Photodegradable Hydrogels for Dynamic Tuning of Physical and Chemical Properties",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:17:47.934327+00:00"
+}
