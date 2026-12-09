@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.01281",
+  "md_path": "streams/ai-solved-science/solved/2019-human-level-performance-in-3d-multiplayer-games-with-population-base-arxiv-1807.01281.md",
+  "md_sha256": "dd6d7b3c4ee460b8628c5f8adcb651ed0111853bb73922c04b3f4082d7030956",
+  "source_sha256": "d2377c834bd8a076907bcf9e492d4fbf6073a05297cc9a36263a274d91b16a99",
+  "canonical_title": "Human-level performance in 3D multiplayer games with population-based reinforcement learning",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:28:13.536200+00:00"
+}
