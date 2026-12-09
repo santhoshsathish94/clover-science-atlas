@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1412.7621",
+  "md_path": "streams/materials/solved/2015-light-emitting-diodes-by-band-structure-engineering-in-van-der-waals-arxiv-1412.7621.md",
+  "md_sha256": "16b1243dfa800da26a76b660ed198669f70f14470915b8bc15158e1e07811216",
+  "source_sha256": "a6cc2a9635c8092c278f267823e966a3e8a8dea30a800b87e450aa053bf7e8c7",
+  "canonical_title": "Light-emitting diodes by band-structure engineering in van der Waals heterostructures",
+  "canonical_year": 2015,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:32:08.169008+00:00"
+}
