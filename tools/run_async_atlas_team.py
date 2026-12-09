@@ -1119,7 +1119,8 @@ def main() -> None:
                 env = os.environ.copy()
                 env["GIT_ASKPASS"] = "/root/.clover_secrets/memory_git_askpass"
                 env["GIT_TERMINAL_PROMPT"] = "0"
-                subprocess.run(["git", "-C", str(REPO_ROOT), "push", "github", "main"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=35)
+                subprocess.run(["git", "-C", str(REPO_ROOT), "push", "origin", "HEAD:main"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=25)
+                subprocess.run(["git", "-C", str(REPO_ROOT), "push", "github", "HEAD:main"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=35)
             time.sleep(20)
 
     threads: list[threading.Thread] = []
