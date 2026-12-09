@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2210.10341",
+  "md_path": "streams/medicine/solved/2022-biogpt-generative-pre-trained-transformer-for-biomedical-text-genera-arxiv-2210.10341.md",
+  "md_sha256": "db0ceb52684994213fd30b307d58f1ac3e228bae85281a193943dad8a4e8aada",
+  "source_sha256": "1fa0177c33db80df39a8bb1fe864c68bb7768eaef43457b53a3aec392a49fb54",
+  "canonical_title": "BioGPT: generative pre-trained transformer for biomedical text generation and mining",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:50:32.998708+00:00"
+}
