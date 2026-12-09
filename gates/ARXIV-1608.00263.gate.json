@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1608.00263",
+  "md_path": "streams/physics/solved/2018-characterizing-quantum-supremacy-in-near-term-devices-arxiv-1608.00263.md",
+  "md_sha256": "ca4acb604d6603c89df372c2d32cdb5ca0ef8fef935865d8fb5a9c30aeca0500",
+  "source_sha256": "64979257027ac54348dd88e29b4e98ff6e975952b91949b843fd2f8a99e1c9ab",
+  "canonical_title": "Characterizing quantum supremacy in near-term devices",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:45:33.296920+00:00"
+}
