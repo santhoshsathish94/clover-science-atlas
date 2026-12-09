@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1812.01729",
   "md_path": "streams/chemistry/solved/2019-boltzmann-generators-sampling-equilibrium-states-of-many-body-system-arxiv-1812.01729.md",
-  "md_sha256": "98be0be1941a3fd5d3796ca07cfe19152dc7ae7f439db1524a284e84ac9ec3f4",
+  "md_sha256": "6332725d58041372b41896000a5914b9faeb6dd2e4e7b7197472f402e1a0a339",
   "source_sha256": "aba47deb20eb1fb9a771cdcf347a8af034fa6e57e12ffba29bc4a802ad58040c",
   "canonical_title": "Boltzmann generators: Sampling equilibrium states of many-body systems with deep learning",
   "canonical_year": 2019,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:49:18.723478+00:00"
+  "verified_at": "2026-12-09T04:36:06.838303+00:00"
 }

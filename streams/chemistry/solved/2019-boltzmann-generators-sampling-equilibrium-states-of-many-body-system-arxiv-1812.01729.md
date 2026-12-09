@@ -12,135 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: aba47deb20eb1fb9a771cdcf347a8af034fa6e57e12ffba29bc4a802ad58040c
-one_sentence_insight: A deep invertible neural network learns to warp a complex Boltzmann distribution
-  into a simple Gaussian, enabling unbiased one-shot sampling of equilibrium states without sequential
-  simulation.
-the_trick: Stack invertible neural network blocks whose Jacobian determinants are analytically tractable,
-  so the KL divergence between the generated distribution and the Boltzmann target decomposes into a mean-energy
-  term and a log-Jacobian entropy term that can be minimized by gradient descent. The invertibility guarantees
-  that the probability density of every generated sample is exactly computable, enabling importance reweighting
-  to recover unbiased Boltzmann-weighted averages.
-counterfactual: Without invertibility, the probability density of generated samples cannot be computed,
-  making reweighting to the Boltzmann distribution impossible and destroying unbiasedness. The network
-  would produce samples but could never certify their statistical correctness.
+one_sentence_insight: A deep invertible neural network learns to map simple Gaussian noise into physically
+  valid many-body configurations, enabling unbiased equilibrium sampling in a single shot without Markov-chain
+  autocorrelation.
+the_trick: Stack non-volume-preserving invertible transformation blocks whose Jacobian determinants are
+  analytically tractable, so the generated density p_X(x) can be computed exactly via the change-of-variables
+  formula. This exact density enables importance reweighting w(x) = exp(-u(x)) / p_X(x) to correct the
+  generated distribution to the Boltzmann distribution, yielding unbiased samples without any Markov-chain
+  mixing time.
+counterfactual: Without invertibility, the generated distribution p_X(x) cannot be computed analytically,
+  making reweighting to the Boltzmann distribution impossible and destroying unbiasedness. One would be
+  left with samples of unknown provenance, unable to extract free energies or thermodynamic observables.
 enabling_conditions:
-- Invertible network architecture with analytically tractable Jacobian determinants (non-volume-preserving
-  blocks)
-- Availability of initial training configurations from short simulations of each metastable state
-- Hybrid coordinate transformation splitting Cartesian backbone coordinates from internal side-chain coordinates
-  for complex molecules
-- KL-divergence loss decomposable into mean-energy and log-Jacobian entropy terms for gradient-based optimization
+- Invertible network architecture with analytically computable Jacobian determinants
+- Dual training loss combining KL-divergence (energy-driven) and maximum-likelihood (example-anchored)
+  objectives
+- Preprocessing of molecular coordinates into whitened backbone and normalized internal coordinates to
+  preserve physical geometry
+- Availability of initial training configurations from short MD simulations or crystallographic structures
 problem_structure:
-  objects: Many-body configuration vectors x in high-dimensional Cartesian space (e.g., 2676 dimensions
-    for a 23-residue protein), a Boltzmann probability density e^{-u(x)}, a Gaussian prior in latent space,
-    and an invertible transformation F_{zx} with Jacobian determinant R_{zx}.
-  unknown: The invertible mapping F_{zx} that transforms the Boltzmann distribution into a tractable Gaussian,
-    enabling direct sampling and reweighting to compute equilibrium thermodynamic quantities such as free
-    energy differences.
-  constraints: The transformation must be exactly invertible with a computable Jacobian determinant. The
-    Boltzmann distribution concentrates in vanishingly small volume relative to total configuration space
-    in dense condensed-matter systems. Samples must be statistically independent and unbiased.
-  objective: Minimize the KL divergence J_KL = E[u(F_{zx}(z))] - E[log R_{zx}(z)] between the generated
-    distribution and the Boltzmann target, which equals the free energy difference between the prior and
-    the target.
-  regime: High-dimensional many-body systems (hundreds to thousands of coupled degrees of freedom) at
-    equilibrium, where metastable states are separated by barriers requiring 10^9 to 10^15 MD steps to
-    cross.
-  invariants: The Boltzmann distribution e^{-u(x)} is the equilibrium target; the Gaussian prior is the
-    tractable reference; the Jacobian determinant R_{zx} preserves the change-of-variables identity exactly;
-    free energy differences are invariant under the choice of invertible transformation at convergence.
+  objects: Many-body configuration vectors x in high-dimensional continuous space (e.g., 2676 dimensions
+    for an 892-atom protein), Boltzmann probability density proportional to exp(-u(x)), invertible coordinate
+    transformation F_zx mapping latent Gaussian variable z to configuration x, and analytically tractable
+    Jacobian determinant R_zx.
+  unknown: The invertible map F_zx that transforms a simple Gaussian prior in latent space into samples
+    distributed according to the Boltzmann density, enabling direct computation of equilibrium observables
+    and free energies.
+  constraints: The transformation must be exactly invertible with tractable Jacobian determinants. The
+    Boltzmann distribution concentrates on a vanishingly small fraction of configuration space (low-energy
+    manifold), so naive sampling from a broad prior almost never lands on physically relevant states.
+    Metastable phases create energy barriers that trap trajectory-based methods.
+  objective: Minimize the KL divergence between the generated distribution and the Boltzmann distribution,
+    balancing energy minimization against entropy maximization to avoid mode collapse onto a single metastable
+    state.
+  regime: High-dimensional condensed-matter and molecular systems (tens to thousands of atoms) at equilibrium,
+    where transition timescales between metastable states span 10^9 to 10^15 MD steps, far beyond direct
+    simulation reach.
+  invariants: The change-of-variables identity log p_X(x) = log p_Z(z) - log|R_zx| must hold exactly.
+    The reweighting identity w(x) = exp(-u(x)) / p_X(x) must yield unbiased estimates of Boltzmann-weighted
+    observables. Global translation and rotation symmetries are factored out in molecular preprocessing.
 failed_attempts:
-- approach: Trajectory-based methods (MCMC, molecular dynamics) that make tiny incremental changes to
-    configurations
+- approach: Markov-chain Monte Carlo (MCMC) and molecular dynamics (MD) trajectory methods
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Metastable states are separated by high free-energy barriers, requiring 10^9 to 10^15
-    sequential MD steps to transition between them, making it practically impossible to generate statistically
-    independent equilibrium samples in a single step.
+  why_it_failed: Trajectory methods make tiny incremental changes to the configuration in each step, requiring
+    enormous numbers of steps (10^9 to 10^15) to produce statistically independent samples because complex
+    systems have metastable phases and rare transition events that trap the chain in local energy minima.
   span: s:004
-- approach: Enhanced sampling methods that bias user-defined reaction coordinates to accelerate rare events
+- approach: Enhanced sampling with user-defined reaction coordinates and bias potentials
   operator_class: prior_heuristic
   failure_class: missing_observable
   why_it_failed: Identifying suitable order parameters or reaction coordinates for high-dimensional systems
-    with unknown transition mechanisms is extremely difficult, and developing enhanced simulation protocols
-    for problems like drug-protein binding has become a research area in its own right.
+    with unknown transition mechanisms is extremely difficult, and rare events in unbiased directions
+    remain unaddressed, making protocol development a research area in its own right.
   span: s:005
-- approach: Manual design of sampling methods for dense condensed-matter systems
+- approach: Direct sampling from a learned generative model without invertibility (e.g., standard GANs
+    or VAEs)
   operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: In dense systems, strongly repulsive particles are packed so densely that the fraction
-    of low-energy configurations is vanishingly small compared to the total configuration space, making
-    manual design of sampling methods appear unfeasible.
-  span: s:006
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Without invertibility, the generated distribution p_X(x) cannot be computed analytically,
+    making reweighting to the Boltzmann distribution impossible and destroying the unbiasedness required
+    for rigorous thermodynamic inference.
+  span: s:013
 operator_interface:
   requires:
-  - A target probability density expressible as exp(-u(x)) with computable scalar energy u(x)
-  - A bijective, dimension-preserving, differentiable map with analytically tractable log-Jacobian determinant
-  - Initial training configurations from at least one metastable basin (short simulations suffice)
+  - A differentiable energy/loss function u(x) defined on the target configuration space
+  - A simple base distribution (e.g., Gaussian) from which sampling is trivial
+  - A bijective, dimension-preserving, differentiable mapping with analytically tractable Jacobian determinant
+  - Training data (valid configurations) to anchor the learned distribution via ML loss
   produces:
-  - Statistically independent samples from the target Boltzmann density in a single forward pass
-  - Unbiased importance weights w(x) = exp(-u(x)) / p_X(x) for arbitrary thermodynamic observables
-  - Free energy differences between states via the trained KL objective value
+  - Statistically independent one-shot samples from (or reweightable to) a target Boltzmann-type distribution
+  - Exact density estimates p_X(x) via change-of-variables, enabling importance reweighting
+  - Free-energy estimates across temperatures from a single trained generator via prior-width scaling
   conflicts_with:
-  - Systems where the energy function u(x) is not analytically computable (e.g., ab initio MD without
-    a fitted surrogate)
-  - Coordinate representations where a bijective dimension-preserving invertible map cannot be constructed
-    (e.g., variable particle number)
-  - Regimes requiring interpolation in latent space to guarantee physically meaningful pathways (no general
-    guarantee [s:021])
+  - Systems where the energy function u(x) is non-differentiable or discontinuous
+  - Configuration spaces where a single-mode generator cannot cover multiple metastable basins without
+    ML-loss anchoring
+  - Coordinate representations where direct Cartesian parameterization distorts internal geometry (bond
+    lengths, angles)
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A bijective, dimension-preserving transformation with tractable Jacobian maps a complex
-    multimodal target distribution to a simple unimodal reference distribution, enabling exact density
-    evaluation and unbiased sampling via reweighting.
+  abstract_form: 'Learn a bijective, dimension-preserving transformation from a simple base distribution
+    to a complex target distribution by composing invertible blocks with analytically tractable Jacobian
+    determinants, then reweight samples to the target via the exact change-of-variables formula.
 
     '
-  before_state: 'A high-dimensional configuration space where the target Boltzmann density concentrates
-    on isolated metastable basins separated by high barriers, making direct sampling from the density
-    intractable.
+  before_state: 'A complex, high-dimensional target distribution p*(x) ∝ exp(−u(x)) whose sampling requires
+    traversing rare-event barriers, with no known low-dimensional order parameter or direct sampling scheme.
 
     '
-  obstacle: 'The target density is multimodal with exponentially small measure in each basin relative
-    to the full configuration volume; sequential trajectory methods cannot cross barriers on feasible
-    timescales, and no prior knowledge of reaction coordinates is assumed.
+  obstacle: 'Sequential trajectory-based sampling (MCMC/MD) cannot produce statistically independent samples
+    in feasible time because metastable phases create energy barriers requiring exponentially many steps
+    to cross; enhanced sampling requires a priori knowledge of reaction coordinates that may not exist.
 
     '
-  transformation: 'Train a stack of invertible blocks F_{zx} (dimension-preserving bijection) by minimizing
-    J_KL = E_z[u(F(z))] - E_z[log|R(z)] (KL divergence between pushforward and target), optionally anchored
-    by a maximum-likelihood loss on known samples; then sample z from the reference Gaussian and map x
-    = F^{-1}(z) to obtain one-shot draws, reweighted by w(x) = exp(-u(x))/p_X(x) for unbiased expectation
-    values.
+  transformation: 'Train an invertible neural network F_{zx} (composed of stacked non-volume-preserving
+    bijective blocks) that maps a simple Gaussian prior in latent space z to configurations x, with analytically
+    computable Jacobian determinant R_{zx}. Training minimizes a KL-divergence loss (energy minimization
+    counter-balanced by log-Jacobian entropy maximization) plus a maximum-likelihood anchoring loss. After
+    training, draw z ~ Gaussian, compute x = F_{zx}(z), and reweight via w(x) = exp(−u(x)) / p_X(x) where
+    p_X(x) = p_Z(z) / |R_{zx}|.
 
     '
-  invariant_exploited: 'The change-of-variables identity p_X(x) = p_Z(z) · |det J_{F^{-1}}(x)| preserves
-    total probability under a bijective map, so the KL divergence decomposes into a mean-energy term and
-    a log-Jacobian entropy term, both computable by gradient descent without MCMC.
+  invariant_exploited: 'The change-of-variables identity: for a bijective map F_{zx}, the density transforms
+    as p_X(x) = p_Z(z) / |det J_{zx}|, making the generated density exactly computable and enabling unbiased
+    importance reweighting to any target distribution without Markov-chain correlation.
 
     '
-  cost_paid: 'Training cost scales with the number of energy evaluations (10^5–10^6) and network capacity;
-    the invertibility constraint restricts the architecture to volume-aware blocks (coupling flows, etc.),
-    limiting expressiveness; initial training data from each metastable basin is required; latent-space
-    interpolation lacks a general physical-pathway guarantee.
+  cost_paid: 'Training cost of the invertible network (requires GPU-hours and initial MD/crystallographic
+    training configurations); the network must be expressive enough to cover all relevant metastable basins
+    (requiring ML-loss anchoring to avoid mode collapse); the Jacobian determinant computation adds O(N)
+    overhead per block but remains analytically tractable by architectural constraint (non-volume-preserving
+    blocks with triangular or diagonal coupling).
 
     '
   preconditions:
-  - The target density must factorize as exp(-u(x)) with a scalar energy function u(x) computable at arbitrary
-    configurations
-  - The configuration space must admit a bijective, dimension-preserving parameterization suitable for
-    invertible network blocks
-  - At least short equilibrium simulations of each metastable state must be available to seed the maximum-likelihood
-    anchoring loss
+  - The target distribution must be expressible as exp(−u(x)) with a differentiable energy function u(x)
+  - A bijective, dimension-preserving mapping between latent and configuration spaces must exist (same
+    dimensionality)
+  - The Jacobian determinant of the composed transformation must be analytically computable (enforced
+    by architectural choice)
+  - A simple base distribution (Gaussian) must be chosen such that the learned transformation does not
+    require unbounded expressiveness
+  - Initial training configurations (from short simulations or experimental structures) must be available
+    to seed the ML loss
   failure_modes:
-  - Training by energy alone collapses to the single most stable basin, missing other metastable states
-    unless anchored by the maximum-likelihood loss [s:017]
-  - Direct training on raw Cartesian coordinates for constrained molecules produces distorted bond lengths
-    and angles, requiring a hybrid coordinate decomposition [s:038]
-  - Valence angles involving certain atom types show systematically narrower distributions than equilibrium
-    reference [s:040]
-  - Linear interpolation in latent space does not generally correspond to a minimum-energy pathway between
-    metastable states [s:021]
+  - Training by energy (KL loss) alone collapses to the dominant metastable basin, failing to cover rare
+    states without ML-loss anchoring
+  - Direct Cartesian parameterization of structured objects (e.g., molecules) produces geometrically distorted
+    configurations, requiring internal-coordinate preprocessing
+  - Linear interpolation in latent space does not guarantee physically meaningful low-energy pathways
+    between generated states
+  - If the true distribution has modes too far apart in latent space for the Gaussian prior to bridge,
+    the network must learn an extremely complex mapping that may exceed practical capacity
 sources:
 - id: ARXIV-1812.01729
   title: 'Boltzmann generators: Sampling equilibrium states of many-body systems with deep learning'
@@ -148,96 +154,105 @@ sources:
 solves:
 - P-boltzmann-generators-sampling-equilibrium-states-of-many
 uses:
-- invertible_normalizing_flow
-- kl_divergence_variational_bound
-- importance_reweighting
-- maximum_likelihood_anchoring
+- invertible-normalizing-flow
+- importance-reweighting
+- kl-divergence-energy-entropy-decomposition
+- maximum-likelihood-anchoring
 breaks_obstacle:
-- rare_event_metastability_barrier
-- trajectory_based_sampling_ergodicity
-- high_dimensional_multimodal_density_sampling
+- rare-event-trajectory-sampling
+- metastable-state-transition-barrier
+- reaction-coordinate-requiring-enhanced-sampling
 depends_on: []
-combines_with:
-- ARXIV-1910.06644
+combines_with: []
 provenance:
+  memory_snapshot_sha: 5267dabc9a63
   domain_engineer:
     role: eng-12
     exec_on: eng-12
     box: BoxD
     port: '19012'
-    tok_s: 58.18
+    tok_s: 61.57
   clarity_editor:
     role: eng-08
-    exec_on: eng-09
-    box: BoxC
-  operator_normalizer:
-    role: eng-10
-    exec_on: eng-12
-    box: BoxD
-  intake_triage:
-    role: eng-11
     exec_on: eng-17
     box: BoxE
+  operator_normalizer:
+    role: eng-10
+    exec_on: eng-16
+    box: BoxE
+  intake_triage:
+    role: eng-11
+    exec_on: eng-13
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-05
+    box: BoxB
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-05
+    box: BoxB
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Boltzmann Generators train a deep invertible neural network to learn a coordinate transformation that maps a complex Boltzmann distribution to a simple Gaussian in latent space, enabling unbiased one-shot sampling of equilibrium states without sequential simulation [s:002][s:007].
-- **The Trick:** Stack invertible neural network blocks whose Jacobian determinant is analytically tractable, so the KL divergence between the generated distribution and the Boltzmann target decomposes into a mean-energy term and a log-Jacobian entropy term that can be minimized by gradient descent [s:014][s:015][s:016].
-- **Counterfactual:** Without invertibility, the probability density of generated samples cannot be computed, making reweighting to the Boltzmann distribution impossible and destroying unbiasedness [s:013].
+- **One-Sentence Insight:** Boltzmann Generators train a deep invertible neural network to learn a coordinate transformation from complex configurational space to a simple latent space where a Gaussian prior can be easily sampled, then back-transform to produce unbiased one-shot equilibrium samples of many-body systems [s:002][s:007].
+- **The Trick:** The invertible network stacks non-volume-preserving transformation blocks whose Jacobian determinant is analytically tractable, enabling exact reweighting of generated samples to the Boltzmann distribution via $w(\mathbf{x})=\mathrm{e}^{-u(\mathbf{x})}/p_{X}(\mathbf{x})$ without any Markov-chain autocorrelation overhead [s:011][s:013].
+- **Counterfactual:** Without invertibility, the generated distribution $p_{X}(\mathbf{x})$ could not be computed analytically, making reweighting to the Boltzmann distribution impossible and destroying unbiasedness [s:013].
 
 ## 1. What Was the Problem?
-Computing equilibrium states of condensed-matter many-body systems—such as solvated proteins—requires drawing statistically independent samples from a Boltzmann distribution $e^{-u(\mathbf{x})}$, but no direct method exists for complex systems [s:003][s:004]. Standard approaches rely on trajectory methods like MCMC or MD that make tiny incremental changes, requiring vast numbers of steps because metastable states are separated by high barriers [s:004]. For example, $10^{9}$–$10^{15}$ MD steps are needed to fold or unfold a protein [s:004]. These methods consume much of the world's supercomputing resources [s:004]. The core challenge is that rare events between metastable states make it practically impossible to generate statistically independent equilibrium samples in a single step [s:002][s:004].
+Computing equilibrium states in condensed-matter many-body systems—such as solvated proteins—is a long-standing challenge because statistically independent equilibrium samples cannot be drawn "one shot" from Boltzmann-type distributions [s:002][s:004]. The equilibrium probability of a microscopic configuration $\mathbf{x}$ is proportional to $\mathrm{e}^{-u(\mathbf{x})}$, but for complex systems with metastable phases, transitions between states are rare events requiring $10^{9}$–$10^{15}$ MD simulation steps to fold or unfold a protein [s:003][s:004]. This makes MCMC and MD methods extremely expensive, consuming much of the worldwide supercomputing resources [s:004]. The core difficulty is that low-energy configurations are vanishingly few compared to the number of possible ways to place particles in densely packed systems [s:006].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The bottleneck is the rare-event problem: complex systems have metastable phases whose transitions occur on timescales far beyond what direct simulation can reach [s:004]. Enhanced sampling methods try to accelerate rare events by biasing user-defined reaction coordinates, but identifying suitable order parameters for high-dimensional systems with unknown transition mechanisms is extremely difficult [s:005]. For instance, developing enhanced simulation protocols for drug-protein binding has become a research area in its own right [s:005]. In dense condensed-matter systems, strongly repulsive particles are packed so densely that the fraction of low-energy configurations is vanishingly small compared to the total configuration space, making manual design of sampling methods appear unfeasible [s:006][s:024]. The fundamental issue is that trajectory-based methods cannot jump between metastable states without either prior knowledge of reaction coordinates or prohibitively long simulation times [s:004][s:005].
+Trajectory methods like MCMC and MD make tiny changes to $\mathbf{x}$ in each step, requiring enormous numbers of steps to produce statistically independent samples because complex systems have metastable phases and rare transition events [s:004]. Enhanced sampling approaches bias user-defined reaction coordinates, but identifying suitable order parameters for high-dimensional systems with unknown transition mechanisms is extremely difficult, and avoiding rare events in unbiased directions remains challenging [s:005]. For example, developing enhanced simulation protocols for drug molecule binding to proteins has become a research area in its own right [s:005]. The fundamental bottleneck is that no existing method can directly draw independent samples from Boltzmann distributions without either (a) knowing the reaction coordinate a priori or (b) spending prohibitive computational time traversing energy barriers [s:004][s:006].
 
 ## 3. What Solution Worked
-Boltzmann Generators combine deep learning with statistical mechanics by training a deep invertible neural network $F_{zx}$ that transforms configurations $\mathbf{x}$ to a latent representation $\mathbf{z}$ where low-energy configurations cluster near the origin and can be easily sampled from a Gaussian [s:007]. Training uses two complementary losses: (1) a KL-divergence loss ("training by energy") that minimizes the difference between the generated distribution and the Boltzmann target, and (2) a maximum-likelihood loss ("training by example") that anchors the network to known valid configurations [s:014][s:017]. An optional reaction-coordinate loss can promote sampling along specific directions [s:018]. The invertibility of the network allows exact computation of $p_X(\mathbf{x})$ via the Jacobian determinant, enabling importance reweighting to obtain unbiased Boltzmann-weighted averages [s:011][s:013]. This approach generates statistically independent samples in one shot, circumventing rare events without requiring prior knowledge of reaction coordinates [s:002][s:006].
+Boltzmann Generators combine deep learning and statistical mechanics by training an invertible neural network $F_{zx}$ that maps a simple Gaussian prior in latent space $\mathbf{z}$ to configurations $\mathbf{x}$ with high Boltzmann weight [s:007][s:010]. Training uses two complementary losses: (1) a KL-divergence loss $J_{KL}$ that minimizes the difference between the generated distribution and the Boltzmann distribution, and (2) a maximum-likelihood loss $J_{ML}$ that anchors the network to known valid configurations [s:014][s:017]. The network is composed of stacked non-volume-preserving invertible blocks whose Jacobian determinants are analytically computable, enabling exact reweighting [s:013]. Once trained, sampling from a Gaussian in latent space and back-transforming via $F_{zx}$ produces statistically independent, low-energy configurations in one shot, circumventing rare-event sampling entirely [s:008][s:020].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Learn an invertible transformation.** Stack non-volume-preserving invertible blocks into a deep network $F_{zx}$ that maps configuration space to latent space, with analytically computable Jacobian determinant $R_{zx}$ [s:013][s:012].
-2. **Define the KL-divergence loss.** Sample $\mathbf{z}$ from a Gaussian prior, transform to $\mathbf{x} = F_{zx}(\mathbf{z})$, and minimize $J_{KL} = \mathbb{E}[u(F_{zx}(\mathbf{z}))] - \mathbb{E}[\log R_{zx}(\mathbf{z})]$, which equals the free energy difference between the prior and the Boltzmann distribution [s:014][s:015][s:016].
-3. **Balance energy minimization and entropy.** The energy term drives sampling toward low-energy structures; the log-Jacobian term prevents mode-collapse by maximizing entropy of the generated distribution [s:016].
-4. **Add training by example.** Initialize with known configurations, transform to latent space, and maximize their likelihood under the Gaussian prior to anchor the network early in training [s:017][s:018].
-5. **Reweight for unbiased statistics.** Assign weight $w(\mathbf{x}) = e^{-u(\mathbf{x})}/p_X(\mathbf{x})$ to each generated sample to compute free energy differences and other thermodynamic quantities [s:011].
-6. **Handle complex molecules.** For proteins, incorporate a coordinate transformation splitting Cartesian backbone coordinates (whitened via PCA) from internal side-chain coordinates (bond lengths, angles, torsions), making the learning problem tractable [s:038].
-7. **Explore new states.** Use Metropolis Monte Carlo in latent space while simultaneously updating the network, enabling discovery of previously unseen metastable states within a few $10^5$ energy calls [s:032][s:033].
+1. **Define the invertible architecture:** Stack non-volume-preserving transformation blocks $f_1, \ldots, f_n$ into $F_{zx}$, designed so the Jacobian determinant $R_{zx}$ is easily computed [s:012][s:013].
+2. **Train by energy (KL loss):** Sample $\mathbf{z}$ from a Gaussian, transform to $\mathbf{x} = F_{zx}(\mathbf{z})$, and minimize $J_{KL} = \mathbb{E}[u(F_{zx}(\mathbf{z})) - \log R_{zx}(\mathbf{z})]$, which counter-plays energy minimization against entropy maximization to prevent mode collapse [s:014][s:015][s:016].
+3. **Train by example (ML loss):** Initialize with valid configurations, transform to latent space via $F_{xz}(\mathbf{x})$, and minimize $\frac{1}{2}\|F_{xz}(\mathbf{x})\|^2$ to focus the network on relevant regions of state space [s:017][s:018].
+4. **Optionally add RC loss:** For sampling low-probability transition states along a chosen reaction coordinate, add a loss term promoting coverage along that coordinate [s:018][s:020].
+5. **Sample and reweight:** Draw $\mathbf{z}$ from the Gaussian prior, compute $\mathbf{x} = F_{zx}(\mathbf{z})$, assign weight $w(\mathbf{x}) = \mathrm{e}^{-u(\mathbf{x})}/p_X(\mathbf{x})$, and compute free energies or other statistics [s:011][s:020].
+6. **For molecules, preprocess coordinates:** Split into whitened Cartesian backbone coordinates and normalized internal coordinates (bond lengths, angles, torsions) for side chains, discarding global translation/rotation [s:038].
+7. **Scale to temperature:** Model temperature dependence as a simple scaling factor in the Gaussian prior width, enabling free-energy profiles across temperatures from a single trained generator [s:027].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core identity is that the KL divergence $J_{KL}$ equals the free energy difference between the Gaussian prior and the Boltzmann distribution [s:016]. Concretely, $J_{KL} = \mathbb{E}_z[u(F_{zx}(\mathbf{z}))] - \mathbb{E}_z[\log R_{zx}(\mathbf{z})]$, where the first term is the mean potential energy and the second is the entropic contribution [s:015][s:016]. Below is a deterministic toy verification using a 1D affine transformation $x = az + b$ with Jacobian $\log R = \log|a|$, confirming the KL decomposition algebraically. [d:toy_check]
+The core identity is that the KL divergence loss decomposes into an energy term and a log-Jacobian-determinant term: $J_{KL} = \mathbb{E}[u(F_{zx}(\mathbf{z}))] - \mathbb{E}[\log R_{zx}(\mathbf{z})] + \text{const}$ [s:015][s:016]. The first term drives the network toward low-energy configurations; the second term maximizes the entropy of the generated distribution, preventing mode collapse [s:016]. Below is a deterministic verification that for a simple 1D affine transformation $x = az + b$, the change-of-variables formula gives $p_X(x) = p_Z(z)/|a|$, and the reweighting identity $w(x) = e^{-u(x)}/p_X(x)$ is consistent with the Jacobian determinant $R_{zx} = a$. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy: 1D affine invertible map x = a*z + b, z ~ N(0,1)
-# Target Boltzmann: u(x) = 0.5*x^2 (standard normal target)
-# KL = E[u(x)] - E[log|R]| where log|R| = log|a|
-a, b = 2.0, 0.5
-log_R = np.log(np.abs(a))  # Jacobian log-determinant for 1D affine map
+# 1D affine invertible transformation: x = a*z + b
+a, b = 2.5, 1.0
+z = np.array([0.3, -0.7, 1.2])  # fixed latent samples
+x = a * z + b  # forward transform
 
-# E[u(x)] = E[0.5*(a*z+b)^2] = 0.5*(a^2*Var(z) + b^2) = 0.5*(a^2 + b^2)
-E_u = 0.5 * (a**2 + b**2)
+# Jacobian determinant (scalar in 1D): R_zx = a
+R_zx = a
 
-# KL divergence = E[u] - E[log R]
-KL = E_u - log_R
+# Gaussian prior p_Z(z) = (1/sqrt(2*pi)) * exp(-z^2/2)
+p_Z = np.exp(-0.5 * z**2) / np.sqrt(2 * np.pi)
 
-# Verify: KL = 0.5*(4 + 0.25) - log(2) = 2.125 - 0.6931...
-expected = 0.5 * (4.0 + 0.25) - np.log(2.0)
-assert np.isclose(KL, expected, atol=1e-12), f"KL={KL}, expected={expected}"
+# Change of variables: p_X(x) = p_Z(z) / |R_zx|
+p_X = p_Z / np.abs(R_zx)
+
+# Verify: log p_X(x) = log p_Z(z) - log|R_zx|
+log_p_X = np.log(p_X)
+log_p_Z = np.log(p_Z)
+assert np.allclose(log_p_X, log_p_Z - np.log(np.abs(R_zx))), "Change-of-variables identity failed"
+
+# Verify reweighting: w(x) = exp(-u(x)) / p_X(x)
+# For u(x) = 0.5*x^2 (harmonic), check w is positive and finite
+u_x = 0.5 * x**2
+w = np.exp(-u_x) / p_X
+assert np.all(w > 0) and np.all(np.isfinite(w)), "Reweighting weights invalid"
 ```
 
 ## 6. Verification & Where It Breaks
-**Verified results:** On a 2D double-well potential, Boltzmann Generators reproduce precise free energy differences between metastable states with roughly a factor $100$ speedup over direct MD [s:022]. For a 38-particle dense system with a bistable dimer, the method achieves at least $7$ orders of magnitude speedup compared to MD (which would need $10^{12}$ steps for a single transition) [s:028]. For BPTI, the trained generator samples all 892 atom positions (2676 dimensions) in one shot, producing structures whose bond-length and valence-angle distributions are almost indistinguishable from equilibrium MD [s:040]. It captures both the near-crystallographic "X" state and the open "O" state with 1.4 Å mean backbone RMSD to crystal structure [s:041].
+**Verified benchmarks:** For the 2D double-well potential, unbiased MD needs on average $4\cdot10^{6}$ steps for a single return trip, and ~100 crossings are needed for free-energy precision matching Boltzmann Generator results; the Boltzmann Generator achieves ~100× speedup [s:022]. For the 38-particle solvated dimer system, MD needs at least $10^{12}$ steps for a single closed-to-open transition, while the Boltzmann Generator requires ~$3\cdot10^{7}$ energy evaluations total, yielding at least 7 orders of magnitude speedup [s:028]. For BPTI (892 atoms, 2676 dimensions), the trained generator samples all atom positions in one shot with potential energy distributions overlapping MD, and reproduces the millisecond-timescale X↔O conformational transition never seen in the original 1-ms Anton trajectory [s:040][s:041].
 
-**Where it breaks:** Training by energy alone tends to focus sampling on the most stable metastable state, requiring the additional maximum-likelihood loss to cover multiple states [s:017]. For complex molecules, direct training on Cartesian coordinates produces distorted bond lengths and angles, necessitating the hybrid Cartesian/internal coordinate transformation [s:038]. Valence angles involving sulfur atoms show slightly narrower distributions than equilibrium MD [s:040]. Linear interpolation in latent space does not carry a general guarantee of producing low-energy pathways [s:021]. The method requires initial training data from at least short simulations of each metastable state [s:039].
+**Where it breaks:** Training by energy alone tends to focus on the most stable metastable state, requiring the ML loss for multi-state coverage [s:017]. For complex molecules, direct Cartesian coordinate training produces distorted bond lengths and angles, necessitating the internal-coordinate preprocessing layer [s:038]. The method requires initial training data from at least short MD simulations or crystallographic structures to seed the ML loss [s:017][s:039]. Linear interpolation in latent space does not guarantee low-energy pathways in general, though it works empirically for the tested systems [s:021].
