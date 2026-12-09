@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:55 UTC] `ARXIV-2004.03705` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review/survey of 150+ existing deep learning models for text classification. It does not introduce a
 - [2026-12-09 02:56 UTC] `ARXIV-1005.2908` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=evolutionary_or_program_search)
 - [2026-12-09 02:57 UTC] `W2087946919` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:58 UTC] `W4366091323` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review/survey of existing deep learning modelling techniques, their applications, advantages, and ch
@@ -27,3 +26,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-09 03:03 UTC] `W1888026739` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a tutorial/survey ("This tutorial surveys neural network models from the perspective of natural language processing
 - [2026-12-09 03:05 UTC] `W1517993545` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:06 UTC] `ARXIV-2209.03143` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 03:06 UTC] `W2585392941` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=evolutionary_or_program_search)
