@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1008.5378",
+  "md_path": "streams/physics/solved/2011-colloquium-artificial-gauge-potentials-for-neutral-atoms-arxiv-1008.5378.md",
+  "md_sha256": "7b65637102997395bd296bb129800e678d5bc145b6332960440aa5e64fb04b88",
+  "source_sha256": "d82208d0c7bca98b0915aa1a8a3eb198433a7f70d5ca55e1f2371d189977906e",
+  "canonical_title": "Colloquium: Artificial gauge potentials for neutral atoms",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:55:37.020993+00:00"
+}
