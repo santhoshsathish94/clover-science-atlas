@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "ARXIV-1907.02531",
   "md_path": "streams/engineering/solved/2019-transfer-learning-enhanced-physics-informed-neural-network-for-phase-arxiv-1907.02531.md",
-  "md_sha256": "67b17ea9cb8db321ff1e0d4019bd77cecf368983d84f4a739b3bd6a2d24db194",
+  "md_sha256": "afb18ada38f44b5bf8e8a9df91189ee80b8c997c1fa946e7bf56be6befa2b38d",
   "source_sha256": "338baad31b317517cd2b0cfe6bb80deb105b9fb4718d3f38bd954312be440ffa",
   "canonical_title": "Transfer learning enhanced physics informed neural network for phase-field modeling of fracture",
   "canonical_year": 2019,
-  "epistemic_status": "benchmark",
+  "epistemic_status": "replicated",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 5,
+  "auditor_score": 4,
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:22:17.309350+00:00"
+  "verified_at": "2026-12-09T05:32:06.722234+00:00"
 }
