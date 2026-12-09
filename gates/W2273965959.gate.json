@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2273965959",
+  "md_path": "streams/chemistry/solved/2016-highly-efficient-catalysis-of-the-kemp-elimination-in-the-cavity-of-w2273965959.md",
+  "md_sha256": "4b06be1b3533c303e13c5881459cbfab56f82877a882fb1227a0158c3b06f8a4",
+  "source_sha256": "339c647c991deabdb33585843e8f1b677e1ae5ad6d62d30152f8a459e47cc10d",
+  "canonical_title": "Highly efficient catalysis of the Kemp elimination in the cavity of a cubic coordination cage",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:46:50.583176+00:00"
+}
