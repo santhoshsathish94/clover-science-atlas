@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2939492",
+  "md_path": "streams/neuroscience/solved/2010-high-performance-genetically-targetable-optical-neural-silencing-by-pmc-2939492.md",
+  "md_sha256": "f33acde5864653dbe85d101de742261a2d29b56814a773e4d0d22437b39af431",
+  "source_sha256": "8516e7abd363d47a798b65b53570cfd2b6f83a7cccd641ae3a7ee762f517a53e",
+  "canonical_title": "High-performance genetically targetable optical neural silencing by light-driven proton pumps",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:35:57.984862+00:00"
+}
