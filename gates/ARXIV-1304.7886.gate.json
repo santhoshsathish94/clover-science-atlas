@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1304.7886",
+  "md_path": "streams/engineering/solved/2014-throughput-maximization-in-wireless-powered-communication-networks-arxiv-1304.7886.md",
+  "md_sha256": "18ac41327f50b9029a86ac31c7e1719fbbaa8f1d7112dc2cf5f45af5a0a0f4dc",
+  "source_sha256": "d2e30670ebbad96578626c270db9393d63318471bc34f062ba03f9feabf3c413",
+  "canonical_title": "Throughput Maximization in Wireless Powered Communication Networks",
+  "canonical_year": 2014,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:51:06.416550+00:00"
+}
