@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7386935",
+  "md_path": "streams/earth-climate/solved/2019-developments-in-the-mpi-m-earth-system-model-version-1-2-mpi-esm1-2-pmc-7386935.md",
+  "md_sha256": "71c85e3e893c4dbe6af073dddb9e60444eb7db2ba9a7e20e50d51ebdfe64ec65",
+  "source_sha256": "1a99599d4de6e3ceaa3f077874471a284ab25469fc53f33bfe2e7c4d69dbcf2e",
+  "canonical_title": "Developments in the MPI\u2010M Earth System Model version 1.2 (MPI\u2010ESM1.2) and Its Response to Increasing CO 2",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:07:50.169804+00:00"
+}
