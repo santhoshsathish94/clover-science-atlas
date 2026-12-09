@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8480459",
+  "md_path": "streams/computer-science/solved/2021-data-quality-of-platforms-and-panels-for-online-behavioral-research-pmc-8480459.md",
+  "md_sha256": "1eca7aa976daa4b5c767cd1011667ea5390bef946a9bebd0d35bd793d53919c8",
+  "source_sha256": "7f247c523c1a619a14d7ecaa691eaa14b0507238b21637f71eef63f491b0e2f9",
+  "canonical_title": "Data quality of platforms and panels for online behavioral research",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:38:48.039025+00:00"
+}
