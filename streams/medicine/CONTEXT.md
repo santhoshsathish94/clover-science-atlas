@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:17 UTC] `PMC-4374744` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:19 UTC] `PMC-9392466` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:19 UTC] `PMC-7615984` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive epidemiological report from the Global Burden of Disease Study, presenting age-standardized mortality
 - [2026-12-09 03:19 UTC] `PMC-3132801` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a systematic clinical cohort study (37 patients) that catalogs the spectrum of acquired resistance mechanisms to EGFR TKIs in N
@@ -19,3 +18,4 @@
 - [2026-12-09 03:24 UTC] `PMC-5829835` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a population-level epidemiological surveillance report. It uses existing administrative databases (HCUP-NEDS, HCUP-NIS, NVSS)
 - [2026-12-09 03:25 UTC] `PMC-4208619` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:26 UTC] `PMC-9844513` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 03:29 UTC] `PMC-6784839` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=amortized_neural_inference)
