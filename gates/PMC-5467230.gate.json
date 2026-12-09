@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5467230",
+  "md_path": "streams/earth-climate/solved/2017-river-plastic-emissions-to-the-world-s-oceans-pmc-5467230.md",
+  "md_sha256": "56553e7ef50b228fdb5565205e6b436a789f6a230736d0f66c20775fa90d44f5",
+  "source_sha256": "ddd80cce081ae474d1e532b28f5b2c5969471544bc294314f6d69023da43641e",
+  "canonical_title": "River plastic emissions to the world\u2019s oceans",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:33:45.259146+00:00"
+}
