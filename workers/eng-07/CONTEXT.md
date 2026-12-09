@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:10 UTC] `ARXIV-2401.09078` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an explicit review/survey chapter ("Below, we list and briefly describe the main geophysical methods used when studying offshor
 - [2026-12-09 01:18 UTC] `ARXIV-0904.2853` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-09 01:19 UTC] `ARXIV-0906.1931` (`rejected_triage`): eng-11 rejected (SURVEY): The paper explicitly describes itself as "a review of two such models of earthquake dynamics" (s:003). It surveys existing empirical laws (G
 - [2026-12-09 01:26 UTC] `ARXIV-1004.2180` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.15'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 01:40 UTC] `W2002570697` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:41 UTC] `W2140131090` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a global assessment / overview that compiles published accounts of drought- and heat-induced tree mortality. Span s:
 - [2026-12-09 01:41 UTC] `W2193503481` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 01:43 UTC] `ARXIV-2505.21357` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)

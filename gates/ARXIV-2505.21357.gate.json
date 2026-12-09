@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2505.21357",
+  "md_path": "streams/earth-climate/solved/2026-agrifm-a-multi-source-temporal-remote-sensing-foundation-model-for-a-arxiv-2505.21357.md",
+  "md_sha256": "0c96ebc7e41a295b818b34f87d6b09b4db9eedf79997aed07085b34b79be7a8c",
+  "source_sha256": "25b621413220883b165b4731e0c0f214526b7504faf11474b2d132870993720c",
+  "canonical_title": "AgriFM: A multi-source temporal remote sensing foundation model for Agriculture mapping",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:43:29.826648+00:00"
+}
