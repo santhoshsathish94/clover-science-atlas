@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:15 UTC] `PMC-3115696` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:16 UTC] `PMC-6533084` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:18 UTC] `PMC-4380172` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:18 UTC] `PMC-11446842` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract circuit/coding/measurement bottleneck, exact neural computation or optic
 - [2026-12-09 02:34 UTC] `PMC-6206507` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:38 UTC] `PMC-6367005` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:38 UTC] `PMC-2914251` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports group-level differences in functional connectivity strength, diversity, and graph-theoretic topology (clustering, small-wo
+- [2026-12-09 02:41 UTC] `PMC-2478705` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
