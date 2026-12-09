@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2503.09981",
+  "md_path": "streams/economics/solved/2026-accuracy-of-discretely-sampled-stochastic-policies-in-continuous-tim-arxiv-2503.09981.md",
+  "md_sha256": "95877c1b717b825d76af98a120962c8941394f7f49b107757604a4c6f4188967",
+  "source_sha256": "a4ff4824e3a1dff10e058cdcd95366383b39b59020e7851080d9e38f5c8157da",
+  "canonical_title": "Accuracy of Discretely Sampled Stochastic Policies in Continuous-Time Reinforcement Learning",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:57:24.712514+00:00"
+}
