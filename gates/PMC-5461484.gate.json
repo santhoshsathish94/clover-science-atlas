@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5461484",
+  "md_path": "streams/engineering/solved/2017-one-year-stable-perovskite-solar-cells-by-2d-3d-interface-engineerin-pmc-5461484.md",
+  "md_sha256": "15ba630a34a0d98f08ed5031084ba808bdaa59f98eb397eb62030382a4e25b34",
+  "source_sha256": "78b831f1559054f537577c3048d82ede71af2ba181a502901cc6f040955f6e23",
+  "canonical_title": "One-Year stable perovskite solar cells by 2D/3D interface engineering",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:57:35.150000+00:00"
+}
