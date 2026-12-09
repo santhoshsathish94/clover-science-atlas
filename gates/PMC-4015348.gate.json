@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4015348",
+  "md_path": "streams/medicine/solved/2012-a-randomized-controlled-trial-of-the-tumor-necrosis-factor-antagonis-pmc-4015348.md",
+  "md_sha256": "498f59ca094e37b7197d78e60c406c15e24d8bfd9d526d683b01208817e19532",
+  "source_sha256": "262b4d7a748cf58449747b7950f1f18eaa85ef7792adb5d908a5a538cf27e1f1",
+  "canonical_title": "A Randomized Controlled Trial of the Tumor Necrosis Factor Antagonist Infliximab for Treatment-Resistant Depression: The Role of Baseline Inflammatory Biomarkers",
+  "canonical_year": 2012,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:02:51.374039+00:00"
+}
