@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10468394",
+  "md_path": "streams/biology-genetics/solved/2023-de-novo-design-of-protein-structure-and-function-with-rfdiffusion-pmc-10468394.md",
+  "md_sha256": "161d12413228b237fbe3da8a6fa9c9ff0c787155fc35af424b715b96f040dd72",
+  "source_sha256": "63225eb56400ce7ec01a333c56287e3854e5476413cbdd76377aa8edac1bc92e",
+  "canonical_title": "De novo design of protein structure and function with RFdiffusion",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:17:38.765559+00:00"
+}

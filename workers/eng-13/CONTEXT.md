@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, experimental verification tier, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:07 UTC] `PMC-6358542` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale genome-wide association study (GWAS) reporting statistical associations between 566 genetic variants and tobacco
 - [2026-12-09 02:07 UTC] `PMC-3712628` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:08 UTC] `PMC-4702930` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:09 UTC] `PMC-10821893` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is fundamentally a descriptive, organ-by-organ survey of mitophagy flux in young vs. old mito-QC reporter mice, coupled with trans
@@ -27,3 +26,4 @@ Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, exp
 - [2026-12-09 02:13 UTC] `PMC-6323992` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This is a standard database update / resource description paper. It describes the UniProt Knowledgebase as a curated collection of protein s
 - [2026-12-09 02:15 UTC] `PMC-1434783` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a first-in-human dose-escalation safety/tolerability study of a curcuminoid formulation. It reports toxicity grading, serum det
 - [2026-12-09 02:16 UTC] `PMC-4344395` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
+- [2026-12-09 02:17 UTC] `PMC-10468394` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=amortized_neural_inference)
