@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2172943",
+  "md_path": "streams/neuroscience/solved/2003-size-selective-loosening-of-the-blood-brain-barrier-in-claudin-5-def-pmc-2172943.md",
+  "md_sha256": "703d1aeb95d240455e9dc11b9e1e859733524b86465a26236f7600811d9b92a9",
+  "source_sha256": "9fbfb15f5a0d3d41d9eeff86defabd8b72cbcc37ed41dfa292807bc9287bf2f0",
+  "canonical_title": "Size-selective loosening of the blood-brain barrier in claudin-5\u2013deficient mice",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:57:32.869341+00:00"
+}
