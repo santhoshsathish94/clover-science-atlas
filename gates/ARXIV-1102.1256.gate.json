@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1102.1256",
+  "md_path": "streams/engineering/solved/2011-stochastic-optimal-multi-modes-switching-with-a-viscosity-solution-a-arxiv-1102.1256.md",
+  "md_sha256": "0c1349cb2ca5595f11e34f7b046addb310c5e3d1a76aa2263c34b995e9c1d3cd",
+  "source_sha256": "d67b81e09c3c9e0c554ab67a055b82e9a0e8701191e9d90f03d0af8a60f4efaf",
+  "canonical_title": "Stochastic Optimal Multi-Modes Switching with a Viscosity Solution Approach",
+  "canonical_year": 2011,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:18:02.214516+00:00"
+}
