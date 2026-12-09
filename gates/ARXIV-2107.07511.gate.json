@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2107.07511",
+  "md_path": "streams/ai-solved-science/solved/2023-conformal-prediction-a-gentle-introduction-arxiv-2107.07511.md",
+  "md_sha256": "23e67c441588c22612127be855c58cca0332e3833d4f0863664deefeb1a7cec3",
+  "source_sha256": "d0510c9301cc16381e2ba19723e245aa9ad00c8971a1549e6b3125d3ce2fb5c6",
+  "canonical_title": "Conformal Prediction: A Gentle Introduction",
+  "canonical_year": 2023,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:11:19.418079+00:00"
+}
