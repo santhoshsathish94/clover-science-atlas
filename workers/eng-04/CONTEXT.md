@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:39 UTC] `ARXIV-2409.03787` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a periodic benchmark compilation: a least-squares adjustment producing recommended values of fundamental physical constants. Sp
 - [2026-12-09 01:44 UTC] `ARXIV-1910.03193` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:44 UTC] `ARXIV-0907.1182` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 11, in <module>\nAssertionError: p_c check failed: 1.9542815037158603'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:46 UTC] `ARXIV-2506.21303` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 02:01 UTC] `W2117709364` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:04 UTC] `ARXIV-1303.6254` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:06 UTC] `W2092583264` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:06 UTC] `W2142220522` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.05', 'ungrounded_number_in_claim:0.051'] — avoid ungrounded glosses/untagged lines!

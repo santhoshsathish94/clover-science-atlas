@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:00 UTC] `PMC-5899442` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive epidemiological study: it compiles pharmaceutical sales data (IQVIA MIDAS) for 76 countries over 2000
 - [2026-12-09 02:00 UTC] `PMC-4569751` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-09 02:00 UTC] `PMC-3495232` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports a comparative clinical observation of declining artemisinin efficacy on the Thai–Cambodian border. It documents a resistan
 - [2026-12-09 02:02 UTC] `PMC-4820050` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=causal_identification_or_iv)
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 02:04 UTC] `PMC-7944975` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale observational effectiveness evaluation of an already-known vaccine (BNT162b2) in a real-world setting. It does no
 - [2026-12-09 02:04 UTC] `PMC-6762027` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:05 UTC] `PMC-3202986` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 02:06 UTC] `PMC-441860` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
