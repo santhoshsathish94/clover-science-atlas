@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4432913",
+  "md_path": "streams/chemistry/solved/2015-chemiexcitation-of-melanin-derivatives-induces-dna-photoproducts-lon-pmc-4432913.md",
+  "md_sha256": "910f1133e1d1eb92507138cfb0ef80c4a3bc40c96b449c18d2afa3e0a7f036a2",
+  "source_sha256": "73e42c26f839033490b5844c97d1ecc46b6eacfa5519a84c8459a39634876903",
+  "canonical_title": "Chemiexcitation of melanin derivatives induces DNA photoproducts long after UV exposure",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:06:25.081115+00:00"
+}
