@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:32 UTC] `W2896968078` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:34 UTC] `ARXIV-1005.4917` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:35 UTC] `W2088321686` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 02:39 UTC] `ARXIV-1901.03520` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:52 UTC] `W2068824512` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:52 UTC] `PMC-10846090` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:54 UTC] `ARXIV-1301.2812` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
+- [2026-12-09 02:57 UTC] `ARXIV-1910.12147` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
