@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:14 UTC] `W2187636587` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:2.67', 'ungrounded_number_in_claim:0.0669', 'ungrounded_number_in_claim:0.0020'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:15 UTC] `ARXIV-1711.03249` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 38, in <module>\nAssertionError: Expected rank 4, got 2'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:18 UTC] `ARXIV-2410.18413` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=amortized_neural_inference)
 - [2026-12-08 23:25 UTC] `ARXIV-2407.00027` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 00:11 UTC] `ARXIV-2604.17457` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 00:16 UTC] `ARXIV-1301.0091` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-09 00:29 UTC] `ARXIV-1109.3151` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 00:31 UTC] `ARXIV-1711.05324` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
