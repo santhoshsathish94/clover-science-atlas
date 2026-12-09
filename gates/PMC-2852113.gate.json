@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2852113",
+  "md_path": "streams/biology-genetics/solved/2010-methods-in-mammalian-autophagy-research-pmc-2852113.md",
+  "md_sha256": "473e49179cfebec5a31743bfeb0373957beb0fbdc40e27a724ed0adae9c885dc",
+  "source_sha256": "a45a0c911a42f34c87e991a3885cd1ed5aad1a6542e874e17980d3cdd8e2e162",
+  "canonical_title": "Methods in Mammalian Autophagy Research",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:57:46.662031+00:00"
+}
