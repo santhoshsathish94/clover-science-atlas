@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1411.4357",
+  "md_path": "streams/computer-science/solved/2014-sketching-as-a-tool-for-numerical-linear-algebra-arxiv-1411.4357.md",
+  "md_sha256": "3bb9f4cf0081a15909ab099209151f6ffec7903475158351a6883d2b168d0367",
+  "source_sha256": "2aaa297e5693a4534f60d0f761875052c606ea0d0d68b6ccc2ff6f26cc597125",
+  "canonical_title": "Sketching as a Tool for Numerical Linear Algebra",
+  "canonical_year": 2014,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:49:12.965058+00:00"
+}
