@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1005.0853",
+  "md_path": "streams/materials/solved/2010-ni-oh-2-nanoplates-grown-on-graphene-as-advanced-electrochemical-pse-arxiv-1005.0853.md",
+  "md_sha256": "98eb16bd30928577a0cd2d869567b962146ecd7cb06ddd47a16f7e568e827d96",
+  "source_sha256": "a26fd4cc4d40f863ac4d3db9aef20ca0a2de923c6d3bac3862fb7d6cf5d78e04",
+  "canonical_title": "Ni(OH) 2 Nanoplates Grown on Graphene as Advanced Electrochemical Pseudocapacitor Materials",
+  "canonical_year": 2010,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:32:06.941253+00:00"
+}
