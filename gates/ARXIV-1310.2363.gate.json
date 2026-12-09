@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1310.2363",
+  "md_path": "streams/materials/solved/2014-atomic-mechanism-of-the-semiconducting-to-metallic-phase-transition-arxiv-1310.2363.md",
+  "md_sha256": "2e72744f5786392c230ed81cda38a111c8b5b2240e7125a091d1a61ad96ad5a9",
+  "source_sha256": "dab57d2dd9ca6ca72737b499340417ff69f3407928c713539cca13f3c56b37c2",
+  "canonical_title": "Atomic mechanism of the semiconducting-to-metallic phase transition in single-layered MoS2",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:08:04.276990+00:00"
+}
