@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2067314032",
+  "md_path": "streams/economics/solved/2012-human-capital-and-regional-development-w2067314032.md",
+  "md_sha256": "baef9c33148e200d7fd243074ce6498596864b594c50d941d3d5c88b4b215903",
+  "source_sha256": "085094c5fd6f7f7366da6f494579e350a1329c0328eec9218fa41880e6783894",
+  "canonical_title": "Human Capital and Regional Development *",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:05:12.952193+00:00"
+}
