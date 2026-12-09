@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2509.10666",
+  "md_path": "streams/engineering/solved/2026-uplink-and-downlink-communications-in-segmented-waveguide-enabled-pi-arxiv-2509.10666.md",
+  "md_sha256": "a346d705528e7b5a3e83c74874c75f44f6400139ff35327fbe9eea83a997d49b",
+  "source_sha256": "0a285dec433449c4ad2062817c06ce6029758db67ed097b7aaf6f69cba523248",
+  "canonical_title": "Uplink and Downlink Communications in Segmented Waveguide-Enabled Pinching-Antenna Systems (SWANs)",
+  "canonical_year": 2026,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:36:07.808166+00:00"
+}
