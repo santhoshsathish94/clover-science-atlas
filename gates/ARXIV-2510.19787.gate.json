@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2510.19787",
+  "md_path": "streams/computer-science/solved/2025-exploring-the-meta-flip-graph-for-matrix-multiplication-arxiv-2510.19787.md",
+  "md_sha256": "7d87a83df26792a30c0f81de5fcc86d8b7dc8b199ffa879e38ce8106d5d09393",
+  "source_sha256": "43a6f879a4ffc6d7fa730185261f93bdda1f9f53523d9fe14b8b9c218de8fc7c",
+  "canonical_title": "Exploring the Meta Flip Graph for Matrix Multiplication",
+  "canonical_year": 2025,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:03:12.220274+00:00"
+}
