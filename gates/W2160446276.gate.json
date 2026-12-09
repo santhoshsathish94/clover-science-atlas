@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2160446276",
+  "md_path": "streams/mathematics/solved/2010-back-to-the-future-modeling-time-dependence-in-binary-data-w2160446276.md",
+  "md_sha256": "a327244671619e2e6b9221a236699a3cdc0c0d27cba345fa3b7dcefbe611a7b3",
+  "source_sha256": "68794e4dafa4392a031ab8c3b41f0334d928ab0866f6696f8aa69d97235ceff3",
+  "canonical_title": "Back to the Future: Modeling Time Dependence in Binary Data",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:41:02.238846+00:00"
+}
