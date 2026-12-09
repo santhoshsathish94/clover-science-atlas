@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5850834",
+  "md_path": "streams/biology-genetics/solved/2017-fast-genome-wide-functional-annotation-through-orthology-assignment-pmc-5850834.md",
+  "md_sha256": "ad2df28352c01262cada0815b4a6ca58049f6b48f5ef06102be3de3e017c7ab7",
+  "source_sha256": "6001aa5fe7c453ef7435a14e41760832d7a4a7cee14325f035d3b3eca40b2fd2",
+  "canonical_title": "Fast Genome-Wide Functional Annotation through Orthology Assignment by eggNOG-Mapper",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:34:29.982995+00:00"
+}
