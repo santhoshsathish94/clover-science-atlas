@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9847512",
+  "md_path": "streams/computer-science/solved/2018-classification-and-mutation-prediction-from-non-small-cell-lung-canc-pmc-9847512.md",
+  "md_sha256": "750cf6595c4a2249196a3b8634b80567c72d3344645d96dc8c24b559e8ef3f07",
+  "source_sha256": "c342c5703a05a0fd7e93aec88a943c052af1eeee5d1815e28a89e8e263c8fc50",
+  "canonical_title": "Classification and mutation prediction from non\u2013small cell lung cancer histopathology images using deep learning",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:55:29.745553+00:00"
+}
