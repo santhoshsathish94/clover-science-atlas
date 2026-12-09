@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1710.04724",
+  "md_path": "streams/materials/solved/2018-training-deep-neural-networks-for-the-inverse-design-of-nanophotonic-arxiv-1710.04724.md",
+  "md_sha256": "144d00bd393bb211d5db31eea87b7337c842c181e63e72e1203f32efcae49f8a",
+  "source_sha256": "ebeb3c102eec3a75b7b657e7ac59263f9238f37c4e0a4eb3cb0d72469e189e00",
+  "canonical_title": "Training Deep Neural Networks for the Inverse Design of Nanophotonic Structures",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:41:21.870457+00:00"
+}
