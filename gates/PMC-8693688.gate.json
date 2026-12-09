@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8693688",
+  "md_path": "streams/medicine/solved/2021-molnupiravir-for-oral-treatment-of-covid-19-in-nonhospitalized-patie-pmc-8693688.md",
+  "md_sha256": "342fe45a450174354edbaac7d91a4a277ef603da12d25ce21f4adff0c2cecb09",
+  "source_sha256": "ff1dee8b834fd8451b669ad99de32fd6ae700181c24685129714b0952c96854d",
+  "canonical_title": "Molnupiravir for Oral Treatment of Covid-19 in Nonhospitalized Patients",
+  "canonical_year": 2021,
+  "epistemic_status": "clinical_consensus",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:13:52.843660+00:00"
+}
