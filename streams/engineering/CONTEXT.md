@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:53 UTC] `ARXIV-2501.02116` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive survey ("This survey offers a comprehensive overview of the state-of-the-art in humanoid locomotion
 - [2026-12-09 02:55 UTC] `ARXIV-1511.08610` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 02:55 UTC] `ARXIV-2501.02595` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 02:55 UTC] `ARXIV-2007.03435` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive overview/survey of RIS technology. Span s:002 states "we provide a comprehensive overview of the sta
@@ -19,3 +18,4 @@
 - [2026-12-09 02:57 UTC] `W2139772385` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review/survey of multilevel converter technology. Span s:001 states "The aim of this paper is to gro
 - [2026-12-09 02:59 UTC] `W4213360791` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.018'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:01 UTC] `ARXIV-1804.02238` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
+- [2026-12-09 03:01 UTC] `PMC-6555805` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
