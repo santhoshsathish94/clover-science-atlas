@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1001.2620",
+  "md_path": "streams/engineering/solved/2010-discontinuities-and-hysteresis-in-quantized-average-consensus-arxiv-1001.2620.md",
+  "md_sha256": "563be9fadf89641e779c8f0536a33c689d21534227551d59c6612c20264814eb",
+  "source_sha256": "6db3d34099ea7bc19e3e1757d4d97e0cd72cae6b70101b5adb22552815983ec3",
+  "canonical_title": "Discontinuities and hysteresis in quantized average consensus",
+  "canonical_year": 2010,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:12:10.598437+00:00"
+}
