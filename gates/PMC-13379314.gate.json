@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13379314",
+  "md_path": "streams/engineering/solved/2026-hydrophobic-liquid-electrolyte-interphases-for-efficient-aqueous-zin-pmc-13379314.md",
+  "md_sha256": "804f23f7889e41faf993d0e104b1b9a899a370ef9863684948d92ff24d15d0db",
+  "source_sha256": "e8e68a4ff9abfd8cddbda3c7b337c258ca1454a18f19f7c58e772e755515c8c4",
+  "canonical_title": "Hydrophobic liquid electrolyte interphases for efficient aqueous zinc batteries",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:29:57.961851+00:00"
+}
