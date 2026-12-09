@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2491635",
+  "md_path": "streams/mathematics/solved/2008-conditional-variable-importance-for-random-forests-pmc-2491635.md",
+  "md_sha256": "9a078aa107df3a33ce15b6c9647d3be49b165309eb3291adfa53be246839c4a5",
+  "source_sha256": "e65e1a67c6e076a0a5fdc96959348cf69c661823bf01376194d7734fae97d6d9",
+  "canonical_title": "Conditional variable importance for random forests",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:21:16.264607+00:00"
+}
