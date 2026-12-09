@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2611.14433",
+  "md_path": "streams/computer-science/solved/2026-new-linear-codes-over-gf-7-gf-8-and-gf-9-from-quasi-cyclic-codes-and-arxiv-2611.14433.md",
+  "md_sha256": "b4c5b6d84dfe1cc1e029d9cdcd38762a906dd910e90c0ea5aaf03a28a99d60f1",
+  "source_sha256": "d0b5bb188324cf8517181a88f2270ecedb9f2a96532d769906db3a2660966c47",
+  "canonical_title": "New linear codes over GF(7), GF(8) and GF(9) from quasi-cyclic codes and Construction X",
+  "canonical_year": 2026,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:01:36.501386+00:00"
+}
