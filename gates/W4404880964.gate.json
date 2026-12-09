@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4404880964",
+  "md_path": "streams/mathematics/solved/2024-how-to-interpret-statistical-models-using-marginaleffects-for-r-and-w4404880964.md",
+  "md_sha256": "9878ce13449cf4c944dfe1442e3a84be7cd83b7b0746663f7343fae7ad9a55cf",
+  "source_sha256": "17c2600c81e9379e9849eb1a6f8c5093a168573b2f9098d24c719d299712ebf8",
+  "canonical_title": "How to Interpret Statistical Models Using marginaleffects for R and Python",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:00:46.850677+00:00"
+}
