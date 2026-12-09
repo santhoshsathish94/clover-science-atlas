@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4447192",
+  "md_path": "streams/medicine/solved/2014-farnesoid-x-nuclear-receptor-ligand-obeticholic-acid-for-non-cirrhot-pmc-4447192.md",
+  "md_sha256": "fb43e5ed60433f7e605c9d46763ccd501d4f17188af50676264626db91b5db41",
+  "source_sha256": "e01bb7ecdc254c89b21331955425b4d12a82349c9f1b0cada8a103ccb581ee1c",
+  "canonical_title": "Farnesoid X nuclear receptor ligand obeticholic acid for non-cirrhotic, non-alcoholic steatohepatitis (FLINT): a multicentre, randomised, placebo-controlled trial",
+  "canonical_year": 2014,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:48:27.691011+00:00"
+}
