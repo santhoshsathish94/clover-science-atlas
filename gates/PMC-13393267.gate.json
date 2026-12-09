@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13393267",
+  "md_path": "streams/engineering/solved/2026-a-high-loading-zn-single-atom-nanozyme-targets-the-zn-hif-1-glut1-ax-pmc-13393267.md",
+  "md_sha256": "d2fd96311764d39198c804496d3081586c8dbe48b455286a0295d05f12ca6a44",
+  "source_sha256": "0dfcef10af04ce0313357a26d7818c2d77a0e6e8becc4c9c1db3459e6471a113",
+  "canonical_title": "A High\u2010Loading Zn Single\u2010Atom Nanozyme Targets the Zn/HIF\u20101\u03b1/GLUT1 Axis to Disrupt Glucose Metabolic Reprogramming and Remodel the Tumor Immune Microenvironment",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:30:46.729642+00:00"
+}
