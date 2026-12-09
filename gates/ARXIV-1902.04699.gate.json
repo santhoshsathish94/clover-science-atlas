@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1902.04699",
+  "md_path": "streams/computer-science/solved/2019-differential-description-length-for-hyperparameter-selection-in-mach-arxiv-1902.04699.md",
+  "md_sha256": "dd0c9a9bfd08882249e2b8e93b91c0f14933086575df19169214343b8af9835d",
+  "source_sha256": "090f46e5db810396a1de0ae8afe201f9c51bdf8ef77b7871b23d44286081691a",
+  "canonical_title": "Differential Description Length for Hyperparameter Selection in Machine Learning",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:48:41.106797+00:00"
+}
