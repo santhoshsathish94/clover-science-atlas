@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0802.2389",
+  "md_path": "streams/materials/solved/2008-ultrahigh-electron-mobility-in-suspended-graphene-arxiv-0802.2389.md",
+  "md_sha256": "6fac942c5094948fce0db0bdd668f7e7982425740928da9b390df74c9332497f",
+  "source_sha256": "87561f8c6c59358729752138ad54390e59ecf3b9fe345f488e1d99d23aa25640",
+  "canonical_title": "Ultrahigh electron mobility in suspended graphene",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:36:35.741608+00:00"
+}
