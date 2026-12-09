@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2168295039",
+  "md_path": "streams/physics/solved/2001-evidence-for-neutrino-oscillations-from-the-observation-of-e-appeara-w2168295039.md",
+  "md_sha256": "b5d798d71a331d79801cd58ec12354f2e38b289e35ecf49ea0289e409984e73d",
+  "source_sha256": "2daa60433298c538f3a475e100e9bf0ae0dc0cf77a2d5895fe2a0252cb8835ad",
+  "canonical_title": "Evidence for neutrino oscillations from the observation of \u03bd \u00af e appearance in a \u03bd \u00af \u03bc beam",
+  "canonical_year": 2001,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:29:11.262452+00:00"
+}
