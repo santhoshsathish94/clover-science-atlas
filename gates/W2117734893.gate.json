@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2117734893",
+  "md_path": "streams/physics/solved/2006-quantum-spin-hall-effect-and-topological-phase-transition-in-hgte-qu-w2117734893.md",
+  "md_sha256": "8779b4c1e2b4b1c31be0497dedf8bd8eefa391d9ce668a44a7288c0c729ce668",
+  "source_sha256": "e5b60f5cf1d569b7fb06c93768f58c2dd6671ff722bc97592870ac483dcf7d94",
+  "canonical_title": "Quantum Spin Hall Effect and Topological Phase Transition in HgTe Quantum Wells",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:37:42.438495+00:00"
+}
