@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4927377",
+  "md_path": "streams/biology-genetics/solved/2016-dada2-high-resolution-sample-inference-from-illumina-amplicon-data-pmc-4927377.md",
+  "md_sha256": "dcf35dfd91992ad3c0e823dc00658d6c2e4de0a59106e7f9499fc9123a6941f4",
+  "source_sha256": "701adfa78f55ebc81626be2c5700007b9695c81d02fc61c5f9f78f4cf4b16fb8",
+  "canonical_title": "DADA2: High-resolution sample inference from Illumina amplicon data",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:46:27.154613+00:00"
+}
