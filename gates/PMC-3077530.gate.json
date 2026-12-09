@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3077530",
+  "md_path": "streams/medicine/solved/2009-common-variants-conferring-risk-of-schizophrenia-pmc-3077530.md",
+  "md_sha256": "06f318b5e3bbf01e5e63ca137255d5c3638d359cda0d6ac115e33fb733e350e6",
+  "source_sha256": "a7d9d67c375498b84434af1ab0877762d530bfcc7b45b32166b1140f4804d50c",
+  "canonical_title": "Common variants conferring risk of schizophrenia",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:40:55.310612+00:00"
+}
