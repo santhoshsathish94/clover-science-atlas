@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "W2132984323",
   "md_path": "streams/mathematics/solved/1989-a-theory-for-multiresolution-signal-decomposition-the-wavelet-repres-w2132984323.md",
-  "md_sha256": "6440d73ba9b56505479b812e52a56af6d24292225ffcc3852171ef6a190ad90f",
+  "md_sha256": "9922524bf523a1aecd76c049c3b3ba9e99039de1db6246887d030208c183c8f5",
   "source_sha256": "6cbd83a83e15f8568e026b4046261b25bacd1321a0e21c25876f5e3d1a7913d3",
   "canonical_title": "A theory for multiresolution signal decomposition: the wavelet representation",
   "canonical_year": 1989,
-  "epistemic_status": "replicated",
+  "epistemic_status": "proved",
   "passed": true,
   "pillars": {
     "identity_verified": true,

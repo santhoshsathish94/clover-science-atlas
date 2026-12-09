@@ -7,7 +7,7 @@ year: 1989
 streams:
 - mathematics
 solved_by: Human
-epistemic_status: replicated
+epistemic_status: proved
 distillation_status: trusted
 source_tier: A
 license: OA-Verified

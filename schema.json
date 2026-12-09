@@ -7,7 +7,8 @@
     "benchmark",
     "theoretical",
     "retracted",
-    "claimed_preprint"
+    "claimed_preprint",
+    "trial_evidence"
   ],
   "distillation_statuses": [
     "staged",
@@ -51,7 +52,9 @@
     "problem_reduction_or_unified_interface",
     "unclassified_novel",
     "density_increment",
-    "set_valued_or_filippov_relaxation"
+    "set_valued_or_filippov_relaxation",
+    "symmetry_annihilation",
+    "partialling_out"
   ],
   "failure_classes": [
     "combinatorial_blowup",
