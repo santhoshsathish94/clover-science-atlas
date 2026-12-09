@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3992366",
+  "md_path": "streams/medicine/solved/2008-cluster-analysis-and-clinical-asthma-phenotypes-pmc-3992366.md",
+  "md_sha256": "d68c6bd7c276601aa8babe6731d1a24b39b1ed3767661486305374b8bb6d95f8",
+  "source_sha256": "984c529e5dee2aba69f6cd1cfad481ebeff41e375c84fa7a41bb6faba1dcfa7b",
+  "canonical_title": "Cluster Analysis and Clinical Asthma Phenotypes",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:24:41.204476+00:00"
+}
