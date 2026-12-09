@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3197634",
+  "md_path": "streams/biology-genetics/solved/2011-accelerated-profile-hmm-searches-pmc-3197634.md",
+  "md_sha256": "dce85b9e28863bbb44ece3a1e444a748412a1bb417a6b03bd5b880212362d3f5",
+  "source_sha256": "2547a6a3d226549e1b7425c784b34b94e2be0a3f40e015430fc5254a254c4c16",
+  "canonical_title": "Accelerated Profile HMM Searches",
+  "canonical_year": 2011,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:27:21.088502+00:00"
+}
