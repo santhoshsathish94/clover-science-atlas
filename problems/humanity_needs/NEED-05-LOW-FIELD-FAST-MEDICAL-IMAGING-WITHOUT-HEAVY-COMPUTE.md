@@ -6,7 +6,7 @@ epistemic_status: computationally_screened
 epistemic_ladder: open_investigation -> computationally_screened -> experimentally_supported -> solved
 streams: ["medicine", "neuroscience", "computer-science", "physics", "mathematics"]
 exact_verifier_bridge: "Physics-anchored k-space / Radon consistency + RIP sparsity screen"
-updated_utc: "2026-12-09T12:55:51Z"
+updated_utc: "2026-12-09T12:58:54Z"
 ---
 
 # Sub-Minute, Motion-Tolerant Reconstruction for Low-Cost Portable MRI & Low-Dose CT
