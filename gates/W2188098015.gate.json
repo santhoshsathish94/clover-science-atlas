@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2188098015",
+  "md_path": "streams/earth-climate/solved/2016-the-libradtran-software-package-for-radiative-transfer-calculations-w2188098015.md",
+  "md_sha256": "9afc9b4c791522fa847eca932e10f0152fb8027a3df2cfba340f5013d660c379",
+  "source_sha256": "33cde875097bf004506669c1ed542fc95bf6b556be0b0f2f6e6b2b6fd2b6e106",
+  "canonical_title": "The libRadtran software package for radiative transfer calculations (version 2.0.1)",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:25:24.522934+00:00"
+}
