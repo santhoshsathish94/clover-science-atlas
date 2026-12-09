@@ -13,132 +13,141 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0d3677e026c1729cb77de1e179f6409b75ff14c23d4aea6320c1f4658a18ec45
-one_sentence_insight: ATR FT-IR spectroscopy identifies ingested marine plastic polymers by binning the
-  1377 cm⁻¹ methyl-band intensity into seven decision bins with a density-test fallback for ambiguous
-  cases.
-the_trick: 'The relative intensity of a small CH₃ bending absorption band at 1377 cm⁻¹ within the 1400–1330
-  cm⁻¹ spectral window serves as a branching-content proxy: absent or tiny means HDPE, dominant means
-  LDPE, and intermediate readings trigger a supplementary ethanol float/sink density test at 0.935 and
-  0.941 g/mL. This seven-bin decision tree converts a continuous spectral ambiguity into discrete, actionable
-  classifications without requiring expensive spectral libraries.'
-counterfactual: Without the seven-bin criterion and density fallback, 22.3% of polyethylene samples would
-  remain unresolvable even after ATR FT-IR analysis, and thin bag fragments consistently produce the most
-  ambiguous spectra. PCA alone cannot separate HDPE from LDPE because both polymers share identical major
-  structural units and overlapping wavenumbers.
+one_sentence_insight: ATR FT-IR spectroscopy with a seven-bin decision tree anchored on the 1377 cm⁻¹
+  methyl band and density float/sink validation reliably identifies polymer type of ingested marine plastic
+  debris without commercial spectral databases.
+the_trick: The relative intensity of a small absorption band at 1377 cm⁻¹—representing the more abundant
+  methyl group in highly branched LDPE compared to linear HDPE—serves as a diagnostic discriminator between
+  the two structural isomers that otherwise share identical major spectral features. Samples are sorted
+  into seven bins by this band's visibility, with bins 1–2 assigned HDPE and bins 6–7 assigned LDPE, while
+  ambiguous middle bins are resolved by a float/sink density test in ethanol solutions at 0.935 and 0.941
+  g/mL.
+counterfactual: Without the binning protocol and density validation, 22.3% of polyethylene samples from
+  ingested debris would remain unresolvable between HDPE and LDPE, leaving a critical gap in understanding
+  polymer-specific transport and fate in marine environments. PCA alone showed no separation between HDPE
+  and LDPE spectra, so no alternative unsupervised method could fill the gap.
 enabling_conditions:
-- In-house spectral library built from consumer goods with known resin codes
-- Surface cleaning with water and cleanroom wiper raising identification rate from 58% to 100%
-- Minimum four matching absorption bands required for polymer acceptance
-- Two-solution ethanol float/sink density test at 0.935 g/mL and 0.941 g/mL for ambiguous PE bins
-- PCA ordination on absorbance data to cluster unknown spectra near known polymer groups
+- In-house spectral library built from consumer goods with stamped resin codes and validated against NIST
+  Standard Reference Materials
+- ATR FT-IR with diamond crystal compression at ≥80 N force collecting spectra from 4000 to 450 cm⁻¹ at
+  4 cm⁻¹ resolution
+- Minimum of four matching absorption bands required for polymer identification against library and literature
+- Sample cleaning with water and cleanroom wiper before analysis, raising identifiability from 58% ± 29%
+  to 100%
+- Float/sink density test in ethanol solutions targeting 0.935 and 0.941 g/mL for ambiguous bin samples
 problem_structure:
-  objects: Polymer fragments (HDPE, LDPE, LLDPE, PETE, PP, PS, PVC) collected as weathered, biofouled
-    marine debris; each fragment yields an ATR FT-IR absorbance spectrum spanning 4000–450 cm⁻¹ at 4 cm⁻¹
-    resolution.
-  unknown: 'The polymer type (specifically the isomeric polyethylene variant: HDPE vs. LDPE vs. LLDPE)
-    of each ingested or environmental plastic fragment.'
-  constraints: HDPE and LDPE share identical major structural units, functional groups, and chemical bonds,
-    producing many overlapping IR wavenumbers; only a small CH₃ bending band at 1377 cm⁻¹ differs in intensity.
-    Biological surface residue degrades spectral quality. Thin sheet bags produce the most ambiguous spectra.
-    LLDPE is spectrally indistinguishable from LDPE by ATR FT-IR alone.
-  objective: Correctly classify each fragment to its polymer type using a reproducible decision protocol
-    accessible to labs without expensive spectral libraries, validated against independent HT-SEC and
-    XPS measurements.
-  regime: Weathered marine plastic fragments of varying thickness and surface roughness, ingested or environmentally
-    dispersed, analyzed at ambient conditions with diamond-crystal ATR contact under ≥80 N compression
-    force.
-  invariants: The CH₃ bending band at 1377 cm⁻¹ is absent in HDPE (≤10 CH₃/1000 total C) and present in
-    LDPE (higher methyl content); density ordering HDPE < LDPE holds across all samples; the 1400–1330
-    cm⁻¹ spectral window consistently contains the diagnostic band regardless of sample origin.
+  objects: Polymer samples recovered from marine debris and marine organism gastrointestinal tracts, each
+    characterized by an ATR FT-IR absorption spectrum spanning 4000–450 cm⁻¹ and a bulk density value.
+  unknown: The polymer type (specifically HDPE vs. LDPE vs. LLDPE vs. PP vs. PS vs. other) for each individual
+    debris fragment, including those that have passed through digestive tracts.
+  constraints: HDPE and LDPE are structural isomers sharing the same repeating unit, functional groups,
+    and most spectral bands; they differ only in branching density, which manifests as a subtle intensity
+    difference at 1377 cm⁻¹ vs. 1368 cm⁻¹. Digestive processes may degrade or coat surfaces, reducing
+    spectral quality. Thin sheet bags consistently produce ambiguous spectra regardless of method.
+  objective: Maximize the fraction of ingested marine plastic fragments correctly assigned to their polymer
+    type using only in-house spectral libraries and simple density tests, without requiring commercial
+    spectral databases or destructive chemical analysis.
+  regime: Real-world marine debris samples of heterogeneous composition, weathering state, and biological
+    fouling, analyzed at ambient conditions with ATR contact spectroscopy on fragments ranging from microscopic
+    to macroscopic scale.
+  invariants: The methyl group branching ratio in polyethylene is an intrinsic molecular property that
+    does not change with environmental weathering or digestive processing; the density difference between
+    HDPE (~0.94 g/mL) and LDPE (~0.92 g/mL) is likewise invariant and independent of sample size or surface
+    condition.
 failed_attempts:
-- approach: GC/MS (gas chromatography / mass spectrometry) for bulk polymer identification
+- approach: Thermogravimetric analysis coupled with GC/MS and pyrolysis-GC/MS
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: GC/MS methods are limited to volatile or ionizable compounds such as small oligomeric
-    fragments or additives, missing the bulk polymer backbone entirely and therefore unable to identify
-    the intact polymer type.
+  why_it_failed: These methods are limited to only volatile or ionizable compounds such as small oligomeric
+    fragments or additives within the bulk material, and therefore cannot probe the intact polymer backbone
+    structure needed to distinguish isomeric polyethylenes.
   span: s:005
-- approach: Principal Component Analysis (PCA) on consumer-good FT-IR spectra for HDPE/LDPE separation
+- approach: Principal Component Analysis (PCA) of consumer goods FT-IR spectra
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: PCA explained 78.3% of variance in two components but showed zero separation between
-    HDPE and LDPE, confirming that multivariate methods alone cannot resolve the branching difference
-    because both polymers share identical major structural units and overlapping wavenumbers.
+  why_it_failed: PCA of consumer goods spectra showed no separation between HDPE and LDPE, with the first
+    two principal components explaining 78.3% of variance but revealing no novel bands that could distinguish
+    them, because the two isomers share identical major structural units and functional groups.
   span: s:023
-- approach: Raw ATR FT-IR spectral matching without a structured binning protocol for PE discrimination
+- approach: Uncleaned ATR FT-IR analysis of ingested debris fragments
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The only spectral discriminator—the small CH₃ bending band at 1377 cm⁻¹—varies continuously
-    across samples, creating ambiguous intermediate cases with no prior validated step-by-step decision
-    protocol for ingested marine debris.
-  span: s:011
+  why_it_failed: Without cleaning with water and a cleanroom wiper before analysis, only 58% ± 29% of
+    ingested fragments produced identifiable spectra, as biological residues and surface contaminants
+    obscured the diagnostic absorption bands.
+  span: s:031
 operator_interface:
   requires:
-  - A continuous-signal measurement whose discriminating feature is a single low-amplitude sub-band within
-    a shared spectral window
-  - A physically accessible secondary scalar property (e.g., density) that provides an independent decision
-    boundary for ambiguous cases
-  - A reference library of known-category signals with validated ground-truth labels
+  - A reference library of known-class spectral signatures with at least four diagnostic bands per class
+  - A scalar physical property (e.g., density) measurable on the sample with known class-specific thresholds
+  - A cleaning/preparation step that removes surface contaminants obscuring diagnostic bands
+  - A spectral acquisition range wide enough to capture both shared and discriminating bands
   produces:
-  - Categorical assignment of each sample to one of two or more structurally isomeric classes via a binned
-    decision tree on the discriminating sub-band
-  - A flagged ambiguous subset requiring secondary physical-property testing for final resolution
+  - A discrete class label for each sample, with an explicit ambiguous zone for samples that cannot be
+    resolved by spectral binning alone
+  - A binned spectral feature ranking that orders samples along a continuous structural-variation axis
   conflicts_with:
-  - Samples whose surface morphology prevents sufficient signal-to-noise for the discriminating sub-band
-    to be detected
-  - Category pairs whose discriminating feature intensity varies continuously with no natural bin boundaries
-    (intermediate bins remain unresolved)
+  - Samples whose surface morphology or thin geometry prevents adequate spectral contact or penetration
+    depth
+  - Class pairs whose discriminating band is absent or below detection limit in the acquired spectral
+    range
+  - Samples with intermediate physical-property values falling in the ambiguous density zone between class
+    thresholds
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A continuous spectral signal is partitioned via a multi-bin threshold decision tree
-    on a single low-amplitude discriminating sub-band, with ambiguous intermediate bins escalated to an
-    independent physical-property measurement for final categorical resolution.
+  abstract_form: 'A hierarchical decision procedure partitions a set of structurally similar items by
+    first matching broad spectral fingerprints against a reference library, then applying a targeted fine-grained
+    band-intensity binning to resolve near-degenerate subtypes, and finally invoking an orthogonal physical-property
+    measurement only for items remaining in ambiguous bins.
 
     '
-  before_state: 'A set of samples whose structural categories share identical dominant spectral signatures,
-    producing overlapping high-amplitude features and a single weak discriminating sub-band whose intensity
-    varies continuously across samples, leaving many cases unresolvable by the primary signal alone.
+  before_state: 'A collection of items whose vibrational spectra share most diagnostic bands because the
+    items are structural isomers or close analogues, making direct one-shot classification impossible;
+    additionally, surface contamination degrades spectral quality for some items.
 
     '
-  obstacle: 'Two or more structurally isomeric categories produce nearly identical dominant spectral features;
-    the sole discriminating sub-band has low amplitude and continuous intensity variation, creating a
-    large ambiguous intermediate zone that no single-threshold or multivariate (PCA) method can resolve.
+  obstacle: 'Two or more classes share identical dominant spectral features (same functional groups, same
+    major bonds), so global spectral similarity metrics (e.g., PCA on full spectra) yield no separation;
+    only a single weak band at a specific wavenumber carries discriminating information, and even that
+    band is ambiguous for intermediate cases.
 
     '
-  transformation: '(1) Magnify the discriminating sub-band region and assign each sample to one of N discrete
-    bins by relative intensity of the weak feature. (2) Map extreme bins (absent/dominant) directly to
-    categories. (3) Escalate intermediate bins to a secondary physical-property test (e.g., two-solution
-    density float/sink) that provides an independent, orthogonal decision boundary. (4) Cross-validate
-    ambiguous assignments with a third high-resolution measurement when available.
+  transformation: '(1) Coarse stage: match each item''s full spectrum against a curated reference library
+    requiring a minimum number of concordant bands to assign a broad class. (2) Fine stage: for items
+    in the broad class containing near-degenerate subtypes, isolate a narrow spectral window and bin samples
+    into ordered categories by the relative intensity of a single diagnostic band. (3) Tertiary stage:
+    for items in ambiguous bins, apply an independent scalar physical-property threshold test (float/sink
+    density separation) to force a binary resolution.
 
     '
-  invariant_exploited: 'A single molecular sub-structure (branching methyl groups) produces a weak but
-    category-specific absorption band whose presence/absence is invariantly tied to one structural isomer;
-    the secondary physical property (density) is monotonically related to the same structural variable,
-    providing an independent confirmation axis.
+  invariant_exploited: 'A single structural sub-unit (e.g., a specific side-chain or branching motif)
+    produces a weak but class-discriminating absorption whose intensity scales monotonically with the
+    relative abundance of that sub-unit across the isomeric series, enabling ordinal binning even when
+    full-spectrum variance is dominated by shared features.
 
     '
-  cost_paid: 'Approximately 22% of samples fall into ambiguous intermediate bins requiring a secondary
-    physical test; thin or morphologically complex samples may yield insufficient signal for the discriminating
-    sub-band to be detected at all; the method cannot resolve sub-categories that share both spectral
-    and density signatures.
+  cost_paid: 'Requires construction and maintenance of an in-house reference library validated against
+    standards; introduces a residual ambiguous zone (bins 3–5) where ~22% of target-class samples cannot
+    be resolved by spectral binning alone and require a secondary physical measurement; the fine-grained
+    band is weak and sensitive to surface preparation quality, so cleaning overhead is non-trivial.
 
     '
   preconditions:
-  - A validated reference library of known-category spectra exists for the target signal domain
-  - The discriminating sub-band is physically attributable to a structural difference between categories
-    (not a confound)
-  - A secondary scalar physical property exists that is monotonically coupled to the same structural variable
-  - Sample surface can be cleaned or prepared to achieve sufficient signal-to-noise for the weak sub-band
+  - A reference library of known-class spectra exists or can be built from ground-truth-labelled exemplars
+  - At least one spectral band exists whose intensity correlates monotonically with the structural variable
+    distinguishing the subtypes
+  - An independent scalar physical property with known class-specific thresholds is measurable on the
+    sample without destruction
+  - Surface contamination can be removed without altering the diagnostic spectral features
   failure_modes:
-  - Intermediate-bin samples whose secondary physical property also falls in an ambiguous range remain
-    unresolved
-  - Morphologically degraded or contaminated samples where the discriminating sub-band is below detection
-    threshold
-  - Category pairs that are structurally isomeric in both the spectral sub-band and the secondary physical
-    property (e.g., two sub-types sharing branching density)
-  - Samples with surface topography that prevents adequate contact with the measurement interface, reducing
-    effective signal quality below the four-band matching minimum
+  - Items with thin or curved geometry prevent adequate spectral contact, producing ambiguous or unresolvable
+    spectra regardless of binning
+  - Subtype pairs whose discriminating band falls outside the instrument's spectral range or below its
+    detection limit
+  - Samples with intermediate physical-property values that fall in the ambiguous zone between class thresholds,
+    leaving them unresolvable even after the tertiary stage
+  - Reference library lacks exemplars for a given subtype, causing coarse-stage misclassification that
+    propagates through all subsequent stages
 sources:
 - id: PMC-13077791
   title: Validation of ATR FT-IR to identify polymers of plastic marine debris, including those ingested
@@ -147,121 +156,99 @@ sources:
 solves:
 - P-validation-of-atr-ft-ir-to-identify-polymers-of-plastic-
 uses:
-- binned-threshold-decision-tree
-- density-gradient-float-sink-separation
-- pca-ordination-clustering
+- fourier-transform-domain-probing
+- density-gradient-phase-separation
 breaks_obstacle:
-- indistinguishable-isomeric-categories-via-overlapping-signatures
-- degraded-signal-quality-from-surface-contamination
+- isomeric-spectral-degeneracy
+- contaminated-surface-signal-obscuration
 depends_on: []
-combines_with:
-- PMC-5864935
+combines_with: []
 provenance:
+  memory_snapshot_sha: d3d988e205f1
   domain_engineer:
     role: eng-07
-    exec_on: eng-07
-    box: BoxB
-    port: '19007'
-    tok_s: 52.39
+    exec_on: eng-12
+    box: BoxD
+    port: '19012'
+    tok_s: 53.31
   clarity_editor:
     role: eng-08
     exec_on: eng-05
     box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-05
-    box: BoxB
-  intake_triage:
-    role: eng-11
     exec_on: eng-02
     box: BoxA
+  intake_triage:
+    role: eng-11
+    exec_on: eng-12
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-07
+    box: BoxB
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
+    exec_on: eng-17
     box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-
-- **One-Sentence Insight:** ATR FT-IR spectroscopy can reliably identify polymer composition of ingested marine plastic debris without costly spectral databases, provided analysts use a strict seven-bin decision tree on the 1377 cm⁻¹ methyl-band region to separate HDPE from LDPE and apply a float/sink density test for ambiguous cases [s:007][s:029].
-- **The Trick:** The relative intensity of a small absorption band at 1377 cm⁻¹ (CH₃ bending deformation) within the 1400–1330 cm⁻¹ spectral window acts as a branching-content proxy: absent or tiny means HDPE, dominant means LDPE, and intermediate bins trigger a supplementary float/sink density test in ethanol solutions [s:011][s:024][s:027].
-- **Counterfactual:** Without the seven-bin criterion and density fallback, 22.3% of PE samples would remain unresolvable even after ATR FT-IR, and thin bags consistently produce the most ambiguous spectra [s:034][s:025].
+- **One-Sentence Insight:** ATR FT-IR spectroscopy, combined with a seven-bin decision tree anchored on the 1377 cm⁻¹ methyl bending band and a float/sink density test, can reliably identify polymer composition of ingested marine plastic debris without a costly commercial spectral database [s:007][s:029].
+- **The Trick:** The relative intensity of a small absorption band at 1377 cm⁻¹—representing the more abundant methyl group in highly branched LDPE—serves as a diagnostic discriminator between HDPE and LDPE, with bins 1–2 assigned HDPE and bins 6–7 assigned LDPE [s:011][s:024].
+- **Counterfactual:** Without this binning protocol and density validation, 22.3% of PE samples from ingested debris would remain unresolvable between HDPE and LDPE, leaving a critical gap in understanding polymer-specific transport and fate in marine environments [s:034][s:040].
 
 ## 1. What Was the Problem?
-
-Marine plastic debris accumulates at concentrations up to 334,271 pieces/km² in the North Pacific central gyre, with 4.8 to 12.7 million metric tons entering the ocean annually [s:002]. Ingestion by marine species spans zooplankton to large vertebrates—2,880 plastic pieces were found in the GI tracts of 50 sea turtles caught by Hawaiian longline fisheries [s:003][s:013]. Identifying the polymer type of each fragment matters because polymer density controls water-column stratification, chemical bonds determine degradation rates, and different polymers carry different ecological risks [s:004]. Resin codes stamped on consumer goods are rarely legible on weathered marine fragments, so chemical testing is mandatory [s:004]. The core bottleneck: distinguishing structurally isomeric polyethylenes (HDPE vs. LDPE vs. LLDPE) from degraded, biofouled, ingested fragments using a technique accessible to labs without expensive spectral libraries [s:006][s:007].
+Plastic is one of the most persistent and abundant types of marine debris, with high concentrations of up to 334,271 pieces/km² estimated floating in the North Pacific central gyre [s:002]. Between 4.8 million and 12.7 million metric tons of plastic debris enter the marine environment each year, creating long-term environmental, economic, and waste management problems [s:002]. Ingestion of plastic debris has been documented in marine species from microscopic zooplankton to large vertebrates, including 2880 ingested plastic pieces found in the gastrointestinal tracts of olive ridley, green, and loggerhead sea turtles caught by the Hawaiian longline fishery between 2012 and 2015 [s:003][s:013]. Resin codes stamped on consumer goods are rarely present or legible in recovered marine debris, so identification of the polymer must be accomplished using chemical testing [s:004]. Knowing the polymer structure aids in determining transport and fate of debris pieces, such as the effect of material density on stratification within the water column [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-GC/MS methods are limited to volatile or ionizable compounds such as small oligomeric fragments or additives, missing the bulk polymer backbone entirely [s:005]. FT-IR spectroscopy overcomes this but struggles with HDPE vs. LDPE because both share identical major structural units, functional groups, and chemical bonds, producing many overlapping wavenumbers [s:006][s:023]. PCA on consumer-good spectra explained 78.3% of variance in two components but showed zero separation between HDPE and LDPE, confirming that multivariate methods alone cannot resolve the branching difference [s:023]. The only spectral discriminator—a small CH₃ bending band at 1377 cm⁻¹—is absent in HDPE but present in LDPE, yet its intensity varies continuously across samples, creating ambiguous intermediate cases [s:011][s:024]. No prior study had established a validated, step-by-step decision protocol for ingested marine debris, nor addressed how biological surface residue degrades spectral quality [s:007][s:030].
+Several analytical tools existed for identifying plastic debris composition, including thermogravimetric analysis coupled with GC/MS and pyrolysis-GC/MS [s:005]. However, these methods are limited to only volatile or ionizable compounds, such as small oligomeric fragments or additives within the bulk material [s:005]. Vibrational spectroscopy methods like Raman micro-spectroscopy and FT-IR spectroscopy can analyze entire samples with less preparation [s:005]. The critical bottleneck was differentiating structural isomeric polymers such as HDPE and LDPE, which share the same major structural unit, functional groups, and chemical bonds, and therefore have many identical wavenumbers in their spectra [s:006][s:023]. PCA of consumer goods spectra showed no separation between HDPE and LDPE, with the first two principal components explaining 78.3% of variance but revealing no novel bands that could distinguish them [s:023]. Additionally, no prior study had addressed how digestive processes affect FT-IR spectra of polymers in ingested debris [s:030].
 
 ## 3. What Solution Worked
-
-The team built an in-house spectral library from consumer goods labeled with resin codes #1–#7, validated against NIST Standard Reference Materials, and established a seven-bin decision tree keyed to the 1377 cm⁻¹ band intensity within the 1400–1330 cm⁻¹ region [s:009][s:010][s:011]. Bins 1–2 (band absent or tiny shoulder) → HDPE; bins 6–7 (band dominant or software-detected) → LDPE/LLDPE; bins 3–5 (intermediate) → unknown PE requiring a float/sink density test in ethanol solutions targeting 0.935 g/mL and 0.941 g/mL [s:024][s:029]. For sample preparation, cleaning with water and a cleanroom wiper produced the highest number of detectable peaks and 100% identification rate, while cutting rugose fragments exposed fresh surfaces for better crystal contact [s:031][s:032][s:033]. A minimum of four matching absorption bands was required for polymer acceptance [s:010]. PCA clustering of ambiguous spectra helped assign six previously unknown ingested pieces [s:035].
+The solution combined three elements: (1) an in-house spectral library built from consumer goods marked with resin codes, validated against NIST Standard Reference Materials [s:007][s:008]; (2) a seven-bin decision tree based on the 1377 cm⁻¹ band intensity relative to the 1368 cm⁻¹ band for distinguishing HDPE from LDPE [s:011][s:024]; and (3) a float/sink density test in ethanol solutions for samples falling in ambiguous bins 3–5 [s:027][s:029]. Samples were cleaned with water and a cleanroom wiper before analysis, which produced 100% identifiable spectra compared to only 58% ± 29% without cleaning [s:031]. Inter-laboratory confirmation using high-temperature size-exclusion chromatography (HT-SEC) verified that ATR FT-IR assignments were 100% accurate for unambiguous spectra [s:029][s:036].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. Collect ATR FT-IR spectra from 4000 cm⁻¹ to 450 cm⁻¹ at 4 cm⁻¹ resolution, compressing each sample against the diamond crystal with ≥80 N force [s:010].
-2. Clean the fragment surface with water and a cleanroom wiper (or cut rugose pieces) to remove biological residue—this raised identification rate from 58% to 100% [s:031][s:032].
-3. Match absorption bands against the in-house library; require ≥4 matching bands for polymer acceptance [s:010].
-4. For PE samples, magnify the 1400–1330 cm⁻¹ region and assign the spectrum to one of seven bins based on the 1377 cm⁻¹ band's relative intensity [s:011][s:024].
-5. Assign bins 1–2 as HDPE, bins 6–7 as LDPE/LLDPE; flag bins 3–5 as unknown PE [s:029].
-6. For unknown PE, perform a float/sink test in ethanol solutions at 0.935 g/mL and 0.941 g/mL—sinking at 0.935 g/mL is consistent with HDPE, while floating at 0.941 g/mL is consistent with LDPE [s:027][s:028].
-7. Cross-validate ambiguous PE assignments with HT-SEC IR detector branching measurements: HDPE has ≤10 CH₃/1000 total C, LDPE has higher methyl content [s:037].
-8. Use PCA ordination on absorbance data to cluster unknown spectra near known polymer groups, recovering additional identifications [s:035].
+1. Collect spectra from 4000 cm⁻¹ to 450 cm⁻¹ at 4 cm⁻¹ resolution using ATR FT-IR with diamond crystal compression at ≥80 N force [s:010].
+2. Identify polymer type by requiring a minimum of four matching absorption bands compared to the in-house library and literature values [s:010].
+3. For samples identified as PE, magnify the 1400 cm⁻¹ to 1330 cm⁻¹ spectral region and assign the sample to one of seven bins based on the 1377 cm⁻¹ band appearance [s:011][s:024].
+4. Assign bins 1 (absent) and 2 (tiny shoulder) to HDPE; bins 6 (largest) and 7 (detected by software) to LDPE or LLDPE [s:024][s:029].
+5. For ambiguous bins 3–5, perform a float/sink density test in ethanol solutions targeting 0.935 g/mL and 0.941 g/mL; samples sinking indicate HDPE, floating indicates LDPE [s:027][s:028].
+6. Clean ingested fragments with water and cleanroom wiper before analysis to maximize detectable peaks and spectral quality [s:030][s:032].
+7. Use PCA clustering to help assign polymer types to the small proportion of pieces presenting challenging spectra [s:035][s:041].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-The float/sink density test uses two ethanol solution densities—0.935 g/mL and 0.941 g/mL—to help resolve ambiguous PE spectra (bins 3–5). An object sinks in a solution if its density exceeds the solution density, and floats if its density is below the solution density. The paper reports that all bin-1 samples sank in 0.935 g/mL solution (consistent with HDPE), and 85% of bin-6 samples floated in 0.941 g/mL solution (consistent with LDPE) [s:028]. The toy below illustrates the two-solution classification logic using representative density values [d:toy_check].
+Consider a PE sample whose 1377 cm⁻¹ band intensity relative to the 1368 cm⁻¹ band determines its bin assignment. The key algebraic identity is the density-based classification rule: a sample is classified as HDPE if its density ρ < 0.935 g/mL (sinks) and as LDPE if ρ > 0.941 g/mL (floats), with an ambiguous zone in between [s:027][s:028]. The relative standard uncertainty in measuring solution density was 0.34% [s:027]. Below is a deterministic numpy check verifying the float/sink classification logic:
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Float/sink classification logic from the paper's protocol [s:027][s:028]
-# An object SINKS if rho_sample > rho_solution (denser than fluid)
-# An object FLOATS if rho_sample < rho_solution (less dense than fluid)
-#
-# Paper solution densities:
-rho_soln_1 = 0.935   # g/mL — first solution density [s:028]
-rho_soln_2 = 0.941   # g/mL — second solution density [s:028]
+# Density thresholds from the paper [s:027][s:028]
+rho_hdpe_threshold = 0.935  # g/mL
+rho_ldpe_threshold = 0.941  # g/mL
 
-# Representative densities for illustration [d:toy_check]
-rho_hdpe_example = 0.930  # below both solutions => floats in both
-rho_ldpe_example = 0.945  # above both solutions => sinks in both
+# Test densities for known standards
+sample_densities = np.array([0.925, 0.930, 0.935, 0.938, 0.941, 0.945, 0.950])
 
-# Classification function: does sample sink or float at each density?
-def classify(rho_sample, rho_soln):
-    """Returns True if sample sinks (rho_sample > rho_soln)."""
-    return rho_sample > rho_soln
+# Classification: sink (HDPE) if rho < threshold, float (LDPE) if rho > threshold
+# In ambiguous zone [0.935, 0.941], sample is "unknown PE"
+classification = np.where(
+    sample_densities < rho_hdpe_threshold, "HDPE",
+    np.where(sample_densities > rho_ldpe_threshold, "LDPE", "Unknown_PE")
+)
 
-# HDPE example: density below 0.935, floats in both solutions
-assert classify(rho_hdpe_example, rho_soln_1) == False, \
-    "HDPE example should float at 0.935"
-assert classify(rho_hdpe_example, rho_soln_2) == False, \
-    "HDPE example should float at 0.941"
-
-# LDPE example: density above 0.941, sinks in both solutions
-assert classify(rho_ldpe_example, rho_soln_1) == True, \
-    "LDPE example should sink at 0.935"
-assert classify(rho_ldpe_example, rho_soln_2) == True, \
-    "LDPE example should sink at 0.941"
-
-# Verify ordering constraint that makes the two-solution test work
-assert rho_soln_1 < rho_soln_2, "0.935 must be less than 0.941"
-
-# A sample between the two densities sinks at 0.935 but floats at 0.941
-rho_mid = 0.938
-assert classify(rho_mid, rho_soln_1) == True, "Mid sample sinks at 0.935"
-assert classify(rho_mid, rho_soln_2) == False, "Mid sample floats at 0.941"
+# Verify: 0.925 and 0.930 are HDPE; 0.945 and 0.950 are LDPE; 0.935, 0.938, 0.941 are Unknown
+assert classification[0] == "HDPE"
+assert classification[1] == "HDPE"
+assert classification[2] == "Unknown_PE"
+assert classification[3] == "Unknown_PE"
+assert classification[4] == "Unknown_PE"
+assert classification[5] == "LDPE"
+assert classification[6] == "LDPE"
 ```
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-
-The method was validated through three independent checks: (1) a blind test where 11 consumer goods with known resin codes were correctly identified by an analyst without prior knowledge [s:022]; (2) inter-laboratory HT-SEC confirmation showing 100% accuracy on 16 of 17 ingested samples with unambiguous ATR FT-IR spectra [s:036][s:040]; and (3) float/sink density testing confirming that 86% of bin-2 samples sank (HDPE) and 85% of bin-6 samples floated (LDPE) [s:028]. The method breaks down in specific ways: bins 3–5 produce ambiguous PE assignments (22.3% of PE samples) requiring density testing [s:034]; thin sheet bags consistently generate the most ambiguous spectra [s:025]; LLDPE cannot be distinguished from LDPE by ATR FT-IR alone [s:029]; and one sample misidentified as PETE by ATR FT-IR was actually polyurethane per XPS elemental analysis [s:039]. Rugose fragments yield fewer detectable peaks unless cut to expose smooth surfaces [s:033].
+The method was validated through multiple independent checks. A blind test of 11 consumer goods with stamped resin codes was correctly identified by an analyst without prior knowledge, though some PE samples could not be further categorized as HDPE or LDPE [s:022]. Inter-laboratory HT-SEC analysis of 17 ingested plastic samples confirmed 100% accuracy for ATR FT-IR assignments on unambiguous spectra, with 16 of 17 samples positively identified [s:029][s:036]. Of 828 ingested plastic pieces analyzed, only 30 (4%) produced spectra too poor to identify, and 77.7% of PE pieces were assigned using the binning criteria alone [s:034]. However, the method breaks down for thin sheet bags, which consistently produce ambiguous spectra [s:025]. ATR FT-IR cannot distinguish LDPE from LLDPE, as the proposed 890 cm⁻¹ vs. 910 cm⁻¹ band comparison could not be confirmed with the tested standards [s:026][s:029]. Samples in ambiguous bins 3–5 require the float/sink density test for resolution, and even then, only 40% of bin 4 and 46% of bin 5 samples floated in both test solutions, suggesting these polymers could be either HDPE or LDPE [s:028].
