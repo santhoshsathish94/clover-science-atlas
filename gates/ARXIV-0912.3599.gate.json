@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0912.3599",
+  "md_path": "streams/computer-science/solved/2011-robust-principal-component-analysis-arxiv-0912.3599.md",
+  "md_sha256": "b41b1246d2761f03d2146b190fff7ff0af9aaae67c8ac375d8f28c25c035a601",
+  "source_sha256": "574ae74466ad3823f18073b8576ffe9f2bc249d5e4d8adf33f8a43fd76f0366c",
+  "canonical_title": "Robust principal component analysis?",
+  "canonical_year": 2011,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:11:38.680094+00:00"
+}

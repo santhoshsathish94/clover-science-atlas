@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:45 UTC] `ARXIV-2303.09521` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 01:53 UTC] `ARXIV-2409.02159` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_lifting)
 - [2026-12-09 01:56 UTC] `PMC-3881361` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 01:57 UTC] `PMC-7121484` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive epidemiological analysis of the first 425 laboratory-confirmed NCIP cases in Wuhan. It reports demographic charac
@@ -19,3 +18,4 @@
 - [2026-12-09 02:09 UTC] `ARXIV-0911.1393` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:10 UTC] `W2952020389` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey/tutorial ("This survey attempts to provide an overview of methods for integrating data-driven concepts into
 - [2026-12-09 02:10 UTC] `W2139416652` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
+- [2026-12-09 02:11 UTC] `ARXIV-1102.2950` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
