@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4223893333",
+  "md_path": "streams/earth-climate/solved/2022-the-global-2000-2020-land-cover-and-land-use-change-dataset-derived-w4223893333.md",
+  "md_sha256": "357d53dd58669fa259da70e535297ef694608bb05604bc0bd796d582d3bfe821",
+  "source_sha256": "c1becd402d8d1cfb6abd32824564ba90c1dd301fc49f0ef821fb0ffbc1029ff4",
+  "canonical_title": "The Global 2000-2020 Land Cover and Land Use Change Dataset Derived From the Landsat Archive: First Results",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:14:21.236695+00:00"
+}
