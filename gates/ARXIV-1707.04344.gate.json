@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1707.04344",
+  "md_path": "streams/physics/solved/2017-probing-many-body-dynamics-on-a-51-atom-quantum-simulator-arxiv-1707.04344.md",
+  "md_sha256": "d90ee054794423d845cb3e2550673436982625425b626688396714538a39d2ee",
+  "source_sha256": "1b970f2bf8bb9d14cc83489536705dfa23b81c4142af26f02061cb024c072031",
+  "canonical_title": "Probing many-body dynamics on a 51-atom quantum simulator",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:09:53.114263+00:00"
+}
