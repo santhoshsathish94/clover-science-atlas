@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1911.05326",
+  "md_path": "streams/engineering/solved/2020-wireless-communications-with-reconfigurable-intelligent-surface-path-arxiv-1911.05326.md",
+  "md_sha256": "0eaf4a60bf14497861369ec4f92af1761c5c4edcb63efce530f943baa2902c7a",
+  "source_sha256": "51253304904d306ed59d61b398026cbb148c9e36397b1461a50fef265e3dd152",
+  "canonical_title": "Wireless Communications With Reconfigurable Intelligent Surface: Path Loss Modeling and Experimental Measurement",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:38:43.150595+00:00"
+}
