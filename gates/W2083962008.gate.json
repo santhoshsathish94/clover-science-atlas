@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2083962008",
+  "md_path": "streams/engineering/solved/2005-on-the-capacity-of-mimo-broadcast-channels-with-partial-side-informa-w2083962008.md",
+  "md_sha256": "9710be3e8942cc9fcdad06f282ac8d76aa83dd3855473f11956436401c244e79",
+  "source_sha256": "066d9effeb40aa09e76a5fd44141453ef0a10858753f219fecdc8136850ecba8",
+  "canonical_title": "On the capacity of MIMO broadcast channels with partial side information",
+  "canonical_year": 2005,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:22:23.771657+00:00"
+}
