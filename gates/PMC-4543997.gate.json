@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4543997",
   "md_path": "streams/engineering/solved/2015-tuning-the-optical-properties-of-cesium-lead-halide-perovskite-nanoc-pmc-4543997.md",
-  "md_sha256": "42ae1b1e7e747af075265510789a5d1ff71b4e238e17ac2b88ad14962efc0351",
+  "md_sha256": "86e3e7144fd63f81783e5e05c0dc078afdadac39c1873de9c03a5f093db8ffa0",
   "source_sha256": "f44b410d58604bb027a917381be1d4a36cddedd2d0de99217483ead7658b7ce9",
   "canonical_title": "Tuning the Optical Properties of Cesium Lead Halide Perovskite Nanocrystals by Anion Exchange Reactions",
   "canonical_year": 2015,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:39:49.756094+00:00"
+  "verified_at": "2026-12-09T07:15:35.529058+00:00"
 }
