@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1507.03133",
+  "md_path": "streams/mathematics/solved/2016-best-subset-selection-via-a-modern-optimization-lens-arxiv-1507.03133.md",
+  "md_sha256": "0a43783bf2dd40d62d54aae848c591d81be5809d2d029f1ad53af6afcd9ab386",
+  "source_sha256": "ca2c044cffdcff99375812b681cea5f17b4a75184a7d8ae6a4d06c419c63a61d",
+  "canonical_title": "Best subset selection via a modern optimization lens",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:25:25.099786+00:00"
+}
