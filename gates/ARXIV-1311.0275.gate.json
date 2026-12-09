@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1311.0275",
+  "md_path": "streams/physics/solved/2014-quantifying-coherence-arxiv-1311.0275.md",
+  "md_sha256": "6b736d2b593ebf8a0622b302be04784933e9ab44f0407d3304fe868938820027",
+  "source_sha256": "418517903ceaaca49ee0ee80992d1d29c2fce8beb0ceea604b9489ae72047490",
+  "canonical_title": "Quantifying Coherence",
+  "canonical_year": 2014,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:02:38.997643+00:00"
+}
