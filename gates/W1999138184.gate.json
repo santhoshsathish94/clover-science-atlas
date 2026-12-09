@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1999138184",
+  "md_path": "streams/ai-solved-science/solved/1990-learning-logical-definitions-from-relations-w1999138184.md",
+  "md_sha256": "5d11f0c5392960f30e1318de084bc97c43344263849a685135f8ed33d418a091",
+  "source_sha256": "d228cb122ed12b00b6ac3f481e4cd71ebbf35b8cea0ec0cad23c9f697ff18129",
+  "canonical_title": "Learning Logical Definitions from Relations",
+  "canonical_year": 1990,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:04:26.196508+00:00"
+}
