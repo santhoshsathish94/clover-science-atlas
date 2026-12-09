@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8202033",
+  "md_path": "streams/chemistry/solved/2021-crystalexplorer-a-program-for-hirshfeld-surface-analysis-visualizati-pmc-8202033.md",
+  "md_sha256": "7978e308b47abd4c33246defc9f9704937d1ec9c4517fd1653062c8e5266218f",
+  "source_sha256": "f568b8d2ee390c12b775ec3c3efdbf467e866f93d02503ba11270843c21b4b83",
+  "canonical_title": "CrystalExplorer: a program for Hirshfeld surface analysis, visualization and quantitative analysis of molecular crystals",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:13:19.336194+00:00"
+}
