@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:56 UTC] `W2004529964` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper proposes a standardized vocabulary (boulder, cobble, pebble, sand, clay) for clastic sediment grain sizes. Spans s:002 and s:007 m
 - [2026-12-08 22:58 UTC] `ARXIV-1607.06252` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:00 UTC] `ARXIV-2610.29630` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 23:09 UTC] `ARXIV-2209.00309` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
@@ -19,3 +18,4 @@
 - [2026-12-08 23:41 UTC] `ARXIV-0906.0429` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("In this paper, we review the electrification processes of a thunderstorm, lightning processes and their a
 - [2026-12-08 23:46 UTC] `ARXIV-2202.03182` (`rejected_triage`): eng-11 rejected (METHOD): The paper is a mission concept / instrument proposal (C3IEL) still at the end of Phase A. It describes a planned constellation of nanosatell
 - [2026-12-08 23:55 UTC] `ARXIV-2105.06389` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive cohort analysis of near-surface air temperature records for Poland (1781–2016) and Tbilisi (1881–2016). It applie
+- [2026-12-08 23:59 UTC] `ARXIV-1812.04258` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 63, in <module>\nAssertionError: No sign change found. c_ga range: [0.2507, 0.2507]'] — avoid ungrounded glosses/untagged lines!

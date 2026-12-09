@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2202.08802",
+  "md_path": "streams/physics/solved/2022-efficiency-of-photonic-state-tomography-affected-by-fiber-attenuatio-arxiv-2202.08802.md",
+  "md_sha256": "5a1d1847155cccf5e1e88a4e27d480eaa3c91d33baa92b0ea7d1b2ada71ea99c",
+  "source_sha256": "57a8dc908fb74dddd133dbf80033a6a96b27a708ce3a92c3f906d8fe32326703",
+  "canonical_title": "Efficiency of photonic state tomography affected by fiber attenuation",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:00:14.257356+00:00"
+}

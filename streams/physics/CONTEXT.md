@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:01 UTC] `ARXIV-2206.15456` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 23:02 UTC] `W2073832139` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 27, in <module>\nAssertionError: Excess -0.4626 is not positive; sign contradicts [s:003]'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:04 UTC] `ARXIV-2201.09517` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=spectral_or_eigen_relaxation)
 - [2026-12-08 23:09 UTC] `ARXIV-2303.12933` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-08 23:44 UTC] `ARXIV-2305.12215` (`rejected_triage`): eng-11 rejected (SURVEY): These spans are a transcript of lecture notes (s:001) providing an introductory overview of Loop Quantum Gravity. The content covers motivat
 - [2026-12-08 23:51 UTC] `ARXIV-2205.03309` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 23:55 UTC] `ARXIV-2203.03505` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
+- [2026-12-09 00:00 UTC] `ARXIV-2202.08802` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
