@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1108.2493",
+  "md_path": "streams/physics/solved/2011-unidirectional-invisibility-induced-by-p-t-symmetric-periodic-struct-arxiv-1108.2493.md",
+  "md_sha256": "69a1a908329930305868d69d62141d3b15e036cdd6417df198e783b01c811cef",
+  "source_sha256": "f574440ba1f9f30f6e07b533506d82b90357cf609e34dd6fcfc803b845f04fa8",
+  "canonical_title": "Unidirectional Invisibility Induced by P T -Symmetric Periodic Structures",
+  "canonical_year": 2011,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:18:16.524222+00:00"
+}
