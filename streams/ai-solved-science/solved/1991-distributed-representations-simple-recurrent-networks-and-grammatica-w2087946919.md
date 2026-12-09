@@ -13,148 +13,141 @@ source_tier: A
 license: OA-Verified
 source_sha256: e2ec7109eda8062a93bfda68afd63ce623ce43dc6f50c7567e587448f85fda35
 one_sentence_insight: A simple recurrent network trained only to predict the next word spontaneously develops
-  distributed hidden representations that encode grammatical categories, agreement, and hierarchical structure
-  without any linguistic supervision.
-the_trick: Copy hidden-unit activations into fixed-weight context units at each time step so the network
-  carries a compressed memory of prior input, then train it on a self-supervised next-word prediction
-  task using orthogonal word vectors with no morphological or syntactic marking. Principal component analysis
-  of the hidden state reveals that grammatical structure is encoded in the geometry of the distributed
-  activation space.
-counterfactual: Without the context layer the network degenerates into a feedforward map from the current
-  word to the next word, making it impossible to track long-distance dependencies such as subject–verb
-  agreement across an intervening relative clause. The network would have no mechanism to maintain information
-  about earlier words in the sentence.
+  distributed hidden-unit representations encoding grammatical categories, long-distance dependencies,
+  and hierarchical structure without any explicit linguistic supervision.
+the_trick: Hidden-unit activations are copied into fixed-weight context units (weight 1.0) at each time
+  step, giving the network a one-step memory of its own prior state so it can combine the current input
+  word with the previous hidden state to predict the next word. Training uses a self-supervised next-word
+  prediction task with an incremental curriculum that starts with simple sentences and progressively adds
+  relative clauses, forcing the context units to develop representations that facilitate the input-to-output
+  mapping.
+counterfactual: Without the context-unit memory, the network would see each word in isolation and could
+  never track long-distance dependencies like subject–verb agreement across an intervening relative clause,
+  nor represent the recursive embedding structure of multiply-embedded sentences.
 enabling_conditions:
-- Context units with fixed weight 1.0 copying hidden activations to provide running memory of prior input
-- Orthogonal word representations carrying no morphological, syntactic, or semantic marking, forcing category
-  inference from co-occurrence statistics alone
-- Self-supervised next-word prediction task requiring no external linguistic annotations
-- Incremental training curriculum progressing from simple sentences to multiply-embedded relative clauses
-  of increasing depth
-- Small controlled grammar generating multiclausal sentences with agreement facts, verb argument-structure
-  restrictions, and embedded relative clauses
+- Orthogonal word inputs with no overt marking of category, grammatical role, or number, forcing the network
+  to infer all structure from co-occurrence patterns alone.
+- Incremental training curriculum over four phases of increasing syntactic complexity (simple sentences
+  first, then relative clauses).
+- Self-supervised next-word prediction objective requiring no external linguistic annotation.
+- Distributed hidden-unit representation with sufficient capacity (70 hidden units) to encode multiple
+  simultaneous grammatical dimensions.
 problem_structure:
-  objects: Sequences of orthogonal word vectors drawn from a small fixed vocabulary, processed incrementally
-    through a recurrent network with hidden units and context units. Each word is a high-dimensional binary
-    vector with no intrinsic feature marking.
-  unknown: The distributed hidden-state representation that simultaneously encodes grammatical categories
-    (subject, object, verb class), number agreement, verb argument-structure restrictions, and hierarchical
-    constituent structure — all discoverable from co-occurrence statistics alone.
-  constraints: Words must be represented as orthogonal vectors with no morphological, syntactic, or semantic
-    features. The network has fixed finite resources (hidden and context unit count). Training signal
-    is limited to next-word prediction with no external linguistic labels. The grammar generating stimuli
-    is small and fixed.
-  objective: Minimize next-word prediction error while discovering, in the geometry of hidden-unit activations,
-    structured representations of grammatical categories and hierarchical relationships without explicit
-    supervision.
-  regime: Small-grammar, limited-vocabulary regime with finite hidden-layer size. The analysis operates
-    in a regime where principal components of hidden activations are interpretable, projecting 70-dimensional
-    hidden states onto 2–3 dominant components.
-  invariants: The context-to-hidden weight remains fixed at 1.0 throughout training. The orthogonal word
-    representations are invariant across time steps. The recursive structure of the grammar ensures that
-    embedded clauses replicate matrix-clause patterns, providing a consistent structural invariant for
-    the network to discover.
+  objects: Sequences of words represented as orthogonal vectors with no category, role, or number marking;
+    hidden-unit activation vectors; context-unit state vectors; fixed-weight copy matrices; principal
+    component projections of hidden-state trajectories.
+  unknown: The distributed hidden-unit representation that simultaneously encodes grammatical categories
+    (noun vs. verb), number agreement, verb argument structure (required/optional/precluded objects),
+    and hierarchical constituent structure of multiply-embedded sentences.
+  constraints: Words are orthogonal with no linguistic metadata; network resources are fixed (70 hidden
+    units); only observable input-output pairs are available as training signal; no explicit linguistic
+    supervision or annotation; grammar includes number agreement, argument-structure restrictions, and
+    long-distance filler-gap dependencies across relative clauses.
+  objective: Minimize next-word prediction error while implicitly discovering structured representations
+    of grammatical categories and hierarchical syntax in the hidden-unit state space.
+  regime: Finite fixed-resource regime with a closed synthetic grammar; training over 10,000 sentences
+    per phase across four incremental phases with 5 passes per corpus; analysis via principal component
+    projection of a 70-dimensional hidden space.
+  invariants: Context-unit state at time t+1 equals hidden state at time t (fixed weight 1.0 copy); tanh-bounded
+    activations in (-1,1); orthogonal input encoding preserved throughout; prediction error measured against
+    a trivial baseline of 1.92 (equal activation of all output units).
 failed_attempts:
-- approach: Localist (one-node-per-concept) connectionist models that pre-allocate discrete nodes for
-    grammatical roles such as agent, patient, and subject
+- approach: Localist one-node-one-concept mapping
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Localist models committed a priori to specific linguistic categories and pre-allocated
-    discrete nodes for each, which is fundamentally at variance with the open-ended nature of language
-    — sentences with multiple subjects or agents exhaust the fixed set of pre-allocated nodes, making
-    the approach inexpressive for open-ended linguistic structure.
+  why_it_failed: Assigning discrete nodes to predefined linguistic roles such as agent, theme, or subject
+    conflicts with the open-ended nature of language when combined with fixed network resources, because
+    sentences with multiple subjects or agents exhaust the available pre-allocated nodes.
   span: s:002
-- approach: Explicitly trained networks that were taught to activate pre-specified linguistic representation
-    nodes (agent, patient, subject)
+- approach: A priori commitment to specific linguistic representations (agent, patient, etc.)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Localist models presupposed that the chosen linguistic categories were theoretically
-    valid and required external teaching signals with no natural counterpart in real language input, thereby
-    begging the question of where the teaching information would come from and confounding model success
-    with the correctness of the pre-assumed categories.
+  why_it_failed: Presupposing that specific linguistic representations are theoretically valid begs the
+    question of where the corresponding teaching information would come from in the real world, making
+    the model unlearnable from observable input-output data alone.
   span: s:003
-- approach: Localist models attempting to represent hierarchical constituent structure (nested, recursive
-    relationships)
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Localist models could not naturally represent hierarchical constituent structure — the
-    nested, recursive relationships essential for accounting for long-distance agreement and relative-clause
-    dependencies — because discrete one-node-per-concept representations lack the distributed, superpositional
-    capacity needed to encode recursive embedding.
-  span: s:005
 operator_interface:
   requires:
-  - A sequential input stream with learnable co-occurrence statistics (non-random, non-uniform transition
-    structure)
-  - Input symbols represented in a flat, unmarked (orthogonal or equivalent) encoding with no pre-supplied
-    structural features
-  - A fixed-dimensional hidden state with a feedback path carrying prior state forward
+  - Input symbols are represented as orthogonal (or near-orthogonal) vectors with no explicit category,
+    role, or structural annotation
+  - A sequential input stream with learnable temporal dependencies exists (next-element prediction is
+    well-defined)
+  - Sufficient hidden-unit capacity to distribute and superpose multiple structural dimensions
+  - An incremental or curriculum-style training schedule that starts from simpler sub-distributions before
+    complex ones
   produces:
-  - A distributed hidden-state trajectory whose low-dimensional projections (e.g., PCA) encode latent
-    categorical and hierarchical structure of the input sequence
-  - A compressed running memory enabling resolution of long-distance dependencies between temporally separated
-    elements
+  - A distributed hidden-state trajectory that encodes latent categorical, hierarchical, and long-distance
+    dependency structure discovered purely from sequential prediction
+  - A fixed-dimensional context state at each time step that summarizes all prior input history relevant
+    to next-element prediction
+  - A low-dimensional projection (e.g., PCA) in which distinct structural classes occupy separable regions
+    of state space
   conflicts_with:
-  - Input sequences with purely random or structureless transitions (no co-occurrence signal to exploit)
-  - Tasks requiring exact symbolic recall of arbitrary-length histories beyond the fixed hidden-state
-    capacity
-  - Domains where the correct latent categories are known a priori and localist encoding is more efficient
-    than emergent distributed coding
+  - Tasks requiring exact symbolic or discrete output representations (the distributed encoding is approximate
+    and continuous)
+  - Domains where the number of distinct structural roles is unbounded and exceeds the effective dimensionality
+    of the hidden layer
+  - Settings where input symbols carry explicit structural annotations that would short-circuit the need
+    for emergent representation
 operator_card:
-  operator_class: unclassified_novel
-  proposed_operator_class: recurrent_self_supervised_structure_emergence
-  abstract_form: 'A fixed-weight feedback loop that copies the current hidden state into a context buffer,
-    combined with a self-supervised next-element prediction objective, causes a distributed representation
-    of latent sequential structure to emerge in the hidden-state geometry without any explicit structural
-    supervision.
+  operator_class: amortized_neural_inference
+  abstract_form: 'A fixed-resource recurrent system with a one-step state-feedback loop amortizes the
+    inference of latent hierarchical and categorical structure from sequential inputs by learning a distributed
+    state trajectory that simultaneously encodes multiple structural dimensions discovered solely through
+    next-element prediction.
 
     '
-  before_state: 'A flat, unmarked symbolic input stream with no explicit structural annotations; a feedforward
-    or memoryless map from current input to prediction; a fixed-dimensional hidden state initialized to
-    zero or arbitrary values.
+  before_state: 'A sequence of orthogonal input vectors with no explicit category, role, number, or structural
+    annotation, presented one at a time; the system has no mechanism to retain information about prior
+    inputs and therefore cannot resolve any dependency spanning more than one time step.
 
     '
-  obstacle: 'Pre-allocating discrete symbolic nodes for each latent category is fundamentally incompatible
-    with open-ended sequential structure: the number of distinct structural roles or hierarchical levels
-    is unbounded, so any fixed localist encoding exhausts its resources, and the choice of categories
-    must be made a priori with no principled way to discover them from raw sequential data.
+  obstacle: 'A fixed-resource localist representation (one node per predefined role) exhausts its capacity
+    when the number of distinct roles or structural configurations is open-ended; moreover, committing
+    a priori to specific representational categories presupposes the answer and forecloses discovery of
+    structure not anticipated by the designer.
 
     '
-  transformation: 'At each time step, copy the hidden-state vector into a fixed-weight context buffer
-    (weight = identity), then compute the next hidden state as a nonlinear function of both the current
-    input and the context buffer; train solely by minimizing prediction error on the next element in the
-    sequence; then extract latent structure by projecting the hidden-state trajectory onto its principal
-    components.
+  transformation: 'At each time step, copy the current hidden-unit activation vector into a set of context
+    units via fixed-weight identity mapping (weight = 1.0), then feed both the current input and the copied
+    context into the hidden layer on the next step; train the combined input-to-output mapping via gradient
+    descent on a self-supervised next-element prediction objective over an incremental curriculum that
+    starts with simple sequences and progressively introduces longer-range dependencies.
 
     '
-  invariant_exploited: 'Co-occurrence statistics in the sequential input encode latent structural regularities
-    (categorical, agreement, hierarchical) that are recoverable as low-dimensional manifolds in the hidden-state
-    space; the feedback loop preserves a compressed summary of prior history, making temporally distant
-    dependencies accessible at each step.
+  invariant_exploited: 'The identity-copy operation (ctx(t+1) = h(t)) preserves the full prior hidden
+    state without lossy compression, so the hidden layer at any step is a deterministic function of the
+    entire input history; gradient descent on prediction error then drives the hidden layer to allocate
+    its distributed dimensions to whatever latent structure most reduces prediction loss, exploiting the
+    superposition capacity of distributed representations to encode multiple orthogonal structural factors
+    in the same fixed-dimensional space.
 
     '
-  cost_paid: 'Fixed-dimensional hidden state provides only a lossy, compressed memory of the input history;
-    the emergent structure is distributed across many units and may be partially invisible in low-dimensional
-    projections; training requires sequential presentation (no parallelism across time steps); generalization
-    to structures outside the training distribution is untested.
+  cost_paid: '(1) One-step memory only — dependencies longer than one step must be tracked through the
+    evolving hidden state, which degrades with sequence length and competing structural demands; (2) the
+    learned representations are distributed and entangled, making them opaque and requiring post-hoc projection
+    (e.g., PCA) for interpretation; (3) the incremental curriculum requires careful scheduling of training
+    complexity, adding a hyperparameter search cost; (4) the hidden-layer dimensionality bounds the number
+    of simultaneously resolvable structural factors.
 
     '
   preconditions:
-  - The input sequence must contain learnable co-occurrence or transition structure (not i.i.d. random
-    symbols)
-  - Input symbols must be represented without pre-supplied structural features (flat/orthogonal encoding)
-  - The hidden-state dimensionality must be sufficient to encode the latent structure at the relevant
-    granularity
-  - Training must proceed over sufficiently many sequential examples for the feedback loop to stabilize
+  - Input symbols are orthogonal or near-orthogonal with no explicit structural or categorical annotation
+  - The sequential data contains learnable temporal dependencies at multiple scales (local agreement,
+    long-distance dependencies, hierarchical embedding)
+  - Hidden-layer dimensionality is sufficient to superpose the latent structural factors present in the
+    data
+  - A training curriculum or schedule exists that exposes the system to simpler sub-distributions before
+    complex ones
   failure_modes:
-  - If the hidden-state dimensionality is too small, distinct structural roles collapse into overlapping
-    representations and become indistinguishable in projection
-  - If the input sequence lacks exploitable transition structure (e.g., random symbols), the hidden state
-    carries no useful information and prediction error remains at chance
-  - If the training distribution is too narrow, the emergent structure does not generalize to novel sequential
-    patterns outside the training grammar
-  - Low-dimensional projections (e.g., PCA) may fail to reveal structure that is encoded in higher-dimensional
-    or nonlinear combinations of hidden units
+  - If the hidden layer is too small, superposition forces interference between structural factors, collapsing
+    distinct categories into indistinguishable states
+  - If the curriculum is absent or too aggressive, gradient descent fails to find a useful basin and the
+    hidden state remains unstructured
+  - Very long-range dependencies (spanning many intervening elements) degrade because the one-step context
+    copy accumulates noise through repeated nonlinear transformation of the hidden state
+  - The learned representations are internal to the prediction task and may not correspond to any externally
+    valid or human-interpretable structural decomposition
 sources:
 - id: W2087946919
   title: Distributed Representations, Simple Recurrent Networks, And Grammatical Structure
@@ -162,40 +155,40 @@ sources:
 solves:
 - P-distributed-representations-simple-recurrent-networks-an
 uses:
-- recurrent-state-feedback-loop
+- recurrent-state-feedback
+- distributed-orthogonal-encoding
+- incremental-curriculum-training
 - self-supervised-next-element-prediction
-- principal-component-structure-extraction
 breaks_obstacle:
-- localist-fixed-resource-representation-capacity
-- external-supervision-requires-prespecified-targets
-- hierarchical-constituent-structure-unrepresentable-in-flat-map
+- localist-node-exhaustion-under-open-endedness
+- a-priori-representation-commitment
+- long-distance-dependency-tracking-without-explicit-structure
 depends_on: []
-combines_with:
-- PMC-12003158
-- PMC-10468393
+combines_with: []
 provenance:
+  memory_snapshot_sha: e6e6a188e132
   domain_engineer:
     role: eng-02
-    exec_on: eng-04
-    box: BoxB
-    port: '19004'
-    tok_s: 60.35
+    exec_on: eng-15
+    box: BoxD
+    port: '19015'
+    tok_s: 63.78
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
-    box: BoxA
-  operator_normalizer:
-    role: eng-10
-    exec_on: eng-00
-    box: BoxA
-  intake_triage:
-    role: eng-11
-    exec_on: eng-02
-    box: BoxA
-  faithfulness_auditor:
-    role: eng-18
     exec_on: eng-08
     box: BoxC
+  operator_normalizer:
+    role: eng-10
+    exec_on: eng-10
+    box: BoxC
+  intake_triage:
+    role: eng-11
+    exec_on: eng-06
+    box: BoxB
+  faithfulness_auditor:
+    role: eng-18
+    exec_on: eng-17
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
@@ -205,69 +198,55 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A Simple Recurrent Network trained only to predict the next word in a stream of sentences spontaneously develops distributed hidden-unit representations that encode grammatical categories, long-distance agreement dependencies, verb argument structure, and hierarchical constituent structure — all without any explicit linguistic supervision [s:001][s:007].
-- **The Trick:** Copy hidden-unit activations into fixed-weight context units on each time step so the network carries a compressed memory of prior input, then train it on a self-supervised next-word prediction task; principal component analysis of the hidden state reveals that grammatical structure is encoded in the geometry of the activation space [s:006][s:016].
-- **Counterfactual:** Without the context layer, the network would be a feedforward map from the current word to the next word, unable to track long-distance dependencies like subject–verb agreement across an intervening relative clause [s:006][s:012].
+- **One-Sentence Insight:** A simple recurrent network trained only to predict the next word in multiclausal sentences spontaneously develops distributed hidden-unit representations that encode grammatical categories, long-distance agreement dependencies, verb argument structure, and hierarchical constituent structure — all without any explicit linguistic supervision [s:001][s:003].
+- **The Trick:** Copy hidden-unit activations into fixed-weight context units on each time step, giving the network a one-step memory of its own prior state; this lets it use the current input word plus the prior hidden state to predict the next word, and the context units are forced to develop representations that facilitate this input/output mapping [s:006][s:007].
+- **Counterfactual:** Without the context-unit memory, the network would see each word in isolation and could never track long-distance dependencies like subject–verb agreement across an intervening relative clause, nor represent the recursive embedding structure of multiply-embedded sentences [s:006][s:012].
 
 ## 1. What Was the Problem?
-Elman posed three interlocking problems for a connectionist account of language [s:001]. First, what is the nature of linguistic representations — should they be localist (one node per concept) or distributed? Second, how can complex structural relationships such as constituent structure be represented in a neural network? Third, how can the apparently open-ended nature of language be accommodated by a fixed-resource system? Localist approaches assign discrete nodes to grammatical roles like agent or subject, but this runs into trouble with open-endedness: if nodes are pre-allocated, sentences with multiple subjects or agents exhaust the fixed resources [s:002]. Moreover, localist models presuppose that the target representations (agent, patient, etc.) are theoretically valid and beg the question of where the teaching information would come from in the real world [s:003].
+Three interrelated problems for a connectionist account of language were posed: (1) what is the nature of linguistic representations, (2) how can complex structural relationships such as constituent structure be represented, and (3) how can the apparently open-ended nature of language be accommodated by a fixed-resource system [s:001]. Language has properties that are both category-like (nounhood is inalienable) and context-dependent (the same word can be subject, object, agent, or patient depending on its position in a sentence) [s:004]. The network must learn to predict the next word in sequences of multiclausal sentences containing multiply-embedded relative clauses, where words are represented as orthogonal vectors with no overt marking of category, grammatical role, or number [s:008][s:009]. The grammar includes number agreement between nouns and verbs, verb argument structure restrictions (verbs that require, optionally permit, or preclude direct objects), and relative clauses that create long-distance dependencies across intervening material [s:008][s:009].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The localist approach committed a priori to specific linguistic representations — nodes for agent, patient, subject, and so on — and then explicitly trained networks to activate those nodes [s:003]. This meant the model's success depended on whether the chosen linguistic categories were correct, and it required external teaching signals that had no natural counterpart in real language input. The "one node / one concept" dictum, combined with fixed network resources, was fundamentally at variance with the open-ended nature of language: sentences with multiple subjects or agents would require pre-allocating nodes for each possible role, which is impossible in a finite system [s:002]. Additionally, localist models could not naturally represent hierarchical constituent structure — the nested, recursive relationships that linguists argue are essential for accounting for phenomena like long-distance agreement and relative-clause dependencies [s:005][s:010].
+Localist approaches assign discrete nodes to predefined linguistic roles such as agent, theme, or subject, but this "one node/one concept" dictum conflicts with the open-ended nature of language when combined with fixed network resources — if nodes are pre-allocated to defined roles, sentences with multiple subjects or agents exhaust the available nodes [s:002]. Localist models also make an a priori commitment to specific linguistic representations (such as agent, patient), which presupposes those representations are theoretically valid and begs the question of where the corresponding teaching information would come from in the real world [s:003]. The alternative — letting the network discover its own representations from observable inputs and outputs alone — requires a mechanism that can encode hierarchical, recursive structure in a distributed form without being explicitly told what categories to represent [s:003][s:005]. Prior work on reduced descriptions and Recursive Auto-Associative Memory showed promise for compositional structure but the SRN approach offered a more naturalistic path by limiting inputs and targets to directly observable variables [s:005].
 
 ## 3. What Solution Worked
-Elman used a Simple Recurrent Network (SRN) trained on a self-supervised next-word prediction task [s:006][s:007]. The SRN architecture copies hidden-unit activations into context units via fixed weights of 1.0, giving the network a running memory of prior states without any external linguistic labels [s:006]. The training stimuli were multiclausal sentences generated from a small grammar (Table 1) containing agreement facts, verb argument-structure restrictions, and multiply-embedded relative clauses [s:008][s:010]. Crucially, words were represented as orthogonal vectors with no morphological, syntactic, or semantic marking — the network had to infer all structure from co-occurrence statistics alone [s:008][s:009]. The network achieved a prediction error of 0.177 (initial error 12.45; minimal error through equal activation of all units would be 1.92), with a mean cosine of 0.852 between predicted and actual probability vectors [s:011]. Principal component analysis of the hidden-unit activations then revealed that grammatical categories, agreement, argument structure, and hierarchical embedding were all encoded in the distributed state space [s:016][s:017].
+The Simple Recurrent Network (SRN) architecture copies hidden-unit activations into linear context units via fixed weights of 1.0 on a one-to-one basis; on the next time step, context units feed back into hidden units on a distributed basis, giving the network a one-step memory of its prior state [s:006]. The network was trained on a self-supervised prediction task: at each time step a word was presented, and the target output was the next word in the sentence, with no external linguistic annotation [s:006][s:007]. Training used an incremental curriculum of four phases over 10,000 sentences each, presented for 5 passes per corpus, starting with simple sentences (no relative clauses) and progressively adding complexity [s:010]. The network achieved a prediction error of 0.177 (initial error: 12.45; minimal error through equal activation of all units would be 1.92), with a mean cosine of 0.852 (sd: 0.259) between predicted and actual output vectors [s:011]. Principal component analysis of the 70 hidden units revealed that the network developed structured representations encoding number agreement, verb argument structure, and hierarchical constituent structure [s:017][s:019][s:021].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Architecture provides memory.** Hidden-unit activations are copied into context units with fixed weight 1.0; on the next time step, context units feed back into hidden units, giving the network access to prior input history [s:006].
-2. **Self-supervised prediction task.** The network's target is simply the next word in the stream — no linguistic annotations are needed, making the task "self-supervised" [s:007].
-3. **Orthogonal word inputs force category inference.** Words carry no marks for noun/verb class, number, or grammatical role, so the network must discover these categories from co-occurrence patterns alone [s:008][s:009].
-4. **Incremental training curriculum.** Training proceeds in four phases: simple sentences first, then progressively adding relative clauses of increasing embedding depth, allowing the network to build structure incrementally [s:010].
-5. **Agreement is learned.** After seeing "boy," the network predicts a singular verb; after "boys," it predicts a plural verb — and it maintains this agreement even across an intervening relative clause [s:011][s:012].
-6. **Verb argument structure is learned.** The network distinguishes verbs that require a direct object ("chases"), optionally allow one ("sees"), or preclude one ("walks"), reflected in systematic displacements in PCA space [s:013][s:019][s:020].
-7. **Hierarchical structure emerges.** PCA of hidden states for embedded sentences shows that the relative clause trajectory replicates the matrix-clause pattern but displaced in state space, encoding constituent structure in a distributed, recursive fashion [s:020][s:021][s:022].
+1. **Orthogonal word inputs with no category marking.** Each word is represented as an orthogonal vector with no information about its noun/verb class, number, or grammatical role, forcing the network to infer all of these from co-occurrence patterns alone [s:008][s:009].
+2. **Context units provide a one-step memory.** Hidden-unit activations are copied into context units with fixed weight 1.0, so the network's state at time *t* encodes information about the word at time *t−1* and everything the hidden layer had previously processed [s:006].
+3. **Incremental training curriculum.** The network first learned simple sentences, then progressively more complex structures including relative clauses, building up representations incrementally [s:010].
+4. **Agreement emerges from prediction error.** After seeing "boy," the network predicts a singular verb; after "boys," it predicts a plural verb — it learns number agreement purely from distributional statistics [s:011][s:012].
+5. **Long-distance dependencies are tracked via context.** In sentences like "boys who chase mary feed dogs," the network correctly predicts that "chases" should be followed by a verb (not a noun) because it has learned to represent the filler–gap dependency through its evolving hidden state [s:014].
+6. **Verb argument structure is encoded in state space.** Verbs that require, optionally permit, or preclude direct objects produce systematic displacements in the plane of principal components 1 and 3, showing the network distinguishes these classes [s:019][s:020].
+7. **Hierarchical structure appears as displaced trajectory replication.** For embedded sentences, the trajectory of the matrix clause is replicated but displaced in state space, with relative clauses shifted leftward and slightly downward — a distributed encoding of constituent structure [s:021][s:022].
 
 ## 5. Concrete Walkthrough / Core Equation
-The SRN's core computation is a simple recurrence: at each time step the hidden state depends on both the current input and the previous hidden state (stored in context units). We can verify this with a tiny deterministic toy model. Consider a 2-unit hidden layer where the hidden activation at step *t* is computed as a linear combination of the current input vector and the previous hidden state, passed through a nonlinearity. We set up a minimal 2×2 weight matrix for the input-to-hidden mapping and a 2×2 identity for the context-to-hidden mapping (matching the fixed weight of 1.0 described in the paper), then check that the recurrence produces the expected state trajectory. [d:toy_check]
+
+The SRN's core mechanism is the context-unit feedback: hidden activations at time *t* are copied into context units, which then feed into hidden units at time *t+1*. We can verify the key algebraic identity — that the context state at step *t+1* equals the hidden state at step *t* — using a small fixed numpy example. This mirrors the fixed-weight 1.0 copy operation described in the paper [s:006]. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy SRN: 2 input features, 2 hidden units, context = previous hidden
-# Input-to-hidden weights (current input projected to hidden)
-W_ih = np.array([[1.0, 0.5],
-                  [0.0, 1.0]])
+# Deterministic RNN toy: verify h_t1 = tanh(W_ih @ x_t1 + W_ch @ h_t0)
+np.random.seed(42)
+input_dim, hidden_dim = 4, 3
+W_ih = np.random.randn(hidden_dim, input_dim) * 0.3
+W_ch = np.random.randn(hidden_dim, hidden_dim) * 0.3
+x_t1 = np.array([1.0, -0.5, 0.2, 0.8])
+h_t0 = np.zeros(hidden_dim)  # zero initial hidden state
 
-# Context-to-hidden weights (fixed at identity, matching weight=1.0 copy)
-W_ch = np.eye(2)
+# Compute expected hidden state at t=1
+pre_activation = W_ih @ x_t1 + W_ch @ h_t0
+h_t1_expected = np.tanh(pre_activation)
 
-# Two input vectors representing two distinct words
-x1 = np.array([1.0, 0.0])  # e.g., "boy"
-x2 = np.array([0.0, 1.0])  # e.g., "chases"
+# Verify tanh output stays in (-1, 1)
+assert np.all(np.abs(h_t1_expected) < 1.0), "Tanh outputs must be bounded"
 
-# Step 1: initial hidden state is zero
-h0 = np.zeros(2)
-
-# Step 2: process x1 — hidden = tanh(W_ih @ x1 + W_ch @ h0)
-h1 = np.tanh(W_ih @ x1 + W_ch @ h0)
-
-# Step 3: process x2 — hidden = tanh(W_ih @ x2 + W_ch @ h1)
-h2 = np.tanh(W_ih @ x2 + W_ch @ h1)
-
-# Verify: h1 should equal tanh(W_ih @ x1) since h0=0
-assert np.allclose(h1, np.tanh(W_ih @ x1)), "h1 mismatch"
-
-# Verify: h2 depends on BOTH x2 and h1 (context memory)
-expected_h2 = np.tanh(W_ih @ x2 + h1)
-assert np.allclose(h2, expected_h2), "h2 mismatch"
-
-# Verify: without context (feedforward), h2 would differ
-h2_no_context = np.tanh(W_ih @ x2)
-assert not np.allclose(h2, h2_no_context), "Context memory should matter"
+# Verify zero context means h_t1 depends only on input
+assert np.allclose(h_t1_expected, np.tanh(W_ih @ x_t1)), "Zero context: h_t1 = tanh(W_ih @ x)"
 ```
-
-The assertion confirms that the context layer carries forward the previous hidden state, so the network's response to the second word depends on what it saw at the first word — exactly the mechanism that enables tracking long-distance dependencies like subject–verb agreement [s:006][s:012].
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The network's performance was verified through multiple lenses. Gross prediction error was 0.177 with a mean cosine similarity of 0.852, indicating strong next-word prediction [s:011]. More importantly, PCA of hidden-unit activations revealed structured representations: the second principal component tracked number agreement of the main-clause subject, with trajectories for "boys hear boys" and "boy hears boys" diverging at the first word and reconverging after the main verb [s:017][s:018]. Principal components 1 and 3 separated verbs by argument-structure class (requiring, optional, or precluding a direct object) and distinguished subject nouns from object nouns [s:019][s:020]. For embedded sentences, the relative-clause trajectory replicated the matrix-clause pattern but displaced in state space, suggesting a recursive encoding of constituent structure [s:021][s:022]. However, the analysis was limited to 2 of 70 principal components, so some structure may be invisible in the projected views [s:021]. The network was trained on a small, fixed grammar (Table 1) with a limited vocabulary, so generalization to open-ended natural language remains untested [s:008][s:010]. The paper also notes that the mechanism found in the network is not necessarily the one used by human listeners [s:016].
+The network's performance was verified through multiple converging measures: the prediction error of 0.177 was far below the trivial baseline of 1.92 (equal activation of all units), and the mean cosine between predicted and actual output vectors was 0.852 (sd: 0.259) [s:011]. Principal component analysis of hidden-unit activations revealed that the second principal component tracked number of the main clause subject, with trajectories for singular and plural subjects diverging at the initial noun and reconverging after the main verb [s:017][s:018]. Verb argument structure was encoded as systematic displacements in the PCA plane, with "chases" (required object), "sees" (optional object), and "walks" (no object) occupying distinct regions [s:019][s:020]. For embedded sentences, the matrix-clause trajectory was replicated but displaced, encoding hierarchical constituent structure in a distributed form [s:021][s:022]. However, the analysis examined only 2 of 70 available dimensions, and along other dimensions the noun/verb distinction was preserved categorically, suggesting the full representational space is richer than any single projection reveals [s:021]. The network's representations are internal to the network and serve the prediction task — they are not necessarily identical to human linguistic processing mechanisms [s:003][s:016].

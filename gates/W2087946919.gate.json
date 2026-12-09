@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2087946919",
   "md_path": "streams/ai-solved-science/solved/1991-distributed-representations-simple-recurrent-networks-and-grammatica-w2087946919.md",
-  "md_sha256": "00c1ee880c8a2a29230886a268c71b272e610b7ba198e77b3a65b107c3ab63e7",
+  "md_sha256": "0450592d8e0355439c590d3e4c66ca60e9d5dcc4a32913b81ca3d3b08b2f5985",
   "source_sha256": "e2ec7109eda8062a93bfda68afd63ce623ce43dc6f50c7567e587448f85fda35",
   "canonical_title": "Distributed Representations, Simple Recurrent Networks, And Grammatical Structure",
   "canonical_year": 1991,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:57:37.329917+00:00"
+  "verified_at": "2026-12-09T05:31:30.578082+00:00"
 }
