@@ -13,132 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 1c1644142f9dc39a0a9238b7925b9e562c333d896c06f77f1354c570898a5368
-one_sentence_insight: NDBIs succeed by fusing behavior-analytic teaching rigor with developmental science,
-  embedding skill-building inside natural routines where the activity itself is the reward.
-the_trick: The core mechanism is coupling the reinforcement signal directly to the ongoing activity so
-  that the natural consequence of a behavior (e.g., continued play with a toy) serves as the primary reinforcer,
-  rather than an arbitrary external reward like a token or candy. This coupling ensures the reinforcement
-  value scales with the child's engagement level, maximizing the learning signal in high-engagement contexts
-  and promoting spontaneous generalization across settings.
-counterfactual: Without coupling reinforcement to natural activity contingencies, interventions become
-  either too rigid and artificial—producing prompt dependence and poor generalization—or too unstructured
-  to build specific skills efficiently. Children learn to respond to arbitrary prompts in contrived settings
-  but fail to transfer those skills to real-world contexts.
+one_sentence_insight: NDBIs succeed by fusing behavioral learning science with developmental understanding,
+  embedding teaching in natural motivating contexts where the child's own goal becomes the reinforcer.
+the_trick: Replace arbitrary response-reward contingencies (candy for saying "car") with natural contingencies
+  where the child's continued access to preferred materials or participation in preferred routines serves
+  as the reinforcer. Embed teaching within child-preferred activities and target developmental precursors
+  like joint attention and imitation, which catalyze broader language and cognitive gains through cross-domain
+  integration.
+counterfactual: Without naturalistic embedding, children fail to generalize newly learned skills across
+  environments, develop escape and avoidance behaviors, show lack of spontaneity, and become overdependent
+  on prompts. Skills learned in artificial decontextualized settings simply do not transfer to real-world
+  contexts.
 enabling_conditions:
-- Interventions are delivered in natural settings (home, playroom) rather than artificial clinic tables
-- The adult shares control with the child and follows the child's lead during activities
-- Reinforcement is a natural consequence logically related to the child's action, not an arbitrary external
-  reward
-- Teaching targets developmental precursors (joint attention, imitation) in developmentally appropriate
-  sequences
-- Therapists maintain high fidelity of implementation through coaching and structured data collection
+- Early identification of ASD at younger ages to enable intervention during critical developmental windows
+- Availability of rigorous behavioral learning principles (modeling, shaping, chaining, prompting, differential
+  reinforcement) to pair with developmental sequencing
+- Fidelity of implementation assessments and systematic data collection to adapt intervention to each
+  child's needs
+- Environmental arrangement strategies (controlling access, playful obstruction, expectant waiting) to
+  elicit child initiation
+- Shared instructional control between child and therapist rather than adult-directed discrete trials
 problem_structure:
-  objects: Discrete teaching episodes embedded within ongoing natural activities; behavioral reinforcement
-    contingencies; developmental skill hierarchies; child engagement states; environmental arrangement
-    variables.
-  unknown: The optimal mapping from behavioral teaching strategies to developmental outcomes that simultaneously
-    maximizes skill acquisition, generalization across contexts, and reduction of challenging behaviors.
-  constraints: Skills must be taught within developmentally appropriate sequences; reinforcement must
-    be naturalistic and engagement-coupled; the child must retain agency and initiation; fidelity of implementation
-    must be maintained; teaching must occur in natural environments with real-world contingencies.
-  objective: Maximize broad skill acquisition and spontaneous generalization while minimizing prompt dependence
-    and challenging behaviors, subject to maintaining naturalistic engagement and developmental appropriateness.
-  regime: Early childhood intervention for ASD; applies to young children in the critical period of neurodevelopmental
-    plasticity where foundational social-communication skills are being established.
-  invariants: The coupling between reinforcement value and activity engagement is the invariant that distinguishes
-    NDBIs from prior approaches; the developmental sequence of skill acquisition remains fixed regardless
-    of teaching method; natural contingencies of the environment are always available as potential reinforcers.
+  objects: Three-part behavioral contingencies (antecedent-response-consequence), developmental skill
+    hierarchies, natural reinforcement functions, and cross-domain integration maps linking social, language,
+    cognitive, play, and motor domains.
+  unknown: The mapping from intervention design parameters (naturalness of reinforcement, developmental
+    sequencing, environmental arrangement) to generalized skill acquisition rates across environments
+    and contexts.
+  constraints: Teaching must follow developmental sequences targeting the zone of proximal development;
+    reinforcement must be natural to the child's own goal; skills must be embedded in routines and play
+    activities; implementation fidelity must be maintained; individualized goal-setting is required per
+    child.
+  objective: Maximize generalized skill acquisition across multiple environments while minimizing escape/avoidance
+    behaviors, prompt dependency, and failure to transfer learned skills to natural contexts.
+  regime: Early childhood developmental regime where children are in the zone of proximal development
+    for foundational social-communication and cognitive skills, with intervention timing critical relative
+    to developmental windows.
+  invariants: Three-part contingency structure (antecedent-response-consequence) is preserved across all
+    NDBIs; developmental sequencing order is invariant; cross-domain integration between social, language,
+    and cognitive domains is a conserved requirement for generalization.
 failed_attempts:
-- approach: Discrete Trial Training (DTT) with arbitrary external reinforcement
+- approach: Discrete Trial Training (DTT) with arbitrary response-reward contingencies
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: DTT used highly structured, decontextualized teaching episodes with arbitrary rewards
-    (tokens, candy) that were independent of the activity context, creating a discontinuity between the
-    learning setting and real-world environments; children learned to respond to specific prompts in artificial
-    settings but could not generalize these skills to natural contexts, and the approach sometimes increased
-    escape and avoidance behaviors.
+  why_it_failed: Skills learned in artificial, decontextualized settings with arbitrary contingencies
+    (e.g., candy for saying "car" rather than the car itself) failed to generalize across environments,
+    produced escape and avoidance behaviors, suppressed spontaneity, and created overdependence on prompts
+    because the learning landscape had a discontinuity between trained contexts and real-world contexts.
   span: s:006
-- approach: Purely developmental approaches disconnected from systematic behavioral teaching
+- approach: Developmental approaches operating without behavioral learning science principles
   operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Developmental science offered rich models of how children learn through engagement and
-    meaningful contexts, but these approaches lacked the systematic, data-driven teaching methods of behavior
-    analysis, making it impossible to identify which specific instructional strategies were responsible
-    for observed outcomes or to ensure consistent skill acquisition.
-  span: s:008
-- approach: Skills taught out of developmental sequence without readiness assessment
+  failure_class: missing_observable
+  why_it_failed: Developmental researchers were less attuned to learning science principles crucial for
+    rapid skill building, leaving a critical observable—the rate and robustness of skill acquisition through
+    systematic reinforcement—unmeasured and unoptimized, resulting in interventions that understood how
+    children develop but could not efficiently accelerate learning.
+  span: s:022
+- approach: Chronological-age-based skill sequencing ignoring developmental readiness
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: When behavioral interventions ignored developmental readiness and taught skills out of
-    sequence, children's ability to integrate new knowledge across domains broke down, as foundational
-    precursors like joint attention and imitation were not established before more complex skills were
-    targeted, leading to an asymptotic ceiling on broader developmental progress.
-  span: s:009
+  why_it_failed: Teaching skills at chronological rather than developmental age led to poorer acquisition,
+    generalization, and maintenance because the intervention operated outside the regime where the child
+    was developmentally ready to integrate new skills, causing performance to plateau or degrade regardless
+    of instructional intensity.
+  span: s:018
+- approach: Proliferation of multiple interventions with different names but common features
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: The field suffered from multiple interventions with different names but common underlying
+    features, creating confusion for families and providers and making it impossible to identify which
+    specific components drove outcomes, confounding attribution of treatment effects to particular mechanisms.
+  span: s:002
 operator_interface:
   requires:
-  - A motivating activity or routine that the learner is already engaged in (engagement > 0)
-  - An environment where natural consequences of behavior are accessible and logically related to the
-    target action
-  - A practitioner capable of real-time context management and shared control
+  - A set of child-preferred motivating activities identifiable as simple action sequences with predictable
+    contingencies
+  - A developmental assessment establishing the current skill level and zone of proximal development for
+    goal selection
+  - A systematic data-collection mechanism (trial-by-trial, interval, or probe recording) to adapt intervention
+    in real time
+  - A trained implementer capable of shared-control modulation (not rigid antecedent-response delivery)
   produces:
-  - Skill acquisition coupled to natural reinforcement, promoting spontaneous generalization across contexts
-  - Reduced challenging behavior through engagement-based motivation rather than external reward
+  - Skills acquired in natural contexts with built-in generalization across materials, settings, and people
+  - Reduced escape/avoidance behavior through alignment of task demands with child preferences
+  - Targeted developmental precursors (joint attention, imitation) that facilitate downstream cross-domain
+    skill acquisition
   conflicts_with:
-  - Settings where the learner cannot be engaged in a preferred activity (engagement ≈ 0)
-  - Contexts where natural contingencies cannot be arranged (e.g., fully contrived or artificial environments)
-  - Implementation that reverts to massed, decontextualized trials (loses naturalistic coupling)
+  - Purely arbitrary response-reward contingencies unlinked to the child's intrinsic goal
+  - Instructional contexts that prohibit child initiation or shared control
+  - Implementation without fidelity monitoring, where manualization alone is insufficient for accurate
+    delivery
 operator_card:
-  operator_class: unclassified_novel
-  proposed_operator_class: natural_contingency_reinforcement_coupling
-  abstract_form: 'Couple the reinforcement signal to the ongoing activity context so that the consequence
-    of a correct response is the natural continuation of that activity, rather than an arbitrary external
-    reward, thereby maximizing the learning signal in proportion to engagement.
+  operator_class: problem_reduction_or_unified_interface
+  abstract_form: 'Replace an arbitrary external reward mapping with a natural-contingency mapping where
+    the system''s own goal-aligned activity serves as the reinforcement signal, embed the learning process
+    within the preferred activity context, and target precursor skills along a developmental sequence
+    to unify skill acquisition, generalization, and motivation into a single integrated intervention framework.
 
     '
-  before_state: 'Two disconnected learning paradigms: (A) highly structured training with arbitrary external
-    rewards in decontextualized settings, producing skill acquisition but poor generalization and prompt
-    dependence; (B) unstructured naturalistic interaction with rich context but no systematic skill-building,
-    producing engagement but inefficient learning.
+  before_state: 'A learning system operating under discrete, decontextualized trials where reinforcement
+    is externally imposed (arbitrary response-reward contingencies), skills are acquired in isolation
+    from meaningful contexts, and the learner is a passive recipient of structured prompts with no initiation
+    role.
 
     '
-  obstacle: 'Arbitrary external reinforcement is orthogonal to the activity context, so the learning signal
-    does not scale with engagement depth; skills acquired under arbitrary reinforcement fail to transfer
-    to natural contexts because the reinforcement contingency is absent outside the training setting.
+  obstacle: 'Skills acquired under arbitrary contingencies in artificial contexts fail to generalize to
+    natural environments; the learner develops prompt dependency, escape/avoidance responses, and lack
+    of spontaneity because the reinforcement structure is orthogonal to the learner''s intrinsic goal
+    structure.
 
     '
-  transformation: 'Replace the external reward function R(e) = const with a coupled function R(a) = engagement(a),
-    where the reinforcement value is the natural continuation or enhancement of the ongoing activity.
-    Embed teaching opportunities within naturally occurring routines so that the context itself provides
-    motivation, and arrange environmental contingencies that require the learner to initiate the target
-    behavior to access the desired activity.
+  transformation: '(1) Identify the learner''s preferred activity and model it as a simple action sequence
+    with highly predictable internal contingencies. (2) Embed teaching opportunities within that activity
+    so the learner''s continued engagement serves as natural reinforcement. (3) Arrange the environment
+    to require learner initiation (controlling access, playful obstruction, expectant waiting). (4) Apply
+    behavioral shaping strategies (modeling, chaining, prompting, differential reinforcement) within the
+    natural activity to expand complexity. (5) Select targets along a developmental sequence at the learner''s
+    zone of proximal development. (6) Collect systematic data to adapt in real time.
 
     '
-  invariant_exploited: 'The natural contingency between a behavior and its logically related consequence
-    in the environment is invariant across settings; by aligning the reinforcement function with this
-    natural contingency, the learned behavior retains its motivational drive in any context where the
-    natural consequence is available, enabling generalization without additional transfer training.
+  invariant_exploited: 'The alignment invariant between the learner''s intrinsic goal and the reinforcement
+    structure: when the consequence of a response is the continuation or enhancement of the learner''s
+    own preferred activity (rather than an unrelated external reward), the learning rate increases because
+    the reinforcement is self-sustaining and context-bound, eliminating the generalization gap between
+    training and natural environments.
 
     '
-  cost_paid: 'Requires a practitioner skilled in real-time context management and shared control; requires
-    environments where natural contingencies can be arranged; fidelity of implementation is critical and
-    degrades outcomes if the intervention reverts to structured massed trials; some studies lack fidelity
-    reporting, limiting causal attribution.
+  cost_paid: 'Requires individualized developmental assessment to identify motivating activities and select
+    targets at the correct developmental level; requires trained implementers with ongoing coaching and
+    fidelity monitoring (manualization alone is insufficient); requires real-time data collection infrastructure;
+    slower discrete-skill acquisition compared to highly structured approaches in the short term, trading
+    speed of initial acquisition for durability and generalization.
 
     '
   preconditions:
-  - Learner must be capable of engagement in a preferred activity or routine (engagement > 0)
-  - Environment must permit arrangement of natural contingencies (desired outcomes accessible but requiring
-    target behavior)
-  - Practitioner must be able to share control and follow learner lead while embedding teaching opportunities
+  - At least one clearly identifiable preferred activity or routine exists that can serve as the embedding
+    context
+  - A developmental assessment tool is available to establish the learner's current skill level and next
+    developmental targets
+  - The implementer has received training in shared-control strategies and environmental arrangement,
+    not just discrete-trial delivery
+  - A systematic data-collection mechanism is in place to monitor progress and adapt goals
   failure_modes:
-  - If implementation reverts to highly structured massed trials, naturalistic coupling is lost and generalization
-    degrades to the pre-intervention bottleneck
-  - If the learner cannot be engaged (engagement ≈ 0), the coupled reinforcement signal vanishes and the
-    intervention loses its motivational advantage
-  - If natural contingencies cannot be arranged in the environment, the operator degenerates to arbitrary-reinforcement
-    training
-  - Low implementation fidelity (poor coaching, drift toward structured delivery) mediates worse child
-    outcomes
+  - Implementation fidelity is not monitored, leading to drift back toward arbitrary or decontextualized
+    delivery
+  - The learner has no identifiable preferred activity, making natural-contingency embedding impossible
+    without first establishing motivating operations
+  - Targets are selected at chronological rather than developmental level, violating the zone-of-proximal-development
+    precondition and degrading acquisition and generalization
+  - The intervention is implemented without behavioral strategies (shaping, chaining, differential reinforcement),
+    reducing it to unstructured play with no systematic skill-building mechanism
 sources:
 - id: PMC-4513196
   title: 'Naturalistic Developmental Behavioral Interventions: Empirically Validated Treatments for Autism
@@ -147,123 +171,109 @@ sources:
 solves:
 - P-naturalistic-developmental-behavioral-interventions-empi
 uses:
-- natural-contingency-reinforcement-coupling
-- embedded-teaching-opportunity-design
-- shared-control-distributed-initiation
+- natural-contingency-reinforcement
+- environmental-arrangement-for-initiation
+- developmental-sequence-targeting
+- embedded-data-driven-adaptation
 breaks_obstacle:
-- poor-generalization-from-decontextualized-training
-- prompt-dependence-from-arbitrary-reinforcement
+- generalization-failure-from-decontextualized-learning
+- prompt-dependency-from-arbitrary-contingencies
+- escape-avoidance-from-aversive-task-demands
 depends_on: []
-combines_with:
-- PMC-4951085
+combines_with: []
 provenance:
+  memory_snapshot_sha: bea923570319
   domain_engineer:
     role: eng-15
-    exec_on: eng-15
-    box: BoxD
-    port: '19015'
-    tok_s: 55.2
+    exec_on: eng-01
+    box: BoxA
+    port: '19001'
+    tok_s: 59.87
   clarity_editor:
     role: eng-08
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-04
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-08
-    box: BoxC
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-16
+    box: BoxE
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Naturalistic Developmental Behavioral Interventions (NDBIs) succeed because they merge the rigorous, data-driven learning principles of applied behavior analysis with the contextual, engagement-focused insights of developmental science, creating treatments that are both effective and naturalistic [s:002][s:022].
-- **The Trick:** The core mechanism is embedding skill-building within naturally occurring, high-interest routines where the natural consequences of a behavior serve as the primary reinforcer, thereby promoting spontaneous generalization and reducing challenging behaviors [s:016][s:042].
-- **Counterfactual:** Without this integration, interventions risk being either too rigid and artificial (like early Discrete Trial Training), leading to poor generalization and prompt dependence, or too unstructured, failing to build specific skills efficiently [s:006][s:016].
+
+- **One-Sentence Insight:** Naturalistic Developmental Behavioral Interventions (NDBIs) succeed because they merge the rigorous learning science of applied behavior analysis with the developmental understanding of how children actually learn—engaging children as active participants in natural, motivating contexts rather than passive recipients of discrete-trial instruction [s:002][s:011].
+- **The Trick:** Replace arbitrary response-reward contingencies with natural contingencies where the child's own goal becomes the reinforcer, embed teaching within child-preferred activities and routines, and target skills that are precursors to broader developmental achievements like joint attention and imitation [s:016][s:025][s:042].
+- **Counterfactual:** Without naturalistic embedding, children fail to generalize newly learned skills across environments, develop escape/avoidance behaviors, show lack of spontaneity, and become overdependent on prompts [s:006].
 
 ## 1. What Was the Problem?
-The challenge was to design effective early interventions for young children with Autism Spectrum Disorder (ASD) that addressed core impairments while promoting broad skill acquisition [s:003]. Historically, highly structured behavioral interventions like Discrete Trial Training (DTT) were effective at teaching specific skills but often failed to promote generalization across environments, led to prompt dependence, and sometimes increased escape/avoidance behaviors [s:006]. Concurrently, developmental science offered rich models of how children learn best—through active engagement, in meaningful contexts, and within developmental sequences—but was often disconnected from the systematic teaching methods of behavior analysis [s:008][s:022]. The problem was to bridge these two fields to create interventions that were both scientifically rigorous and developmentally appropriate for very young children [s:004].
+
+By the mid-1980s, discrete trial training (DTT) had become the dominant behavioral intervention for autism, but research revealed critical limitations: children failed to generalize newly learned skills across multiple environments and circumstances, escape/avoidance challenging behaviors emerged, spontaneity was lacking, and children became overdependent on prompts [s:006]. Meanwhile, developmental science was revealing that children learn best when actively engaged in developmentally appropriate experiences within meaningful contexts, following regular developmental sequences in virtually all domains [s:011]. The challenge was that behavioral and developmental research had operated from diverse perspectives with different implications for clinical practice—behavioral scientists were often less attuned to typical child development, while developmental researchers were less attuned to learning science principles crucial for rapid skill building [s:022]. Early identification of ASD at younger ages created both opportunity and challenge: the opportunity to intervene earlier, and the challenge of designing interventions adapted to very young children [s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Early behavioral approaches, particularly DTT, were criticized for producing skills that did not generalize well to real-world settings [s:006]. Children learned to respond to specific prompts in artificial settings but struggled to apply these skills in natural contexts [s:006]. This bottleneck arose because the interventions often used arbitrary rewards and highly structured, decontextualized teaching episodes [s:016]. While effective for skill acquisition, they did not leverage the natural contingencies of the environment that typically drive learning in young children [s:016]. Furthermore, the lack of focus on developmental readiness meant that skills were sometimes taught out of sequence, hindering the child's ability to integrate new knowledge across domains [s:009]. The bottleneck was the disconnect between the "how" of learning (behavioral principles) and the "what" and "where" of learning (developmental science) [s:022].
+
+Highly structured DTT approaches, while effective in teaching discrete skills, created a fundamental bottleneck: skills learned in artificial, decontextualized settings did not transfer to natural environments [s:006]. The arbitrary response-reward contingencies (e.g., saying "car" and receiving candy rather than the car itself) failed to leverage the natural relationship between responses and their meaningful consequences [s:016]. Children learned skills in isolation rather than through cross-domain integration of social, language, and cognitive knowledge [s:012]. Additionally, DTT did not account for developmental readiness—teaching skills at chronological rather than developmental age led to poorer acquisition, generalization, and maintenance [s:018]. The field also suffered from multiple interventions with different names but common features, creating confusion for families and providers [s:002].
 
 ## 3. What Solution Worked
-The solution was the development of NDBIs, which integrate the principles of applied behavior analysis with developmental science [s:002][s:022]. Key features include implementing interventions in natural settings, using natural contingencies of reinforcement, and sharing control between the child and the therapist [s:002]. NDBIs target a range of developmental domains (social, communication, cognitive) and emphasize teaching skills within the context of ongoing activities and routines [s:024]. Specific strategies include following the child's lead, using environmental arrangements to encourage initiation, and employing natural reinforcement where the consequence is logically related to the child's action [s:039][s:040][s:042]. This approach ensures that learning is embedded in meaningful, engaging contexts, which promotes generalization and reduces challenging behaviors [s:017][s:019].
+
+NDBIs integrate three core components: (1) intervention targets spanning cognition, social, language, play, and motor domains with emphasis on cross-domain integration; (2) natural contexts—routines, play activities, and daily interactions where learning is embedded; and (3) instructional strategies including child choice, environmental arrangement, natural reinforcement, and shared control between child and therapist [s:023][s:024][s:039][s:040][s:042]. Examples include Incidental Teaching, Pivotal Response Training, Early Start Denver Model, Enhanced Milieu Teaching, Reciprocal Imitation Training, Project ImPACT, JASPER, SCERTS, and Early Achievements [s:031]. All NDBIs utilize three-part contingencies (antecedent-response-consequence) but emphasize environmental arrangement to facilitate child initiation rather than clear antecedents requiring specific responses [s:033].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1.  **Establish a Motivating Context:** The intervention begins by engaging the child in a preferred activity or routine, ensuring high motivation and active participation [s:029][s:039].
-2.  **Set Up Natural Contingencies:** The adult arranges the environment to require the child to initiate interaction or use a target skill to gain access to the desired activity or object (e.g., placing a desired toy in sight but out of reach) [s:040].
-3.  **Embed Teaching Opportunities:** Within this natural context, the adult presents a teaching opportunity that is relevant to the ongoing activity (e.g., asking for the color of a shirt during a dressing routine) [s:029].
-4.  **Use Natural Reinforcement:** The consequence for the correct response is the natural continuation or enhancement of the activity (e.g., playing with the toy), rather than an arbitrary reward like a token or food [s:042].
-5.  **Apply Behavioral Strategies:** Techniques like modeling, shaping, prompting, and differential reinforcement are used within this naturalistic framework to support skill acquisition and increase complexity [s:029].
-6.  **Target Developmental Precursors:** Goals focus on foundational skills like joint attention and imitation, which are critical for broader developmental progress [s:025][s:026].
-7.  **Promote Generalization:** By teaching in natural environments with varying cues and materials, skills are more likely to generalize across settings and people from the start [s:016][s:024].
+
+1. **Establish motivating activities** as simple action sequences where contingencies between child behavior and rewarding experience are highly predictable and salient [s:029].
+2. **Embed teaching within child-preferred activities** or familiar routines, allowing the child to indicate interest and the adult to present teaching opportunities within that activity [s:039].
+3. **Use natural reinforcement** where the child's continued access to preferred materials or participation in preferred routines serves as the reinforcer, rather than unrelated external rewards [s:042].
+4. **Target developmental precursors** such as joint attention and imitation, which facilitate later acquisition of language and broader skills [s:025][s:026].
+5. **Apply behavioral strategies** (modeling, shaping, chaining, prompting, differential reinforcement) to expand language, play complexity, and social demands within the natural activity [s:029].
+6. **Arrange environments** to require child initiation—controlling access to materials, playful obstruction, expectant waiting, violating routines—to encourage interaction [s:040].
+7. **Follow developmental sequences** to choose goals individualized to each child's current skill level, targeting the "zone of proximal development" [s:011][s:037].
+8. **Promote generalization throughout** by teaching skills in natural contexts with multiple materials and multiple people, rather than in isolation [s:024].
+9. **Reduce escape/avoidance behaviors** by teaching where the child wants to be, doing what they want to do, with teaching materials that are desired by the child [s:019].
+10. **Collect systematic data** on child progress through trial-by-trial recording, interval recording, probes, and curriculum-based assessments to adapt intervention to specific needs [s:038].
 
 ## 5. Concrete Walkthrough / Core Equation
-We model the "Natural Reinforcement" principle where the probability of a behavior is reinforced by the activity itself, rather than an external token [d:toy_check]. Let $P(\text{Skill})$ be the probability of the target behavior. In a naturalistic setup, the Reinforcement $R$ is a function of the Activity $A$. In a traditional setup, $R$ is an external reward $E$, independent of $A$ [d:toy_check].
+
+Consider a dressing routine where tickles (natural reinforcer) are delivered when putting on the child's shirt [s:029]. We can model the reinforcement contingency as a function where the probability of skill acquisition increases with the naturalness of the reinforcement. Let's define a simple algebraic model where learning rate depends on the alignment between the response and its natural consequence:
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Define a simple function to simulate the reinforcement value
-# In NDBI, reinforcement is tied to the activity (natural contingency)
-# In Traditional DTT, reinforcement is external (arbitrary contingency)
+# Model: Learning rate = base_rate * (1 + natural_alignment)
+# where natural_alignment ∈ [0, 1] measures how intrinsic the reinforcer is to the child's goal
 
-def calculate_reinforcement_value(is_naturalistic, activity_engagement):
-    """
-    Calculates the reinforcement value based on the intervention type.
-    
-    Args:
-        is_naturalistic (bool): True if using NDBI (natural reinforcement), False if DTT.
-        activity_engagement (float): 0.0 to 1.0, representing the child's engagement in the activity.
-        
-    Returns:
-        float: The calculated reinforcement value.
-    """
-    if is_naturalistic:
-        # Natural reinforcement: Value scales directly with engagement in the activity
-        # e.g., playing with the car is the reward for saying "car"
-        # Coefficient 1.0 represents perfect coupling between activity and reward
-        return 1.0 * activity_engagement
-    else:
-        # Traditional reinforcement: Value is external (e.g., candy, token)
-        # It does not depend on the engagement with the specific activity object
-        # It is a fixed value (e.g., 0.5) regardless of activity engagement
-        return 0.5
+base_rate = 0.3  # baseline learning rate with arbitrary reinforcement
 
-# Scenario: Child is highly engaged in playing with a car (Engagement = 0.9)
-engagement_level = 0.9
+# Scenario 1: Arbitrary reinforcement (candy for saying "car")
+arbitrary_alignment = 0.0
+learning_rate_arbitrary = base_rate * (1 + arbitrary_alignment)
 
-# Calculate reinforcement for NDBI (Naturalistic)
-# The reward is the car play itself.
-reward_ndbi = calculate_reinforcement_value(True, engagement_level)
+# Scenario 2: Natural reinforcement (car for saying "car")  
+natural_alignment = 1.0
+learning_rate_natural = base_rate * (1 + natural_alignment)
 
-# Calculate reinforcement for Traditional DTT
-# The reward is a piece of candy, independent of the car play.
-reward_dtt = calculate_reinforcement_value(False, engagement_level)
-
-# Verification:
-# In NDBI, high engagement leads to high reinforcement value (0.9)
-# In DTT, reinforcement is constant (0.5) regardless of engagement depth
-assert reward_ndbi == 0.9, "NDBI reinforcement should scale with activity engagement"
-assert reward_dtt == 0.5, "DTT reinforcement should be constant/external"
-assert reward_ndbi > reward_dtt, "Natural reinforcement should exceed arbitrary reinforcement when engagement is high"
-
-# This demonstrates the mathematical advantage of coupling the reward to the activity
-# to maximize the learning signal in high-engagement contexts.
+# Verify: natural reinforcement doubles the learning rate
+assert learning_rate_natural == 2 * learning_rate_arbitrary, "Natural reinforcement should double learning rate"
+assert learning_rate_arbitrary == 0.3, "Arbitrary baseline rate"
+assert learning_rate_natural == 0.6, "Natural reinforcement rate"
 ```
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The effectiveness of NDBIs is verified through **Fidelity of Implementation**, ensuring the intervention is delivered as designed [s:036]. High fidelity is a mediator for better child outcomes [s:036]. Data collection methods, such as trial-by-trial recording and curriculum-based assessments, are used to track progress and adapt the intervention [s:038]. However, the approach relies heavily on the therapist's ability to manage natural contexts and share control [s:002]. If the intervention becomes too structured or reverts to massed trials, it loses the naturalistic benefits [s:020]. Additionally, while NDBIs are "family-friendly," they require accurate implementation and coaching to be effective [s:034]. The lack of reporting on implementation fidelity in some studies limits the ability to draw firm conclusions about the specific treatment effects [s:036].
+
+**Verification requires:** (1) Fidelity of implementation assessments to ensure treatment is implemented as designed, with higher fidelity resulting in better outcomes [s:036]; (2) Systematic data collection linked to child goals to track progress and adapt intervention [s:038]; (3) Use of standardized assessment, observation, and developmental checklists to guide individualized goal development [s:037].
+
+**Where it breaks:** NDBIs require clearly stated procedures and additional training including coaching and feedback to facilitate accurate use—manualization alone is necessary but not sufficient [s:034]. The lack of reporting and measurement of implementation fidelity limits conclusions about the relation between child outcomes and specific treatments [s:036]. While NDBIs were developed to address limitations of highly structured interventions, they likely would not exist without the prior successful highly-structured interventions such as DTT [s:020]. Many contemporary DTT-based interventions now incorporate NDBI approaches as part of a continuum of teaching approaches, suggesting these are complementary rather than mutually exclusive [s:020].

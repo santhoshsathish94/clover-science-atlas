@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4513196",
   "md_path": "streams/neuroscience/solved/2015-naturalistic-developmental-behavioral-interventions-empirically-vali-pmc-4513196.md",
-  "md_sha256": "a5262b2223d61066db723040ae469f0ce843140d112914a6e27ae62ddf4ff095",
+  "md_sha256": "202221004b6acd7faa34ebbdddfa721e4fbf53f5a6f835024356acb442412dc6",
   "source_sha256": "1c1644142f9dc39a0a9238b7925b9e562c333d896c06f77f1354c570898a5368",
   "canonical_title": "Naturalistic Developmental Behavioral Interventions: Empirically Validated Treatments for Autism Spectrum Disorder",
   "canonical_year": 2015,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:02:12.017554+00:00"
+  "verified_at": "2026-12-09T04:37:09.242798+00:00"
 }
