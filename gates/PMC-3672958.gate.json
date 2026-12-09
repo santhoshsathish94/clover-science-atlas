@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3672958",
+  "md_path": "streams/mathematics/solved/2013-towards-practical-high-capacity-low-maintenance-information-storage-pmc-3672958.md",
+  "md_sha256": "638ddcae828c426d47fdd4ab2674885ef5a00f5f970437f82ca71b82019e1e76",
+  "source_sha256": "368bac73ee3338df03b6d58e6b1ca925f17eede3254a239d0231fc851bcf6f39",
+  "canonical_title": "Towards practical, high-capacity, low-maintenance information storage in synthesized DNA",
+  "canonical_year": 2013,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:50:33.527576+00:00"
+}
