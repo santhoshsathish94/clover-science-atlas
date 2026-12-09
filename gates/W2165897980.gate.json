@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2165897980",
+  "md_path": "streams/ai-solved-science/solved/2007-the-google-similarity-distance-w2165897980.md",
+  "md_sha256": "07384094669ba57acf4140e4c00c6759debdad448c87be5cd6cd64dc4e2aff95",
+  "source_sha256": "0e3172afec3da5bc29b91105a3fa3c06986cad87a7725f67adbfa83901b14fd7",
+  "canonical_title": "The Google Similarity Distance",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:34:07.296107+00:00"
+}
