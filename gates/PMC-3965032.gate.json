@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3965032",
+  "md_path": "streams/biology-genetics/solved/2013-clinvar-public-archive-of-relationships-among-sequence-variation-and-pmc-3965032.md",
+  "md_sha256": "0efe5d6893dd31ee93e8d8e92176962cf900834f7592229a5de9b8cbf9ea8d59",
+  "source_sha256": "98cb32663f68b303d6866ae2c27a5c1fb5573ab08d97291384dc92c42c20e8d1",
+  "canonical_title": "ClinVar: public archive of relationships among sequence variation and human phenotype",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:24:14.272457+00:00"
+}
