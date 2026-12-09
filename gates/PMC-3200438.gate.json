@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3200438",
+  "md_path": "streams/medicine/solved/2011-a-hexanucleotide-repeat-expansion-in-c9orf72-is-the-cause-of-chromos-pmc-3200438.md",
+  "md_sha256": "5eaa82767b6959372450c54adfbe06d986d6186223d425358e872a9c0f9edd33",
+  "source_sha256": "3e35044bbdda40d72ee4c0da8dfcf36c0b60eec9fa0bfd06f6410c19a95d47a2",
+  "canonical_title": "A Hexanucleotide Repeat Expansion in C9ORF72 Is the Cause of Chromosome 9p21-Linked ALS-FTD",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:20:39.940843+00:00"
+}
