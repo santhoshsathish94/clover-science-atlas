@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1508.01110",
+  "md_path": "streams/computer-science/solved/2015-symmetries-of-matrix-multiplication-algorithms-i-arxiv-1508.01110.md",
+  "md_sha256": "7fa7382fa75827dd773c432017d77e1b1097672589967f995b6621cbb165103b",
+  "source_sha256": "fbb5f5c144eec8ae0693885a82e07988f69ddb3ec6a9fc32b14feaddf72c9597",
+  "canonical_title": "Symmetries of matrix multiplication algorithms. I",
+  "canonical_year": 2015,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:42:19.302636+00:00"
+}
