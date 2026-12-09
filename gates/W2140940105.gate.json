@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2140940105",
+  "md_path": "streams/computer-science/solved/2002-closest-point-search-in-lattices-w2140940105.md",
+  "md_sha256": "1aa41647f12809218debd30e2dc4bdc69bd2ac4acb7c89b14d726357653f669a",
+  "source_sha256": "860cdcf640858e4df3da1462f3605d5321b12bef43a3dc54614b763d69ca6556",
+  "canonical_title": "Closest point search in lattices",
+  "canonical_year": 2002,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:33:17.437408+00:00"
+}
