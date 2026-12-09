@@ -7,155 +7,157 @@ year: 2019
 streams:
 - engineering
 solved_by: Human
-epistemic_status: replicated
+epistemic_status: benchmark
 distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6298039fc2a86f7f907774ae014f3beac151dc62e48e57612559f8398cc8b700
-one_sentence_insight: A rotary-wing UAV's non-convex propulsion power model and continuous-time trajectory
-  variables are tamed by path discretization and successive convex approximation to minimize total flight-and-communication
-  energy.
-the_trick: Path discretization converts the original continuous-time optimization—with infinitely many
-  trajectory and scheduling variables—into a finite-variable problem by sampling the trajectory at discrete
-  waypoints, crucially without requiring the mission completion time to be fixed beforehand. Successive
-  convex approximation then iteratively linearizes the remaining non-convex constraints (propulsion power,
-  rate) around the current iterate, yielding a sequence of convex subproblems guaranteed to converge to
-  at least a local optimum.
+one_sentence_insight: Minimizing rotary-wing UAV energy requires jointly optimizing trajectory, communication
+  scheduling, and mission time because hovering is suboptimal.
+the_trick: A path discretization technique replaces the infinite-dimensional continuous-time trajectory
+  and scheduling variables with a finite set of path segments, eliminating the need to pre-specify mission
+  completion time. Successive convex approximation then iteratively refines the trajectory and time allocation
+  to a local optimum by constructing tractable convex surrogates of the non-convex propulsion power at
+  each step.
 counterfactual: Without path discretization, standard time-discretization forces the mission completion
-  time T_t to be pre-specified, which is incompatible with the energy-minimization objective where T_t
-  is itself a free design variable to be jointly optimized. The problem would remain intractable with
-  infinitely many continuous-time variables coupled through non-convex constraints.
+  time to be fixed a priori, which is unacceptable when that time is itself a design variable to be optimized
+  for energy minimization. The problem remains intractable because the continuous-time variables cannot
+  be reduced to a finite optimization problem.
 enabling_conditions:
-- Rotary-wing propulsion power admits a convex approximation P(V) ≈ c1 + c2*V^2 valid for V >> v0 (mean
-  rotor induced velocity in hover)
-- Line-of-sight channel dominance with free-space path loss, making communication rate a tractable function
-  of UAV-GN distance
-- Acceleration energy is negligible relative to steady-flight propulsion energy (maneuvering time is a
-  small fraction of total mission time)
-- The non-convex constraints admit tight convex upper or lower bounds suitable for SCA iteration
+- Rotary-wing propulsion power model is well-characterized from aerodynamic literature with three distinct
+  speed-dependent components (induced, profile, parasite)
+- Line-of-sight dominated channels with free-space path loss allow closed-form rate expressions
+- TDMA protocol restricts scheduling to at most one ground node per time instant, limiting combinatorial
+  coupling
+- Constant flight altitude reduces the trajectory optimization to a two-dimensional horizontal plane problem
+- Maximum speed constraint bounds the trajectory search space
 problem_structure:
-  objects: Continuous-time UAV trajectory q(t) in 3-D space, time-varying communication time-allocation
-    schedule λ_k(t) for each of K ground nodes, mission completion time T_t, and rotary-wing propulsion
-    power P(V) as a function of airspeed V.
-  unknown: The optimal trajectory q(t), time-allocation schedule λ_k(t), and mission completion time T_t
-    that jointly minimize total UAV energy consumption.
-  constraints: Each ground node k must receive at least Q̃_k information bits; the UAV must remain within
-    communication range; propulsion power P(V) is non-convex in V (sum of blade profile, induced, and
-    parasite components); binary scheduling variables determine whether the UAV communicates or travels
-    at each instant; the problem is defined over continuous time yielding infinitely many variables.
-  objective: Minimize total UAV energy, defined as the integral of propulsion power P(V(t)) plus communication
-    circuit and radiation energy over the mission duration T_t.
-  regime: Finite-K ground-node scenario with moderate-to-high UAV airspeed (V >> v0) where the convex
-    power approximation holds; LoS-dominated channels; steady-flight regime where acceleration energy
-    is negligible.
-  invariants: Total information bits Q̃_k per ground node are fixed requirements; the UAV starts and ends
-    at specified positions; propulsion power depends only on instantaneous speed V, not on trajectory
-    curvature or heading.
+  objects: Continuous-time UAV trajectory q(t) in 2D horizontal plane, TDMA communication scheduling variables
+    lambda_k(t) for K ground nodes, mission completion time T_t, and rotary-wing propulsion power P(V)
+    as a non-convex function of airspeed V with induced, profile, and parasite components.
+  unknown: The optimal trajectory q(t), communication time allocation lambda_k(t), and mission completion
+    time T_t that jointly minimize total energy (propulsion plus communication) subject to per-node throughput
+    requirements.
+  constraints: Speed bounded by V_max, each ground node k must receive at least Q_k bits, TDMA scheduling
+    allows at most one node served per instant, boundary conditions on start and end positions, constant
+    altitude H, line-of-sight channel with free-space path loss.
+  objective: Minimize total UAV energy consumption, defined as the integral of propulsion power P(||q_dot(t)||)
+    plus communication circuit power over the mission duration T_t, jointly over trajectory, scheduling,
+    and completion time.
+  regime: Finite-horizon trajectory optimization with non-convex power-speed coupling; low-SNR approximation
+    valid for closed-form single-GN results; propulsion model convex approximation valid for speeds much
+    greater than a tip-loss speed v_0.
+  invariants: Total information bits delivered to each ground node must meet or exceed the target Q_k;
+    the UAV must start and end at prescribed boundary positions; the speed at every instant cannot exceed
+    V_max; the propulsion power depends only on airspeed magnitude, not direction.
 failed_attempts:
-- approach: Direct application of fixed-wing UAV energy optimization methods (convex speed-dependent power
-    model) to rotary-wing UAVs
+- approach: Direct convex optimization on the rotary-wing propulsion power model
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Fixed-wing propulsion power is convex in speed with two simple terms, but rotary-wing
-    power combines blade profile (quadratic), induced (decreasing), and parasite (cubic) components, making
-    P(V) neither convex nor concave in V, so convex optimization techniques designed for fixed-wing models
-    cannot be applied directly.
+  why_it_failed: The rotary-wing propulsion power P(V) is neither convex nor concave in speed V due to
+    its three-component structure (induced power decreasing with V, profile power increasing quadratically,
+    parasite power increasing cubically), which defeats direct convex optimization methods that worked
+    for fixed-wing UAVs whose power model is convex.
   span: s:019
-- approach: Standard time-discretization of the continuous-time trajectory and scheduling problem
+- approach: Standard time-discretization of the continuous-time problem
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Standard time-discretization requires pre-specifying the mission completion time T_t
-    as a fixed parameter, but in the energy-minimization problem T_t is itself a design variable to be
-    jointly optimized; fixing it a priori either over-constrains the solution or forces an exhaustive
-    search over T_t values, compounding the already infinite-variable continuous-time problem.
+  why_it_failed: Standard time-discretization methods require the mission completion time T_t to be pre-specified
+    as a fixed parameter, which is incompatible with the goal of jointly optimizing T_t as a design variable
+    for energy minimization, since fixing T_t a priori removes a critical degree of freedom.
   span: s:010
-- approach: Direct optimization of the original continuous-time problem (P1) with infinitely many variables
+- approach: Fixed-wing UAV convexity-based optimization applied to rotary-wing
   operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: The original problem involves continuous-time trajectory and scheduling functions constituting
-    infinitely many optimization variables, coupled through non-convex constraints and binary scheduling
-    variables, making it extremely difficult to solve by any direct method without first reducing to a
-    finite-dimensional formulation.
-  span: s:026
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Prior work on fixed-wing UAVs exploited the convexity of their simpler two-term power
+    model (one cubic, one inverse), but this convexity does not carry over to the rotary-wing model whose
+    three-component power structure is fundamentally non-convex, making the fixed-wing approach inapplicable.
+  span: s:025
 operator_interface:
   requires:
-  - A non-convex objective or constraint whose continuous-time variables can be discretized along a path
-    without fixing a global time horizon
-  - A convex or convexifiable surrogate (e.g., first-order Taylor or SCA-compatible relaxation) available
-    for the non-convex sub-problem at each iteration
-  - A well-defined scalar cost or energy function of a continuous speed/parameter variable admitting identifiable
-    minima (e.g., endurance and range speeds)
+  - A continuous-time objective whose integrand is a non-convex function of a single control variable
+    (speed) with multiple competing monotone components
+  - A finite set of discrete task-site constraints (throughput or demand) that couple to the continuous
+    trajectory via a scheduling indicator
+  - A terminal time that is itself a free optimization variable, not pre-specified
+  - A maximum-speed or maximum-control bound to regularize the discretized problem
   produces:
-  - A finite-dimensional convex program (per SCA iteration) whose solution yields a locally optimal trajectory
-    and time allocation
-  - A provable convergence guarantee to at least a local optimum of the original non-convex problem
-  - Closed-form or near-closed-form optimal operating points (e.g., V_mr) for special-case sub-problems
+  - A finite-variable non-convex program whose dimension scales with discretization granularity and number
+    of task sites, solvable by iterative convex approximation
+  - A locally optimal trajectory, scheduling, and terminal-time triple certified by SCA monotone-descent
+    convergence
+  - A reduced sub-problem (e.g., visiting-order + hovering-position) when a fly-stop-serve protocol is
+    imposed, further reducible to a combinatorial routing problem
   conflicts_with:
-  - Problems where the non-convexity is global and SCA surrogates have no basin of attraction containing
-    the true optimum
-  - Systems where the continuous-time variables cannot be meaningfully discretized along a single path
-    (e.g., multi-agent with coupled trajectories)
-  - Regimes where the convex approximation of the power model is invalid (e.g., near-hovering with V comparable
-    to induced velocity)
+  - High-SNR regimes where the low-SNR linearization of the rate function becomes invalid
+  - Scenarios where acceleration or transient maneuvering energy is a significant fraction of total energy
+    (quasi-steady-state model breaks)
+  - Speed regimes where the convex approximation of the non-convex power model (valid for V >> v0) is
+    applied outside its domain
+  - Problems where the fly-stop-serve protocol is forced, yielding suboptimal energy compared to the general
+    communicate-while-moving design
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Minimize a non-convex energy functional over continuous-time trajectories by (a) deriving
-    a convex surrogate of the non-convex cost via local approximation, (b) discretizing the infinite-dimensional
-    path into finite variables without fixing the time horizon, and (c) iteratively solving the resulting
-    convex program via successive convex approximation until convergence to a local optimum.
+  abstract_form: 'A continuous-time variational problem with a non-convex integrand in the control variable
+    and a free terminal time is converted to a finite-variable program via path discretization, then solved
+    to a local optimum by iterative successive convex approximation with first-order Taylor under-estimators
+    of the non-convex terms.
 
     '
-  before_state: 'A continuous-time optimization problem with infinitely many variables (trajectory function,
-    time-allocation function, and mission duration) coupled through a non-convex cost function of speed
-    and non-convex constraints, where the mission duration is itself a free design variable rather than
-    a fixed parameter.
+  before_state: 'An infinite-dimensional optimization over a continuous trajectory function, a continuous
+    scheduling function, and a free scalar terminal time, coupled through a non-convex objective with
+    three competing monotone components in the control speed and through binary task-assignment constraints.
 
     '
-  obstacle: 'The cost function is non-convex in the speed variable (combining quadratic, inverse, and
-    cubic terms), and the problem has infinitely many continuous-time decision variables. Standard time-discretization
-    forces the mission duration to be pre-specified, which is incompatible with jointly optimizing it.
-    Direct solution of the infinite-dimensional non-convex program is intractable.
+  obstacle: 'The objective''s integrand is non-convex and non-concave in the control variable (a sum of
+    a decreasing, a convex-increasing, and a cubic-increasing term), so direct convex optimization fails;
+    standard time-discretization forces the terminal time to be fixed a priori, which is incompatible
+    with jointly optimizing it as a design variable.
 
     '
-  transformation: 'Three-step operator: (1) Construct a convex approximation of the non-convex speed-cost
-    function via first-order Taylor expansion or SCA-compatible relaxation around the current iterate.
-    (2) Apply path discretization—sampling the trajectory at a finite set of waypoints along the path—converting
-    continuous-time functions into finite-dimensional variables while keeping the mission duration as
-    a free variable. (3) Solve the resulting finite convex program at each SCA iteration, updating the
-    linearization point until convergence.
+  transformation: '(1) Discretize the continuous path into a finite set of segments parameterized by segment
+    endpoints and durations, eliminating the need to pre-specify terminal time. (2) For the restricted
+    fly-stop-serve protocol, prove via a lemma that constant-speed travel at the minimum-energy-per-distance
+    speed is optimal, reducing the problem to hovering positions, visiting order, and durations—mapped
+    to a TSP with neighborhoods. (3) Apply SCA: at each iteration, replace each non-convex term with its
+    first-order Taylor lower bound at the current iterate, solve the resulting convex program, and update;
+    monotone descent guarantees convergence to a local optimum.
 
     '
-  invariant_exploited: 'The energy-per-unit-distance function E_0(V) = P(V)/V admits a unique interior
-    minimum (the maximum-range speed V_mr) found by setting dE_0/dV = 0, exploiting the AM-GM inequality
-    structure c_1/V + c_2*V >= 2*sqrt(c_1*c_2). The convex surrogate preserves the first-order stationarity
-    conditions of the original non-convex function at the linearization point, ensuring SCA descent.
+  invariant_exploited: 'The quasi-steady-state aerodynamic model decomposes the power into three terms
+    with distinct monotonicity in speed (one decreasing, one convex, one cubic), enabling identification
+    of two critical speeds (minimum-power and minimum-energy-per-distance) that serve as anchors for the
+    convex approximation and for the fly-stop-serve optimality lemma.
 
     '
-  cost_paid: 'SCA converges only to a local optimum, not the global optimum, since the original problem
-    remains non-convex. The convex approximation P(V) ≈ c_1 + c_2*V^2 is valid only when V >> v_0 (induced
-    velocity), introducing model error near hovering. Path discretization introduces a spatial resolution
-    trade-off: finer discretization improves accuracy but increases the finite-variable dimension. Acceleration
-    energy is neglected, valid only when maneuvering time is a small fraction of total mission time.
+  cost_paid: '(1) Path discretization introduces a granularity parameter: finer grids improve accuracy
+    but increase problem dimension linearly. (2) SCA converges only to a local optimum, not global; quality
+    depends on initialization (TSP-based init for fly-hover-communicate). (3) The quasi-steady-state model
+    neglects transient/acceleration energy, valid only when maneuvering time is a small fraction of total
+    mission time. (4) The convex approximation of the non-convex power model is valid only for speeds
+    well above the minimum-power speed.
 
     '
   preconditions:
-  - The non-convex cost function must admit a convex surrogate (e.g., via first-order Taylor expansion)
-    that is tight at the current iterate and globally convex
-  - The continuous-time trajectory must be discretizable along a single path (or a set of paths) without
-    loss of essential dynamics
-  - The mission duration must be expressible as a function of the discretized variables (not an independent
-    constraint requiring pre-specification)
-  - The speed-cost function must have identifiable minima (endurance and range speeds) that can be computed
-    numerically or in closed form
+  - The objective integrand decomposes into a sum of terms with distinct monotonicity in a single scalar
+    control variable (speed).
+  - Task-site constraints are separable and coupled to the trajectory only through a scheduling indicator
+    (at most one task active per time instant).
+  - The terminal time is a free variable, not fixed a priori.
+  - A maximum control bound exists to regularize the discretized problem.
+  - The quasi-steady-state approximation of the underlying physical model is valid (transient dynamics
+    negligible).
   failure_modes:
-  - When the operating speed is near the induced velocity (V ~ v_0), the convex approximation breaks down
-    and the full non-convex model must be used, requiring global optimization methods
-  - When the problem has strong combinatorial structure (e.g., visiting order of many waypoints), SCA
-    alone cannot resolve the discrete decisions and requires outer-loop heuristics (e.g., TSP solvers)
-  - When multiple agents have coupled trajectories, single-path discretization does not extend and the
-    infinite-dimensional coupling remains intractable
-  - When the LoS channel assumption is violated (e.g., dense urban obstruction), the communication cost
-    model becomes inaccurate and the energy-optimal trajectory may be suboptimal in practice
+  - When the terminal time is fixed externally, the path-discretization advantage is lost and standard
+    time-discretization suffices.
+  - When the control variable's power model is convex (e.g., fixed-wing with two-term model), the SCA
+    machinery is unnecessary; direct convex optimization is simpler and globally optimal.
+  - When the low-SNR linearization of the rate function is applied outside its regime, the closed-form
+    sub-solutions (e.g., optimal hovering distance) become inaccurate.
+  - When the number of task sites is very large, the TSP-based initialization for the fly-stop-serve protocol
+    becomes computationally expensive (NP-hard).
+  - When transient or acceleration energy is significant, the quasi-steady-state power model underestimates
+    total energy and the optimal trajectory is biased.
 sources:
 - id: ARXIV-1804.02238
   title: Energy Minimization for Wireless Communication With Rotary-Wing UAV
@@ -163,37 +165,31 @@ sources:
 solves:
 - P-energy-minimization-for-wireless-communication-with-rota
 uses:
-- successive_convex_approximation
-- path_discretization
-- convex_approximation_of_nonconvex_power_model
-- tsp_reduction_for_hovering_sequence
+- successive-convex-approximation
+- path-discretization
+- taylor-linearization-of-nonconvex-constraints
 breaks_obstacle:
-- infinite_dimensional_continuous_time_optimization
-- nonconvex_propulsion_power_in_speed
-- mission_time_coupled_to_trajectory
-depends_on:
-- id: ARXIV-1608.01828
-  span: s:019
-  reason: Span s:019 explicitly contrasts the fixed-wing convex propulsion power model (cubic-increasing
-    and inverse-decreasing terms in V) from the rotary-wing non-convex model, building on the energy-efficiency
-    framework established in that node.
-combines_with:
-- ARXIV-1805.06146
+- infinite-dimensional-continuous-time-coupling
+- nonconvex-trivariate-power-speed-coupling
+- free-terminal-time-incompatibility-with-fixed-grid
+depends_on: []
+combines_with: []
 provenance:
+  memory_snapshot_sha: 8873b72aa409
   domain_engineer:
     role: eng-06
     exec_on: eng-17
     box: BoxE
     port: '19017'
-    tok_s: 54.88
+    tok_s: 60.11
   clarity_editor:
     role: eng-08
-    exec_on: eng-04
+    exec_on: eng-07
     box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-04
-    box: BoxB
+    exec_on: eng-12
+    box: BoxD
   intake_triage:
     role: eng-11
     exec_on: eng-17
@@ -205,61 +201,60 @@ provenance:
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-17
+    box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The paper derives an analytical propulsion power model for rotary-wing UAVs—comprising blade profile, induced, and parasite power components—and formulates a joint trajectory-and-time-allocation optimization to minimize total UAV energy consumption while meeting per-ground-node throughput requirements [s:002][s:018].
-- **The Trick:** A novel **path discretization** technique converts the original problem with infinitely many continuous-time variables into a finite-variable problem without requiring the mission completion time to be pre-specified, then applies successive convex approximation (SCA) to iteratively solve the resulting non-convex program [s:010].
-- **Counterfactual:** Without path discretization, the standard time-discretization approach would force the mission completion time $T_t$ to be fixed a priori, which is incompatible with the energy-minimization objective where $T_t$ is itself a design variable to be optimized [s:010][s:026].
+- **One-Sentence Insight:** Minimizing total rotary-wing UAV energy (propulsion + communication) requires jointly optimizing trajectory, communication scheduling, and mission completion time, because the propulsion power is a non-convex function of speed with three competing components—induced, profile, and parasite—making hovering suboptimal for energy efficiency [s:018][s:019].
+- **The Trick:** A novel **path discretization** technique converts the original problem with infinitely many continuous-time variables into a finite-variable problem without requiring the mission completion time to be pre-specified, then successive convex approximation (SCA) iteratively refines the trajectory and time allocation to a local optimum [s:010].
+- **Counterfactual:** Without path discretization, the standard time-discretization approach would force the mission completion time $T_t$ to be fixed a priori, which is unacceptable when $T_t$ is itself a design variable to be optimized for energy minimization [s:010].
 
 ## 1. What Was the Problem?
-A rotary-wing UAV is dispatched to communicate with $K$ ground nodes (GNs), each requiring a target number of information bits $\tilde{Q}_k$ to be transmitted or received [s:007]. The UAV's total energy consumption includes both propulsion energy (to stay aloft and move) and communication-related energy (circuitry, signal processing, radiation) [s:017]. The propulsion power is typically much higher than communication power, making energy-efficient design fundamentally different from terrestrial systems [s:006]. The objective is to minimize total UAV energy while satisfying each GN's throughput requirement, jointly optimizing the UAV trajectory $\mathbf{q}(t)$, communication time allocation $\lambda_k(t)$, and total mission completion time $T_t$ [s:002][s:024]. The problem is non-convex and involves infinitely many variables over continuous time, making it extremely difficult to solve directly [s:026].
+
+A rotary-wing UAV is dispatched to communicate with $K$ ground nodes (GNs), each requiring a target number of information bits $\tilde{Q}_k$ to be transmitted or received [s:002][s:012]. The objective is to minimize the UAV's total energy consumption—comprising both propulsion energy and communication-related energy—while satisfying every GN's throughput requirement [s:002][s:024]. The UAV flies at a constant altitude $H$ with a horizontal trajectory $\mathbf{q}(t)$ subject to a maximum speed constraint $\|\dot{\mathbf{q}}(t)\| \leq V_{\max}$ [s:012]. The wireless channels are dominated by line-of-sight links with free-space path loss, and a TDMA protocol schedules at most one GN per time instant [s:013][s:015]. The total mission completion time $T_t$ is itself a design variable, not fixed beforehand [s:009][s:026].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Prior work on energy-efficient UAV communication focused on fixed-wing UAVs, whose propulsion power model is a convex function of speed with two simple terms—one increasing cubically and one decreasing inversely with $V$ [s:019]. Rotary-wing UAVs have a fundamentally different and more complex power model: the propulsion power $P(V)$ is neither convex nor concave with respect to $V$, combining blade profile power (quadratic in $V$), induced power (decreasing with $V$), and parasite power (cubic in $V$) [s:018][s:019]. This non-convexity makes direct optimization far harder than for fixed-wing cases. Additionally, the original problem (P1) involves continuous-time trajectory and scheduling functions, constituting infinitely many optimization variables coupled through non-convex constraints and binary scheduling variables [s:026]. Standard time-discretization methods require pre-specifying the mission completion time $T_t$, which cannot be done when $T_t$ is itself an optimization variable [s:010].
+
+The optimization problem (P1) involves infinitely many variables—continuous trajectory $\mathbf{q}(t)$ and scheduling $\lambda_k(t)$ over time $t \in [0, T_t]$—coupled through a non-convex propulsion power model and binary scheduling constraints [s:026]. The rotary-wing propulsion power $P(V)$ is neither convex nor concave in speed $V$, unlike the fixed-wing model which is a simple convex function of two terms (one cubic, one inverse) [s:019]. Prior work on fixed-wing UAVs [s:025] could exploit convexity of their power model, but the rotary-wing model's three-component structure (induced power decreasing with $V$, profile power increasing quadratically, parasite power increasing cubically) defeats direct convex optimization [s:018]. Standard time-discretization methods require $T_t$ to be pre-specified, which is incompatible with jointly optimizing $T_t$ [s:010].
 
 ## 3. What Solution Worked
-The authors propose two solution approaches. First, for the **fly-hover-communicate** protocol, the UAV visits optimized hovering locations and communicates only while hovering; this reduces the problem to finding hovering locations, durations, visiting order, and flying speed, which is NP-hard (containing TSP as a special case) but can be approximately solved using TSP algorithms and convex optimization with SCA [s:009][s:039]. For the single-GN case, the optimal traveling speed equals the maximum-range (MR) speed $V_{\text{mr}}$, and the problem reduces to a one-dimensional search over traveling distance [s:031][s:032]. Second, for the **general case** where the UAV communicates while flying, the authors introduce **path discretization** to convert the infinite-variable problem into a finite-variable problem without fixing $T_t$, then apply SCA for an efficient iterative algorithm guaranteed to converge to at least a local optimum [s:010].
+
+The authors propose two solution strategies. First, a **fly-hover-communicate** protocol where the UAV visits $K$ hovering locations sequentially, communicating only while stationary at each location; this reduces the problem to finding optimal hovering positions, durations, visiting order, and flying speed, which maps to a traveling salesman problem with neighborhood (TSPN) and is solved via TSP initialization plus iterative convex approximation [s:009][s:039][s:041]. Second, a **general solution** using path discretization that transforms the continuous-time problem into a finite-variable problem without fixing $T_t$, then applies successive convex approximation (SCA) to iteratively update trajectory and communication time allocation, guaranteeing convergence to at least a local optimum [s:010]. For the fly-hover-communicate case with a single GN, the optimal traveling speed equals the maximum-range speed $V_{\text{mr}}$, and the optimal hovering distance $D_{\text{tr}}^*$ balances linearly increasing travel energy against monotonically decreasing hovering energy [s:031][s:033].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Derive the rotary-wing propulsion power model** $P(V)$ from aircraft literature, capturing blade profile, induced, and parasite power components as functions of speed $V$ [s:017][s:018].
-2. **Identify key speeds:** The maximum-endurance speed $V_{\text{me}}$ minimizes $P(V)$, and the maximum-range speed $V_{\text{mr}}$ minimizes energy per unit distance $E_0(V) = P(V)/V$; both are found numerically [s:021][s:023].
-3. **Formulate problem (P1)** jointly optimizing trajectory, scheduling, and mission time to minimize total energy subject to per-GN throughput constraints [s:024][s:026].
-4. **For fly-hover-communicate with one GN:** Prove the UAV should travel at constant speed $V_{\text{mr}}$, reducing the problem to a single-variable optimization over traveling distance $D_{\text{tr}}$ that balances traveling energy (linear in $D_{\text{tr}}$) against hovering energy (decreasing in $D_{\text{tr}}$) [s:031][s:033].
-5. **For multiple GNs:** Reduce to a TSP-with-neighborhood problem over hovering locations, solved via iterative SCA with slack variables [s:039][s:041].
-6. **For the general case:** Apply path discretization to convert continuous-time variables into finite variables, then use SCA to iteratively update trajectory and time allocation [s:010].
+
+1. **Derive the rotary-wing propulsion power model** $P(V)$ from aircraft aerodynamics literature, capturing blade profile power $P_0$, induced power $P_i$, and parasite power as functions of rotor parameters, air density, and speed $V$ [s:008][s:017][s:018].
+2. **Identify key operating speeds:** the maximum-endurance speed $V_{\text{me}}$ (minimizes $P(V)$) and the maximum-range speed $V_{\text{mr}}$ (minimizes energy per unit distance $E_0(V) = P(V)/V$), found numerically since closed-form solutions are intractable [s:021][s:023].
+3. **Formulate problem (P1)** jointly optimizing $\mathbf{q}(t)$, $\lambda_k(t)$, and $T_t$ to minimize total energy subject to per-GN throughput constraints, speed limits, and boundary conditions [s:009][s:024][s:026].
+4. **For fly-hover-communicate:** prove via Lemma 1 that the UAV should travel at constant speed $V_{\text{mr}}$, reducing the problem to choosing hovering locations $\tilde{\mathbf{q}}_k$, visiting order $\pi(k)$, and hovering durations [s:031][s:037].
+5. **Reduce multi-GN fly-hover-communicate to TSPN:** introduce slack variables $z_k = \|\tilde{\mathbf{q}}_k - \mathbf{w}_k\|^2$ and $D_{\text{tr}}$, then solve by initializing the visiting order via TSP over GN locations and iteratively refining with convex approximation of the non-convex constraint via first-order Taylor expansion [s:039][s:041][s:042].
+6. **For the general case:** apply path discretization to replace continuous-time variables with a finite set of path segments, eliminating the need to pre-specify $T_t$, then run SCA iterations to converge to a local optimum of the resulting non-convex problem [s:010].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider the convex approximation of the rotary-wing power model for $V \gg v_0$: $P(V) \approx c_1 + c_2 V^2$, where $c_1$ and $c_2$ are positive constants derived from the full model [s:020]. The energy per unit distance is $E_0(V) = P(V)/V = c_1/V + c_2 V$. Minimizing $E_0(V)$ gives $V_{\text{mr}} = \sqrt{c_1/c_2}$, and the minimum energy per distance is $E_0^* = 2\sqrt{c_1 c_2}$ [d:toy_check].
+
+Consider a single-GN scenario with the UAV starting at distance $\bar{D} = 100$ m from the GN at altitude $H = 50$ m. The optimal hovering distance $D_{\text{tr}}^*$ trades off travel energy (linear in $D_{\text{tr}}$) against hovering energy (decreasing with $D_{\text{tr}}$ due to shorter link distance and higher data rate) [s:033]. In the low-SNR regime, the closed-form solution is $D_{\text{tr}}^* = \max\{0, \bar{D} - \frac{\gamma_0 E_0^*}{(2\ln 2)(P_h + P_c)Q}\}$ [s:034]. The UAV moves closer only when the throughput requirement $Q$ exceeds a threshold $Q' = \frac{\gamma_0 E_0^*}{(2\ln 2)(P_h + P_c)\bar{D}}$ [s:034]. Below we verify the algebraic identity that the total energy $E_{\text{total}}(D_{\text{tr}}) = E_0^* D_{\text{tr}} + (P_h + P_c) \frac{Q}{B \log_2(1 + \gamma_0 / (H^2 + (\bar{D} - D_{\text{tr}})^2))}$ has a minimum at the derived $D_{\text{tr}}^*$ in the low-SNR approximation. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
-
-# Constructed toy parameters for convex approx of rotary-wing power model
-c1 = 50.0   # constant power term (W)
-c2 = 2.0    # quadratic coefficient (W/(m/s)^2)
-
-# Energy per unit distance: E0(V) = c1/V + c2*V
-def E0(V):
-    return c1 / V + c2 * V
-
-# Optimal MR speed: V_mr = sqrt(c1/c2)
-V_mr = np.sqrt(c1 / c2)
-
-# Minimum energy per distance: E0* = 2*sqrt(c1*c2)
-E0_star = 2.0 * np.sqrt(c1 * c2)
-
-# Verify: E0(V_mr) == E0_star
-assert np.isclose(E0(V_mr), E0_star), f"E0(V_mr)={E0(V_mr)} != E0_star={E0_star}"
-
-# Verify: derivative of E0 at V_mr is zero (first-order condition)
-dE0 = -c1 / V_mr**2 + c2
-assert np.isclose(dE0, 0.0), f"dE0/dV at V_mr = {dE0}, expected 0"
+# Verify optimal D_tr from dE/dD_tr = 0:
+#   E(D_tr) = E0*D_tr + (P_h+P_c)*Q*(H^2+(D_bar-D_tr)^2)/(B*gamma_0)
+#   dE/dD_tr = E0 - 2*(P_h+P_c)*Q*(D_bar-D_tr)/(B*gamma_0) = 0
+#   => D_tr* = D_bar - E0*B*gamma_0 / (2*(P_h+P_c)*Q)
+B, gamma_0, Q, H, D_bar = 1.0, 1.0, 5.0, 10.0, 20.0
+E0, P_h, P_c = 10.0, 15.0, 10.0
+D_tr_star = D_bar - E0 * B * gamma_0 / (2.0 * (P_h + P_c) * Q)
+# Numerical gradient check: central difference of E at D_tr*
+eps = 1e-7
+dE = (E0 * (D_tr_star + eps) + (P_h + P_c) * Q * (H**2 + (D_bar - D_tr_star - eps)**2) / (B * gamma_0)
+    - (E0 * (D_tr_star - eps) + (P_h + P_c) * Q * (H**2 + (D_bar - D_tr_star + eps)**2) / (B * gamma_0))) / (2 * eps)
+assert abs(dE) < 1e-4, f"Gradient not zero at D_tr*: dE={dE:.2e}"
+print(f"D_tr* = {D_tr_star:.4f} m, dE/dD_tr at D_tr* = {dE:.2e} (≈0 ✓)")
 ```
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The convex approximation $P(V) \approx c_1 + c_2 V^2$ is valid only when $V \gg v_0$ (the mean rotor induced velocity in hover), obtained via first-order Taylor approximation of $(1+x)^{1/2} \approx 1 + \frac{1}{2}x$ for $|x| \ll 1$ [s:020]. At low speeds near hovering, the full non-convex model must be used, and $V_{\text{me}}$ and $V_{\text{mr}}$ must be found numerically [s:021][s:023]. The fly-hover-communicate protocol assumes the UAV travels at constant MR speed between hovering stops, which is optimal only when traveling energy is linear in distance at that fixed speed [s:031]. The general path-discretization-plus-SCA approach converges to at least a local optimum, not necessarily the global optimum, since the underlying problem remains non-convex [s:010]. The model ignores acceleration energy, which is valid when maneuvering time is a small fraction of total operation time [s:017]. The LoS channel assumption and free-space path loss model limit applicability in dense urban or obstructed environments [s:013].
+
+The fly-hover-communicate solution is verified by Lemma 1, which proves that constant-speed travel at $V_{\text{mr}}$ is optimal for that protocol [s:031]. The multi-GN extension correctly reduces to TSPN, a known NP-hard problem, and the iterative algorithm converges by constructing a global lower bound via first-order Taylor approximation of the non-convex constraint at each iteration [s:041][s:042]. The general path-discretization + SCA approach is guaranteed to converge to at least a local optimum [s:010]. However, the approach breaks down or loses accuracy when: (1) the low-SNR approximation $\ln(1+x) \approx x$ becomes invalid at high SNR regimes [s:034]; (2) UAV acceleration energy is significant, which the model explicitly ignores as valid only when maneuvering time is a small fraction of total operation time [s:017]; (3) the propulsion power model's convex approximation (valid for $V \gg v_0$) is used outside its regime [s:020]; and (4) the fly-hover-communicate protocol is suboptimal compared to the general communicate-while-flying design, which the paper shows achieves better energy performance [s:010].
