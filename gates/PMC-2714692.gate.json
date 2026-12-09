@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2714692",
+  "md_path": "streams/mathematics/solved/2009-multiple-imputation-for-missing-data-in-epidemiological-and-clinical-pmc-2714692.md",
+  "md_sha256": "9f32390e54f971dede03c9801ae8cf6ccfdd46a854ac33a44debb49ebe8a52ef",
+  "source_sha256": "02e4a61f871e3fac5357a119f7eb1140d52ceb4364379c83eaef117845fee9a6",
+  "canonical_title": "Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:30:31.351779+00:00"
+}
