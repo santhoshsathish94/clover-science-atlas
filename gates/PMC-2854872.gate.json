@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2854872",
+  "md_path": "streams/chemistry/solved/2010-ultrasensitive-electrochemical-immunosensor-for-oral-cancer-biomarke-pmc-2854872.md",
+  "md_sha256": "8f0f3e37568e3f6e71b67b969e12085f8ca26088226896219e3d648c61014fec",
+  "source_sha256": "9627c450487d995560043f44f6d266906b85ccb9be9b26eaaeae7fc4c2839126",
+  "canonical_title": "Ultrasensitive Electrochemical Immunosensor for Oral Cancer Biomarker IL-6 Using Carbon Nanotube Forest Electrodes and Multilabel Amplification",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:09:38.850216+00:00"
+}
