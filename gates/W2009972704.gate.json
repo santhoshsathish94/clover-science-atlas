@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2009972704",
+  "md_path": "streams/engineering/solved/2013-gel-nanostructure-in-alkali-activated-binders-based-on-slag-and-fly-w2009972704.md",
+  "md_sha256": "96f6060fe8247da3b33727c7662066937180925b023aa65c8404f59c19d1970d",
+  "source_sha256": "21a14f7335dc8683e7327d8a2547a2b62ca68b405c70d786c348dcc72fb29b2b",
+  "canonical_title": "Gel nanostructure in alkali-activated binders based on slag and fly ash, and effects of accelerated carbonation",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:32:38.586465+00:00"
+}
