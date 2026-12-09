@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1909.04939",
+  "md_path": "streams/computer-science/solved/2020-inceptiontime-finding-alexnet-for-time-series-classification-arxiv-1909.04939.md",
+  "md_sha256": "e96a3a0d18e2544c4e8b64467d18f34fa9c8495c3677f4f2dd52ac1c82e1265b",
+  "source_sha256": "775176e251288f4e4f74827f7414e8eac8d72bc017ce8a3c2533692985fef2d5",
+  "canonical_title": "InceptionTime: Finding AlexNet for time series classification",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:36:08.668729+00:00"
+}
