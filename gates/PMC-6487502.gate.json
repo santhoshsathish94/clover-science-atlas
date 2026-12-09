@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6487502",
+  "md_path": "streams/medicine/solved/2018-signatures-of-t-cell-dysfunction-and-exclusion-predict-cancer-immuno-pmc-6487502.md",
+  "md_sha256": "9e2691f8ee515e75d8f4cc5b00017e549155e8119e168346b3957e33c6b29d9a",
+  "source_sha256": "783dc4d7dd4ff2813a4d3d6749f835446cdfe3605705abdbbd36f08c1634f363",
+  "canonical_title": "Signatures of T cell dysfunction and exclusion predict cancer immunotherapy response",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:19:25.207920+00:00"
+}
