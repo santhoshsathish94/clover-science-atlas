@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3757088",
   "md_path": "streams/engineering/solved/2012-reading-dna-at-single-nucleotide-resolution-with-a-mutant-mspa-nanop-pmc-3757088.md",
-  "md_sha256": "c0a82948bbd56b389dd8b00f6ef241c6c91b3040843c84b9591457ad9476ada5",
+  "md_sha256": "c908641123e70c572a5e30b579a26c1625ecbb993fd65af4f824f66082a297da",
   "source_sha256": "8feab5f2565d5d0e97ac4c9383594a0250c963f8df1b70d9c8d64e86fb1172a6",
   "canonical_title": "Reading DNA at single-nucleotide resolution with a mutant MspA nanopore and phi29 DNA polymerase",
   "canonical_year": 2012,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:34:01.360377+00:00"
+  "verified_at": "2026-12-09T07:08:14.982421+00:00"
 }
