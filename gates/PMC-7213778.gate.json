@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7213778",
+  "md_path": "streams/neuroscience/solved/2020-semaglutide-lowers-body-weight-in-rodents-via-distributed-neural-pat-pmc-7213778.md",
+  "md_sha256": "20f6dc8575f07cc8f81152fce5331e8ee1e22126ee5514d404d3f9b920d16776",
+  "source_sha256": "bc3d59a9ea01e6aff44d24a31e1e89e6f4dfcba2b8a984bd3efaf20662bd8672",
+  "canonical_title": "Semaglutide lowers body weight in rodents via distributed neural pathways",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:05:33.094384+00:00"
+}
