@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1211.5090",
+  "md_path": "streams/materials/solved/2012-vertical-field-effect-transistor-based-on-graphene-ws2-heterostructu-arxiv-1211.5090.md",
+  "md_sha256": "b8bccdb8368323fb5613fdb308ec127c8eefd3ab375624cd7c1cf0e3a82d41a2",
+  "source_sha256": "58bc52182ee5f249b6ac5c995b30e7e13d56b0873645994812842def02508c75",
+  "canonical_title": "Vertical field-effect transistor based on graphene\u2013WS2 heterostructures for flexible and transparent electronics",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:44:06.395041+00:00"
+}
