@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1803.09015",
+  "md_path": "streams/mathematics/solved/2020-difference-in-differences-with-multiple-time-periods-arxiv-1803.09015.md",
+  "md_sha256": "0ba4c774ff4af3fbfbe564a3410001bf452803d2de47315a058cee41e7c8082f",
+  "source_sha256": "a8fb78dc52ce70d8b839f7ce9d12e8d3ea35ca4969499758fd8792440465a677",
+  "canonical_title": "Difference-in-Differences with multiple time periods",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:35:45.091843+00:00"
+}
