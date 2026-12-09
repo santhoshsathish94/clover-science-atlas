@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3087814",
+  "md_path": "streams/materials/solved/2010-iron-clad-fibers-a-metal-based-biological-strategy-for-hard-flexible-pmc-3087814.md",
+  "md_sha256": "4d720cc4b4826e8d6b031e1f38376675264a3e39539f0d151b57608ac6701165",
+  "source_sha256": "ee7ea31c26c7b19fd7694aa36158aeb9faebb924eee0f7c153eca5069549c1a1",
+  "canonical_title": "Iron-Clad Fibers: A Metal-Based Biological Strategy for Hard Flexible Coatings",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:40:32.949990+00:00"
+}
