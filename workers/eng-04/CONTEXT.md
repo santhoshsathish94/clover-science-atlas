@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:51 UTC] `ARXIV-2205.03309` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 23:55 UTC] `ARXIV-2203.03505` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
 - [2026-12-09 00:00 UTC] `ARXIV-2202.08802` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
 - [2026-12-09 00:12 UTC] `ARXIV-2204.01718` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper's stated goal (s:002) is to "comment on a number of traditionally discussed apparent problems with quantizing gravity (only to, ul
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 00:52 UTC] `ARXIV-1207.1637` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:03 UTC] `ARXIV-1808.00299` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 83, in <module>\nAssertionError: S0 did not fully map to S1, overlap = [[ 0.82274228-3.44626034e-18j -0.24097563+2.409
 - [2026-12-09 01:06 UTC] `ARXIV-1806.02856` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 55, in <module>\nAssertionError: Destructive regime: disorder should assist transport. Got T_disordered=0.693767, T_clean=1.137778'] — avoid ungrounded glo
+- [2026-12-09 01:18 UTC] `ARXIV-1806.00619` (`quarantined`): Quarantined on ['clarity_below_4:3', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
