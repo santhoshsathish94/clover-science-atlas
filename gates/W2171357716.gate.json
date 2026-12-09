@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2171357716",
+  "md_path": "streams/economics/solved/2007-stabilizing-greenhouse-gas-concentrations-at-low-levels-an-assessmen-w2171357716.md",
+  "md_sha256": "4ab77571f3ae3f5e0dd4606e8f3d003a31e1cc6d6b5892eaf4330b9fc92ab5c4",
+  "source_sha256": "4a1e795da3fbe3e8fab2bb2837aa28e614811883514b8ab5518bdf20e63e6322",
+  "canonical_title": "Stabilizing greenhouse gas concentrations at low levels: an assessment of reduction strategies and costs",
+  "canonical_year": 2007,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:21:43.093904+00:00"
+}
