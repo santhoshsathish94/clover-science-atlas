@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1597049462",
+  "md_path": "streams/economics/solved/2008-default-risk-and-income-fluctuations-in-emerging-economies-w1597049462.md",
+  "md_sha256": "0e1911daad7c781508f607977e1f29104dab4797fe6b76cf7475ba332f1b71f3",
+  "source_sha256": "5989cb1331a1184cd62f8f58221ec4d40d3de3a48248f0b0f388f760e43946f6",
+  "canonical_title": "Default Risk and Income Fluctuations in Emerging Economies",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:01:25.656098+00:00"
+}
