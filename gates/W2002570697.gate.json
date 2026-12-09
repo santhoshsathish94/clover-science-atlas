@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2002570697",
+  "md_path": "streams/earth-climate/solved/2006-estimates-of-global-terrestrial-isoprene-emissions-using-megan-model-w2002570697.md",
+  "md_sha256": "93b5e664b09be3f4ff71d15dc672f218a6bba8955ac65f7e4e12cd65a08fe997",
+  "source_sha256": "bd2c5cd7087b0c496562524ed4d6f134881f79a50546aac3c273947108398633",
+  "canonical_title": "Estimates of global terrestrial isoprene emissions using MEGAN (Model of Emissions of Gases and Aerosols from Nature)",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:40:49.024730+00:00"
+}
