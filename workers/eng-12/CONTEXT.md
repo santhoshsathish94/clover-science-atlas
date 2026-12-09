@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:03 UTC] `PMC-6399703` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:04 UTC] `PMC-4860034` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:06 UTC] `PMC-3983127` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:07 UTC] `PMC-4676763` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 03:16 UTC] `PMC-2583086` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 03:17 UTC] `PMC-7839219` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 03:17 UTC] `PMC-11426200` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=4/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 03:17 UTC] `PMC-5940016` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("This review outlines the history, recent advances, and mechanistic underpinnings" [s:001]; "This review i

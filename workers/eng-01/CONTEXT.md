@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:04 UTC] `PMC-7326367` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 9, in <module>\nAssertionError', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:06 UTC] `ARXIV-1411.4038` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:08 UTC] `ARXIV-1407.5225` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a review/perspective piece. Span s:001 explicitly frames the work as "we discuss the characteristics… we review current efforts
 - [2026-12-09 03:08 UTC] `ARXIV-1203.1005` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
@@ -27,3 +26,4 @@ Span s:001 identifies it as an overview ("Concept
 - [2026-12-09 03:12 UTC] `ARXIV-2506.13538` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical study that surveys 1,899 open-source MCP servers, cataloguing their health, security, and maintainability characte
 - [2026-12-09 03:12 UTC] `ARXIV-1811.06128` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("This paper surveys the recent attempts…") and a methodological perspective/tour d'horizon. Spans s:001–s:
 - [2026-12-09 03:15 UTC] `PMC-3304120` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
+- [2026-12-09 03:17 UTC] `ARXIV-1605.05488` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
