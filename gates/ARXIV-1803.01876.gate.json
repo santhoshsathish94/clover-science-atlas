@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1803.01876",
   "md_path": "streams/physics/solved/2018-edge-states-and-topological-invariants-of-non-hermitian-systems-arxiv-1803.01876.md",
-  "md_sha256": "7980b288fed6ed21a392aff2301fe111037ef7f43be8aaa3e90ca1f32c7dbc5e",
+  "md_sha256": "1e87c11a29d4980e10b0d226f5695488b2e456beccff55627b09a4e6a5ca35cb",
   "source_sha256": "5538598ef8c1ed58915e5b67b9533a1ed43fadcf2b4a4e10f571f496dde64e0e",
   "canonical_title": "Edge States and Topological Invariants of Non-Hermitian Systems",
   "canonical_year": 2018,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:17:15.330468+00:00"
+  "verified_at": "2026-12-09T05:41:58.405776+00:00"
 }
