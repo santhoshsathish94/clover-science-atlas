@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7801665",
+  "md_path": "streams/neuroscience/solved/2021-perineuronal-nets-stabilize-the-grid-cell-network-pmc-7801665.md",
+  "md_sha256": "77551e33f25c6b0727dc9d308ad452c4108db7346b00fdaf5a38d222898fcb57",
+  "source_sha256": "abec7983cfc814b682efafb7a9b58e35f7ff0116347c6fa953e5d0022f24d4c3",
+  "canonical_title": "Perineuronal nets stabilize the grid cell network",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:51:58.820558+00:00"
+}

@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:49 UTC] `PMC-5386840` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): This paper is a consensus-based classification and terminology framework (NAMING_CONVENTION), not a solved problem, discovery, mechanism, or
 - [2026-12-09 01:49 UTC] `PMC-3200068` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-09 01:49 UTC] `PMC-5879496` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): CONCORD-3 is a large-scale descriptive surveillance study that compiles five-year net survival estimates from 322 population-based registrie
 - [2026-12-09 01:49 UTC] `PMC-5705936` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 01:51 UTC] `PMC-3079639` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 01:51 UTC] `PMC-7025157` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a worldwide burden estimation exercise: it compiles incidence and mortality figures for cervical cancer in 2018 from the GLOBOC
 - [2026-12-09 01:51 UTC] `W2132260239` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 01:51 UTC] `PMC-4472365` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale systematic analysis and benchmark compilation of BMI trends across 199 countries using a Bayesian hierarchical mo
