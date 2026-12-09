@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2110.04544",
+  "md_path": "streams/computer-science/solved/2023-clip-adapter-better-vision-language-models-with-feature-adapters-arxiv-2110.04544.md",
+  "md_sha256": "8e141de2e328a1123a1a64dd4822a760ec14b37bcf4f209301b93fb158274f56",
+  "source_sha256": "3427d928ca9f84e6ebc7b69eeee883ba32fbac5483a439e077c3830e00bc79d4",
+  "canonical_title": "CLIP-Adapter: Better Vision-Language Models with Feature Adapters",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:18:04.979064+00:00"
+}
