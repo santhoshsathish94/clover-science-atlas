@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7005094",
+  "md_path": "streams/computer-science/solved/2019-gorilla-in-our-midst-an-online-behavioral-experiment-builder-pmc-7005094.md",
+  "md_sha256": "aa5b633f7f97bf994604e9b4e6e113276d75ec954b01b88fa6cde25f53eb2a5e",
+  "source_sha256": "d49a83946e8df01086c74a374451e1e05becbf3d78de0052be03c180600aa0bb",
+  "canonical_title": "Gorilla in our midst: An online behavioral experiment builder",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:47:48.490087+00:00"
+}
