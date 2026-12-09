@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2924812138",
+  "md_path": "streams/engineering/solved/2019-rational-molecular-passivation-for-high-performance-perovskite-light-w2924812138.md",
+  "md_sha256": "5258bfd67f488c845544bff089b8fea3f30c944dd38ce2d9754bf68111ed626d",
+  "source_sha256": "bbd3cd67bfcf4230884f310cdf8733e00017c0082865567c9b699f2c94f9a878",
+  "canonical_title": "Rational molecular passivation for high-performance perovskite light-emitting diodes",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:32:56.884732+00:00"
+}
