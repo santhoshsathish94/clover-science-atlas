@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5067632",
+  "md_path": "streams/physics/solved/2016-lobster-a-tool-to-extract-chemical-bonding-from-plane-wave-based-dft-pmc-5067632.md",
+  "md_sha256": "b7d2a88a4a1440cb7352e4f0c6eccacd4f7587b1a7fc5ed4b9b683b5a399c39d",
+  "source_sha256": "04a3af123690ddf9b0ef05616ff9c05e862a00b71e2580ca04ad6a68ed0a2311",
+  "canonical_title": "LOBSTER: A tool to extract chemical bonding from plane\u2010wave based DFT",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:43:00.555385+00:00"
+}
