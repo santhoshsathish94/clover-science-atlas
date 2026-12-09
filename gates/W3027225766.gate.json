@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3027225766",
+  "md_path": "streams/computer-science/solved/2020-a-spatial-temporal-attention-based-method-and-a-new-dataset-for-remo-w3027225766.md",
+  "md_sha256": "364d431e954d3f80544e4f5891a2dc36786b91d6deff8722028ae202a41f4572",
+  "source_sha256": "fc25eb96d350cd1627f471f4c8ed41d69d54cca86237b6072379eab516addc3c",
+  "canonical_title": "A Spatial-Temporal Attention-Based Method and a New Dataset for Remote Sensing Image Change Detection",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:56:14.858090+00:00"
+}
