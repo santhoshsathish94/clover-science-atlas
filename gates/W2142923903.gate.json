@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2142923903",
+  "md_path": "streams/physics/solved/2006-a-unified-merger-driven-model-of-the-origin-of-starbursts-quasars-th-w2142923903.md",
+  "md_sha256": "2c4d0432500d9094518fbe10be3c83074ca4cad13015c97daa6a1f9ac85d90e0",
+  "source_sha256": "6b52a417c88c64da74b00ac123eac54676114fb1d13c6501265c97d7de4f208e",
+  "canonical_title": "A Unified, Merger\u2010driven Model of the Origin of Starbursts, Quasars, the Cosmic X\u2010Ray Background, Supermassive Black Holes, and Galaxy Spheroids",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:11:02.681577+00:00"
+}
