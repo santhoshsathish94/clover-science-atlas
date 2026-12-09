@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1965776348",
+  "md_path": "streams/economics/solved/2012-fiscal-policy-in-a-depressed-economy-w1965776348.md",
+  "md_sha256": "a62523c3177f22dcd1378ff2420f1c0f8800bcadc88b0cef72e5b4273d6d36b9",
+  "source_sha256": "00db48ff2be66cbe95acb2509633051ba7c78db1d1aa1eb3e6f13b402dd65065",
+  "canonical_title": "Fiscal Policy in a Depressed Economy",
+  "canonical_year": 2012,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:37:10.466499+00:00"
+}
