@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2405.16026",
+  "md_path": "streams/mathematics/solved/2026-a-new-approach-to-strong-convergence-arxiv-2405.16026.md",
+  "md_sha256": "17c50145778c652b66f18aaa85b0f07d2edbe02baaac5d7cf01e0dc853762b8b",
+  "source_sha256": "185405655949502abb3b18de946b80fa8828927831b36db057cac2df75979004",
+  "canonical_title": "A new approach to strong convergence",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:38:53.662351+00:00"
+}
