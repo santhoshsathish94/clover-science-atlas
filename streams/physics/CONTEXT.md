@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:44 UTC] `ARXIV-2305.12215` (`rejected_triage`): eng-11 rejected (SURVEY): These spans are a transcript of lecture notes (s:001) providing an introductory overview of Loop Quantum Gravity. The content covers motivat
 - [2026-12-08 23:51 UTC] `ARXIV-2205.03309` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 23:55 UTC] `ARXIV-2203.03505` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
 - [2026-12-09 00:00 UTC] `ARXIV-2202.08802` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
@@ -19,3 +18,4 @@
 - [2026-12-09 00:49 UTC] `ARXIV-1207.6885` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:52 UTC] `ARXIV-1207.1637` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:03 UTC] `ARXIV-1808.00299` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 83, in <module>\nAssertionError: S0 did not fully map to S1, overlap = [[ 0.82274228-3.44626034e-18j -0.24097563+2.409
+- [2026-12-09 01:06 UTC] `ARXIV-1806.02856` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 55, in <module>\nAssertionError: Destructive regime: disorder should assist transport. Got T_disordered=0.693767, T_clean=1.137778'] — avoid ungrounded glo
