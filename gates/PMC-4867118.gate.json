@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4867118",
+  "md_path": "streams/chemistry/solved/2016-a-general-alkyl-alkyl-cross-coupling-enabled-by-redox-active-esters-pmc-4867118.md",
+  "md_sha256": "1dbc5b2f485c1a449eafee58b92ee6feefd88afce66527367899d6f97960a0d7",
+  "source_sha256": "30426ad74b04ac0998a24997c9fd3de9ca72f79fa808f239dcbb61d987524078",
+  "canonical_title": "A general alkyl-alkyl cross-coupling enabled by redox-active esters and alkylzinc reagents",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:48:04.616914+00:00"
+}
