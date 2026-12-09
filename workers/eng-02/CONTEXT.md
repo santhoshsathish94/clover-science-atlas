@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:02 UTC] `ARXIV-1708.02709` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("we review significant deep learning related models and methods", s:001; "We review major deep lea
 - [2026-12-09 02:02 UTC] `PMC-9281254` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey/review article. The title itself declares "state of the art, current trends and challenges," and spans s:00
 - [2026-12-09 02:02 UTC] `PMC-12003158` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:02 UTC] `W2158847908` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-09 02:11 UTC] `ARXIV-1902.04885` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a comprehensive survey and framework proposal, not a solved problem or novel mechanism.
 Span s:002 explicitly states "we provid
 - [2026-12-09 02:15 UTC] `W1615991656` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:15 UTC] `PMC-11186750` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
