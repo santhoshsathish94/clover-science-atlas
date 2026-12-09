@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2703732",
+  "md_path": "streams/mathematics/solved/2009-bayesian-model-selection-for-group-studies-pmc-2703732.md",
+  "md_sha256": "4f8ac22427b7779ac6f81e0a7707d43b6744dc76d6addf481afdb8d3dc94efa6",
+  "source_sha256": "68091ba4e6e94625dd55173a60142717b46b19ae35c545241d10fb4bcee9f956",
+  "canonical_title": "Bayesian model selection for group studies",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:38:56.645622+00:00"
+}
