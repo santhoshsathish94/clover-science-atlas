@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3869884",
+  "md_path": "streams/biology-genetics/solved/2013-metabolites-produced-by-commensal-bacteria-promote-peripheral-regula-pmc-3869884.md",
+  "md_sha256": "a94e54b9413a8766b03a11f68a4995de28f04b37c570a513897ab5dfcb7bafa8",
+  "source_sha256": "c7d47fc3725f452ad3cbbcbedaf279b3482fde837716dc871814dbcdca3485c4",
+  "canonical_title": "Metabolites produced by commensal bacteria promote peripheral regulatory T-cell generation",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:55:23.873135+00:00"
+}
