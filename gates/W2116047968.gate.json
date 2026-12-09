@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2116047968",
+  "md_path": "streams/economics/solved/2003-the-empirics-of-growth-an-update-w2116047968.md",
+  "md_sha256": "dee9e65996028c5edb52612b9ae5a74b1725d3d9f0bd4be1696813501b4b1bd4",
+  "source_sha256": "827e15f192779b23460946b14cf6ad03a75dd5158c50756e0814b16f1324b663",
+  "canonical_title": "The Empirics of Growth: An Update",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:40:52.301433+00:00"
+}
