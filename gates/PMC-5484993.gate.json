@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5484993",
+  "md_path": "streams/materials/solved/2017-c-1s-peak-of-adventitious-carbon-aligns-to-the-vacuum-level-dire-con-pmc-5484993.md",
+  "md_sha256": "bdef04cef67de6736dcd508df0aac873af33c2f3b0bd87347b74e5468c59e88f",
+  "source_sha256": "13d3e80adaa1552dd678ee1ede305c70a6b0c9c0287beac571496b12dd59851e",
+  "canonical_title": "C 1s Peak of Adventitious Carbon Aligns to the Vacuum Level: Dire Consequences for Material's Bonding Assignment by Photoelectron Spectroscopy",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:53:34.120681+00:00"
+}
