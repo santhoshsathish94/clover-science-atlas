@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6782185",
+  "md_path": "streams/neuroscience/solved/1999-competitive-mechanisms-subserve-attention-in-macaque-areas-v2-and-v4-pmc-6782185.md",
+  "md_sha256": "fb777f8baf224b1c50eca3f4c56c8c81c33be33a5b2c4b008b1900277de8dfd7",
+  "source_sha256": "d2e4c6b8655f93e2e81f3481d8d6a5f5ad44e9258bb4e4fd578ddf5c362d4626",
+  "canonical_title": "Competitive Mechanisms Subserve Attention in Macaque Areas V2 and V4",
+  "canonical_year": 1999,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:56:09.782461+00:00"
+}
