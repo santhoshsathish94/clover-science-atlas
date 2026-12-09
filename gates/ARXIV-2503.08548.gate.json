@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2503.08548",
+  "md_path": "streams/engineering/solved/2026-tla-tactile-language-action-model-for-contact-rich-manipulation-arxiv-2503.08548.md",
+  "md_sha256": "85853bb0580d3c4ebca15c306143c4df28d1f0a469786239493161f5cde4453f",
+  "source_sha256": "85fd5204aa684455658323af46aa4ffa4f0443275b12effbf1d24df553ae67cb",
+  "canonical_title": "TLA: tactile-language-action model for contact-rich manipulation",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:44:24.354927+00:00"
+}
