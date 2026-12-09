@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8714082",
+  "md_path": "streams/biology-genetics/solved/2021-multivariable-association-discovery-in-population-scale-meta-omics-s-pmc-8714082.md",
+  "md_sha256": "a85fea4caf2f0112be4cf92a34cef595504e1fd0cff1f809d76ad7e04016e7f3",
+  "source_sha256": "f446ffaee3f0d7d5a1b6d243cf1cd39941dff9d3c1fef6e8cbc9f674e692dc08",
+  "canonical_title": "Multivariable association discovery in population-scale meta-omics studies",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:50:18.553065+00:00"
+}
