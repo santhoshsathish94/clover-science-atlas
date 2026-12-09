@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1707.03321",
+  "md_path": "streams/neuroscience/solved/2018-a-deep-learning-architecture-for-temporal-sleep-stage-classification-arxiv-1707.03321.md",
+  "md_sha256": "2bd163093c526dfd4b4b22145830322f770be3ad913feec3dd6867d900025d2e",
+  "source_sha256": "412de9225ab03864501419ca2629b70585ef4da7db14ef14dfe71b7fb93ddba7",
+  "canonical_title": "A Deep Learning Architecture for Temporal Sleep Stage Classification Using Multivariate and Multimodal Time Series",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:08:39.306746+00:00"
+}

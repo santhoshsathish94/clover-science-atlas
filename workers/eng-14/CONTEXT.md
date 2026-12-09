@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:59 UTC] `PMC-2820389` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:02 UTC] `PMC-5972549` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:03 UTC] `PMC-2928471` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:03 UTC] `PMC-6361521` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a national epidemiological trend analysis reporting obesity prevalence estimates across NHANES survey periods (1988–2014). It
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 03:07 UTC] `PMC-7140977` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a perspective/commentary piece, not a report of a solved problem, novel method, or empirical discovery. Span s:002 frames the c
 - [2026-12-09 03:08 UTC] `PMC-4552923` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a Delphi-based consensus report that produces classification guidelines (ICD-11 gastritis/duodenitis taxonomy), a naming conven
 - [2026-12-09 03:08 UTC] `W4291016468` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:08 UTC] `PMC-7281356` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a descriptive case series reporting clinical characteristics (fever, rash, shock prevalence, coronary artery findings) of 58 c
