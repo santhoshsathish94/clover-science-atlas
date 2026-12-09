@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5296644",
   "md_path": "streams/engineering/solved/2017-hydraulic-hydrogel-actuators-and-robots-optically-and-sonically-camo-pmc-5296644.md",
-  "md_sha256": "bf6f78ae22b0fb2347dd055023335925da1a649ff396cf52be5a46550c8a2041",
+  "md_sha256": "7d76196d3bd23fcab9d05aec330609bf5030e94d8fc0765145364f127deae77c",
   "source_sha256": "59eb28159f246e2f7bcf6421bcfa180f0d73e2a991334db4f20814c32a1f36d6",
   "canonical_title": "Hydraulic hydrogel actuators and robots optically and sonically camouflaged in water",
   "canonical_year": 2017,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:23:16.771191+00:00"
+  "verified_at": "2026-12-09T05:53:52.300998+00:00"
 }
