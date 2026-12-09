@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11493145",
+  "md_path": "streams/materials/solved/2019-evidence-for-moir-excitons-in-van-der-waals-heterostructures-pmc-11493145.md",
+  "md_sha256": "af00e5307fea95fb76b4379b2b2e6a880b7f7f337962d3d1bb1c86f8c137603d",
+  "source_sha256": "7dbbcf115a769c3f67b8640cd7e82463c52f2c3d34c93c5dfffb633fb9d1962b",
+  "canonical_title": "Evidence for moir\u00e9 excitons in van der Waals heterostructures",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:50:16.500970+00:00"
+}
