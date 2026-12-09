@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4339726",
+  "md_path": "streams/medicine/solved/2014-stopp-start-criteria-for-potentially-inappropriate-prescribing-in-ol-pmc-4339726.md",
+  "md_sha256": "f7c9ca99623c3377142018447bf5c972af439be6f229daf21312f49f00fdae50",
+  "source_sha256": "29db25a389bd55cf3fd44035298e6c87dd55e3ecb3d79fa66c9b4fa232f1e19d",
+  "canonical_title": "STOPP/START criteria for potentially inappropriate prescribing in older people: version 2",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:34:46.501143+00:00"
+}
