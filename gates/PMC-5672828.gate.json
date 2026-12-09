@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5672828",
+  "md_path": "streams/medicine/solved/2017-computational-radiomics-system-to-decode-the-radiographic-phenotype-pmc-5672828.md",
+  "md_sha256": "5dc11ab1132180a66cb0f0b68a07152d4894e95d87193c13e6babbea35b6488c",
+  "source_sha256": "57b937f5439c7a439f6639406a1063c7e6c271c62982353f4b27d80fe0253ef3",
+  "canonical_title": "Computational Radiomics System to Decode the Radiographic Phenotype",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:26:45.608459+00:00"
+}
