@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1711.09343",
+  "md_path": "streams/materials/solved/2018-a-broadband-achromatic-metalens-for-focusing-and-imaging-in-the-visi-arxiv-1711.09343.md",
+  "md_sha256": "5d9894df85667e61021e6b22ad67ba6f296359ad0656d91d0c7ac24d8e95a56b",
+  "source_sha256": "9948faf657d242a0a306d81c8edeaed53f11c3927ce9a838b42818e7d010dc23",
+  "canonical_title": "A broadband achromatic metalens for focusing and imaging in the visible",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:59:29.563810+00:00"
+}
