@@ -12,136 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 899a2e7268bdc9d5344e01a222e8d0ec3f58b7076c665a29354d61f9466d3aca
-one_sentence_insight: Uniaxial compression of puckered black phosphorus inverts the bonding character
-  of frontier orbitals, reversibly driving the bandgap from direct semiconductor through semimetal to
-  metal.
-the_trick: The authors decompose the tight-binding Hamiltonian at the Γ point into four symmetry families
-  labeled by (m,n) indices reflecting symmetric and antisymmetric combinations of s and p_z orbitals between
-  top and bottom sublattices. This reveals that vertical compression drives the puckered layer toward
-  a flatter geometry where the sign of the inter-sublattice hopping M_z flips, inverting which orbital
-  combination is bonding versus anti-bonding and closing the gap. The symmetry-based decomposition turns
-  an opaque numerical band-structure change into a transparent two-level sign-inversion mechanism.
-counterfactual: Without the symmetry-resolved tight-binding decomposition, DFT band structures alone would
-  show the gap closing under strain but would not reveal the orbital-level bonding-inversion mechanism
-  responsible. One would lack any analytical handle connecting lattice geometry to the electronic transition,
-  making predictive strain engineering impossible.
+one_sentence_insight: Uniaxial compression of puckered black phosphorus inverts the bonding/antibonding
+  ordering of frontier orbitals, driving a semiconductor-to-metal transition without breaking crystal
+  symmetry.
+the_trick: The authors recognize that vertical compression does not break C₂ₕ symmetry but instead drives
+  the top and bottom sublattices toward equivalence, which reverses the energy ordering of symmetric versus
+  antisymmetric p_z orbital combinations. This inversion—unique to the puckered geometry and absent in
+  flat graphene—closes the band gap and produces a semiconductor-to-semimetal-to-metal sequence.
+counterfactual: Without recognizing that puckering inverts bonding/antibonding ordering relative to a
+  flat layer, one would expect compression to behave trivially (as in graphene) and miss the semiconductor-metal
+  transition entirely. The entire predictive power of the tight-binding model rests on this geometric
+  insight.
 enabling_conditions:
-- Puckered C_2h crystal symmetry with four atoms per unit cell allowing symmetry-resolved Hamiltonian
-  decomposition
-- Vertical compression constraint (fixed z = ±h) that smoothly tunes the layer from puckered toward flat
-  without breaking in-plane symmetry
-- PBEsol functional chosen for accuracy in conduction-band ordering under strain
-- Low-energy k·p effective Hamiltonian at Γ validated against full tight-binding and DFT
+- C₂ₕ point-group symmetry with σ_h reflection parity provides a conserved quantum number to classify
+  bands and separate the Hamiltonian into decoupled blocks.
+- DFT (PBEsol) band structure identifies orbital character (p_z, p_x) of each frontier band near Γ, grounding
+  the tight-binding parameterization.
+- Löwdin partitioning systematically reduces the multi-orbital problem to a low-energy k·p Hamiltonian
+  with fitted parameters (γ₁ = 6.85 eV·Å).
+- Uniaxial strain along z preserves the relevant symmetry while smoothly tuning the interlayer-sublattice
+  distance, enabling continuous gap tracking.
 problem_structure:
-  objects: Monolayer black phosphorus with puckered lattice (four atoms per unit cell, C_2h point group),
-    sp³-derived s/p_x/p_y/p_z orbitals, Bloch Hamiltonian at Γ decomposed into four (m,n) symmetry blocks,
-    and a k·p effective Hamiltonian coupling valence and conduction bands via k_x.
-  unknown: The evolution of the bandgap as a function of vertical compression ratio h/h₀, including the
-    critical compression at which the semiconductor-metal transition occurs and the orbital mechanism
-    driving it.
-  constraints: C_2h point-group symmetry (no z- or x-reflection symmetry, unlike graphene's D_6h); all
-    four atoms couple through s, p_x, p_y, and p_z orbitals simultaneously; rigid vertical compression
-    with fixed z = ±h constraints; PBEsol exchange-correlation functional required for correct conduction-band
-    ordering.
-  objective: Identify the critical compression ratio at which the bandgap closes, classify the sequence
-    of electronic phases (direct semiconductor → indirect semiconductor → semimetal → metal), and establish
-    the orbital-level mechanism (bonding inversion) responsible for the transition.
-  regime: Two-dimensional monolayer, near-Γ low-energy expansion, moderate vertical compression from h/h₀
-    = 1.0 down to approximately 0.70; the model breaks down below h/h₀ ~ 0.2 where the lattice reconstructs
-    into a nearly square configuration.
-  invariants: C_2h point-group symmetry is preserved under rigid vertical compression; the total number
-    of symmetry families (four) in the tight-binding decomposition remains fixed; the gap magnitude |2M_z|
-    is preserved under sign flip of M_z, passing continuously through zero.
+  objects: Four-atom unit cell of puckered black phosphorus monolayer (Cᵀ, Dᵀ, Cᴮ, Dᴮ), p-orbital tight-binding
+    Hamiltonian at Γ, k·p effective Hamiltonian with C₂ₕ symmetry labels, and uniaxial strain parameter
+    h/h₀.
+  unknown: The band gap as a function of uniaxial compression h/h₀, and the critical strain values at
+    which the material transitions from direct-gap semiconductor to indirect-gap semiconductor to semimetal
+    to metal.
+  constraints: C₂ₕ point-group symmetry must be preserved; σ_h parity is even for both valence and conduction
+    bands at Γ; four conduction bands are nearly degenerate near Γ with strain-sensitive ordering; p_z
+    states do not decouple from p_x states because the principal axis lies in-plane.
+  objective: Predict and confirm via DFT the strain-driven semiconductor-to-metal transition and identify
+    the symmetry mechanism (bonding/antibonding inversion) responsible for gap closure.
+  regime: Two-dimensional monolayer, near-Γ region of the Brillouin zone, moderate uniaxial compression
+    (h/h₀ from 1.0 down to ~0.2), DFT GGA/PBEsol level with tight-binding symmetry decomposition.
+  invariants: C₂ₕ symmetry (including σ_h parity) is preserved under out-of-plane compression; the trace
+    of the 2×2 p_z Hamiltonian block equals 2Σ_z regardless of strain; total number of bands and orbital
+    character assignments remain fixed until lattice reconstruction below h/h₀ ≈ 0.2.
 failed_attempts:
-- approach: Direct ab initio and extended tight-binding band-structure calculations without a symmetry-derived
-    low-energy effective Hamiltonian.
+- approach: Extended tight-binding and ab initio band structure calculations without a symmetry-grounded
+    low-energy Hamiltonian
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous studies computed band structures of monolayer black phosphorus using extended
-    tight-binding and ab initio methods but never constructed an effective low-energy Hamiltonian grounded
-    in C_2h crystal symmetry, leaving no analytical handle on how strain reshapes the bands or why the
-    gap closes at the orbital level.
+  why_it_failed: Previous studies computed band structures numerically but never constructed an effective
+    low-energy Hamiltonian grounded in C₂ₕ crystal symmetry, leaving no analytical handle on how strain
+    modifies the gap or why the ordering of nearly degenerate conduction bands changes under deformation.
   span: s:003
-- approach: Attempting to guess a simple tight-binding model by analogy with graphene's decoupled p_z
-    states.
+- approach: Naive tight-binding or simple perturbation theory applied to the full multi-orbital problem
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: The puckered structure breaks both z- and x-reflection symmetries, reducing the point
-    group from D_6h to C_2h, which forces all four atoms to couple through s, p_x, p_y, and p_z orbitals
-    simultaneously—unlike graphene where p_z states decouple cleanly—making it impossible to guess a simple
-    tight-binding model without systematic symmetry-based construction.
-  span: s:007
+  failure_class: ill_conditioning
+  why_it_failed: Because the principal axis lies in-plane, none of the p-orbital states decouple from
+    others (unlike graphene's p_z sector), making naive perturbation theory insufficient without a systematic
+    symmetry-based partitioning scheme to separate the strongly coupled bands.
+  span: s:014
 operator_interface:
   requires:
-  - A crystalline system whose point group permits a symmetry decomposition of the tight-binding Hamiltonian
-    into decoupled blocks at a high-symmetry point
-  - A continuous external deformation parameter (strain) that smoothly interpolates between two geometric
-    limits with distinct orbital bonding character
-  - A low-symmetry lattice where frontier orbitals mix (preventing naive decoupled tight-binding models)
+  - A multi-atom unit cell whose sublattice geometry admits a tunable structural parameter (e.g., inter-sublattice
+    distance or puckering amplitude) that can be driven toward a higher-symmetry limit
+  - A point-group symmetry with a discrete reflection or inversion parity that labels frontier-orbital
+    states into even/odd families
+  - A tight-binding or k·p Hamiltonian whose inter-sublattice hopping matrix elements have known sign
+    structure in the flat and puckered limits
   produces:
-  - A symmetry-labeled tight-binding decomposition valid at the high-symmetry point, with blocks indexed
-    by irreducible representations
-  - A predicted continuous trajectory of band-gap closure (semiconductor → indirect → semimetal → metal)
-    as a function of the deformation parameter
-  - An effective low-energy k·p Hamiltonian near the high-symmetry point encoding anisotropic effective
-    masses
+  - A continuous strain-to-gap tuning curve mapping structural deformation to semiconductor–semimetal–metal
+    phase boundaries
+  - A symmetry-grounded low-energy effective Hamiltonian parameterized by fitted coupling constants valid
+    near the high-symmetry point
   conflicts_with:
-  - Deformations so large that the crystal topology changes (e.g., lattice reconstruction to a different
-    Bravais lattice), invalidating the original symmetry decomposition
-  - Systems where frontier orbital character does not invert between the two geometric limits (no bonding/anti-bonding
-    sign change in the relevant hopping parameter)
+  - Strain magnitudes that drive the lattice past a reconstructive structural phase transition, destroying
+    the original orbital manifold and symmetry labels
+  - Systems where frontier-orbital states lack a clean parity decomposition under the relevant point group,
+    preventing separation into symmetric/antisymmetric families
 operator_card:
-  operator_class: unclassified_novel
-  proposed_operator_class: symmetry_protected_spectral_flow_via_deformation
-  abstract_form: 'A continuous external deformation smoothly interpolates a low-symmetry lattice between
-    two geometric limits whose distinct point-group symmetries cause the bonding/anti-bonding character
-    of frontier orbitals to invert, driving a topological band-ordering reversal that closes the energy
-    gap.
+  operator_class: symmetry_annihilation
+  abstract_form: 'A continuous structural deformation parameter drives a multi-sublattice system toward
+    a higher-symmetry configuration where formerly inequivalent sublattices become identical, causing
+    the energy ordering of symmetric versus antisymmetric eigenstate combinations to invert and the spectral
+    gap to close.
 
     '
-  before_state: 'A crystalline system with a puckered (or otherwise low-symmetry) geometry where frontier
-    orbitals are strongly mixed across sublattices, yielding a direct or nearly-direct bandgap semiconductor
-    with no simple decoupled tight-binding description.
+  before_state: 'A multi-atom unit cell with lower-symmetry geometry (e.g., puckered or buckled) in which
+    sublattices are inequivalent, frontier orbitals split into bonding and antibonding families with a
+    definite energy ordering, and a finite spectral gap separates valence from conduction states.
 
     '
-  obstacle: 'The low point-group symmetry causes all frontier orbitals to couple simultaneously, preventing
-    a naive tight-binding decomposition; without a symmetry-grounded effective Hamiltonian, there is no
-    analytical prediction of how continuous deformation reshapes the band ordering.
+  obstacle: 'Inter-band coupling among frontier orbitals prevents clean decoupling or simple perturbation
+    theory; the band ordering near the high-symmetry point is extremely sensitive to deformation, and
+    no analytical handle exists on how strain modifies the gap without a symmetry-grounded partitioning
+    scheme.
 
     '
-  transformation: '(1) Identify the point-group irreducible representations of valence and conduction
-    states at the high-symmetry point. (2) Decompose the tight-binding Hamiltonian into symmetry-labeled
-    blocks using the irreducible representations. (3) Apply a continuous geometric deformation that smoothly
-    changes the relative sign of the dominant inter-sublattice hopping parameter, inverting the bonding/anti-bonding
-    character of the frontier orbitals and reversing the band ordering.
+  transformation: 'Apply a continuous external deformation (e.g., uniaxial compression) that monotonically
+    reduces the structural asymmetry parameter toward zero, driving the system toward a higher-symmetry
+    limit where formerly distinct sublattices become equivalent; at the symmetry-enhanced point the bonding/antibonding
+    energy ordering of symmetric vs. antisymmetric orbital combinations inverts, closing the gap.
 
     '
-  invariant_exploited: 'The point-group symmetry (specifically the horizontal mirror σ_h in C_{2h}) remains
-    exact throughout the deformation; it labels the Hamiltonian blocks and determines which momentum matrix
-    elements are nonzero, ensuring the band-ordering inversion is a symmetry-protected spectral flow rather
-    than an accidental crossing.
+  invariant_exploited: 'The discrete reflection (or inversion) parity σ_h of the point group labels each
+    frontier orbital as even or odd; this parity is preserved under the deformation, so eigenstates remain
+    in well-separated symmetry sectors throughout the transformation, and the sign of the inter-sublattice
+    hopping matrix element M_z (negative in the flat limit) determines which parity sector is bonding—when
+    sublattices become equivalent, the bonding/antibonding assignment inverts relative to the puckered
+    limit.
 
     '
-  cost_paid: 'The effective k·p Hamiltonian is valid only in a neighborhood of the high-symmetry point
-    and breaks down under extreme deformation; the DFT calculations require a carefully chosen exchange-correlation
-    functional sensitive to conduction-band ordering; the rigid-constraint deformation assumption excludes
-    inhomogeneous strain or out-of-plane relaxation effects.
+  cost_paid: 'The effective Hamiltonian parameters (coupling constants, mass anisotropy terms) must be
+    fitted to ab initio band structures near the high-symmetry point; the model assumes a direct-gap approximation
+    and is calibrated at equilibrium, so its predictive accuracy degrades for strain directions that mix
+    multiple near-degenerate conduction bands; the tight-binding symmetry decomposition is valid only
+    within the range where the original orbital manifold is preserved.
 
     '
   preconditions:
-  - The crystal must possess a point group whose irreducible representations can be used to block-diagonalize
-    the tight-binding Hamiltonian at a high-symmetry k-point.
-  - A continuous deformation parameter must exist that smoothly changes the sign of at least one dominant
-    inter-sublattice hopping integral without breaking the relevant symmetry.
-  - The frontier orbital character must be such that bonding/anti-bonding assignment inverts between the
-    two geometric limits (i.e., the relevant hopping parameter changes sign).
+  - The unit cell contains at least two inequivalent sublattices whose structural distinction can be tuned
+    by an external parameter toward equivalence
+  - A point-group symmetry exists with a discrete reflection or inversion that assigns definite parity
+    to the frontier orbitals
+  - The inter-sublattice hopping matrix elements have a sign structure that guarantees bonding/antibonding
+    inversion at the symmetry-enhanced limit
+  - The deformation does not trigger a reconstructive structural phase transition within the tuning range
+    of interest
   failure_modes:
-  - Under extreme deformation the lattice reconstructs into a different crystal structure, invalidating
-    the original symmetry decomposition and tight-binding parameterization.
-  - If the exchange-correlation functional is insufficiently accurate for conduction-band ordering, the
-    predicted band-crossing points and transition strains will be misplaced.
-  - If the deformation is inhomogeneous or allows full atomic relaxation beyond the imposed constraint,
-    the clean symmetry-protected spectral flow may be disrupted or gapped.
+  - Excessive deformation drives the lattice into a new structural phase (e.g., a square reconstruction)
+    where the original symmetry labels and orbital manifold are destroyed, invalidating the tight-binding
+    decomposition
+  - Strain applied along a direction that couples multiple near-degenerate conduction bands causes band-ordering
+    crossings not captured by the leading-order effective Hamiltonian
+  - The direct-gap approximation breaks down when the gap closes and indirect valleys (at non-Γ k-points)
+    become energetically competitive, requiring multi-valley treatment beyond the single-Γ model
 sources:
 - id: ARXIV-1401.1801
   title: Strain-Induced Gap Modification in Black Phosphorus
@@ -149,32 +147,22 @@ sources:
 solves:
 - P-strain-induced-gap-modification-in-black-phosphorus
 uses:
-- symmetry_decomposition_of_hamiltonian
-- bonding_anti_bonding_inversion_via_geometric_deformation
-- low_energy_effective_hamiltonian_via_kp_theory
-- lowdin_partitioning_for_effective_mass
+- tight-binding-symmetry-decomposition
+- lowdin-partitioning-effective-hamiltonian
+- point-group-parity-labeling
 breaks_obstacle:
-- orbital_mixing_in_low_symmetry_lattice_blocks_simple_tight_binding
-- no_analytical_handle_on_strain_response_without_symmetry_derived_hamiltonian
-depends_on:
-- id: ARXIV-1401.4133
-  span: s:003
-  reason: Prior work computed band structure of monolayer black phosphorus via extended tight-binding
-    and ab initio methods but did not construct a low-energy effective Hamiltonian or predict strain-driven
-    gap closure; this paper explicitly builds on that foundation.
-- id: ARXIV-1401.4117
-  span: s:003
-  reason: Prior work demonstrated thickness-tunable direct band gap in few-layer black phosphorus FETs;
-    this paper extends to strain-tunable gap closure in monolayer limit.
-combines_with:
-- ARXIV-1903.02560
+- inter-band-coupling-blocks-simple-perturbation
+- missing-analytical-handle-on-strain-response
+depends_on: []
+combines_with: []
 provenance:
+  memory_snapshot_sha: ef665ed52e24
   domain_engineer:
     role: eng-05
-    exec_on: eng-05
-    box: BoxB
-    port: '19005'
-    tok_s: 63.78
+    exec_on: eng-02
+    box: BoxA
+    port: '19002'
+    tok_s: 66.49
   clarity_editor:
     role: eng-08
     exec_on: eng-05
@@ -189,71 +177,66 @@ provenance:
     box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-05
+    box: BoxB
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-02
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Uniaxial compression perpendicular to a monolayer of black phosphorus can reversibly tune its bandgap from a direct semiconductor through an indirect semiconductor and semimetal all the way to a metal, because the puckered lattice geometry causes bonding/anti-bonding character of the frontier orbitals to invert as the layer flattens [s:001][s:026].
-- **The Trick:** The authors exploit the fact that vertical compression does *not* break the crystal symmetry but instead drives the system toward a more symmetric (flatter) state where the top and bottom sublattices become identical, which systematically reshuffles the energy ordering of conduction-band valleys relative to the valence band [s:016][s:020].
-- **Counterfactual:** Without the symmetry-based tight-binding decomposition into four families labeled by $(m,n)$ indices, one would not have understood *why* compression closes the gap—the DFT band structures alone show the transition but not the orbital-level mechanism of bonding inversion [s:017][s:020].
+- **One-Sentence Insight:** Uniaxial compression perpendicular to a black phosphorus monolayer can tune its band gap from a direct semiconductor through an indirect semiconductor and semimetal all the way to a metal, because the puckered lattice geometry causes bonding/antibonding character of the frontier orbitals to invert as the layer flattens [s:001][s:026].
+- **The Trick:** The authors exploit the fact that vertical compression does *not* break the crystal symmetry but instead drives the system toward a more symmetric state where the top (T) and bottom (B) sublattices become identical, which reverses the energy ordering of symmetric versus antisymmetric orbital combinations and closes the gap [s:016][s:020].
+- **Counterfactual:** Without recognizing that the puckering geometry inverts bonding/antibonding ordering relative to a flat layer (as in graphene), one would expect compression to behave trivially and miss the semiconductor-metal transition entirely [s:018][s:020].
 
 ## 1. What Was the Problem?
-Black phosphorus monolayer is a direct or nearly-direct bandgap semiconductor with a DFT GGA gap of 0.8 eV, but its electronic structure is strongly anisotropic and its puckered geometry makes it fundamentally different from graphene [s:010][s:007]. The key open problem was whether the bandgap could be controllably modified—specifically, whether mechanical strain applied perpendicular to the layer could close the gap and drive a semiconductor-metal transition [s:001][s:003]. Prior work had only computed the band structure of monolayer black phosphorus using extended tight-binding modeling and *ab initio* calculations, without constructing a low-energy effective Hamiltonian or predicting strain-driven gap closure [s:003]. Understanding the orbital-level mechanism of gap tuning was essential for any future device application [s:026].
+Black phosphorus monolayers are direct-bandgap or nearly-direct bandgap semiconductors with a DFT GGA gap of 0.8 eV [s:010]. The material's puckered structure, arising from flattened P₄ clusters retaining sp³ hybridization, gives it C₂ₕ symmetry rather than the D₆ₕ symmetry of graphene [s:007]. A unit cell contains four atoms (Cᵀ, Dᵀ, Cᴮ, Dᴮ) rather than two, and the puckering breaks reflection symmetry in both z and x directions [s:007]. The central question was whether the electronic structure—specifically the band gap—could be controlled by external strain, enabling device-relevant tuning of conductivity [s:003]. Prior work had obtained band structures via extended tight-binding and ab initio methods but had not constructed a predictive low-energy Hamiltonian or demonstrated strain-driven gap closure [s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Previous studies focused solely on obtaining the band structure of black phosphorus monolayers via extended tight-binding modeling and *ab initio* calculations, but none constructed an effective low-energy Hamiltonian grounded in the crystal symmetry [s:003]. Without such a Hamiltonian, there was no analytical handle on *how* strain would reshape the bands—numerical DFT alone shows the transition but not the orbital mechanism behind it [s:003][s:012]. The puckered structure breaks both $z$- and $x$-reflection symmetries, reducing the point group from $D_{6h}$ (graphene) to $C_{2h}$, which means all four atoms in the unit cell couple through $s$, $p_x$, $p_y$, and $p_z$ orbitals simultaneously—unlike graphene where $p_z$ states decouple cleanly [s:007][s:014]. This orbital mixing made it impossible to guess a simple tight-binding model; a systematic symmetry-based construction was needed [s:012][s:013].
+Previous studies focused on computing the band structure of black phosphorus monolayers using extended tight-binding modeling and ab initio calculations, but none constructed an effective low-energy Hamiltonian grounded in the crystal symmetry [s:003]. Without such a Hamiltonian, there was no analytical handle on how strain would modify the gap—the band ordering near Γ is extremely sensitive to deformation along x, with four conduction bands very close in energy whose relative order changes under strain [s:011]. The puckered geometry means that unlike graphene, where p_z states decouple cleanly, none of the states in black phosphorus decouple from others because the principal axis lies in-plane [s:014]. This inter-band coupling makes naive tight-binding or simple perturbation theory insufficient without a systematic symmetry-based partitioning scheme [s:014].
 
 ## 3. What Solution Worked
-The authors combined first-principles DFT calculations (Quantum ESPRESSO, PBEsol functional, 70 Ry cutoff, 10×8 Monkhorst-Pack k-grid) with a symmetry-derived $\mathbf{k}\cdot\mathbf{p}$ effective Hamiltonian at the $\Gamma$ point [s:009][s:012]. They identified the $C_{2h}$ point-group irreducible representations ($A_{u/g}$, $B_{u/g}$) of the valence and conduction band states and used $\sigma_h$ reflection symmetry to determine which momentum matrix elements $\langle \Psi_i | \hat{p}_{x/y} | \Psi_j \rangle$ are nonzero [s:012][s:013]. The leading-order Hamiltonian couples only through $k_x$ (since valence and conduction bands are both even under $\sigma_h$), with Löwdin partitioning providing corrections that capture effective-mass anisotropy [s:013][s:014]. Crucially, they then decomposed the tight-binding Hamiltonian at $\Gamma$ into four symmetry families labeled by $(m,n)$ indices and showed that vertical compression inverts the bonding/anti-bonding character of the frontier $p_z$-derived bands, closing the gap [s:016][s:017][s:020].
+The authors performed DFT calculations (Quantum ESPRESSO, PBEsol functional, 70 Ry cutoff, 10×8 Monkhorst-Pack k-grid) to obtain the band structure and identify the orbital character of each band near Γ [s:009][s:011]. Using the C₂ₕ point-group symmetry and σ_h reflection parity, they constructed a k·p effective Hamiltonian via Löwdin partitioning, with the leading coupling parameter γ₁ = 6.85 eV·Å [s:015]. They then applied uniaxial stress perpendicular to the layer and showed via both tight-binding symmetry arguments and DFT that compression drives a semiconductor-metal transition: at h/h₀ ≈ 0.94 the material becomes an indirect-gap semiconductor, and at h/h₀ ≈ 0.75 it transitions to metallic [s:022]. Below h/h₀ ≈ 0.2 the lattice transforms into a square configuration and the original band features are completely lost [s:023].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Determine the crystal structure.** Black phosphorus has a puckered layer built from flattened $\text{P}_4$ tetrahedra retaining $sp^3$ hybridization; the unit cell contains four atoms ($C^T, D^T, C^B, D^B$) with $C_{2h}$ symmetry [s:006][s:007].
-2. **Compute the band structure from first principles.** DFT with PBEsol gives a direct or nearly-direct gap of 0.8 eV at $\Gamma$; the valence band top is predominantly $p_z$, the lowest conduction band has mixed $p_x$/$p_z$ character, and a fourth conduction band with $p_y$ character lies very close in energy [s:009][s:010][s:011].
-3. **Build the low-energy Hamiltonian.** Using $\mathbf{k}\cdot\mathbf{p}$ theory and $C_{2h}$ symmetry, the leading coupling is $\gamma_1 k_x$ between valence and conduction bands; Löwdin partitioning adds $k_x^2$ and $k_y^2$ corrections that encode effective-mass anisotropy [s:012][s:014][s:015].
-4. **Decompose the tight-binding model by symmetry.** At $\Gamma$, the Hamiltonian splits into four blocks labeled by $(m,n)$ indices reflecting symmetry/antisymmetry of $s$-orbital and $p_z$-orbital combinations between top ($T$) and bottom ($B$) sublattices [s:016][s:017].
-5. **Identify the bonding inversion mechanism.** In a flat layer, symmetric $p_z$ alignment gives bonding $\pi$ states (lower energy); in maximum puckering, the same symmetric alignment gives anti-bonding $\sigma$ states (higher energy). Compression moves the system from puckered toward flat, inverting the band ordering and closing the gap [s:018][s:019][s:020].
-6. **Confirm with strained DFT.** DFT under vertical compression ($z = \pm h$ constraint) shows the gap closes at $h/h_0 \sim 0.75$, passing through indirect-semiconductor and semimetal phases before becoming metallic [s:021][s:022][s:023].
+1. **Identify crystal structure and symmetry.** Black phosphorus consists of puckered layers built from flattened P₄ clusters with sp³ hybridization; the C₂ₕ point group has a principal axis along the puckering steps, and the unit cell contains four atoms [s:006][s:007].
+2. **Compute band structure from first principles.** DFT with PBEsol yields a direct or nearly-direct gap of 0.8 eV at Γ; the valence band top is predominantly p_z, and the lowest conduction bands have mixed p_x and p_z character [s:010][s:011].
+3. **Build a symmetry-grounded k·p Hamiltonian.** Using σ_h parity (even for both valence and conduction bands), the leading-order Hamiltonian couples only through p_x; Löwdin partitioning adds corrections capturing mass anisotropy between x and y directions [s:012][s:013][s:014].
+4. **Analyze strain via tight-binding symmetry decomposition.** At Γ, the Hamiltonian separates into four families labeled by symmetry indices m and n; compression moves T and B sublattices toward equivalence, inverting the bonding/antibonding ordering of symmetric vs. antisymmetric p_z combinations [s:016][s:017][s:020].
+5. **Confirm with strained DFT.** Uniaxial compression along z shows the conduction band valley at Γ rises while a new valley at Y descends, producing a semiconductor-to-metal transition at h/h₀ ≈ 0.75 [s:022].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core mechanism is the bonding inversion between flat and puckered limits. In the flat limit, the lowest conduction state has symmetric $p_z$ alignment ($n = -1$) giving bonding energy $E = \Sigma_z + M_z$ (with $M_z < 0$), while the antisymmetric state sits at $E = \Sigma_z - M_z$ (higher) [s:018][s:019]. In the puckered limit, the roles reverse: symmetric alignment becomes anti-bonding and antisymmetric becomes bonding [s:020]. We can verify this sign inversion with a simple two-level toy model. [d:toy_check]
 
-Consider two sites with on-site energy $\Sigma_z$ and hopping $M_z$. The symmetric and antisymmetric combinations give eigenvalues $\Sigma_z + M_z$ and $\Sigma_z - M_z$. When $M_z < 0$ (flat/π-bonding limit), the symmetric state is lower. When $M_z > 0$ (puckered/σ-antibonding limit), the antisymmetric state is lower. The gap between them is $|2M_z|$, which passes through zero as $M_z$ changes sign during compression. [d:toy_check]
+The core insight is that in the flat (graphene-like) limit, the symmetric p_z combination is bonding (lower energy) while the antisymmetric combination is antibonding (higher energy), governed by the sign of the π-bonding matrix element M_z < 0 [s:018][s:019]. Under maximum puckering, this ordering inverts. We can verify the energy splitting identity from the flat-limit Hamiltonian block: the two eigenvalues are E_± = Σ_z ± M_z, so the gap between symmetric and antisymmetric states is |E_+ − E_−| = 2|M_z| [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Two-site tight-binding: symmetric and antisymmetric p_z combinations
-# On-site energy Sigma_z, hopping M_z between sublattices
-Sigma_z = 0.0  # on-site energy (set to zero for simplicity)
+# Flat-limit p_z block: 2x2 Hamiltonian from Eq. (11) with n=-1
+# Symmetric and antisymmetric combinations of p_z orbitals
+# E_sym = Sigma_z + M_z (bonding), E_antisym = Sigma_z - M_z (antibonding)
+Sigma_z = 2.0   # on-site energy (arbitrary units)
+M_z = -1.5      # pi-bonding matrix element (negative by convention)
 
-# Flat limit: M_z < 0 (bonding pi-bonding, symmetric state is lower)
-M_flat = -1.0
-E_sym_flat = Sigma_z + M_flat   # bonding (lower)
-E_asym_flat = Sigma_z - M_flat  # anti-bonding (higher)
-assert E_sym_flat < E_asym_flat, "Flat limit: symmetric should be lower"
+# Eigenvalues of the 2x2 block
+E_sym = Sigma_z + M_z       # bonding state
+E_antisym = Sigma_z - M_z   # antibonding state
 
-# Puckered limit: M_z > 0 (sigma anti-bonding inverts ordering)
-M_puck = 1.0
-E_sym_puck = Sigma_z + M_puck   # anti-bonding (higher now)
-E_asym_puck = Sigma_z - M_puck  # bonding (lower now)
-assert E_asym_puck < E_sym_puck, "Puckered limit: antisymmetric should be lower"
+# Verify: gap = 2 * |M_z|
+gap = abs(E_sym - E_antisym)
+assert np.isclose(gap, 2.0 * abs(M_z)), f"Gap mismatch: {gap} vs {2*abs(M_z)}"
 
-# Gap closes when M_z = 0 (transition point)
-M_zero = 0.0
-gap_flat = abs(E_asym_flat - E_sym_flat)
-gap_puck = abs(E_sym_puck - E_asym_puck)
-gap_zero = abs((Sigma_z + M_zero) - (Sigma_z - M_zero))
-assert gap_zero == 0.0, "Gap must close at M_z = 0"
-assert gap_flat == gap_puck == 2.0 * abs(M_flat), "Gap magnitude preserved by sign flip"
+# Verify: bonding state is lower in energy (M_z < 0 => E_sym < E_antisym)
+assert E_sym < E_antisym, "Bonding state should be lower"
+
+# Verify: sum of eigenvalues = 2 * Sigma_z (trace identity)
+assert np.isclose(E_sym + E_antisym, 2.0 * Sigma_z), "Trace identity failed"
 ```
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The DFT calculations confirm the predicted semiconductor-metal transition: at $h/h_0 = 0.94$ the material becomes an indirect-gap semiconductor, and at $h/h_0 \sim 0.75$ a new valley at the Y point drops to the valence band top, marking the transition to metallic behavior [s:022]. Between $h/h_0 \sim 0.75$ and $0.70$, the material is a semimetal with electron and hole pockets in separate regions of reciprocal space—distinct from graphene's Dirac physics [s:023]. The tight-binding model's prediction of gap closure is confirmed, but the effective Hamiltonian itself is only valid near $\Gamma$ and breaks down under severe compression: below $h/h_0 \sim 0.2$, the lattice transforms into a nearly square configuration and the band structure bears no resemblance to the original monolayer [s:021][s:023]. The PBEsol functional was specifically chosen because the conduction band ordering is very sensitive to strain, and less accurate functionals could misplace the band crossings [s:009][s:011]. The model also assumes rigid vertical compression with fixed $z = \pm h$ constraints, so inhomogeneous strain or out-of-plane relaxation beyond the constraint would require re-evaluation [s:021].
+The DFT calculations confirm the tight-binding prediction: compression along z closes the gap, with the transition to metallic behavior occurring at h/h₀ ≈ 0.75 [s:022]. Between h/h₀ of 0.75 and 0.70, the material is a semimetal with electron and hole pockets in separate regions of reciprocal space—distinct from graphene's zero-gap Dirac physics [s:023]. The model breaks down below h/h₀ ≈ 0.2, where the lattice reconstructs into a nearly square configuration and the original band structure features are completely lost [s:023][s:026]. The effective Hamiltonian parameters (γ₁ = 6.85, η_v = −3, ν_c = 5, β = 7) were fitted to reproduce the ab initio band structure near Γ and assume a direct gap approximation [s:015]. The sensitivity of conduction band ordering to strain along x means the model's predictive power for in-plane strain directions is more limited than for out-of-plane compression [s:011].
