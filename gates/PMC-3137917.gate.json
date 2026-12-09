@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3137917",
+  "md_path": "streams/chemistry/solved/2011-aggregation-kinetics-of-citrate-and-polyvinylpyrrolidone-coated-silv-pmc-3137917.md",
+  "md_sha256": "e71ede7a39f412fd8197a337e87b2301aea0e40fe3880293bb388c22145e9699",
+  "source_sha256": "779e3488160501da341f6582c71028ddbbf86c5ec36a347a3ddcc1ea484ddb5c",
+  "canonical_title": "Aggregation Kinetics of Citrate and Polyvinylpyrrolidone Coated Silver Nanoparticles in Monovalent and Divalent Electrolyte Solutions",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:11:58.789974+00:00"
+}
