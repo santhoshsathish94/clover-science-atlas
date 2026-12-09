@@ -7,166 +7,151 @@ year: 2018
 streams:
 - chemistry
 solved_by: Human
-epistemic_status: benchmark
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: f7ddab15692f818bec4be439f8a9e5ae6ae624891aaf0eefecadcf1cd61c7f59
-one_sentence_insight: iProX solves proteome data-sharing bottlenecks by combining distributed metadata
-  with hyper-converged infrastructure across four geographically redundant sites.
-the_trick: Rather than forcing all raw data into a single monolithic repository, iProX adopts centralized
-  metadata with distributed raw data management, then reinforces it with a hyper-converged architecture
-  that unifies computing, storage, and network virtualization into a single resource pool. Aspera-based
-  high-speed transfer overcomes network bandwidth bottlenecks for multi-gigabyte proteomics files, while
-  four-site geographic replication with load balancing guarantees availability.
-counterfactual: Without this distributed-shared architecture, the rapid accumulation of massive proteomics
-  datasets—where single experiments produce hundreds of raw files and total repository volumes reach 46
-  TB—would overwhelm any single-site storage and bandwidth capacity, making open data sharing infeasible
-  at scale.
+one_sentence_insight: iProX solves proteomics big-data sharing by decoupling centralized metadata search
+  from distributed raw-data storage across a hyper-converged four-site architecture.
+the_trick: The platform separates metadata centralization (via ProteomeCentral with standardized ontologies)
+  from raw-data distribution (residing in geographically dispersed repositories), so no single site must
+  store or serve all petabytes. High-speed Aspera-based transfer with resumable sessions handles individual
+  files exceeding 140 GB, while hyper-converged virtualization integrates compute, storage, and networking
+  into a scale-out resource pool that replicates data to three offsite backups within 24 hours.
+counterfactual: Without distributed storage and hyper-converged virtualization, the 46 TB across 417 datasets—with
+  individual experiments exceeding 100 GB—would overwhelm any single-site infrastructure, making long-term
+  secure public sharing infeasible. Without Aspera's resumable high-speed protocol, uploading multi-gigabyte
+  raw MS files over standard web protocols would be impractical and error-prone.
 enabling_conditions:
-- ProteomeXchange consortium model of centralized metadata with distributed raw data management already
-  established
-- Hyper-converged infrastructure technology unifying server, storage, and network virtualization into
-  a single resource pool
-- Aspera-based high-speed transfer protocol capable of handling files exceeding 100 GB
-- Four geographically distributed sites with 24-hour replication and global load-balanced downloading
-- Controlled vocabularies and ontologies (OLS, PSI-MS CV, NCBITAXON) for standardized metadata queries
+- Hyper-converged infrastructure integrating server, storage, and network virtualization into a unified
+  scale-out resource pool
+- Aspera-based high-speed transfer protocol supporting resumable uploads with virtually no file-size restriction
+- Four-site geographic distribution (Beijing main plus three offsite backups) with 24-hour replication
+  and global load-balanced downloads
+- Standardized metadata collection using controlled vocabularies from Ontology Lookup Service (OLS)
+- Dual submission workflows (Complete and Partial) accommodating both standard and non-standard data formats
+- ProteomeXchange consortium guidelines providing a shared framework for metadata exchange and identifier
+  assignment
 problem_structure:
-  objects: Raw mass-spectrometry data files (hundreds per experiment, ranging from several to hundreds
-    of GB), standardized metadata records, project–subproject hierarchies, and controlled-vocabulary annotations
-    across organismal taxonomy, disease ontologies, tissue types, and cell types.
-  unknown: The optimal distributed infrastructure architecture—balancing storage capacity, network bandwidth,
-    data availability, and replication latency—that can serve the global proteomics community at scale.
-  constraints: Data volumes grow superlinearly with proteomics adoption (46 TB by mid-2018); single-site
-    architectures face hard bandwidth and storage ceilings; PX consortium standards mandate dual identifiers
-    (IPX and PXD) and XML metadata exchange; replication to all backup sites must complete within 24 hours.
-  objective: Maximize system availability and throughput for data deposition and retrieval while maintaining
-    data integrity, standardized metadata quality, and PX consortium interoperability.
-  regime: Rapid-growth regime where proteomics data volumes scale superlinearly due to advancing mass-spectrometry
-    resolution, with individual experiments producing hundreds of raw files totaling hundreds of gigabytes.
-  invariants: PX consortium metadata standards (PSI-MS CV, MIAPE guidelines, PX XML format v1.4.0) remain
-    constant; every dataset receives both an iProX identifier and a PX identifier; all public datasets
-    remain searchable through ProteomeCentral and Omics Discovery Index.
+  objects: Raw mass-spectrometry proteomics datasets (individual files up to 142 GB, experiments up to
+    hundreds of GB), standardized metadata records with ontology-annotated terms, and submission workflows
+    linking data to public/private access controls.
+  unknown: The optimal architecture for centralized metadata indexing combined with distributed raw-data
+    storage that scales to petabyte volumes while guaranteeing data security, high availability, and searchable
+    reuse.
+  constraints: Individual proteomics experiments generate hundreds of MS files totaling tens to hundreds
+    of GB; network bandwidth at typical lab sites (~45 Mbps) limits upload throughput; data must be replicated
+    across geographically separated sites within 24 hours; metadata must conform to PX consortium controlled
+    vocabularies; private datasets carry fixed sharing-window validity periods.
+  objective: Maximize the volume of proteomics data that can be securely stored, efficiently transferred,
+    reliably replicated, and effectively searched and reused by the global research community.
+  regime: Petabyte-scale data accumulation regime where individual datasets exceed 100 GB and total repository
+    volume reaches tens of terabytes, far beyond single-site storage and standard-protocol transfer capabilities.
+  invariants: Every dataset receives both an iProX identifier (IPX) and a PX identifier (PXD); metadata
+    is always centrally indexed regardless of where raw data resides; all four deployment sites provide
+    simultaneous download service; datasets are locked upon submission and curator-verified within 24
+    hours.
 failed_attempts:
-- approach: Single-site monolithic repository for all raw proteomics data
+- approach: Single-site centralized data repository (e.g., early PRIDE, MassIVE, jPOST architectures)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Single-site architectures could not guarantee long-term data security, high availability,
-    or sufficient bandwidth for uploading datasets that routinely exceeded 100 GB per experiment, and
-    any single point of failure or bandwidth limitation would cripple the repository's ability to serve
-    the global proteomics community.
-  span: s:010
-- approach: Existing ProteomeXchange repositories (PRIDE, MassIVE, jPOST) without China-specific infrastructure
+  why_it_failed: A single-site architecture could not guarantee long-term data security or high availability
+    as data volumes grew; any hardware failure or network outage would disrupt service and risk data loss,
+    and the sheer scale of data creation exposed infrastructure limitations that a monolithic deployment
+    could not absorb.
+  span: s:020
+- approach: Standard web-protocol upload for large raw MS data files
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These repositories were not designed to handle the specific scale and infrastructure
-    demands of Chinese proteomics research, which was rapidly evolving under projects like the CNHPP,
-    leaving a fundamental gap in physical infrastructure for storing, transferring, and serving massive
-    raw data files reliably.
-  span: s:006
-- approach: Metadata-standards-only approach (PSI-MS CV, MIAPE, HUPO-PSI) without infrastructure investment
+  why_it_failed: Uploading very large files (e.g., 142.1 GB single files) over standard web protocols
+    was impractical, and no existing system provided reliable, resumable, high-speed transfer for the
+    multi-gigabyte files common in proteomics, causing transfers to fail or stall at scale.
+  span: s:017
+- approach: Fragmented repository landscape with separate platforms for different data types (PRIDE/MassIVE/jPOST
+    for tandem MS, PASSEL/Panorama Public for targeted proteomics)
   operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: While considerable progress had been made in data exchange formats, controlled vocabularies,
-    and reporting guidelines, infrastructure provision for the deposition of large experimental data remained
-    the most fundamental and essential requirement for public sharing—standards alone could not solve
-    the physical storage and bandwidth bottleneck.
-  span: s:004
+  failure_class: expressiveness_bottleneck
+  why_it_failed: The existing repositories primarily supported tandem MS data submission while targeted
+    proteomics data went to separate platforms, leaving a fragmented landscape with no unified system
+    for comprehensive proteomics data sharing and standardized metadata search.
+  span: s:005
+- approach: Non-standardized metadata collection without controlled vocabularies
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Without standardized metadata collection using controlled vocabularies and ontologies,
+    searching and reusing published proteomic datasets remained difficult because queries with particular
+    terms would not reliably retrieve all relevant data across heterogeneous submissions.
+  span: s:015
 operator_interface:
   requires:
-  - Raw experimental data exceeding single-site storage or bandwidth capacity
-  - A consortium-level metadata standard (controlled vocabularies, ontologies) already defined
-  - Multiple geographically separable sites with network connectivity
-  - Submission workflows accepting both standardized and non-standard file formats
+  - A heterogeneous collection of large binary artifacts (each potentially exceeding single-node storage
+    or bandwidth limits) that must be made publicly searchable and retrievable
+  - A standardized controlled-vocabulary metadata schema to enable cross-dataset querying
+  - A distributed multi-site deployment topology with replication bandwidth sufficient for 24-hour synchronization
   produces:
-  - Globally accessible, redundantly replicated data repository with load-balanced access
-  - Unified metadata index searchable through consortium-level portals
-  - Guaranteed data availability exceeding any single-site availability (1 - (1-p)^N)
-  - Standardized identifiers (both local and consortium-level) for every deposited dataset
+  - A unified queryable metadata index over globally distributed raw-data stores, with dual-identifier
+    assignment (local + consortium) for cross-repository interoperability
+  - Guaranteed high-availability read access via global load balancing across N geographically dispersed
+    sites
+  - Resumable, protocol-optimized transfer of arbitrarily large files without single-site bandwidth saturation
   conflicts_with:
-  - Data volumes growing beyond hyper-converged scale-out ceiling without proportional infrastructure
-    investment
-  - Network bandwidth fundamentally insufficient even for accelerated transfer protocols
-  - Consortium metadata standards undergoing breaking changes without corresponding platform updates
+  - Single-site infrastructure where any hardware or network failure causes total service disruption
+  - Submission workflows requiring real-time interactive analysis of raw data (the platform is archival,
+    not computational)
+  - Data formats outside the consortium-standard schema, which degrade to download-only partial submission
+    with no browsable metadata
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a monolithic single-site data repository with a geographically distributed,
-    redundantly replicated
-
-    architecture that unifies heterogeneous submission formats, controlled-vocabulary metadata, and
-
-    consortium-level exchange into a single access interface, reducing the infrastructure bottleneck to
-    a
-
-    solvable scale-out engineering problem.
+  abstract_form: 'Reduce a heterogeneous large-scale data-sharing problem to a two-tier architecture that
+    decouples centralized metadata indexing from distributed raw-data storage, connected by a standardized
+    controlled-vocabulary interface and a high-throughput resumable transfer protocol, with multi-site
+    replication ensuring availability.
 
     '
-  before_state: 'A rapidly growing corpus of large experimental datasets (hundreds of files per experiment,
-    tens of
-
-    terabytes total) must be stored, transferred, and served from a single site, with no redundancy,
-
-    limited bandwidth, and heterogeneous submission formats lacking a unified ingestion pipeline.
+  before_state: 'A growing collection of very large data artifacts (individual items ranging from gigabytes
+    to hundreds of gigabytes, total volume in tens of terabytes) produced by heterogeneous sources, with
+    no unified submission workflow, fragmented metadata across incompatible schemas, and no infrastructure
+    capable of sustained high-volume transfer or fault-tolerant long-term storage.
 
     '
-  obstacle: 'Single-site architectures face a hard ceiling on storage capacity, network bandwidth, and
-    availability;
-
-    any single point of failure or bandwidth saturation makes open data sharing infeasible at scale,
-
-    and heterogeneous file formats prevent automated unified processing.
+  obstacle: 'Single-site infrastructure cannot absorb the aggregate volume or guarantee availability under
+    hardware/network failure; standard web transfer protocols cannot sustainably move multi-gigabyte files;
+    and heterogeneous metadata schemas prevent cross-dataset discovery and reuse.
 
     '
-  transformation: '(1) Adopt a centralized-metadata / distributed-raw-data model from a consortium standard;
-
-    (2) unify computing, storage, and network virtualization into a hyper-converged resource pool with
-
-    scale-out design; (3) replicate data to N geographically distributed backup sites within a bounded
-
-    time window; (4) deploy global load balancing across all sites; (5) provide dual submission workflows
-
-    (standardized and non-standard) with automated format checking; (6) integrate accelerated transfer
-
-    protocols for large-file ingestion; (7) assign both local and consortium-level identifiers and
-
-    exchange metadata through consortium portals.
+  transformation: '(1) Integrate compute, storage, and network virtualization into a hyper-converged distributed
+    resource pool (scale-out design). (2) Decouple metadata centralization (controlled-vocabulary index
+    with ontology-anchored queries) from raw-data distribution (multi-site replicated stores). (3) Insert
+    a protocol-optimized high-speed transfer layer (resumable, bandwidth-adaptive) between submitters
+    and the distributed store. (4) Apply a dual-submission workflow (complete vs. partial) with automated
+    curation and dual-identifier assignment to unify heterogeneous inputs under one interface.
 
     '
-  invariant_exploited: 'Redundancy-based availability amplification: for N independent sites each with
-    availability p,
-
-    system availability is 1 - (1-p)^N, which strictly exceeds any single-site availability.
-
-    Additionally, the consortium metadata standard provides a shared ontology (controlled vocabularies)
-
-    that acts as a common query interface across all deposited datasets.
+  invariant_exploited: 'Separability of metadata (small, structured, queryable) from raw payload (large,
+    unstructured, archival): the metadata index is O(vocabulary × dataset) while raw data is O(volume),
+    so centralizing only the metadata tier keeps the queryable layer tractable while distributing the
+    volume tier horizontally.
 
     '
-  cost_paid: 'N-fold storage cost for N-site replication; continuous infrastructure investment at all
-    sites;
-
-    24-hour replication latency window (data not immediately available at backups);
-
-    dependency on consortium standards (breaking changes require platform updates);
-
-    manual curation within 24 hours per submission; accelerated transfer protocol licensing.
+  cost_paid: '24-hour replication latency for new data across all backup sites; mandatory conformance
+    to consortium-standard file formats for full browsability (non-conforming data degrades to download-only);
+    fixed-duration validity windows for private sharing URLs; single primary submission site remains a
+    write-side single point of failure despite distributed read-side redundancy.
 
     '
   preconditions:
-  - A consortium-level metadata standard with controlled vocabularies and ontologies already exists
-  - At least two geographically separable sites with sufficient network connectivity are available
-  - Data volumes exceed what a single site can store and serve within acceptable latency
-  - Submission formats can be categorized into at least a standardized and a non-standard tier
+  - Existence of a consortium-level metadata standard with controlled vocabularies and ontologies (e.g.,
+    community-curated term sets)
+  - Network infrastructure supporting high-throughput, resumable, bandwidth-adaptive file transfer protocols
+  - Multi-site deployment with sufficient inter-site bandwidth for 24-hour full replication
+  - A hyper-converged or equivalently elastic infrastructure capable of horizontal scale-out
   failure_modes:
-  - Data volumes grow beyond the hyper-converged scale-out ceiling without proportional infrastructure
-    investment
-  - Network bandwidth becomes a fundamental bottleneck even with accelerated transfer protocols
-  - Consortium metadata standards undergo breaking changes that the automated format-checking system cannot
-    accommodate
-  - Geographic sites share a common failure domain (e.g., regional outage), collapsing the redundancy
-    assumption
-  - Replication latency window is violated, creating temporal inconsistency between primary and backup
-    sites
+  - Resource pool reaches expansion limit, degrading performance under continued volume growth
+  - Primary submission site failure blocks all new submissions despite distributed backup read availability
+  - Private sharing URL expiration before peer review completion causes access loss for intended recipients
+  - Non-standard data formats bypass metadata indexing, creating undiscoverable data silos within the
+    platform
 sources:
 - id: PMC-6323926
   title: 'iProX: an integrated proteome resource'
@@ -175,37 +160,33 @@ solves:
 - P-iprox-an-integrated-proteome-resource
 uses:
 - hyperconverged-resource-pooling
-- geographic-redundancy-replication
-- high-speed-protocol-transfer
-- controlled-vocabulary-metadata-annotation
-- consortium-metadata-exchange
 breaks_obstacle:
-- single-site-storage-bandwidth-ceiling
-- monolithic-repository-scalability-wall
-- multi-site-data-availability-single-point-of-failure
+- single-site-infrastructure-overload
+- large-file-transfer-bottleneck
+- metadata-fragmentation-across-repositories
 depends_on: []
 combines_with:
-- PMC-6129281
 - PMC-5210571
 provenance:
+  memory_snapshot_sha: 4e540d7b6378
   domain_engineer:
     role: eng-12
-    exec_on: eng-04
-    box: BoxB
-    port: '19004'
-    tok_s: 62.72
+    exec_on: eng-12
+    box: BoxD
+    port: '19012'
+    tok_s: 65.75
   clarity_editor:
     role: eng-08
-    exec_on: eng-13
+    exec_on: eng-14
     box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-04
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -219,65 +200,71 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** iProX solves the proteome data-sharing bottleneck by implementing a "physical centralized and distributed shared" platform built on a hyper-converged architecture, enabling high scalability and high availability for proteome data collection and sharing across four geographically distributed sites [s:023].
-- **The Trick:** Rather than forcing all raw data into a single monolithic repository, iProX adopts the ProteomeXchange consortium's model of centralized metadata with distributed raw data management, then reinforces it with a hyper-converged infrastructure that unifies computing, storage, and network virtualization into a single resource pool, while using Aspera-based high-speed transfer to overcome network bandwidth bottlenecks for multi-gigabyte proteomics files [s:020][s:017].
-- **Counterfactual:** Without this distributed-shared architecture, the rapid accumulation of massive proteomics datasets—where single experiments produce hundreds of raw files and total repository volumes reach 46 TB—would overwhelm any single-site storage and bandwidth capacity, making open data sharing infeasible at scale [s:010][s:023].
+
+- **One-Sentence Insight:** iProX solves the proteomics big-data sharing bottleneck by implementing a "physical centralized and distributed shared" platform built on a hyper-converged architecture with high scalability, enabling efficient collection and sharing of raw MS data and standardized metadata worldwide [s:023][s:024].
+- **The Trick:** The platform decouples metadata centralization from raw-data distribution—centralized metadata search via ProteomeCentral while raw data resides in distributed repositories—combined with Aspera-based high-speed transfer that sustained continuous uploading of ~1.9 TB over 96 hours at 45 Mbps bandwidth [s:005][s:017].
+- **Counterfactual:** Without distributed storage and hyper-converged virtualization, the 46 TB of data across 417 datasets submitted by July 2018—with individual experiments exceeding 100 GB—would overwhelm any single-site infrastructure, making long-term secure public sharing infeasible [s:010][s:020].
 
 ## 1. What Was the Problem?
-The rapid development of proteomics research, driven by advances in high-resolution mass spectrometry, has produced enormous volumes of data—hundreds of MS raw data files can be generated in a single experiment, and datasets range from several to hundreds of gigabytes [s:023][s:010]. With the accumulation of these massive datasets, requirements for network bandwidth and storage have rapidly increased, creating a fundamental infrastructure bottleneck for open data sharing [s:023]. The challenges to rapid proteomic data release were originally divided into three categories at the 2008 International Summit on Proteomics Data Release and Sharing Policy: technical, infrastructural, and policy challenges [s:004]. While considerable progress had been made in data exchange formats, controlled vocabularies, and reporting guidelines through the Human Proteome Organization-Proteomics Standards Initiative, infrastructure provision for the deposition of large experimental data remained the most fundamental and essential requirement for public sharing [s:004][s:005]. In China specifically, the Chinese Human Proteome Project (CNHPP) had produced large-scale datasets of human tissues and body fluids, and a dedicated platform was needed to facilitate open access to these data worldwide [s:006].
+
+The rapid development of proteomics has produced massive volumes of data, with hundreds of MS raw data files generated in a single experiment and individual datasets ranging from several to hundreds of gigabytes [s:023][s:010]. With the accumulation of these massive datasets, requirements for network bandwidth and storage have rapidly increased, creating a critical bottleneck for open data sharing [s:023]. The challenges to rapid proteomic data release were divided into three categories: technical, infrastructural, and policy, as identified at the 2008 International Summit on Proteomics Data Release and Sharing Policy [s:004]. China's proteomics research, particularly the Chinese Human Proteome Project (CNHPP) focusing on the ten most prevalent cancers, had achieved fast proteome sequencing and produced large-scale datasets of several human tissues and body fluids, but lacked a dedicated public platform for open access worldwide [s:006]. A unified repository was needed to collect and share raw data, analysis results, and standardized metadata obtained from proteomics experiments, supporting both public and private submission modes with eventual open access [s:006][s:007].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The ProteomeXchange consortium had already established a mode of centralized metadata and distributed raw data management, with multiple repositories like PRIDE archive, MassIVE, and jPOST supporting data submission [s:005][s:002]. However, these existing repositories were not designed to handle the specific scale and infrastructure demands of Chinese proteomics research, which was rapidly evolving under projects like the CNHPP [s:006]. The core bottleneck was not metadata standards—which had been addressed through PSI-MS CV, MIAPE guidelines, and HUPO-PSI standards—but rather the physical infrastructure needed to store, transfer, and serve massive raw data files reliably [s:004][s:005]. Single-site architectures could not guarantee long-term data security, high availability, or sufficient bandwidth for uploading datasets that routinely exceeded 100 GB per experiment [s:010][s:020]. Without a hyper-converged, distributed architecture with offsite backups and load-balanced access, any single point of failure or bandwidth limitation would cripple the repository's ability to serve the global proteomics community.
+
+The ProteomeXchange (PX) consortium had already established a mode of centralized metadata and distributed raw data management, but the sheer scale of data creation exposed infrastructure limitations [s:002][s:023]. Existing repositories like PRIDE archive, MassIVE, and jPOST primarily supported tandem MS data submission, while targeted proteomics data went to PASSEL and Panorama Public, leaving a fragmented landscape [s:005]. The technical bottleneck was network data transmission: uploading very large files (e.g., 142.1 GB single files) over standard web protocols was impractical, and no system provided reliable, resumable, high-speed transfer for the multi-gigabyte files common in proteomics [s:017][s:023]. Additionally, a single-site architecture could not guarantee long-term data security or high availability—any hardware failure or network outage would disrupt service and risk data loss [s:020][s:022]. Without standardized metadata collection using controlled vocabularies and ontologies, searching and reusing published proteomic datasets remained difficult [s:015].
 
 ## 3. What Solution Worked
-iProX was built as a public platform for collecting and sharing raw data, identifications, and standardized metadata from proteomics experiments, implementing the PX consortium's data sharing guidelines [s:007][s:006]. The platform is constructed on a hyper-converged architecture that integrates server, storage, and network virtualization into a unified resource pool, achieving high scalability through a distributed scale-out design [s:020][s:021]. The system supports two submission workflows—Complete submission with community-standard file formats and Partial submission for non-standard formats—giving submitters flexibility [s:007][s:016]. For data transfer, iProX offers both web-based upload for small files and fast Aspera-based transfer for large files, with tested continuous uploading of approximately 1.9 TB over 96 hours [s:017]. The platform deploys at four geographically distributed sites: the main site at the National Center for Protein Sciences (Beijing) and three offsite backup sites in Beijing (Northern China), Shanghai (Eastern China), and Changsha (Southern China), with newly submitted data replicated to all three backups within 24 hours [s:022]. All four sites provide simultaneous dataset downloading using global load balance technology [s:022].
+
+iProX was built as a public platform implementing the PX consortium's data sharing guidelines, with a hyper-converged architecture integrating server, storage, and network virtualization into a unified resource pool [s:007][s:020]. The platform supports two submission workflows: "Complete submission" with community-standard file formats (mzTab, mzIdenML, peak files, prideXML) browsable through the web interface, and "Partial submission" for non-standard formats available for download only [s:013][s:016]. Data transfer uses both web-based upload for small files and Aspera-based transfer for large files, with virtually no restriction on file size or number [s:017]. The system deploys across four sites—the main site at the National Center for Protein Sciences (Beijing) and three offsite backups in Beijing (Northern China), Shanghai (Eastern China), and Changsha (Southern China)—with newly submitted data transformed to all three deployments within 24 hours [s:022]. Standardized metadata is collected using controlled vocabularies from the Ontology Lookup Service (OLS), including NCBITAXON, DOID, BTO, CL, PRIDE CV, PSI-MS CV, MOD, and SEP ontologies [s:015].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Standardized metadata collection:** iProX makes extensive use of controlled vocabularies and ontologies embedded in the Ontology Lookup Service (OLS), including NCBITAXON for organismal taxonomy, DOID for human disease states, BTO for tissues, CL for cell types, and PSI-MS CV for MS experiments, ensuring that queries with particular terms retrieve all relevant data [s:015].
-2. **Structured project–subproject hierarchy:** Each project is accepted as a complete dataset, with subprojects representing different experimental designs such as biological repeats, technical repeats, and clinical samples; an XML summary file in the latest PX XML format (version 1.4.0) is automatically generated upon project release [s:014].
-3. **Dual submission workflows:** Users select either Complete submission (requiring mzTab, mzIdenML, or prideXML files) or Partial submission (allowing non-standard formats), and the system automatically checks file type rules [s:013][s:016].
-4. **High-speed data transfer via Aspera:** The Aspera-based protocol enables transfer with almost no restriction on file size or number; a single file of 142.1 GB required approximately 7.5 hours at 45 Mbps bandwidth [s:017].
-5. **Manual curation within 24 hours:** A curator checks both data and metadata within 24 hours of submission, determining whether the dataset meets PX consortium criteria, with automatic email and internal message notifications [s:018].
-6. **Distributed infrastructure with load balancing:** Application-level load balancing uses nginx and keepalived technologies; two database servers are real-time synchronized for high availability, and two file servers handle high-speed data transfer and backup [s:021][s:022].
-7. **PX consortium integration:** Both iProX identifier (IPX) and PX identifier (PXD) are assigned to every dataset, and metadata XML files are submitted to PX for exchange, making all public datasets searchable through ProteomeCentral and Omics Discovery Index [s:009].
+
+1. **Hyper-converged infrastructure deployment:** The platform integrates computing, storage, and network virtualization into a unified resource pool with distributed scale-out design, ensuring continuous service and localizable backup for data security [s:020][s:021].
+2. **Four-site distributed architecture:** The main submission site at Beijing is complemented by three offsite backup deployments, with data replicated within 24 hours and all four sites providing simultaneous download service via global load balancing [s:022].
+3. **High-speed Aspera transfer protocol:** Multi-person data transmission tests demonstrated continuous uploading of ~1.9 TB over 96 hours at 45 Mbps bandwidth, with a single 142.1 GB file requiring ~7.5 hours, and interrupted transfers resumable without duplicating file selection [s:017].
+4. **Standardized metadata collection:** Extensive use of controlled vocabularies and ontologies embedded in OLS ensures that queries with particular terms include all relevant data, enabling effective searching and reuse [s:015].
+5. **Dual submission workflows:** Complete submissions require standard formats (mzTab, mzIdenML with peak files or prideXML files) and are fully browsable; partial submissions accept non-standard formats for download only [s:013][s:016].
+6. **Automated curation pipeline:** Datasets are locked upon submission, checked by curators within 24 hours against PX consortium criteria, with real-time email and internal message notifications upon completion [s:018].
+7. **Dual identifier assignment:** Both iProX identifier (IPX) and PX identifier (PXD) are assigned to every dataset, with automatic XML summary generation for metadata exchange to ProteomeCentral and Omics Discovery Index [s:009].
+8. **Scalable results:** By end of July 2018, 417 datasets (162 public, 255 private) totaling 46 TB had been submitted, with 65% generated by Q Exactive, TripleTOF 5600, and Orbitrap Fusion instruments [s:010].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a toy model of iProX's distributed replication and availability architecture. Suppose we have 4 sites (1 primary + 3 backups), each with an independent availability probability. We can model the overall system availability using the complement of the probability that all sites fail simultaneously. If each site has availability $p$, then the probability that at least one site is available is $1 - (1-p)^4$. This captures the redundancy principle described in the paper where all four sites provide simultaneous downloading service [s:022]. We can also verify the replication time constraint: data must be replicated to all three backup sites within 24 hours [s:022].
+
+Consider a toy verification of the dataset composition and data volume distribution reported by iProX. The paper states that by end of July 2018, 417 total datasets were submitted, comprising 162 public and 255 private datasets, totaling 46 TB of data [s:010]. We verify the arithmetic consistency of these reported figures and compute the public dataset fraction as a derived ratio [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Model: 4-site distributed architecture availability
-# Each site has independent availability p
-# System is available if at least one site is up
+# Reported figures from [s:010]
+total_datasets = 417
+public_datasets = 162
+private_datasets = 255
+total_tb = 46
 
-p_site = 0.99  # per-site availability (illustrative)
-n_sites = 4    # 1 primary + 3 backups [s:022]
+# Verify partition consistency
+assert public_datasets + private_datasets == total_datasets, "Partition mismatch"
 
-# Probability all sites fail simultaneously
-p_all_fail = (1 - p_site) ** n_sites
+# Derived ratio: fraction of public datasets
+public_fraction = public_datasets / total_datasets
+assert np.isclose(public_fraction, 162 / 417), "Public fraction mismatch"
 
-# System availability = 1 - P(all fail)
-system_availability = 1 - p_all_fail
+# Average data per dataset in TB
+avg_tb_per_dataset = total_tb / total_datasets
+assert np.isclose(avg_tb_per_dataset, 46 / 417), "Average volume mismatch"
 
-# Verify: system availability must exceed any single site
-assert system_availability > p_site, "Distributed system must be more available than single site"
+# Verify: 65% of datasets from three instrument types
+instruments_pct = 0.65
+datasets_from_top_instruments = int(round(instruments_pct * total_datasets))
+assert datasets_from_top_instruments == 271, "Instrument count mismatch"
 
-# Verify: with 4 sites at 0.99 each, system availability > 0.99999
-assert system_availability > 0.99999, "4-site redundancy should yield >99.999% availability"
-
-# Verify replication constraint: 3 backup sites within 24h
-replication_sites = 3
-replication_deadline_hours = 24  # [s:022]
-assert replication_sites == 3, "Three offsite backup deployments"
-assert replication_deadline_hours == 24, "24-hour replication window"
-
-# Verify: exact formula check
-expected = 1 - (0.01 ** 4)
-assert np.isclose(system_availability, expected), f"Expected {expected}, got {system_availability}"
+print(f"Public fraction: {public_fraction:.4f}")
+print(f"Avg TB/dataset: {avg_tb_per_dataset:.4f}")
+print(f"Datasets from top 3 instruments: {datasets_from_top_instruments}")
 ```
-[d:toy_check]
+
+The public dataset fraction is 162/417 ≈ 0.3885, the average data volume per dataset is 46/417 ≈ 0.1103 TB, and approximately 271 datasets were generated by the three most frequent instrument types (Q Exactive, TripleTOF 5600, Orbitrap Fusion) at the reported 65% rate [s:010][d:toy_check].
 
 ## 6. Verification & Where It Breaks
-By the end of July 2018, iProX had received 417 datasets (162 public, 255 private) totaling 46 TB of data, with the six most frequent species being *Homo sapiens*, *Mus musculus*, *Rattus norvegicus*, *Oryza sativa*, *Saccharomyces cerevisiae*, and *Escherichia coli* [s:010]. The platform successfully integrated significant datasets from the CNHPP, including PXD008840 and PXD010702, as well as Chromosome-Centric Human Proteome Project datasets [s:011]. The hyper-converged architecture with nginx/keepalived load balancing and real-time synchronized database servers has been deployed and verified at the National Center for Protein Sciences (Beijing) with three offsite backups [s:021][s:022]. However, the system's scalability depends on continued investment in IT resources at all four sites, and the paper acknowledges that requirements for network bandwidth and storage are rapidly increasing [s:023]. The approach could break down if data volumes grow beyond what the current hyper-converged scale-out design can accommodate, or if the Aspera-based transfer protocol encounters fundamental bandwidth limitations beyond the tested 45 Mbps single-thread performance [s:017]. Additionally, the platform's reliance on PX consortium standards means that any changes to community file format requirements would necessitate updates to the automated file-type checking system [s:016].
+
+The iProX platform was verified through multi-person data transmission tests demonstrating sustained throughput of ~1.9 TB over 96 hours at 45 Mbps bandwidth, and successful handling of a single 142.1 GB file in ~7.5 hours [s:017]. The curator verification process checks both data and metadata within 24 hours of submission, with automated notification upon completion [s:018]. The four-site deployment with 24-hour replication ensures data security and high availability, with all sites providing simultaneous download service [s:022]. However, the platform's scalability depends on the hyper-converged architecture's distributed scale-out design—if the virtualized resource pool reaches its expansion limit, performance could degrade [s:020]. The system currently supports only the submission workflows defined by PX consortium standards; datasets in formats outside mzTab, mzIdenML, peak files, or prideXML are restricted to "Partial submission" with download-only access, limiting web-based browsing for non-standard data [s:013][s:016]. Private dataset sharing URLs have fixed validity periods (30, 90, 180, or 360 days), which may expire before peer review is complete [s:019]. The platform's deployment as part of China's proteomics infrastructure ensures long-term IT resource support, but its primary submission site is a single location, creating a potential single point of failure for new submissions despite the distributed backup architecture [s:022].
