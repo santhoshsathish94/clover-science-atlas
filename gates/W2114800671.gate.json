@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2114800671",
+  "md_path": "streams/physics/solved/2003-a-very-energetic-supernova-associated-with-the-ray-burst-of-29-march-w2114800671.md",
+  "md_sha256": "05919d7a9b5e192a7443d4eeb2afb0a4314d54485c7660c2af7ab5b03babeb9c",
+  "source_sha256": "9b0b4fbc5d0b874b42a279181ca6b7da0b4bc85053c799414231ffd8d90dc3f3",
+  "canonical_title": "A very energetic supernova associated with the \u03b3-ray burst of 29 March 2003",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:40:42.455088+00:00"
+}
