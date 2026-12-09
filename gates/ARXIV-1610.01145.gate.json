@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1610.01145",
+  "md_path": "streams/ai-solved-science/solved/2017-error-bounds-for-approximations-with-deep-relu-networks-arxiv-1610.01145.md",
+  "md_sha256": "c1f717f8b67a9c8a08fdcb30e3b660b55a73f63ca8070839d17a6be08de1e434",
+  "source_sha256": "0121bb199b33707f3c208aaf0306efeb579df288bed141afb784eb5e3f26e51e",
+  "canonical_title": "Error bounds for approximations with deep ReLU networks",
+  "canonical_year": 2017,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:00:54.505647+00:00"
+}
