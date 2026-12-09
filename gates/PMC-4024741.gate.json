@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4024741",
+  "md_path": "streams/materials/solved/2014-coaxial-wet-spun-yarn-supercapacitors-for-high-energy-density-and-sa-pmc-4024741.md",
+  "md_sha256": "55d28e3400bb9963bc60d197481bcaf3b4f519ae4e7cb7143cca20562a9a512b",
+  "source_sha256": "5bd9e7ce471e57649a5dcc5d89cf59aeee1bb9296d4a880bd5d12fc2d24e9442",
+  "canonical_title": "Coaxial wet-spun yarn supercapacitors for high-energy density and safe wearable electronics",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:16:08.957378+00:00"
+}
