@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1908.08269",
+  "md_path": "streams/materials/solved/2021-vaspkit-a-user-friendly-interface-facilitating-high-throughput-compu-arxiv-1908.08269.md",
+  "md_sha256": "54d442aa0a2eeb3734bddf650ecd4077e85802fc6e56bae05e2130c967662dd0",
+  "source_sha256": "9b909dc197dfa935a55d97a507bc5922debec16246b6d217a20d4473f556db47",
+  "canonical_title": "VASPKIT: A user-friendly interface facilitating high-throughput computing and analysis using VASP code",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:41:52.787373+00:00"
+}
