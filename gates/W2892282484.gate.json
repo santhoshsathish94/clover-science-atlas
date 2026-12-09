@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2892282484",
+  "md_path": "streams/earth-climate/solved/2012-sustainability-and-the-measurement-of-wealth-w2892282484.md",
+  "md_sha256": "0e8d998975d2898bfddfa5194c2f0c1f0c9fe7458d009c6b4c5407af617b34c0",
+  "source_sha256": "e312272345ff80d547291c69d4701905c85bea32315156ceeeb9b899d4d4e048",
+  "canonical_title": "Sustainability and the measurement of wealth",
+  "canonical_year": 2012,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:43:28.419797+00:00"
+}
