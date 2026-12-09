@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2134222252",
+  "md_path": "streams/economics/solved/2009-job-protection-legislation-and-productivity-growth-in-oecd-countries-w2134222252.md",
+  "md_sha256": "87d9728a56d54634de09388153a919aa87eb4c42d8d062c5f8b9de87f13506c2",
+  "source_sha256": "f6b54a9d0293239918378f6d91d2dc7b5b65630393caf7d609fee266923ecc57",
+  "canonical_title": "Job protection legislation and productivity growth in OECD countries",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:26:03.808924+00:00"
+}
