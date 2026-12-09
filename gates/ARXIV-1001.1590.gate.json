@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1001.1590",
+  "md_path": "streams/physics/solved/2009-a-tunable-topological-insulator-in-the-spin-helical-dirac-transport-arxiv-1001.1590.md",
+  "md_sha256": "59e5e66f1a2a8721e55bc6662378542d25404a28ad1c7c02fdc0b19e3f0cb4fb",
+  "source_sha256": "f02052b36b078a6809d89d9a7c9e415561608547059f7894bd3d55d44c8e8c2b",
+  "canonical_title": "A tunable topological insulator in the spin helical Dirac transport regime",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:38:51.550579+00:00"
+}
