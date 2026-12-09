@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1910.08673",
+  "md_path": "streams/materials/solved/2020-simulation-of-hubbard-model-physics-in-wse2-ws2-moir-superlattices-arxiv-1910.08673.md",
+  "md_sha256": "ddb444ae603f706b46057bb4bfa4c099545177aedcffa276675e7639b47419f0",
+  "source_sha256": "52a2c4d3029b7ebde76efdec71dd3c381a4dda134f77b4a6932cf859d14c3284",
+  "canonical_title": "Simulation of Hubbard model physics in WSe2/WS2 moir\u00e9 superlattices",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:06:32.735844+00:00"
+}
