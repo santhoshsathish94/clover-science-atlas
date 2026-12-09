@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5444522",
+  "md_path": "streams/materials/solved/2014-pancake-bouncing-on-superhydrophobic-surfaces-pmc-5444522.md",
+  "md_sha256": "aff5429ecdbfdbe044b1dcf540b7f2e0a5034c3e51e8a3437174246bcb1d8ead",
+  "source_sha256": "26f2ace2b34ce8b4025eb64fc7382d3d0f8714ab069df78921b4272f7cf5759c",
+  "canonical_title": "Pancake bouncing on superhydrophobic surfaces",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:53:20.667061+00:00"
+}
