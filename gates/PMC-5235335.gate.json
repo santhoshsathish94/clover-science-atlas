@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5235335",
+  "md_path": "streams/earth-climate/solved/2017-the-last-frontiers-of-wilderness-tracking-loss-of-intact-forest-land-pmc-5235335.md",
+  "md_sha256": "679a930f8650bd6a08e1152e40e9384c0488ba7f0eb4c9b4e7a167179b92fdce",
+  "source_sha256": "8a010a8efb927086fc81d56d7c719c59e298df35244a71b7313f43ce2d70287b",
+  "canonical_title": "The last frontiers of wilderness: Tracking loss of intact forest landscapes from 2000 to 2013",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:40:05.698867+00:00"
+}
