@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2008.08991",
+  "md_path": "streams/economics/solved/2020-the-vigilant-eating-rule-a-general-approach-for-probabilistic-econom-arxiv-2008.08991.md",
+  "md_sha256": "bc1a797d26201a01cbffbad65d567cd1fc4dc65bb18e9e502bd3dd9272b6542b",
+  "source_sha256": "bf5995855973ad4c1fc7db477e608d942f294f6a510841a8334c0eae1706e253",
+  "canonical_title": "The Vigilant Eating Rule: A General Approach for Probabilistic Economic Design with Constraints",
+  "canonical_year": 2020,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:48:53.759009+00:00"
+}
