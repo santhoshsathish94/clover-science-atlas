@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2503.01075",
+  "md_path": "streams/medicine/solved/2025-tackling-hallucination-from-conditional-models-for-medical-image-rec-arxiv-2503.01075.md",
+  "md_sha256": "db14ae64dfb6f3cc26e3570f299694c1f7dd14acc55f3388918fd645174062dc",
+  "source_sha256": "ad3675814286f2360ebae75c3fda7a130ac915cf14719c7ca131df4c9523935f",
+  "canonical_title": "Tackling Hallucination from Conditional Models for Medical Image Reconstruction with DynamicDPS",
+  "canonical_year": 2025,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:45:20.674031+00:00"
+}
