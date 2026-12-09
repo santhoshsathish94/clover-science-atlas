@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4171759",
+  "md_path": "streams/physics/solved/2013-the-d-alton-quantum-chemistry-program-system-pmc-4171759.md",
+  "md_sha256": "ff28d44b91ba98391954843539067f7fef2f44581b7cf594014082ab676e5e44",
+  "source_sha256": "5d59a2c96d734262947e793fbf8aaccebf77613839bd8328e84a135af60365f3",
+  "canonical_title": "The D alton quantum chemistry program system",
+  "canonical_year": 2013,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:34:35.851371+00:00"
+}
