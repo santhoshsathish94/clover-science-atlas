@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1912.10211",
+  "md_path": "streams/computer-science/solved/2020-panns-large-scale-pretrained-audio-neural-networks-for-audio-pattern-arxiv-1912.10211.md",
+  "md_sha256": "cc07210dbe2d40067cdb6da777a077e679992dc3233440c2b38e6faf277c53ad",
+  "source_sha256": "91173bc4094a8bd8e7c1b187b5163ffc7b5df06369ab8ee5c748d9f94a20bb46",
+  "canonical_title": "PANNs: Large-Scale Pretrained Audio Neural Networks for Audio Pattern Recognition",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:28:51.418027+00:00"
+}
