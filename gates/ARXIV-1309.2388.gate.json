@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1309.2388",
+  "md_path": "streams/ai-solved-science/solved/2016-minimizing-finite-sums-with-the-stochastic-average-gradient-arxiv-1309.2388.md",
+  "md_sha256": "83b9cf2146c85da902a32a7e9865f4a4d1113e983d6d8747bd291b3ac93cfbec",
+  "source_sha256": "3b8001577311eaa08984dcb58d84207cd6ab33af2afa7dfe4a7531b966a19077",
+  "canonical_title": "Minimizing finite sums with the stochastic average gradient",
+  "canonical_year": 2016,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:22:23.448518+00:00"
+}
