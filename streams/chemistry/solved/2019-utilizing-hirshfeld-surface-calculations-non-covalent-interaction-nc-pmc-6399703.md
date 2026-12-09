@@ -13,140 +13,142 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 523cbcf3d27ac925b4ae94edb08296246d2a2663397ff2136042987cbf3023d2
-one_sentence_insight: Layering Hirshfeld surface geometry, NCIPLOT interaction-nature colouring, and Crystal
-  Explorer energy decomposition onto a single CIF yields a complete, complementary picture of molecular
-  packing.
-the_trick: 'Map multiple complementary properties (d_norm, electrostatic potential, shape-index, curvedness)
-  onto the same Hirshfeld surface to locate contacts geometrically, then independently validate each contact''s
-  nature (attractive vs repulsive) via NCIPLOT reduced-density-gradient isosurfaces, and finally quantify
-  pairwise interaction energies through the CE-B3LYP/6-31G(d,p) or CE-HF/3-21G scaled energy decomposition
-  model. Each tool covers the blind spot of the others: geometry alone cannot distinguish attraction from
-  repulsion, NCIPLOT alone lacks quantitative energy magnitudes, and energies alone lack spatial contact
-  maps.'
-counterfactual: Without the combined toolkit, analysts rely solely on distance-based criteria from PLATON,
-  which cannot discriminate attractive from repulsive contacts and misses stabilizing interactions extending
-  beyond sums of van der Waals radii. The perennial question of whether identified contacts direct crystal
-  assembly or merely result from it remains unresolvable.
+one_sentence_insight: Combining Hirshfeld surface geometry, NCIPLOT interaction classification, and pair-wise
+  energy frameworks gives a complete picture of whether molecular contacts are attractive or repulsive.
+the_trick: 'Map the normalized contact distance d_norm on a Hirshfeld surface to geometrically locate
+  close contacts, then overlay NCIPLOT''s sign(λ₂)ρ criterion to classify each contact as attractive (blue),
+  weakly attractive (green), or repulsive (red), and finally quantify interaction energies via scaled
+  CE-B3LYP/6-31G(d,p) or CE-HF/3-21G models to rank contact strengths numerically. The three tools are
+  complementary: geometry finds contacts, NCIPLOT classifies their nature, and energy frameworks measure
+  their magnitude.'
+counterfactual: Without NCIPLOT and energy frameworks, a crystallographer relying solely on distance criteria
+  from PLATON would identify contacts but could not distinguish stabilizing from destabilizing interactions,
+  nor compare interaction strengths across polymorphs or analogues for crystal engineering purposes.
 enabling_conditions:
-- A validated CIF file with accurate atomic coordinates (X—H bond lengths adjustable to neutron-derived
-  values)
-- Crystal Explorer 17 software with CE-B3LYP/6-31G(d,p) or CE-HF/3-21G scaled energy models available
-- NCIPLOT program capable of computing reduced density gradients from three-dimensional atomic coordinates
-- Structures free of significant disorder for confident interpretation
-- Careful selection of cluster size (2×2×2 or larger unit cells) for energy framework generation
+- Validated CIF file with accurate atomic coordinates as input
+- Crystal Explorer 17 software for Hirshfeld surfaces and energy framework calculation
+- NCIPLOT software for reduced density gradient analysis
+- Scaled energy models (CE-B3LYP/6-31G(d,p) or CE-HF/3-21G) validated against counterpoise-corrected benchmark
+  energies
+- X—H bond lengths adjusted to neutron-derived values by default in Crystal Explorer 17
 problem_structure:
-  objects: Molecular crystal structures represented as CIF files containing three-dimensional atomic coordinates;
-    intermolecular contacts defined by pairs of atoms or molecular fragments; Hirshfeld surfaces as 0.5
-    arbitrary-unit isosurfaces partitioned by pro-molecule and pro-crystal electron densities; pairwise
-    interaction energies decomposed into electrostatic, polarization, dispersion, and exchange-repulsion
-    components.
-  unknown: The nature (attractive, weakly attractive, or repulsive) and quantitative energy magnitude
-    of every significant intermolecular contact in a molecular crystal, and the relative contribution
-    of each contact type to overall crystal packing stability.
-  constraints: Contacts are identified from a single validated CIF; X—H bond lengths are adjusted to neutron-derived
-    defaults; energy calculations use a fixed cluster radius of 3.8 Å; scaled energy models (CE-B3LYP/6-31G(d,p)
-    or CE-HF/3-21G) are calibrated against B3LYP-D2/6-31G(d,p) counterpoise-corrected benchmarks; multi-component
-    or Z′ > 1 structures require per-molecule wave-function calculations.
-  objective: Produce a complete, complementary description of molecular packing that simultaneously reveals
-    contact geometry, interaction nature, and energy magnitudes, enabling comparison across polymorphs
-    and correlation with physicochemical properties.
-  regime: Molecular crystals at ambient conditions; close-packing space groups covering ~83% of molecular
-    compounds; interaction energies in the range of a few to tens of kJ/mol per pairwise contact; structures
-    with Z′ = 1 preferred for straightforward analysis.
-  invariants: The total interaction energy decomposes exactly as E_tot = E_ele + E_pol + E_dis + E_rep;
-    fingerprint plot percentage contributions sum to 100%; d_norm sign convention (negative = closer than
-    vdW, positive = farther) is consistent across all surface points; NCIPLOT colour coding (blue = attractive,
-    green = weak, red = repulsive) is determined solely by sign(λ₂)ρ.
+  objects: Molecular crystal structures represented as CIF files containing atomic coordinates; intermolecular
+    contacts between molecules in the packing; Hirshfeld surfaces defined by pro-molecule density weight
+    functions; reduced density gradient fields; pair-wise interaction energies decomposed into electrostatic,
+    polarization, dispersion, and exchange-repulsion components.
+  unknown: The nature (attractive vs. repulsive) and energetic magnitude of each intermolecular contact
+    in a molecular crystal, and how these contacts collectively determine the packing arrangement.
+  constraints: Contacts are identified from crystallographic coordinates; van der Waals radii provide
+    geometric reference distances; energy calculations use a 3.8 Å cluster radius for Z′ = 1 structures;
+    structures with disorder reduce confidence; multi-component crystals require wave-functions for each
+    unique molecule.
+  objective: Classify every intermolecular contact as attractive or repulsive, quantify its interaction
+    energy, and visualize the resulting energy framework to enable comparison across polymorphs and analogues
+    for crystal engineering.
+  regime: Molecular crystals under ambient conditions where molecules assemble to optimize attractive
+    interactions while minimizing repulsive ones; approximately 83% of molecular compounds crystallize
+    in one of six close-packing space groups.
+  invariants: Relative percentage contributions of all contact types on a Hirshfeld surface sum to 100%;
+    the decomposition of interaction energy into electrostatic, polarization, dispersion, and exchange-repulsion
+    components is conserved across the scaled model; the total surface area and contact distribution are
+    fixed by the crystal structure.
 failed_attempts:
-- approach: Geometric distance-based contact identification via PLATON
+- approach: PLATON distance-based contact identification
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Distance-based criteria cannot determine whether a contact is attractive or repulsive,
-    and interactions extending beyond sums of van der Waals radii are missed entirely, leaving the fundamental
-    causality question of whether contacts direct or merely result from crystal assembly unresolved.
+  why_it_failed: PLATON provides geometric parameters characterizing close contacts but cannot discriminate
+    between attractive and repulsive interactions; a contact that appears geometrically plausible could
+    be either stabilizing or destabilizing, and this critical information is simply not observable from
+    distance criteria alone.
   span: s:005
-- approach: Atom-to-atom or residue-to-residue contact description (hydrogen bonds, supramolecular synthons)
-    using geometric cutoffs alone
+- approach: Atom-to-atom or residue-to-residue contact description with supramolecular synthons
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A contact that appears geometrically close may actually be repulsive, and without energy
-    quantification there is no way to compare interaction strengths across related structures or correlate
-    packing features with physicochemical properties like tabletability.
+  why_it_failed: The traditional approach of describing specific contacts relies on distance criteria
+    that cannot determine whether an identified contact is actually attractive or repulsive, and interactions
+    can extend beyond sums of van der Waals radii, making simple geometric cutoffs insufficient to resolve
+    the nature of packing interactions.
   span: s:004
-- approach: Relying solely on geometric analysis without energy decomposition
+- approach: Geometric analysis alone to resolve the egg causality dilemma
   operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Without energy quantification, crystal engineers cannot compare interaction strengths
-    across related structures, and the perennial question of whether identified interactions direct crystal
-    assembly or merely result from it remains unresolvable with geometry alone.
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: The perennial question of whether identified intermolecular interactions direct crystal
+    assembly or result from it could not be resolved by geometry alone, because geometric criteria cannot
+    distinguish stabilizing from destabilizing contacts and thus cannot establish causal directionality.
   span: s:006
+- approach: Pre-Crystal Explorer 17 energy analysis without integrated frameworks
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Prior to Crystal Explorer 17, there was no straightforward way to calculate pair-wise
+    interaction energies within a crystal structure and visualize them as energy frameworks, making it
+    impossible to directly compare topological differences between polymorphs or to correlate interaction
+    energies with physicochemical properties like tabletability.
+  span: s:027
 operator_interface:
   requires:
-  - A validated crystallographic CIF file with resolved atomic coordinates (no severe disorder)
-  - Van der Waals radii table for all constituent atom types
-  - Molecular topology sufficient to partition the crystal into discrete molecular fragments
+  - A validated crystallographic coordinate file (CIF) with assigned atomic species and fractional coordinates
+  - Electron density or wavefunction data sufficient to compute pro-molecular and promolecular density
+    weights
+  - A cluster radius or unit-cell supercell size chosen to capture all energetically relevant pairwise
+    contacts
   produces:
-  - A unified quantitative picture combining geometric contact maps (d_norm, shape-index, curvedness),
-    interaction-nature classification (attractive/repulsive/weak via sign(λ₂)ρ), and scalar pairwise energy
-    magnitudes (E_ele, E_pol, E_dis, E_rep, E_tot)
-  - Energy-framework cylinder visualizations enabling cross-polymorph energy comparison
+  - A geometrically complete contact decomposition (fingerprint plot summing to 100%) with each contact
+    classified as attractive, weakly attractive, or repulsive
+  - Quantitative pairwise interaction energies decomposed into electrostatic, polarization, dispersion,
+    and exchange-repulsion components, visualizable as energy frameworks
   conflicts_with:
-  - Structures with severe disorder where atomic coordinates are unreliable
-  - Multi-component crystals where per-molecule wavefunction separation is ambiguous
-  - Systems where the pro-molecule / pro-crystal density partition is ill-defined (e.g., highly delocalized
-    metallic or covalent networks)
+  - Structures with severe static or dynamic disorder where atomic positions are unreliable
+  - Systems where the ambient-temperature packing assumption (attractive interactions optimized, repulsive
+    minimized) does not hold, e.g., high-pressure phases or kinetically trapped amorphous solids
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Three complementary scalar-field projections of the same electron-density distribution
-    — a normalized contact-distance surface, a reduced-density-gradient isosurface, and a pairwise energy
-    decomposition — are composed onto a single geometric scaffold to replace a single ambiguous geometric
-    criterion with a multi-channel quantitative characterization of inter-entity interactions.
+  abstract_form: 'Reduce a many-body inter-element interaction landscape to a triad of complementary scalar
+    fields — a normalized geometric contact map, a sign-of-Laplacian-based interaction classifier, and
+    a decomposed pairwise energy sum — each computed from the same coordinate input and jointly resolving
+    the attractive-versus-repulsive ambiguity that any single field cannot.
 
     '
-  before_state: 'A set of discrete point-like entities (atoms/molecules) in a periodic arrangement, with
-    only pairwise distance information available. No distinction exists between attractive, repulsive,
-    or weak contacts; no energy magnitudes are assigned; causal direction of interactions is undetermined.
+  before_state: 'A set of discrete elements (atoms/molecules) with known positions and species, where
+    pairwise contacts are identified solely by distance thresholds, yielding a list of geometrically plausible
+    contacts with no information about whether each contact stabilizes or destabilizes the assembly.
 
     '
-  obstacle: 'A single scalar geometric criterion (distance threshold) cannot discriminate interaction
-    sign (attractive vs. repulsive), cannot capture contacts extending beyond a fixed cutoff, and cannot
-    quantify relative interaction strengths — leaving the causal question of whether identified contacts
-    drive assembly or merely result from it unresolvable.
+  obstacle: 'Distance-based contact identification is inherently ambiguous: a short inter-element distance
+    may correspond to a stabilizing interaction or a destabilizing clash, and no single geometric criterion
+    can discriminate between the two, leaving the energetic character of each contact undetermined.
 
     '
-  transformation: 'Map three independent scalar projections of the same underlying density field onto
-    a shared geometric scaffold: (1) project normalized contact distances d_norm onto a partitioned surface
-    to locate and classify contact geometry; (2) compute the reduced density gradient s(ρ) and its sign(λ₂)ρ
-    to classify interaction nature (attractive/repulsive/weak) from coordinates alone; (3) decompose pairwise
-    interaction energies into electrostatic, polarization, dispersion, and exchange-repulsion components
-    via a scaled multipole model, then aggregate into energy-framework cylinders proportional to magnitude.
+  transformation: '(1) Partition space via a density-weight isosurface to produce a normalized contact-distance
+    scalar field d_norm on the surface, encoding all pairwise contacts as a 2D fingerprint plot. (2) Compute
+    the reduced density gradient s and its sign(λ₂)ρ scalar to classify each spatial region as attractive
+    (negative sign(λ₂)ρ), weakly attractive (near zero), or repulsive (positive sign(λ₂)ρ). (3) Decompose
+    each pairwise interaction energy into four physically distinct components (electrostatic, polarization,
+    dispersion, exchange-repulsion) using pre-calibrated scale factors, then aggregate into a spatial
+    energy framework.
 
     '
-  invariant_exploited: 'The additive decomposition identity E_tot = E_ele + E_pol + E_dis + E_rep, and
-    the topological invariant that reduced-density-gradient isosurface topology (basin structure of ∇s)
-    is a robust descriptor of interaction type independent of arbitrary distance cutoffs.
+  invariant_exploited: 'The completeness of the Hirshfeld surface partition: every point on the molecular
+    boundary belongs to exactly one contact region, so the fingerprint plot decomposes the total surface
+    area into mutually exclusive contributions that sum to 100%, guaranteeing no contact is missed.
 
     '
-  cost_paid: 'Requires quantum-chemical wavefunction calculations (or scaled model energies with calibrated
-    scale factors) for each unique molecular pair within a 3.8 Å cluster radius; accuracy is bounded by
-    the mean absolute deviation of the energy model (2.4 kJ/mol for CE-B3LYP, 4.7 kJ/mol for CE-HF); cluster-size
-    selection (2×2×2 vs. 4×4×4) introduces a convergence cost; X—H bond lengths are adjusted to neutron-derived
-    defaults, introducing a model-dependent correction.
+  cost_paid: 'Requires electron-density or wavefunction computation (DFT or semi-empirical) for energy
+    decomposition; fixed cluster-radius cutoff (e.g., 3.8 Å) truncates long-range contributions; scale
+    factors are calibrated on a training set and may not transfer to chemically novel element pairs; X—H
+    bond lengths are adjusted to neutron-derived values, introducing a model-dependent correction.
 
     '
   preconditions:
-  - Resolved atomic coordinates from a validated crystal structure (CIF) with acceptable refinement quality
-  - Ability to partition the crystal into discrete molecular fragments (non-covalent inter-fragment boundaries)
-  - Availability of van der Waals radii for all atom types present
-  - For energy decomposition: calibrated scale factors for the chosen energy model
+  - Reliable atomic coordinates with correct species assignment (low disorder)
+  - Electron density or wavefunction accessible for density-weight surface construction and energy decomposition
+  - Cluster or supercell size large enough to capture all significant pairwise interactions within the
+    chosen cutoff
   failure_modes:
-  - Severe structural disorder corrupts atomic coordinates, making all three projections unreliable
-  - Highly delocalized or metallic bonding prevents clean molecular partitioning, breaking the pro-molecule/pro-crystal
-    density definition
-  - Energy-model scale factors calibrated on one chemical class may not transfer to another (e.g., highly
-    ionic or open-shell systems without recalibration)
-  - Cluster-size truncation in energy-framework computation may miss long-range contributions, leading
-    to incorrect relative energy rankings between polymorphs
+  - Disordered or partially occupied atomic sites corrupt the density-weight partition and energy decomposition
+  - Chemically unusual element pairs outside the calibration training set yield unreliable scale factors
+    for energy decomposition
+  - Systems where packing is kinetically trapped rather than thermodynamically optimized violate the assumption
+    that attractive interactions dominate, making the energy framework misleading
 sources:
 - id: PMC-6399703
   title: Utilizing Hirshfeld surface calculations, non-covalent interaction (NCI) plots and the calculation
@@ -155,107 +157,107 @@ sources:
 solves:
 - P-utilizing-hirshfeld-surface-calculations-non-covalent-in
 uses:
-- hirshfeld-surface-projection
-- reduced-density-gradient-isosurface
-- pairwise-energy-decomposition
+- hirshfeld-surface-partitioning
+- reduced-density-gradient-interaction-classification
+- scaled-pairwise-energy-decomposition
 breaks_obstacle:
-- geometric-distance-cannot-distinguish-attractive-from-repulsive
-- distance-cutoff-misses-beyond-vdw-contacts
-- causal-direction-of-interactions-unresolvable
+- geometric-contact-ambiguity
 depends_on:
+- id: PMC-2864795
+  span: s:023
+  reason: NCIPLOT reduced-density-gradient classification of contacts as attractive or repulsive is built
+    on the Revealing Noncovalent Interactions method.
 - id: PMC-8202033
   span: s:008
-  reason: Hirshfeld surface analysis is performed via Crystal Explorer 17, the software introduced in
-    PMC-8202033, which partitions the crystal into molecular regions via the Hirshfeld surface and maps
-    scalar properties onto it.
+  reason: Hirshfeld surface generation and d_norm mapping implemented via CrystalExplorer program.
 - id: PMC-5600021
   span: s:027
-  reason: The CE-B3LYP/6-31G(d,p) and CE-HF/3-21G scaled energy models with recalibrated scale factors
-    and validated 2.4 kJ/mol accuracy are directly used for pairwise interaction energy calculations.
-combines_with:
-- PMC-8202033
-- PMC-5600021
+  reason: CE-B3LYP/6-31G(d,p) and CE-HF/3-21G scaled energy models with recalibrated scale factors for
+    pairwise interaction energies.
+combines_with: []
 provenance:
+  memory_snapshot_sha: db0a67b22061
   domain_engineer:
     role: eng-12
-    exec_on: eng-06
+    exec_on: eng-07
     box: BoxB
-    port: '19006'
-    tok_s: 54.96
+    port: '19007'
+    tok_s: 57.73
   clarity_editor:
     role: eng-08
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-06
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-02
+    box: BoxA
   intake_triage:
     role: eng-11
     exec_on: eng-17
     box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-16
+    box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Combining Hirshfeld surface analysis, NCIPLOT reduced-density-gradient plots, and Crystal Explorer 17 interaction-energy/energy-framework calculations gives a complete, complementary picture of how molecules assemble in molecular crystals — geometric contacts, interaction nature (attractive vs repulsive), and quantitative energy magnitudes — all from a single validated CIF file [s:002][s:003].
-- **The Trick:** Map multiple complementary properties (d_norm, electrostatic potential, shape-index, curvedness) onto the same Hirshfeld surface, then validate contact nature with NCIPLOT colour-coded isosurfaces (blue = strong attractive, red = strong repulsive, green = weak) and quantify pairwise energies via the CE-B3LYP/6-31G(d,p) or CE-HF/3-21G scaled models [s:008][s:024][s:027].
-- **Counterfactual:** Without these tools, analysts rely solely on distance criteria from PLATON, which cannot distinguish attractive from repulsive contacts and misses interactions extending beyond sums of van der Waals radii [s:005][s:006].
+
+- **One-Sentence Insight:** Combining Hirshfeld surface analysis, NCIPLOT reduced-density-gradient plots, and pair-wise interaction energy calculations within Crystal Explorer 17 gives a complete, complementary picture of how molecules assemble in molecular crystals — geometric contacts alone are insufficient to determine whether those contacts are attractive or repulsive [s:002][s:003].
+- **The Trick:** Map the normalized contact distance d_norm on a Hirshfeld surface to identify close contacts geometrically, then use NCIPLOT's sign(λ₂)ρ criterion to classify each contact as attractive (blue), weakly attractive (green), or repulsive (red), and finally quantify interaction energies via the scaled CE-B3LYP/6-31G(d,p) or CE-HF/3-21G models to rank contact strengths numerically [s:023][s:024][s:027].
+- **Counterfactual:** Without NCIPLOT and energy frameworks, a crystallographer relying solely on distance criteria from PLATON would identify contacts but could not distinguish stabilizing from destabilizing interactions, nor compare interaction strengths across polymorphs or analogues for crystal engineering purposes [s:005][s:030][s:033].
 
 ## 1. What Was the Problem?
-Molecular crystals contain a myriad of different types of intermolecular contacts — hydrogen bonds, halogen bonds, π-hole interactions, C—H⋯π contacts, and many others — making detailed description of molecular packing a challenge [s:005]. The traditional approach of describing atom-to-atom or residue-to-residue contacts (e.g., A—H⋯D hydrogen bonding, supra­molecular synthons) remains favoured but is limited: it relies on geometric distance criteria that cannot determine whether a contact is attractive or repulsive [s:004][s:005]. Interactions can and do extend beyond sums of van der Waals radii, so simple distance cutoffs miss important contacts [s:005]. Furthermore, there is a fundamental "egg causality dilemma" — are the identified intermolecular interactions responsible for directing crystal assembly, or are they merely the result of crystal formation? [s:006]. Around 83% of molecular compounds crystallize in one of six close-packing space groups, suggesting global packing considerations matter alongside specific contacts [s:006].
+
+Molecular crystals contain a myriad of different types of intermolecular contacts — hydrogen bonds, halogen bonds, π-hole interactions, C—H⋯π contacts, and many others — making detailed description of molecular packing a significant challenge [s:005]. The traditional approach of describing specific atom-to-atom or residue-to-residue contacts, including supramolecular synthons, remains widely employed but has a fundamental limitation: it relies on distance criteria that cannot determine whether an identified contact is actually attractive or repulsive [s:004][s:005]. Interactions can and do extend beyond sums of van der Waals radii, so simple geometric cutoffs are insufficient [s:005]. Furthermore, the "egg causality dilemma" — whether identified interactions direct crystal assembly or are merely a consequence of it — remains unresolved, and around 83% of molecular compounds crystallize in one of six close-packing space groups, suggesting that global packing considerations dominate [s:006]. Crystallographers needed complementary tools that go beyond geometry to characterize the nature and energetic magnitude of intermolecular contacts [s:002][s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The primary bottleneck was that geometric analysis alone — exemplified by PLATON's distance-based contact identification — cannot discriminate between attractive, weakly attractive, and repulsive interactions [s:002][s:005]. A contact that appears geometrically close may actually be repulsive, and a contact extending beyond van der Waals radii may still be stabilizing [s:005]. Without energy quantification, crystal engineers cannot compare interaction strengths across related structures or correlate packing features with physicochemical properties like tabletability [s:030][s:033]. The perennial question of whether identified interactions direct crystal assembly or merely result from it remained unresolvable with geometry alone [s:006]. Additionally, multi-component crystals (salts, solvates, Z′ > 1) require per-component analysis that simple distance criteria cannot provide, and structures with disorder reduce confidence in interpretation [s:021].
+
+The primary bottleneck was that geometric analysis alone — exemplified by PLATON's distance-based contact identification — cannot discriminate between attractive and repulsive interactions [s:005]. PLATON provides geometric parameters characterizing close contacts, but a contact that appears geometrically plausible (e.g., a short H⋯H approach) could be either stabilizing or destabilizing [s:020][s:022]. The perennial question of whether identified intermolecular interactions direct crystal assembly or result from it could not be resolved by geometry alone [s:006]. Additionally, prior to Crystal Explorer 17, there was no straightforward way to calculate pair-wise interaction energies within a crystal structure and visualize them as energy frameworks, making it impossible to directly compare topological differences between polymorphs or to correlate interaction energies with physicochemical properties like tabletability [s:027][s:031][s:033]. The bottleneck was thus twofold: (1) lack of a rapid method to classify contact nature (attractive vs. repulsive) from atomic coordinates alone, and (2) lack of integrated energy decomposition and framework visualization tools [s:022][s:027].
 
 ## 3. What Solution Worked
-Three complementary computational tools solve this problem together [s:003]. First, **Hirshfeld surface analysis** (via Crystal Explorer 17) maps d_norm, electrostatic potential, shape-index, and curvedness onto a 0.5 arbitrary units isosurface defined by the pro-molecule density over the pro-crystal density sum, revealing contact locations, donor/acceptor regions, and flat areas indicative of π–π stacking [s:008][s:009][s:010]. Second, **NCIPLOT** plots the reduced density gradient as a function of density, using sign(λ₂)ρ to identify attractive (blue), weakly attractive (green), or repulsive (red) interactions solely from three-dimensional atomic coordinates [s:022][s:023][s:024]. Third, **Crystal Explorer 17 energy calculations** compute pairwise interaction energies by summing electrostatic (E_ele), polarization (E_pol), dispersion (E_dis), and exchange-repulsion (E_rep) components using CE-B3LYP/6-31G(d,p) or CE-HF/3-21G models, and can generate energy frameworks as colour-coded cylinder representations [s:027][s:031].
+
+The solution integrates three complementary free tools: Crystal Explorer 17 for Hirshfeld surface analysis and energy framework calculation, NCIPLOT for non-covalent interaction classification, and PLATON for geometric contact identification [s:002][s:003]. Hirshfeld surfaces, defined by the density weight function of the pro-molecule over the sum of densities of its nearest neighbours (yielding a 0.5 arbitrary units isosurface), are mapped over d_norm, electrostatic potential, shape-index, and curvedness to visualize contact locations and types [s:008][s:009][s:010]. Two-dimensional fingerprint plots summarize the frequency of each (d_e, d_i) combination, with delineated plots isolating specific interatomic contacts [s:011]. NCIPLOT plots the reduced density gradient as a function of density, using sign(λ₂)ρ to identify attractive (blue), weakly attractive (green), or repulsive (red) interactions [s:023][s:024]. Crystal Explorer 17 calculates pair-wise interaction energies decomposed into electrostatic (E_ele), polarization (E_pol), dispersion (E_dis), and exchange-repulsion (E_rep) components using scaled models (CE-B3LYP/6-31G(d,p) with mean absolute deviation of 2.4 kJ mol⁻¹ or CE-HF/3-21G with 4.7 kJ mol⁻¹) [s:027]. Energy frameworks visualize these as colour-coded cylinders proportional to interaction magnitude [s:031].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
+
 1. Start with the final validated CIF file as input to Crystal Explorer 17; the program adjusts X—H bond lengths to neutron-derived values by default [s:012].
-2. Calculate the Hirshfeld surface mapped over d_norm using normalized contact distances d_e and d_i; blue, white, and red colours represent contacts longer than, at van der Waals separations, and shorter than van der Waals separations, respectively [s:009].
-3. Map electrostatic potential on the surface to identify donors (blue, positive potential) and acceptors (red, negative potential) of intermolecular interactions [s:009].
-4. Use shape-index and curvedness to detect π–π stacking: flat regions (low curvedness) indicate stacking, while complementary blue bumps (shape-index > 1) and red hollows (shape-index < 1) identify donor and acceptor pairs [s:010][s:018].
-5. Generate two-dimensional fingerprint plots showing frequency of each (d_e, d_i) combination; look for tips/features at values less than the sum of van der Waals radii to identify significant contacts [s:011][s:020].
-6. Run NCIPLOT to compute reduced density gradient isosurfaces; blue indicates strong attractive, red strong repulsive, and green weak interactions [s:023][s:024].
-7. Calculate pairwise interaction energies within a 3.8 Å cluster radius using CE-B3LYP/6-31G(d,p) or CE-HF/3-21G models, obtaining E_ele, E_pol, E_dis, E_rep, and scaled E_tot [s:027][s:028].
-8. Generate energy frameworks by creating a cluster within 2×2×2 or larger unit cells, computing energies, and visualizing as colour-coded cylinders (red = E_ele, green = E_dis, blue = E_tot) with radii proportional to energy magnitude [s:031][s:032].
+2. Generate Hirshfeld surfaces mapped over d_norm using normalized contact distances d_e and d_i (distances from a surface point to the nearest atom outside and inside, respectively); blue, white, and red colours indicate contacts longer than, at van der Waals separations, and shorter than vdW sums, respectively [s:009].
+3. Map electrostatic potential on the Hirshfeld surface to identify donors (blue, positive potential) and acceptors (red, negative potential) of intermolecular interactions [s:009].
+4. Use shape-index and curvedness to detect π–π stacking: low curvedness indicates flat regions suggestive of stacking, while shape-index reveals complementary bumps (donor, index > 1) and hollows (acceptor, index < 1) [s:010][s:018].
+5. Generate two-dimensional fingerprint plots and delineated versions for specific contacts; look for tips at d_e + d_i values less than the sum of van der Waals radii (e.g., H⋯H < 2.40 Å) to identify close contacts [s:011][s:020].
+6. Run NCIPLOT on the crystal structure to plot reduced density gradient vs. sign(λ₂)ρ; blue isosurfaces indicate strong attraction, green indicates weak attraction, and red indicates strong repulsion [s:023][s:024].
+7. Calculate pair-wise interaction energies in Crystal Explorer 17 using CE-B3LYP/6-31G(d,p) or CE-HF/3-21G models within a 3.8 Å cluster radius for Z′ = 1 structures [s:027][s:028].
+8. Generate energy frameworks by computing energies within a cluster of unit cells (e.g., 2×2×2 or 4×4×4), then visualize E_ele, E_dis, and E_tot as colour-coded cylinders with radii proportional to energy magnitude and a set cut-off threshold [s:031][s:032].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a toy example where we verify the d_norm calculation from Hirshfeld surface analysis. The normalized contact distance d_norm is defined as d_norm = (d_i − r_i)/r_i + (d_e − r_e)/r_e, where d_i and d_e are distances from a surface point to the nearest internal and external atoms, and r_i and r_e are the respective van der Waals radii [s:009]. When d_norm < 0, the contact is shorter than van der Waals separations (red on the surface); when d_norm = 0, it equals van der Waals separation (white); when d_norm > 0, it is longer (blue) [s:009]. We also verify the energy decomposition identity E_tot = E_ele + E_pol + E_dis + E_rep as used in Crystal Explorer 17 [s:027].
+
+Consider the fingerprint plot analysis for structure (IV), where relative percentage contributions of close contacts to the Hirshfeld surface are tabulated [s:019][s:039]. The key identity to verify is that, in the absence of rounding errors, the relative percentage contributions of all contact types should sum to 100% [s:019]. We construct a toy check using the exact values from Table 1 of the paper: H⋯H = 45.1, C⋯H/H⋯C = 25.6, S⋯H/H⋯S = 16.8, N⋯H/H⋯N = 8.8, C⋯S/S⋯C = 2.1, S⋯N/N⋯S = 0.9, C⋯C = 0.7 [s:039]. The sum should equal 100.0 exactly (within floating-point tolerance), confirming the completeness of the contact decomposition [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy d_norm calculation for a single surface point
-# Internal atom: distance d_i = 1.80 Å, vdW radius r_i = 1.70 Å
-# External atom: distance d_e = 2.50 Å, vdW radius r_e = 1.20 Å
-d_i, r_i = 1.80, 1.70
-d_e, r_e = 2.50, 1.20
+# Relative percentage contributions from Table 1, structure (IV) [s:039]
+contributions = np.array([45.1, 25.6, 16.8, 8.8, 2.1, 0.9, 0.7])
 
-d_norm = (d_i - r_i) / r_i + (d_e - r_e) / r_e
-# d_norm = (0.10/1.70) + (1.30/1.20) = 0.05882... + 1.08333... = 1.14216...
-expected = (d_i - r_i) / r_i + (d_e - r_e) / r_e
-assert abs(d_norm - expected) < 1e-12, "d_norm formula mismatch"
-assert d_norm > 0, "This contact should be longer than vdW (blue region)"
+# The sum must equal 100% (paper states: "should sum to 100%") [s:019]
+total = contributions.sum()
+assert np.isclose(total, 100.0, atol=0.05), f"Sum = {total}, expected 100.0"
 
-# Verify energy decomposition: E_tot = E_ele + E_pol + E_dis + E_rep
-E_ele, E_pol, E_dis, E_rep = -15.2, -3.1, -22.8, 8.4
-E_tot = E_ele + E_pol + E_dis + E_rep
-assert abs(E_tot - (-32.7)) < 1e-10, "Energy decomposition mismatch"
-print(f"d_norm = {d_norm:.5f}, E_tot = {E_tot:.1f} kJ/mol")
+# Verify H...H is the dominant contact type (largest single contribution) [s:039]
+assert contributions.max() == 45.1, "H...H should be the largest contribution"
+
+# Verify all contributions are positive (physical constraint) [s:039]
+assert np.all(contributions > 0), "All contributions must be positive"
 ```
-[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The combined toolkit is verified through multiple cross-checks: fingerprint plot percentage contributions should sum to 100% in the absence of rounding errors [s:019]; tips in delineated fingerprint plots occurring at d_e + d_i less than the sum of van der Waals radii confirm close contacts [s:020]; and NCIPLOT results independently confirm whether Hirshfeld-surface-identified contacts are attractive or repulsive [s:022]. The energy framework approach has been validated against B3LYP-D2/6-31G(d,p) counterpoise-corrected energies with a mean absolute deviation of 2.4 kJ mol⁻¹ for CE-B3LYP/6-31G(d,p) and 4.7 kJ mol⁻¹ for CE-HF/3-21G [s:027]. However, confidence in interpretation decreases for structures featuring disorder [s:021]. The energy framework simulation requires careful selection of cluster size (e.g., 2×2×2 or 4×4×4 unit cells) and scale factors for meaningful comparison between polymorphs [s:032][s:039]. For multi-component crystals or Z′ > 1, wave-functions for each unique molecule must be calculated separately before obtaining interaction energies [s:028].
+
+The method is verified through multiple cross-checking layers: Hirshfeld surface d_norm mapping identifies close contacts geometrically, NCIPLOT independently classifies their nature as attractive or repulsive, and interaction energy calculations quantify their magnitude [s:002][s:023][s:027]. The energy models (CE-B3LYP/6-31G(d,p) and CE-HF/3-21G) are validated against B3LYP-D2/6-31G(d,p) counterpoise-corrected energies with mean absolute deviations of 2.4 and 4.7 kJ mol⁻¹, respectively, across a diverse set of crystal structures including neutral organic molecules, organic salts, solvates, coordination compounds, and radicals [s:027]. The method breaks down or requires caution in structures featuring disorder, where less confidence in interpretation is likely [s:021]. For multi-component crystals or crystals with Z′ > 1, wave-functions for each unique molecule must be calculated prior to obtaining interaction energies to ensure all pair-wise energies (homo- and hetero-molecular) are captured [s:028]. Energy frameworks require careful selection of cluster size (number of unit cells) and scale factors for meaningful comparison between structures [s:032][s:039]. The approach assumes that under ambient conditions, molecules assemble to optimize attractive interactions while minimizing repulsive ones — a reasonable but not universal assumption [s:022].
