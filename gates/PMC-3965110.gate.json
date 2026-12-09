@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-3965110",
   "md_path": "streams/biology-genetics/solved/2013-pfam-the-protein-families-database-pmc-3965110.md",
-  "md_sha256": "941e514a8c3469b18cc58e80c63f2840dcfed868e7f0846780a4c8dd435aa436",
+  "md_sha256": "555afb208984c9087e6faeb0e9654e83b02838127036696269a8fa9d75cdc3e8",
   "source_sha256": "dab48a9108830272abd45e3693999b2b5bf73cc2b95de8dd706819c2daa4212d",
   "canonical_title": "Pfam: the protein families database",
   "canonical_year": 2013,
-  "epistemic_status": "replicated",
+  "epistemic_status": "benchmark",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:41:49.980041+00:00"
+  "verified_at": "2026-12-09T04:34:23.243672+00:00"
 }
