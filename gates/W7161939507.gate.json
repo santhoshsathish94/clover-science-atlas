@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W7161939507",
+  "md_path": "streams/mathematics/solved/2026-clarabel-an-interior-point-solver-for-conic-programs-with-quadratic-w7161939507.md",
+  "md_sha256": "fd9e80e5a34882c4adc9f09c1c52c8d2ee393287537e201bfbbef56997726d2b",
+  "source_sha256": "97e6a000b3ae5d3d382113bf5a202529fdf26ae9e5efcb1ad7f7f7a6857d69c4",
+  "canonical_title": "Clarabel: An interior-point solver for conic programs with quadratic objectives",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:47:38.432267+00:00"
+}
