@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4141977",
+  "md_path": "streams/neuroscience/solved/2014-dynamic-functional-connectivity-analysis-reveals-transient-states-of-pmc-4141977.md",
+  "md_sha256": "25eb00cc037c592a2203ff2c558a86852edbd27b2de1bee18d2a138fa9b58c6f",
+  "source_sha256": "b99f0c2a0d301cfef1422478865db1760cc7021c4fbbd686eedf661a11bd3e7d",
+  "canonical_title": "Dynamic functional connectivity analysis reveals transient states of dysconnectivity in schizophrenia",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:13:51.649289+00:00"
+}
