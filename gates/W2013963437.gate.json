@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2013963437",
+  "md_path": "streams/economics/solved/1991-convergence-across-states-and-regions-w2013963437.md",
+  "md_sha256": "41a4ba36cfd808c4be01b6a5ed6e98cb4c7b6b81e72a38d0f5c52176d7b984f3",
+  "source_sha256": "d3d418bf4af1782f04eab5fc8cb8d501f8419ad704ef18083439fa27225ead68",
+  "canonical_title": "Convergence Across States and Regions",
+  "canonical_year": 1991,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:10:00.021579+00:00"
+}
