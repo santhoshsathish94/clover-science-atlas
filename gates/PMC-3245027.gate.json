@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3245027",
+  "md_path": "streams/biology-genetics/solved/2011-smart-7-recent-updates-to-the-protein-domain-annotation-resource-pmc-3245027.md",
+  "md_sha256": "194fb8b39e1a1fadb980b5bbe6e99072a0674d8cae86ac7a18483dc45a450d4e",
+  "source_sha256": "75233425cb20a149b0e72f015b40ca6110900f6ff2c1dc3c51e7709ed932cd26",
+  "canonical_title": "SMART 7: recent updates to the protein domain annotation resource",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:00:54.698714+00:00"
+}
