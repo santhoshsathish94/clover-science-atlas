@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2840225",
+  "md_path": "streams/neuroscience/solved/2009-a-robust-and-high-throughput-cre-reporting-and-characterization-syst-pmc-2840225.md",
+  "md_sha256": "20f66fef6c3abec0bcf6bec8b9634f923e471b1bd6bbd5ec77513026444643b2",
+  "source_sha256": "0bf841983e7a28463fa3aee15f3799d5f69feb89d6b5aa56fa1c6be5e12e1624",
+  "canonical_title": "A robust and high-throughput Cre reporting and characterization system for the whole mouse brain",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:04:18.476911+00:00"
+}
