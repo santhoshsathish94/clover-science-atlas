@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2100677568",
+  "md_path": "streams/ai-solved-science/solved/1988-learning-to-predict-by-the-methods-of-temporal-differences-w2100677568.md",
+  "md_sha256": "c5b59f6f88c655dea6d795265f1eb21ee1abe3de34e0aac0770a3864f3583c1a",
+  "source_sha256": "553a806d7588cd26003eb26d697966c3ab7cfaec8abaa3fa74bb7ca0b691aedb",
+  "canonical_title": "Learning to Predict by the Methods of Temporal Differences",
+  "canonical_year": 1988,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:45:55.667633+00:00"
+}
