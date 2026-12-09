@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4448847",
+  "md_path": "streams/mathematics/solved/2014-an-investigation-of-the-false-discovery-rate-and-the-misinterpretati-pmc-4448847.md",
+  "md_sha256": "529dea8f8d1d623c26eea677c9caad8c98d8551dd6287f09c28af680b255c09e",
+  "source_sha256": "a67bb1ea0541b4cdb5da9649ea5716a2851e576d5545a9de2d2aa6cf09c901d6",
+  "canonical_title": "An investigation of the false discovery rate and the misinterpretation of p -values",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:17:39.879124+00:00"
+}
