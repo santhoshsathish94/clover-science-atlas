@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2145038697",
+  "md_path": "streams/economics/solved/2012-the-productivity-advantages-of-large-cities-distinguishing-agglomera-w2145038697.md",
+  "md_sha256": "2455d9a004ec0fc54400120db5013f5f842c3826c29515c42f64f617b3b65c8e",
+  "source_sha256": "08b410c3016cb83dad07172d8656098631c502a3f96345fa84de7fc06ff54bef",
+  "canonical_title": "The Productivity Advantages of Large Cities: Distinguishing Agglomeration From Firm Selection",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:05:38.258185+00:00"
+}
