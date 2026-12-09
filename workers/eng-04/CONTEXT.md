@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:16 UTC] `ARXIV-0903.3178` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:17 UTC] `ARXIV-1803.01876` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:18 UTC] `PMC-5815856` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:19 UTC] `ARXIV-1507.01603` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 03:30 UTC] `W2036968656` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("This review discusses instabilities of the Fermi-liquid state…", s:001; "In this review we want to give a
 - [2026-12-09 03:30 UTC] `ARXIV-2505.09684` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=error_correction_or_channel_polarization)
 - [2026-12-09 03:32 UTC] `W4200633241` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a data-release documentation paper for SDSS DR17. It catalogs and describes the cumulative release of spectroscopic and imaging
+- [2026-12-09 03:32 UTC] `ARXIV-1505.01385` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a colloquium/review article surveying existing proposals for defining and quantifying non-Markovianity in open quant

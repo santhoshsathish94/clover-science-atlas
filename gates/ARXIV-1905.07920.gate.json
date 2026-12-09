@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1905.07920",
+  "md_path": "streams/engineering/solved/2020-weighted-sum-rate-maximization-for-reconfigurable-intelligent-surfac-arxiv-1905.07920.md",
+  "md_sha256": "2c623f4b747f9b9973839b813f58e3929e6dbec3f93c54a34c4a5808b61ecac4",
+  "source_sha256": "7a472adaae8ed94707d12d14e953de91abfd920b0b6c430328c6d93b2f3914c4",
+  "canonical_title": "Weighted Sum-Rate Maximization for Reconfigurable Intelligent Surface Aided Wireless Networks",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:32:49.101621+00:00"
+}
