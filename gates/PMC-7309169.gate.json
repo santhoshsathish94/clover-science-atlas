@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7309169",
+  "md_path": "streams/neuroscience/solved/2017-chemogenetics-revealed-dreadd-occupancy-and-activation-via-converted-pmc-7309169.md",
+  "md_sha256": "e64bd19895fc89ab82d574c46c8478a14b1fd8d36de285af1869445d79f3a239",
+  "source_sha256": "588e68aead7e5e75b3d43e844f2f036c955bafb354d844e66b368ed64826cc8a",
+  "canonical_title": "Chemogenetics revealed: DREADD occupancy and activation via converted clozapine",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:58:42.740162+00:00"
+}
