@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3659198",
+  "md_path": "streams/mathematics/solved/2013-mediation-analysis-allowing-for-exposure-mediator-interactions-and-c-pmc-3659198.md",
+  "md_sha256": "d72400948c75c4c59050050404d46d28d6838b07311d2749fe1938df02c2c163",
+  "source_sha256": "2572d74017cf847d81f0412bd87cf0d54e01d2f071b4feb951bce2cc0638e6d8",
+  "canonical_title": "Mediation analysis allowing for exposure\u2013mediator interactions and causal interpretation: Theoretical assumptions and implementation with SAS and SPSS macros",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:44:39.414719+00:00"
+}
