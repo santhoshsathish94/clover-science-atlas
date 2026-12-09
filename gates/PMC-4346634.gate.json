@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4346634",
+  "md_path": "streams/materials/solved/2015-exploring-atomic-defects-in-molybdenum-disulphide-monolayers-pmc-4346634.md",
+  "md_sha256": "e3fb030ca3cd91f3064d5fd17a32fe17cb1ffd7db8c21002d5c5223d542414e5",
+  "source_sha256": "cc1a6ee2d55bab62b5ec3688d19553f069446ec28f3b4a7870dd2dfca03d3b65",
+  "canonical_title": "Exploring atomic defects in molybdenum disulphide monolayers",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:17:31.238530+00:00"
+}
