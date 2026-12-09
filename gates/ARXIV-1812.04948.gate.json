@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1812.04948",
+  "md_path": "streams/computer-science/solved/2019-a-style-based-generator-architecture-for-generative-adversarial-netw-arxiv-1812.04948.md",
+  "md_sha256": "e7d9ec0581b01df1dbcd4e4b7823f1d3019816346d37454f2c7dce3293b8b722",
+  "source_sha256": "265ce9806c5977172e53e62f7f7ea43b3d023f067024f1218ae1eabeb37eec28",
+  "canonical_title": "A Style-Based Generator Architecture for Generative Adversarial Networks",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:35:15.571060+00:00"
+}
