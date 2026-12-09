@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4308709379",
+  "md_path": "streams/physics/solved/2022-a-comprehensive-guide-to-the-physics-and-usage-of-pythia-8-3-w4308709379.md",
+  "md_sha256": "c0a0e07774e54c3946def2a7573ba84f24cc3fd635fc5fc3d80459904dba3743",
+  "source_sha256": "723cd0a4af2c04db07a147281a3cbf03b7463328633b416c418b049d044f1d99",
+  "canonical_title": "A comprehensive guide to the physics and usage of PYTHIA 8.3",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:11:05.234027+00:00"
+}
