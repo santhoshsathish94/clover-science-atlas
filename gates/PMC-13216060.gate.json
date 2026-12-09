@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13216060",
+  "md_path": "streams/computer-science/solved/2026-evaluating-large-language-models-for-accuracy-incentivizes-hallucina-pmc-13216060.md",
+  "md_sha256": "6be71a08f5f587688d7d9851a00d3e11129eaa1845c5d4f47c7b19893643b62e",
+  "source_sha256": "8498fcd2a8a6adc2fb0571d032a16459dab97cff08e0e264deb77a641c1c3c3b",
+  "canonical_title": "Evaluating large language models for accuracy incentivizes hallucinations",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:29:22.027665+00:00"
+}
