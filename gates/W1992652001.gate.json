@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1992652001",
   "md_path": "streams/earth-climate/solved/2007-the-jra-25-reanalysis-w1992652001.md",
-  "md_sha256": "50d9684a687b65e704ea6f0c11ccb7f62f6dff819ee6422f5450c2cdd425e583",
+  "md_sha256": "e5474a6811000bb0360cd71f85b5133e0da1e4eb4fc1888d61b30b7a54dcd67f",
   "source_sha256": "c1b9934a04a6717a8e292e6cfe4093c56958a7006ccac1d232f23621a32de9c8",
   "canonical_title": "The JRA-25 Reanalysis",
   "canonical_year": 2007,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:39:57.651415+00:00"
+  "verified_at": "2026-12-09T06:09:58.674063+00:00"
 }
