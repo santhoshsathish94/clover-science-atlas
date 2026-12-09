@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:20 UTC] `W2097673562` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:22 UTC] `W2061356302` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 02:23 UTC] `W2139416652` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
 - [2026-12-09 02:26 UTC] `W2126692863` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:44 UTC] `ARXIV-1804.05785` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=causal_identification_or_iv)
 - [2026-12-09 02:46 UTC] `PMC-4368045` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:50 UTC] `W1993405207` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=change_of_representation)
+- [2026-12-09 02:51 UTC] `PMC-5609774` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
