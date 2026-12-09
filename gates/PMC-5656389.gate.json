@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5656389",
+  "md_path": "streams/neuroscience/solved/2016-gamma-frequency-entrainment-attenuates-amyloid-load-and-modifies-mic-pmc-5656389.md",
+  "md_sha256": "dd434eabbcce0abab33766686b14159fe725975fdaca88786e827aa7dff45e52",
+  "source_sha256": "164a9b557fc971ddfa885b81df68f9bdb9888bbe50e5515520e69c8827bcc6c8",
+  "canonical_title": "Gamma frequency entrainment attenuates amyloid load and modifies microglia",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:11:37.049446+00:00"
+}
