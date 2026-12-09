@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2059215693",
+  "md_path": "streams/economics/solved/2015-is-the-phillips-curve-alive-and-well-after-all-inflation-expectation-w2059215693.md",
+  "md_sha256": "2ecd5c370c02c0efbb0aeb6a20d9359663cbda3fee38e8cac3ce521d0ed7cd91",
+  "source_sha256": "663965551d42e0bc9ee284751563b90e0fcf7e7c59f088c6eb20d206a2e4e72e",
+  "canonical_title": "Is the Phillips Curve Alive and Well after All? Inflation Expectations and the Missing Disinflation",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:23:39.296326+00:00"
+}
