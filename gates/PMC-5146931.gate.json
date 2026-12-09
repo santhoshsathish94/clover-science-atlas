@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5146931",
+  "md_path": "streams/earth-climate/solved/2016-the-world-s-road-to-water-scarcity-shortage-and-stress-in-the-20th-c-pmc-5146931.md",
+  "md_sha256": "df7ce7b71ff672bc58c16e4a5ad41014384b51f11691dab18539976378ae4477",
+  "source_sha256": "71780a914154deb9827a472c8bdc3f7257488e1a6d0338a6595587752f5c8ecc",
+  "canonical_title": "The world\u2019s road to water scarcity: shortage and stress in the 20th century and pathways towards sustainability",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:38:12.441344+00:00"
+}
