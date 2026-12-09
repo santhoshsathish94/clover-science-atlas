@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5881572",
+  "md_path": "streams/medicine/solved/2017-blinatumomab-versus-chemotherapy-for-advanced-acute-lymphoblastic-le-pmc-5881572.md",
+  "md_sha256": "6809b594baba57d551e3dbcb692b7903d14a034998a68b94e3220f5920757c79",
+  "source_sha256": "3b6335a12ef67c9c74c665a09b6d429ba90763c8488c8d5d178f078c36e7a2c2",
+  "canonical_title": "Blinatumomab versus Chemotherapy for Advanced Acute Lymphoblastic Leukemia",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:29:15.827340+00:00"
+}
