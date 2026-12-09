@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2789841",
+  "md_path": "streams/neuroscience/solved/2008-cyclophilin-d-deficiency-attenuates-mitochondrial-and-neuronal-pertu-pmc-2789841.md",
+  "md_sha256": "93d5a160a19ab96537ca8e42ced5696795d22637acd5e2eb1baaa87c93b51de3",
+  "source_sha256": "142ab6f5502e7089c0745e5c08b6e0a3c0278f8ae099af8c9a5ffd3596266a72",
+  "canonical_title": "Cyclophilin D deficiency attenuates mitochondrial and neuronal perturbation and ameliorates learning and memory in Alzheimer's disease",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:48:17.412328+00:00"
+}
