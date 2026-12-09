@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2156579478",
+  "md_path": "streams/mathematics/solved/2003-two-formulas-for-computation-of-the-area-under-the-curve-represent-m-w2156579478.md",
+  "md_sha256": "2930ec48c955bab4b1a824f90a3d8302f11f4323c617fff1af53eaa54ba5d1b4",
+  "source_sha256": "fe2f177498bfe0e78df35cd3b8b32d57b4cbdbe72b83303a2231ddb785453887",
+  "canonical_title": "Two formulas for computation of the area under the curve represent measures of total hormone concentration versus time-dependent change",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:30:55.917547+00:00"
+}
