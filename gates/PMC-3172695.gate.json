@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3172695",
+  "md_path": "streams/medicine/solved/2011-nmda-receptor-blockade-at-rest-triggers-rapid-behavioural-antidepres-pmc-3172695.md",
+  "md_sha256": "02eb1ef38037bc4aca6373d087b2eaec6e2259d3b27e0427725583a383d07b4d",
+  "source_sha256": "fec5160f6d1ad2d26fea2ca36a473d7b92c1934a968bf6ef45e1d00dd70fc447",
+  "canonical_title": "NMDA receptor blockade at rest triggers rapid behavioural antidepressant responses",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:55:32.921357+00:00"
+}
