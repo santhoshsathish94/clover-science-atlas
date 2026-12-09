@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1536044362",
+  "md_path": "streams/economics/solved/2002-term-structure-evidence-on-interest-rate-smoothing-and-monetary-poli-w1536044362.md",
+  "md_sha256": "1fa2aeb0d44b32fdadf90d10cb1ca49a266d7de7dd7b680f98d4723880ab6708",
+  "source_sha256": "ca1f5b277624d02f577e9ac568851ad55f161180d54c53978c22a8c8660d67b6",
+  "canonical_title": "Term structure evidence on interest rate smoothing and monetary policy inertia",
+  "canonical_year": 2002,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:17:20.065020+00:00"
+}
