@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13658014",
+  "md_path": "streams/computer-science/solved/2026-generalist-foundation-models-from-a-multimodal-dataset-for-3d-comput-pmc-13658014.md",
+  "md_sha256": "8d4fd257a322c4516b5e4defbff03a302e03faafa9b9804415d46b506105e97d",
+  "source_sha256": "eac0cc42b30c6d8227ed5f5f11191dece8680593962186d87bb11e71fcb45595",
+  "canonical_title": "Generalist foundation models from a multimodal dataset for 3D computed tomography",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:29:44.709331+00:00"
+}
