@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5176349",
+  "md_path": "streams/earth-climate/solved/2016-reactive-nitrogen-chemistry-in-aerosol-water-as-a-source-of-sulfate-pmc-5176349.md",
+  "md_sha256": "792d1ec575d79980b4eacf71ea75bb1368a603fb485df12ecba9bd9e07309154",
+  "source_sha256": "d546a0b5deee7ffd88719fba45df424d145beb6a435039a32cac3cd89767f011",
+  "canonical_title": "Reactive nitrogen chemistry in aerosol water as a source of sulfate during haze events in China",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:28:31.527083+00:00"
+}
