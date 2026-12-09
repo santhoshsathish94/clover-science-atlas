@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3193171",
+  "md_path": "streams/medicine/solved/2010-bonej-free-and-extensible-bone-image-analysis-in-imagej-pmc-3193171.md",
+  "md_sha256": "43577d0a47f85681e54aae53fea642f1281ee07829f2d2c6840a043e65e62b8d",
+  "source_sha256": "6498d235082651e58dd4685a12a377144617a3ce7ce2796e414268d4a70c67ad",
+  "canonical_title": "BoneJ: Free and extensible bone image analysis in ImageJ",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:08:12.184228+00:00"
+}
