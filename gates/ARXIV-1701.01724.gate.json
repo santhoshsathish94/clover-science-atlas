@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1701.01724",
+  "md_path": "streams/ai-solved-science/solved/2017-deepstack-expert-level-artificial-intelligence-in-heads-up-no-limit-arxiv-1701.01724.md",
+  "md_sha256": "18aade0ea9e025ac15085294d88cfef22a041dc02b2bb9a2da24f86d5b2bb98d",
+  "source_sha256": "5c36a23c8b1df19520745fe66522005c67c5f104f41c6b68a84da3bddb7a9404",
+  "canonical_title": "DeepStack: Expert-level artificial intelligence in heads-up no-limit poker",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:25:55.188177+00:00"
+}
