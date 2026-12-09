@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5954069",
+  "md_path": "streams/economics/solved/2018-german-value-set-for-the-eq-5d-5l-pmc-5954069.md",
+  "md_sha256": "44ed8279533fa6c518d067a21db19f55461d4c179ad8fa547e55eb61d41cfe40",
+  "source_sha256": "501fd24a842e7cc30803d86c40b0709176b78193def89ace14c3665855acaaa6",
+  "canonical_title": "German Value Set for the EQ-5D-5L",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:30:43.276174+00:00"
+}
