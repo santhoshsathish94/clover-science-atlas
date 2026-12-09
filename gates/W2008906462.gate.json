@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2008906462",
+  "md_path": "streams/ai-solved-science/solved/1992-a-bayesian-method-for-the-induction-of-probabilistic-networks-from-d-w2008906462.md",
+  "md_sha256": "2df49463d3c40b6c46855573195c4974504903e341ff47582f4254bccee49fcc",
+  "source_sha256": "99bfd755d949b29956f9d8fc6d60ee5e9b7b54e44ac950b10e685a5a828e1b4d",
+  "canonical_title": "A Bayesian Method for the Induction of Probabilistic Networks from Data",
+  "canonical_year": 1992,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:53:52.113554+00:00"
+}
