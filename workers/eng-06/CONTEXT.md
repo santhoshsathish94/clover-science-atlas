@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:15 UTC] `W2998919826` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:18 UTC] `PMC-5916908` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 03:18 UTC] `W1994440383` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:18 UTC] `ARXIV-1902.07830` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/survey ("This review paper attempts to systematically summarize methodologies and discuss challenges", s:00
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 03:23 UTC] `ARXIV-1705.03415` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:23 UTC] `PMC-4515091` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a 25th-anniversary review article (s:001, s:007) that surveys the state-of-the-art in OFET materials, summarizes cha
 - [2026-12-09 03:23 UTC] `PMC-5296644` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 03:24 UTC] `ARXIV-2508.08706` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
