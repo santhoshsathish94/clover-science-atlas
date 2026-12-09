@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2506.07044",
   "md_path": "streams/computer-science/solved/2026-lingshu-generalist-foundation-model-for-unified-multimodal-medical-u-arxiv-2506.07044.md",
-  "md_sha256": "0fc9aed387d2fa9f0be6c9eec5a36991f5ac78a69991006352e478f5402191bb",
+  "md_sha256": "49d3f013b41c03971e6e0c9b2f954361b93950529be498be1d741c5c7b6a9b0d",
   "source_sha256": "8ec85aeeaa84804c2b0effc431987ac748fe3d0cffea84ec1568a96bd5fceca3",
   "canonical_title": "Lingshu: Generalist Foundation Model for Unified Multimodal Medical Understanding and Reasoning",
   "canonical_year": 2026,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:03:36.655784+00:00"
+  "verified_at": "2026-12-09T05:38:03.531096+00:00"
 }
