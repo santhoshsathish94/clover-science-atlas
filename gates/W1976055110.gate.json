@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1976055110",
+  "md_path": "streams/ai-solved-science/solved/2006-the-dlv-system-for-knowledge-representation-and-reasoning-w1976055110.md",
+  "md_sha256": "3d042d245e848f8383f7fe89abbd201ddfe6d2f9ebb244b3f68b64f4b1753190",
+  "source_sha256": "7847bcb7ff218ace591ecca9849da687bc643712f885214975228e64e5c83cba",
+  "canonical_title": "The DLV system for knowledge representation and reasoning",
+  "canonical_year": 2006,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:29:12.289713+00:00"
+}

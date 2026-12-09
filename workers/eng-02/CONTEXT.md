@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:11 UTC] `ARXIV-1902.04885` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a comprehensive survey and framework proposal, not a solved problem or novel mechanism.
 Span s:002 explicitly states "we provid
 - [2026-12-09 02:15 UTC] `W1615991656` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:15 UTC] `PMC-11186750` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Span s:002 explicitly states "we provid
 - [2026-12-09 02:25 UTC] `ARXIV-2308.08747` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical study that observes and reports catastrophic forgetting phenomena across model scales, architectures, and tuning s
 - [2026-12-09 02:27 UTC] `W1854884267` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper presents SimLex-999, a gold-standard evaluation dataset for semantic similarity. Its core contribution is the compilation of a cur
 - [2026-12-09 02:28 UTC] `ARXIV-1010.2955` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 11, in <module>\nValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (siz'] — avoid un
+- [2026-12-09 02:29 UTC] `W1976055110` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
