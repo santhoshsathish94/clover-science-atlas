@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1312.6421",
+  "md_path": "streams/engineering/solved/2013-output-synchronization-of-nonlinear-systems-under-input-disturbances-arxiv-1312.6421.md",
+  "md_sha256": "ee06141c439a8350beef3b409fbd7bd877bb640e8a92cddd16e036ac47748060",
+  "source_sha256": "2611155222c8ac6441d52e46361a080c4f453d96d289b797dcf2d99320474793",
+  "canonical_title": "Output Synchronization of Nonlinear Systems under Input Disturbances",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:25:15.696001+00:00"
+}
