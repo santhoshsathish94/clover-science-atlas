@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1703.05753",
+  "md_path": "streams/materials/solved/2017-discovery-of-intrinsic-ferromagnetism-in-two-dimensional-van-der-waa-arxiv-1703.05753.md",
+  "md_sha256": "3a9e1dce2fe387a72902f57168bbfe9d19f9f32435c54f4a052d45cf4255b93c",
+  "source_sha256": "c50a6458e9f0fe464991fef868fc448e43ac479042120b48b2d6a382cc66d03c",
+  "canonical_title": "Discovery of intrinsic ferromagnetism in two-dimensional van der Waals crystals",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:27:58.578027+00:00"
+}
