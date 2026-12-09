@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2018548893",
+  "md_path": "streams/physics/solved/2005-the-minimal-composite-higgs-model-w2018548893.md",
+  "md_sha256": "07e6c33fbe2f094dcf156c093f4f44acb27b98c2bd143695d428fd313f832f20",
+  "source_sha256": "00742ab4c9b3408f6387eec1766b40b764e7231a37fff2dccb77707bcbe58fb8",
+  "canonical_title": "The minimal composite Higgs model",
+  "canonical_year": 2005,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 9,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:03:01.256678+00:00"
+}
