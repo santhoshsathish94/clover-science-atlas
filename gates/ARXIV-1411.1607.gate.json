@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "ARXIV-1411.1607",
   "md_path": "streams/computer-science/solved/2017-julia-a-fresh-approach-to-numerical-computing-arxiv-1411.1607.md",
-  "md_sha256": "0bf5ab83d5dba36d22a8c8a873aacb08a25c43ef4bb85a91d44447a660d2cdcd",
+  "md_sha256": "7f927f39c8103fe56ce0f34687c05194b298e674bc072a2be88819f3aee42023",
   "source_sha256": "9efd88081e385a91fe82d4a76b056c15cfff375718ac4438ce454dab9466ae25",
   "canonical_title": "Julia: A Fresh Approach to Numerical Computing",
   "canonical_year": 2017,
-  "epistemic_status": "benchmark",
+  "epistemic_status": "replicated",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 5,
+  "auditor_score": 4,
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:19:14.125472+00:00"
+  "verified_at": "2026-12-09T06:55:32.626372+00:00"
 }
