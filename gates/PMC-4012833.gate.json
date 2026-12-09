@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4012833",
+  "md_path": "streams/mathematics/solved/2013-the-joint-graphical-lasso-for-inverse-covariance-estimation-across-m-pmc-4012833.md",
+  "md_sha256": "47ef32ca91cae2596e1d2f28624f54e3175741412071f032eaa107427b483ebf",
+  "source_sha256": "b6a285c3856487571ad5d5adabf559953bbd6999d672102dee9df6ebea7b035d",
+  "canonical_title": "The Joint Graphical Lasso for Inverse Covariance Estimation Across Multiple Classes",
+  "canonical_year": 2013,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:51:04.543169+00:00"
+}
