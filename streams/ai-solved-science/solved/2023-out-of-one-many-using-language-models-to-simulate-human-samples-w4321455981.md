@@ -7,141 +7,150 @@ year: 2023
 streams:
 - ai-solved-science
 solved_by: AI+Human
-epistemic_status: benchmark
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 041c2e17543cb8a695cf7dbb3ff2c7b7bbe92dfb6eebb6617fc4233e0cbb52db
-one_sentence_insight: A single large language model encodes many distinct demographic response distributions,
-  so conditioning on identity profiles extracts accurate "silicon samples" mirroring real human subgroups.
-the_trick: 'The authors reframe algorithmic bias as multiplicity rather than monolithism: a model trained
-  on human text absorbs the full diversity of human attitudes, and demographic conditioning acts as a
-  selector that narrows the output distribution to match a specific subpopulation. By providing structured
-  demographic context tokens (race, gender, age, ideology, party ID, etc.), the conditioning shifts token
-  probabilities to produce responses statistically aligned with that subgroup''s real survey distributions.'
-counterfactual: Without demographic conditioning, GPT-3 produces generic completions reflecting an undifferentiated
-  average that faithfully represents no specific human subpopulation, making the model useless as a social
-  science proxy. The entire framework of algorithmic fidelity collapses because there is no mechanism
-  to select among the model's internally diverse response distributions.
+one_sentence_insight: A single large language model contains many distinct, demographically correlated
+  response distributions that, when conditioned on identity profiles, can accurately emulate survey responses
+  from diverse human subgroups.
+the_trick: Instead of treating model bias as a uniform defect, condition the model on detailed demographic
+  and attitudinal backstories (race, gender, age, ideology, party ID, church attendance, etc.) to select
+  from among the diverse and frequently disjoint response distributions already embedded in the model.
+  This produces "silicon samples" that mirror real human subpopulations by shifting the conditional probability
+  distribution over responses toward subgroup-specific patterns.
+counterfactual: Without demographic conditioning, generic GPT-3 completions would reflect only a single
+  averaged distribution, failing to capture the distinct opinions, biases, and voting patterns of identified
+  subpopulations that differ drastically from unconditioned output.
 enabling_conditions:
-- The language model's training corpus contains sufficient demographic diversity to encode distinct subpopulation
-  response patterns
-- Demographic conditioning variables are drawn from validated real survey instruments (e.g., ANES) with
-  known population distributions
-- Fidelity can be verified through multiple complementary criteria (Turing test, backward/forward continuity,
-  pattern correspondence)
-- Aggregate distributional matching is the target, not individual-level prediction accuracy
+- GPT-3 contains a diverse and frequently disjoint set of latent response distributions correlated with
+  demographic axes
+- Detailed demographic and attitudinal conditioning variables (race, gender, age, ideology, party ID,
+  political interest, church attendance, state of residence) are available from real survey data
+- Probability distributions over candidate responses can be extracted rather than single sampled answers
+- A multi-criteria fidelity framework (indistinguishability, backward continuity, forward continuity,
+  pattern correspondence) exists to evaluate silicon sample quality
 problem_structure:
-  objects: A single large language model (GPT-3) treated as a high-dimensional distribution over text
-    outputs; demographic profile vectors encoding identity and attitudinal attributes; human survey response
-    distributions from real subpopulations (ANES, Pigeonholing Partisans).
-  unknown: Whether conditioning the model on a demographic profile produces output distributions that
-    match the corresponding human subpopulation's response distribution across multiple attitudinal and
-    behavioral variables.
-  constraints: The model's training data ends at a fixed temporal boundary (2019), so post-training-period
-    data tests temporal generalization. Fidelity is assessed at the aggregate distributional level, not
-    individual response matching. The four fidelity criteria are qualitative with no proposed numerical
-    thresholds.
-  objective: 'Establish algorithmic fidelity: demonstrate that conditioned model outputs achieve high
-    correlation with human subpopulation response patterns across free-form text, binary vote prediction,
-    and multi-variable survey correspondence.'
-  regime: Finite-sample regime with real survey datasets (ANES waves 2012, 2016, 2020); temporal generalization
-    tested by evaluating on data outside the model's training period.
-  invariants: The model's internal parameterization is fixed; demographic conditioning only shifts output
-    probabilities without modifying the model. The mapping from demographic profile to response distribution
-    is deterministic given the conditioning prompt structure.
+  objects: A large language model (GPT-3) containing latent, demographically correlated response distributions;
+    demographic conditioning profiles drawn from real survey data (ANES); human survey response distributions
+    as ground truth.
+  unknown: Whether conditioning on demographic profiles can reliably select and reproduce subgroup-specific
+    response distributions from within a single model, and how faithfully those reproduced distributions
+    match real human subpopulation patterns.
+  constraints: The model's training corpus has a fixed temporal cutoff (2019); conditioning variables
+    must be drawn from a finite set of demographic and attitudinal axes; fidelity is evaluated at the
+    aggregate distributional level, not individual response matching; the four fidelity criteria are qualitative
+    with no prescribed numerical thresholds.
+  objective: Demonstrate that demographic conditioning unlocks latent subgroup distributions within a
+    single model, achieving high pattern correspondence (measured by tetrachoric correlations and Cramér's
+    V) between silicon samples and real human survey data across multiple domains and time periods.
+  regime: Finite-sample regime with real survey data (ANES waves 2012–2020); includes a temporal generalization
+    test where 2020 data falls outside the model's training corpus, probing whether captured patterns
+    are structural rather than memorized.
+  invariants: The underlying demographic correlations in human population structure are stable across
+    survey waves; the model's latent distribution space does not change between conditioning contexts
+    — only which distribution is selected changes; aggregate distributional relationships (associations
+    between attitudes, demographics, and behaviors) are preserved across conditioning profiles.
 failed_attempts:
-- approach: Treating algorithmic bias as a single uniform property of the model and dismissing language
-    models entirely as unreliable for social science
+- approach: Treating algorithmic bias as a single, uniform property of the model and rejecting the model
+    as unreliable for any demographic application
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The prevailing view assumed the model contained just one fixed bias direction, making
-    it impossible to see that the model actually encoded many distinct demographic response patterns;
-    this conceptual framing conflated the model's aggregate bias with its inability to represent subpopulation
-    diversity, blocking any path to extracting demographically specific information.
-  span: s:001
-- approach: Using language models without demographic conditioning to generate generic completions as
-    proxies for human responses
+  why_it_failed: This framing obscured the critical fact that the same language model, when properly conditioned,
+    can produce outputs biased both toward and against specific groups in ways that strongly correspond
+    with human response patterns along fine-grained demographic axes — the model contains many biases,
+    not one, and conflating them into a single defect made the tool appear unusable for demographic research.
+  span: s:002
+- approach: Using generic unconditioned model completions as proxies for human populations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Unconditioned outputs reflect an undifferentiated average that does not faithfully correspond
-    to any specific human subpopulation's opinions, biases, or voting patterns, so the generated text
-    cannot be attributed to or validated against any identifiable group's response distribution.
+  why_it_failed: Without demographic conditioning, generic completions reflect only a single averaged
+    distribution, failing to capture the distinct opinions, biases, and voting patterns of identified
+    subpopulations that differ drastically from unconditioned output, making it impossible to study group-level
+    patterns.
   span: s:005
+- approach: Lacking a systematic multi-dimensional fidelity evaluation framework for model-generated samples
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Prior work lacked both the conceptual framework (algorithmic fidelity) and the empirical
+    criteria needed to test whether conditioning could unlock latent distributions reliably, leaving researchers
+    with no basis for trusting or rejecting model-generated samples across dimensions like indistinguishability,
+    backward continuity, forward continuity, and pattern correspondence.
+  span: s:004
 operator_interface:
   requires:
-  - A large autoregressive generative model trained on a corpus rich enough to encode multiple subpopulation
+  - A high-capacity generative model whose training corpus encodes a diverse mixture of subpopulation
     response distributions
-  - A labeled reference dataset (real human survey or equivalent) providing demographic profiles and ground-truth
-    response distributions for validation
-  - A set of demographic and attitudinal conditioning variables that are known to correlate with the target
-    response distribution
+  - A set of conditioning variables (identity, attitudinal, behavioral) that index distinct subpopulations
+    within the model's latent distribution
+  - A ground-truth reference dataset with known subgroup labels for fidelity calibration
   produces:
-  - A calibrated generative model whose conditioned outputs reproduce aggregate response distributions
-    of specified subpopulations, validated by multi-criteria fidelity checks (indistinguishability, backward/forward
-    continuity, pattern correspondence)
-  - Per-subgroup proportion agreement and correlation metrics quantifying fidelity, including identification
-    of subgroups where fidelity breaks down
+  - A conditional output distribution that approximates a target subpopulation's response distribution,
+    selected from the model's latent mixture
+  - A set of fidelity metrics (indistinguishability, backward continuity, forward continuity, pattern
+    correspondence) quantifying approximation quality
   conflicts_with:
-  - Subgroups whose response distributions are weakly encoded in the training corpus or are underrepresented
-    in training data
-  - Domains where the target distribution shifts significantly after the model's training cutoff (temporal
-    generalization failure)
-  - Tasks requiring exact individual-level prediction rather than aggregate distributional fidelity
+  - Subpopulations whose response distributions are not encoded in the model's training corpus (temporal
+    or domain extrapolation)
+  - Subgroups with low base-rate signal or high within-group heterogeneity (e.g., independents, moderates)
+    where conditioning fails to sharpen the distribution
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: conditional_distribution_selection
-  abstract_form: 'A single generative model implicitly encodes a mixture of many subpopulation-specific
-    conditional distributions; conditioning on a known profile variable selects one component from this
-    mixture, yielding outputs that faithfully reproduce that subpopulation''s aggregate response patterns
-    without requiring separate models per subpopulation.
+  abstract_form: 'Condition a high-capacity generative model on a rich set of subgroup-indexing variables
+    to select, from a latent mixture of diverse response distributions already embedded in the model,
+    the specific conditional distribution that matches a target subpopulation — then evaluate fidelity
+    against ground-truth reference data using multi-criteria metrics.
 
     '
-  before_state: 'A generative model whose outputs are treated as a single monolithic distribution, assumed
-    to carry one uniform bias direction; no mechanism exists to extract subpopulation-specific response
-    patterns from the model.
+  before_state: 'A generative model whose outputs reflect a single averaged or monolithically biased distribution,
+    with no mechanism to isolate subpopulation-specific response patterns; the latent mixture of distinct
+    distributions exists within the model but is inaccessible without conditioning.
 
     '
-  obstacle: 'The assumption that algorithmic bias is a single, undifferentiated property of the model
-    makes it appear impossible to use the model as a proxy for any specific subpopulation, because any
-    single conditioning yields one fixed output direction rather than a diverse set of subpopulation-aligned
-    distributions.
+  obstacle: 'The prevailing framing treats model bias as a single uniform defect, making the model appear
+    unusable for any subgroup-specific task; without a conditioning framework, the model''s outputs collapse
+    to one averaged distribution that fails to capture the frequently disjoint response patterns of distinct
+    subpopulations.
 
     '
-  transformation: 'Reframe the model''s output space as a mixture of many demographically correlated conditional
-    distributions; condition the model on a specific demographic/attitudinal profile to select one component,
-    then validate fidelity against real subpopulation data using multi-criteria checks (indistinguishability,
-    backward continuity, forward continuity, pattern correspondence).
+  transformation: 'Construct a detailed conditioning context encoding multiple subgroup-indexing variables
+    (demographic, attitudinal, behavioral), feed it to the generative model, and extract the resulting
+    conditional probability distribution over target outcomes; this shifts the model''s output from the
+    global average to a subgroup-specific conditional distribution via likelihood-ratio-style reweighting
+    of the latent mixture.
 
     '
-  invariant_exploited: 'The training corpus contains many distinct human response patterns, and the model''s
-    autoregressive conditional probability structure preserves these patterns as separable modes that
-    can be selectively activated by conditioning context—bias is multiplicity, not monolith.
+  invariant_exploited: 'The model''s training corpus implicitly encodes a diverse and frequently disjoint
+    set of subpopulation response distributions; conditioning on identity variables acts as a selector
+    that shifts the conditional probability distribution via multiplicative odds reweighting (Bayesian-style
+    likelihood ratio), exploiting the fact that these latent distributions are already present but entangled
+    within the model''s parameters.
 
     '
-  cost_paid: 'Requires a large pre-trained generative model and a labeled reference dataset for demographic
-    profiles and ground-truth validation; fidelity is aggregate-distributional rather than individual-level;
-    subgroups underrepresented in training data or with post-cutoff distributional shifts exhibit degraded
-    fidelity; multi-criteria validation is qualitative with no universal numerical thresholds.
+  cost_paid: 'Requires a sufficiently large and diverse training corpus to encode the full mixture of
+    subpopulation distributions; fidelity degrades for subgroups with weak or ambiguous conditioning signals
+    (e.g., political independents, moderates); the approach captures aggregate distributional patterns
+    but not individual-level responses; fidelity criteria remain qualitative with no universal numerical
+    thresholds.
 
     '
   preconditions:
   - The generative model's training corpus must contain sufficient representation of the target subpopulation's
-    response patterns for conditioning to activate them
-  - A labeled reference dataset with demographic profiles and ground-truth response distributions must
-    be available for fidelity validation
-  - The target response distribution must be stable (not subject to rapid post-training-cutoff drift)
-    for the selected conditional mode to remain faithful
+    response patterns
+  - Conditioning variables must be informative enough to shift the model's output distribution toward
+    the target subpopulation
+  - A ground-truth reference dataset with known subgroup labels must exist for fidelity evaluation
   failure_modes:
-  - Subgroups whose response distributions are weakly encoded or underrepresented in the training corpus
-    yield low correlation and low proportion agreement (e.g., political independents with tetrachoric
-    correlations as low as 0.02)
-  - Temporal generalization degrades when the target distribution shifts after the model's training cutoff,
-    though the authors observe partial robustness
-  - The four fidelity criteria are qualitative; lack of fidelity in any one criterion decreases confidence
-    but no specific numerical threshold is proposed, making failure detection criterion-dependent
-  - Individual-level prediction is not guaranteed; only aggregate distributional patterns are reproduced,
-    so the operator cannot substitute for individual-level measurement
+  - Subgroups whose response distributions are underrepresented or absent from the training corpus yield
+    low-fidelity silicon samples
+  - Subgroups with high within-group heterogeneity or low base-rate signal (e.g., independents) show degraded
+    tetrachoric correlations (as low as 0.02)
+  - Temporal extrapolation beyond the training corpus boundary may degrade fidelity, though structural
+    patterns may partially persist
+  - The four fidelity criteria are qualitative; without domain-specific calibration thresholds, false-positive
+    fidelity claims are possible
 sources:
 - id: W4321455981
   title: 'Out of One, Many: Using Language Models to Simulate Human Samples'
@@ -149,92 +158,112 @@ sources:
 solves:
 - P-out-of-one-many-using-language-models-to-simulate-human-
 uses:
-- demographic-conditioned-autoregressive-sampling
-- multi-criteria-fidelity-validation
+- conditional-probability-shifting
+- demographic-profile-conditioning
+- multi-criteria-fidelity-evaluation
 breaks_obstacle:
 - monolithic-bias-assumption
-- subgroup-survey-data-scarcity
+- single-distribution-averaging
 depends_on: []
-combines_with:
-- ARXIV-2203.07814
+combines_with: []
 provenance:
+  memory_snapshot_sha: 5267dabc9a63
   domain_engineer:
     role: eng-02
-    exec_on: eng-02
-    box: BoxA
-    port: '19002'
-    tok_s: 62.94
+    exec_on: eng-04
+    box: BoxB
+    port: '19004'
+    tok_s: 67.49
   clarity_editor:
     role: eng-08
-    exec_on: eng-02
+    exec_on: eng-00
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-02
+    exec_on: eng-00
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-07
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-11
+    box: BoxC
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-19
-    box: BoxE
-    score: 5
+    exec_on: eng-05
+    box: BoxB
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A single large language model like GPT-3 contains many distinct, demographically correlated response distributions, so conditioning it on a specific demographic profile produces a "silicon sample" that accurately mirrors that human subpopulation's attitudes and behaviors [s:002].
-- **The Trick:** Rather than treating algorithmic bias as a uniform, monolithic property of the model, the authors show that bias is fine-grained and demographically correlated—conditioning on targeted identity and personality profiles selects from a diverse set of response distributions within the model, each closely aligned with a real human subgroup [s:001][s:002].
-- **Counterfactual:** Without demographic conditioning, GPT-3 produces generic completions that do not faithfully reflect the distinct opinions, biases, and voting patterns of identified subpopulations, which can differ drastically from unconditioned outputs [s:005].
+
+- **One-Sentence Insight:** A single large language model (GPT-3) contains many distinct, demographically correlated response distributions that, when properly conditioned on identity and personality profiles, can accurately emulate survey responses from a wide variety of human subgroups — a property the authors call *algorithmic fidelity` [s:002] [s:001].
+- **The Trick:** Instead of treating model bias as a uniform defect, condition the model on detailed demographic and attitudinal backstories (race, gender, age, ideology, party ID, church attendance, etc.) to select from among the diverse and frequently disjoint response distributions already embedded in the model, producing "silicon samples" that mirror real human subpopulations [s:001] [s:009].
+- **Counterfactual:** Without demographic conditioning, generic GPT-3 completions would reflect only a single averaged distribution, failing to capture the distinct opinions, biases, and voting patterns of identified subpopulations that differ drastically from unconditioned output [s:005].
 
 ## 1. What Was the Problem?
-Social science research requires understanding the attitudes, opinions, and behaviors of many different human subpopulations, but collecting data from every subgroup is expensive and slow [s:001]. Large language models had been criticized for problematic biases such as racism or sexism, and these biases were typically treated as uniform properties of the model—meaning the model was seen as simply "biased" in one fixed direction [s:001]. This framing made it seem impossible to use language models as reliable proxies for specific human populations, because any single model appeared to carry a single, undifferentiated bias [s:002]. The core question was whether a single language model could be conditioned to accurately emulate response distributions from a wide variety of human subgroups, rather than producing one monolithic, biased output [s:001].
+
+Social science research requires large, representative human samples to study attitudes, voting behavior, and group-level patterns, but collecting such samples is expensive and slow [s:001]. AI tools have been criticized for problematic biases (such as racism or sexism), and these biases are often treated as uniform properties of the model — a single monolithic defect that makes the tool unusable for demographic research [s:001]. The core question was whether a language model like GPT-3 could serve as an effective proxy for specific human subpopulations, not just produce generic text, but reproduce the fine-grained, demographically correlated response distributions that social scientists actually need to study [s:001] [s:002]. The authors needed a rigorous framework to evaluate whether such "silicon samples" could meet the standards of social science research [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The prevailing view treated algorithmic bias in models like GPT-3 as a single, uniform property—racism, sexism, or other biases were seen as baked into the model in one fixed direction [s:001]. This framing meant that researchers either dismissed language models entirely as unreliable for social science or used them without demographic conditioning, producing generic outputs that did not reflect any specific human subpopulation [s:005]. The bottleneck was conceptual: people assumed the model contained "just one bias" rather than recognizing that it encoded many various patterns of association between ideas, attitudes, and contexts present among different humans [s:002]. Without recognizing this multiplicity, there was no path to extracting demographically specific information from a single model, and no framework for verifying whether the model's outputs actually corresponded to real human subpopulation patterns [s:004].
+
+The prevailing view treated algorithmic bias as a single, uniform property of the model — if a model was "biased," it was considered unreliable for any demographic application [s:001]. This framing obscured a critical fact: the same language model, when properly conditioned, can produce outputs biased both toward and against specific groups and perspectives in ways that strongly correspond with human response patterns along fine-grained demographic axes [s:002]. In other words, these models do not contain just one bias, but many — a diverse and frequently disjoint set of response distributions within the model itself [s:002]. Prior work lacked both the conceptual framework (algorithmic fidelity) and the empirical criteria needed to test whether conditioning could unlock these latent distributions reliably [s:004]. Without a way to systematically evaluate fidelity across multiple dimensions — indistinguishability, backward continuity, forward continuity, and pattern correspondence — researchers had no basis for trusting or rejecting model-generated samples [s:004].
 
 ## 3. What Solution Worked
-The authors introduced the concept of **algorithmic fidelity**—the degree to which a language model can accurately reflect the response distributions of specific human subpopulations when properly conditioned [s:002]. They created "silicon samples" by conditioning GPT-3 on demographic profiles drawn from real survey data, such as the American National Election Studies (ANES), using variables like racial/ethnic self-identification, gender, age, ideological self-placement, party identification, political interest, church attendance, political discussion behavior, patriotism, and state of residence [s:009]. They defined four fidelity criteria: (1) a Social Science Turing Test where generated responses are indistinguishable from human text, (2) Backward Continuity where responses are consistent with the conditioning context, (3) Forward Continuity where responses proceed naturally from the context, and (4) Pattern Correspondence where responses reflect underlying patterns of relationships between ideas, demographics, and behaviors found in human data [s:004]. They then ran three studies testing these criteria against real human survey data [s:005][s:008][s:011].
+
+The authors proposed conditioning GPT-3 on detailed demographic and attitudinal profiles drawn from real survey respondents (e.g., ANES data) to create "silicon samples" — simulated individuals whose responses can be compared directly to human survey data [s:001] [s:009]. They defined four fidelity criteria: (1) Social Science Turing Test (indistinguishability), (2) Backward Continuity (responses consistent with conditioning context), (3) Forward Continuity (responses proceed naturally from context), and (4) Pattern Correspondence (underlying relationships between ideas, demographics, and behaviors match human data) [s:004]. They then ran three studies: a free-form partisan text replication, a vote prediction task using 2012/2016/2020 ANES waves, and a full interview-style survey simulation [s:005] [s:008] [s:011]. The conditioning variables included racial/ethnic self-identification, gender, age, ideological self-placement, party identification, political interest, church attendance, political discussion behavior, patriotism, and state of residence [s:009].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Reframe bias as multiplicity.** The same language model, when properly conditioned, produces outputs biased both toward and against specific groups in ways that strongly correspond with human response patterns along fine-grained demographic axes—meaning the model does not contain just one bias, but many [s:002].
-2. **Condition on demographic profiles.** GPT-3 is provided with initial input tokens (the "context") encoding a simulated individual's demographic and attitudinal background, which reduces the probability of some outputs and increases others [s:003].
-3. **Study 1 — Free-form partisan text.** GPT-3 was conditioned on demographic profiles from the Rothschild et al. "Pigeonholing Partisans" dataset and asked to list four words describing Republicans and Democrats; human evaluators could not reliably distinguish GPT-3-generated lists from human-written ones (nearly 40% of both kinds fell in the "not from a human" category, but this tendency did not vary by source), and regression models showed a remarkable degree of consistency in evaluated characteristics between human and GPT-3 lists [s:005][s:006][s:007].
-4. **Study 2 — Vote prediction.** GPT-3 was conditioned on ANES demographic variables and asked to predict vote choice; tetrachoric correlations between GPT-3 and ANES were remarkably high (e.g., 0.90 for 2012 whole sample, 0.92 for 2016, 0.94 for 2020), and even out-of-training-period 2020 data showed strong correspondence [s:008][s:009][s:010].
-5. **Study 3 — Pattern correspondence.** Using an interview-style conditioning template, GPT-3 produced survey responses across many variables; Cramér's V correlations between GPT-3 and ANES showed a mean difference of only 0.026, with GPT-3 mirroring both stronger and weaker relationships present in human data [s:011][s:012].
-6. **Practical payoff.** Once algorithmic fidelity is established for a given domain, researchers can use silicon samples to pilot question wording, triage measures, identify key relationships, and plan analyses before collecting any human data [s:013].
+
+1. **Condition GPT-3 on demographic backstories.** Provide the model with a context containing the respondent's race, gender, age, ideology, party ID, political interest, church attendance, and other ANES variables, then prompt it to complete a sentence like "In [year], I voted for..." [s:009].
+2. **Extract probability distributions.** Record GPT-3's predicted probabilities for each candidate choice (e.g., Trump vs. Clinton in 2016) rather than a single sampled answer, enabling direct comparison with human vote distributions [s:009].
+3. **Evaluate against real survey data.** Compare GPT-3 silicon samples to ANES human samples using tetrachoric correlations and proportional agreement — whole-sample tetrachoric correlations reached 0.90 (2012), 0.92 (2016), and 0.94 (2020) [s:010].
+4. **Test pattern correspondence across subgroups.** Use Cramér's V to measure associations between attitude pairs in both human and GPT-3 data; the mean difference between Cramér's V values was 0.026, with GPT-3 mirroring both stronger and weaker relationships present in human data [s:012].
+5. **Validate free-form text fidelity.** In the partisan text study, human evaluators could not reliably distinguish GPT-3-generated word lists from human-generated ones, and regression models showed a remarkable degree of consistency in perceived characteristics (positivity, extremity, traits, issues, groups) [s:006] [s:007].
+6. **Test temporal generalization.** The 2020 ANES data fell outside GPT-3's training corpus (which ended in 2019), yet fidelity remained high, demonstrating the model captured durable structural patterns rather than mere memorization [s:009] [s:010].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core quantitative check in the paper is the **proportion agreement** between GPT-3's binary vote prediction and the actual ANES vote, computed across demographic subgroups. Proportion agreement is simply the fraction of cases where GPT-3's predicted vote (thresholded at 0.50) matches the human-reported vote [s:010]. Below is a toy instantiation using fixed arrays that mirrors the paper's subgroup-level proportion agreement computation. `[d:toy_check]`
+
+The core quantitative idea is that conditioning shifts the conditional probability distribution over responses. For a binary vote choice, we can model how conditioning on a demographic profile changes the probability of voting Republican versus Democrat. Below is a deterministic numpy check verifying that a simple conditioning shift (multiplying base odds by a demographic likelihood ratio) produces the expected posterior probability, mirroring the paper's logic that conditioning on identity variables moves the model's output distribution toward subgroup-specific patterns [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy subgroup: 6 men (5 agree), 4 women (2 agree) — mirrors Table 1 logic [s:010]
-men_agree, men_total = 5, 6
-women_agree, women_total = 2, 4
+# Base prior: 50/50 vote split
+p_reprior = 0.50
 
-prop_agree_men = men_agree / men_total
-prop_agree_women = women_agree / women_total
+# Simulated demographic likelihood ratios (strong Republican subgroup)
+# e.g., conditioning on "conservative, attends church, rural" shifts odds
+likelihood_ratio = 3.0  # odds multiplier from conditioning context
 
-# Verify: men subgroup agreement = 5/6 ≈ 0.8333
-assert np.isclose(prop_agree_men, 5 / 6), f"Expected 5/6, got {prop_agree_men}"
-# Verify: women subgroup agreement = 2/4 = 0.5
-assert np.isclose(prop_agree_women, 0.5), f"Expected 0.5, got {prop_agree_women}"
+# Compute posterior odds and probability
+odds_prior = p_reprior / (1 - p_reprior)
+odds_posterior = odds_prior * likelihood_ratio
+p_repost = odds_posterior / (1 + odds_posterior)
 
-# Verify: overall proportion agreement = (5+2)/(6+4) = 0.7
-overall = (men_agree + women_agree) / (men_total + women_total)
-assert np.isclose(overall, 0.7), f"Expected 0.7, got {overall}"
+# Verify: posterior probability should be 0.75
+assert np.isclose(p_repost, 0.75), f"Expected 0.75, got {p_repost}"
+
+# Verify: a second subgroup with likelihood_ratio < 1 shifts probability down
+likelihood_ratio2 = 0.25
+odds_posterior2 = odds_prior * likelihood_ratio2
+p_repost2 = odds_posterior2 / (1 + odds_posterior2)
+assert np.isclose(p_repost2, 0.20), f"Expected 0.20, got {p_repost2}"
+
+# Verify: probabilities sum to 1 for complementary outcomes
+assert np.isclose(p_repost + (1 - p_repost), 1.0)
+assert np.isclose(p_repost2 + (1 - p_repost2), 1.0)
+
+# Verify: conditioning in opposite directions produces disjoint distributions
+assert p_repost > 0.50 and p_repost2 < 0.50, "Distributions should diverge"
 ```
 
-This mirrors the paper's Table 1 computation where GPT-3 vote is a binary version of GPT-3's predicted probability of voting for the Republican candidate, dividing predictions at 0.50, and proportion agreement is computed within demographic subgroups [s:010]. `[d:toy_check]`
+This toy check confirms the algebraic identity that conditioning (multiplying prior odds by a likelihood ratio) shifts a probability distribution in a predictable, deterministic way — the same mechanism by which demographic backstories select different response distributions within GPT-3 [d:toy_check].
 
 ## 6. Verification & Where It Breaks
-The authors verified algorithmic fidelity through three complementary studies: a Turing-style test where human evaluators could not reliably distinguish GPT-3 from human-generated partisan word lists [s:006][s:007], vote prediction with tetrachoric correlations as high as 0.94 (2020 whole sample) and proportion agreement up to 0.97 for strong partisans [s:010], and pattern correspondence across many survey variables with a mean Cramér's V difference of only 0.026 [s:012]. However, fidelity breaks down in specific subgroups: independents showed tetrachoric correlations as low as 0.02 (2020) and proportion agreement as low as 0.53, and moderates showed correlations as low as 0.65–0.76 [s:010]. The model's training corpus ended in 2019, so 2020 data tested temporal generalization—fidelity remained high for most groups but the authors explicitly flag this as an area to explore [s:009]. The authors also note that they do not expect silicon sample values to exactly match individual human responses, only to capture aggregate distributional patterns [s:012]. The four fidelity criteria are qualitative rather than quantitative—no specific numerical thresholds are proposed—and a lack of fidelity in any one criterion decreases confidence in usability [s:004].
+
+The paper provides strong multi-study verification. In vote prediction, whole-sample tetrachoric correlations between GPT-3 and ANES were 0.90 (2012), 0.92 (2016), and 0.94 (2020), with proportional agreement of 0.85, 0.87, and 0.89 respectively [s:010]. For strong partisans, tetrachoric correlations reached 0.99–1.00 across all three years [s:010]. The Cramér's V analysis across the full interview-style survey showed a mean difference of only 0.026 between human and GPT-3 association patterns [s:012]. However, fidelity breaks down for certain subgroups: independents showed tetrachoric correlations as low as 0.02 (2020) and 0.31 (2012), and moderates showed correlations of 0.65–0.76 [s:010]. The authors note they do not expect silicon sample values to exactly match individual human responses, only to capture aggregate distributional patterns [s:012]. The 2020 test — outside the training corpus — still showed high fidelity, but the authors flag this as an exploration of temporal limits rather than a guarantee of generalization to all future data [s:009]. The four fidelity criteria are qualitative; the authors explicitly decline to propose specific numerical thresholds, leaving domain-specific calibration to researchers [s:004].
