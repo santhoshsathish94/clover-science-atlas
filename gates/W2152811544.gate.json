@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2152811544",
+  "md_path": "streams/earth-climate/solved/2011-the-fire-inventory-from-ncar-finn-a-high-resolution-global-model-to-w2152811544.md",
+  "md_sha256": "1949f8885fb9f40d7873eb0066d288095e89a07853f616fe4f44c78a62aa3cd9",
+  "source_sha256": "d83e1b588e8cc39bec7b8e13823b85d321ecaf4aafbf7fc27fc826dae4eff65f",
+  "canonical_title": "The Fire INventory from NCAR (FINN): a high resolution global model to estimate the emissions from open burning",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:35:55.474188+00:00"
+}
