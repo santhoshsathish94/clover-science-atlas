@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2147357263",
+  "md_path": "streams/ai-solved-science/solved/2003-shop2-an-htn-planning-system-w2147357263.md",
+  "md_sha256": "2af20177ad5a119729201f9e0be4666f27d1600a488cf95cc9b6cd268ab41d82",
+  "source_sha256": "be2f61e5615bb4ba481bd5defda45d4a1b6bd6b465aa7030e7e2c884bf491991",
+  "canonical_title": "SHOP2: An HTN Planning System",
+  "canonical_year": 2003,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:39:10.563370+00:00"
+}
