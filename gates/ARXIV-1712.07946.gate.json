@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1712.07946",
+  "md_path": "streams/materials/solved/2018-boltztrap2-a-program-for-interpolating-band-structures-and-calculati-arxiv-1712.07946.md",
+  "md_sha256": "7d969e336267324776d039f2cd2f83c23a56bb951881e0c568b220e33a2f8589",
+  "source_sha256": "d8d6afe2dfdcbb1ad04c602b74eba07659015f78d441d82e167430bc9c3a914c",
+  "canonical_title": "BoltzTraP2, a program for interpolating band structures and calculating semi-classical transport coefficients",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:13:02.290888+00:00"
+}
