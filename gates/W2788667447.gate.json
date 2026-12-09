@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2788667447",
+  "md_path": "streams/economics/solved/2009-the-determinants-of-credit-default-swap-premia-w2788667447.md",
+  "md_sha256": "e1f8b233b5d8f5eba930aca2e0ce8f4e12bc7498bf464cb8aa89784d2c81fbbf",
+  "source_sha256": "0148ef870d3e6eb5e612903bf581b67318a14d63d9e74bc9ff2cc6a436844819",
+  "canonical_title": "The Determinants of Credit Default Swap Premia",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:11:06.696661+00:00"
+}
