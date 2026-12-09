@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7311549",
+  "md_path": "streams/earth-climate/solved/2020-climate-change-will-affect-global-water-availability-through-compoun-pmc-7311549.md",
+  "md_sha256": "9ae194f1e87766f298ebe511aadb52319a7763436831ba00db3a271369378bac",
+  "source_sha256": "6968402e0bdfa89a85e6b5d990e47ff838b14ed9a9c174e853dd13fce888762f",
+  "canonical_title": "Climate change will affect global water availability through compounding changes in seasonal precipitation and evaporation",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:48:18.004432+00:00"
+}
