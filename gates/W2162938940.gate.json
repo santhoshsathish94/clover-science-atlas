@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2162938940",
+  "md_path": "streams/mathematics/solved/2006-nonbinary-stabilizer-codes-over-finite-fields-w2162938940.md",
+  "md_sha256": "c9b4f4ec36bf56115d693b27952901c80196e4fdf8decaa52d715b8e4c6e9ea0",
+  "source_sha256": "00bdf5d276631bc0f506df4460eb0955f70122971efb355b689135b1d6a5c5ff",
+  "canonical_title": "Nonbinary Stabilizer Codes Over Finite Fields",
+  "canonical_year": 2006,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:20:40.472120+00:00"
+}
