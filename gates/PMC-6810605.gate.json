@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6810605",
+  "md_path": "streams/medicine/solved/2019-maintenance-olaparib-for-germline-brca-mutated-metastatic-pancreatic-pmc-6810605.md",
+  "md_sha256": "661a366e6ddf829ce488f0f214bc37809889083ec5eaadb400215d696f331fca",
+  "source_sha256": "d8f71acd9efd2c0b1c6c6632e34c6b3a2c8385f00ef75fa3794a660b89794f1c",
+  "canonical_title": "Maintenance Olaparib for Germline BRCA -Mutated Metastatic Pancreatic Cancer",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:23:40.881355+00:00"
+}
