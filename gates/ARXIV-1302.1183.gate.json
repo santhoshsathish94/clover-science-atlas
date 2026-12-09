@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1302.1183",
+  "md_path": "streams/earth-climate/solved/2013-accurate-3d-comparison-of-complex-topography-with-terrestrial-laser-arxiv-1302.1183.md",
+  "md_sha256": "b1a961e47c8af301281c60c0721d6ae8e6d75a9bdb3833b43a745a9ebfe516ee",
+  "source_sha256": "cbed99ca8930851b11651cfac00ea4065345f74b9791436676a0896761a34d5b",
+  "canonical_title": "Accurate 3D comparison of complex topography with terrestrial laser scanner: Application to the Rangitikei canyon (N-Z)",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:21:03.803485+00:00"
+}
