@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7323562",
+  "md_path": "streams/mathematics/solved/2020-high-contagiousness-and-rapid-spread-of-severe-acute-respiratory-syn-pmc-7323562.md",
+  "md_sha256": "4868447bc3d21bf51e6844f90025ac928e1156d01570aed31cff8fd4cfef9352",
+  "source_sha256": "91a4674926f8e08a275b22a521ba207f26dd9422f112dec947d2abcb2f06ca81",
+  "canonical_title": "High Contagiousness and Rapid Spread of Severe Acute Respiratory Syndrome Coronavirus 2",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:35:41.605385+00:00"
+}
