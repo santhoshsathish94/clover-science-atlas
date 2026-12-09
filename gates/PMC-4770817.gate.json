@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4770817",
+  "md_path": "streams/mathematics/solved/2016-analysis-of-matched-case-control-studies-pmc-4770817.md",
+  "md_sha256": "2017a59231706c4e69af852a65084070843b72576aafaf9c8534ba4858fb96fa",
+  "source_sha256": "73daabbc882f05324793119517c2f6cf477ddd985cb63c557018f8ea85bd751b",
+  "canonical_title": "Analysis of matched case-control studies",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:41:15.969633+00:00"
+}
