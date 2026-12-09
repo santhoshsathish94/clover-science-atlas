@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1610.06475",
+  "md_path": "streams/computer-science/solved/2017-orb-slam2-an-open-source-slam-system-for-monocular-stereo-and-rgb-d-arxiv-1610.06475.md",
+  "md_sha256": "f03f2a4edf675f1d5b4bd8eb6489f465daf7feff895d9c7a2a23d0782236813f",
+  "source_sha256": "558af8cc11c7d26423d65e2e9c9544ca8ee678544badd1e2c31ba88e5812b620",
+  "canonical_title": "ORB-SLAM2: An Open-Source SLAM System for Monocular, Stereo, and RGB-D Cameras",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:04:04.227535+00:00"
+}
