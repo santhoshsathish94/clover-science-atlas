@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1905.08456",
+  "md_path": "streams/mathematics/solved/2019-on-characterizing-the-critical-graphs-for-matching-ramsey-numbers-arxiv-1905.08456.md",
+  "md_sha256": "be8fbc89cc93d302d4e84aa366a32436849d65369e9fd49cc4ab3e666a8c351c",
+  "source_sha256": "04433b6d4643328496029c681763f31294606b075b291b44406c1c2226c96bad",
+  "canonical_title": "On characterizing the critical graphs for matching Ramsey numbers",
+  "canonical_year": 2019,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:42:05.930880+00:00"
+}

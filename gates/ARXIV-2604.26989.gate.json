@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2604.26989",
+  "md_path": "streams/mathematics/solved/2026-subgroups-of-finite-fields-as-cap-sets-arxiv-2604.26989.md",
+  "md_sha256": "f3af83c3c834c262c766b3f28308a46491b0473e62db4261e17de176f285b954",
+  "source_sha256": "5e1718ea2367ccb6aac613a607eacde38cccc1673b83229094dc4b325ea074f5",
+  "canonical_title": "Subgroups of Finite Fields As Cap Sets",
+  "canonical_year": 2026,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:41:36.949979+00:00"
+}

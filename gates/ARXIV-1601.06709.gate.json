@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1601.06709",
+  "md_path": "streams/computer-science/solved/2016-threshold-disjunctive-codes-arxiv-1601.06709.md",
+  "md_sha256": "96d78d80d45b9ee64297524405741e7ffbf8c2230be77f904cc674d53bfc28f1",
+  "source_sha256": "c8c2dd28b374517aa0554c8e695c233efc8303956fdae29a2601d5126eb1c734",
+  "canonical_title": "Threshold Disjunctive Codes",
+  "canonical_year": 2016,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:34:43.045723+00:00"
+}

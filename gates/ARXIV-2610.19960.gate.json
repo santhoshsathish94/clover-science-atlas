@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2610.19960",
+  "md_path": "streams/mathematics/solved/2026-nonlinear-fixed-distance-codes-via-real-lifts-of-moment-configuratio-arxiv-2610.19960.md",
+  "md_sha256": "37a564182b5738791ebee0b9c39701c36fd03ae5d4f7fdbf1d6fcd24c98059dc",
+  "source_sha256": "32d42a2aa7e9e1e75c9d433b1c7a81eb525a8fc2fb253fac6f8ab948cd3a4d02",
+  "canonical_title": "Nonlinear fixed-distance codes via real lifts of moment configurations",
+  "canonical_year": 2026,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:36:14.614870+00:00"
+}

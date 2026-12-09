@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2103.10349",
+  "md_path": "streams/mathematics/solved/2021-dense-sumsets-of-sidon-sequences-arxiv-2103.10349.md",
+  "md_sha256": "b613d4897277d4501ede30de8788c82aab974c3578d603d12681bba90205e6a9",
+  "source_sha256": "a7eea6ef0464e2e8562aa6831385d159f37b1b57a50ca561fad1c6e15cdb4b12",
+  "canonical_title": "Dense sumsets of Sidon sequences",
+  "canonical_year": 2021,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:42:27.341875+00:00"
+}

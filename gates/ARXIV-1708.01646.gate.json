@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1708.01646",
+  "md_path": "streams/mathematics/solved/2017-matrix-rigidity-and-the-croot-lev-pach-lemma-arxiv-1708.01646.md",
+  "md_sha256": "2a8c79f11594ac117605a4377b7883f55de5108dd53fb817e6f3170d2edc70b2",
+  "source_sha256": "15fa40814277d92bd5017e77c57756231419947fa593dc18cb60ecd2bae6c32a",
+  "canonical_title": "Matrix rigidity and the Croot-Lev-Pach lemma",
+  "canonical_year": 2017,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:41:16.818021+00:00"
+}

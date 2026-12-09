@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2407.15280",
+  "md_path": "streams/mathematics/solved/2024-covering-systems-with-the-sum-of-the-reciprocals-of-the-moduli-close-arxiv-2407.15280.md",
+  "md_sha256": "e222bfe600dff7e2d16fc282133eecb947bca89b83df344fd21bcae44b2ea622",
+  "source_sha256": "3888070688267eff51b53ae76814b3345b4e7831720adb3f83f02938e989a66a",
+  "canonical_title": "Covering systems with the sum of the reciprocals of the moduli close to $1$",
+  "canonical_year": 2024,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:37:03.009189+00:00"
+}

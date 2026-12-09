@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2602.14368",
+  "md_path": "streams/mathematics/solved/2026-short-intervals-for-the-romanoff-type-sumset-arxiv-2602.14368.md",
+  "md_sha256": "6b0c369662acd352767fe4ef9eeb4be7773c5309d7a9f11c0587777935bcd5c4",
+  "source_sha256": "831de875818e33294fa3eec5ca02b50489760ca946f864abfb1156f692719da8",
+  "canonical_title": "Short intervals for the Romanoff-type sumset",
+  "canonical_year": 2026,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:39:53.547842+00:00"
+}

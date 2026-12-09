@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1108.2830",
+  "md_path": "streams/computer-science/solved/2011-a-new-general-purpose-method-to-multiply-3x3-matrices-using-only-23-arxiv-1108.2830.md",
+  "md_sha256": "97765319ae304c32dd34f1786c82667b6d10c89ecaea1e015584fd8e710b4ec3",
+  "source_sha256": "4fffe7ccd8e36202cbad15b95c47e48fbad497de0840d34be715c117c20463d2",
+  "canonical_title": "A New General-Purpose Method to Multiply 3x3 Matrices Using Only 23 Multiplications",
+  "canonical_year": 2011,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:37:19.056674+00:00"
+}
