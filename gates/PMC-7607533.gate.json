@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7607533",
+  "md_path": "streams/chemistry/solved/2020-potent-reductants-via-electron-primed-photoredox-catalysis-unlocking-pmc-7607533.md",
+  "md_sha256": "92705b1ba2e66caca755b93ba39c0e8eb68257d1cda092d9fa58afff565ed85e",
+  "source_sha256": "0f26393750421530757cf897ffea53897fc21a9eaa7ffd09aa492b2681ab6ea8",
+  "canonical_title": "Potent Reductants via Electron-Primed Photoredox Catalysis: Unlocking Aryl Chlorides for Radical Coupling",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:30:38.556407+00:00"
+}
