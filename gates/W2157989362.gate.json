@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2157989362",
+  "md_path": "streams/computer-science/solved/2008-gaussian-interference-channel-capacity-to-within-one-bit-w2157989362.md",
+  "md_sha256": "a789ec81480459d4aa03474e7ab25279423c8280dd83fa60ec6739ac9bc1f9a7",
+  "source_sha256": "56fc657ebcc572c8d373605a340fa3028285358969c0e6f043157c5a7967c365",
+  "canonical_title": "Gaussian Interference Channel Capacity to Within One Bit",
+  "canonical_year": 2008,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:24:34.941204+00:00"
+}
