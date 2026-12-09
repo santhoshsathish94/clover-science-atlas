@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:30 UTC] `W2982936646` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a categorical review of Digital Twin technology. Span s:002 states "the methodology for producing the categorical re
 - [2026-12-09 02:31 UTC] `ARXIV-1112.3488` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:31 UTC] `W2001965107` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/survey of state-of-the-art control strategies and trends in microgrid control, authored by an IEEE task for
 - [2026-12-09 02:33 UTC] `W2149217060` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 02:37 UTC] `ARXIV-1912.05610` (`quarantined`): Quarantined on ['missing_section:## 1. What Was the Problem?'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:37 UTC] `ARXIV-2503.07511` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
 - [2026-12-09 02:37 UTC] `ARXIV-2410.21845` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
+- [2026-12-09 02:37 UTC] `ARXIV-1903.12216` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a forward-looking vision/survey article that identifies future 6G use cases and candidate enabling technologies (Terahertz, cel
