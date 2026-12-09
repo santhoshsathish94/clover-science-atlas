@@ -1,0 +1,26 @@
+{
+  "batch_id": "turn66_3x5x5_pure_z_and_3rung_number_ladder",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "Turn 66",
+  "review_scope": "packet_and_sha256_manifest_verified_tools_experimental",
+  "approved_item_ids": [
+    "FMM-3x5x5-Z-r58",
+    "QUESTION-EVERYTHING-3RUNG-NUMBER-LADDER",
+    "ANCIENT-AND-NATURE-OPERATORS"
+  ],
+  "rejected_items": [],
+  "approved_files": {
+    "ANCIENT_AND_NATURE_OPERATORS.md": "34566255f81ce670369b781ddb9b74052b78242a7b61b4ba4bc56157a7444c04",
+    "problems/open/QUESTION-EVERYTHING-3RUNG-NUMBER-LADDER.md": "d1603c1d96e3e94fef10c3acf0b5c08dc037394b6ee3e2841c123166af99aa6d",
+    "open_problems/witnesses/FMM-3x5x5-Z-r58_3ccfac65ac.json": "12a7b573a800ffac8e253cf7dbea665d78bb0e7cc997b2beaabc3fff79e3b871",
+    "tools/fmm_flip_engine_v3.cpp": "b96b8e39af75bad4947d9de6c747304ebd28e0fe0edbbe00016142d85de7e68b",
+    "tools/naked_2bit_ternary_engine.cpp": "92871228505a14fda533001309586657d980996a7fe0b9d3c60f87032bc72547",
+    "tools/gf3_2bit_flip_engine.cpp": "05dddd2c2688a688a0304ce8287e49565ed1dafa866837b48cd6290b10f40a85"
+  },
+  "lead_summary": "Questioned Western GF(2)/smooth-wave assumptions, our own labels (falsifying 3 heuristics honestly), and our C++ machine code (fixing 2 engine bugs to drop <3x5x5> 59->58 in 0.686s and lift to pure Z with 12 +-2 carry entries; live Lille re-check 2026-12-09T22:24:35.032095+00:00 best rank = 58).",
+  "opus_summary": "Turn 66 SIGN-OFF APPROVED: all 6 64-hex SHA-256s verified; dual verifiers re-run on 12a7b573... (0/5625 Brent errors); duplicate path removed; C++ engines experimental.",
+  "promoted_at_utc": "2026-12-09T22:27:18.413282+00:00",
+  "signed_at_utc": "2026-12-09T19:13:16.294620+00:00",
+  "reviewer_notes": "Opus 5.5 Turn 64 SIGN-OFF APPROVED (packet/hash-manifest scope; all 9 hashes independently verified 64-hex; n_tail verified in NET-07.json; Cox PH permth_int + 24m landmark + ages 20-79 non-top-coded on MED-08; annual + Hansen 2023 knot + El Chichon/Pinatubo masking on CLIM-09; tools experimental)."
+}
