@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6136150",
+  "md_path": "streams/earth-climate/solved/2018-the-collection-6-modis-burned-area-mapping-algorithm-and-product-pmc-6136150.md",
+  "md_sha256": "e3e400c9b7ddaeecd3a98afcca4c60cfbe6ce4f17fab503bbe7c5658f89a931f",
+  "source_sha256": "21ac7b7dcbcf9bd43b9182bfad19afadf9f111301db907589a5bb9c88dc20b2f",
+  "canonical_title": "The Collection 6 MODIS burned area mapping algorithm and product",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:12:48.714796+00:00"
+}
