@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0903.3178",
   "md_path": "streams/physics/solved/2010-link-communities-reveal-multiscale-complexity-in-networks-arxiv-0903.3178.md",
-  "md_sha256": "7fd63ed0633921b631dfd9651808dfca0b3a161563ec88487d1099cd6ccbb287",
+  "md_sha256": "0cbd5597f5dd30e54a59518211e8be66cd34a3a3d082b0ae9b0697a172c31d73",
   "source_sha256": "fa98af93c43c3766fbed1908d06980f3c8c0ae2865f00a967e1db9f04b3b5de5",
   "canonical_title": "Link communities reveal multiscale complexity in networks",
   "canonical_year": 2010,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:16:36.626135+00:00"
+  "verified_at": "2026-12-09T05:39:03.144314+00:00"
 }
