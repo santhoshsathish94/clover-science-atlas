@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3073831",
+  "md_path": "streams/neuroscience/solved/2011-astrocyte-neuron-lactate-transport-is-required-for-long-term-memory-pmc-3073831.md",
+  "md_sha256": "563bcc528e3064fdd73ba7c22f16613193dc3a6bfe6c73eb6f0c490b6038a287",
+  "source_sha256": "23c6da7562a568694f05b7fcf9a36c5538f88b48fbd6d0b175a9833fea571d2e",
+  "canonical_title": "Astrocyte-Neuron Lactate Transport Is Required for Long-Term Memory Formation",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T05:54:18.539343+00:00"
+}
