@@ -16,3 +16,7 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 - Every paragraph and bullet (>=45 chars) MUST end with `[s:NNN]` (or `[d:toy_check]` in Section 5).
 - Quote empirical benchmark numbers verbatim from `[s:NNN]`; never insert external textbook lore absent from the spans.
 - In Section 5 `# [d:toy_check]`, write ONE ~12-line deterministic `sympy` or fixed-array `numpy` algebraic identity check (NEVER unseeded `np.random` or multi-regime ODE simulations).
+
+## Live Empirical Growth Log
+- [2026-12-09 03:37 UTC] `W2327218125` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 17, in <module>\n  File "/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/__init__.py", line 769, in __getattr__\n    raise AttributeE'] — avoid u
+- [2026-12-09 03:37 UTC] `ARXIV-2609.00735` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
