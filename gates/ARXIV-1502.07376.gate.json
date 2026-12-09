@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1502.07376",
+  "md_path": "streams/physics/solved/2016-observation-of-room-temperature-magnetic-skyrmions-and-their-current-arxiv-1502.07376.md",
+  "md_sha256": "3d4cc06df8172c123cb83e531e12093d4720a4c30ed96f09acdb9471bc7a9d16",
+  "source_sha256": "2c2fbc30ae3ed217fe4ea4a9c34509471a031a87d936e6341bd36228a6e92a2b",
+  "canonical_title": "Observation of room-temperature magnetic skyrmions and their current-driven dynamics in ultrathin metallic ferromagnets",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:46:59.216253+00:00"
+}
