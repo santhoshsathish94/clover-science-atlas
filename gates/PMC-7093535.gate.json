@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7093535",
   "md_path": "streams/chemistry/solved/2020-ultrasensitive-detection-of-nucleic-acids-using-deformed-graphene-ch-pmc-7093535.md",
-  "md_sha256": "ba6fd534e83ee7f5de884e867f147283765f530f6a7b44e75a321d5819da6050",
+  "md_sha256": "e24690a6548d61e99ca71b2e7fb6889e2d0c244b5fb7d7c48170dc6d994108c5",
   "source_sha256": "254ea87e911c8ca5e19676c8b7eb58d85731b075dd015173f263c5f969588d7d",
   "canonical_title": "Ultrasensitive detection of nucleic acids using deformed graphene channel field effect biosensors",
   "canonical_year": 2020,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:01:21.676730+00:00"
+  "verified_at": "2026-12-09T05:50:11.188174+00:00"
 }
