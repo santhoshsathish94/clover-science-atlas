@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2406.00425",
+  "md_path": "streams/computer-science/solved/2024-toward-quantum-css-t-codes-from-sparse-matrices-arxiv-2406.00425.md",
+  "md_sha256": "58e91e55e9e4241e8fd76e0c51e67ef7a3a6879e45061541bac3979f61247774",
+  "source_sha256": "54e2f53ffdb9b3acc8d8b82ebaa2fcfd0d6ca48228139a54c6a71054bf037b8c",
+  "canonical_title": "Toward Quantum CSS-T Codes from Sparse Matrices",
+  "canonical_year": 2024,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:27:48.555405+00:00"
+}

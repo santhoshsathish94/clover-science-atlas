@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-math-0507374",
+  "md_path": "streams/mathematics/solved/2005-sieving-by-large-integers-and-covering-systems-of-congruences-arxiv-math-0507374.md",
+  "md_sha256": "40cd2c35e29b5443d5d319228652fb8f6648d9ee6e8ff2b36c50b5591bf56c2f",
+  "source_sha256": "b209602c181f6a0fb7d25712767e3cec808799bd5e901e813f9997be55cd08ec",
+  "canonical_title": "Sieving by large integers and covering systems of congruences",
+  "canonical_year": 2005,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:32:44.732966+00:00"
+}

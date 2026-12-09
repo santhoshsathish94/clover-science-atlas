@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1903.11391",
+  "md_path": "streams/computer-science/solved/2019-local-search-for-fast-matrix-multiplication-arxiv-1903.11391.md",
+  "md_sha256": "dc5240bf8c58e129b724fd1b2a8414dc674de3673600578a58c7eb9b2aeb6606",
+  "source_sha256": "da5a4bde5ce210e06a96eda8188aa9a494dbd806e701ceb65446da2da0e37e23",
+  "canonical_title": "Local Search for Fast Matrix Multiplication",
+  "canonical_year": 2019,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:32:50.689008+00:00"
+}

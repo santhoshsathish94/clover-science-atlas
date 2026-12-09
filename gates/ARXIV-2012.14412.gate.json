@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2012.14412",
+  "md_path": "streams/mathematics/solved/2020-weighted-slice-rank-and-a-minimax-correspondence-to-strassen-s-spect-arxiv-2012.14412.md",
+  "md_sha256": "9acf64897b956f6b02d15e26c54e32a81e1f065997b2cfe1acf861a563e84a3f",
+  "source_sha256": "9a4e7b91830ae87fcf66264d9d66a18ab4019832f1597154dd684f3f507baaa8",
+  "canonical_title": "Weighted slice rank and a minimax correspondence to Strassen's spectra",
+  "canonical_year": 2020,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:28:36.250074+00:00"
+}

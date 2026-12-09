@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-math-0604603",
+  "md_path": "streams/computer-science/solved/2006-skew-cyclic-codes-arxiv-math-0604603.md",
+  "md_sha256": "8e6a782e6a1af499cbe51c6f00c15b29970788a9eb9ea6f41af21138649a98c5",
+  "source_sha256": "9e9acef6d776f9e493e35fc7bd364ee2177c213d42e84f0a1c8e2315700f24f0",
+  "canonical_title": "Skew-cyclic codes",
+  "canonical_year": 2006,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:31:31.503323+00:00"
+}

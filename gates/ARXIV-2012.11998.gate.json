@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2012.11998",
+  "md_path": "streams/computer-science/solved/2020-on-the-generalization-of-the-construction-of-quantum-codes-from-herm-arxiv-2012.11998.md",
+  "md_sha256": "a9a989d973464479d575c1dfa7a92b9c289bc0ad99e082ecbd19f0ac9196db3a",
+  "source_sha256": "2465041a0568a0d197aadbe4a9e7252fb9c4578f0dd9ebcbf026986ae7a6fc89",
+  "canonical_title": "On the generalization of the construction of quantum codes from Hermitian self-orthogonal codes",
+  "canonical_year": 2020,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:32:06.160169+00:00"
+}

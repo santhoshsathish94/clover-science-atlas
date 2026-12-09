@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1704.00220",
+  "md_path": "streams/mathematics/solved/2017-the-ramsey-theory-of-the-universal-homogeneous-triangle-free-graph-arxiv-1704.00220.md",
+  "md_sha256": "be3f2175c9486051279edc90c9479032eda3bfed39f3655eeefe49df3c20106d",
+  "source_sha256": "e1f29fe985519d737f249e472a62f7b5bda926d4b4c1487747cb8bf3a9aae833",
+  "canonical_title": "The Ramsey theory of the universal homogeneous triangle-free graph",
+  "canonical_year": 2017,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:28:56.086149+00:00"
+}

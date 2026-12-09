@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2312.16960",
+  "md_path": "streams/computer-science/solved/2023-adaptive-flip-graph-algorithm-for-matrix-multiplication-arxiv-2312.16960.md",
+  "md_sha256": "8557a87954b2f141581a60dd386b50880cb8504a78e87dfbebd6c5d108fe3882",
+  "source_sha256": "276c520a1d129b2704e062642fb788c0050d81675a76e2997cbfca9da7b2ce7e",
+  "canonical_title": "Adaptive Flip Graph Algorithm for Matrix Multiplication",
+  "canonical_year": 2023,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:29:44.730830+00:00"
+}
