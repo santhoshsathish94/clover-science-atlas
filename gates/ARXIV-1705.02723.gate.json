@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1705.02723",
+  "md_path": "streams/engineering/solved/2018-joint-trajectory-and-communication-design-for-multi-uav-enabled-wire-arxiv-1705.02723.md",
+  "md_sha256": "6eb171b115a217fd5d34b409f668e7a0287c717861dd65f03aec53a9114e5889",
+  "source_sha256": "a19fcad633188ac571dc48e41c95f7b6f6e501275bd8e108a315b2c8ad5fbc7f",
+  "canonical_title": "Joint Trajectory and Communication Design for Multi-UAV Enabled Wireless Networks",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:04:10.245271+00:00"
+}
