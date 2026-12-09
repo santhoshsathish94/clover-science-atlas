@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2123627601",
+  "md_path": "streams/economics/solved/2011-rcp2-6-exploring-the-possibility-to-keep-global-mean-temperature-inc-w2123627601.md",
+  "md_sha256": "9fc81b29bb1b8d72cc82dc6471ef370baabd37783a0e5d8bc16062f7a3dc22d3",
+  "source_sha256": "1a8fa06b7a1cb05358d8e5087337985bb7e2de9768dab3971ea2668e6d1a1f66",
+  "canonical_title": "RCP2.6: exploring the possibility to keep global mean temperature increase below 2\u00b0C",
+  "canonical_year": 2011,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:06:02.559633+00:00"
+}
