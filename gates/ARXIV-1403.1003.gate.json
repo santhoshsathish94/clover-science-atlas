@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1403.1003",
+  "md_path": "streams/materials/solved/2014-strain-engineering-the-anisotropic-electrical-conductance-of-few-lay-arxiv-1403.1003.md",
+  "md_sha256": "9d65573290d62c10810aacc612fa1d2fc95482f198f4953087429f52eef0e224",
+  "source_sha256": "d2d7234f07dc12c8981c2379f2f3f202896a50ddb688bb6453281608687b83a9",
+  "canonical_title": "Strain-Engineering the Anisotropic Electrical Conductance of Few-Layer Black Phosphorus",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:25:00.429864+00:00"
+}
