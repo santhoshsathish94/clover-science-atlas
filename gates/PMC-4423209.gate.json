@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4423209",
+  "md_path": "streams/earth-climate/solved/2015-biodiversity-enhances-ecosystem-multifunctionality-across-trophic-le-pmc-4423209.md",
+  "md_sha256": "19a6b227d3b242b3fd3ca75a584d11b3a7a0d48348320b695dddb99b648ed944",
+  "source_sha256": "5103b38391002f6458f34c6dd6427d867d2c861d29551d5041e9c8fb9b0154d5",
+  "canonical_title": "Biodiversity enhances ecosystem multifunctionality across trophic levels and habitats",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:44:43.033770+00:00"
+}
