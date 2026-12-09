@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1809.05231",
+  "md_path": "streams/computer-science/solved/2019-voxelmorph-a-learning-framework-for-deformable-medical-image-registr-arxiv-1809.05231.md",
+  "md_sha256": "2489bbf8109d8cf284b160e91dd0c8e0604b8f2a18b2a17cc04e74e0b17fcbcd",
+  "source_sha256": "6a2e28476e851d727df12715e1465e1b3941a88d84aa573677d13ce59909de5f",
+  "canonical_title": "VoxelMorph: A Learning Framework for Deformable Medical Image Registration",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:51:27.397953+00:00"
+}
