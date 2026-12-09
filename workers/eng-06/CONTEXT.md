@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:07 UTC] `ARXIV-1112.3810` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 03:07 UTC] `PMC-4022647` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:08 UTC] `W2963121727` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper explicitly self-identifies as "a vision paper, which puts forth the emerging paradigm of smart radio environments empowered by rec
 - [2026-12-09 03:08 UTC] `W2117359246` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 16, in <module>\nValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (siz'] — avoid un
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 03:12 UTC] `W3126365018` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a tutorial/survey of the 3GPP Release 16 5G NR V2X standard.
 Span s:001 states "This article presents an in-depth tu
 - [2026-12-09 03:13 UTC] `ARXIV-2310.01412` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:14 UTC] `W1965455100` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
