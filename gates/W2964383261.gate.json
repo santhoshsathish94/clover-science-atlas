@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2964383261",
+  "md_path": "streams/economics/solved/2020-the-rise-of-market-power-and-the-macroeconomic-implications-w2964383261.md",
+  "md_sha256": "7577917918e54715a5c6bb2f56544370c000528584aca5ea20667aa2476c0181",
+  "source_sha256": "fee797f894d8e211a74d430f95f7c0b5f6ea0ba7e69fc1b67f03c1273e7f2409",
+  "canonical_title": "The Rise of Market Power and the Macroeconomic Implications*",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T05:39:28.765953+00:00"
+}
