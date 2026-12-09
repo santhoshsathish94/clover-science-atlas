@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6066282",
   "md_path": "streams/biology-genetics/solved/2018-an-integrated-tcga-pan-cancer-clinical-data-resource-to-drive-high-q-pmc-6066282.md",
-  "md_sha256": "428e207253ee641112bc2c44ec84814c253167bb4d485698ed4aaf7df4362567",
+  "md_sha256": "07cd67618156e1f346246db8640e8486af2da15424775d5c8c7a2d92cf683477",
   "source_sha256": "9e537d373d7c6ba1f643688fe337c4fbc4c1fc89410f7636cbb7422160426467",
   "canonical_title": "An Integrated TCGA Pan-Cancer Clinical Data Resource to Drive High-Quality Survival Outcome Analytics",
   "canonical_year": 2018,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:11:56.883686+00:00"
+  "verified_at": "2026-12-09T08:33:26.883768+00:00"
 }
