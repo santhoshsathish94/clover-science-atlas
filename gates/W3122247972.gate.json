@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3122247972",
   "md_path": "streams/economics/solved/2010-housing-market-spillovers-evidence-from-an-estimated-dsge-model-w3122247972.md",
-  "md_sha256": "1b9275cfbf522535b43f3d34bfa2f64acb917a20953555e2913ec11ba406ccda",
+  "md_sha256": "40807bcec4a541fe3e36449a380042a39216a3707fbeb91f785958a77b2ceaf2",
   "source_sha256": "f157d18c9094adf7908de6f622531c8d8a6eaf7945ef8ebdbd1eab0b1ec612c9",
   "canonical_title": "Housing Market Spillovers: Evidence from an Estimated DSGE Model",
   "canonical_year": 2010,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:44:44.032401+00:00"
+  "verified_at": "2026-12-09T04:04:16.460406+00:00"
 }
