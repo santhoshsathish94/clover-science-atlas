@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2168062665",
+  "md_path": "streams/earth-climate/solved/2004-the-oceanic-sink-for-anthropogenic-co-2-w2168062665.md",
+  "md_sha256": "d71b61062e4a91c13072089993415c2e800361f8611f3d11e95dfd1018a89c05",
+  "source_sha256": "efba5006375f7aae32bb6a0fd57a9e1aff0c2382f12cfe712772c03bfcaa8502",
+  "canonical_title": "The Oceanic Sink for Anthropogenic CO 2",
+  "canonical_year": 2004,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:26:10.195580+00:00"
+}
