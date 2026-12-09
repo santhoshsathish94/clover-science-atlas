@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3328300",
+  "md_path": "streams/biology-genetics/solved/2011-rnai-screen-identifies-brd4-as-a-therapeutic-target-in-acute-myeloid-pmc-3328300.md",
+  "md_sha256": "1a6ddd9fdacabbc28e6bc9f171f1b5d90c41a2c9b8e24b2568f26fa8f6d06674",
+  "source_sha256": "77b2216403b8d5e935d905a5f3bbcb901b8e03f666822f022c920a2a2e6c992d",
+  "canonical_title": "RNAi screen identifies Brd4 as a therapeutic target in acute myeloid leukaemia",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:51:17.562614+00:00"
+}
