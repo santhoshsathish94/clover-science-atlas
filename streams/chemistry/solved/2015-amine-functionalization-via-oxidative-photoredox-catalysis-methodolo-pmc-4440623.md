@@ -76,77 +76,78 @@ failed_attempts:
 operator_interface:
   requires:
   - A substrate bearing a C–H bond adjacent to a heteroatom whose radical cation is thermodynamically
-    accessible at the oxidant potential
-  - A tunable sacrificial reductant or chain-transfer agent whose byproduct kinetics can be modulated
-    to suppress parasitic pathways
-  - A nucleophile or radical acceptor kinetically competitive with the parasitic decay channel of the
-    activated intermediate
+    accessible at the photocatalyst's excited-state oxidation potential
+  - A tunable sacrificial reductant or chain-transfer agent whose H-atom donicity can be matched to suppress
+    competing decay pathways
+  - A nucleophile with sufficient reactivity to trap the electrophilic cationic intermediate faster than
+    its decomposition
   produces:
-  - A regioselectively functionalized product at the α-position of the activated substrate, with the electrophilic
-    intermediate trapped before parasitic decay
-  - A catalytic radical carrier regenerated through a closed propagation cycle (net stoichiometry balanced)
+  - A new C–C or C–N bond formed selectively at the α-position of the activated heteroatom-bearing substrate
+  - A catalytically regenerated radical species enabling chain propagation with stoichiometric turnover
+    of the oxidant
   conflicts_with:
-  - Substrates where the activated intermediate's α-C–H is not sufficiently weakened (BDE too high) for
-    kinetically competitive H-atom transfer
-  - Systems where the sacrificial reductant's C–H bond is too weak, causing dominant hydrodehalogenation
-    or over-reduction
-  - Geometries where steric or electronic constraints prevent the nucleophile from reaching the electrophilic
-    intermediate before β-scission or dimerization
+  - Substrates lacking an α-C–H bond adjacent to the oxidized heteroatom (no radical or iminium intermediate
+    accessible)
+  - Nucleophiles too weak or sterically hindered to intercept the short-lived cationic intermediate before
+    decomposition
+  - Sacrificial reductants whose α-C–H BDE is too low, causing dominant H-atom transfer to quench the
+    desired pathway
 operator_card:
-  operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A multi-pathway reactive intermediate is steered toward a desired product channel by
-    rationally tuning the kinetic parameters of competing parasitic pathways (via reductant C–H strength,
-    oxidant identity, and reactor residence time), converting an uncontrolled branching-ratio problem
-    into a designed mechanism with a closed catalytic propagation cycle.
+  operator_class: problem_reduction_or_unified_interface
+  abstract_form: 'Selective single-electron oxidation of a stable ground-state molecule generates a radical
+    cation whose weakened α-C–H bond and enhanced acidity funnel multiple distinct bond-forming outcomes
+    (radical addition, cationic electrophilic substitution, chain-propagative oxidation) through a single
+    activated intermediate, reducing diverse functionalization problems to the common sub-problem of intercepting
+    that intermediate with an appropriately matched trap.
 
     '
-  before_state: 'A substrate with a C–H bond adjacent to a redox-active center, plus a sacrificial reductant
-    that generates a highly reactive radical cation intermediate with multiple kinetically competitive
-    decay pathways (H-atom abstraction, deprotonation, β-scission, radical recombination).
+  before_state: 'A kinetically inert ground-state molecule with strong adjacent C–H bonds (BDE > 90 kcal/mol)
+    and no accessible electrophilic or radical character at the target position; the molecule is unreactive
+    toward nucleophiles or radicals under ambient conditions.
 
     '
-  obstacle: 'The radical cation intermediate''s weakened α-C–H bond (~42 kcal/mol) makes parasitic H-atom
-    transfer and sequential deprotonation–oxidation kinetically competitive with the desired bond-forming
-    step, so the branching ratio is dominated by unproductive decay unless the competing pathways are
-    deliberately suppressed.
+  obstacle: 'The reactive intermediate (radical cation) has multiple competing decay pathways—H-atom abstraction,
+    deprotonation, β-scission, back-electron transfer—whose relative rates are comparable to the desired
+    bond-forming step, causing uncontrolled byproduct formation and low selectivity.
 
     '
-  transformation: '(1) Tune the sacrificial reductant to a poorer H-atom donor to raise the barrier of
-    the parasitic H-transfer channel; (2) introduce a chain-transfer agent that provides a closed radical
-    propagation cycle (catalytic radical carrier regenerated each turn), replacing slow stoichiometric
-    oxidation with fast chain kinetics; (3) reduce residence time (e.g., flow chemistry) so the electrophilic
-    intermediate is intercepted by the desired nucleophile before parasitic decay.
+  transformation: '(1) Photoexcited sensitizer oxidizes substrate by single-electron transfer to form
+    radical cation. (2) Rational tuning of a secondary reductant''s H-atom donicity suppresses the dominant
+    parasitic pathway. (3) Chain-propagation or flow-accelerated conditions ensure the activated intermediate
+    is consumed by the desired nucleophilic trap before decomposition, unifying C–C and C–N bond formation
+    under one activation manifold.
 
     '
-  invariant_exploited: 'The catalytic radical carrier in the propagation cycle is regenerated with zero
-    net stoichiometric consumption (coefficient = 0 in the cycle sum), so the chain length is decoupled
-    from the carrier concentration; additionally, the differential BDE between the reductant''s C–H bond
-    and the substrate''s C–H bond provides a thermodynamic lever to shift kinetic selectivity.
+  invariant_exploited: 'The thermodynamic relationship between one-electron oxidation and α-C–H bond weakening:
+    removing one electron from a nitrogen lone pair drops the adjacent C–H BDE by ~50 kcal/mol (to ~42
+    kcal/mol) and dramatically increases its kinetic acidity, creating a persistent thermodynamic handle
+    that can be selectively exploited over competing pathways by kinetic matching of the trap.
 
     '
-  cost_paid: 'A stoichiometric oxidant (chain-transfer agent) is consumed per turnover; the reductant
-    tuning narrows the substrate scope (works for activated N-aryl systems but fails for simple dialkyl
-    anilines at 27% yield / 40% conversion after 72 h); flow implementation requires specialized reactor
-    hardware.
+  cost_paid: 'Stoichiometric oxidant consumed per turnover (e.g., one equivalent of chain-transfer agent);
+    sacrificial reductant consumed in photocatalytic cycle; photon flux required for sustained excitation;
+    selectivity limited to positions α to the oxidized heteroatom; substrate scope restricted to molecules
+    with accessible oxidation potentials and α-C–H bonds of appropriate strength.
 
     '
   preconditions:
-  - The substrate must form a thermodynamically accessible radical cation (oxidation potential within
-    reach of the photocatalyst or chain-transfer agent)
-  - The α-C–H bond dissociation energy of the radical cation must be low enough for kinetically competitive
-    H-atom abstraction or deprotonation
-  - A nucleophile or radical acceptor must be present at sufficient concentration to trap the electrophilic
-    intermediate before parasitic decay
-  - The reductant's C–H BDE must be tunable relative to the substrate's to allow kinetic selectivity engineering
+  - Substrate must possess a heteroatom with a lone pair whose oxidation potential is within reach of
+    the photocatalyst excited state
+  - At least one α-C–H bond must exist adjacent to the oxidized heteroatom to enable radical or iminium
+    formation
+  - A nucleophile or radical trap must be present at sufficient concentration to intercept the activated
+    intermediate on a timescale competitive with decomposition
+  - The sacrificial reductant or chain-transfer agent must be selectable such that its α-C–H BDE is mismatched
+    to the desired pathway (poor H-atom donor) or matched to a productive chain-propagation cycle
   failure_modes:
-  - If the reductant is too good an H-atom donor, hydrodehalogenation or over-reduction dominates (observed
-    with branched amines)
-  - If the substrate lacks sufficient α-C–H weakening (e.g., simple dialkyl anilines), yields collapse
-    to <30% even after extended reaction times
-  - If the nucleophile is kinetically slow relative to β-scission or dimerization of the radical intermediate,
-    side products dominate
-  - In complex polycyclic substrates, regioselectivity depends on geometric constraints and steric accessibility,
-    which can prevent selective activation at the desired C–H bond
+  - Substrates lacking α-C–H bonds (e.g., fully substituted quaternary centers) cannot form the required
+    radical or iminium intermediate
+  - When the sacrificial reductant is too good an H-atom donor, parasitic hydrodehalogenation or over-reduction
+    dominates over desired coupling
+  - Sterically hindered or electronically mismatched substrates (e.g., simple dialkyl anilines) show drastically
+    reduced yields due to unfavorable geometric or electronic constraints on α-C–H accessibility
+  - Excessively long residence times or batch conditions allow secondary radical reactions (dimerization,
+    over-oxidation) to compete with primary product formation
 sources:
 - id: PMC-4440623
   title: 'Amine Functionalization via Oxidative Photoredox Catalysis: Methodology Development and Complex
@@ -155,43 +156,44 @@ sources:
 solves:
 - P-amine-functionalization-via-oxidative-photoredox-catalys
 uses:
-- photoinduced-single-electron-transfer
+- oxidative-single-electron-activation
 - radical-chain-propagation
-- catalytic-radical-regeneration
+- continuous-flow-photon-transport
 breaks_obstacle:
-- competing-decay-pathway-selectivity
-- weak-bond-activation-barrier
+- competing-radical-cation-decay-pathways
+- hydrodehalogenation-by-h-atom-donation
+- slow-aerobic-substrate-oxidation
 depends_on: []
-combines_with:
-- PMC-4862596
+combines_with: []
 provenance:
+  memory_snapshot_sha: 7dbe7e9ee3ba
   domain_engineer:
     role: eng-12
-    exec_on: eng-12
-    box: BoxD
-    port: '19012'
-    tok_s: 62.46
+    exec_on: eng-04
+    box: BoxB
+    port: '19004'
+    tok_s: 62.73
   clarity_editor:
     role: eng-08
-    exec_on: eng-14
-    box: BoxD
+    exec_on: eng-08
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-15
+    exec_on: eng-14
     box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-18
+    box: BoxE
     score: 4
   blind_critic:
     role: eng-16
-    exec_on: eng-14
-    box: BoxD
+    exec_on: eng-18
+    box: BoxE
     score: 5
 ---
 
