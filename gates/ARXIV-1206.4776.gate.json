@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1206.4776",
+  "md_path": "streams/materials/solved/2012-high-performance-single-layered-wse-2-p-fets-with-chemically-doped-c-arxiv-1206.4776.md",
+  "md_sha256": "8ed0cd48a3675a2425787ff7133c0c17e9b9754a3cc56291364429720e64b54b",
+  "source_sha256": "6829d73008c205fd4b4ec9fd2e06f7721e7423244b84d6eca6a57e917df7402f",
+  "canonical_title": "High-Performance Single Layered WSe 2 p-FETs with Chemically Doped Contacts",
+  "canonical_year": 2012,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:21:12.788766+00:00"
+}
