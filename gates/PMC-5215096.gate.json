@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5215096",
+  "md_path": "streams/biology-genetics/solved/2014-an-atlas-of-active-enhancers-across-human-cell-types-and-tissues-pmc-5215096.md",
+  "md_sha256": "e6eea63f0c752cb03c4fb880c36bdacd7f540813b76dcfd0f656cf8df47f4c0d",
+  "source_sha256": "cbb9de4df5a4c89e26f61fb1e57160aea66f2a715ee71b16db655bc3c05bf435",
+  "canonical_title": "An atlas of active enhancers across human cell types and tissues",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:38:37.635908+00:00"
+}
