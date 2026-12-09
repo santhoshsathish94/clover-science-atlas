@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9946823",
+  "md_path": "streams/physics/solved/2023-suppressing-quantum-errors-by-scaling-a-surface-code-logical-qubit-pmc-9946823.md",
+  "md_sha256": "0b143cd3051ae8a750f8c82c5cf5fb7cf50c47bdfb5052d7e460c5b96e4fc9fa",
+  "source_sha256": "8f941a57029a6aa4d4749217532ea0067f38b2cfb7495348b0b4bf5505175b42",
+  "canonical_title": "Suppressing quantum errors by scaling a surface code logical qubit",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:03:03.613463+00:00"
+}
