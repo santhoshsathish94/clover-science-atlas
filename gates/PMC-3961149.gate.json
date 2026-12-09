@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3961149",
+  "md_path": "streams/biology-genetics/solved/2014-poppr-an-r-package-for-genetic-analysis-of-populations-with-clonal-p-pmc-3961149.md",
+  "md_sha256": "ea7d06c91a74ab4651afc84d019cf7abe5c3efc71fe99edef9e67a21541ce396",
+  "source_sha256": "85780a7196198a858f98bbcbc893e109b4807d4b0999d172f7ab74838a7fd0d3",
+  "canonical_title": "Poppr: an R package for genetic analysis of populations with clonal, partially clonal, and/or sexual reproduction",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:55:21.631156+00:00"
+}
