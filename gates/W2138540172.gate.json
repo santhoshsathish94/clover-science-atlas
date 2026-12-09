@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2138540172",
+  "md_path": "streams/economics/solved/2002-the-fine-structure-of-asset-returns-an-empirical-investigation-w2138540172.md",
+  "md_sha256": "c8469090de045879a9472c84dfe8477c959841be8ff1910d3f1f74a2a398228b",
+  "source_sha256": "08b59e80cff6973d11c2afa6b2cab744419b23f8fe41a2277d5c0ae8994ae989",
+  "canonical_title": "The Fine Structure of Asset Returns: An Empirical Investigation",
+  "canonical_year": 2002,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:49:02.017563+00:00"
+}
