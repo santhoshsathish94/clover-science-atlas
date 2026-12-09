@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:30 UTC] `PMC-2172943` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:32 UTC] `PMC-5641217` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:34 UTC] `PMC-6206507` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:38 UTC] `PMC-6367005` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Extract circuit/coding/measurement bottleneck, exact neural computation or optic
 - [2026-12-09 02:53 UTC] `PMC-2854531` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of existing methods (seed-based correlation analysis, ICA) and a discussion of "practical and theoretical i
 - [2026-12-09 02:58 UTC] `PMC-3779648` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:02 UTC] `PMC-4513196` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
+- [2026-12-09 03:03 UTC] `PMC-6576955` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
