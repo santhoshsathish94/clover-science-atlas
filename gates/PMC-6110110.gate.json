@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6110110",
+  "md_path": "streams/earth-climate/solved/2016-the-collection-6-modis-active-fire-detection-algorithm-and-fire-prod-pmc-6110110.md",
+  "md_sha256": "57b2aae9e4c46460c21f46c509b229ac9316745cb02054796eab21a345fc922a",
+  "source_sha256": "b03edeee280e71987421faa86e4902c04ae774aff29cc2e597f52e9344d29771",
+  "canonical_title": "The collection 6 MODIS active fire detection algorithm and fire products",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:26:40.570961+00:00"
+}
