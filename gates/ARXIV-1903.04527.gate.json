@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1903.04527",
+  "md_path": "streams/engineering/solved/2019-multi-agent-deep-reinforcement-learning-for-large-scale-traffic-sign-arxiv-1903.04527.md",
+  "md_sha256": "99bc3275963e8d895a859076493b970ef5f695a4dde3daaec3358bd5a87b6a75",
+  "source_sha256": "a4cdbb29c6bc42358ab65a9c303c34b455e9b124ae894316de20fb0cd6cb7332",
+  "canonical_title": "Multi-Agent Deep Reinforcement Learning for Large-Scale Traffic Signal Control",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:12:43.469274+00:00"
+}
