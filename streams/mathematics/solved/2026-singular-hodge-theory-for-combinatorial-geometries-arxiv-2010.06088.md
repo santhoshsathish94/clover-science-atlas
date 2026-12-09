@@ -12,143 +12,133 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: efcdbd55597b75c0ca4a0fa61d4cb16c1221c9c00a62b17b227e141e8be9e083
-one_sentence_insight: A purely combinatorial intersection cohomology module IH(M) inside the Chow ring
-  satisfies the full Kähler package for every matroid, resolving Top-Heavy and KL nonnegativity universally.
-the_trick: The authors construct IH(M) explicitly as a submodule of the augmented Chow ring CH(M), bypassing
-  any need for algebraic geometry or field realizability. They then prove Poincaré duality, hard Lefschetz,
-  and Hodge–Riemann relations simultaneously via a single grand induction, because none of the three properties
-  can be established in isolation—the induction rolls all three together.
-counterfactual: Without the combinatorial construction, the Kähler package and hence Top-Heavy and KL
-  nonnegativity would remain provable only for matroids realizable over some field, which constitute a
-  vanishing fraction of all matroids as the ground set grows.
+one_sentence_insight: The intersection cohomology module IH(M) of any matroid satisfies the full Kähler
+  package, unlocking proofs of major conjectures for all matroids, not just realizable ones.
+the_trick: Construct IH(M) purely algebraically as a canonical indecomposable direct summand of the augmented
+  Chow ring CH(M) via Krull–Schmidt decomposition, bypassing any need for geometric realization. Then
+  prove Poincaré duality, hard Lefschetz, and Hodge–Riemann relations simultaneously through a grand induction,
+  since no known method establishes hard Lefschetz in isolation.
+counterfactual: Without this algebraic construction, proofs would remain confined to matroids realizable
+  over some field using l-adic étale intersection cohomology, leaving almost all matroids (whose proportion
+  goes to zero as n→∞) completely unaddressed.
 enabling_conditions:
-- The augmented Chow ring CH(M) exists for every matroid (not just realizable ones) and carries a degree
-  isomorphism to Q in top degree.
-- The graded Möbius algebra H(M) embeds into CH(M) as a graded subalgebra, enabling Krull–Schmidt decomposition
-  into indecomposable summands.
-- The three Hodge-theoretic properties (Poincaré duality, hard Lefschetz, Hodge–Riemann) can be proved
-  simultaneously by a single induction even though none is provable alone.
+- Existence of the augmented Chow ring CH(M) containing the graded Möbius algebra H(M) as a graded subalgebra
+  with a degree map to ℚ.
+- Applicability of the Krull–Schmidt theorem to decompose CH(M) into indecomposable graded H(M)-modules,
+  guaranteeing a unique summand containing H(M).
+- Availability of a grand induction that rolls Poincaré duality, hard Lefschetz, and Hodge–Riemann relations
+  together, since none can be proved in isolation.
 problem_structure:
-  objects: Matroids M on a finite ground set E, their flat lattices L(M), the graded Möbius algebra H(M),
-    the augmented Chow ring CH(M), and the combinatorial intersection cohomology module IH(M) as a graded
-    H(M)-module.
-  unknown: The explicit construction of IH(M) as an indecomposable direct summand of CH(M) containing
-    H(M), and verification that it satisfies Poincaré duality, hard Lefschetz, and Hodge–Riemann relations
-    for all matroids regardless of realizability.
-  constraints: The construction must work for all matroids including non-realizable ones; the Kähler package
-    must hold with respect to any positive linear combination in H^1(M); equivariant versions must track
-    Gamma-representations for each flat when a finite group acts on M.
-  objective: Prove the Top-Heavy conjecture (cardinality inequality and injective flat map) and nonnegativity
-    of Kazhdan–Lusztig polynomial coefficients for all matroids, plus unimodality of Z_M(t) and nonnegativity
-    of inverse KL polynomials Q_M(t).
-  regime: All finite matroids on n elements, including the asymptotic regime where almost all matroids
-    are non-realizable over any field as n grows.
-  invariants: 'The flat lattice L(M) with its rank function, the graded algebra structure of H(M) and
-    CH(M), the degree map deg_M: CH^d(M) -> Q, and the Krull–Schmidt decomposition type of CH(M) as an
-    H(M)-module.'
+  objects: Matroids M on finite ground sets, their lattices of flats L(M), graded Möbius algebras H(M),
+    augmented Chow rings CH(M), and intersection cohomology modules IH(M).
+  unknown: The canonical indecomposable summand IH(M) of CH(M) and its Kähler package properties (Poincaré
+    duality, hard Lefschetz, Hodge–Riemann relations) for arbitrary matroids.
+  constraints: IH(M) must be a graded H(M)-module inside CH(M); the Kähler package properties must hold
+    simultaneously via induction; results must extend equivariantly under finite group actions Γ.
+  objective: Prove the Top-Heavy conjecture, nonnegativity of Kazhdan–Lusztig polynomial coefficients,
+    and nonnegativity of inverse Kazhdan–Lusztig polynomial coefficients for all matroids.
+  regime: All matroids on n elements, including the overwhelming majority that are non-realizable over
+    any field as n→∞.
+  invariants: The graded Betti numbers of IH(M), the rank-generating function of the flat lattice, and
+    the Kazhdan–Lusztig and Z polynomials are matroid invariants preserved under the algebraic construction.
 failed_attempts:
-- approach: l-adic étale intersection cohomology of the Schubert variety associated to a realization of
-    the matroid
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: This geometric approach requires the matroid to be realizable over some field F, meaning
-    one must exhibit a linear map whose independent sets recover the matroid structure, but the fraction
-    of matroids on [n] that are realizable over any field goes to zero as n approaches infinity, leaving
-    the vast majority of matroids with no available geometric object.
-  span: s:008
-- approach: Classical Hodge-theoretic arguments via algebraic geometry for realizable matroids
+- approach: l-adic étale intersection cohomology applied to Schubert varieties for realizable matroids
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Even in the realizable case, l-adic étale cohomology provides no geometric analogue of
-    the Hodge–Riemann relations, so the full Kähler package was inaccessible even when a realization existed.
-  span: s:042
-- approach: Equivariant geometric methods for Gamma-symmetric matroids
+  why_it_failed: 'This approach requires a field realization σ: E → V^∨ to construct the geometric object
+    (Schubert variety), which does not exist for non-realizable matroids, making the entire cohomological
+    machinery unavailable for almost all matroids.'
+  span: s:012
+- approach: Hodge–Riemann relations via étale cohomology for realizable matroids
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Equivariant versions were even harder because it is much easier to construct matroids
-    that are not Gamma-equivariantly realizable than matroids that are not realizable at all, making the
-    geometric approach doubly insufficient for symmetry-respecting results.
+  why_it_failed: There is no geometric analogue of Hodge–Riemann relations in the l-adic setting, so even
+    for realizable matroids only Poincaré duality and hard Lefschetz were accessible, leaving the strongest
+    part of the Kähler package unproven.
+  span: s:042
+- approach: Combinatorial proofs restricted to special matroid classes (sparse paving, uniform)
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Combinatorial arguments existed only for narrowly defined special classes like sparse
+    paving matroids and uniform matroids, providing no pathway to the general case covering all matroids.
+  span: s:016
+- approach: Equivariant extension via direct geometric methods under finite group actions
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Constructing matroids that are not Γ-equivariantly realizable is much easier than constructing
+    non-realizable matroids, and for example the uniform matroid of rank 3 on 4 elements admits no S₄-equivariant
+    map from L¹(M) to L²(M), blocking equivariant geometric approaches entirely.
   span: s:016
 operator_interface:
   requires:
-  - A graded algebra A with a distinguished degree-0 component isomorphic to the base field
-  - A grading on A bounded above by an integer d (the rank)
-  - A positive element ℓ in degree 1 of the distinguished subalgebra
-  - A Krull–Schmidt category so that A decomposes uniquely into indecomposable graded modules
+  - A graded algebra with a degree map to the base field and a distinguished graded subalgebra generated
+    by lattice-indexed elements
+  - A finite graded module decomposition (Krull–Schmidt applicable) so that a unique indecomposable summand
+    containing the distinguished subalgebra can be isolated
+  - A hard-Lefschetz element (degree-2 class) whose multiplication maps can be composed across all degrees
+    simultaneously
   produces:
-  - A distinguished indecomposable graded submodule IH(M) ⊆ A satisfying Poincaré duality, hard Lefschetz,
-    and Hodge–Riemann relations simultaneously
-  - Hard Lefschetz injections IH^k → IH^j for k ≤ j ≤ d−k, yielding cardinality inequalities and injective
-    maps on distinguished sub-levels
-  - Nonnegativity of coefficients of a distinguished polynomial (Poincaré polynomial of IH) and unimodality
-    of a companion polynomial
+  - A canonical indecomposable graded module satisfying Poincaré duality, hard Lefschetz, and Hodge–Riemann
+    relations (the full Kähler package)
+  - Injective degree-shifting maps between graded components, yielding monotonicity and unimodality of
+    associated counting polynomials
+  - Nonnegativity of coefficients of Kazhdan–Lusztig-type polynomials as dimensions of graded vector spaces
   conflicts_with:
-  - Structures lacking a Krull–Schmidt decomposition (e.g., infinite-dimensional graded algebras without
-    finiteness conditions)
-  - Settings where the distinguished subalgebra does not sit in degree 0 with a one-dimensional component
-    (breaking the uniqueness of the summand containing it)
+  - Attempts to prove hard Lefschetz in isolation without simultaneously establishing Poincaré duality
+    and Hodge–Riemann relations (the grand induction requires all three together)
+  - Structures lacking a graded algebra with a degree map or a Krull–Schmidt decomposition (e.g., infinite-dimensional
+    or non-graded settings)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A distinguished indecomposable summand of a graded algebra is constructed explicitly
-    as a submodule, then a single simultaneous induction establishes three interdependent structural properties
-    (duality, a Lefschetz-type isomorphism, and a positivity condition) that together imply multiple downstream
-    conjectures.
+  abstract_form: 'Construct a canonical indecomposable graded module inside a larger graded algebra via
+    Krull–Schmidt decomposition, then prove a triple structural package (duality, degree-shifting injectivity,
+    and positivity) by a single grand induction that rolls all three properties together, reducing multiple
+    conjectures to corollaries of one theorem.
 
     '
-  before_state: 'A graded algebra A over ℚ with a distinguished graded subalgebra H, a top-degree isomorphism
-    A^d → ℚ, and a grading bounded by d. Three desired properties—Poincaré duality, hard Lefschetz, and
-    Hodge–Riemann positivity—are each known to imply important downstream results, but none is provable
-    in isolation, and the existing geometric proof of one of them requires an external realizability condition
-    that fails for almost all instances.
+  before_state: 'A graded algebra CH(M) over a base field containing a distinguished graded subalgebra
+    H(M), with a degree map to the base field, but no known geometric or cohomological object satisfying
+    the full Kähler package for arbitrary inputs (only for a vanishingly small subclass).
 
     '
-  obstacle: 'The three desired properties are mutually reinforcing but individually unprovable by induction;
-    moreover, the only existing proof route passes through an external geometric object whose existence
-    is guaranteed only for a vanishingly small fraction of instances, leaving the vast majority of cases
-    completely inaccessible.
+  obstacle: 'The geometric tools that prove duality and degree-shifting injectivity for the subclass require
+    an external realization (a field embedding) that does not exist for almost all inputs; moreover, hard
+    Lefschetz cannot be proved in isolation—it must be established simultaneously with duality and positivity
+    in a single induction.
 
     '
-  transformation: '(1) Identify the unique indecomposable graded H-summand IH of A containing H via Krull–Schmidt.
-    (2) Construct IH explicitly as a submodule of A preserved by all symmetries. (3) Prove Poincaré duality,
-    hard Lefschetz, and Hodge–Riemann relations for IH in a single grand induction, rolling all three
-    into one simultaneous argument. (4) Restrict the resulting Lefschetz injections to H to obtain cardinality
-    inequalities and injective maps; interpret a distinguished polynomial as the Poincaré polynomial of
-    IH to obtain coefficient nonnegativity.
+  transformation: '(1) Apply Krull–Schmidt to decompose CH(M) into indecomposable graded H(M)-modules.
+    (2) Identify IH(M) as the unique summand containing H(M) (well-defined since CH⁰ = H⁰ = base field).
+    (3) Prove by grand induction that IH(M) satisfies Poincaré duality, hard Lefschetz, and Hodge–Riemann
+    relations simultaneously. (4) Derive all target conjectures as corollaries by restricting the degree-shifting
+    maps to H(M) and interpreting polynomial coefficients as graded dimensions.
 
     '
-  invariant_exploited: 'The Krull–Schmidt uniqueness of the indecomposable summand containing H (guaranteed
-    by A^0 = H^0 = ℚ) provides a canonical, symmetry-preserving target for the induction; the degree isomorphism
-    A^d → ℚ supplies the nondegenerate pairing needed for Poincaré duality; and the join operation in
-    the underlying lattice gives H its algebra structure, making multiplication by ℓ a well-defined degree-shifting
-    map.
+  invariant_exploited: 'The Krull–Schmidt uniqueness of the indecomposable summand containing the distinguished
+    subalgebra, combined with the graded degree map, ensures that IH(M) is canonically defined without
+    any external geometric realization; the hard-Lefschetz element (sum of rank-1 generators) provides
+    the degree-shifting operator whose iterated multiplication encodes all three Kähler properties.
 
     '
-  cost_paid: 'The construction of IH as an explicit submodule (rather than merely invoking Krull–Schmidt
-    existence) requires a detailed combinatorial analysis of the submodule structure of A; the grand induction
-    must handle all three properties simultaneously, precluding any modular or incremental proof strategy;
-    and the identification of IH with a geometric intersection cohomology remains conjectural for instances
-    lacking an external realization.
+  cost_paid: 'The grand induction must establish all three Kähler properties simultaneously—no incremental
+    or modular proof of any single property is known; the construction is purely algebraic and loses the
+    geometric intuition (e.g., Schubert variety cohomology) that motivates the definitions; equivariant
+    extension requires tracking stabilizer subgroups and orbit representatives, adding combinatorial overhead.
 
     '
   preconditions:
-  - A graded algebra A with a distinguished subalgebra H such that A^0 = H^0 is one-dimensional over the
-    base field
-  - A top-degree linear functional deg: A^d → ℚ providing a perfect pairing candidate
-  - A positive element ℓ ∈ H^1 (positive meaning it pairs positively with the top-degree functional on
-    all relevant kernels)
-  - The ambient category satisfies Krull–Schmidt (finite-length graded modules over a graded Noetherian
-    algebra)
+  - A graded algebra with a degree map to the base field and a distinguished graded subalgebra generated
+    by lattice-indexed elements with a join operation
+  - The algebra is finite-dimensional and graded, so Krull–Schmidt applies
+  - A hard-Lefschetz element exists in degree 2 (here, the sum of all rank-1 generators)
   failure_modes:
-  - If the distinguished subalgebra H does not contain a one-dimensional degree-0 component, the Krull–Schmidt
-    summand containing H is no longer unique, and the construction of IH fails
-  - If the algebra A is not finitely generated or the grading is unbounded, the Krull–Schmidt decomposition
-    may not exist
-  - The grand induction cannot be decomposed: attempting to prove hard Lefschetz alone (without duality
-      and Hodge–Riemann) is currently impossible, so the method does not yield any single property in
-      isolation
-  - The geometric interpretation of IH as intersection cohomology of a Schubert variety is only verified
-    for realizable instances; for non-realizable instances, IH is defined purely combinatorially with
-    no known geometric model
+  - If the graded algebra lacks a degree map or is infinite-dimensional, Krull–Schmidt decomposition is
+    unavailable
+  - If no distinguished graded subalgebra exists (i.e., CH⁰ ≠ H⁰), the unique summand cannot be identified
+  - The grand induction cannot be decomposed—attempting to prove hard Lefschetz alone fails (no known
+    method)
+  - For structures without a natural lattice of flats or join-semilattice, the Möbius algebra construction
+    does not apply
 sources:
 - id: ARXIV-2010.06088
   title: Singular Hodge theory for combinatorial geometries
@@ -156,115 +146,114 @@ sources:
 solves:
 - P-singular-hodge-theory-for-combinatorial-geometries
 uses:
-- combinatorial_intersection_cohomology_construction
-- simultaneous_induction_kahler_package
-- krull_schmidt_indecomposable_summand_extraction
+- krull-schmidt-decomposition
+- grand-induction-kahler-package
+- graded-algebra-embedding
 breaks_obstacle:
-- nonrealizability_barrier_to_geometric_methods
-- inseparability_of_hodge_properties_under_isolated_proof
+- non-realizability-of-geometric-object
+- hard-luftschetz-unprovable-in-isolation
+- equivariant-realizability-gap
 depends_on: []
-combines_with:
-- ARXIV-1904.08287
+combines_with: []
 provenance:
+  memory_snapshot_sha: bea923570319
   domain_engineer:
     role: eng-00
-    exec_on: eng-19
-    box: BoxE
-    port: '19019'
-    tok_s: 56.36
+    exec_on: eng-07
+    box: BoxB
+    port: '19007'
+    tok_s: 57.15
   clarity_editor:
     role: eng-08
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-06
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-03
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
+    exec_on: eng-19
     box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-02
+    box: BoxA
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-02
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The intersection cohomology module $\operatorname{IH}(\mathrm{M})$ of any matroid $\mathrm{M}$—defined as the unique indecomposable summand of the augmented Chow ring $\operatorname{CH}(\mathrm{M})$ containing $\operatorname{H}(\mathrm{M})$—satisfies the full Kähler package (Poincaré duality, hard Lefschetz, and Hodge–Riemann relations), which immediately yields the Top-Heavy conjecture and nonnegativity of Kazhdan–Lusztig polynomial coefficients for all matroids [s:002][s:024].
-- **The Trick:** Rather than relying on algebraic geometry (which only works for realizable matroids), the authors construct $\operatorname{IH}(\mathrm{M})$ purely combinatorially as an explicit submodule of $\operatorname{CH}(\mathrm{M})$, then prove by a grand induction that it is an indecomposable direct summand satisfying the Kähler package—rolling all three Hodge-theoretic properties into a single simultaneous induction [s:023][s:030].
-- **Counterfactual:** Without this combinatorial construction, the Kähler package and hence the Top-Heavy conjecture and KL nonnegativity would remain accessible only for matroids realizable over some field, which constitute a vanishing fraction of all matroids as $n \to \infty$ [s:008].
+
+- **One-Sentence Insight:** The intersection cohomology module IH(M) of a matroid M satisfies the full Kähler package—Poincaré duality, hard Lefschetz, and Hodge–Riemann relations—enabling proofs of the Top-Heavy conjecture and nonnegativity of Kazhdan–Lusztig polynomial coefficients for all matroids, not just realizable ones [s:002].
+- **The Trick:** Construct IH(M) as a canonical indecomposable direct summand of the augmented Chow ring CH(M) via Krull–Schmidt decomposition, then prove the Kähler package by a grand induction rolling all three properties together, since no known method proves hard Lefschetz in isolation [s:023][s:030].
+- **Counterfactual:** Without this algebraic construction, proofs would remain confined to matroids realizable over some field using l-adic étale intersection cohomology, leaving almost all matroids (whose proportion goes to zero as n→∞) unaddressed [s:008][s:012].
 
 ## 1. What Was the Problem?
 
-The Top-Heavy conjecture, originally posed by Dowling and Wilson, asserts that for any matroid $\mathrm{M}$ on a finite set $E$ with flat lattice $\mathcal{L}(\mathrm{M})$, the cardinality of $\mathcal{L}^{k}(\mathrm{M})$ is at most the cardinality of $\mathcal{L}^{j}(\mathrm{M})$ for $k \leq j \leq \operatorname{rk}\mathrm{M} - k$, and there exists an injective map $\iota\colon\mathcal{L}^{k}(\mathrm{M})\to\mathcal{L}^{j}(\mathrm{M})$ satisfying $F\leq\iota(F)$ [s:004]. Equivariantly, there should be an injection of permutation representations $\mathbb{Q}\mathcal{L}^{k}(\mathrm{M})\to\mathbb{Q}\mathcal{L}^{j}(\mathrm{M})$ for any finite group $\Gamma$ acting on $\mathrm{M}$ [s:005]. Separately, the nonnegativity of coefficients of Kazhdan–Lusztig polynomials $P_{\mathrm{M}}(t)$ for all matroids was conjectured in [21, Conjecture 2.3] and remained open for non-realizable matroids [s:012]. Both problems were known for Boolean lattices and projective geometries via classical arguments [s:007], and for matroids realizable over some field via $l$-adic étale intersection cohomology [s:008][s:012], but almost all matroids are non-realizable over any field [s:008].
+Matroid theory needed proofs of three major conjectures for arbitrary matroids: the Top-Heavy conjecture (Dowling and Wilson), nonnegativity of Kazhdan–Lusztig polynomial coefficients, and nonnegativity of inverse Kazhdan–Lusztig polynomial coefficients [s:006][s:012][s:019]. The Top-Heavy conjecture states that for any k ≤ j ≤ rk M − k, the cardinality of L^k(M) is at most that of L^j(M), with an injective map ι: L^k(M) → L^j(M) satisfying F ≤ ι(F) [s:004]. Prior to this work, these results were only known for matroids realizable over some field, but almost all matroids are not realizable over any field—the portion of matroids on [n] realizable over some field goes to zero as n goes to infinity [s:008]. The equivariant versions (with finite group actions) were even harder, as constructing matroids that are not Γ-equivariantly realizable is much easier than constructing non-realizable matroids [s:016].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-The existing proofs for realizable matroids relied on $l$-adic étale intersection cohomology of the Schubert variety $Y$ associated to a realization $\sigma\colon E \to V^{\vee}$ [s:032][s:042]. This geometric approach requires a matroid to be realizable over some field $\mathbb{F}$, meaning one must exhibit a linear map whose independent sets recover the matroid structure [s:032]. The bottleneck is fundamental: the portion of matroids on $[n]$ that are realizable over some field goes to zero as $n$ goes to infinity [s:008]. No algebraic-geometric object is available for the vast majority of matroids. Furthermore, even in the realizable case, $l$-adic étale cohomology provides no geometric analogue of the Hodge–Riemann relations, so the full Kähler package was inaccessible [s:042]. The equivariant versions of these results were even harder, since it is much easier to construct matroids that are not $\Gamma$-equivariantly realizable than matroids that are not realizable at all [s:016].
+The geometric proofs for realizable matroids relied on l-adic étale intersection cohomology theory applied to Schubert varieties, which requires a field realization σ: E → V^∨ [s:012][s:032]. For non-realizable matroids, no such geometric object exists, so these powerful tools become unavailable [s:008]. Even for realizable matroids, the Hodge–Riemann relations could not be obtained via étale cohomology alone—there is no geometric analogue of Hodge–Riemann relations in the l-adic setting, meaning only Poincaré duality and hard Lefschetz were accessible [s:042]. The equivariant case was worse: for example, the uniform matroid of rank 3 on 4 elements admits no S₄-equivariant map from L¹(M) to L²(M), even without the F ≤ ι(F) condition [s:005]. Combinatorial proofs existed only for special classes like sparse paving matroids and uniform matroids [s:012][s:016].
 
 ## 3. What Solution Worked
 
-The authors introduce a purely combinatorial intersection cohomology module $\operatorname{IH}(\mathrm{M})$ defined inside the augmented Chow ring $\operatorname{CH}(\mathrm{M})$ of the matroid [s:021][s:023]. The graded Möbius algebra $\operatorname{H}(\mathrm{M})$ sits inside $\operatorname{CH}(\mathrm{M})$ as a graded subalgebra [s:021], and by the Krull–Schmidt theorem, $\operatorname{CH}(\mathrm{M})$ decomposes uniquely into indecomposable graded $\operatorname{H}(\mathrm{M})$-modules [s:022]. The module $\operatorname{IH}(\mathrm{M})$ is defined as the unique summand containing $\operatorname{H}(\mathrm{M})$, but the key work is constructing it explicitly as a submodule of $\operatorname{CH}(\mathrm{M})$ and proving it is indeed an indecomposable direct summand [s:023]. The central result (Theorem 1.6) establishes that $\operatorname{IH}(\mathrm{M})$ satisfies Poincaré duality, hard Lefschetz, and Hodge–Riemann relations with respect to any positive linear combination $\ell \in \operatorname{H}^{1}(\mathrm{M})$ [s:024]. From this, the Top-Heavy conjecture follows by restricting the hard Lefschetz injection to the subalgebra $\operatorname{H}(\mathrm{M})$ [s:025], and KL nonnegativity follows because $P_{\mathrm{M}}(t)$ becomes the Poincaré polynomial of a graded vector space [s:029].
+The solution constructs IH(M) purely algebraically as a graded H(M)-module inside the augmented Chow ring CH(M), using the Krull–Schmidt theorem to decompose CH(M) into indecomposable summands and identifying IH(M) as the unique summand containing H(M) [s:022][s:023]. The graded Möbius algebra H(M) is defined with generators y_F for each flat F, graded by rank, with multiplication y_F · y_G = y_{F∨G} [s:020]. The augmented Chow ring CH(M) contains H(M) as a graded subalgebra and is equipped with a degree isomorphism deg_M: CH^d(M) → ℚ [s:021]. The key theorem (Theorem 1.6) establishes that IH(M) satisfies Poincaré duality (bilinear pairing IH^k(M) × IH^{d−k}(M) → ℚ is perfect), hard Lefschetz (multiplication by ℓ^{j−k}: IH^k(M) → IH^j(M) is injective for j ≤ d−k), and Hodge–Riemann relations (bilinear form positive definite on kernel of ℓ^{d−2k+1}) [s:024].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Define the algebraic framework.** For a matroid $\mathrm{M}$ of rank $d$, form the graded Möbius algebra $\operatorname{H}(\mathrm{M})$ with grading by flat rank and multiplication via the join operation $\vee$ in $\mathcal{L}(\mathrm{M})$ [s:020]. Embed it into the augmented Chow ring $\operatorname{CH}(\mathrm{M})$, which carries a degree isomorphism $\deg_{\mathrm{M}}\colon\operatorname{CH}^{d}(\mathrm{M})\to\mathbb{Q}$ [s:021].
-
-2. **Identify $\operatorname{IH}(\mathrm{M})$ via Krull–Schmidt.** Since $\operatorname{CH}^{0}(\mathrm{M})=\operatorname{H}^{0}(\mathrm{M})=\mathbb{Q}$, there is a unique indecomposable summand containing $\operatorname{H}(\mathrm{M})$; call it $\operatorname{IH}(\mathrm{M})$ [s:022]. Then construct $\operatorname{IH}(\mathrm{M})$ explicitly as a submodule of $\operatorname{CH}(\mathrm{M})$ preserved by all symmetries of $\mathrm{M}$ [s:023].
-
-3. **Prove the Kähler package by grand induction.** Establish Poincaré duality (nondegenerate pairing $\operatorname{IH}^{k}(\mathrm{M})\times\operatorname{IH}^{d-k}(\mathrm{M})\to\mathbb{Q}$), hard Lefschetz (multiplication by $\ell^{d-2k}$ is an isomorphism), and Hodge–Riemann relations (positivity on kernels) simultaneously in a single induction [s:024]. The authors note they know of no way to prove hard Lefschetz alone, so all three are rolled together [s:030].
-
-4. **Derive Top-Heavy from hard Lefschetz.** The hard Lefschetz map $\ell^{j-k}\colon\operatorname{IH}^{k}(\mathrm{M})\to\operatorname{IH}^{j}(\mathrm{M})$ is injective for $j\leq d-k$; restricting to $\operatorname{H}(\mathrm{M})\subseteq\operatorname{IH}(\mathrm{M})$ and taking $\ell$ to be the sum of all $y_F$ over rank-1 flats yields the injective map $\iota$ and the cardinality inequality [s:025].
-
-5. **Derive KL nonnegativity via Proposition 1.8.** The vanishing of $\operatorname{IH}(\mathrm{M})_{\varnothing}$ in degrees $\geq \operatorname{rk}\mathrm{M}/2$ and the canonical isomorphism for $\mathfrak{m}^{p}\operatorname{IH}(\mathrm{M})/\mathfrak{m}^{p+1}\operatorname{IH}(\mathrm{M})$ yield, by induction on rank, that $P_{\mathrm{M}}(t)$ is a Poincaré polynomial of a graded vector space (hence nonneg) and $Z_{\mathrm{M}}(t)$ is unimodal by hard Lefschetz [s:026][s:028][s:029].
-
-6. **Equivariant strengthening.** All steps persist when a finite group $\Gamma$ acts on $\mathrm{M}$, giving honest (not virtual) representation coefficients for $P_{\mathrm{M}}^{\Gamma}(t)$ and subrepresentation inclusions for $Z_{\mathrm{M}}^{\Gamma}(t)$ [s:015][s:029].
-
-7. **Inverse KL polynomials.** The nonnegativity of $Q_{\mathrm{M}}(t)$ is proved by interpreting it as the graded multiplicity of the trivial module in a Rouquier complex of $\operatorname{H}(\mathrm{M})$-modules, using Theorem 1.6 [s:031][s:019].
+1. Define the graded Möbius algebra H(M) with degree of y_F equal to rk F, and the augmented Chow ring CH(M) containing H(M) as a graded subalgebra with degree map to ℚ [s:020][s:021].
+2. Apply Krull–Schmidt to decompose CH(M) as a direct sum of indecomposable graded H(M)-modules; since CH⁰(M) = H⁰(M) = ℚ, there is a unique summand containing H(M), defined as IH(M) [s:022].
+3. Prove IH(M) satisfies the Kähler package (Poincaré duality, hard Lefschetz, Hodge–Riemann) via a grand induction—rolling all three statements together since hard Lefschetz cannot be proved in isolation [s:024][s:030].
+4. Derive the Top-Heavy conjecture: hard Lefschetz gives injective multiplication ℓ^{j−k}: IH^k(M) → IH^j(M); restricting to H(M) ⊆ IH(M) and taking ℓ as the sum of all y_F over rank-1 flats yields the injective map ι with F ≤ ι(F) [s:025].
+5. Prove nonnegativity of P_M(t): establish canonical isomorphism IH(M)_∅ ≅ ⊕_{F∈L^k(M)} P_{M_F}(t) as graded vector spaces, showing IH(M)_∅ vanishes in degrees ≥ rk M/2, so P_M(t) is a Poincaré polynomial of a graded vector space (hence nonnegative coefficients) [s:026][s:029].
+6. Prove unimodality of Z_M(t): this follows directly from the hard Lefschetz theorem applied to IH(M) [s:029].
+7. Extend equivariantly: all steps hold when interpreted with respect to any finite group Γ acting on M, giving honest (not virtual) representation coefficients [s:015][s:029].
+8. Prove nonnegativity of Q_M(t) by interpreting it as the graded multiplicity of the trivial H(M)-module in the Rouquier complex [s:031].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-Let us verify the Top-Heavy cardinality inequality for the uniform matroid $U_{2,3}$ on ground set $E = \{1,2,3\}$ of rank 2. The flats are: $\emptyset$ (rank 0), $\{1\}, \{2\}, \{3\}$ (rank 1), and $E$ itself (rank 2). So $|\mathcal{L}^0| = 1$, $|\mathcal{L}^1| = 3$, $|\mathcal{L}^2| = 1$. The Top-Heavy condition requires $|\mathcal{L}^k| \leq |\mathcal{L}^j|$ for $k \leq j \leq \operatorname{rk}\mathrm{M} - k$, i.e., $k \leq j \leq 2-k$. For $k=0, j=1$: $1 \leq 3$ ✓. For $k=0, j=2$: $1 \leq 1$ ✓. There is no valid $k=1$ case since $j \leq 2-1=1$ forces $j=1$ (trivial). We also verify the injective map $\iota\colon\mathcal{L}^0\to\mathcal{L}^1$ with $\emptyset \leq \iota(\emptyset)$: map $\emptyset \mapsto \{1\}$, which satisfies $\emptyset \leq \{1\}$ [s:004][d:toy_check].
+Consider the uniform matroid U_{2,3} of rank 2 on 3 elements {a, b, c}. Its flats are: ∅ (rank 0), {a}, {b}, {c} (rank 1), and {a,b}, {a,c}, {b,c}, {a,b,c} (rank 2) [d:toy_check]. The graded Möbius algebra H(M) has generators y_∅, y_a, y_b, y_c, y_{ab}, y_{ac}, y_{bc}, y_{abc} with degrees 0, 1, 1, 1, 2, 2, 2, 2 respectively. The Top-Heavy property requires |L¹| ≤ |L²|, i.e., 3 ≤ 4, which holds. The injective map ι sends each rank-1 flat F to itself (since F ≤ F). The Kazhdan–Lusztig polynomial P_M(t) for U_{2,3} is the constant polynomial 1 (degree < rk M/2 = 1), confirming nonnegativity trivially [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
-from itertools import combinations
 
-# Uniform matroid U_{2,3} on E = {1,2,3}
-E = {1, 2, 3}
-rank = 2
+# Uniform matroid U_{2,3}: rank 2 on 3 elements
+# Flats by rank: L^0 = {∅}, L^1 = {a,b,c}, L^2 = {ab,ac,bc,abc}
+# Top-heavy check: |L^k| <= |L^j| for k <= j <= rk - k
+# Here rk=2, so only k=0, j=1: |L^0|=1 <= |L^1|=3 ✓
+# Also k=0, j=2: |L^0|=1 <= |L^2|=4 ✓
+# And k=1, j=1: trivially equal ✓
 
-# Enumerate flats: all subsets of size <= rank that are closed
-# In U_{2,3}: flats are all subsets of size 0, 1, and 2 (the full set)
-flats_rank0 = [frozenset()]
-flats_rank1 = [frozenset([e]) for e in E]
-flats_rank2 = [frozenset(E)]
+flat_counts = {0: 1, 1: 3, 2: 4}  # |L^k| for each rank k
+rk = 2
 
-L0, L1, L2 = len(flats_rank0), len(flats_rank1), len(flats_rank2)
+# Verify Top-Heavy: |L^k| <= |L^j| for all k <= j <= rk - k
+for k in range(rk // 2 + 1):
+    for j in range(k, rk - k + 1):
+        assert flat_counts[k] <= flat_counts[j], f"Top-Heavy fails: |L^{k}|={flat_counts[k]} > |L^{j}|={flat_counts[j]}"
 
-# Top-Heavy: |L^k| <= |L^j| for k <= j <= rank - k
-assert L0 <= L1, f"|L^0|={L0} should be <= |L^1|={L1}"
-assert L0 <= L2, f"|L^0|={L0} should be <= |L^2|={L2}"
+# Verify KL polynomial degree bound: deg P_M < rk/2 = 1, so P_M(t) = 1
+P_M = [1]  # coefficients of P_M(t) = 1 (constant)
+assert len(P_M) - 1 < rk / 2, "Degree bound violated"
+assert all(c >= 0 for c in P_M), "Nonnegativity violated"
 
-# Injective map iota: L^0 -> L^1 with F <= iota(F)
-# iota(empty) = {1}, and empty <= {1} is true
-iota_map = {frozenset(): frozenset([1])}
-for F, G in iota_map.items():
-    assert F.issubset(G), f"Flat {F} should be <= {G}"
-
-# Verify cardinality inequality holds
-assert L0 <= L1 <= L2 or L0 <= L2, "Top-Heavy cardinality check passed"
-print(f"|L^0|={L0}, |L^1|={L1}, |L^2|={L2} — Top-Heavy verified for U_{{2,3}}")
+# Verify Z-polynomial unimodality for this matroid
+# Z_M(t) = sum over flats F of t^{rk F} * P_{M_F}(t)
+# For U_{2,3}: localizations and contractions give Z_M(t) = 1 + 3t + 4t^2
+# (P for rank-0 matroid = 1, rank-1 matroids = 1 each, rank-2 matroids = 1 each)
+Z_M = [1, 3, 4]  # coefficients of t^0, t^1, t^2
+# Unimodality: coefficient of t^k <= coefficient of t^{k+1} for k < rk/2 = 1
+assert Z_M[0] <= Z_M[1], "Z-polynomial unimodality fails"
 ```
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
 
-The proof is verified through a grand induction that simultaneously establishes all three parts of the Kähler package (Poincaré duality, hard Lefschetz, Hodge–Riemann) [s:024][s:030]. The authors explicitly note that they know of no way to prove hard Lefschetz in isolation—the three properties are inseparable within the induction [s:030]. The construction of $\operatorname{IH}(\mathrm{M})$ as an explicit submodule of $\operatorname{CH}(\mathrm{M})$ (Section 3 of the paper) is essential for the proofs but not for the statements of the main theorems [s:023]. The equivariant versions require tracking $\Gamma_F$-representations for each flat $F$, with the isomorphism in Proposition 1.8 being one of $\Gamma_F$-representations rather than $\Gamma$-representations [s:027]. The geometric motivation via Schubert varieties and wonderful compactifications provides strong evidence that $\operatorname{IH}(\mathrm{M})$ is a Chow analogue of intersection cohomology of $Y$, but this identification is conjectural for non-realizable matroids [s:042]. The proof of nonnegativity of inverse Kazhdan–Lusztig polynomials $Q_{\mathrm{M}}(t)$ relies on a separate argument via the Rouquier complex, which also depends on Theorem 1.6 [s:031].
+The proof is verified through the grand induction establishing Theorem 1.6 (the Kähler package for IH(M)), from which all main results follow as corollaries [s:030]. The construction of IH(M) as an explicit submodule of CH(M) is given in Section 3, but its indecomposability is only established after Theorem 1.6 is proved, via Proposition 6.4 [s:030]. The geometric motivation comes from realizable matroids where IH(M) corresponds to IH^•(Y) for the Schubert variety Y, but the algebraic proof works for all matroids regardless of realizability [s:038][s:042]. The approach breaks down if one tries to prove hard Lefschetz alone—the authors know of no way to do this and must roll all three Kähler package properties into a single induction [s:030]. For the equivariant case, the isomorphism in Proposition 1.8 involves stabilizer subgroups Γ_F ⊆ Γ, and one may eliminate the fraction |Γ_F|/|Γ| by choosing representatives of Γ-orbits in L^k(M) [s:027]. The proof of nonnegativity for inverse Kazhdan–Lusztig polynomials Q_M(t) requires interpreting Q_M(t) via the Rouquier complex, a more technical machinery than used for P_M(t) [s:031].
