@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4480630",
+  "md_path": "streams/biology-genetics/solved/2013-predicting-functional-effect-of-human-missense-mutations-using-polyp-pmc-4480630.md",
+  "md_sha256": "c39ae9dc31c8e52ed9315acbfb390f21f5fbe68ced3cbcb23db5968d334264d6",
+  "source_sha256": "21b55f326e148b120c743ae10434746b784bc99218ff1398fa96de4ff1356907",
+  "canonical_title": "Predicting Functional Effect of Human Missense Mutations Using PolyPhen\u20102",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:20:27.751378+00:00"
+}
