@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4624267",
+  "md_path": "streams/neuroscience/solved/2015-insights-into-autism-spectrum-disorder-genomic-architecture-and-biol-pmc-4624267.md",
+  "md_sha256": "79d0f2edfecf131ae148aac374233b14ee7d5ecea5c2b585686ef8a8242b3f9b",
+  "source_sha256": "dfe573a83c30c80b42b49b55e5420c0b9dd0910cce3c610d8c231d2076013a7a",
+  "canonical_title": "Insights into Autism Spectrum Disorder Genomic Architecture and Biology from 71 Risk Loci",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:01:09.344263+00:00"
+}
