@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4481136",
+  "md_path": "streams/medicine/solved/2015-pd-1-blockade-in-tumors-with-mismatch-repair-deficiency-pmc-4481136.md",
+  "md_sha256": "4630560748de16b238ddfeac0c4c6e5732b28ef2725fcba3cd670f8a2b3c6ee5",
+  "source_sha256": "127d7ddcb880cbbf7240e99274fba27c0e4825388bda7205a8737b31cc8155fb",
+  "canonical_title": "PD-1 Blockade in Tumors with Mismatch-Repair Deficiency",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:47:10.443038+00:00"
+}
