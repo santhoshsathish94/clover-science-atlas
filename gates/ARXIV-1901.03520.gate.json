@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1901.03520",
   "md_path": "streams/materials/solved/2019-emergent-ferromagnetism-near-three-quarters-filling-in-twisted-bilay-arxiv-1901.03520.md",
-  "md_sha256": "c573f10726150e27818f1696e274420c620d32207d0934f4ec1f443f9ad47c0f",
+  "md_sha256": "8bb075bfdb00eaea935a0f79f7701bfe64878d2931885f199ccf8ea1e8521561",
   "source_sha256": "ad53682262f8f20fe350387970ca41a76ab8753198034bb2f3b7af57058ad73c",
   "canonical_title": "Emergent ferromagnetism near three-quarters filling in twisted bilayer graphene",
   "canonical_year": 2019,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:39:52.123706+00:00"
+  "verified_at": "2026-12-09T04:06:48.469962+00:00"
 }
