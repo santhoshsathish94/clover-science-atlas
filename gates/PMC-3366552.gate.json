@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3366552",
+  "md_path": "streams/economics/solved/2012-introduction-to-multifractal-detrended-fluctuation-analysis-in-matla-pmc-3366552.md",
+  "md_sha256": "94d2e9214843f3d762b54bedafb978ec293b55d82cf7e29afdb2bc010993f6c5",
+  "source_sha256": "f92afcbca0a88039b963ae16a31fca3b5a69922ecc879b08c9c05bd356841283",
+  "canonical_title": "Introduction to Multifractal Detrended Fluctuation Analysis in Matlab",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:24:05.741232+00:00"
+}
