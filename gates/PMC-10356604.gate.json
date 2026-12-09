@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10356604",
+  "md_path": "streams/earth-climate/solved/2023-accurate-medium-range-global-weather-forecasting-with-3d-neural-netw-pmc-10356604.md",
+  "md_sha256": "fe79eecbf1e26305fb1a11d317d7c196c27070b2517948a82b2917547e875b5b",
+  "source_sha256": "7223886b0da57d9b51d4f960c193d30841d29bb51cd031a8d41ccc405342259b",
+  "canonical_title": "Accurate medium-range global weather forecasting with 3D neural networks",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:00:39.103683+00:00"
+}
