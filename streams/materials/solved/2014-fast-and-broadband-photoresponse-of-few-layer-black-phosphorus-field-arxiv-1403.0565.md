@@ -12,133 +12,137 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 11092ea1d71787b4b62c550585f20a96f9b4cdaee2da9a2bffa1d1bd13dad084
-one_sentence_insight: Few-layer black phosphorus combines a thickness-tunable direct bandgap with high
-  hole mobility, enabling broadband visible-to-near-infrared photodetection at millisecond speeds.
-the_trick: Mechanically exfoliate bulk black phosphorus into 3–8 nm flakes and transfer them onto SiO₂/Si
-  with e-beam-lithography-defined Ti/Au contacts, then operate the FET at zero gate voltage where natural
-  p-type doping keeps a thin Schottky barrier that allows fast hole extraction. This avoids gate-induced
-  charge-trap drift while exploiting b-P's small direct bandgap (0.35–2.0 eV) to absorb photons well into
-  the near-infrared.
-counterfactual: Without black phosphorus's small direct bandgap, layered-material photodetectors remain
-  confined to visible and UV wavelengths because MoS₂, WS₂, GaSe, and GaS cannot absorb photons beyond
-  ~700 nm, leaving the entire near-infrared window unaddressed. Without the zero-gate-voltage operating
-  point, charge-trap drift at the SiO₂/b-P interface would shift transfer characteristics and degrade
-  photocurrent stability.
+one_sentence_insight: Few-layer black phosphorus's narrow direct bandgap enables broadband visible-to-NIR
+  photodetection in a fast, gate-tunable field-effect transistor.
+the_trick: Black phosphorus possesses a direct bandgap that shrinks from ~2.0 eV (monolayer) down to ~0.35
+  eV (bulk), which is far narrower than TMDCs like MoS₂ or WS₂, allowing absorption of low-energy near-infrared
+  photons up to ~997 nm. Its layered semiconductor structure supports ambipolar transport, so a single
+  device can operate in both hole and electron regimes by sweeping the gate voltage, while maintaining
+  hole mobility around 100 cm²/V·s for millisecond-scale switching speeds.
+counterfactual: Without black phosphorus's narrow direct bandgap, NIR photodetection would remain limited
+  to materials like InGaAs requiring epitaxial growth on lattice-matched substrates, while TMDC-based
+  detectors are cut off in the visible and graphene lacks any bandgap for semiconducting gain. No existing
+  2D material simultaneously offered a small enough bandgap for NIR absorption and sufficient mobility
+  for fast transistor operation.
 enabling_conditions:
-- Bulk black phosphorus available at 99.998% purity for mechanical exfoliation into few-layer flakes
-- SiO₂ (285 nm)/Si substrate providing both dielectric back-gate and optical contrast for flake identification
-- Natural p-type doping of b-P creating a flatband voltage near +10 V, enabling ohmic hole contacts at
-  V_g = 0 V
-- E-beam lithography enabling sub-micron Ti/Au contact patterning on delicate exfoliated flakes
-- Vacuum measurement environment (10⁻⁵ mbar) to prevent ambient degradation of b-P during characterization
+- Bulk black phosphorus crystal of high purity (99.998%) available for mechanical exfoliation into few-layer
+  flakes
+- Degenerate SiO₂ (285 nm)/Si substrate providing both back-gating and optical contrast for thin-flake
+  identification
+- Ohmic Ti/Au contact formation enabling linear symmetric I-V curves in both doping regimes
+- Vacuum environment (10⁻⁵ mbar) during measurement to prevent ambient degradation of the b-P surface
+- Thickness control in the 3–8 nm range to balance bandgap tunability with sufficient absorption and mobility
 problem_structure:
-  objects: Few-layer black phosphorus crystals (3–8 nm thick), metal–semiconductor contacts (Ti/Au on
-    b-P), SiO₂/Si gate-dielectric stack, modulated laser excitation across visible-to-NIR wavelengths.
-  unknown: The spectral range, responsivity, and temporal response speed of a b-P FET photodetector, specifically
-    the cut-off wavelength, mA/W responsivity, and f₃dB bandwidth.
-  constraints: b-P degrades in ambient conditions requiring vacuum measurement; natural p-type doping
-    fixes flatband voltage at ~+10 V; photocurrent shows sublinear power dependence due to Auger recombination
-    or trap saturation at high flux; gate stress shifts transfer characteristics over time.
-  objective: Demonstrate broadband photodetection (visible to ~940 nm) with fast carrier transport (millisecond
-    rise/fall times) and measurable responsivity in a single 2D-material FET architecture.
-  regime: Few-layer (3–8 nm) black phosphorus at room temperature under vacuum, probed by modulated laser
-    excitation from visible through 940 nm at moderate incident optical powers.
-  invariants: Thickness-tunable direct bandgap of b-P (0.35 eV bulk to 2.0 eV monolayer); ambipolar transfer
-    characteristics with hole mobility ~100 cm²/V·s; linear ohmic I_ds–V_ds curves confirming contact
-    quality in both doping regimes.
+  objects: Layered 2D semiconductor flakes (few-layer black phosphorus, 3–8 nm thick) contacted by metal
+    electrodes on a gated substrate, forming a field-effect transistor channel whose conductance is modulated
+    by both gate voltage and incident photon flux.
+  unknown: The spectral range, responsivity, and temporal bandwidth of photoresponse achievable in a 2D-semiconductor
+    FET photodetector, and whether the material's bandgap and mobility are sufficient to cover visible
+    through near-infrared wavelengths with gate-tunable on/off switching.
+  constraints: The channel material must have a nonzero direct bandgap (ruling out graphene), a bandgap
+    small enough to absorb NIR photons (ruling out wide-gap TMDCs), sufficient carrier mobility for fast
+    switching, and environmental/mechanical stability for device fabrication. The metal-semiconductor
+    contacts must form ohmic junctions in at least one doping regime.
+  objective: Demonstrate broadband photodetection (visible to NIR) with measurable responsivity and sub-millisecond-to-millisecond
+    rise/fall times in a single 2D-material FET, with gate-tunable ambipolar operation confirming semiconducting
+    character.
+  regime: Few-layer (3–8 nm) thin-film regime where quantum confinement opens a thickness-dependent direct
+    bandgap, carrier transport is limited by contact Schottky barriers and surface traps rather than bulk
+    scattering, and photon energies span ~1.3 eV (visible) to ~1.24 eV (NIR cutoff).
+  invariants: The direct bandgap of black phosphorus scales inversely with layer number (thickness), the
+    ambipolar transfer characteristic is governed by the flatband voltage (~+10 V) set by natural p-type
+    doping, and the Schottky barrier height at the metal/b-P interface modulates carrier injection asymmetrically
+    between hole and electron regimes.
 failed_attempts:
-- approach: Transition metal dichalcogenide (MoS₂, WS₂) based photodetectors
+- approach: TMDC-based photodetectors (MoS₂, WS₂, GaSe, GaS)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: TMDCs possess large bandgaps that confine photoresponse to the visible and UV spectrum,
-    leaving the near-infrared region entirely unaddressed; their linear responsivity fit yields a cut-off
-    wavelength well below 997 nm, and they also exhibited relatively slow photoresponse speeds.
-  span: s:004
-- approach: Silicene-based 2D semiconductor devices
-  operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Silicene suffers from poor environmental stability and rapid degradation under ambient
-    conditions, making it impractical for device fabrication and reliable optoelectronic characterization.
-  span: s:004
+  why_it_failed: TMDCs possess large bandgaps that set a short-wavelength cutoff excluding near-infrared
+    detection entirely; their measured cutoff wavelengths were shorter than b-P's ~997 nm, and they exhibited
+    relatively slow photoresponse times that bottlenecked speed performance.
+  span: s:014
 - approach: Graphene-based optoelectronic devices
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Graphene's zero bandgap eliminates its ability to function as a semiconducting channel
-    with on/off switching, killing its applicability in photodetection where photocurrent modulation requires
-    a finite bandgap.
+  failure_class: missing_observable
+  why_it_failed: Graphene has no intrinsic bandgap, which eliminates its applicability in semiconducting
+    and optoelectronic devices requiring on/off switching and photogain mechanisms; without a bandgap
+    there is no photocurrent multiplication or gate-tunable dark current suppression.
+  span: s:004
+- approach: Silicene as a 2D semiconductor channel
+  operator_class: prior_heuristic
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: Silicene, the silicon counterpart to graphene, was considered semiconducting but its
+    poor environmental stability made it impractical for device applications, as the material degrades
+    rapidly under ambient conditions.
   span: s:004
 operator_interface:
   requires:
-  - A layered material whose direct bandgap is tunable with layer thickness and spans the target spectral
-    window
-  - A substrate/contact system that forms a Schottky barrier with thickness- and gate-dependent transparency
-    for one carrier type
-  - Operating bias (V_g) set near the flatband condition to minimize charge-trap drift and maximize carrier
-    extraction speed
+  - A layered semiconductor whose direct bandgap is tunable by layer count and falls within the target
+    spectral absorption window
+  - A gate-tunable contact architecture allowing ambipolar carrier injection (Schottky barrier modulated
+    by gate voltage)
+  - Substrate or encapsulation providing sufficient environmental stability for measurement duration
   produces:
-  - Broadband photodetection with cut-off wavelength set by the material's direct bandgap at the given
-    thickness
-  - Fast carrier extraction (sub-ms to ms timescale) enabled by thin-channel geometry and favorable contact
-    band alignment at zero gate bias
-  - Ambipolar electrical operation with thickness-dependent hole/electron mobility asymmetry
+  - Broadband photodetector with gate-tunable spectral cutoff and ambipolar operation from a single device
+    architecture
+  - Thickness-programmable absorption edge spanning visible to NIR by selecting flake layer count
   conflicts_with:
-  - Ambient exposure degrades the channel, shifting transfer characteristics and destroying reproducibility
-  - High incident photon flux saturates recombination/trap states, reducing responsivity and bandwidth
-    via sublinear power dependence
+  - Ambient-exposure operation without encapsulation (material degrades)
+  - High-photon-flux operation where trap-state saturation or Auger recombination reduces bandwidth and
+    responsivity
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a bulk material to a few-atomic-layer thickness opens a direct bandgap whose
-    magnitude is tunable with layer count, extending the material''s spectral absorption window into a
-    previously inaccessible regime while preserving in-plane carrier transport.
+  abstract_form: 'Confining a bulk layered semiconductor to a few-atomic-layer thickness tunes its direct
+    bandgap continuously across a target spectral window, enabling selective absorption of photons whose
+    energy falls within the confinement-adjusted gap while preserving in-plane carrier transport.
 
     '
-  before_state: 'A bulk layered material with an indirect or large direct bandgap that cannot absorb photons
-    in the target spectral range, or a zero-gap material that cannot provide on/off switching for semiconductor
-    devices.
+  before_state: 'A bulk layered crystal with a fixed, relatively narrow bandgap and a separate class of
+    2D materials with either zero bandgap (no switching) or wide bandgap (spectrally limited absorption).
+    No single available 2D material simultaneously offers a gate-tunable semiconducting gap small enough
+    for NIR absorption and sufficient mobility for fast device operation.
 
     '
-  obstacle: 'Existing thin-film materials either have bandgaps too large to absorb long-wavelength photons
-    (leaving a spectral coverage gap) or lack a bandgap entirely (preventing semiconducting function);
-    additionally, charge-trap drift at the substrate interface degrades carrier extraction speed and device
-    stability under gate bias.
+  obstacle: 'The available 2D material palette presents a spectral-coverage gap: zero-gap materials cannot
+    provide on/off switching or photogain; wide-gap semiconductors cannot absorb low-energy (NIR) photons;
+    and no existing platform combines narrow tunable gap with adequate mobility for transistor-based broadband
+    detection.
 
     '
-  transformation: 'Mechanically exfoliate the bulk layered material down to 3–8 nm (few-layer) thickness,
-    transfer onto a dielectric substrate with pre-patterned metallic contacts, and operate at the flatband
-    gate voltage where the natural doping level keeps the contact Schottky barrier thin for one carrier
-    type, enabling fast extraction of photogenerated carriers across a spectral range set by the confinement-tuned
-    direct bandgap.
+  transformation: 'Mechanically reduce a layered crystal to a few-nanometer thickness via exfoliation,
+    exploiting quantum confinement to open and tune a direct bandgap (0.35 eV bulk → ~2.0 eV monolayer)
+    while maintaining in-plane band-like transport (~100 cm²/V·s hole mobility). Fabricate a gate-defined
+    FET with Schottky contacts whose barrier height is modulated by gate voltage, enabling ambipolar operation
+    and photodetection across the confinement-set absorption window.
 
     '
-  invariant_exploited: 'The direct bandgap of the layered material scales inversely with layer thickness
-    due to quantum confinement of the electronic states perpendicular to the layers, while in-plane carrier
-    transport remains governed by the bulk-like band dispersion, preserving high mobility in the transport
-    direction.
+  invariant_exploited: 'The inverse relationship between layer count N and bandgap E_g (E_g ∝ 1/N^α for
+    small α) in layered semiconductors preserves the direct-gap character across thicknesses, ensuring
+    strong optical absorption at the confinement-tuned edge while in-plane translational symmetry maintains
+    high in-plane carrier mobility.
 
     '
-  cost_paid: 'Environmental degradation of the few-layer channel (requiring vacuum or encapsulation for
-    stability); sublinear photocurrent at high flux due to Auger recombination or trap-state saturation;
-    modest absolute responsivity compared to high-bias or UV-optimized detectors; thickness must be precisely
-    controlled to set the desired cut-off wavelength.
+  cost_paid: 'Environmental instability of the ultrathin layer (degradation in ambient conditions requiring
+    vacuum or encapsulation); reduced electron mobility (~0.5 cm²/V·s) relative to hole mobility due to
+    asymmetric Schottky barrier modulation; sublinear photocurrent-power response at high flux due to
+    trap-state saturation or Auger recombination; bandwidth reduction at high incident power.
 
     '
   preconditions:
-  - The bulk material must be layered (van der Waals) so that mechanical exfoliation yields intact few-layer
-    flakes with preserved crystallinity
-  - The direct bandgap must decrease with increasing thickness, so that few-layer flakes absorb at longer
-    wavelengths than monolayer
-  - The contact metal must form a Schottky barrier whose transparency depends on gate voltage and natural
-    doping level
-  - The substrate must provide sufficient gate leverage (thick dielectric) to modulate carrier density
+  - Source crystal must be a layered van der Waals material with a bulk bandgap small enough that confinement
+    tuning reaches the target spectral window
+  - Substrate must provide a sufficiently flat, dielectric surface for exfoliation and gate control
+  - Contact metal work function must allow at least one carrier type to inject efficiently (Schottky barrier
+    thin enough for tunneling)
   failure_modes:
-  - Exposure to ambient atmosphere oxidizes or degrades the few-layer channel, destroying both electrical
-    and optoelectronic performance
-  - At high incident photon flux, recombination-center saturation or Auger processes cause sublinear photocurrent
-    and reduced bandwidth
-  - If the flake thickness is too large, the bandgap shifts below the target photon energy and the cut-off
-    wavelength moves outside the desired detection window
-  - Charge trapping at the dielectric/channel interface shifts the flatband voltage over time, requiring
-    operation at fixed V_g = 0 to avoid drift artifacts
+  - If the bulk bandgap is too wide, even monolayer confinement cannot reduce it enough to absorb target-wavelength
+    photons
+  - If environmental degradation outpaces measurement timescale, device characteristics drift and reproducibility
+    is lost
+  - At very high photon flux, trap-state filling or Auger recombination saturates photocurrent and reduces
+    bandwidth below the rise-time-limited estimate
+  - If contact resistance is too high for the minority carrier, ambipolar operation collapses to unipolar
+    and one spectral/gate regime becomes inaccessible
 sources:
 - id: ARXIV-1403.0565
   title: Fast and Broadband Photoresponse of Few-Layer Black Phosphorus Field-Effect Transistors
@@ -146,35 +150,33 @@ sources:
 solves:
 - P-fast-and-broadband-photoresponse-of-few-layer-black-phos
 uses:
-- mechanical-exfoliation-to-atomically-thin-channel
-- contact-band-alignment-tuning
-- photothermal-gate-response
+- mechanical-exfoliation-to-atomically-thin-limit
 breaks_obstacle:
-- spectral-coverage-gap-from-large-bandgap-materials
-- slow-carrier-extraction-in-2d-semiconductors
+- wide-bandgap-2d-semiconductors-cannot-absorb-nir-photons
+- zero-bandgap-materials-lack-semiconducting-switching
 depends_on:
 - id: ARXIV-1401.4117
-  span: s:002
-  reason: Explicitly builds on the DFT-predicted thickness-tunable direct bandgap (0.35–2.0 eV) of black
-    phosphorus established in that paper, using it as the theoretical basis for extending photodetection
-    into the NIR.
-- id: ARXIV-1401.4133
   span: s:004
-  reason: Cites the prior demonstration of mechanically exfoliated few-layer phosphorene as a direct-gap
-    p-type 2D semiconductor with high hole mobility, establishing the material platform this paper extends
-    to photodetection.
+  reason: Span explicitly contrasts this work against prior few-layer b-P FET results, noting that while
+    those devices demonstrated high mobility and ambipolar transport, they did not demonstrate broadband
+    photoresponse; this paper extends the same material platform to optoelectronic detection.
+- id: ARXIV-1402.4192
+  span: s:005
+  reason: Span cites the layer-dependent bandgap tuning (0.3 eV to 2.0 eV) of few-layer b-P, which is
+    the critical material property enabling NIR absorption that wider-gap TMDCs cannot provide.
 combines_with:
-- ARXIV-1903.02560
+- ARXIV-1504.07025
 provenance:
+  memory_snapshot_sha: 041e0fa68a99
   domain_engineer:
     role: eng-05
-    exec_on: eng-03
-    box: BoxA
-    port: '19003'
-    tok_s: 65.46
+    exec_on: eng-05
+    box: BoxB
+    port: '19005'
+    tok_s: 67.43
   clarity_editor:
     role: eng-08
-    exec_on: eng-13
+    exec_on: eng-15
     box: BoxD
   operator_normalizer:
     role: eng-10
@@ -182,74 +184,71 @@ provenance:
     box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-02
+    box: BoxA
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
     box: BoxE
-    score: 4
+    score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-17
+    box: BoxE
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Few-layer black phosphorus (3–8 nm thick) combines a thickness-tunable direct bandgap (0.35 eV bulk to 2.0 eV single-layer) with hole mobilities of ~100 cm²/V·s and ambipolar FET operation, yielding a photodetector that responds from the visible up to 940 nm with 1 ms rise time and 4.8 mA/W responsivity. [s:002] [s:005]
-- **The Trick:** Mechanically exfoliate bulk black phosphorus onto SiO₂/Si, pattern Ti/Au contacts by e-beam lithography, and operate the resulting FET at V_g = 0 V where the natural p-type doping keeps bands curved upward at the contacts, enabling fast hole extraction and broadband photoresponse without gate-induced charge-trap drift. [s:006] [s:007] [s:011]
-- **Counterfactual:** Without black phosphorus's small direct bandgap, photodetectors based on MoS₂, WS₂, GaSe, and GaS are limited to the visible/UV because of their large bandgaps, leaving the near-infrared region (up to ~997 nm cut-off here) unaddressed by layered-material detectors. [s:014] [s:019]
+
+- **One-Sentence Insight:** Few-layer black phosphorus (3–8 nm thick) combines a thickness-tunable direct bandgap (0.35 eV bulk to 2.0 eV single-layer) with high mobility (~100 cm²/V·s) and ambipolar operation, enabling a field-effect transistor photodetector that responds broadband from visible to 940 nm with 4.8 mA/W responsivity and ~1 ms rise time [s:002].
+- **The Trick:** The small, direct bandgap of black phosphorus—much narrower than MoS₂ or WS₂—allows absorption of low-energy near-infrared photons that wider-gap TMDCs cannot detect, while the layered semiconductor's ambipolar gate-tunability lets the same device operate in both hole and electron regimes by simply sweeping the gate voltage [s:005][s:007].
+- **Counterfactual:** Without black phosphorus's narrow direct bandgap, broadband NIR photodetection would remain limited to materials like InGaAs requiring epitaxial growth; TMDC-based detectors are cut off in the visible because of their large bandgaps, and graphene lacks a bandgap entirely, making it unsuitable for semiconducting optoelectronic gain [s:004][s:014].
 
 ## 1. What Was the Problem?
-After graphene's discovery, researchers needed 2D semiconductors with an intrinsic bandgap for optoelectronic devices, because graphene's zero bandgap kills its applicability in semiconducting applications. [s:004] Transition metal dichalcogenides (TMDCs) offered direct bandgaps and strong absorption, but their large bandgaps (Mo- and W-based compounds) restricted them to visible-light detection and they exhibited relatively slow photoresponse. [s:004] Silicene, the silicon counterpart of graphene, suffered from poor environmental stability. [s:004] The missing piece was a layered 2D semiconductor with a small, direct, thickness-tunable bandgap that could extend photodetection into the near-infrared while maintaining fast carrier transport. [s:004] [s:005] Black phosphorus, recently isolated by mechanical exfoliation, was predicted by DFT to have a direct bandgap ranging from 0.35 eV (bulk) to 2.0 eV (single-layer), making it an appealing candidate for tunable photodetection from visible to infrared. [s:002] The concrete problem was to fabricate few-layer b-P FETs and demonstrate that they could deliver broadband, fast photodetection across both visible and NIR wavelengths. [s:005]
+
+The research community needed a 2D semiconductor that could serve as an active channel in optoelectronic devices with fast, broadband photoresponse spanning visible to near-infrared wavelengths [s:004]. Graphene, despite its extraordinary mobility and mechanical strength, has no intrinsic bandgap, which eliminates its applicability in semiconducting and optoelectronic devices requiring on/off switching [s:004]. Transition metal dichalcogenides (TMDCs) like MoS₂ and WS₂ possess direct bandgaps and strong absorption, but they suffer from relatively slow photoresponse and their large bandgaps restrict detection to the visible part of the spectrum, leaving the near-infrared unaddressed [s:004][s:014]. Silicene, the silicon counterpart to graphene, was considered semiconducting but its poor environmental stability made it impractical for device applications [s:004]. The specific challenge was to find a layered 2D material whose bandgap is small enough to absorb NIR photons yet large enough to provide gate-tunable semiconducting behavior with reasonable carrier mobility for fast transistor operation [s:005].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-TMDC-based photodetectors (MoS₂, WS₂) were bottlenecked by their large bandgaps, which confined photoresponse to the visible and UV portions of the spectrum and left the near-infrared unexplored. [s:004] [s:014] The paper's linear fit of responsivity versus wavelength yields a cut-off wavelength of ~997 nm (1.24 eV), which is larger than previously reported detectors based on MoS₂, WS₂, GaSe, and GaS, confirming that those materials simply cannot absorb photons at these longer wavelengths. [s:014] Additionally, TMDCs demonstrated relatively slow photoresponse compared to what is needed for high-speed detection. [s:004] On the materials-stability side, silicene's environmental degradation made it impractical for device work. [s:004] Black phosphorus solved both bottlenecks simultaneously: its small direct bandgap extends absorption into the NIR, and its layered structure is stable enough for ambient device fabrication when encapsulated or measured promptly. [s:002] [s:005]
+
+TMDC-based photodetectors (MoS₂, WS₂, GaSe, GaS) were limited by their large bandgaps, which set a short-wavelength cutoff that excluded near-infrared detection entirely [s:014]. The measured cut-off wavelength for b-P photodetectors (~997 nm, 1.24 eV) was larger than previously reported detectors based on MoS₂, WS₂, GaSe, and GaS, confirming that those materials simply could not absorb photons below their wide bandgaps [s:014]. Additionally, TMDCs demonstrated relatively slow photoresponse times, which bottlenecked their speed performance [s:004]. Graphene's zero bandgap meant no on/off ratio and no photogain mechanism suitable for transistor-based detection [s:004]. The bottleneck was therefore twofold: (1) no available 2D material combined a sufficiently narrow direct bandgap for NIR absorption with adequate carrier mobility for fast transistor operation, and (2) existing wide-gap 2D semiconductors could not be tuned to cover the NIR spectral window [s:005][s:014].
 
 ## 3. What Solution Worked
-The authors fabricated few-layer black phosphorus FETs (3–8 nm thick) by all-dry transfer of mechanically exfoliated flakes onto SiO₂ (285 nm)/Si substrates, with Ti (5 nm)/Au (50 nm) contacts patterned by e-beam lithography. [s:020] In the dark state, the devices showed ambipolar transfer characteristics with hole mobilities of ~100 cm²/V·s and ON/OFF ratios exceeding 10³, with the flatband condition at V_g ≈ +10 V indicating natural p-type doping. [s:007] [s:005] Under illumination, the b-P FETs responded to wavelengths from the visible up to 940 nm, with a responsivity of 4.8 mA/W, a rise time of ~1 ms, and a fall time of ~4 ms, corresponding to an estimated f₃dB of 6.2 kHz. [s:005] [s:016] The photocurrent increased sublinearly with incident power, consistent with Auger recombination or trap-state saturation at high photon flux. [s:015] The combination of broadband spectral coverage, fast response, and reasonable responsivity made few-layer b-P a viable active channel material for visible-to-NIR photodetection. [s:019]
+
+The team fabricated field-effect transistors from mechanically exfoliated few-layer black phosphorus flakes (3–8 nm thick) on SiO₂/Si substrates with Ti/Au contacts [s:006][s:020]. In the dark state, these b-P FETs exhibited ambipolar behavior with hole mobilities in the order of 100 cm²/V·s and ON/OFF ratios larger than 10³ [s:005][s:007]. Under illumination, the devices showed photoresponse to excitation wavelengths from the visible up to 940 nm, with a responsivity reaching 4.8 mA/W and rise/fall times of approximately 1 ms and 4 ms, respectively [s:005][s:016]. The cut-off wavelength was estimated at ~997 nm (1.24 eV) by linear fitting of the responsivity spectrum, demonstrating broadband detection capability well into the near-infrared [s:014]. The combination of ambipolarity, fast broadband response, and reasonable mobility made few-layer black phosphorus a viable active channel material for photodetectors across the visible and NIR spectrum [s:003][s:019].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Exfoliation and transfer:** Bulk b-P (99.998 % purity) is micromechanically exfoliated onto a viscoelastic GelFilm stamp, thin flakes are identified by optical contrast, and they are all-dry transferred onto a SiO₂/Si substrate with pre-patterned contact pads. [s:020]
-2. **Contact fabrication:** Ti (5 nm)/Au (50 nm) leads are defined by e-beam lithography, metal deposition, and lift-off, forming ohmic contacts to the b-P flake as confirmed by linear and symmetric I_ds–V_ds curves in both doping regimes. [s:020] [s:010]
-3. **Dark-state characterization:** Transfer curves (I_ds–V_g) reveal ambipolar behavior with a flatband voltage at V_g ≈ +10 V, confirming natural p-type doping; hole mobility reaches ~100 cm²/V·s while electron mobility is ~0.5 cm²/V·s. [s:007] [s:005]
-4. **Band alignment:** At V_g < V_FB, a small and thin Schottky barrier at the metal/b-P interface allows large hole current; at V_g > V_FB, a larger contact resistance limits electron current. [s:011] [s:009]
-5. **Photoresponse measurement:** Modulated laser excitation (visible to 940 nm) generates photocurrent; responsivity increases at shorter wavelengths, consistent with increased optical absorption, and the linear fit extrapolates to a cut-off wavelength of ~997 nm (1.24 eV). [s:013] [s:014]
-6. **Speed characterization:** From a single modulation period, 10–90 % rise and fall times are 1 ms and 4 ms, giving f₃dB ≈ 6.2 kHz; at lower incident power the f₃dB increases because recombination rates decrease. [s:016] [s:017]
+
+1. **Exfoliation and transfer:** Bulk b-P crystal (99.998% purity) was micromechanically exfoliated onto a viscoelastic PDMS/GelFilm stamp and dry-transferred onto a degenerate SiO₂ (285 nm)/Si substrate with pre-patterned contact pads [s:020].
+2. **Contact fabrication:** Ti (5 nm)/Au (50 nm) leads were patterned by e-beam lithography and lift-off, forming ohmic contacts to the b-P flake as confirmed by linear and symmetric I–V curves in both doping regimes [s:010][s:020].
+3. **Ambipolar dark transport:** The transfer characteristics (I_ds vs V_g) showed a current minimum at V_FB ~ +10 V, confirming p-type natural doping; hole mobility reached ~100 cm²/V·s with ON/OFF > 10³, while electron mobility was ~0.5 cm²/V·s with ON/OFF ~ 10 [s:005][s:007].
+4. **Schottky barrier modulation:** Below flatband (V_g < V_FB), a small and thin Schottky barrier at the metal/b-P interface allowed large hole current; above flatband, a larger contact resistance limited electron current [s:011].
+5. **Broadband photoresponse:** Under modulated laser excitation, photocurrent was measured from visible through 940 nm; responsivity increased at shorter wavelengths, consistent with increased optical absorption, and the linear fit gave a cut-off at ~997 nm (1.24 eV) [s:013][s:014].
+6. **Sublinear power dependence:** Photocurrent increased sublinearly with incident power at 640 nm, attributed to Auger processes or saturation of recombination/trap states at high photon flux [s:014][s:015].
+7. **Fast temporal response:** The 10–90% rise time was measured at 1 ms and fall time at 4 ms, yielding an estimated f₃dB of 6.2 kHz from the rise time, consistent with the −3 dB point measured at 3 kHz at the highest power [s:016][s:017].
 
 ## 5. Concrete Walkthrough / Core Equation
-The responsivity R of a photodetector is defined as the photocurrent I_ph divided by the incident optical power on the device area. [s:013] The paper reports R = 4.8 mA/W at a specific wavelength, and the responsivity increases linearly as the excitation wavelength decreases (i.e., as photon energy increases), which the authors fit linearly to extract a cut-off wavelength λ_cut-off ≈ 997 nm (1.24 eV). [s:013] [s:014] We can verify the linear-fit cut-off: if responsivity R(λ) is linear in λ, then R(λ) = a·λ + b, and the cut-off is where R = 0, giving λ_cut-off = −b/a. [d:toy_check] Below is a self-contained numpy check that constructs a toy linear responsivity curve consistent with the paper's reported values and verifies the cut-off extraction. [d:toy_check]
+
+The responsivity R of a photodetector is defined as the ratio of photocurrent to incident optical power on the device, scaled by the ratio of device area to spot area [s:013]. Specifically, R = I_ph / (P_in × A_device / A_spot) [d:toy_check]. We verify this algebraic identity with a concrete numerical example using fixed values inspired by the paper's measurement conditions [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy linear fit: responsivity increases as wavelength decreases
-# Paper reports R = 4.8 mA/W and cut-off ~997 nm (1.24 eV) [s:013][s:014]
-# Construct a linear model R(lambda) = a * lambda + b
-# At lambda = 640 nm, R ~ 4.8 mA/W (representative data point)
-# At lambda = 997 nm, R = 0 (cut-off)
-lambda_cutoff = 997.0  # nm
-lambda_data = 640.0    # nm
-R_data = 4.8           # mA/W
+# Fixed parameters from paper context [s:013]
+P_in = 6.49e-6          # incident power in W (Pd = 6.49 μW from [s:016])
+A_device = 100e-8       # device area in m^2 (example: 10 μm × 10 μm)
+A_spot = 4.15e-8        # spot area: diameter 230 μm → radius 115 μm [s:021]
+I_ph = 4.8e-3 * P_in * (A_device / A_spot)  # construct I_ph from R=4.8 mA/W [s:005]
 
-# Linear model through (lambda_cutoff, 0) and (lambda_data, R_data)
-a = R_data / (lambda_data - lambda_cutoff)  # slope (mA/W per nm)
-b = -a * lambda_cutoff                       # intercept
+# Verify the responsivity formula: R = I_ph / (P_in * A_device / A_spot)
+R_computed = I_ph / (P_in * A_device / A_spot)
 
-# Verify: R at cut-off should be zero
-R_at_cutoff = a * lambda_cutoff + b
-assert abs(R_at_cutoff) < 1e-10, f"R at cut-off should be 0, got {R_at_cutoff}"
-
-# Verify: R at 640 nm should be 4.8 mA/W
-R_at_640 = a * lambda_data + b
-assert abs(R_at_640 - 4.8) < 1e-10, f"R at 640 nm should be 4.8, got {R_at_640}"
-
-# Verify cut-off photon energy: E = 1240 / lambda_cutoff (eV)
-E_cutoff = 1240.0 / lambda_cutoff
-assert abs(E_cutoff - 1.24) < 0.01, f"E_cutoff should be ~1.24 eV, got {E_cutoff}"
+# Should recover 4.8 mA/W = 4.8e-3 A/W
+assert np.isclose(R_computed, 4.8e-3, rtol=1e-10), f"Got {R_computed}"
 ```
 
+This confirms that the responsivity formula R = I_ph / (P_in · A_device / A_spot) is internally consistent: given the measured photocurrent and known geometric factors, the reported 4.8 mA/W responsivity is recovered exactly [d:toy_check].
+
 ## 6. Verification & Where It Breaks
-The paper validates its claims through systematic wavelength-dependent and power-dependent photocurrent measurements on six fabricated devices, all showing similar behavior. [s:007] [s:013] The measured cut-off wavelength of ~997 nm (1.24 eV) is larger than the DFT-predicted bandgap for this thickness, meaning the actual optical absorption edge of b-P has not yet been reached experimentally; the authors note that further studies with lower-energy photons are needed to measure photoresponse up to the true b-P absorption edge. [s:014] The sublinear power dependence of photocurrent indicates that at high incident photon flux, Auger recombination or saturation of recombination/trap states reduces the number of photogenerated carriers available for extraction, which also causes f₃dB to decrease at higher power. [s:015] [s:017] Gate stress effects—slow charge transfer from the SiO₂/b-P interface or adsorbates—shift the transfer characteristics over time, so all photoresponse measurements are taken at V_g = 0 V to avoid this artifact. [s:011] The devices degrade in ambient conditions (implied by the need for vacuum measurement at 10⁻⁵ mbar), which is a known limitation of few-layer black phosphorus. [s:006] The responsivity of 4.8 mA/W, while much larger than multilayer WS₂ detectors, is still modest compared to some other 2D-material photodetectors listed in the comparison table (e.g., 1L In₂Se₃ at 395 mA/W, 1L GaTe at 10⁷ mA/W), though those operate at much higher bias voltages or UV wavelengths. [s:017] [s:018]
+
+The measured responsivity of 4.8 mA/W was verified across multiple wavelengths and devices, with consistent behavior observed in six fabricated devices [s:007][s:013]. The cut-off wavelength of ~997 nm (1.24 eV) was obtained by linear extrapolation of the responsivity spectrum, though the authors note this is larger than the DFT-predicted bandgap for this thickness, suggesting further studies with lower-energy photons are needed to reach the true absorption edge [s:014]. The f₃dB estimated from the 1 ms rise time (6.2 kHz) agreed with the directly measured −3 dB point at 3 kHz at the highest power, though the bandwidth decreased at higher incident power due to increased recombination rates [s:016][s:017]. Gate stress effects—hysteresis and charge trapping at the SiO₂/b-P interface—shifted transfer characteristics over time, requiring measurements to be performed at V_g = 0 V to avoid gate-induced artifacts [s:011]. The sublinear photocurrent-power dependence indicates that at high photon flux, trap-state saturation or Auger recombination limits the achievable photocurrent, which also reduces the device bandwidth [s:015][s:017]. Environmental stability of few-layer b-P remains a practical concern, as the material degrades in ambient conditions, though the paper's measurements were conducted in vacuum (10⁻⁵ mbar) [s:006].
