@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6646942",
+  "md_path": "streams/mathematics/solved/2018-power-analysis-and-effect-size-in-mixed-effects-models-a-tutorial-pmc-6646942.md",
+  "md_sha256": "bddcb060e091e0161558b532b578d72b6d8fdb38b7a073d77e7ef7386711847a",
+  "source_sha256": "a61bb2b73314c79a0cdbb0138421a279a3eb6dfa1dd7b054e847a5451e7a9c06",
+  "canonical_title": "Power Analysis and Effect Size in Mixed Effects Models: A Tutorial",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:19:10.000239+00:00"
+}
