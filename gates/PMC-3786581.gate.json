@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3786581",
+  "md_path": "streams/medicine/solved/2012-multi-ethnic-reference-values-for-spirometry-for-the-3-95-yr-age-ran-pmc-3786581.md",
+  "md_sha256": "a5c1f46a31c5f06aee083145e7c52c04b120c0b462e058843f85b09149e8e7f1",
+  "source_sha256": "fd307d3a88dacfa9a44d9e105acd528bfa73a31b7c6b1276a8db936c6bb9c07d",
+  "canonical_title": "Multi-ethnic reference values for spirometry for the 3\u201395-yr age range: the global lung function 2012 equations",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:40:46.130428+00:00"
+}
