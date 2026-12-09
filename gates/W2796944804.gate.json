@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2796944804",
+  "md_path": "streams/earth-climate/solved/2018-global-warming-transforms-coral-reef-assemblages-w2796944804.md",
+  "md_sha256": "7d8e45de36acb016f883aa8850af03b86827d1bb0a45451ae72434a19d3176b8",
+  "source_sha256": "5ed1962a4b61ac029e6e95b19c55a4f0ea610069d05280529a84806b7da4fd28",
+  "canonical_title": "Global warming transforms coral reef assemblages",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:38:15.523615+00:00"
+}
