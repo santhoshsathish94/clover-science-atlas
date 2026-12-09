@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2846291",
+  "md_path": "streams/chemistry/solved/2009-palladium-and-copper-catalyzed-arylation-of-carbon-hydrogen-bonds-pmc-2846291.md",
+  "md_sha256": "df66a7ca87433a97ffb0f5f14e1170efa2cdd00bfab4b62ddaf3142cfaa10c13",
+  "source_sha256": "4e835f2e8cad6abac11b37cae5f3bb1bf8723b123f30bda928f23ba79bb855a4",
+  "canonical_title": "Palladium- and Copper-Catalyzed Arylation of Carbon\u2212Hydrogen Bonds",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:11:19.034735+00:00"
+}
