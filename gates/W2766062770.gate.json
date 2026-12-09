@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2766062770",
+  "md_path": "streams/economics/solved/2017-interest-rate-pass-through-mortgage-rates-household-consumption-and-w2766062770.md",
+  "md_sha256": "0595f407aabd27173b02ce389cecb25fe38de19bbc294d3ad114925b1d62ce8d",
+  "source_sha256": "ee07145273219c5d0ebdb43acbbd0273fb2b0fd78addf6ce7ca4d6329e8eb619",
+  "canonical_title": "Interest Rate Pass-Through: Mortgage Rates, Household Consumption, and Voluntary Deleveraging",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:16:24.332125+00:00"
+}
