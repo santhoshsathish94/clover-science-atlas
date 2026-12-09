@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:12 UTC] `PMC-3287066` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 03:16 UTC] `ARXIV-1512.02962` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 03:18 UTC] `W2061557594` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 03:18 UTC] `PMC-6368436` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=evolutionary_or_program_search)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:29 UTC] `ARXIV-1410.3882` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("In this review, 2D materials are broadly defined…", s:002) that surveys photonic properties and d
 - [2026-12-09 03:30 UTC] `W3186801430` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "critical overview" (s:003) reviewing green/biological synthesis methods for metallic NPs across plants, microbes,
 - [2026-12-09 03:31 UTC] `ARXIV-1812.08776` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=spectral_or_eigen_relaxation)
+- [2026-12-09 03:34 UTC] `ARXIV-1001.3915` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=dimensional_confinement)
