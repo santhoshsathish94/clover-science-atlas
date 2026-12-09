@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4134871",
+  "md_path": "streams/neuroscience/solved/2014-mfsd2a-is-critical-for-the-formation-and-function-of-the-blood-brain-pmc-4134871.md",
+  "md_sha256": "e891447e1b52188d73aa00f6ca94be083815085becbfe3f1de38ed9b8b8c7ec0",
+  "source_sha256": "a01e84b723c30df1a321611c44f772ba9aa350aacc584850e70a0464a71b2765",
+  "canonical_title": "Mfsd2a is critical for the formation and function of the blood\u2013brain barrier",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:52:38.811224+00:00"
+}
