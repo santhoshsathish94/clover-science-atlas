@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5241818",
   "md_path": "streams/biology-genetics/solved/2017-massively-parallel-digital-transcriptional-profiling-of-single-cells-pmc-5241818.md",
-  "md_sha256": "c06a6f93ede575510d6313f2bbb505fddb5ed1760991ebdcc6ad7e19615197e9",
+  "md_sha256": "9f8c92d16b3cc874ec5ddab77abd05fb1e75b31281a035cdebfda44fb8dbca12",
   "source_sha256": "a228e6a1e0b20ed4ee265fedf541685b449d71c61094e1cc44eaef597da4f87f",
   "canonical_title": "Massively parallel digital transcriptional profiling of single cells",
   "canonical_year": 2017,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:44:39.086714+00:00"
+  "verified_at": "2026-12-09T04:32:28.310491+00:00"
 }
