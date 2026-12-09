@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11723505",
+  "md_path": "streams/chemistry/solved/2016-abiological-catalysis-by-artificial-haem-proteins-containing-noble-m-pmc-11723505.md",
+  "md_sha256": "ccdcff53edb1990205d620837f129118bedd3ab84f8e02bc017ba9d0f5d98b70",
+  "source_sha256": "e1a296d37f3935fa42a8e3d71b1e79d98eed8d98040b4206ac61a9295fcdf451",
+  "canonical_title": "Abiological catalysis by artificial haem proteins containing noble metals in place of iron",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:36:01.116047+00:00"
+}
