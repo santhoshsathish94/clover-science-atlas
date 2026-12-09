@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4315319",
+  "md_path": "streams/medicine/solved/2014-genetic-basis-for-clinical-response-to-ctla-4-blockade-in-melanoma-pmc-4315319.md",
+  "md_sha256": "3fab28490b886592351f33e7d49ae9346e07ba8dff9c530ae062afddf3858a89",
+  "source_sha256": "c8d6b5362f14ae04a3ecb45107271a5b8186ce0cb5360d3a468c49d8ea1f8d49",
+  "canonical_title": "Genetic Basis for Clinical Response to CTLA-4 Blockade in Melanoma",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:49:26.430777+00:00"
+}
