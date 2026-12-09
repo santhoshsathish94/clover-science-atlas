@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11922739",
+  "md_path": "streams/medicine/solved/2025-toward-expert-level-medical-question-answering-with-large-language-m-pmc-11922739.md",
+  "md_sha256": "bdedb7c220ef683c87f74b467e5879e0cf94fe35923f479c30970f7fec103226",
+  "source_sha256": "5719780ab9149b767da36c5d1f86cf5432f01b5023d2eedf453a14b6de08706b",
+  "canonical_title": "Toward expert-level medical question answering with large language models",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:59:32.508519+00:00"
+}

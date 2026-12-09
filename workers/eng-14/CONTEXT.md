@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:54 UTC] `PMC-3522098` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 01:57 UTC] `PMC-4398023` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:57 UTC] `PMC-7658227` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=residual_or_identity_reparameterization)
 - [2026-12-09 01:57 UTC] `PMC-4348009` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:57 UTC] `PMC-3006050` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The document is the ADA's annual "Standards of Medical Care" — a consensus guideline that compiles existing evidence into clinical practice
@@ -27,3 +25,5 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 01:58 UTC] `PMC-7791137` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a cross-sectional and longitudinal observational study characterizing plasma Hsp90 levels in SSc patients versus healthy contro
 - [2026-12-09 01:58 UTC] `PMC-9670241` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a descriptive epidemiological burden estimate: it extracts existing GLOBOCAN 2020 incidence/mortality data, computes age-standa
 - [2026-12-09 01:58 UTC] `PMC-5882485` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 19, in <module>\nAssertionError: Bound 0.8954418749468914 outside expected range'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 01:59 UTC] `PMC-8908811` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports observational vaccine-effectiveness estimates using a test-negative case–control design against the Omicron variant. It do
+- [2026-12-09 01:59 UTC] `PMC-11922739` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
