@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-1334387",
+  "md_path": "streams/neuroscience/solved/2006-atypical-membrane-topology-and-heteromeric-function-of-drosophila-od-pmc-1334387.md",
+  "md_sha256": "665528967e43e59744b815d2d2c472440e646cec465049654a1fe782cada0562",
+  "source_sha256": "067595ea11cd38a93e04eb7304a83e204ed49164d19fdade56bcf9f78efd5401",
+  "canonical_title": "Atypical Membrane Topology and Heteromeric Function of Drosophila Odorant Receptors In Vivo",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:47:49.243342+00:00"
+}
