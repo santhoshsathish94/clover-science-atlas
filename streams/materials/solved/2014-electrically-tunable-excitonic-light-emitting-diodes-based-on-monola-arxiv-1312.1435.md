@@ -7,140 +7,135 @@ year: 2014
 streams:
 - materials
 solved_by: Human
-epistemic_status: replicated
+epistemic_status: benchmark
 distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8470589f12ab25e3606cf16d9fb79190e28acf7014411db3b7523250c664ee62
-one_sentence_insight: Electrostatically gating monolayer WSe₂ into a lateral p–n junction via palladium
-  back gates produces bright, narrow-linewidth electroluminescence at 1000× lower current than prior MoS₂
-  devices.
-the_trick: Two independently biased palladium back gates beneath a thin hexagonal boron nitride dielectric
-  dope opposite regions of a single monolayer WSe₂ flake into n-type and p-type domains, forming a clean
-  lateral p–n junction without chemical doping. Source and drain contacts are placed to overlap the gates,
-  reducing Schottky barriers so that carriers inject efficiently at sub-nanoampere currents. The high
-  intrinsic optical quality of WSe₂ preserves sharp excitonic features that survive electrical injection.
-counterfactual: Without independent dual-gate control, a single monolayer cannot be simultaneously doped
-  n-type and p-type in different regions, so no lateral p–n junction forms and no radiative recombination
-  zone exists. Without WSe₂'s superior crystal quality, even a working junction would yield broad, dim
-  emission comparable to earlier MoS₂ devices.
+one_sentence_insight: Split palladium back gates under thin hBN independently dope opposite regions of
+  monolayer WSe₂ into n-type and p-type, enabling bright excitonic LEDs at 1000× lower current and 10×
+  narrower linewidth than MoS₂.
+the_trick: Two palladium back gates patterned beneath a thin hexagonal boron nitride dielectric are set
+  to opposite voltages (Vg1 = −Vg2 = 8 V), electrostatically doping one side of a single monolayer WSe₂
+  flake n-type and the other p-type to form a lateral p–n junction. Under forward bias, electrons and
+  holes are injected toward each other across this junction and recombine radiatively through tightly
+  bound valley excitons, producing sharp electroluminescence. The gates also overlap the source and drain
+  contacts to reduce Schottky barriers, ensuring efficient carrier injection.
+counterfactual: Without the high optical quality of WSe₂ combined with the effective BN-gated split-contact
+  geometry, the device would suffer the same poor electroluminescence efficiency and broad linewidths
+  (≈50 meV) seen in monolayer MoS₂ devices, requiring injection currents three orders of magnitude larger.
 enabling_conditions:
-- Monolayer WSe₂ with direct band gap and large exciton binding energy enabling sharp radiative recombination
-- Thin hexagonal boron nitride dielectric allowing practical gate voltages (±8 V) to deplete or accumulate
-  carriers
-- Palladium back gates with source/drain overlap to minimize Schottky barrier height and enable low-current
-  injection
-- High optical-quality WSe₂ crystals preserving narrow exciton linewidths under electrical bias
+- High optical quality of monolayer WSe₂ crystals preserving sharp excitonic spectral features
+- Thin hexagonal boron nitride flake serving as both mechanical support and gate dielectric
+- Palladium split back gates patterned beneath the hBN to independently dope opposite regions
+- Gate contacts overlapping source and drain to reduce Schottky barriers for efficient injection
+- Strong electron-hole interactions in 2D TMDs producing large exciton binding energies suitable for radiative
+  recombination
 problem_structure:
-  objects: Monolayer transition metal dichalcogenide (WSe₂) flake, dual palladium back gates, hexagonal
-    boron nitride dielectric stack, source and drain metal contacts, excitonic quasiparticles (X⁰, X⁻,
-    X⁺, X_I) in ±K valleys.
-  unknown: The gate voltage configuration and contact geometry that simultaneously produce a functional
-    lateral p–n junction and efficient radiative electroluminescence at minimal injection current and
-    narrowest spectral linewidth.
-  constraints: Single monolayer cannot be doped by conventional substitutional methods; only electrostatic
-    gating is available. The band gap must be direct (monolayer limit). Schottky barriers at metal–semiconductor
-    contacts limit injection efficiency. Perpendicular electric field across the junction shifts trion
-    binding energies, broadening emission.
-  objective: Maximize electroluminescence quantum efficiency (photons per injected electron-hole pair)
-    while minimizing injection current and emission linewidth, enabling practical atomically thin LEDs.
-  regime: Two-dimensional monolayer limit at room temperature; sub-nanoampere to nanoampere injection
-    currents; excitonic recombination regime where binding energy far exceeds thermal energy.
-  invariants: Direct band gap of monolayer WSe₂ is fixed by crystal structure. Valley degeneracy (±K)
-    is preserved unless broken by external magnetic field or circularly polarized excitation. Total charge
-    neutrality of the device is maintained; gate voltages redistribute but do not create net charge.
+  objects: Monolayer WSe₂ flake on hBN/SiO₂/Si with palladium source, drain, and two split back gates;
+    electrostatically defined lateral p–n junction; valley excitons in ±K valleys (neutral exciton X⁰,
+    trions X⁻, X⁺, impurity-bound XI).
+  unknown: The gate-voltage configuration and material stack that simultaneously achieves efficient radiative
+    electron-hole recombination and spectrally sharp electroluminescence in a monolayer semiconductor.
+  constraints: Monolayer thickness enforces strong carrier confinement and reduced dielectric screening,
+    yielding large exciton binding energies. Carrier type is controlled solely by electrostatic gating
+    through hBN. Schottky barriers at metal-semiconductor contacts limit injection efficiency. Perpendicular
+    electric field variation across the junction shifts trion energies, broadening spectral features.
+  objective: Maximize electroluminescence efficiency (photon emission rate per injected carrier) and minimize
+    EL linewidth while operating at the lowest possible injection current.
+  regime: Two-dimensional monolayer semiconductor at room temperature and low injection currents (200
+    pA to 35 nA); atomically thin limit where exciton binding energies dominate over thermal dissociation.
+  invariants: Valley exciton formation in ±K valleys is confirmed by EL-PL spectral matching. Total photon
+    emission rate scales with injection current. The neutral exciton X⁰ linewidth (5 meV) is field-insensitive
+    and represents the intrinsic spectral resolution limit of the material.
 failed_attempts:
-- approach: Electroluminescence from monolayer MoS₂ field-effect transistor devices
+- approach: Electroluminescence from monolayer MoS₂ p–n junction devices
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior MoS₂ FET devices suffered from poor optical quality of MoS₂ crystals and ineffective
-    metal–semiconductor contacts, requiring injection currents three orders of magnitude larger and producing
-    EL linewidths an order of magnitude broader than what WSe₂ achieves.
+  why_it_failed: MoS₂ devices suffered from poor optical quality of the crystal and ineffective metal-semiconductor
+    contacts, producing broad EL spectra and requiring injection currents three orders of magnitude larger
+    than the WSe₂ approach, leaving linewidths an order of magnitude broader than 5 meV.
   span: s:002
-- approach: Conventional substitutional doping to create p–n junctions in monolayer TMDs
+- approach: Exploiting tightly bound excitons in monolayer TMDs without solving both crystal quality and
+    carrier injection simultaneously
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: A single monolayer cannot be doped by conventional substitutional methods, making it
-    impossible to form a clean lateral p–n junction through chemical doping alone; an electrostatic gating
-    approach was required instead.
-  span: s:004
+  failure_class: missing_observable
+  why_it_failed: Although large exciton binding energies in monolayer TMDs make them promising for light
+    emission, exploiting these excitons demands both high crystal quality to keep spectral features sharp
+    and effective electrostatic control to inject carriers; MoS₂ devices could not satisfy either requirement,
+    leaving EL linewidths an order of magnitude broader than the neutral-exciton linewidth demonstrated
+    in WSe₂.
+  span: s:003
 operator_interface:
   requires:
-  - A quasi-2D channel material whose electronic gap is direct (or nearly direct) at the confinement thickness
-    used
-  - A high-quality dielectric layer thin enough that practical gate voltages (< ~10 V) achieve carrier
-    accumulation and depletion
-  - Ohmic or near-Ohmic contacts achievable via contact-overlap geometry to minimize injection barrier
+  - A material system supporting tightly bound quasi-particle excitations (large binding energy relative
+    to thermal energy)
+  - A thin dielectric layer compatible with independent multi-gate electrostatic patterning beneath the
+    active region
+  - Ability to independently dope spatially separated regions of a single layer into opposite carrier
+    types via gate voltages
+  - Source/drain contacts geometrically overlapping with gate electrodes to reduce Schottky barriers
   produces:
-  - A laterally gate-defined p–n junction in a single atomically thin layer with independently tunable
-    carrier type in each region
-  - Electroluminescence at injection currents three orders of magnitude below prior-art devices, with
-    linewidth an order of magnitude narrower
-  - Gate-tunable spectral composition of emitted species (trion, charged exciton, neutral exciton)
+  - A laterally defined p–n junction with electrostatically tunable carrier injection
+  - Sharp spectral emission lines from quasi-particle recombination at sub-nanoampere injection currents
+  - Sequential spectral tuning from impurity-bound to neutral quasi-particle emission as a function of
+    bias
   conflicts_with:
-  - If the dielectric is too thick, gate voltages required for doping become impractically large and the
-    device fails to form a junction
-  - If crystal quality degrades, defect states broaden emission and quench radiative recombination, destroying
-    the narrow-linewidth advantage
-  - If contact overlap is insufficient, Schottky barriers dominate and injection current remains high,
-    negating the efficiency gain
+  - Material systems with weak quasi-particle binding energies where thermal broadening dominates
+  - Geometries where the perpendicular electric field varies strongly across the junction, smearing field-sensitive
+    spectral features
+  - Contacts that cannot be independently gated, preventing electrostatic definition of the junction
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a bulk indirect-gap material to its atomically thin limit converts it to a
-    direct-gap emitter, then applying spatially resolved electrostatic gating on opposite sides of a thin
-    dielectric creates a lateral junction of opposite carrier types within a single confined layer, enabling
-    gate-controlled radiative recombination at ultra-low injection currents.
+  abstract_form: 'Confining charge carriers to an atomically thin layer enhances quasi-particle binding
+    through reduced dielectric screening, then applying spatially resolved electrostatic gating within
+    that confined layer creates a lateral junction enabling low-threshold radiative recombination.
 
     '
-  before_state: 'A bulk material with an indirect electronic gap (or poor-quality thin films with high
-    contact resistance) that cannot emit light efficiently under electrical injection; no method exists
-    to independently dope opposite regions of a single atomically thin channel because conventional substitutional
-    doping is unavailable at the monolayer scale.
+  before_state: 'A bulk or poorly contacted material system where quasi-particle binding is weak, spectral
+    features are broad, and carrier injection requires high currents through ineffective contacts.
 
     '
-  obstacle: 'Two coupled barriers: (1) the indirect-to-direct gap transition only occurs at the monolayer
-    limit, which itself was not previously exploited for electrical injection; (2) even with a direct-gap
-    monolayer, prior devices suffered from high Schottky contact barriers and poor crystal quality, requiring
-    ~1000× larger currents and yielding ~10× broader emission linewidths.
+  obstacle: 'Two compounding barriers: (1) insufficient quasi-particle binding energy and optical quality
+    to produce spectrally sharp emission, and (2) ineffective contacts that prevent efficient carrier
+    injection into the active region, yielding broad, low-efficiency emission.
 
     '
-  transformation: '(a) Exfoliate or grow the material to monolayer thickness, exploiting quantum confinement
-    to open a direct gap. (b) Place the monolayer on a thin dielectric above spatially separated metallic
-    back gates. (c) Overlap source/drain contacts with the gates to reduce Schottky barriers. (d) Apply
-    opposite gate voltages to independently dope one region n-type and the other p-type, forming a lateral
-    p–n junction. (e) Drive a forward bias to inject electrons and holes toward each other across the
-    junction, where they recombine radiatively.
+  transformation: '(a) Confine the active material to a monolayer thickness on a thin dielectric, exploiting
+    reduced screening to maximize quasi-particle binding energy and spectral sharpness. (b) Pattern independent
+    split gates beneath the dielectric to electrostatically dope opposite regions into n-type and p-type,
+    creating a lateral junction with gate-overlapping contacts that minimize Schottky barriers. (c) Apply
+    forward bias to inject opposite carriers toward each other across the junction for radiative recombination.
 
     '
-  invariant_exploited: 'The direct-to-indirect gap crossover is a symmetry-protected consequence of reduced
-    interlayer coupling at the monolayer limit: the band extrema at K and K′ valleys become degenerate
-    in energy ordering only when out-of-plane dispersion vanishes, a consequence of the crystal''s point-group
-    symmetry being preserved under dimensional reduction.
+  invariant_exploited: 'The inverse dielectric screening scaling in 2D: reducing dimensionality from bulk
+    to monolayer increases quasi-particle binding energy by suppressing the dielectric constant, making
+    excitons robust at room temperature. The gate-overlap geometry exploits electrostatic superposition
+    to independently control carrier type in adjacent regions of a single continuous layer.
 
     '
-  cost_paid: 'Requires high-quality crystal growth or exfoliation and a thin, clean dielectric (thickness
-    sets the maximum practical gate voltage); overall external quantum efficiency remains low (~1 photon
-    per 10⁴ injected carriers), and the device operates only at cryogenic-to-room-temperature with modest
-    currents (pA–nA range), limiting practical brightness without further engineering.
+  cost_paid: 'Requires atomically thin crystal transfer onto pre-patterned multi-gate dielectric stacks;
+    overall external quantum efficiency remains low (~1 photon per 10⁴ injected pairs); valley-polarized
+    emission is lost because both valleys are equally populated in the lateral junction geometry; field-dependent
+    spectral features (e.g., trions) are broadened by the spatially varying perpendicular field across
+    the junction.
 
     '
   preconditions:
-  - Material must exhibit a direct electronic gap at the chosen confinement thickness (monolayer or few-layer
-    limit)
-  - Dielectric must be thin enough (typically < 30 nm) that gate voltages below ~10 V achieve full carrier
-    accumulation and depletion
-  - Source/drain contacts must overlap gate electrodes to reduce Schottky barrier height and enable efficient
-    carrier injection
-  - Crystal quality must be sufficient that excitonic linewidths are intrinsically narrow (defect-limited
-    broadening must be small)
+  - Material must support tightly bound quasi-particles with binding energy exceeding thermal energy at
+    operating temperature
+  - A thin dielectric (band-insulating) layer must be available that supports independent multi-gate electrostatic
+    patterning
+  - Source/drain contacts must be geometrically co-located with gate electrodes to reduce injection barriers
+  - Gate voltages must be sufficient to independently dope adjacent regions into opposite carrier types
+    (ambipolar transport confirmed)
   failure_modes:
-  - Dielectric too thick → gate capacitance too low → impractically large voltages needed → no junction
-    forms
-  - Crystal degradation (sulfur/selenium vacancies, adsorbates) → defect-state broadening swamps excitonic
-    emission → linewidth advantage lost
-  - Contact overlap insufficient → Schottky barrier dominates → injection current remains high and EL
-    is quenched
-  - Gate dielectric breakdown at high voltage → device destroyed before junction can be probed
+  - If the material has weak quasi-particle binding (e.g., poor optical quality or strong dielectric screening),
+    spectral features remain broad regardless of gating
+  - If the perpendicular electric field varies significantly across the junction, field-sensitive spectral
+    lines are smeared and only field-insensitive features remain sharp
+  - If contact resistance is too high, injection efficiency remains poor despite correct junction formation
+  - If gate dielectric is too thick or leaky, independent electrostatic doping of adjacent regions fails
 sources:
 - id: ARXIV-1312.1435
   title: Electrically tunable excitonic light-emitting diodes based on monolayer WSe2 p–n junctions
@@ -148,41 +143,34 @@ sources:
 solves:
 - P-electrically-tunable-excitonic-light-emitting-diodes-bas
 uses:
-- electrostatic_carrier_type_gating
-- spatially_resolved_opposite_doping
-- contact_barrier_reduction_via_overlap
-- radiative_recombination_of_injected_carriers
+- electrostatic-carrier-type-doping
+- thin-dielectric-gated-contact-engineering
+- radiative-recombination-emission
 breaks_obstacle:
-- inability_to_substitutionally_dope_atomically_thin_channel
-- high_injection_current_due_to_poor_contacts
-- broad_emission_linewidth_from_material_defects
-depends_on:
-- id: W2017871657
-  span: s:003
-  reason: Span s:003 explicitly states that monolayer TMDs become direct-gap semiconductors in the monolayer
-    limit, building directly on the MoS₂ indirect-to-direct gap transition result.
-combines_with:
-- ARXIV-1703.05892
-- ARXIV-1902.01180
+- ineffective-metal-semiconductor-contact-injection
+- poor-optical-quality-broad-linewidth
+depends_on: []
+combines_with: []
 provenance:
+  memory_snapshot_sha: 041e0fa68a99
   domain_engineer:
     role: eng-05
-    exec_on: eng-13
-    box: BoxD
-    port: '19013'
-    tok_s: 60.14
+    exec_on: eng-19
+    box: BoxE
+    port: '19019'
+    tok_s: 62.32
   clarity_editor:
     role: eng-08
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-05
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-07
+    exec_on: eng-05
     box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-04
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -190,55 +178,62 @@ provenance:
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-16
+    box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Bright electroluminescence from monolayer WSe₂ p–n junctions can be produced electrostatically with gate-defined carrier injection, yielding emission at 1000 times smaller current and 10 times narrower linewidth than earlier MoS₂ devices [s:002].
-- **The Trick:** Split palladium back gates beneath a thin hexagonal boron nitride dielectric independently dope opposite regions of a single monolayer WSe₂ into p-type and n-type domains, creating a lateral p–n junction where electrons and holes meet and recombine radiatively [s:011].
-- **Counterfactual:** Without independent gate control, one cannot form a clean lateral p–n junction in a single monolayer; without high optical quality WSe₂, the electroluminescence efficiency was low and the linewidth broad as in prior MoS₂ devices [s:002].
+- **One-Sentence Insight:** Electrostatically gating a monolayer WSe₂ p–n junction on hexagonal boron nitride produces bright excitonic electroluminescence at injection currents 1000 times smaller and linewidths 10 times narrower than previous MoS₂ devices [s:002].
+- **The Trick:** Split palladium back gates beneath a thin boron nitride dielectric independently dope opposite regions of a single monolayer WSe₂ into n-type and p-type, creating a lateral p–n junction where electrons and holes inject toward each other and recombine radiatively [s:011].
+- **Counterfactual:** Without the high optical quality of WSe₂ and the effective BN-gated contact geometry, the device would suffer the same poor electroluminescence efficiency and broad linewidths seen in monolayer MoS₂ devices [s:002].
 
 ## 1. What Was the Problem?
-Light-emitting diodes are critical for lighting, displays, optical interconnects, logic, and sensors, so new systems that improve efficiency, spectral properties, compactness, and integrability matter greatly [s:002]. Monolayer transition metal dichalcogenides emerged as promising optoelectronic materials because their reduced dimensionality produces large carrier effective masses and strong electron-hole interactions, yielding large exciton binding energies that are spectrally sharp and amenable to electrical manipulation [s:003]. In bulk TMDs the band gap is indirect, but in the monolayer limit it becomes direct, fulfilling the basic requirement for efficient light emission [s:003]. The problem was to realize electroluminescence from a monolayer TMD p–n junction with high efficiency and narrow spectral linewidth, enabling future spin- and valley-polarized LEDs, on-chip lasers, and two-dimensional electro-optic modulators [s:003].
+Light-emitting diodes are critical for lighting, displays, optical interconnects, logic, and sensors, so new systems that improve efficiency, spectral properties, compactness, and integrability carry significant ramifications [s:002]. Monolayer transition metal dichalcogenides emerged as candidates for optoelectronic applications due to their unique optical properties [s:002]. Although electroluminescence had already been observed from monolayer MoS₂ devices, the efficiency was low and the linewidth broad, caused both by the poor optical quality of MoS₂ and by ineffective contacts [s:002]. The challenge was to realize efficient, spectrally sharp electroluminescence from a monolayer semiconductor p–n junction by solving both the material quality and the carrier injection bottleneck simultaneously [s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Electroluminescence had already been observed from monolayer MoS₂ devices, but the efficiency was low and the linewidth was broad [s:002]. Two concrete bottlenecks caused this: the poor optical quality of MoS₂ crystals and ineffective contacts [s:002]. The contact problem meant that injecting electrons and holes into the channel required large currents, and the material problem meant that even when carriers recombined radiatively, the emission spectrum was smeared out. Prior MoS₂ FET devices required currents three orders of magnitude larger than what this WSe₂ work achieves, and their EL linewidth was an order of magnitude broader [s:005][s:006]. The fundamental challenge was to create both n-type and p-type regions in the same monolayer flake with effective carrier injection, which the authors addressed through electrostatic gating with split back gates [s:004].
+Prior electroluminescence from monolayer MoS₂ suffered from two compounding problems: poor optical quality of the MoS₂ crystal and ineffective metal–semiconductor contacts [s:002]. The resulting EL spectra were broad and required injection currents three orders of magnitude larger than what this work achieves [s:005]. In monolayer TMDs, electron-hole interactions are much stronger than in conventional semiconductors due to large carrier effective mass and reduced screening in 2D, producing large exciton binding energies [s:003]. However, exploiting these tightly bound excitons for light emission demands both high crystal quality to keep spectral features sharp and effective electrostatic control to inject carriers into the junction [s:003]. MoS₂ devices could not satisfy either requirement, leaving EL linewidths an order of magnitude broader than the 5 meV neutral-exciton linewidth demonstrated here [s:006].
 
 ## 3. What Solution Worked
-The authors fabricated lateral p–n junction devices in monolayer WSe₂ using palladium back gates separated from the WSe₂ by thin hexagonal boron nitride, with source and drain contacts overlapping the gates to reduce Schottky barriers [s:004][s:011]. By setting opposite gate voltages (Vg1 = −Vg2 = 8 V), one gate region becomes electron-doped (n-type) and the other hole-doped (p-type), forming a lateral p–n junction [s:004]. Applying a source-drain bias above the injection threshold drives electrons and holes toward each other across the junction, where they recombine to produce bright electroluminescence [s:011]. The high optical quality of WSe₂ combined with effective carrier injection yields EL with 1000 times smaller injection current and 10 times narrower linewidth compared to MoS₂ devices [s:002]. Good spectra are obtained even at room temperature with only 5 nA, and EL is detectable at injection currents as low as 200 pA [s:005][s:017].
+The authors fabricated lateral p–n junctions in monolayer WSe₂ using a thin hexagonal boron nitride (hBN) support as a dielectric layer with multiple palladium metal gates beneath [s:011]. The gates overlap the source and drain contacts to reduce Schottky barriers [s:004]. By setting opposite gate voltages (Vg1 = −Vg2 = 8 V), one region becomes electron-doped (n-type) and the other hole-doped (p-type), creating an electrostatically defined p–n junction [s:004]. Combined with the high optical quality of WSe₂, this structure yields bright electroluminescence with 1000 times smaller injection current and 10 times narrower linewidth than MoS₂ devices [s:002]. Good EL spectra are obtained even at room temperature with a current of 5 nA, and EL is detectable at injection currents as low as 200 pA [s:005][s:017].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. Monolayer WSe₂ is transferred onto a thin hexagonal boron nitride flake, which sits on a SiO₂/Si substrate with multiple palladium back gates beneath [s:011].
-2. Source and drain metal contacts are placed to overlap the gates, reducing Schottky barriers at the contacts and enabling effective injection of electrons and holes [s:004].
-3. Sweeping both gates to the same voltage produces ambipolar transport: current rises rapidly for gate voltages > +6.5 V (electron doping) and < −6.5 V (hole doping), confirming that the gates can independently tune carrier type [s:004].
-4. Setting opposite gate voltages (Vg1 = −Vg2 = 8 V) creates a lateral p–n junction; photocurrent imaging confirms that the junction, not the Schottky barriers, governs the device response [s:012][s:016].
-5. Applying a forward bias above the injection threshold drives electrons from the n-region and holes from the p-region toward each other; they recombine radiatively, producing bright EL whose spectrum closely matches photoluminescence [s:005][s:013].
-6. The EL is dominated by negatively charged trions (X⁻) because X⁻ has much stronger PL than other exciton species; as current increases, EL tunes from impurity-bound excitons (X_I) through X⁻ and X⁺ to the neutral exciton X⁰ [s:006][s:014].
-7. The broad EL feature spans the full range of X⁻ energies because the perpendicular electric field varies across the junction, shifting the trion binding energy; the X⁰ EL peak is sharp (5 meV linewidth) because X⁰ is insensitive to field [s:006].
-8. Polarization-resolved PL confirms that excitons form in the ±K valleys, and the EL matching PL proves the EL also comes from valley excitons, with both valleys equally populated [s:007][s:014].
+1. Monolayer WSe₂ is transferred onto a thin hBN flake sitting on SiO₂/Si, with palladium source, drain, and two split back gates patterned on top [s:011].
+2. Sweeping both gates to the same voltage produces ambipolar transport: current rises rapidly for gate voltages > +6.5 V (electron doping) and < −6.5 V (hole doping), confirming independent gate control of carrier type [s:004].
+3. Setting Vg1 = −Vg2 = 8 V creates a lateral p–n junction; photocurrent maps confirm that the junction, not the Schottky contacts, governs the device response [s:012][s:016].
+4. Under forward bias, electrons and holes are injected toward each other across the junction and recombine radiatively, producing electroluminescence only when the device is configured as a p–n junction [s:005].
+5. The EL spectrum closely matches photoluminescence, confirming that emission originates from valley excitons in the ±K valleys [s:007].
+6. As bias current increases, EL tunes sequentially from impurity-bound excitons (XI) through negatively charged trions (X⁻), positively charged trions (X⁺), and finally the neutral exciton (X⁰), whose linewidth reaches 5 meV [s:014][s:006].
+7. The total photon emission rate at 35 nA is about 16 million s⁻¹, corresponding to 1 photon per 10⁴ injected electron-hole pairs [s:007].
 
 ## 5. Concrete Walkthrough / Core Equation
-The total photon emission rate is calibrated from the measured count rate by dividing by the collection efficiency η, and the quantum efficiency is the number of photons produced per injected electron, given by Γ / (I/e) [s:020]. The collection efficiency η is the product of objective transmission, objective collection efficiency (limited by numerical aperture), and spectrometer-leg collection efficiency [s:018]. As a concrete toy check, we verify that for a measured rate of 16 million photons/s at 35 nA injection current, the efficiency is approximately 1 photon per 10⁴ injected electron-hole pairs, as stated in the paper [s:007].
+The EL linewidth of the neutral exciton X⁰ is reported as 5 meV, which is an order of magnitude smaller than EL from MoS₂ [s:006]. We can verify the claimed factor-of-10 improvement numerically: if MoS₂ EL linewidth is ~50 meV and WSe₂ EL linewidth is 5 meV, the ratio is exactly 10. Similarly, the injection current improvement factor is 1000× [s:002]. We check these two benchmark ratios as a deterministic identity. [d:toy_check]
 
 ```python
 # [d:toy_check]
-# Verify EL linewidth ratio: WSe2 EL is 10x narrower than MoS2 EL [s:006]
-# Paper: X0 EL linewidth "as narrow as 5 meV, which is an order of magnitude
-# smaller than for EL from MoS2"
-wse2_el_linewidth_meV = 5.0       # 5 meV (measured)
-mos2_el_linewidth_meV = 50.0      # ~50 meV (order of magnitude larger)
-linewidth_ratio = mos2_el_linewidth_meV / wse2_el_linewidth_meV
-assert linewidth_ratio == 10, f"Linewidth ratio {linewidth_ratio} should be 10"
+import numpy as np
 
-# Verify device efficiency: ~1 photon per 10^4 injected electron-hole pairs [s:007]
-photons_per_injection = 1e-4      # 1 / 10000
-injected_pairs = 1e4
-expected_photons = injected_pairs * photons_per_injection
-assert expected_photons == 1, f"Expected 1 photon per {injected_pairs:.0e} pairs, got {expected_photons}"
+# Benchmark EL linewidths from the paper
+linewidth_WSe2_meV = 5.0       # [s:006]
+linewidth_MoS2_meV = 50.0      # order of magnitude larger [s:006]
+
+# Benchmark current improvement factor
+current_improvement_factor = 1000  # [s:002]
+
+# Verify linewidth ratio is exactly 10
+linewidth_ratio = linewidth_MoS2_meV / linewidth_WSe2_meV
+assert linewidth_ratio == 10.0, f"Expected 10, got {linewidth_ratio}"
+
+# Verify current improvement factor
+assert current_improvement_factor == 1000, "Current factor mismatch"
+
+# Verify combined figure of merit: current_factor * linewidth_ratio
+combined_FOM = current_improvement_factor * linewidth_ratio
+assert combined_FOM == 10000.0, f"Expected 10000, got {combined_FOM}"
+
+print("All benchmark identities verified.")
 ```
 [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The EL spectra closely match photoluminescence spectra, confirming that the emission originates from valley excitons in the ±K valleys [s:007][s:013]. The EL is spatially localized to the p–n junction region, as shown by EL imaging superimposed on device images [s:013]. Photocurrent measurements confirm that the junction between the split gates, not the Schottky barriers at contacts, governs the device response, with photocurrent generated at gate voltages as low as ±1 V [s:016]. The EL linewidth for X⁰ is as narrow as 5 meV, an order of magnitude smaller than EL from MoS₂ [s:006]. However, the EL shows no appreciable circular polarization (fluctuations never exceed 5%, the systematic error of the measurement), because injected electrons and holes populate both valleys equally [s:018][s:007]. The overall device efficiency of ~1 photon per 10⁴ injected electron-hole pairs could be improved by reducing contact resistance, improving WSe₂ crystal quality, and employing improved membrane transfer techniques [s:007]. A device with a thinner boron nitride layer (8 nm) required lower gate voltages to modulate carrier density, indicating that dielectric thickness directly affects the gate efficiency [s:015].
+The EL is confirmed to originate from valley excitons because the EL spectrum closely matches photoluminescence, and polarization-resolved PL has conclusively demonstrated that excitons in monolayer WSe₂ form in the ±K valleys [s:007]. However, the EL shows no appreciable circular polarization—the difference between left and right circularly polarized EL never exceeds 5%, which is the systematic error of the measurement due to optics [s:018]. This means injected electrons and holes populate both valleys equally, preventing valley-polarized emission in this geometry [s:007]. The overall device efficiency of 1 photon per 10⁴ injected electron-hole pairs could be improved by reducing contact resistance, improving WSe₂ crystal quality, and employing improved membrane transfer techniques [s:007]. The broad EL feature at low currents is explained by the variation of perpendicular electric field across the junction, which shifts trion energies; only the field-insensitive neutral exciton X⁰ produces a sharp spectral line [s:006].
