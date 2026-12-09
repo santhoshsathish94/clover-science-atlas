@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4058440",
+  "md_path": "streams/medicine/solved/2013-chimeric-antigen-receptor-modified-t-cells-for-acute-lymphoid-leukem-pmc-4058440.md",
+  "md_sha256": "949d592ced870ab7c06ada02bbf84969faeaa7de039efbb8f0799939f92e4374",
+  "source_sha256": "27351b36fb6e3a95d41b69e543f71dd90faea55841ed943a7a960612c948c4d3",
+  "canonical_title": "Chimeric Antigen Receptor\u2013Modified T Cells for Acute Lymphoid Leukemia",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:35:49.050879+00:00"
+}
