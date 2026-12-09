@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1003.0358",
+  "md_path": "streams/ai-solved-science/solved/2010-deep-big-simple-neural-nets-for-handwritten-digit-recognition-arxiv-1003.0358.md",
+  "md_sha256": "40fda114a32d9bbfe03029f713f4450e2341a1b1351ab452e379516eddd9b423",
+  "source_sha256": "583522f9db3b293d45e2096cb791efd3b63a49eabbe0bfc3210067d7f190aa70",
+  "canonical_title": "Deep, Big, Simple Neural Nets for Handwritten Digit Recognition",
+  "canonical_year": 2010,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:57:31.852941+00:00"
+}
