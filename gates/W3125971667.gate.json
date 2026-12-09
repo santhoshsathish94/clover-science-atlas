@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3125971667",
+  "md_path": "streams/economics/solved/2002-integration-versus-outsourcing-in-industry-equilibrium-w3125971667.md",
+  "md_sha256": "e5ca8bcdc164b421a8963035c0fed3256cabe444dc6c14fe540256d3717bdbba",
+  "source_sha256": "c7fd6253a8273b5c15275e2088182b5dbbb419b4cc9248ed658cccf6ad8a708c",
+  "canonical_title": "Integration versus Outsourcing in Industry Equilibrium",
+  "canonical_year": 2002,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:13:09.065905+00:00"
+}
