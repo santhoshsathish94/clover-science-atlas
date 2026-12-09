@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13391348",
+  "md_path": "streams/earth-climate/solved/2026-isotopic-evidence-for-a-cold-and-distant-origin-of-3i-atlas-pmc-13391348.md",
+  "md_sha256": "620df6213089849da299ceecac1f45a8ef16bcee938c9cb598054f54b980caa7",
+  "source_sha256": "e71f4e2611cd7687cfebe03665177775501a3147c76fc156ff832d5ac459a508",
+  "canonical_title": "Isotopic evidence for a cold and distant origin of 3I/ATLAS",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:21:25.170052+00:00"
+}
