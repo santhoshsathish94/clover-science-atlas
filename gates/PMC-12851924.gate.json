@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12851924",
+  "md_path": "streams/chemistry/solved/2026-quantum-spin-resonance-in-engineered-proteins-for-multimodal-sensing-pmc-12851924.md",
+  "md_sha256": "7846bd42f211a7e33ce8eb09629e0bbbbdde650531ed0d2ef88556fda3cf81e8",
+  "source_sha256": "f4d6592ec6318e94a5e443252208d21f38ccca608a3b03648c9ddcdb15662f56",
+  "canonical_title": "Quantum spin resonance in engineered proteins for multimodal sensing",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:34:41.328488+00:00"
+}
