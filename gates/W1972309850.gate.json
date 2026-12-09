@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1972309850",
+  "md_path": "streams/economics/solved/2005-the-origin-of-bursts-and-heavy-tails-in-human-dynamics-w1972309850.md",
+  "md_sha256": "3777ee4adc87f8cea22c8523f56f666cc11376b92d97484ab4aa06ea3688dfd2",
+  "source_sha256": "52a6f193fd58e485e077c10b436ed53cb436141d0f7cb7032f2dc95a4043efce",
+  "canonical_title": "The origin of bursts and heavy tails in human dynamics",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:44:16.816069+00:00"
+}
