@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5406137",
+  "md_path": "streams/physics/solved/2017-data-driven-discovery-of-partial-differential-equations-pmc-5406137.md",
+  "md_sha256": "4e9df62393f9b67fedc73c3a617b5b958c3a6c4f176a5a6d199ad507d86ae02a",
+  "source_sha256": "bcb350b4216d6e1180ef127ee049d5196c6d165febd4b9efd2518e7de4556d27",
+  "canonical_title": "Data-driven discovery of partial differential equations",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:49:27.031734+00:00"
+}
