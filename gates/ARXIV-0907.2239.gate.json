@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0907.2239",
+  "md_path": "streams/physics/solved/2010-generic-new-platform-for-topological-quantum-computation-using-semic-arxiv-0907.2239.md",
+  "md_sha256": "ef194120b7d895d963b673d9d724fbeec8ea890749e48afd050dfa24f152c3c8",
+  "source_sha256": "bf5f195c08915315058077be7770d6ed71cf8ba32a79de5bd4ddeec14526c191",
+  "canonical_title": "Generic New Platform for Topological Quantum Computation Using Semiconductor Heterostructures",
+  "canonical_year": 2010,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:20:39.836730+00:00"
+}
