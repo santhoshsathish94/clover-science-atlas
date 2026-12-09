@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8822996",
+  "md_path": "streams/medicine/solved/2021-new-creatinine-and-cystatin-c-based-equations-to-estimate-gfr-withou-pmc-8822996.md",
+  "md_sha256": "e49b8dbe8ad0ef4f42bbd5e9f8d0bdf83cc3f05bfae9393112cf5a781a3439a2",
+  "source_sha256": "4cd4d802a07839885f9ec21186bca92995fd7227fe713453c778c263a5b57c70",
+  "canonical_title": "New Creatinine- and Cystatin C\u2013Based Equations to Estimate GFR without Race",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:53:36.182863+00:00"
+}
