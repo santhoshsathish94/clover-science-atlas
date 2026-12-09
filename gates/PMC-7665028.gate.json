@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7665028",
+  "md_path": "streams/mathematics/solved/2020-collider-bias-undermines-our-understanding-of-covid-19-disease-risk-pmc-7665028.md",
+  "md_sha256": "a289c3f8bf2621364828458343bce501db6c9738a763a5b666e07f1a1ca66e1b",
+  "source_sha256": "33195af87acb609322ff022316116980ce0dfe7af3a81b7179d2cd19222eb24a",
+  "canonical_title": "Collider bias undermines our understanding of COVID-19 disease risk and severity",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:32:06.077033+00:00"
+}
