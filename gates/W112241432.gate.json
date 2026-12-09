@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W112241432",
+  "md_path": "streams/earth-climate/solved/2008-usetox-the-unep-setac-toxicity-model-recommended-characterisation-fa-w112241432.md",
+  "md_sha256": "e8b0b16af65b96c2148d48e5838a8ed3f2942ebd064d36baee142e8458217be1",
+  "source_sha256": "603b470b9f982fcd2df8638649b5fdf7e7d36f599dbe353497999355d49297ed",
+  "canonical_title": "USEtox\u2014the UNEP-SETAC toxicity model: recommended characterisation factors for human toxicity and freshwater ecotoxicity in life cycle impact assessment",
+  "canonical_year": 2008,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:19:10.802198+00:00"
+}
