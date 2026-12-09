@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11357988",
+  "md_path": "streams/earth-climate/solved/2024-neural-general-circulation-models-for-weather-and-climate-pmc-11357988.md",
+  "md_sha256": "4619477d112c39f6be21c88eb3e0f8e3d783950eb9f002069c3e6c627a06620b",
+  "source_sha256": "e06e1f65eaf5e7c29024d2721a312f677c445e76a2a69203d0789ba22911cd26",
+  "canonical_title": "Neural general circulation models for weather and climate",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:53:18.632592+00:00"
+}
