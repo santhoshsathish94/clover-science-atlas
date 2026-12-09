@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:42 UTC] `W3201870057` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:42 UTC] `ARXIV-1905.00152` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an overview/tutorial article, not a novel solved problem. Span s:002 explicitly states "we provide an overview of the IRS techn
 - [2026-12-09 02:43 UTC] `ARXIV-1810.03961` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 02:44 UTC] `ARXIV-2103.15154` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 02:51 UTC] `PMC-3586565` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:52 UTC] `ARXIV-1810.06934` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 02:52 UTC] `ARXIV-1207.3231` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/survey of recent progress in distributed multi-agent coordination (s:002 "This article reviews some main re
+- [2026-12-09 02:53 UTC] `W2146890818` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 10, in <module>\nAssertionError: Reciprocal sum real part: 1.9999999999999998'] — avoid ungrounded glosses/untagged lines!

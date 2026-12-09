@@ -13,9 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:38 UTC] `ARXIV-1710.08864` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=evolutionary_or_program_search)
-- [2026-12-09 02:40 UTC] `PMC-11153137` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 02:43 UTC] `PMC-6550175` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:46 UTC] `ARXIV-1702.00832` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:46 UTC] `ARXIV-2103.00710` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("In this survey, we explore the domain of Personalized FL"). Spans s:001–s:008 provide author affiliations
 - [2026-12-09 02:46 UTC] `ARXIV-1712.07107` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey/review: s:002 states "we review recent findings on adversarial examples… summarize the methods… propose a t
@@ -27,3 +24,6 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-09 02:51 UTC] `ARXIV-2006.08218` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("In this survey, we take a look into new self-supervised learning methods…", "We comprehensively review th
 - [2026-12-09 02:51 UTC] `W2328078142` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a position/perspective article proposing a research agenda. It does not present a solved problem, a concrete mechanism, a new m
 - [2026-12-09 02:51 UTC] `ARXIV-1111.6285` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 16, in <module>\nAssertionError: var_c=6.25, expected=12.5'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 02:53 UTC] `ARXIV-1708.05866` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("A Brief Survey of Deep Reinforcement Learning").
+It reviews and synthesises existing DRL methods (DQN, TR
+- [2026-12-09 02:53 UTC] `W2936503027` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("The purpose of this study is to examine existing deep learning techniques for addressing class imbalanced

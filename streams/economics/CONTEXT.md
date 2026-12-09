@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:29 UTC] `PMC-5911784` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a large-scale cost-of-illness estimate that updates prior burden figures using a prevalence-based accounting model. It compile
-- [2026-12-09 02:29 UTC] `W3121990263` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): Jorgenson (2001) is a survey/perspective piece synthesizing existing data on IT's contribution to U.S. economic growth in the 1990s. It does
 - [2026-12-09 02:29 UTC] `ARXIV-2303.10130` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:29 UTC] `PMC-7160643` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive empirical study mapping stock market volatility, systemic risk patterns, and policy responses during the early ph
 - [2026-12-09 02:31 UTC] `W2694190980` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +17,5 @@
 - [2026-12-09 02:48 UTC] `PMC-7241379` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is explicitly a speculative commentary and perspective piece. Span s:002 states "we offer some initial examination" and "we argue
 - [2026-12-09 02:50 UTC] `W1998800754` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:52 UTC] `W2185580901` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
+- [2026-12-09 02:53 UTC] `W2937421004` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a critical review that examines existing empirical evidence and model-based projections regarding green growth theory. It does
+- [2026-12-09 02:53 UTC] `PMC-5450829` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey/assessment of a "rapidly growing body of economic research on financial literacy" (s:002). It reviews theor
