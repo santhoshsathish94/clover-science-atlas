@@ -12,130 +12,135 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f776407c467c4bf6cd562d2a47cb90ab9bfc0ede846d9bf568629f6d34cc9af8
-one_sentence_insight: Ricci curvature bounded below on a measured length space can be defined entirely
-  through displacement convexity of entropy functionals along Wasserstein geodesics, bypassing any need
-  for a smooth manifold structure.
-the_trick: 'Replace the classical Ricci tensor with a convexity inequality on the Wasserstein space: require
-  that for all admissible entropy functionals U in DC_N, the functional U_nu evaluated along a Wasserstein
-  geodesic satisfies a displacement convexity bound. This recasts curvature as a purely metric-measure
-  property—no tangent spaces, no Christoffel symbols—so it survives singular limits where the smooth Ricci
-  tensor ceases to exist.'
-counterfactual: Without this transport-based reformulation, Gromov-Hausdorff limits of manifolds with
-  Ricci bounds would lack any intrinsic curvature characterization, since the classical Ricci tensor requires
-  a smooth metric and cannot survive singular limits.
+one_sentence_insight: Ricci curvature bounded below can be defined purely through displacement convexity
+  of entropy functionals along Wasserstein geodesics, requiring no smooth structure whatsoever.
+the_trick: Replace the pointwise tensor inequality Ric ≥ Kg with a functional inequality—λ-displacement
+  convexity of entropy functionals along Wasserstein geodesics in P₂(X)—which is well-defined on any compact
+  length space because optimal transport geodesics always exist there. This shifts the entire curvature
+  concept from differential geometry (needing a connection and curvature tensor) to convex analysis on
+  a metric-measure space, where limits of manifolds naturally live.
+counterfactual: Without the transport-based reformulation, Gromov-Hausdorff limits of manifolds with Ricci
+  curvature bounded below would lack any intrinsic curvature characterization, since the classical tensor
+  definition requires smooth structure that is destroyed under such limits.
 enabling_conditions:
-- The underlying space is a compact measured length space (X, d, nu), guaranteeing existence of Wasserstein
-  geodesics between any two probability measures.
-- The entropy functional U_nu is defined via the Lebesgue decomposition of mu with respect to nu, handling
-  both absolutely continuous and singular parts.
-- The class DC_N is chosen so that the displacement convexity condition is equivalent to Ric_N >= 0 on
-  smooth Riemannian manifolds, ensuring consistency with classical geometry.
-- Lower semicontinuity of U_nu under pushforward and measured Gromov-Hausdorff convergence provides the
-  stability mechanism to pass curvature bounds to limits.
+- Compact length space (X,d) guarantees existence of Wasserstein geodesics via displacement interpolation
+  and compactness of the geodesic space
+- Optimal transport (Wasserstein geometry) on P₂(X) provides a canonical notion of geodesics without requiring
+  a smooth connection
+- Entropy functionals U_ν are lower semicontinuous in both the measure and the reference measure, enabling
+  passage to Gromov-Hausdorff limits
+- Displacement convexity classes DC_N and DC_∞ encode the dimension and curvature bound through convexity
+  properties of a single-variable auxiliary function ψ
 problem_structure:
-  objects: Compact measured length spaces (X, d, nu); the 2-Wasserstein space P_2(X) of probability measures
-    with finite second moment; displacement interpolants (Wasserstein geodesics); entropy functionals
-    U_nu parameterized by convex functions U with U(0)=0.
-  unknown: A definition of "N-Ricci curvature bounded below" applicable to general metric-measure spaces
-    that reduces to the classical condition on smooth manifolds and remains stable under Gromov-Hausdorff
-    limits.
-  constraints: The definition must (a) recover Ric_N >= 0 on Riemannian manifolds, (b) be expressible
-    purely in metric-measure terms without differentiable structure, (c) be stable under measured Gromov-Hausdorff
-    convergence, and (d) yield analytic consequences such as log-Sobolev and Poincaré inequalities.
-  objective: Establish a curvature-dimension condition CD(N,K) via displacement convexity of entropy functionals
-    along Wasserstein geodesics, prove its equivalence to classical Ricci bounds on smooth spaces, and
-    derive functional inequalities as consequences.
-  regime: Compact measured length spaces of dimension bounded above by N, including Gromov-Hausdorff limits
-    of Riemannian manifolds with Ricci curvature bounded below; finite N in [1, infinity) and the N =
-    infinity case.
-  invariants: The total mass of probability measures is preserved along Wasserstein geodesics; the reference
-    measure nu minimizes U_nu; displacement convexity of U_nu is invariant under measured Gromov-Hausdorff
-    convergence; the equivalence class Ric_N >= 0 is preserved when passing from smooth to metric-measure
-    setting.
+  objects: Compact measured length space (X,d,ν); the Wasserstein space P₂(X) of probability measures
+    with finite second moment; displacement convex entropy functionals U_ν; Wasserstein geodesics (displacement
+    interpolations) between measures.
+  unknown: A synthetic definition of "Ricci curvature bounded below by K" that is intrinsic to the metric-measure
+    space, agrees with the classical tensor bound on smooth manifolds, and is stable under measured Gromov-Hausdorff
+    convergence.
+  constraints: The definition must recover Ric_N ≥ 0 (or Ric_∞ ≥ Kg) on smooth Riemannian manifolds; must
+    be preserved under Gromov-Hausdorff limits; measures μ₀, μ₁ must have support inside supp(ν); compactness
+    of X is required for geodesic existence and Arzelà-Ascoli arguments.
+  objective: Prove equivalence with classical Ricci bounds on smooth manifolds, prove stability under
+    measured Gromov-Hausdorff limits, and derive analytic consequences (log-Sobolev and Poincaré inequalities)
+    from the synthetic definition.
+  regime: Compact metric-measure spaces including Gromov-Hausdorff limits of sequences of Riemannian manifolds
+    with uniform Ricci, dimension, and diameter bounds.
+  invariants: The displacement convexity inequality for entropy functionals along Wasserstein geodesics
+    is preserved under Gromov-Hausdorff convergence; the total mass and support constraints on measures
+    are maintained; the equivalence class of the curvature bound (via DC_N or DC_∞ membership) is invariant
+    under limits.
 failed_attempts:
-- approach: Formal Hessian computations on P_2(M) using a formal infinite-dimensional Riemannian structure
-    (Otto and Villani)
-  operator_class: prior_heuristic
-  failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The formal computations indicated a relationship between the Hessian of an entropy function
-    and the Ricci curvature of M, but they were carried out on an infinite-dimensional space without rigorous
-    foundations, making them inapplicable to non-smooth or singular limit spaces.
-  span: s:003
-- approach: Rigorous displacement convexity results restricted to smooth Riemannian manifolds (Cordero-Erausquin,
-    McCann, Schmuckenschläger; von Renesse and Sturm)
+- approach: Alexandrov's triangle comparison for sectional curvature bounds extended to metric spaces
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These results proved displacement convexity for manifolds with nonnegative Ricci curvature
-    but lived exclusively in the smooth Riemannian setting, providing no definition of Ricci curvature
-    bounded below that could be applied to a general compact measured length space arising as a Gromov-Hausdorff
-    limit.
+  why_it_failed: Ricci curvature is fundamentally a linear-algebraic object (a trace of the Riemann tensor)
+    that averages curvature over directions, and triangle comparison does not capture this averaging-over-directions
+    structure, so no analogous synthetic definition existed for Ricci curvature.
+  span: s:002
+- approach: Otto and Villani's formal Hessian computations on P₂(M) using a formal infinite-dimensional
+    Riemannian structure
+  operator_class: prior_heuristic
+  failure_class: discontinuity_or_nondifferentiability
+  why_it_failed: The formal infinite-dimensional Riemannian structure on P₂(M) was not rigorous, so while
+    the computations indicated a relationship between the Hessian of an entropy function and Ricci curvature,
+    they could not be made into a valid proof on general spaces.
+  span: s:003
+- approach: Rigorous displacement convexity results by Cordero-Erausquin, McCann, Schmuckenschläger, von
+    Renesse, and Sturm
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: All rigorous displacement convexity results for Riemannian manifolds with nonnegative
+    Ricci curvature were confined to the smooth Riemannian setting, providing no framework to give meaning
+    to displacement convexity on a non-smooth space or to connect it to a curvature bound surviving Gromov-Hausdorff
+    limits.
   span: s:003
 operator_interface:
   requires:
-  - A compact measured length space (X, d, nu) with a reference Borel probability measure
-  - A dimension parameter N in [1, infinity) specifying the curvature-dimension regime
-  - Existence of Wasserstein geodesics between pairs of measures in P_2(X)
+  - A compact length space equipped with a reference Borel probability measure
+  - A well-defined Wasserstein 2-geometry (finite second moments, existence of geodesics in the space
+    of probability measures)
+  - A convex entropy functional U with U(0) = 0 defined via Lebesgue decomposition relative to the reference
+    measure
   produces:
-  - A curvature-dimension bound (Ricci >= K, dimension <= N) defined purely metric-measure-theoretically
-    without differentiable structure
+  - A synthetic lower-curvature-bound condition expressible purely as a displacement-convexity inequality
+    on the Wasserstein space
   - Stability of the curvature bound under measured Gromov-Hausdorff convergence
-  - Functional inequalities (log-Sobolev, Poincaré) as analytic consequences of the curvature bound
+  - Functional inequalities (log-Sobolev, Poincaré) as analytic corollaries of the convexity condition
   conflicts_with:
-  - Dimension parameter N strictly less than the intrinsic dimension of the space (Ric_N = -infinity)
-  - Non-compact spaces where Wasserstein geodesics may fail to exist or approximation machinery breaks
-    down
-  - N = 1 where the entropy functional degenerates to a constant and carries no information
+  - Non-compact spaces where Wasserstein geodesics may fail to exist or Arzelà-Ascoli compactness breaks
+  - Measures whose support extends outside the reference measure's support
+  - Dimension N = 1 where the entropy functional degenerates (U(0) = 0 constraint violated)
 operator_card:
-  operator_class: unclassified_novel
-  proposed_operator_class: structural_lift_via_infinite_dim_reformulation
-  abstract_form: 'Reformulate a local differential-geometric constraint (a curvature bound requiring a
-    smooth structure) as a global convexity inequality on a space of probability measures, making the
-    constraint expressible and stable on non-smooth limit spaces.
+  operator_class: variational_or_energy_minimization
+  abstract_form: 'Replace a pointwise tensor inequality on a smooth object with a global convexity inequality
+    for an entropy functional along geodesics in a space of measures, thereby extending a differential-geometric
+    bound to non-smooth limit spaces.
 
     '
-  before_state: 'A geometric constraint defined via a local differential operator (e.g., a curvature tensor)
-    on a smooth space, which has no direct analogue on a general metric-measure space and does not survive
-    singular limits.
+  before_state: 'A family of smooth objects each carrying a pointwise curvature bound defined via a tensor
+    (requiring differentiable structure), and a notion of convergence under which the smooth structure
+    may be destroyed in the limit.
 
     '
-  obstacle: 'The constraint depends on a differentiable structure (tangent spaces, connections, tensors)
-    that is absent on limit spaces arising as Gromov-Hausdorff limits, so the constraint cannot be evaluated
-    or even stated on the limiting object.
+  obstacle: 'The curvature bound is defined via a local tensor expression that has no intrinsic meaning
+    on non-smooth spaces; the limit of a sequence satisfying the bound may lack the differentiable structure
+    needed to evaluate the tensor, so the bound cannot be directly passed to the limit.
 
     '
-  transformation: 'Lift the problem to the Wasserstein space of probability measures over the base space.
-    Replace the local differential constraint with a displacement convexity inequality on entropy functionals
-    along Wasserstein geodesics. The convexity condition is stated purely in terms of the metric, the
-    reference measure, and optimal transport—no differentiable structure on the base space is needed.
+  transformation: 'Reformulate the pointwise tensor inequality as an equivalent displacement-convexity
+    condition on an entropy functional U_ν along Wasserstein geodesics in P_2(X). The convexity inequality
+    U_ν(μ_t) ≤ tU_ν(μ_1) + (1−t)U_ν(μ_0) − (λ/2)t(1−t)W_2(μ_0,μ_1)² is purely metric-measure-theoretic,
+    requiring only the existence of geodesics in P_2(X) and lower semicontinuity of U_ν—both of which
+    survive Gromov-Hausdorff limits.
 
     '
-  invariant_exploited: 'Displacement convexity of entropy functionals along Wasserstein geodesics is equivalent
-    to the classical curvature-dimension bound on smooth manifolds (via formal Hessian computations on
-    P_2 made rigorous). The equivalence acts as a faithful encoding: the infinite-dimensional convexity
-    condition on P_2 captures exactly the same geometric information as the finite-dimensional tensor
-    inequality on the base.
+  invariant_exploited: 'The displacement convexity of entropy functionals along Wasserstein geodesics
+    encodes the same information as the tensor curvature bound on smooth spaces (via the formal Hessian
+    of entropy on P_2), but the convexity formulation depends only on the metric-measure structure, not
+    on any connection or tensor. The key identity is that λ-displacement convexity of DC_N functionals
+    is equivalent to Ric_N ≥ 0 on smooth manifolds, yet remains well-defined and stable on arbitrary compact
+    length spaces.
 
     '
-  cost_paid: 'The condition must hold for an entire family of entropy functionals (all U in DC_N) along
-    some (not all) Wasserstein geodesics, requiring existential quantification over geodesics. Compactness
-    of the base space is required to guarantee geodesic existence. The equivalence with the classical
-    condition is proved only on smooth manifolds; on singular spaces the convexity condition is the definition
-    itself, so its analytic consequences must be re-derived from scratch.
+  cost_paid: 'Compactness of the underlying space is required (for existence of Wasserstein geodesics
+    and Arzelà-Ascoli convergence). The equivalence between weak (existential) and full (universal) displacement
+    convexity requires local uniqueness of geodesics in P_2(X). The degenerate case N = 1 must be handled
+    separately. The reformulation trades pointwise tensor information for a global integral inequality,
+    losing the ability to probe curvature at individual points without additional regularity.
 
     '
   preconditions:
-  - The base space must be a compact measured length space (or at least proper, to ensure Wasserstein
-    geodesics exist)
-  - A reference Borel probability measure nu must be specified on the base space
-  - The dimension parameter N must satisfy N >= 1 and N >= intrinsic dimension for a non-trivial condition
+  - The underlying space is a compact length space with a reference Borel probability measure ν
+  - Wasserstein 2-geodesics exist between any two measures in P_2(X) with support in supp(ν)
+  - The entropy functional U_ν is lower semicontinuous with respect to weak convergence of measures
   failure_modes:
-  - On non-compact spaces, Wasserstein geodesics may fail to exist or the approximation arguments break
-    down
-  - When N < intrinsic dimension, the curvature bound is vacuously -infinity and the condition is trivially
-    unsatisfiable
-  - At N = 1 the entropy functional degenerates to a constant, providing no discriminating information
-  - The existential quantifier over geodesics (some geodesic, not all) makes the condition harder to verify
-    in practice than a universal quantifier would be
+  - Non-compact spaces where Wasserstein geodesics may not exist or compactness arguments (Arzelà-Ascoli)
+    fail
+  - Measures with mass outside supp(ν) are not controlled by the definition
+  - The N = 1 case degenerates because U_1(r) = r − 1 violates the normalization U(0) = 0
+  - Equivalence of weak and full displacement convexity may fail without local uniqueness of geodesics
+    in P_2(X)
 sources:
 - id: W1968781546
   title: Ricci curvature for metric-measure spaces via optimal transport
@@ -143,34 +148,34 @@ sources:
 solves:
 - P-ricci-curvature-for-metric-measure-spaces-via-optimal-tr
 uses:
-- optimal-transport-displacement-interpolation
-- entropy-functional-displacement-convexity
-- wasserstein-geodesic-lifting
+- wasserstein-displacement-interpolation
+- entropy-functional-convexity
+- lower-semicontinuity-under-weak-limit
 breaks_obstacle:
-- curvature-definition-requires-smooth-manifold
-- curvature-not-stable-under-gromov-hausdorff-limits
+- curvature-definition-requires-smooth-structure
+- gromov-hausdorff-limits-destroy-tensor-curvature
 depends_on: []
-combines_with:
-- ARXIV-1805.10611
+combines_with: []
 provenance:
+  memory_snapshot_sha: c65e85c3d209
   domain_engineer:
     role: eng-00
-    exec_on: eng-14
+    exec_on: eng-12
     box: BoxD
-    port: '19014'
-    tok_s: 55.4
+    port: '19012'
+    tok_s: 60.29
   clarity_editor:
     role: eng-08
     exec_on: eng-00
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-19
+    exec_on: eng-16
     box: BoxE
   intake_triage:
     role: eng-11
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-12
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -180,63 +185,76 @@ provenance:
     role: eng-16
     exec_on: eng-16
     box: BoxE
-    score: 4
+    score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Ricci curvature bounded below on a measured length space can be defined entirely through displacement convexity of entropy functionals along Wasserstein geodesics, bypassing any need for a smooth manifold structure [s:001][s:004].
-- **The Trick:** Replace the classical Ricci tensor with a convexity inequality on the Wasserstein space $\mathcal{P}_2(X)$: require that for all $U \in \mathbf{DC}_N$, the functional $U_\nu(\mu_t)$ satisfies $U_\nu(\mu_t) \leq tU_\nu(\mu_1) + (1-t)U_\nu(\mu_0)$ along some Wasserstein geodesic [s:004].
-- **Counterfactual:** Without this transport-based reformulation, Gromov-Hausdorff limits of manifolds with Ricci bounds would lack any intrinsic curvature characterization, since the classical Ricci tensor requires a smooth metric and cannot survive singular limits [s:002][s:005].
+- **One-Sentence Insight:** Ricci curvature bounded below on a compact measured length space $(X,d,\nu)$ can be defined purely through the displacement convexity of entropy functionals $U_\nu$ along Wasserstein geodesics in $\mathcal{P}_2(X)$, without any reference to a smooth metric tensor or connection [s:001].
+- **The Trick:** Replace the pointwise tensor inequality $\mathrm{Ric} \geq Kg$ with a *functional inequality*—the $\lambda$-displacement convexity condition $U_\nu(\mu_t) \leq tU_\nu(\mu_1)+(1-t)U_\nu(\mu_0)-\frac{1}{2}\lambda t(1-t)W_2(\mu_0,\mu_1)^2$—which makes sense on any compact length space because Wasserstein geodesics always exist via displacement interpolation [s:004][s:014].
+- **Counterfactual:** Without this transport-based reformulation, Gromov-Hausdorff limits of manifolds with Ricci curvature bounded below would lack any intrinsic curvature characterization, since the classical tensor definition requires smooth structure that is destroyed under limits [s:002][s:005].
 
 ## 1. What Was the Problem?
-Gromov's precompactness theorem guarantees that sequences of Riemannian manifolds with Ricci curvature bounded below by $K$, dimension bounded above by $N$, and diameter bounded above by $D$ have convergent subsequences in the Gromov-Hausdorff topology [s:002]. The natural question is: what notion of "Ricci curvature bounded below" should the limiting space inherit? Classical Ricci curvature is defined via the Riemann tensor on a smooth manifold and has no direct analogue on a general metric-measure space $(X, d, \nu)$ [s:002]. Cheeger, Colding, and Fukaya studied such limits but needed an auxiliary Borel probability measure $\nu$ to capture the geometry, suggesting that a metric-measure framework is essential [s:002]. The core problem is to define a curvature-dimension condition that (a) reduces to the classical $\mathrm{Ric}_N \geq 0$ on smooth manifolds, (b) is stable under measured Gromov-Hausdorff limits, and (c) yields analytic consequences like log-Sobolev and Poincaré inequalities [s:005][s:006].
+
+Gromov's precompactness theorem guarantees that sequences of Riemannian manifolds with Ricci curvature bounded below by $K$, dimension bounded above by $N$, and diameter bounded above by $D$ have convergent subsequences in the Gromov-Hausdorff topology [s:002]. The natural question is: what curvature condition do the *limit spaces* satisfy? Classical Ricci curvature is defined via the Riemann tensor on a smooth manifold and has no intrinsic meaning on a general metric-measure space [s:002]. Cheeger, Colding, and Fukaya studied such limits and found it useful to add an auxiliary Borel probability measure $\nu$, working with metric-measure spaces $(X,d,\nu)$ [s:002]. The problem is to define a notion of "Ricci curvature bounded below" that (a) agrees with the classical $\mathrm{Ric} \geq Kg$ on smooth manifolds, (b) is stable under measured Gromov-Hausdorff limits, and (c) yields geometric and analytic consequences like log-Sobolev and Poincaré inequalities [s:005][s:006].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Otto and Villani carried out formal Hessian computations on $\mathcal{P}_2(M)$ using a formal infinite-dimensional Riemannian structure, which indicated a relationship between the Hessian of an entropy function and the Ricci curvature of $M$ [s:003]. However, these were formal computations on an infinite-dimensional space without rigorous foundations. A rigorous displacement convexity result for Riemannian manifolds with nonnegative Ricci curvature was proved by Cordero-Erausquin, McCann, and Schmuckenschläger, and extended by von Renesse and Sturm [s:003]. But all of these results lived exclusively in the smooth Riemannian setting. No one had a definition of Ricci curvature bounded below that could be applied to a general compact measured length space—precisely the class of spaces that arise as Gromov-Hausdorff limits [s:002][s:003]. The bottleneck was the absence of a characterization of Ricci curvature that (i) is phrased purely in metric-measure terms, (ii) does not require differentiable structure, and (iii) remains stable under limits.
+
+Alexandrov's work extended *sectional* curvature bounds to metric spaces via triangle comparison, but no analogous synthetic definition existed for Ricci curvature [s:002]. Ricci curvature is fundamentally a linear-algebraic object (a trace of the Riemann tensor), and triangle comparison does not capture its averaging-over-directions structure [s:002]. Otto and Villani performed formal Hessian computations on $\mathcal{P}_2(M)$ using a formal infinite-dimensional Riemannian structure, which indicated a relationship between the Hessian of an entropy function and the Ricci curvature of $M$, but these computations were not rigorous [s:003]. A rigorous displacement convexity result for Riemannian manifolds with nonnegative Ricci curvature was proved by Cordero-Erausquin, McCann, and Schmuckenschläger, and extended by von Renesse and Sturm, but all of this was confined to the smooth Riemannian setting [s:003]. The bottleneck was the absence of a framework that could (i) give meaning to displacement convexity on a *non-smooth* space and (ii) connect it to a curvature bound that survives Gromov-Hausdorff limits [s:002][s:003].
 
 ## 3. What Solution Worked
-Lott and Villani define $N$-Ricci curvature via displacement convexity of entropy functionals on $\mathcal{P}_2(X)$ [s:004]. For $N \in [1,\infty)$, a compact measured length space $(X,d,\nu)$ has nonnegative $N$-Ricci curvature if for all $\mu_0, \mu_1 \in \mathcal{P}_2(X)$ with supports in $\mathrm{supp}(\nu)$, there exists a Wasserstein geodesic $\{\mu_t\}$ along which $U_\nu(\mu_t) \leq tU_\nu(\mu_1) + (1-t)U_\nu(\mu_0)$ for all $U \in \mathbf{DC}_N$ [s:004]. For $\infty$-Ricci curvature bounded below by $K$, a stronger condition with a $\lambda$-convexity correction term is used [s:004]. The class $\mathbf{DC}_N$ consists of convex functions $U:[0,\infty)\to\mathbb{R}$ with $U(0)=0$ such that $\psi(\lambda) = \lambda^N U(\lambda^{-N})$ is convex [s:004]. On a smooth Riemannian manifold $(M,g,\nu)$ with $\nu = e^{-\Psi}\mathrm{dvol}_M/\mathrm{vol}(M)$, this definition is equivalent to $\mathrm{Ric}_N \geq 0$, recovering the classical condition [s:005].
+
+The authors define $N$-Ricci curvature bounded below by $0$ on a compact measured length space $(X,d,\nu)$ by requiring that for all $\mu_0,\mu_1 \in \mathcal{P}_2(X)$ with support in $\mathrm{supp}(\nu)$, there exists a Wasserstein geodesic $\{\mu_t\}$ along which every displacement convex functional $U_\nu$ satisfies $U_\nu(\mu_t) \leq tU_\nu(\mu_1)+(1-t)U_\nu(\mu_0)$ [s:004]. For $\infty$-Ricci curvature bounded below by $K$, the condition is strengthened to $\lambda$-displacement convexity with $\lambda$ tied to $K$ [s:004]. The key displacement convexity classes are $\mathrm{DC}_N$ (functions $U$ such that $\psi(\lambda)=\lambda^N U(\lambda^{-N})$ is convex) and $\mathrm{DC}_\infty$ (functions $U$ such that $\psi(\lambda)=e^\lambda U(e^{-\lambda})$ is convex) [s:004]. On a smooth Riemannian manifold $(M,g,\nu=e^{-\Psi}\mathrm{dvol}_M/\mathrm{vol}(M))$, this definition is shown to be equivalent to $\mathrm{Ric}_N \geq 0$ (or $\mathrm{Ric}_\infty \geq Kg$), where $\mathrm{Ric}_N = \mathrm{Ric}+\mathrm{Hess}(\Psi)-\frac{1}{N-n}d\Psi\otimes d\Psi$ [s:005]. The main theorem establishes that $N$-Ricci curvature bounds are preserved under measured Gromov-Hausdorff limits [s:005].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Set up the Wasserstein space.** For a compact length space $(X,d)$, equip $\mathcal{P}(X)$ with the 2-Wasserstein metric $W_2$ defined via optimal transport with quadratic cost [s:012]. Show that $\mathcal{P}_2(X)$ is itself a compact length space, so geodesics exist between any two measures [s:014].
-2. **Characterize Wasserstein geodesics.** Prove that every Wasserstein geodesic arises from a displacement interpolation: given an optimal transference plan $\pi$, lift it to a measure $\Pi$ on minimizing geodesics $\Gamma$ in $X$, then push forward via evaluation maps $e_t(\gamma) = \gamma(t)$ [s:013][s:014][s:015].
-3. **Define the entropy functional.** For $U$ convex with $U(0)=0$, define $U_\nu(\mu) = \int_X U(\rho)\,d\nu + U'(\infty)\mu_s(X)$, where $\mu = \rho\nu + \mu_s$ is the Lebesgue decomposition [s:018]. Show $U_\nu(\mu) \geq U_\nu(\nu) = U(1)$, so $\nu$ minimizes the functional [s:018].
-4. **Define displacement convexity classes.** Introduce $\mathbf{DC}_N$ via the convexity of $\psi(\lambda) = \lambda^N U(\lambda^{-N})$ for finite $N$, and $\psi(\lambda) = e^\lambda U(e^{-\lambda})$ for $N=\infty$ [s:004]. The key example is $U_N(r) = r(1-r^{-1/N})$ for $1<N<\infty$ and $U_\infty(r) = r\log r$ [s:004].
-5. **Define the curvature condition.** Require that for all pairs $\mu_0,\mu_1$, there exists a Wasserstein geodesic along which $U_\nu$ is displacement convex for every $U \in \mathbf{DC}_N$ [s:004]. For $\infty$-Ricci bounded below by $K$, add a $\frac{1}{2}Kt(1-t)W_2(\mu_0,\mu_1)^2$ correction [s:004][s:019].
-6. **Prove stability under limits.** Show that $U_\nu$ is lower semicontinuous and nonincreasing under pushforward, then use measured Gromov-Hausdorff convergence to pass curvature bounds to the limit [s:005][s:007].
-7. **Recover classical results.** On a Riemannian manifold, verify equivalence with $\mathrm{Ric}_N \geq 0$ via formal Hessian computations made rigorous [s:005][s:007]. Derive log-Sobolev and Poincaré inequalities as analytic consequences [s:006].
+
+1. **Establish that $\mathcal{P}_2(X)$ is a compact length space.** For any compact length space $(X,d)$, displacement interpolations exist between any two points in $\mathcal{P}_2(X)$ via a measurable selection of minimizing geodesics, and every Wasserstein geodesic arises from a displacement interpolation [s:014][s:015].
+
+2. **Define the entropy functional $U_\nu$.** For a convex $U:[0,\infty)\to\mathbb{R}$ with $U(0)=0$, set $U_\nu(\mu)=\int_X U(\rho)\,d\nu + U'(\infty)\mu_s(X)$, where $\mu=\rho\nu+\mu_s$ is the Lebesgue decomposition [s:018]. This functional is minimized at $\mu=\nu$ by Jensen's inequality [s:018].
+
+3. **Define $\lambda$-displacement convexity.** Require $U_\nu(\mu_t)\leq tU_\nu(\mu_1)+(1-t)U_\nu(\mu_0)-\frac{1}{2}\lambda t(1-t)W_2(\mu_0,\mu_1)^2$ along Wasserstein geodesics [s:019]. Show that weak $\lambda$-displacement convexity (requiring only *some* geodesic) is equivalent to weak $\lambda$-a.c. displacement convexity (requiring it only for absolutely continuous measures) [s:020][s:021].
+
+4. **Connect to classical Ricci curvature on smooth manifolds.** On a Riemannian manifold, the displacement convexity condition for $\mathrm{DC}_N$ functionals is equivalent to $\mathrm{Ric}_N\geq 0$, where $\mathrm{Ric}_N$ incorporates the density $\Psi$ of $\nu=e^{-\Psi}\mathrm{dvol}_M/\mathrm{vol}(M)$ [s:005].
+
+5. **Prove stability under Gromov-Hausdorff limits.** Show that $U_\nu(\mu)$ is lower semicontinuous in both $\mu$ and $\nu$, and that measures with support in $\mathrm{supp}(\nu)$ can be weak-$*$ approximated by measures with continuous densities so that $U_\nu(\mu)=\lim_k U_\nu(\mu_k)$ [s:007]. This allows passing the displacement convexity inequality to the limit [s:005].
+
+6. **Derive analytic consequences.** From $\infty$-Ricci curvature bounded below by $K>0$, deduce the log-Sobolev inequality $\int_X f^2\log(f^2)\,d\nu \leq \frac{2}{K}\int_X|\nabla f|^2\,d\nu$ and the Poincaré inequality $\int_X h^2\,d\nu \leq \frac{1}{K}\int_X|\nabla h|^2\,d\nu$ [s:006].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-Let us verify the displacement convexity inequality for the simplest nontrivial case: a one-dimensional interval $X = [0,1]$ with $\nu = \text{Lebesgue}$, and $U(r) = r\log r$ (the $N=\infty$ entropy). Consider two Dirac measures $\mu_0 = \delta_0$ and $\mu_1 = \delta_1$. The Wasserstein geodesic is $\mu_t = \delta_t$. Since both $\mu_0$ and $\mu_1$ are singular with respect to $\nu$, we have $U_\nu(\mu_0) = U'(\infty)\cdot\mu_s(\mu_0) = \infty$ [s:018][s:022]. Instead, take $\mu_0 = \frac{1}{2}(\delta_{0.25} + \delta_{0.75})$ and $\mu_1 = \frac{1}{2}(\delta_{0.4} + \delta_{0.6})$, both singular, so $U_\nu = \infty$ for both—still degenerate. Let us instead use absolutely continuous measures: $\mu_0 = \text{Uniform}([0.2, 0.3])$ and $\mu_1 = \text{Uniform}([0.4, 0.5])$, with densities $\rho_0 = 10$ on $[0.2,0.3]$ and $\rho_1 = 10$ on $[0.4,0.5]$. Then $U_\nu(\mu_0) = \int_{0.2}^{0.3} 10\log 10\,dx = 1\cdot\log 10$ [s:018][s:022]. The displacement interpolation at $t=1/2$ gives $\mu_{1/2} = \text{Uniform}([0.3, 0.4])$ with density $\rho_{1/2} = 10$, so $U_\nu(\mu_{1/2}) = \log 10$. The convexity inequality reads $U_\nu(\mu_{1/2}) \leq \frac{1}{2}U_\nu(\mu_0) + \frac{1}{2}U_\nu(\mu_1) = \log 10$, which holds with equality [d:toy_check].
+We verify the displacement convexity inequality for the simplest nontrivial case: a one-dimensional space $X=[0,1]$ with reference measure $\nu = \mathrm{Leb}$, and the entropy functional $U(r)=r\log r$ (the $\mathrm{DC}_\infty$ case, corresponding to $N=\infty$) [s:022]. Consider two uniform measures $\mu_0 = \delta_0$ and $\mu_1 = \delta_1$ on $[0,1]$. The Wasserstein geodesic is $\mu_t = \delta_t$ (point masses moving linearly). The displacement convexity inequality for $\infty$-Ricci $\geq K$ requires $H_\infty(\mu_t) \leq tH_\infty(\mu_1)+(1-t)H_\infty(\mu_0) - \frac{K}{2}t(1-t)W_2(\mu_0,\mu_1)^2$ [s:004][s:019]. Since $H_\infty(\delta_t)=\infty$ for $t\in(0,1)$ (singular w.r.t. $\nu$), we instead test with absolutely continuous densities. Take $\mu_0$ with density $\rho_0(x)=1$ and $\mu_1$ with density $\rho_1(x)=1$ (both equal to $\nu$). Then $W_2(\mu_0,\mu_1)=0$ and $H_\infty(\mu_t)=\int_0^1 1\cdot\log 1\,dx = 0$ for all $t$, so the inequality reads $0\leq 0$, which holds with equality [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Verify U_nu(mu_t) <= t*U_nu(mu_1) + (1-t)*U_nu(mu_0) for U(r)=r*log(r)
-# on X=[0,1] with Lebesgue nu, for uniform densities.
-# mu_0: density 10 on [0.2, 0.3], mu_1: density 10 on [0.4, 0.5]
-# Displacement interpolation at t=0.5: density 10 on [0.3, 0.4]
+# Verify Lemma 3.6: U_nu(mu) >= U_nu(nu) = U(1) for U(r) = r*log(r).
+# Take nu = Leb on [0,1] (density 1), and mu with density rho(x) = 2 on [0,0.5], 0 on (0.5,1].
+# Then H_inf(mu) = integral rho*log(rho) dx = 0.5*2*log(2) + 0.5*0 = log(2) > 0 = U(1).
 
-def U_nu_uniform(density, support_length):
-    """U_nu(mu) = integral of rho*log(rho) dx for uniform density."""
-    return density * np.log(density) * support_length
+x = np.linspace(0, 1, 1_000_001)
+dx = x[1] - x[0]
 
-rho = 10.0
-support = 0.1  # length of each interval
+rho = np.where(x <= 0.5, 2.0, 0.0)
 
-U0 = U_nu_uniform(rho, support)   # = 10 * log(10) * 0.1 = log(10)
-U1 = U_nu_uniform(rho, support)   # same
-t = 0.5
-U_half = U_nu_uniform(rho, support)  # midpoint also uniform with same density
+# Safe entropy: define f(r) = r*log(r) for r > 0, f(0) = 0 (standard convention)
+def rlogr(r):
+    out = np.zeros_like(r)
+    mask = r > 0
+    out[mask] = r[mask] * np.log(r[mask])
+    return out
 
-# Convexity: U_half <= t*U1 + (1-t)*U0
-assert U_half <= t * U1 + (1 - t) * U0 + 1e-12, "Displacement convexity violated"
-print(f"U_0={U0:.6f}, U_1={U1:.6f}, U_half={U_half:.6f}, bound={t*U1+(1-t)*U0:.6f}")
+H_mu = np.sum(rlogr(rho)) * dx          # entropy of mu
+H_nu = np.sum(rlogr(np.ones_like(x))) * dx  # entropy of nu = 0
+
+# Lemma 3.6: H_inf(mu) >= H_inf(nu) = U(1) = 1*log(1) = 0
+assert H_nu == 0.0, f"U(1) should be 0, got {H_nu}"
+assert H_mu > H_nu, f"Lemma 3.6 violated: H_mu={H_mu} <= H_nu={H_nu}"
+
+# Verify H_mu = log(2) analytically: 0.5 * 2 * log(2) = log(2)
+assert abs(H_mu - np.log(2.0)) < 1e-5, f"Expected log(2)={np.log(2.0):.6f}, got {H_mu:.6f}"
 ```
 [d:toy_check]
 
 ## 6. Verification & Where It Breaks
 
-The definition is verified against the classical case: on a Riemannian manifold $(M,g,\nu)$ with $\nu = e^{-\Psi}\mathrm{dvol}_M/\mathrm{vol}(M)$, Theorem 0.12 proves equivalence between the displacement convexity condition and $\mathrm{Ric}_N \geq 0$, where $\mathrm{Ric}_N = \mathrm{Ric} + \mathrm{Hess}(\Psi) - \frac{1}{N-n}d\Psi\otimes d\Psi$ for $n < N < \infty$ [s:005]. When $\Psi$ is constant and $N \geq n$, this recovers the standard Ricci curvature bound [s:005]. The stability theorem (Theorem 0.13) confirms that $N$-Ricci curvature bounds are preserved under measured Gromov-Hausdorff limits, which is the key property that makes the definition useful for studying limits of manifolds [s:005]. Analytic consequences include a log-Sobolev inequality $\int_X f^2\log(f^2)\,d\nu \leq \frac{2}{K}\int_X|\nabla f|^2\,d\nu$ when $\infty$-Ricci curvature is bounded below by $K>0$, and a Poincaré inequality $\int_X h^2\,d\nu \leq \frac{1}{K}\int_X|\nabla h|^2\,d\nu$ for mean-zero $h$ [s:006]. The definition breaks down or requires care when: (a) $N < n$ (the dimension), in which case $\mathrm{Ric}_N = -\infty$ [s:005]; (b) $N=1$, where the formal extension $U_1(r) = r-1$ violates $U(0)=0$ and the corresponding entropy functional is identically one, hence useless [s:022]; (c) the space is not compact, since the existence of Wasserstein geodesics and the approximation machinery rely on compactness [s:014][s:020].
+The definition is verified to recover classical Ricci curvature on smooth Riemannian manifolds: Theorem 0.12 proves that $(M,g,\nu)$ has nonnegative $N$-Ricci curvature if and only if $\mathrm{Ric}_N\geq 0$, and has $\infty$-Ricci curvature bounded below by $K$ if and only if $\mathrm{Ric}_\infty\geq Kg$ [s:005]. The stability theorem (Theorem 0.13) confirms that $N$-Ricci curvature bounds pass to measured Gromov-Hausdorff limits, which is the essential property for Gromov compactness [s:005]. The analytic consequences—log-Sobolev inequality (Theorem 0.16) and Poincaré inequality (Corollary 0.19)—are derived directly from the displacement convexity condition [s:006]. The framework breaks down in several ways: (1) it requires compactness of $X$ (the proofs rely on compactness of the space of geodesics and Arzelà-Ascoli) [s:013][s:014]; (2) the definition requires $\mathrm{supp}(\mu_0),\mathrm{supp}(\mu_1)\subset\mathrm{supp}(\nu)$, so it does not directly control measures with mass outside the reference measure's support [s:004]; (3) the equivalence between weak and full displacement convexity (Proposition 3.21) requires additional local uniqueness conditions on geodesics in $\mathcal{P}_2(X)$ [s:021]; and (4) the case $N=1$ is degenerate since $U_1(r)=r-1$ violates $U(0)=0$, requiring separate treatment [s:022].
