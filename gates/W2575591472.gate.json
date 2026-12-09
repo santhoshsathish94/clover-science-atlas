@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2575591472",
+  "md_path": "streams/earth-climate/solved/2017-mix-a-mosaic-asian-anthropogenic-emission-inventory-under-the-intern-w2575591472.md",
+  "md_sha256": "a629e33158378582e8156e8de37847bfa86f490bd14eb2aee50e4e1f6538fcc9",
+  "source_sha256": "d36354247ab584a9af21aeb3bb3351cf35424ed879f2b491563666cc0da0f554",
+  "canonical_title": "MIX: a mosaic Asian anthropogenic emission inventory under the international collaboration framework of the MICS-Asia and HTAP",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:55:02.118752+00:00"
+}
