@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4878690",
+  "md_path": "streams/earth-climate/solved/2015-complete-nitrification-by-a-single-microorganism-pmc-4878690.md",
+  "md_sha256": "f2440d601abd41476430a25050b127db77bfe97652dd74a57590ab5c7b118a68",
+  "source_sha256": "729498ca0fc9486f03b7c260d9a49c4409d5a78b1f8c87e08e8922b112755720",
+  "canonical_title": "Complete nitrification by a single microorganism",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:00:01.623588+00:00"
+}
