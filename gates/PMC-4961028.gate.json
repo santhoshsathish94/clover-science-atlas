@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4961028",
+  "md_path": "streams/neuroscience/solved/2016-the-human-brainnetome-atlas-a-new-brain-atlas-based-on-connectional-pmc-4961028.md",
+  "md_sha256": "91e144a7ed294248901dbc94bad18637754c93e5f2bc7d10881d4f307109a4dc",
+  "source_sha256": "f9df724b1a180514bb4c076631c0ef8d7c4dbd5b2deb34fe9833fc2c9a52689c",
+  "canonical_title": "The Human Brainnetome Atlas: A New Brain Atlas Based on Connectional Architecture",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:52:40.122453+00:00"
+}
