@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2401.12309",
+  "md_path": "streams/mathematics/solved/2026-interpreting-event-studies-from-recent-difference-in-differences-met-arxiv-2401.12309.md",
+  "md_sha256": "1a9b7a06b881cc62310110d9fba1833870961379890cd16ae57a0c03cb176d4e",
+  "source_sha256": "aee35c27fd6941094ab6c8aaee134d2cd6b4aa17eec0ed7351ca3236b788243f",
+  "canonical_title": "Interpreting event-studies from recent difference-in-differences methods",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:00:49.279828+00:00"
+}
