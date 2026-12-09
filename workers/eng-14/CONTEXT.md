@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:40 UTC] `PMC-2819840` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 02:40 UTC] `PMC-3836256` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:41 UTC] `PMC-6872448` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a consensus clinical practice guideline (BENCHMARK_COMPILATION), not a solved problem, discovery, or mechanism. Spans s:002–s:0
 - [2026-12-09 02:42 UTC] `PMC-6827566` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 02:50 UTC] `PMC-4126516` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.38', 'ungrounded_number_in_claim:0.37'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:54 UTC] `PMC-3930146` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:54 UTC] `PMC-4117366` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper revises and refines standardized clinical course descriptors (phenotypes) for multiple sclerosis. It does not present a solved pro
+- [2026-12-09 02:54 UTC] `PMC-11095490` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is an annual statistical report compiling prevalence, mortality, caregiving, workforce, and cost data for Alzheimer's disease in t
