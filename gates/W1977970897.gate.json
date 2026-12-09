@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1977970897",
+  "md_path": "streams/ai-solved-science/solved/2006-markov-logic-networks-w1977970897.md",
+  "md_sha256": "5b5dfff45763a9db0fde63a42f3c83d26185fceb1daafaa63df769bab1b0ef89",
+  "source_sha256": "84b00e3b9768605ffc398eedfcdfffb4541b9f8888601e31cc6b2b988a935cdf",
+  "canonical_title": "Markov logic networks",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:28:54.124068+00:00"
+}
