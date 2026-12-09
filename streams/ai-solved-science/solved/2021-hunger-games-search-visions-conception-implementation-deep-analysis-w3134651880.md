@@ -13,131 +13,124 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 60f0d8dea7167cc0b392eea7f2d35a3767ab1e82e1fcb7ddcc082a93aec06dbf
-one_sentence_insight: Hunger Games Search converts animal hunger hierarchy into a population-based optimizer
-  whose agents switch between cooperative-foraging modes gated by a hunger-derived energy parameter.
-the_trick: Each agent's position update is partitioned into three mutually exclusive game modes—random
-  local search, cooperative approach toward the best, and cooperative retreat from the best—selected by
-  a stochastic gate driven by a hunger-derived energy parameter E and threshold l. Hunger weights W1 and
-  W2, computed from each agent's fitness relative to the population's best and worst, modulate the magnitude
-  of cooperative moves, creating an adaptive exploration-exploitation balance without external tuning
-  schedules.
-counterfactual: Without the hunger-weighted mechanism, the algorithm collapses into a standard position-update
-  scheme lacking adaptive exploration-exploitation switching, which is identified as the central failure
-  mode of prior swarm-intelligence methods. The stochastic mode selection gated by hunger energy would
-  have no biological or fitness-landscape grounding, removing the self-regulating search dynamics.
+one_sentence_insight: Hunger Games Search converts hunger-driven cooperative behaviour into a population-based
+  metaheuristic where each agent's search range scales with its fitness deficit, adaptively balancing
+  exploration and exploitation.
+the_trick: Three stochastic game rules partition each agent's update into self-dependent random search
+  (Game 1), cooperative exploitation toward the best individual (Game 2), and cooperative exploration
+  away from the best individual (Game 3). Hunger weights W1 and W2 scale the influence of cooperative
+  moves proportionally to each agent's fitness deficit relative to the best and worst solutions, so poorly-fit
+  agents take larger, more exploratory steps while well-fit agents refine locally.
+counterfactual: Without the hunger-weight mechanism, the algorithm degenerates into a standard position-update
+  scheme with uniform step sizes, losing fitness-proportional adaptivity and the ability to modulate exploration
+  breadth per individual based on distance from the current optimum.
 enabling_conditions:
-- Gradient-free objective landscape (no derivative information required)
-- Population-based search with computable best and worst fitness for hunger normalization
-- Bounded search space (UB and LB) to normalize hunger values relative to feature-space range
-- Stochastic switching parameters (threshold l and energy E) that enable mode diversity
+- A population of candidate solutions with computable scalar fitness values enabling relative ranking
+- Bounded search space with defined upper and lower bounds to normalize fitness deficits
+- Stochastic switching parameters l and E to probabilistically select between self-dependent and cooperative
+  search modes
+- Hunger lower bound LH to prevent degenerate zero-hunger states for near-optimal individuals
 problem_structure:
-  objects: A population of N agents (candidate solutions) represented as position vectors in a bounded
-    d-dimensional search space [LB, UB], each associated with a scalar fitness value.
-  unknown: The global optimum position vector X_b that minimizes (or maximizes) a black-box objective
-    function over the bounded search space.
-  constraints: Positions must remain within bounds UB and LB; no gradient or derivative information is
-    available; the objective function may be unimodal, multimodal, constrained, or unconstrained; the
-    No Free Lunch theorem guarantees no single algorithm dominates all problem classes.
-  objective: Minimize (or maximize) a black-box fitness function to find the best position X_b, balancing
-    broad exploration of the search space with focused exploitation near promising regions.
-  regime: Finite-population, finite-iteration metaheuristic regime on continuous (or discretized) bounded
-    domains; performance evaluated across 23 classical benchmark functions spanning unimodal and multimodal
-    classes.
-  invariants: The best fitness BF and best position X_b are monotonically non-worsening across iterations;
-    the best agent always has hunger zero; hunger values are bounded below by LH to prevent zero-hunger
-    collapse for non-best agents.
+  objects: A population of N candidate solution vectors in a D-dimensional bounded search space, each
+    with an associated scalar fitness value.
+  unknown: The global optimum position vector Xb and its corresponding best fitness BF within the bounded
+    domain.
+  constraints: All positions must remain within user-defined upper and lower bounds (UB, LB); no gradient
+    or differentiability assumptions on the objective function.
+  objective: Minimize (or maximize) a black-box objective function to find the globally optimal solution
+    vector.
+  regime: Finite-population, finite-iteration regime on continuous or constrained benchmark problems;
+    no asymptotic convergence guarantee, relying on stochastic balance.
+  invariants: The best fitness BF and best position Xb are monotonically non-worsening across iterations;
+    population size N remains fixed throughout the run.
 failed_attempts:
-- approach: Animal-inspired swarm optimizers with superficially similar structural components (e.g., BBO,
-    PSO, DE, FA, BA, FPA, SCA, SSA, GWO, MFO, WOA, GOA, DA, ALO, MVO)
+- approach: Animal-inspired swarm metaheuristics with overused metaphors and superficially modified components
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods suffered from structural defects, mediocre performance, problematic verification
-    methods, and apparent similarity in structure with slightly modified components, leading to an insecure
-    tradeoff between exploration and exploitation trends in real-world cases without adaptive mechanisms
-    to shift between modes effectively.
+  why_it_failed: Prior swarm-based methods suffered from structural defects, mediocre performance, and
+    apparent similarity in structure with only slightly modified components, lacking a principled mechanism
+    to balance exploration and exploitation.
   span: s:007
-- approach: Metaheuristic algorithms promoted via manipulated internet marketing, product bundling, and
-    advertising with partially done verifications
+- approach: Metaheuristic algorithms relying on internet marketing and product bundling rather than rigorous
+    performance verification
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Many algorithms exhibited uncertain and immature performance due to overused metaphors,
-    similar immature exploration and exploitation components, and an insecure tradeoff between exploration
-    and exploitation, forcing users to extensively modify operations based on main evolutionary methods
-    just to reach faster convergence and more stable balance.
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Many algorithms exhibited uncertain and immature performance due to manipulated marketing,
+    insecure tradeoffs between exploration and exploitation, and insufficient attention to complexity,
+    parameter tuning, and CEC competition verification.
   span: s:003
-- approach: Single-algorithm universal optimization (relying on one method for all problem classes)
+- approach: Single-strategy optimizers that either explore too broadly or exploit too narrowly
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The No Free Lunch theorem guarantees that no algorithm can solve all optimization problems
-    as the best method, meaning each algorithm shows superiority only in specific problem classes, so
-    any single prior approach inevitably breaks down outside its favored landscape regime.
+  why_it_failed: Algorithms either explored too broadly without converging or exploited too narrowly without
+    escaping local optima, and by the no-free-lunch theorem no single algorithm could solve all optimization
+    problems as the best method.
   span: s:009
 operator_interface:
   requires:
-  - A bounded search space with defined upper and lower bounds
-  - A scalar fitness function evaluable per agent (gradient-free)
-  - A population of candidate solutions with computable best and worst fitness
+  - A bounded search space with defined upper and lower bounds per dimension
+  - A scalar fitness function evaluable per agent (lower or higher is better)
+  - A population of agents with initial positions sampled within bounds
+  - Trackable best and worst fitness values across the population at each iteration
   produces:
-  - A population of updated candidate solutions with adaptive exploration-exploitation balance
-  - A best-found solution and its fitness value after convergence or termination
+  - A population of updated agent positions with fitness-proportional adaptive search radii
+  - A best-found position and fitness value upon convergence or iteration budget exhaustion
   conflicts_with:
-  - Unbounded or infinite search spaces where hunger normalization diverges
-  - Discrete or combinatorial spaces without continuous position representation
-  - Problems where the fitness landscape requires gradient information for efficient navigation
+  - Unbounded or infinite search spaces where UB-LB is undefined
+  - Degenerate populations where all fitness values are identical (WF equals BF, causing division by zero
+    in hunger computation)
+  - Problems where the fitness landscape has no meaningful ordering (non-comparable scalar fitness)
 operator_card:
   operator_class: evolutionary_or_program_search
-  abstract_form: 'A population-based stochastic search operator that partitions each agent''s position
-    update into three mutually exclusive modes—random local perturbation, cooperative approach toward
-    the best, and cooperative retreat from the best—gated by a fitness-derived energy parameter and a
-    hunger-weighted scalar that scales the influence of each mode per agent.
+  abstract_form: 'A population-based stochastic optimizer where each agent''s search behaviour is governed
+    by a fitness-deficit-derived scalar weight (hunger) that dynamically modulates the amplitude of three
+    stochastically selected position-update rules: self-local random search, cooperative exploitation
+    toward the best agent, and cooperative exploration away from the best agent.
 
     '
-  before_state: 'A population of N agents with randomly initialized positions in a bounded search space,
-    each associated with a scalar fitness value; no prior knowledge of the fitness landscape gradient
-    or structure.
+  before_state: 'A population of N agents with random positions in a bounded d-dimensional search space,
+    each associated with a scalar fitness value; no agent has privileged knowledge of the global optimum.
 
     '
-  obstacle: 'The exploration-exploitation tradeoff in population-based search: fixed or non-adaptive switching
-    between broad diversification and focused intensification leads to premature convergence on multimodal
-    landscapes or excessive dispersion on unimodal ones, and the No Free Lunch theorem guarantees no single
-    fixed search strategy dominates all problem classes.
+  obstacle: 'Without a principled per-agent mechanism to modulate search breadth, a population-based optimizer
+    either explores too broadly (failing to converge) or exploits too narrowly (trapping in local optima),
+    and the exploration-exploitation tradeoff remains unprincipled and metaphor-driven.
 
     '
-  transformation: 'At each iteration, compute a hunger scalar H_i for each agent i from its fitness gap
-    relative to the population best and worst, normalized by the search-space range. Derive hunger weights
-    W1, W2 from H_i. Compute a global energy parameter E from the current iteration fraction. For each
-    agent, draw two independent uniform randoms r1, r2 and select one of three update rules: (1) if r1
-    < threshold l, apply a random normal perturbation to the current position; (2) if r1 >= l and r2 >
-    E, move cooperatively toward the best position modulated by W1 and W2; (3) if r1 >= l and r2 < E,
-    move cooperatively away from the best position modulated by W1 and W2. The best agent''s hunger is
-    pinned to zero, anchoring the cooperative dynamics.
+  transformation: 'At each iteration, compute per-agent hunger H_i proportional to the normalized fitness
+    deficit (F_i - BF)/(WF - BF) scaled by the search-space range and capped at a lower bound LH. Derive
+    hunger weights W1, W2 from H_i. Compute an energy parameter E governing stochastic mode selection.
+    Apply one of three update rules per agent: (1) self-dependent local random perturbation X(t)*(1+randn),
+    (2) cooperative exploitation W1*Xb + R*W2*|Xb - X(t)|, or (3) cooperative exploration W1*Xb - R*W2*|Xb
+    - X(t)|, selected by random thresholds r1 < l and r2 vs E.
 
     '
-  invariant_exploited: 'The monotone mapping from fitness rank to hunger magnitude creates an implicit
-    ordering that couples search intensity to solution quality: agents closer to the best solution receive
-    smaller hunger values and thus smaller cooperative step sizes, producing a natural annealing effect
-    without explicit schedule tuning.
+  invariant_exploited: 'The monotonic relationship between fitness deficit and search amplitude: agents
+    farther from the best solution receive larger hunger weights, which proportionally expand their cooperative
+    search radius, creating a natural fitness-proportional gradient from exploitation (near-optimal agents)
+    to exploration (far-from-optimal agents) without external scheduling.
 
     '
-  cost_paid: 'O(N) fitness evaluations per iteration (same as any population-based method); additional
-    O(N) arithmetic for hunger and weight computation; sensitivity to two hyperparameters (threshold l
-    and energy schedule) whose optimal values are problem-class dependent; no convergence guarantee in
-    the general case.
+  cost_paid: 'O(N * d) per iteration for population-wide hunger computation and position updates; requires
+    tuning of at least three hyperparameters (l for self-vs-cooperative switch, E for exploitation-vs-exploration
+    switch, LH for hunger cap); no convergence guarantee in general; performance degrades if hunger lower
+    bound LH is poorly calibrated relative to the fitness landscape scale.
 
     '
   preconditions:
-  - A bounded continuous search space with known upper and lower bounds
-  - A scalar fitness function that can be evaluated for each agent without gradient access
-  - A population size N >= 2 so that best and worst fitness are distinguishable
+  - Bounded search space with finite UB and LB per dimension
+  - Scalar fitness function producing a total order on agents (needed to identify BF and WF)
+  - Population size N >= 2 to avoid degenerate WF = BF case
+  - Hunger lower bound LH chosen to be meaningful relative to the fitness range
   failure_modes:
-  - On unimodal landscapes with very high dimensionality, the random local search mode (Game 1) may dominate
-    and prevent convergence due to insufficient intensification pressure
-  - On landscapes with flat or noisy fitness regions, the hunger normalization becomes ill-conditioned
-    when WF ≈ BF, causing unstable weight computation
-  - On discrete or combinatorial search spaces, the continuous position update and normal-distribution
-    perturbation are undefined without a bespoke discretization layer
-  - Poor choice of threshold l or energy schedule can collapse the algorithm into pure exploration (never
-    intensifying) or pure exploitation (premature convergence)
+  - Division by zero or undefined hunger when all agents share identical fitness (WF equals BF)
+  - Premature convergence if hunger weights collapse to near-zero for all agents, freezing cooperative
+    search
+  - Excessive exploration if LH is set too high, preventing any agent from exploiting local improvements
+  - Poor scaling to high-dimensional spaces where the range (UB - LB) dominates hunger computation, making
+    all agents maximally hungry and indistinguishable
+  - Sensitivity to parameters l and E without adaptive scheduling, leading to suboptimal mode-switching
+    frequency on different problem classes
 sources:
 - id: W3134651880
   title: 'Hunger games search: Visions, conception, implementation, deep analysis, perspectives, and towards
@@ -146,99 +139,96 @@ sources:
 solves:
 - P-hunger-games-search-visions-conception-implementation-de
 uses:
-- fitness_proportional_search_weighting
-- stochastic_mode_switching
+- fitness_proportional_hunger_weighting
+- stochastic_exploitation_exploration_switching
+- population_based_position_update
 breaks_obstacle:
-- exploration_exploitation_tradeoff
-- nfl_no_free_lunch_barrier
+- premature_convergence_in_population_metaheuristics
+- unprincipled_exploration_exploitation_tradeoff
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: facf209e9098
+  memory_snapshot_sha: e71dd9a14667
   domain_engineer:
     role: eng-02
-    exec_on: eng-06
-    box: BoxB
-    port: '19006'
-    tok_s: 54.51
+    exec_on: eng-02
+    box: BoxA
+    port: '19002'
+    tok_s: 54.09
   clarity_editor:
     role: eng-08
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-09
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-06
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-13
+    box: BoxD
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-15
+    box: BoxD
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Hunger Games Search (HGS) converts the biological motivation hierarchy of hunger into a population-based metaheuristic where each agent's position update is governed by a hunger-weighted cooperative-foraging model with stochastic exploration-exploitation switching, achieving competitive performance on 23 classical benchmarks against 15 established optimizers [s:003][s:009].
-- **The Trick:** The core update rule (Eq. 2.1) partitions each agent's move into three mutually exclusive "game" modes—random local search (Game 1), cooperative approach toward the best (Game 2), or cooperative retreat from the best (Game 3)—gated by a hunger-derived energy parameter $E$ and a threshold $l$, with hunger weights $W_1$ and $W_2$ computed from each agent's fitness relative to the population's best and worst [s:012][s:014].
-- **Counterfactual:** Without the hunger-weighted mechanism, the algorithm would collapse into a standard position-update scheme lacking the adaptive exploration-exploitation balance that the paper identifies as the central failure mode of prior swarm-intelligence methods [s:007][s:016].
+- **One-Sentence Insight:** The Hunger Games Search (HGS) algorithm converts the biological motivation hierarchy of hunger into a population-based metaheuristic where each agent's search behaviour is dynamically governed by a hunger-driven weight, enabling adaptive exploration-exploitation balance without metaphor-driven over-engineering [s:003].
+- **The Trick:** Three stochastic "game" rules switch between self-dependent random search (Game 1), cooperative exploitation toward the best individual (Game 2), and cooperative exploration away from the best individual (Game 3), with hunger weights W1 and W2 scaling the activity range of each agent based on its fitness deficit relative to the best and worst solutions [s:012][s:014].
+- **Counterfactual:** Without the hunger-weight mechanism, the algorithm would collapse into a standard position-update scheme lacking fitness-proportional adaptivity, losing the ability to modulate exploration breadth per individual based on how far each agent is from the current optimum [s:016].
 
 ## 1. What Was the Problem?
-The field of population-based metaheuristic optimization suffered from a proliferation of algorithms inspired by animal behavior, many of which exhibited uncertain and immature performance due to manipulated internet marketing, product bundling, and advertising techniques [s:003]. These methods often had partially done verifications, similar overused metaphors, similar immature exploration and exploitation components, and an insecure tradeoff between exploration and exploitation trends in real-world cases [s:003]. Users were forced to extensively modify and adjust operations based on main evolutionary methods just to reach faster convergence, more stable balance, and high-quality results [s:003]. The real-world applications demanding optimization—spanning expert systems, image segmentation, target tracking, supply chain development, and medical diagnosis—require feasible, explainable solutions within reasonable time, yet no single algorithm can solve all optimization problems due to the No Free Lunch theorem [s:005][s:009]. The problem was to design a general-purpose population-based optimizer with a simple structure, special stability features, and competitive performance for both constrained and unconstrained problems [s:003].
+The optimization community had accumulated a large number of population-based metaheuristic algorithms inspired by animal behaviour, but many suffered from uncertain and immature performance due to manipulated internet marketing, product bundling, and advertising techniques [s:003]. These methods exhibited similar overused metaphors, similar immature exploration and exploitation components, and an insecure tradeoff between exploration and exploitation trends in real-world cases [s:003]. Users were forced to extensively modify and adjust operations based on main evolutionary methods just to reach faster convergence, more stable balance, and high-quality results [s:003]. The core challenge was to design a general-purpose population-based optimizer with a simple structure, special stability features, and competitive performance for both constrained and unconstrained problems [s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Prior swarm-based optimization methods based on animal characters were not studied deeply in their original works, and their mathematical models suffered from structural defects, mediocre performance, problematic verification methods, apparent similarity in structure, and slightly modified components [s:007]. These issues affected reliability in the optimization community without sufficient attention to performance aspects, complexity, parameter tuning, comparison with advanced optimizers, and verification using CEC competition sets [s:007]. The central bottleneck was the insecure tradeoff between exploration (broad search) and exploitation (focused local search): many algorithms lacked adaptive mechanisms to shift between these modes effectively [s:009][s:016]. Additionally, the No Free Lunch theorem guarantees that no algorithm can solve all optimization problems as the best method, meaning each algorithm shows superiority only in specific problem classes [s:009]. The paper identifies that users needed to extensively modify operations of existing methods to achieve faster convergence and more stable balance, indicating that the prior approaches' structural components were insufficient without heavy tuning [s:003].
+Prior swarm-based optimization methods based on animal characters were not studied deeply in their original works, and their mathematical models suffered from structural defects, mediocre performance, problematic verification methods, apparent similarity in structure, and slightly modified components [s:007]. These issues affected reliability in the optimization community without sufficient attention to performance aspects, complexity, parameter tuning, comparison with advanced optimizers, and verification using CEC competition sets [s:007]. The fundamental bottleneck was the lack of a principled mechanism to balance exploration and exploitation: there is no free lunch, and no algorithm can solve all optimization problems as the best method, since each algorithm shows superiority in some specific optimization problems [s:009].
 
 ## 3. What Solution Worked
-Hunger Games Search (HGS) was proposed as a gradient-free, population-based optimizer inspired by social animals' cooperative behavior where search activity is proportional to their level of hunger [s:009]. The algorithm's core update equation (Eq. 2.1) defines three game modes: Game 1 performs a random local search around the current position; Game 2 moves cooperatively toward the best individual weighted by hunger factors $W_1$ and $W_2$; Game 3 moves cooperatively away from the best individual, also weighted by hunger [s:012]. The hunger mechanism computes a hunger value $H$ for each agent based on its fitness relative to the best fitness $BF$ and worst fitness $WF$, normalized by the feature space bounds $UB$ and $LB$ (Eq. 2.8–2.9) [s:014]. The energy parameter $E$ and threshold $l$ control the stochastic switching between exploration and exploitation modes [s:012][s:016]. HGS was validated on 23 well-known benchmark functions and compared against 15 other methods including both well-established algorithms (BBO, PSO, DE, FA, BA, FPA) and recent methods (SCA, SSA, GWO, MFO, WOA, GOA, DA, ALO, MVO) [s:020].
+HGS proposes a new metaheuristic inspired by social animals' cooperative behaviour where search activity is proportional to their level of hunger [s:009]. The algorithm uses three game instructions: Game 1 performs self-dependent random search at the current location; Game 2 moves toward the best individual with hunger-weighted cooperation; Game 3 moves away from the best individual for exploration [s:012]. Hunger is computed per individual based on fitness deficit relative to the best fitness, normalized by the feature space range, and capped by a lower bound LH [s:014]. The energy parameter E controls the stochastic switch between exploitation (Game 2) and exploration (Game 3), while parameter l controls the switch between self-dependent and cooperative search modes [s:012][s:016]. The adaptive and time-varying mechanisms allow HGS to handle multi-modality and local optima problems more effectively [s:016].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Initialize population** of agents with random positions within the search space bounds $UB$ and $LB$ [s:015].
-2. **Compute hunger** for each individual: the best individual's hunger is set to 0; all others accumulate hunger $H$ computed from their fitness gap relative to best fitness $BF$ and worst fitness $WF$, normalized by the feature space range, with a lower bound $LH$ to prevent zero hunger [s:014].
-3. **Calculate hunger weights** $W_1$ (Eq. 2.5) and $W_2$ (Eq. 2.6) from the hunger values, which modulate the influence of cooperative foraging behavior [s:015].
-4. **Compute energy** $E$ (Eq. 2.2) and update the random vector $R$ (Eq. 2.3) for each individual [s:015].
-5. **Update positions** via Eq. 2.1: if $r_1 < l$, apply Game 1 (random local search $X(t) \cdot (1 + randn(1))$); if $r_1 > l$ and $r_2 > E$, apply Game 2 (cooperative approach toward $X_b$); if $r_1 > l$ and $r_2 < E$, apply Game 3 (cooperative retreat from $X_b$) [s:012].
-6. **Iterate** until termination, returning the best fitness $BF$ and best position $X_b$ [s:015].
-7. **Exploration-exploitation balance** is achieved through the stochastic switching: Game 1 provides diversification via random normal perturbation; Game 2 provides intensification by moving toward the best; Game 3 provides diversification by moving away from the best, all modulated by hunger weights that adapt the search range based on fitness landscape information [s:013][s:016].
+1. Initialize a population of individuals with random positions in the search space bounded by UB and LB [s:015].
+2. Compute hunger for each individual: the best individual gets hunger set to 0; all others accumulate hunger H computed from their fitness deficit TH = (F(i) − BF) / (WF − BF) × r6 × 2 × (UB − LB), capped at LH [s:014].
+3. Calculate hunger weights W1 and W2 from the hunger values, which scale the influence of cooperative search [s:015].
+4. Compute the energy parameter E which governs the stochastic transition between exploitation and exploration modes [s:015].
+5. Update the random vector R within range [−a, a] to modulate search direction [s:015].
+6. For each individual, apply one of three game rules based on random thresholds r1 and r2: Game 1 (r1 < l) performs local random search X(t)·(1 + randn(1)); Game 2 (r1 > l, r2 > E) exploits by moving toward Xb with W1·Xb + R·W2·|Xb − X(t)|; Game 3 (r1 > l, r2 < E) explores by moving away with W1·Xb − R·W2·|Xb − X(t)| [s:012].
+7. The search directions divide into two categories: self-dependent search on the basis of X(t) (Game 1) and cooperative search on the basis of Xb (Games 2 and 3), where refinement of R, W1, and W2 evolves positions within the feature space [s:013].
+8. Iterate until convergence, returning the best fitness BF and best position Xb [s:015].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a toy scenario with 3 agents in a 1-dimensional search space $[-5, 5]$, verifying the hunger computation formula from Eq. 2.8–2.9 [d:toy_check]. Suppose fitness values are $F = [10, 5, 20]$ (minimization), so $BF = 5$, $WF = 20$, $UB = 5$, $LB = -5$. The best agent (index 1) has hunger 0. For agent 0: $TH = (10 - 5) / (20 - 5) \times r_6 \times 2 \times (5 - (-5))$. For agent 2: $TH = (20 - 5) / (20 - 5) \times r_6 \times 2 \times 10$. With $r_6 = 0.5$ and $LH = 1$, we verify the hunger formula structure deterministically [d:toy_check].
+Consider a 1-D search space with UB = 10, LB = −10, a population of 3 individuals at positions X = [2.0, −5.0, 7.0], with fitness values F = [3.0, 8.0, 1.0] (lower is better). The best fitness BF = 1.0 (individual 3), worst fitness WF = 8.0 (individual 2). For individual 1, TH = (3.0 − 1.0)/(8.0 − 1.0) × r6 × 2 × (10 − (−10)). With r6 = 0.5, TH = (2.0/7.0) × 0.5 × 2 × 20 = 40/7 ≈ 5.714 [d:toy_check]. The hunger weight W1 scales cooperative influence proportionally to hunger. Game 2 update for individual 1 with W1 = 0.4, W2 = 0.6, R = 0.3, Xb = 7.0: new position = 0.4×7.0 + 0.3×0.6×|7.0 − 2.0| = 2.8 + 0.9 = 3.7 [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
-# Fixed inputs for deterministic verification of Eq. 2.8-2.9 hunger formula
-F = np.array([10.0, 5.0, 20.0])  # fitness values (minimization)
-BF, WF = 5.0, 20.0               # best and worst fitness
-UB, LB = 5.0, -5.0               # upper and lower bounds
-r6 = 0.5                          # fixed random number in [0,1]
-LH = 1.0                          # lower bound on hunger
-# Agent 0 (best): hunger = 0
-hunger_best = 0.0
-# Agent 1: TH = (F(i) - BF) / (WF - BF) * r6 * 2 * (UB - LB)
-TH_1 = (F[0] - BF) / (WF - BF) * r6 * 2 * (UB - LB)
-H_1 = LH * (1 + r6) if TH_1 < LH else TH_1
-# Agent 2: worst fitness agent
-TH_2 = (F[2] - BF) / (WF - BF) * r6 * 2 * (UB - LB)
-H_2 = LH * (1 + r6) if TH_2 < LH else TH_2
-# Verify: best agent has zero hunger
-assert hunger_best == 0.0
-# Verify: agent 0 TH = (10-5)/(20-5)*0.5*2*10 = 5/15*10 = 3.333...
-assert abs(TH_1 - (5.0/15.0)*0.5*2*10) < 1e-10
-# Verify: agent 2 TH = (20-5)/(20-5)*0.5*2*10 = 1*10 = 10.0
-assert abs(TH_2 - 10.0) < 1e-10
-# Verify: H_1 uses LH branch since TH_1 = 3.333 >= LH=1, so H_1 = TH_1
-assert H_1 == TH_1
-# Verify: H_2 uses TH branch since TH_2 = 10.0 >= LH=1, so H_2 = TH_2
-assert H_2 == TH_2
+
+# Fixed parameters from HGS core equation (Game 2)
+Xb = np.array(7.0)       # best position
+X_t = np.array(2.0)      # current individual position
+W1 = np.array(0.4)       # hunger weight 1
+W2 = np.array(0.6)       # hunger weight 2
+R = np.array(0.3)        # random vector in [-a, a]
+
+# Game 2: X(t+1) = W1 * Xb + R * W2 * |Xb - X(t)|
+new_pos = W1 * Xb + R * W2 * np.abs(Xb - X_t)
+
+# Verify: 0.4*7.0 + 0.3*0.6*|7.0-2.0| = 2.8 + 0.9 = 3.7
+assert np.isclose(new_pos, 3.7), f"Expected 3.7, got {new_pos}"
+
+# Verify hunger computation: TH = (F-BF)/(WF-BF) * r6 * 2 * (UB-LB)
+# (3.0-1.0)/(8.0-1.0) * 0.5 * 2 * (10-(-10)) = (2/7)*0.5*2*20 = 40/7
+F_i, BF, WF, r6, UB, LB = 3.0, 1.0, 8.0, 0.5, 10.0, -10.0
+TH = (F_i - BF) / (WF - BF) * r6 * 2 * (UB - LB)
+assert np.isclose(TH, 40.0 / 7.0), f"Expected ~5.714, got {TH}"
 ```
 
 ## 6. Verification & Where It Breaks
-HGS was validated on 23 well-known benchmark unimodal and multimodal functions under identical experimental conditions (Windows Server 2008 R2, Intel Xeon E5-2650 v4 at 2.20 GHz, 128 GB RAM, MATLAB R2014b) [s:017][s:019]. On function F4, HGS achieved an average of `2.50E-137` with standard deviation `9.80E-137`, dramatically outperforming competitors like GWO (`1.31E-14`) and DE (`2.86E-12`) [s:022]. On function F22, HGS reached `-1.04E+01` with standard deviation `1.07E-05`, and on F23 achieved `-1.05E+01` with standard deviation `3.94E-15` [s:024]. The Friedman average rank across all benchmarks placed HGS at rank 1 with an average rank score of `2.17` [s:024]. However, the algorithm's performance depends on the threshold parameter $l$ and the energy parameter $E$, whose tuning is critical for the exploration-exploitation balance [s:012][s:016]. The paper acknowledges that the No Free Lunch theorem means no algorithm solves all problems optimally, so HGS's advantage is problem-class dependent [s:009]. The structural qualities—adaptive time-varying mechanisms, hunger ratio consideration, and individual fitness-based historical information—provide flexibility but also introduce parameter sensitivity that could degrade performance on landscapes requiring different search dynamics [s:016].
+HGS was validated on 23 well-known benchmark unimodal and multimodal functions against 15 other methods including both well-established (BBO, PSO, DE, FA, BA, FPA) and recent (SCA, SSA, GWO, MFO, WOA, GOA, DA, ALO, MVO) optimizers [s:020]. On the benchmark suite, HGS achieved an average Friedman rank of 2.17, placing first overall [s:024]. On specific functions, HGS achieved results such as 2.50E-137 on F4, 1.92E+01 on F5, and 7.78E-07 on F6, demonstrating competitive or superior performance [s:022]. On constrained benchmark functions F22 and F23, HGS achieved −1.04E+01 and −1.05E+01 respectively [s:024]. The algorithm's structural qualities include stochastic switching elements, adaptive time-varying mechanisms for multi-modality, hunger ratio consideration for fitness-wise performance change, and parameters l and E that assist in evolving initial positions and search modes [s:016]. The paper notes that the hunger sensation H is limited to a lower bound LH, and in order to make the algorithm get better performance, the upper and lower bounds must be controlled [s:014].
