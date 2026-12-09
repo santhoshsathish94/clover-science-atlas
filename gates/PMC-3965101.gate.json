@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3965101",
+  "md_path": "streams/biology-genetics/solved/2013-the-seed-and-the-rapid-annotation-of-microbial-genomes-using-subsyst-pmc-3965101.md",
+  "md_sha256": "09b7057b6de35e12bc309ca09c3f8f691e1d5438e5d1cb9f177fc3503a37736e",
+  "source_sha256": "4a7edfe5225f156708105bb76e23d9bc95bffaccc82c44e9cef4d06f2c74aafd",
+  "canonical_title": "The SEED and the Rapid Annotation of microbial genomes using Subsystems Technology (RAST)",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:28:45.001334+00:00"
+}
