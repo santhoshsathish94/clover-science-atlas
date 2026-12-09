@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1611.10080",
+  "md_path": "streams/computer-science/solved/2019-wider-or-deeper-revisiting-the-resnet-model-for-visual-recognition-arxiv-1611.10080.md",
+  "md_sha256": "9a124686ac3e8089a532dddcd825e4509a9ba3e34de0969523f0ffe3064ecc82",
+  "source_sha256": "e793c96a56ff7e595a804d6ade52629c540e705f335753b249f92f0eee8f0920",
+  "canonical_title": "Wider or Deeper: Revisiting the ResNet Model for Visual Recognition",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:47:33.512352+00:00"
+}
