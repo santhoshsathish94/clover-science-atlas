@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "ARXIV-1512.03143",
   "md_path": "streams/engineering/solved/2016-5g-ultra-dense-cellular-networks-arxiv-1512.03143.md",
-  "md_sha256": "0883a4f909d87a62162ce65f1c7d072314a5bfcaaf90fc2bb79835c08a7aecb4",
+  "md_sha256": "1aaf375e27719807a8d21e1256e7896add930aec57b807afc535adb9c3514ce5",
   "source_sha256": "c018e4be1bf50e0b1ce95510652615b28be8168e64e907c529a0a0ddbddac899",
   "canonical_title": "5G Ultra-Dense Cellular Networks",
   "canonical_year": 2016,
-  "epistemic_status": "benchmark",
+  "epistemic_status": "replicated",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:34:12.481495+00:00"
+  "verified_at": "2026-12-09T07:08:07.277553+00:00"
 }
