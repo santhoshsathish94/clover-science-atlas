@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2161516432",
+  "md_path": "streams/physics/solved/2006-electronic-structure-calculations-with-dynamical-mean-field-theory-w2161516432.md",
+  "md_sha256": "1f0d289017312e89bbc47adf444a05f9c0aeb3159bb71a3aac9fc2e4998ccb72",
+  "source_sha256": "805d3ca08ace05ace149438f1358fe378dcf6232047effc1af28bc1d72ca888c",
+  "canonical_title": "Electronic structure calculations with dynamical mean-field theory",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:44:26.106858+00:00"
+}
