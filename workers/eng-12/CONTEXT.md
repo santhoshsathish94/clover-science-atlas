@@ -22,3 +22,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 03:38 UTC] `W3010020228` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a review/survey of noncovalent interactions across the Periodic Table. Its primary contribution is a classification and naming
 - [2026-12-09 03:38 UTC] `PMC-8058701` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-09 03:38 UTC] `PMC-3386562` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.97'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 03:39 UTC] `W2124540342` (`rejected_triage`): eng-11 rejected (SURVEY): This is a comprehensive review article (Annual Reviews of Biochemistry) surveying the field of electron transfer in proteins. Spans s:001–s:
