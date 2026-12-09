@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4996975",
   "md_path": "streams/earth-climate/solved/2016-sixteen-years-of-change-in-the-global-terrestrial-human-footprint-an-pmc-4996975.md",
-  "md_sha256": "3feb1790449568972168a343334225eaba3e5cd392ec6cfbe439053f8f278306",
+  "md_sha256": "240c9fa24ca3061bef7a20c5c8af1f6724ecf9d221baf0f5b799caba25c84faa",
   "source_sha256": "f1224f09f7556d9e38b6f7a007f5cabdc94e93e6a876a7e9cbc80b1605d2cf0e",
   "canonical_title": "Sixteen years of change in the global terrestrial human footprint and implications for biodiversity conservation",
   "canonical_year": 2016,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:34:38.744880+00:00"
+  "verified_at": "2026-12-09T06:57:06.495649+00:00"
 }

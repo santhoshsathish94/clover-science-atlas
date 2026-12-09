@@ -161,29 +161,29 @@ breaks_obstacle:
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: b133765745c7
+  memory_snapshot_sha: c789c92e3a8b
   domain_engineer:
     role: eng-07
     exec_on: eng-07
     box: BoxB
     port: '19007'
-    tok_s: 64.26
+    tok_s: 64.58
   clarity_editor:
     role: eng-08
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-08
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-10
+    box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-18
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-12
+    box: BoxD
     score: 5
   blind_critic:
     role: eng-16
