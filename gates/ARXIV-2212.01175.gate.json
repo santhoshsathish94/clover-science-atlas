@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2212.01175",
+  "md_path": "streams/computer-science/solved/2022-flip-graphs-for-matrix-multiplication-arxiv-2212.01175.md",
+  "md_sha256": "59a76f4f69cbe573811f669d75d6f52fa8173f828b9693fbe62794a6c45f24c0",
+  "source_sha256": "5265e4fb819177b0f01738963af5aa919f638f2c646b7a170fba0b9c4438f038",
+  "canonical_title": "Flip Graphs for Matrix Multiplication",
+  "canonical_year": 2022,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:50:11.770039+00:00"
+}
