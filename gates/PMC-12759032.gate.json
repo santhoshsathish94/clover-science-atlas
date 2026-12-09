@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12759032",
+  "md_path": "streams/engineering/solved/2026-decoding-hydrogen-bond-network-of-electrolyte-for-cryogenic-durable-pmc-12759032.md",
+  "md_sha256": "f8c2c4e529359d0fd6c4a9717261377c9bebb15ea64899386f2287c6fe35c4d1",
+  "source_sha256": "e356924ca428bc8f0d6af7c0437ccc47afa45b72729fcbe99dce108c46e827af",
+  "canonical_title": "Decoding Hydrogen-Bond Network of Electrolyte for Cryogenic Durable Aqueous Zinc-Ion Batteries",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:07:44.427591+00:00"
+}
