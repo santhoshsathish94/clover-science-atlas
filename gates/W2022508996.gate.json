@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2022508996",
+  "md_path": "streams/computer-science/solved/2012-learning-hierarchical-features-for-scene-labeling-w2022508996.md",
+  "md_sha256": "4c0c3d92edf8118abb18614165580bc384ff4e063ea2e500708503c95e33dd39",
+  "source_sha256": "bff32daf4bebb53d9d05e083c4b76c5d72361a3115dbbc887372735bef31b7d6",
+  "canonical_title": "Learning Hierarchical Features for Scene Labeling",
+  "canonical_year": 2012,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:10:37.603476+00:00"
+}
