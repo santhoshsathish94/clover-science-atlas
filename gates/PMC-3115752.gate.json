@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3115752",
+  "md_path": "streams/medicine/solved/2009-lean-but-not-obese-fat-is-enriched-for-a-unique-population-of-regula-pmc-3115752.md",
+  "md_sha256": "3c54fab5b165c1f0a02908e207ca253d0c7739c11c7f1f349f7b0e4ce464a248",
+  "source_sha256": "bfaddf2c33898493ee68557657bcfae5331ebb2e20811ac58ee681b44ccfa482",
+  "canonical_title": "Lean, but not obese, fat is enriched for a unique population of regulatory T cells that affect metabolic parameters",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:18:14.268281+00:00"
+}
