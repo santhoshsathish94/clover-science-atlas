@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4016134",
+  "md_path": "streams/biology-genetics/solved/2014-an-ultrasensitive-method-for-quantitating-circulating-tumor-dna-with-pmc-4016134.md",
+  "md_sha256": "3edfa0e5d715d20f2a9862cd8067d8d4d2a5c57a75737429e6d350b5fbed13e0",
+  "source_sha256": "e456f25ee9afc68501027edbdd401da7a91549a1899dc92541a71c78cd6a2364",
+  "canonical_title": "An ultrasensitive method for quantitating circulating tumor DNA with broad patient coverage",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:37:47.144472+00:00"
+}
