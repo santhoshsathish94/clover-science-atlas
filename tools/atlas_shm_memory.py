@@ -18,8 +18,21 @@ _OP_CLASS_SLUGS = {s.replace("_", "-") for s in json.loads((REPO_ROOT / "schema.
 def recall(query: str, exclude_id: str = "", top_k: int = 5) -> dict[str, Any]:
     """GIN `tsvector` + Problem-Structure RRF recall directly from PostgreSQL 16 `shared_buffers` (<4 ms)."""
     t0 = time.perf_counter()
-    words = [w for w in re.findall(r"[a-zA-Z0-9]{3,}", (query or "").lower()) if w not in {"the","and","for","with","from","that","this","into","using","via"}][:14]
-    if not words:
+    _generic_stop = {
+        "the","and","for","with","from","that","this","into","using","via","open","need","human","humanity",
+        "clinical","problem","problems","world","record","bounds","bound","best","known","target","minimize",
+        "maximize","exact","valid","single","round","patients","patient","size","vertices","zero","proving",
+        "prove","sub","theorem","status","source","stuck","words","rows","cols","supported","attempt","violated",
+        "equations","over","expected","coeff","script","error","check","study","based","novel","model","models",
+        "data","method","methods","system","systems","analysis","high","low","fast","large","small","new",
+    }
+    words = []
+    for w in re.findall(r"[a-zA-Z]{4,}", (query or "").lower()):
+        if w not in _generic_stop and w not in words:
+            words.append(w)
+        if len(words) >= 14:
+            break
+    if len(words) < 2:
         return {"hits": [], "latency_ms": 0.0, "backend": "postgresql-16-gin"}
     or_tsq = " | ".join(words)
 
@@ -59,12 +72,22 @@ def recall(query: str, exclude_id: str = "", top_k: int = 5) -> dict[str, Any]:
                     "one_sentence_insight": row[3], "operator": json.loads(row[4] or "{}"), "path": row[5],
                 }
 
-    ranked_ids = sorted(rrf.keys(), key=lambda k: rrf[k], reverse=True)[:top_k]
+    ranked_ids = sorted(rrf.keys(), key=lambda k: rrf[k], reverse=True)
+    q_stem_set = {w[:6] for w in words}
     hits = []
     for nid in ranked_ids:
         m = dict(meta_by_id[nid])
+        doc_blob = f"{m.get('title','')} {m.get('one_sentence_insight','')} {json.dumps(m.get('operator') or {})}".lower()
+        doc_stems = {w[:6] for w in re.findall(r"[a-zA-Z]{4,}", doc_blob) if w not in _generic_stop}
+        shared_specific = len(q_stem_set & doc_stems)
+        # Strict Relevance Gate (Opus Condition #2): require >= 2 distinct domain-specific stem matches!
+        if shared_specific < 2:
+            continue
         m["rrf_score"] = round(rrf[nid], 5)
+        m["shared_specific_stems"] = shared_specific
         hits.append(m)
+        if len(hits) >= top_k:
+            break
     return {"hits": hits, "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2), "backend": "postgresql-16-gin"}
 
 

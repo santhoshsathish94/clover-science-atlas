@@ -40,16 +40,19 @@ STATUS_JSON = Path("/mnt/nvme1/atlas-graph/open_problems_status.json")
 SSH_KEY = "/opt/clover-atlas/gpu_fleet_ed25519"
 
 OPEN_BOXES = [
+    {"box": "BoxA", "host": "151.237.25.16",  "ssh_port": 22887, "base_eng": 0,  "local_port_base": 19000},  # Work-stolen ONLY when problem_driven reading queue == 0!
+    {"box": "BoxB", "host": "151.237.25.16",  "ssh_port": 26971, "base_eng": 4,  "local_port_base": 19004},
+    {"box": "BoxC", "host": "137.175.22.196", "ssh_port": 19751, "base_eng": 8,  "local_port_base": 19008},
     {"box": "BoxD", "host": "151.237.25.16",  "ssh_port": 27101, "base_eng": 12, "local_port_base": 19012},
     {"box": "BoxE", "host": "70.53.222.28",   "ssh_port": 53142, "base_eng": 16, "local_port_base": 19016},
     {"box": "BoxF", "host": "38.34.175.110",  "ssh_port": 13377, "base_eng": 20, "local_port_base": 19020},
 ]
 
 ARENA_GPUS = {
-    "covering_and_codes":     ["eng-12", "eng-13", "eng-14"],
-    "matrix_mult_schemes":    ["eng-15", "eng-16", "eng-17"],
-    "extremal_combinatorics": ["eng-18", "eng-19", "eng-20"],
-    "erdos_lean4":            ["eng-21", "eng-22", "eng-23"],
+    "covering_and_codes":     ["eng-04", "eng-05", "eng-06", "eng-07", "eng-08"],
+    "matrix_mult_schemes":    ["eng-09", "eng-10", "eng-11", "eng-12", "eng-13"],
+    "extremal_combinatorics": ["eng-14", "eng-15", "eng-16", "eng-17", "eng-18"],
+    "erdos_lean4":            ["eng-19", "eng-20", "eng-21", "eng-22", "eng-23"],
 }
 ARENA_TO_STREAM = {
     "covering_and_codes":     "computer-science",
@@ -57,7 +60,8 @@ ARENA_TO_STREAM = {
     "extremal_combinatorics": "mathematics",
     "erdos_lean4":            "mathematics",
 }
-ALL_OPEN_GPUS = [f"eng-{i:02d}" for i in range(12, 24)]
+ALL_OPEN_GPUS = [f"eng-{i:02d}" for i in range(4, 24)]
+BOXA_READING_GPUS = [f"eng-{i:02d}" for i in range(0, 4)]
 
 SHA_CODETABLES_28 = "210a51a3338dd1d7"
 SHA_CODETABLES_64 = "645a032a9f72f3d6"
@@ -289,9 +293,23 @@ class OpenFleet:
             inf["circuit_open_until"] = time.time() + 150.0
         return ok
 
+    def _boxa_available_for_worksteal(self) -> bool:
+        now_t = time.time()
+        if now_t - getattr(self, "_boxa_chk_ts", 0.0) < 15.0:
+            return getattr(self, "_boxa_idle", False)
+        self._boxa_chk_ts = now_t
+        try:
+            with PG.ro_conn() as conn:
+                rem = conn.cursor().execute("SELECT COUNT(*) FROM tasks WHERE selection_tier='problem_driven' AND status IN ('ready','ready_salvage','in_progress')").fetchone()[0]
+            self._boxa_idle = (int(rem) == 0)
+        except Exception:
+            self._boxa_idle = False
+        return self._boxa_idle
+
     def call_engineer(self, arena: str, prompt: str, session_id: str, max_tokens: int = 3400) -> tuple[str, str, str, float]:
         pref = ARENA_GPUS[arena]
-        cands = pref + [e for e in ALL_OPEN_GPUS if e not in pref]
+        extra = BOXA_READING_GPUS if self._boxa_available_for_worksteal() else []
+        cands = pref + [e for e in ALL_OPEN_GPUS if e not in pref] + extra
         chosen = None
         for c in cands:
             if not self.locks[c].locked() and self.is_healthy(c):
@@ -513,10 +531,10 @@ def export_open_problems_ledger() -> None:
     cand_wins = sum(1 for r in probs if "CANDIDATE_WORLD_RECORD" in str(r[8]))
 
     lines = [
-        "# Clover Open-Standing-Problems Discovery Ledger (Live 12-GPU + 32-CPU Squad)",
+        "# Clover Open-Standing-Problems Discovery Ledger (Live 20+4 GPU + 32-CPU Squad)",
         "",
         f"- **Updated (UTC):** `{dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}`",
-        f"- **Fleet Partition:** `12 GPUs` Loop 1 (Research-Paper Atlas `eng-00..11`) + `12 GPUs` Loop 2 (Open-Problem Discovery `eng-12..23` + `k3` 32 CPU threads)",
+        f"- **Fleet Partition:** `20 GPUs` Dedicated New Research (`eng-04..23` + `k3` 32 CPU threads) + `4 GPUs` Problem-Driven Frontier Reading (`eng-00..03`, work-stealing New Research when obstacle queue is clear)",
         f"- **Gate-1 Blind Calibrations Passed:** `{cal_done} / {cal_tot}` | **Total Solver Cycles Run:** `{tot_att[0]}` (mean decode `{tot_att[1]:.1f} tok/s`) | **Candidate New Records (Pending Gate-3 Audit):** `{cand_wins}` | **Obstacles Sent to Harvester:** `{obs_reqs}`",
         f"- **Solver Tools Used Across Attempts:** " + (", ".join(f"`{t}` ({c})" for t, c in tool_rows) or "`starting`"),
         "",
@@ -545,8 +563,8 @@ def export_open_problems_ledger() -> None:
     LEDGER_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     STATUS_JSON.write_text(json.dumps({
         "updated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "parallel_open_gpus": 12,
-        "parallel_atlas_gpus": 12,
+        "parallel_open_gpus": 20,
+        "parallel_atlas_gpus": 4,
         "gate1_calibrated": f"{cal_done}/{cal_tot}",
         "total_cycles": tot_att[0],
         "mean_decode_tok_s": round(float(tot_att[1]), 2),
@@ -766,7 +784,7 @@ def arena_worker_loop(fleet: OpenFleet, arena: str, slot_idx: int, stop_ev: thre
             telem_rec = {
                 "ts": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "model": "qwen4-35b-a3b",
-                "parallel_open_instances": 12,
+                "parallel_open_instances": 20,
                 "arena": arena,
                 "problem_id": pid,
                 "gate_stage": prob["gate_stage"],
@@ -799,12 +817,12 @@ def main() -> None:
     export_open_problems_ledger()
     fleet = OpenFleet()
     healthy = [e for e in ALL_OPEN_GPUS if fleet.is_healthy(e)]
-    print(f"[open-research-12gpu] Active Open-Problem GPUs: {len(healthy)}/12 -> {healthy}", flush=True)
+    print(f"[open-research-20gpu] Active Dedicated Open-Problem GPUs: {len(healthy)}/20 (+4 BoxA work-steal when idle) -> {healthy}", flush=True)
 
     stop_ev = threading.Event()
     threads = []
     for arena in ARENA_GPUS.keys():
-        for slot in range(3):
+        for slot in range(5):
             t = threading.Thread(target=arena_worker_loop, args=(fleet, arena, slot, stop_ev), name=f"open-{arena[:6]}-{slot}", daemon=True)
             t.start()
             threads.append(t)

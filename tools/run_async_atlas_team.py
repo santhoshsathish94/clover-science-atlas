@@ -167,7 +167,7 @@ def call_role(
     sys_prompt = load_live_role_prompt(role_eid, stream=stream)
     # 12 + 12 Split: Loop 1 (Research-Paper Atlas) executes physically ONLY on eng-00..eng-11 (BoxA+BoxB+BoxC = 12 GPUs);
     # role_eid keeps its dedicated CONTEXT.md & provenance, while eng-12..eng-23 are reserved 100% for Loop 2 Open-Problem Research!
-    _atlas_12 = [f"eng-{i:02d}" for i in range(12)]
+    _atlas_12 = [f"eng-{i:02d}" for i in range(4)]  # 20+4 Split: BoxA (eng-00..03) = 4 Problem-Driven Reading GPUs
     _raw_cands = pool_candidates or [role_eid]
     candidates = [c for c in _raw_cands if c in _atlas_12] + [c for c in _atlas_12 if c not in _raw_cands]
     exec_eid = None
@@ -380,7 +380,7 @@ def promote_sealed_to_main(state: TeamState, role_eid: str, rel_md_path: str, md
         gate_full.parent.mkdir(parents=True, exist_ok=True)
         gate_full.write_text(gate_content, encoding="utf-8")
 
-        subprocess.check_call(["git", "-C", str(REPO_ROOT), "add", rel_md_path, gate_rel_path, "workers", "streams"], stdout=subprocess.DEVNULL)
+        subprocess.check_call(["git", "-C", str(REPO_ROOT), "add", rel_md_path, gate_rel_path, "workers", "streams", "open_problems"], stdout=subprocess.DEVNULL)
         subprocess.check_call(["git", "-C", str(REPO_ROOT), "commit", "-m", commit_msg], stdout=subprocess.DEVNULL)
         subprocess.check_call(["git", "-C", str(REPO_ROOT), "push", "-f", f"/srv/atlas/forks/{role_eid}.git", "HEAD:promoted-main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if subprocess.run(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
@@ -1125,8 +1125,8 @@ def main() -> None:
                 rows = conn.cursor().execute("""
                     SELECT stream,
                            SUM(CASE WHEN status IN ('trusted','in_progress') THEN 1 ELSE 0 END) AS active_or_done,
-                           SUM(CASE WHEN status IN ('ready','ready_salvage') THEN 1 ELSE 0 END) AS rdy
-                    FROM tasks GROUP BY stream HAVING SUM(CASE WHEN status IN ('ready','ready_salvage') THEN 1 ELSE 0 END) > 0
+                           SUM(CASE WHEN selection_tier='problem_driven' AND status IN ('ready','ready_salvage') THEN 1 ELSE 0 END) AS rdy
+                    FROM tasks GROUP BY stream HAVING SUM(CASE WHEN selection_tier='problem_driven' AND status IN ('ready','ready_salvage') THEN 1 ELSE 0 END) > 0
                     ORDER BY active_or_done ASC, rdy DESC
                 """).fetchall()
             if not rows:
@@ -1170,7 +1170,7 @@ def main() -> None:
             time.sleep(20)
 
     threads: list[threading.Thread] = []
-    for w_i in range(18):
+    for w_i in range(6):
         t = threading.Thread(target=fair_work_stealing_loop, args=(w_i,), name=f"pipe-{w_i:02d}", daemon=True)
         t.start()
         threads.append(t)
@@ -1185,8 +1185,8 @@ def main() -> None:
             with PG.ro_conn() as conn:
                 rem = conn.cursor().execute("SELECT COUNT(*) FROM tasks WHERE status IN ('ready', 'ready_salvage', 'in_progress')").fetchone()[0]
             if rem == 0:
-                print("[async-team] Queue exhausted!", flush=True)
-                break
+                time.sleep(10)
+                continue
             cur_tr = state.counters.get("trusted", 0)
             if cur_tr > 0 and cur_tr % 20 == 0 and state.counters.get("last_canary_at", 0) != cur_tr:
                 state.counters["last_canary_at"] = cur_tr

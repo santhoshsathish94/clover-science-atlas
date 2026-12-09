@@ -283,14 +283,14 @@ def claim_task_skip_locked(stream: str, worker_tag: str, priority_ids: list[str]
             if priority_ids:
                 cur.execute("""
                     SELECT id, coalesce(solved_by, '') FROM tasks
-                    WHERE id = ANY(%s) AND stream = %s AND status = 'ready'
+                    WHERE id = ANY(%s) AND stream = %s AND selection_tier = 'problem_driven' AND status = 'ready'
                     FOR UPDATE SKIP LOCKED LIMIT 1
                 """, (priority_ids, stream))
                 picked = cur.fetchone()
             if not picked:
                 cur.execute("""
                     SELECT id, coalesce(solved_by, '') FROM tasks
-                    WHERE stream = %s AND status IN ('ready', 'ready_salvage') AND n_spans >= 12
+                    WHERE stream = %s AND selection_tier = 'problem_driven' AND status IN ('ready', 'ready_salvage') AND n_spans >= 10
                     ORDER BY CASE WHEN status='ready' THEN 0 ELSE 1 END, field_pct DESC, n_spans DESC
                     FOR UPDATE SKIP LOCKED LIMIT 1
                 """, (stream,))
