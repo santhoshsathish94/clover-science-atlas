@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3089591",
+  "md_path": "streams/neuroscience/solved/2011-functional-specificity-of-local-synaptic-connections-in-neocortical-pmc-3089591.md",
+  "md_sha256": "eae16b43c3c8001c1796a01e18057b0748c1a7e1edff4a270efd57a1e807d281",
+  "source_sha256": "7123b258801e481c7d0af8f5c1c16cf5d14f0fe7c26c4c0eb89c429ee126d0bb",
+  "canonical_title": "Functional specificity of local synaptic connections in neocortical networks",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:07:27.458344+00:00"
+}
