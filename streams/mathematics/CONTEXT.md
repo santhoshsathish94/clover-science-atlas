@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:53 UTC] `ARXIV-2209.05949` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:58 UTC] `ARXIV-2211.13973` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:05 UTC] `ARXIV-2210.15966` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:10 UTC] `ARXIV-2210.08208` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
@@ -19,3 +18,4 @@
 - [2026-12-08 23:54 UTC] `ARXIV-1107.5428` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:55 UTC] `ARXIV-1112.4015` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 33, in <module>\nAssertionError: E_2(tau) should have nonzero imaginary part for generic tau'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:58 UTC] `ARXIV-1206.1551` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 00:14 UTC] `ARXIV-2110.06129` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!

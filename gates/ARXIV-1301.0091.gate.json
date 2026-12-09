@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1301.0091",
+  "md_path": "streams/engineering/solved/2013-on-the-robust-optimal-stopping-problem-arxiv-1301.0091.md",
+  "md_sha256": "2b68ecae38a4b94fe21c67b578784be673d7511eea7587799d05212dfc7072fa",
+  "source_sha256": "2db956966691244c8d7d6ac3305679cfbda4c8472e0177e53343ce3257204213",
+  "canonical_title": "On the Robust Optimal Stopping Problem",
+  "canonical_year": 2013,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:16:48.002234+00:00"
+}
