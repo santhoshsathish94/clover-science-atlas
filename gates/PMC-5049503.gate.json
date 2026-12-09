@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5049503",
+  "md_path": "streams/medicine/solved/2016-antiretroviral-therapy-for-the-prevention-of-hiv-1-transmission-pmc-5049503.md",
+  "md_sha256": "d06ab1ce8d30ac56c7c09c76c554e70c96775d1f4154d020107b4e49e41f19af",
+  "source_sha256": "8571e4a71253c94f9251c228bf81a5421296293513eda2927fccd6f982014ee2",
+  "canonical_title": "Antiretroviral Therapy for the Prevention of HIV-1 Transmission",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:48:22.981119+00:00"
+}
