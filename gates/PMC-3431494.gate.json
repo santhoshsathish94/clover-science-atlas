@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3431494",
+  "md_path": "streams/biology-genetics/solved/2012-annotation-of-functional-variation-in-personal-genomes-using-regulom-pmc-3431494.md",
+  "md_sha256": "b211a17619163bd49278ffdc7d5b1895b761ebb3b59c0fe8549dd1c6e038cfef",
+  "source_sha256": "00fd2bb04b5c3ae95d91b2845402a28d2ac8947e48ec09bd912247306da9ea10",
+  "canonical_title": "Annotation of functional variation in personal genomes using RegulomeDB",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:48:27.431319+00:00"
+}
