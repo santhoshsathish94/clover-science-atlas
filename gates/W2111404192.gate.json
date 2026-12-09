@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2111404192",
+  "md_path": "streams/economics/solved/2016-general-education-vocational-education-and-labor-market-outcomes-ove-w2111404192.md",
+  "md_sha256": "c803b49789fbc9f9ce195295adfb5ad72940de3c60c8f29094fa7454aee5d774",
+  "source_sha256": "8fe9cfe2cca20b3b57aa97a0a072e1d86c97ecafa3949300930dffa610bf702c",
+  "canonical_title": "General Education, Vocational Education, and Labor-Market Outcomes over the Lifecycle",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T05:53:36.436349+00:00"
+}
