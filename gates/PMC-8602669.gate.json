@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8602669",
+  "md_path": "streams/earth-climate/solved/2021-global-predictions-of-primary-soil-salinization-under-changing-clima-pmc-8602669.md",
+  "md_sha256": "d679a3d30058a2d024ffd8ce3f06bf637de680510ab0f1574bba4be4e8ce9817",
+  "source_sha256": "ccd660d91656f6fd5ae9b8cac3e247a3983d54f86db77ab7e55759dcbea42d30",
+  "canonical_title": "Global predictions of primary soil salinization under changing climate in the 21st century",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:17:18.265012+00:00"
+}
