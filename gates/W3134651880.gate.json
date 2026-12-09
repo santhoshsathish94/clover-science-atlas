@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3134651880",
+  "md_path": "streams/ai-solved-science/solved/2021-hunger-games-search-visions-conception-implementation-deep-analysis-w3134651880.md",
+  "md_sha256": "b383442854f1b4410927266d04fd8cd615151b34faf41fcbfc9ae8b603b54600",
+  "source_sha256": "60f0d8dea7167cc0b392eea7f2d35a3767ab1e82e1fcb7ddcc082a93aec06dbf",
+  "canonical_title": "Hunger games search: Visions, conception, implementation, deep analysis, perspectives, and towards performance shifts",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:34:00.809145+00:00"
+}
