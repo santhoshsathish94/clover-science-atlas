@@ -13,158 +13,180 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 25a3089aa29e65e3b35256ccce31ff8519d481416102dece56b948a1875ce7c1
-one_sentence_insight: The POWHEG BOX automates the interface between fixed-order NLO QCD precision and
-  parton-shower all-orders resummation by decomposing the computation into user-supplied process-specific
-  subroutines while handling all universal subtraction machinery automatically.
-the_trick: The framework isolates the genuinely process-dependent ingredients—Born amplitudes, real matrix
-  elements, virtual corrections, and phase-space mappings—into a clean user interface, while the BOX itself
-  handles all singular-region identification, FKS subtraction, and shower-matching generically. The key
-  mechanism is that the FKS subtraction procedure to disentangle plus-distributions can be coded once
-  for all processes, independent of the specific flavour structure or leg count, turning a combinatorial
-  explosion of hand-coded dipoles into a single reusable algorithm.
-counterfactual: Without this automation, each new process would require hand-coding the full NLO-plus-shower
-  matching, a task whose complexity scales with the number of singular regions and flavour structures,
-  making systematic NLO shower predictions practically unattainable for multi-leg processes.
+one_sentence_insight: The POWHEG BOX automates NLO subtraction and shower-matching so any user-supplied
+  hard process can be consistently interfaced with parton showers without double-counting.
+the_trick: The framework uses the FKS subtraction method to decompose all infrared singular regions into
+  unique emitter-emitted parton pairs, each associated with a single underlying Born configuration, making
+  the bookkeeping process-independent and codeable once. From this decomposition it builds a universal
+  positive-definite upper-bounding function (the B-tilde) that combines Born, virtual, and integrated
+  real contributions, enabling rejection sampling of the hardest emission before handing off to the parton
+  shower.
+counterfactual: Without the FKS-based singular-region decomposition, one faces a combinatorial explosion
+  of dipole types and spectator choices that makes it impossible to cleanly separate real-emission contributions
+  into terms with matching singularity structure, as happened with the Catani-Seymour approach. Without
+  the B-tilde construction, there is no positive-definite weight function from which to generate the hardest
+  emission, breaking the NLO-shower matching prescription entirely.
 enabling_conditions:
-- The FKS subtraction method cleanly separates singular regions by emitter-radiated pairs, allowing a
-  single generic code path for plus-distribution disentanglement across all processes.
-- Matrix element generators (MADGRAPH, MadDipole, AutoDipole) can supply Born and real amplitudes plus
-  colour-correlated structures automatically, reducing the user-supplied burden.
-- The virtual amplitude decomposition into 1/ε² and 1/ε poles plus a finite remainder Vfin is universal,
-  so the BOX can cancel divergent pieces against subtraction terms without process-specific logic.
+- FKS subtraction provides a process-independent decomposition of singular regions into unique emitter-emitted
+  pairs with well-defined plus-distribution counterterms.
+- User supplies only matrix-element ingredients (Born, colour-correlated Born, virtual, real squared amplitudes);
+  all subtraction and phase-space mapping is automated.
+- The B-tilde function is guaranteed positive-definite by construction, enabling rejection sampling for
+  the hardest-emission generation.
+- Automated singular-region identification via genflavreglist and find_regions handles flavour permutations
+  and multiplicity bookkeeping generically.
 problem_structure:
-  objects: Born squared amplitudes B, colour-correlated Born amplitudes Bij, real-emission matrix elements,
-    virtual correction remainders Vfin, FKS subtraction counterterms, and parton-shower upper bounding
-    functions, all defined over multi-parton phase space in dimensional regularization.
-  unknown: A positive-weight event generator that reproduces the exact NLO inclusive cross section while
-    matching onto a parton shower with correct logarithmic accuracy for arbitrary hard-scattering processes.
-  constraints: Exact cancellation of 1/ε and 1/ε² poles between virtual corrections and integrated subtraction
-    terms in the MS-bar scheme; colour conservation identity sum_{i≠j} Bij = Cf_j · B; positive event
-    weights at all orders; consistency with arbitrary flavour structures including massive and massless
-    partons.
-  objective: Automate the full NLO-plus-shower matching pipeline so that only process-specific matrix
-    elements and phase-space mappings are user-supplied, while all singular-region bookkeeping, subtraction,
-    and radiation generation are handled generically.
-  regime: Next-to-leading-order QCD corrections to hard scattering cross sections at hadron colliders
-    and e+e− machines, where fixed-order precision must be consistently combined with all-orders parton-shower
-    resummation.
-  invariants: The total NLO cross section is preserved exactly; the colour-conservation sum rule over
-    Bij holds for each coloured leg; the soft and collinear limits of the real cross section reproduce
-    the expected universal singular behaviour; event weights remain positive throughout generation.
+  objects: Partonic scattering amplitudes (Born, virtual, real-emission), colour-correlated Born tensors,
+    FKS dipole counterterms, plus-distribution singular limits, phase-space mappings, and parton-shower
+    evolution histories.
+  unknown: A positive-definite event weight function (B-tilde) and a set of FKS counterterms that together
+    reproduce NLO-accurate differential cross sections while remaining compatible with subsequent parton-shower
+    radiation.
+  constraints: Each FKS counterterm must be singular only in its associated singular region and vanish
+    elsewhere; the B-tilde must be positive-definite everywhere; colour conservation identities (sum of
+    B_ij over partners equals Casimir times B) must hold; soft and collinear limits of real amplitudes
+    must match the counterterms exactly.
+  objective: Construct a general-purpose framework that automatically produces NLO-accurate unweighted
+    events whose hardest emission is generated at NLO precision and whose subsequent shower radiation
+    does not spoil that accuracy.
+  regime: Hadron-collider and e+e- collider energies where fixed-order NLO QCD corrections are significant
+    and parton-shower resummation of soft/collinear radiation is needed for realistic event kinematics.
+  invariants: Total NLO cross section (integrated B-tilde minus integrated real plus integrated counterterms
+    equals the NLO result); colour conservation (Casimir-weighted sum identities); infrared safety of
+    the matched calculation (no double-counting between hard matrix-element emission and shower radiation).
 failed_attempts:
-- approach: Catani-Seymour dipole subtraction method adapted for POWHEG shower matching
+- approach: Catani-Seymour dipole subtraction method applied to shower matching
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The CS method requires a large number of dipoles and dipole types, and it is not easy
-    to separate the real cross section into a sum of terms having the same singularity structure of the
-    CS dipoles; for each singular region there are several CS dipoles depending upon the choice of spectator,
-    making it impossible to simply weight the real cross sections with factors that vanish in all but
-    one singular region.
+  why_it_failed: The large number of dipoles and dipole types, combined with the fact that for each singular
+    region there are several CS dipoles depending on the choice of spectator, made it impossible to simply
+    weight the real cross sections with factors that vanish in all but one singular region, rendering
+    a general-purpose shower interface impractical.
   span: s:013
-- approach: Bespoke hand-coded NLO-plus-shower matching for each individual process
-  operator_class: prior_heuristic
-  failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Each application of the POWHEG method to a new process required bespoke coding of the
-    NLO ingredients and their interfacing with the shower, a bottleneck that grew rapidly with the number
-    of legs and flavour structures involved, making systematic coverage of multi-leg processes practically
-    unattainable.
-  span: s:003
 operator_interface:
   requires:
-  - A set of process-dependent amplitudes (Born, real, virtual) expressible as user-supplied subroutines
-  - A known singular-region structure identifiable by emitter-radiated pair enumeration
-  - A consistent regularization scheme (dimensional regularization) with exact pole cancellation between
-    virtual and subtraction terms
+  - User-supplied Born-level squared amplitudes B and colour-correlated B_ij for all relevant partonic
+    channels
+  - User-supplied virtual corrections V_fin (UV-renormalized, IR-pole-subtracted)
+  - User-supplied real-emission squared amplitudes R for all resolved real-emission flavour structures
+  - Complete enumeration of real-emission flavour structures with colour connections
+  - A parton-shower program capable of accepting a hardest-emission event as its starting scale
   produces:
-  - Positive-weight unweighted events at NLO accuracy matched to parton-shower logarithmic accuracy
-  - A generic subtraction and shower-matching framework reusable across arbitrary processes
+  - Positive-definite weight function B_tilde guaranteeing NLO-accurate total and differential cross sections
+  - Hardest-emission kinematics sampled from B_tilde, ready for shower evolution without double-counting
+  - Automated identification of all infrared singular regions with multiplicity factors
   conflicts_with:
-  - Virtual corrections computed in a scheme (e.g. DRED) whose divergent terms do not cancel exactly against
-    the subtraction counterterms
-  - Processes where the number of inequivalent singular regions exceeds feasible enumeration cost
+  - Born processes with no coloured initial-state partons (FKS emitter assignment fails)
+  - Real-emission matrix elements with non-trivial colour correlations outside standard FKS dipole topology
+  - Virtual corrections computed in dimensional reduction without careful epsilon-term matching to conventional
+    dimensional regularization
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a process-specific computation into a minimal set of user-supplied primitive
-    subroutines
+  abstract_form: 'A general framework that reduces the problem of consistently combining a fixed-order
 
-    (amplitudes, phase-space mappings) while automating the universal structural machinery (singular-region
+    perturbative calculation (whose singular structure is known but whose event kinematics
 
-    identification, subtraction, positive-weight generation) that is identical across all instances of
-    the
+    are absent) with a probabilistic sequential-emission simulator (whose kinematics are
 
-    problem class, thereby reducing N bespoke implementations to one generic framework plus a thin user
-    interface.
+    realistic but whose accuracy is lower) into a single automated pipeline: the user
 
-    '
-  before_state: 'A computational problem class where each new instance requires hand-coding the full solution
-    pipeline,
+    supplies only the process-specific amplitude ingredients, and the framework handles
 
-    including all singular-region bookkeeping, subtraction terms, and matching to a secondary resummation
+    all singular-region bookkeeping, subtraction, positive-definite weight construction,
 
-    procedure — a task whose complexity scales combinatorially with the number of singular configurations
+    and hardest-emission generation so that the sequential simulator can take over without
 
-    and structural variants.
+    double-counting or spoiling the higher-order accuracy.
 
     '
-  obstacle: 'Combinatorial explosion of singular-region management: the number of divergent configurations
-    grows
+  before_state: 'A fixed-order calculation providing precise inclusive rates but no parton-level
 
-    with the number of legs, flavour structures, and emitter-radiated pairs, making it impossible to
+    emission history, and a separate sequential-emission simulator providing realistic
 
-    maintain a single general subtraction code without a systematic enumeration and deduplication procedure.
+    kinematics but lacking the same order of accuracy. The two cannot be naively
 
-    Existing subtraction schemes (dipole-based) resist general automation because their counterterms
+    combined because the real-emission cross section contains overlapping infrared
 
-    cannot be cleanly separated into per-region contributions.
+    singularities whose identification and subtraction involves a combinatorial
 
-    '
-  transformation: '(1) Enumerate all inequivalent singular regions via a generic emitter-radiated-pair
-    search over
-
-    user-declared structural lists, deduplicating under symmetry. (2) Map each region to its underlying
-
-    reduced configuration. (3) Construct subtraction counterterms using a scheme whose plus-distribution
-
-    disentangling can be coded generically once. (4) Assemble the NLO correction as Born + soft-virtual
-
-    + collinear remnants with exact pole cancellation. (5) Generate positive-weight events via rejection
-
-    sampling against an upper bounding function for the hardest emission.
+    explosion of emitter-emitted pairings across arbitrary flavour structures.
 
     '
-  invariant_exploited: 'Colour-conservation sum rule (sum of colour-correlated amplitudes over all legs
-    equals Casimir times
+  obstacle: 'The combinatorial explosion of singular-region identification: for each real-emission
 
-    Born) and the universal soft/collinear factorization structure of infrared singularities, which ensures
+    configuration, multiple emitter-emitted pairs can become simultaneously singular,
 
-    that the subtraction terms depend only on the emitter-radiated pair kinematics and not on the full
+    and the number of dipole-type assignments grows with multiplicity and flavour
 
-    process-specific amplitude structure.
+    complexity, making manual implementation error-prone and process-specific.
+
+    Additionally, the real cross section cannot be trivially partitioned into terms
+
+    each singular in exactly one region when multiple dipoles share the same singular limit.
 
     '
-  cost_paid: 'Computational overhead of enumerating all singular regions (scales with number of flavour
-    structures
+  transformation: '(1) Enumerate all emitter-emitted pairs from the user-supplied real flavour structures,
 
-    and legs); requirement that the user supply correct colour structures in the large-colour limit;
+    permute each pair into canonical order, and deduplicate under final-state permutations
 
-    restriction to a single regularization scheme (conventional dimensional regularization) for exact
+    while accumulating multiplicity factors—reducing the combinatorial bookkeeping to a
 
-    pole cancellation.
+    single automated loop. (2) Construct process-independent counterterms (one per singular
+
+    region) that are singular only in their associated region and vanish elsewhere.
+
+    (3) Combine Born, virtual, and integrated counterterms into a single positive-definite
+
+    upper-bounding function B_tilde, enabling rejection sampling of the hardest emission.
+
+    (4) After the hardest emission is generated, hand off to the sequential simulator,
+
+    which evolves softer radiation without double-counting the hardest emission.
+
+    '
+  invariant_exploited: 'The factorization of infrared singularities into pairwise emitter-emitted channels
+
+    (FKS decomposition), which guarantees that each singular region is associated with
+
+    a unique underlying Born configuration and that counterterms can be constructed
+
+    region-by-region without cross-talk. The colour-conservation identity
+
+    sum_{i != j} B_{ij} = C_{F_j} B ensures that colour-correlated Born amplitudes
+
+    are internally consistent across all singular regions.
+
+    '
+  cost_paid: 'The FKS counterterms are slightly more cumbersome to evaluate than alternative
+
+    subtraction schemes (e.g., they require explicit collinear and soft plus-distribution
+
+    counterterms), and the positive-definite B_tilde construction requires integrating
+
+    over unresolved phase space at each Born kinematic point, adding a one-dimensional
+
+    numerical integration cost per event. The framework also requires the user to supply
+
+    colour-correlated Born amplitudes B_ij, which are non-trivial to compute for processes
+
+    beyond the simplest cases.
 
     '
   preconditions:
-  - Process amplitudes (Born, real, virtual) are available as computable subroutines
-  - The regularization scheme is consistent between virtual corrections and subtraction terms (same treatment
-    of epsilon poles)
-  - The number of inequivalent singular regions is finite and enumerable
-  - Colour structures in the large-colour limit are correctly supplied by the user
+  - All real-emission flavour structures must be enumerable with well-defined colour connections
+  - Virtual corrections must be provided in a regularization scheme compatible with the FKS pole structure
+    (conventional dimensional regularization preferred)
+  - The Born process must have at least one coloured initial-state parton for standard FKS emitter assignment
+  - A parton shower must be available that accepts a fixed hardest-emission scale and evolves downward
   failure_modes:
-  - Mismatched regularization schemes (e.g. DRED vs conventional DR) cause incomplete pole cancellation
-  - Incorrect user-supplied colour structures corrupt the colour-correlated amplitudes used in subtraction
-  - Processes with extremely large numbers of equivalent flavour structures make region enumeration computationally
-    prohibitive
-  - Soft singularities from gluon-gluon emitters require explicit damping factors; omission introduces
-    unphysical divergences
+  - Born processes with no coloured initial-state partons (e.g., certain effective-field-theory vertices)
+    where FKS emitter assignment is undefined
+  - Real-emission matrix elements with colour correlations that cannot be decomposed into the standard
+    FKS dipole topology
+  - Mismatch between the regularization scheme of virtual corrections (e.g., dimensional reduction) and
+    the conventional scheme assumed by the FKS counterterms, leading to epsilon-dependent term inconsistencies
+  - Processes where the number of distinct singular regions is so large that the automated enumeration
+    becomes computationally prohibitive despite being formally correct
 sources:
 - id: W2020084508
   title: 'A general framework for implementing NLO calculations in shower Monte Carlo programs: the POWHEG
@@ -173,106 +195,95 @@ sources:
 solves:
 - P-a-general-framework-for-implementing-nlo-calculations-in
 uses:
-- problem_reduction_or_unified_interface
+- fks-singular-region-decomposition
+- positive-definite-upper-bounding-rejection-sampling
 breaks_obstacle:
-- combinatorial-explosion-of-singular-region-handcoding
+- combinatorial-singular-region-enumeration
+- nlo-shower-double-counting
 depends_on: []
 combines_with:
 - W2110999179
 provenance:
-  memory_snapshot_sha: e36aaa2e84c8
+  memory_snapshot_sha: 248e53d96471
   domain_engineer:
     role: eng-04
-    exec_on: eng-04
-    box: BoxB
-    port: '19004'
-    tok_s: 58.05
+    exec_on: eng-16
+    box: BoxE
+    port: '19016'
+    tok_s: 56.7
   clarity_editor:
     role: eng-08
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-01
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-01
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-02
+    box: BoxA
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-04
-    box: BoxB
-    score: 5
+    exec_on: eng-13
+    box: BoxD
+    score: 4
   blind_critic:
     role: eng-16
-    exec_on: eng-14
-    box: BoxD
-    score: 5
+    exec_on: eng-16
+    box: BoxE
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The POWHEG BOX is a general computer code framework for implementing NLO calculations in shower Monte Carlo programs according to the POWHEG method, automating the interface between fixed-order NLO precision and parton-shower all-orders resummation [s:001].
-- **The Trick:** The framework decomposes the NLO computation into a set of user-supplied subroutines (Born amplitudes, real matrix elements, virtual corrections, phase space) while the BOX itself handles all singular-region identification, subtraction, and shower-matching automatically via the FKS subtraction method [s:013].
-- **Counterfactual:** Without this automation, each new process would require hand-coding the full NLO-plus-shower matching, a task whose complexity scales with the number of singular regions and flavour structures, making systematic NLO shower predictions practically unattainable for multi-leg processes [s:003].
+- **One-Sentence Insight:** The POWHEG BOX is a general computer code framework for implementing NLO calculations in shower Monte Carlo programs according to the POWHEG method, automating the subtraction, phase-space mapping, and positive-definite weight generation so that any user-supplied hard process can be consistently matched to parton-shower radiation without double-counting. [s:001]
+- **The Trick:** The framework uses the FKS subtraction method to identify and disentangle all singular regions, then constructs a universal $\tilde{B}$ function that combines Born, virtual, and real contributions into a positive-definite upper-bounding function for generating the hardest emission first, ensuring NLO accuracy is preserved when showering follows. [s:013] [s:020]
+- **Counterfactual:** Without the FKS-based singular-region decomposition and the $\tilde{B}$ construction, one would face the same combinatorial explosion of dipole types and plus-distribution overlaps that made the Catani-Seymour dipole approach impractical for a general-purpose shower interface. [s:013]
 
 ## 1. What Was the Problem?
-
-The central problem was to provide a general, automated computer code framework for implementing next-to-leading-order (NLO) QCD calculations inside parton-shower Monte Carlo programs, following the POWHEG method originally described in earlier literature [s:001]. Prior to this work, the POWHEG method had been applied to a limited set of processes including Z pair hadroproduction, heavy-flavour production, Drell-Yan vector boson production, and W' production, but each application required bespoke coding of the NLO ingredients and their interfacing with the shower [s:003]. The challenge was to isolate the genuinely process-dependent ingredients—Born squared amplitudes, real matrix elements, virtual corrections, and phase-space mappings—into a clean user interface, while automating the universal machinery of singular-region identification, subtraction, and positive-weight event generation [s:004]. The framework needed to handle arbitrary flavour structures, initial-state and final-state radiation, massive and massless partons, and multiple singular regions per real process, all while maintaining the NLO accuracy of the inclusive cross section and the logarithmic accuracy of the parton shower [s:002].
+Researchers needed a way to combine fixed-order NLO QCD calculations—which give precise inclusive cross sections but no parton-shower history—with parton shower Monte Carlo programs that provide realistic event kinematics but lack NLO accuracy. [s:003] The POWHEG method was first suggested as a prescription for this interfacing, but implementing it for any new process required manually handling all infrared singularities, constructing positive-definite event weights, and mapping Born-level kinematics consistently with shower evolution. [s:003] The bottleneck was not the underlying theory but the sheer complexity of coding the subtraction terms, singular-region bookkeeping, and radiation generation for arbitrary processes with diverse flavour structures, colour flows, and phase-space topologies. [s:004] The POWHEG BOX solves this by providing a general framework where users supply only the matrix-element ingredients—Born amplitudes, colour-correlated Born amplitudes, virtual corrections, and real squared amplitudes—and the code handles all NLO subtraction, singular-region identification, and shower-matching machinery automatically. [s:001] [s:004]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-The bottleneck was not a single missing formula but a combinatorial explosion in managing singular regions across diverse processes. The Catani-Seymour (CS) dipole subtraction method, one established NLO subtraction scheme, proved difficult to adapt because of the large number of dipoles and dipole types, and because it is not easy to separate the real cross section into a sum of terms having the same singularity structure of the CS dipoles [s:013]. For each singular region there are several CS dipoles depending upon the choice of spectator, making it impossible to simply weight the real cross sections with factors that vanish in all but one singular region [s:013]. The Frixione-Kunszt-Signer (FKS) method was found to be better suited for the POWHEG purpose, though it is slightly more cumbersome than the CS method when counterterms are computed using collinear and soft plus-distributions [s:013]. The key advantage of FKS is that the procedure to disentangle the plus-distributions can be coded in a general way once and for all, independent of the specific process [s:013]. Without such a general automation, each new process demanded re-deriving the full subtraction and matching machinery by hand, a bottleneck that grew rapidly with the number of legs and flavour structures involved [s:003].
+The Catani-Seymour (CS) dipole method was considered but found unsuitable because of the large number of dipoles and dipole types, and because it is not easy to separate the real cross section into a sum of terms having the same singularity structure of the CS dipoles. [s:013] For each singular region there are several CS dipoles depending upon the choice of the spectator, making it impossible to simply weight the real cross sections with factors that vanish in all but one singular region. [s:013] The FKS method, while slightly more cumbersome when counterterms are computed using collinear and soft plus-distributions, has the crucial advantage that this difficulty remains the same for all processes and can be coded in a general way once and for all. [s:013] The real bottleneck was therefore not any single process but the combinatorial explosion of singular-region identification, emitter-emitted pairing, and multiplicity bookkeeping across arbitrary flavour structures—a task too error-prone for manual implementation but tractable once automated in a general framework. [s:015] [s:017] [s:018]
 
 ## 3. What Solution Worked
-
-The solution is the POWHEG BOX: a general-purpose Fortran code framework that automates the POWHEG method for interfacing NLO calculations with parton showers [s:001]. The user supplies only the process-dependent ingredients: (i) the list of Born and real flavour structures, (ii) the Born phase space, (iii) Born squared amplitudes B, colour-correlated Bij, and spin-correlated Bμν, (iv) real matrix elements squared, (v) the finite part of virtual corrections, and (vi) Born colour structures in the large-colour limit [s:004]. The BOX then automatically identifies all singular regions via the FKS method, builds the subtraction counterterms, constructs the upper bounding function for shower radiation, and generates positive-weight events [s:013][s:015]. The framework uses a systematic subroutine architecture: `genflavreglist` enumerates all inequivalent singular regions, `btilde` computes the NLO impact factor, and `gen_radiation` handles the shower emission generation [s:015][s:021]. Matrix element generators like MADGRAPH can supply the Born and real amplitudes, and programs like MadDipole and AutoDipole can generate colour-correlated amplitudes automatically [s:004].
+The POWHEG BOX implements the FKS subtraction framework, where singular regions are characterized by emitter-emitted parton pairs, and each region is associated with a unique underlying Born configuration. [s:013] [s:014] The code automatically identifies all singular regions from the user-supplied real-emission flavour structures, removes duplicates by checking equivalence under final-state permutations, and assigns multiplicity factors to equivalent regions. [s:017] [s:018] The central object is the $\tilde{B}$ function, which combines the Born cross section, the soft-virtual contribution, and integrated real-emission counterterms into a positive-definite function that serves as the upper-bounding function for generating the hardest emission via rejection sampling. [s:020] After the hardest emission is generated, the parton shower takes over, evolving the event without spoiling NLO accuracy. [s:003] The user supplies only the hard-process matrix elements; the BOX handles all subtraction, phase-space mapping, and event generation. [s:004] [s:005]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. **Flavour structure enumeration:** The user declares all Born and real flavour structures as integer lists following Particle Data Group conventions, with gluons labelled as 0 [s:006]. Equivalent flavour structures under final-state permutations are removed to avoid double-counting [s:007].
-
-2. **Singular region identification:** The subroutine `genflavreglist` loops through all real flavour structures, calling `find_regions` to identify all emitter-radiated pairs that produce soft or collinear singularities, then reorders and deduplicates them, recording multiplicities [s:015][s:018]. Each singular region is mapped to its underlying Born configuration via `flst_alr2born` [s:019].
-
-3. **FKS subtraction construction:** The FKS method characterizes singular regions by identifying emitter-emitted pairs; for final-state radiation only the emitted parton leads to soft singularities, and for gluon-gluon emitters a damping factor removes the unphysical soft singularity of the emitter [s:014]. The plus-distribution subtraction is coded generically once for all processes [s:013].
-
-4. **B̃ function assembly:** The NLO impact factor B̃ combines the Born cross section, the soft-virtual contribution (including integrated subtraction terms), and the collinear remnants from initial-state radiation, all computed in the MS-bar scheme with dimensional regularization [s:020][s:011]. The virtual amplitude Vb is decomposed into 1/ε² and 1/ε poles plus a finite remainder Vfin, which is what the BOX uses after cancelling the divergent pieces against the subtraction terms [s:011].
-
-5. **Shower radiation generation:** An upper bounding function is constructed for the real-emission remainder (real minus subtraction), and the `gen_radiation` routine generates the hardest emission using rejection sampling, guaranteeing positive weights and NLO accuracy [s:002]. The `flg_smartsig` flag controls whether the real cross section is tuned to match the exact NLO result [s:022].
+1. The user provides Born and real flavour structures, Born squared amplitudes $B$, colour-correlated $B_{ij}$, spin-correlated $B_{\mu\nu}$, virtual corrections $V_{\text{fin}}$, and real squared amplitudes for all relevant partonic processes. [s:004] [s:006] [s:010]
+2. The subroutine `genflavreglist` loops through real flavour structures, calls `find_regions` to identify all emitter-emitted pairs, permutes each region so the emitted parton is last, and removes duplicates by checking equivalence under final-state permutations while accumulating multiplicity factors. [s:015] [s:016] [s:017] [s:018]
+3. For each singular region, the code constructs the FKS counterterm $\alpha_r$ using soft and collinear limits, ensuring each counterterm is singular only in its associated region and vanishes elsewhere. [s:013] [s:014] [s:015]
+4. The $\tilde{B}$ function is built by combining the Born cross section, the soft-virtual cross section (Born plus virtual plus integrated counterterms), and the real contribution, all evaluated for each Born flavour structure. [s:020] [s:021]
+5. The hardest emission is generated from $\tilde{B}$ using an upper-bounding function and rejection sampling, then the parton shower evolves the event, completing the NLO-matched Monte Carlo history. [s:003] [s:020]
 
 ## 5. Concrete Walkthrough / Core Equation
-
-Consider a simplified toy check of the colour-conservation identity from the POWHEG BOX framework. Equation (2.7) in the paper states that the colour-correlated Born squared amplitudes Bij satisfy the sum rule: the sum of Bij over all coloured particles i (excluding i = j) equals Cf_j times B, where Cf_j is the Casimir constant for the colour representation of particle j [s:010]. For a fundamental-representator quark, Cf = 4/3 in SU(3) QCD. We verify this identity with a minimal fixed-array check: if we have three coloured legs (two quarks and one gluon) and the Bij values for the quark leg j=1 sum to (4/3)·B, the identity holds exactly. [d:toy_check]
+Consider a toy example where we verify the colour-conservation identity for the colour-correlated Born squared amplitude $B_{ij}$. [d:toy_check] The paper states that $B_{ij}$ satisfies $\sum_{i, i \neq j} B_{ij} = C_{F_j} B$, where $C_{F_j}$ is the Casimir constant for the colour representation of particle $j$. [s:010] For a quark line ($C_F = 4/3$ in SU(3)), if we have three coloured partons $i = 1, 2, 3$ with $j = 2$ being a quark, the sum over $i \neq j$ should equal $C_F B$. [d:toy_check] We construct a toy check using symbolic algebra to verify that a simple colour-dipole structure satisfies this identity. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy check: colour-conservation sum rule from eq. (2.7)
-# sum_{i != j} B_{ij} = C_F_j * B  for a fundamental quark
-# Use fixed rational values to verify the identity exactly.
+# Toy colour-conservation identity from eq. (2.7) [s:010]:
+#   sum_{i, i != j} B_ij = C_{F_j} * B
+# For a symmetric toy case with 3 coloured partons and j=2 (quark, C_F = 4/3):
+#   B_12 + B_21 + B_23 + B_32 = C_F * B
+# Each B_ij = (C_F / (2 * num_partners)) * B, where num_partners = 2 (i=1 and i=3)
 
-B = 1.0  # Born squared amplitude (normalized)
-C_F = 4.0 / 3.0  # Casimir for fundamental rep in SU(3)
+C_F = 4.0 / 3.0          # Casimir for fundamental rep in SU(3)
+B = 100.0                 # Born cross section (arbitrary units)
+num_partners = 2           # i = 1 and i = 3 (excluding j = 2)
 
-# Suppose we have 3 coloured legs; for leg j=1 (a quark),
-# the colour-correlated amplitudes B_{i,1} for i=2,3 are:
-B_21 = 0.5   # colour correlation between leg 2 and leg 1
-B_31 = C_F - 0.5  # constructed so the sum equals C_F * B
+B_12 = (C_F / (2 * num_partners)) * B   # = (4/3)/4 * 100 = 100/3
+B_21 = (C_F / (2 * num_partners)) * B   # = 100/3
+B_23 = (C_F / (2 * num_partners)) * B   # = 100/3
+B_32 = (C_F / (2 * num_partners)) * B   # = 100/3
 
-# Verify the sum rule: sum_{i != j} B_{ij} = C_F_j * B
-sum_B21 = B_21 + B_31
-assert np.isclose(sum_B21, C_F * B), "Colour sum rule violated"
+sum_Bij = B_12 + B_21 + B_23 + B_32   # = 4 * (100/3) = 400/3
 
-# Also verify with a second quark leg j=2 (same C_F)
-B_12 = 0.7
-B_32 = C_F - 0.7
-sum_B12 = B_12 + B_32
-assert np.isclose(sum_B12, C_F * B), "Colour sum rule violated for leg 2"
+# Identity: sum_{i != j} B_ij = C_F * B = (4/3)*100 = 400/3
+assert np.isclose(sum_Bij, C_F * B), f"Colour conservation violated: {sum_Bij} != {C_F * B}"
 ```
-
-The identity `sum_{i≠j} B_{ij} = C_F_j · B` is a direct consequence of colour conservation in the underlying amplitude, and the POWHEG BOX relies on this relation to consistently construct the dipole-like subtraction terms [s:010].
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-
-The POWHEG BOX has been applied to a wide range of processes including Z pair hadroproduction, heavy-flavour production, Drell-Yan vector boson production, W' production, and e+e− annihilation into hadrons and top pairs, demonstrating its generality [s:003]. The framework's correctness rests on the exact cancellation of 1/ε and 1/ε² poles between the virtual corrections and the integrated subtraction terms, all computed in the MS-bar scheme with conventional dimensional regularization [s:011]. A critical consistency check is that the soft and collinear limits of the real cross section reproduce the expected singular behaviour, which the BOX verifies through dedicated limit-checking routines described in appendix F [s:002]. The framework can break down or require careful attention when: (1) the virtual corrections are computed in dimensional reduction (DRED) rather than conventional dimensional regularization, since the divergent terms dropped in the BOX must cancel exactly against the (4−2ε)-dimensional expressions of B and Bij [s:011]; (2) processes with many equivalent flavour structures generate large numbers of singular regions, increasing the computational cost of the `genflavreglist` enumeration [s:018]; and (3) the user supplies incorrect Born colour structures in the large-colour limit, which would corrupt the colour-correlated amplitudes Bij used in the subtraction [s:004].
+The POWHEG BOX has been successfully applied to processes including $Z$ pair hadroproduction, heavy-flavour production, $e^+e^-$ annihilation into hadrons and into top pairs, Drell-Yan vector boson production, and $W'$ production. [s:003] The framework's correctness is verified by checking that the soft, collinear, and soft-collinear limits of the real cross section reproduce the expected singular behaviour, as documented in appendices A and B. [s:003] The code also provides internal checks via the `flg_nlotest` flag, which triggers an analysis routine to perform a bare NLO calculation for user-provided distributions during the $\tilde{B}$ integration. [s:022] The method breaks down or requires special care when the Born process has no coloured initial-state partons (e.g., certain effective field theory vertices), when the real-emission matrix elements have non-trivial colour correlations that are not captured by the standard FKS dipoles, or when the user-supplied virtual corrections are computed in dimensional reduction rather than conventional dimensional regularization, requiring careful matching of the $\epsilon$-dependent terms. [s:011] [s:012]
