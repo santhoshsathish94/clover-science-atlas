@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4631139",
+  "md_path": "streams/medicine/solved/2013-increased-survival-in-pancreatic-cancer-with-nab-paclitaxel-plus-gem-pmc-4631139.md",
+  "md_sha256": "403f7a93be6658354dfe9314582943f9797ae5993a855e7e3f9de64b78620514",
+  "source_sha256": "5b90bb5fbe5a0e6c9923808380373ebc02a530561eada9b143b98bef467588e8",
+  "canonical_title": "Increased Survival in Pancreatic Cancer with nab-Paclitaxel plus Gemcitabine",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:27:29.895554+00:00"
+}
