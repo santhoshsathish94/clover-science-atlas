@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-1761848",
+  "md_path": "streams/neuroscience/solved/2006-bidirectional-control-of-cns-capillary-diameter-by-pericytes-pmc-1761848.md",
+  "md_sha256": "f20cffd7402c3bb6c872ac19c352084c27d4b579c53298b6620ae7f4681dcf20",
+  "source_sha256": "2839a1e2e704c69d4c630bfdee5b1302eb6be9858dec5c82a8eee74acef49b71",
+  "canonical_title": "Bidirectional control of CNS capillary diameter by pericytes",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:45:36.662482+00:00"
+}
