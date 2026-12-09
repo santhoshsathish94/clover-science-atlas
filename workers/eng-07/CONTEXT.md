@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:41 UTC] `W2140131090` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a global assessment / overview that compiles published accounts of drought- and heat-induced tree mortality. Span s:
 - [2026-12-09 01:41 UTC] `W2193503481` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:43 UTC] `ARXIV-2505.21357` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:44 UTC] `W2006165291` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 01:52 UTC] `PMC-6016768` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper assembles a comprehensive census of global biomass estimates across all kingdoms of life (~550 Gt C), synthesizing hundreds of exi
 - [2026-12-09 01:53 UTC] `PMC-6335433` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper compiles a global permafrost temperature dataset from GTN-P boreholes and reports observed warming rates across zones (continuous,
 - [2026-12-09 01:53 UTC] `PMC-5517107` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale data compilation and material-flow accounting exercise, not a solved problem, discovered mechanism, or novel meth
+- [2026-12-09 01:54 UTC] `PMC-2837382` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
