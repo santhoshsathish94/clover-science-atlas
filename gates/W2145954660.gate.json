@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2145954660",
+  "md_path": "streams/physics/solved/2012-higgs-mass-and-vacuum-stability-in-the-standard-model-at-nnlo-w2145954660.md",
+  "md_sha256": "a692cab8f93d494741814d6a7ab0837486a0cb8e6a449724e45cf93055dfe44e",
+  "source_sha256": "a49b310f14838c6a7ec07720387b0ca78d9c4dd87f4a853405c866467a2a2abe",
+  "canonical_title": "Higgs mass and vacuum stability in the Standard Model at NNLO",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:52:20.672063+00:00"
+}
