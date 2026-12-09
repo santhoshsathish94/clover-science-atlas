@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4160532",
+  "md_path": "streams/neuroscience/solved/2010-molecular-and-cellular-approaches-for-diversifying-and-extending-opt-pmc-4160532.md",
+  "md_sha256": "6b6b737068041bd2826f3895900331d118a9c3e918f57180fe2282ed88f689a0",
+  "source_sha256": "79da48ed2308e0288d7efd3d6f4cd8e58b35d51518c618d98dbb0206b80b2e7a",
+  "canonical_title": "Molecular and Cellular Approaches for Diversifying and Extending Optogenetics",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:28:38.968423+00:00"
+}
