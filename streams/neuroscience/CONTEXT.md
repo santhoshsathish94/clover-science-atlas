@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:46 UTC] `PMC-3763210` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a systematic review of existing epidemiological surveys (s:002, s:006), not a solution to a specific problem. It com
 - [2026-12-09 01:46 UTC] `PMC-5655781` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:46 UTC] `PMC-4162310` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): ABIDE is a large-scale data-sharing consortium that aggregates 1112 existing resting-state fMRI datasets into a common open-access repositor
 - [2026-12-09 01:46 UTC] `PMC-6454898` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper reports a large-scale GWAS meta-analysis that identifies five genome-wide significant loci and seven additional shared loci for A
@@ -19,3 +18,4 @@
 - [2026-12-09 01:48 UTC] `PMC-4951085` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 01:48 UTC] `PMC-12908160` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a review/perspective article (published in JAMA Neurology as a invited review) that synthesizes existing evidence linking amyl
 - [2026-12-09 01:48 UTC] `W4225741213` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper reports the final results of two randomized phase 3 clinical trials (EMERGE and ENGAGE) of aducanumab in early Alzheimer's diseas
+- [2026-12-09 01:48 UTC] `PMC-5094372` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
