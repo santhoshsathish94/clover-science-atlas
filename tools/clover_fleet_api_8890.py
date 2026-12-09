@@ -50,6 +50,7 @@ class FleetCoordinator:
         self.total_dispatched = 0
         self.total_batched_items = 0
         self.total_clubbed_saved = 0
+        self.per_worker_ledger: dict[int, dict[str, Any]] = {}
         self.cached_clover_ledgers: dict[str, Any] = {"workers_reporting": "warming"}
         self._ensure_lb_tunnels()
         self._refresh_lb_status()
@@ -104,11 +105,15 @@ class FleetCoordinator:
                 return None
         with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
             res = list(ex.map(_fetch_one, ports))
+        for wp, d in zip(ports, res):
+            if d:
+                self.per_worker_ledger[wp] = d
         tot_calls, tot_prompt_toks, tot_comp_toks, active_20 = 0, 0, 0, 0
         p50_rates: list[float] = []
         tools_used_union: set[str] = set()
         tools_unused_sample: list[str] = []
-        for d in res:
+        for wp in ports:
+            d = self.per_worker_ledger.get(wp)
             if not d:
                 continue
             active_20 += 1
@@ -268,7 +273,7 @@ class FleetCoordinator:
                     continue
                 obj = json.loads(ln)
                 arm = obj.get("memory_ab_arm")
-                if not arm or obj.get("status") not in ("trusted", "quarantined"):
+                if not arm or obj.get("ab_epoch") != "v2_triad" or obj.get("status") not in ("trusted", "quarantined"):
                     continue
                 st = ab_stats.setdefault(arm, {"n": 0, "trusted": 0, "rev0_trusted": 0, "rev_sum": 0, "canon_reused": 0})
                 st["n"] += 1

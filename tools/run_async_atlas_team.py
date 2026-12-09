@@ -45,6 +45,7 @@ import verify_trusted_gate as VG
 import compile_science_graph as CG
 import clover_discovery_engine as DE
 import atlas_shm_memory as MEM
+import clover_outcome_memory as OUTCOME
 
 QUEUE_DB = Path("/mnt/nvme1/atlas-sources/queue.sqlite3")
 ITEMS_DIR = Path("/mnt/nvme1/atlas-sources/items")
@@ -556,7 +557,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         source_kind = "arxiv_html"
 
     # Concurrent stratified 50/50 randomized A/B experiment (`treatment_shm` vs `control_no_mem`)!
-    ab_arm = "treatment_shm" if (hashlib.sha256(f"ab_v1:{stream}:{source_kind}:{tid}".encode("utf-8")).digest()[0] % 2 == 0) else "control_no_mem"
+    ab_arm = "treatment_shm" if (hashlib.sha256(f"ab_v2_triad:{stream}:{source_kind}:{tid}".encode("utf-8")).digest()[0] % 2 == 0) else "control_no_mem"
     if ab_arm == "treatment_shm":
         mem_pack = MEM.build_shared_engineer_pack(f"{canon['canonical_title']} {spans_txt[:900]}", stream, source_kind, exclude_id=tid)
         state.counters["shm_memory_recalls"] += 1
@@ -777,7 +778,8 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
     aud_obj: dict[str, Any] = {}
     crit_obj: dict[str, Any] = {}
 
-    first_round_errors: list[str] = []
+    prev_round_errors: list[str] = []
+    prev_draft_body: str = ''
     for rev_round in range(3):
         aud_prompt = (
             f"Canonical Title: {canon['canonical_title']} ({canon['canonical_year']})\n\n"
@@ -831,12 +833,16 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
                 write_seal=False,
             )
 
-        print(f"[AUDIT r={rev_round}] {stream:18s} | {tid:16s} | aud_on={m_aud['exec_eid']} faith={gate_res['auditor_score']} clar={gate_res['critic_score']} passed={gate_res['passed']} errs={gate_res['errors'][:3]}", flush=True)
+        print(f"[AUDIT r={rev_round}] {stream:18s} | {tid:16s} | arm={ab_arm[:9]} | aud_on={m_aud['exec_eid']} faith={gate_res['auditor_score']} clar={gate_res['critic_score']} passed={gate_res['passed']} errs={gate_res['errors'][:3]}", flush=True)
+        OUTCOME.record_round_outcome(
+            paper_id=tid, stage=f"r{rev_round}_{'draft' if rev_round==0 else 'repair'}",
+            engineer=dom_eid, round_idx=rev_round, source_kind=source_kind, stream=stream,
+            md_body=draft_body, op_obj=op_obj, errors_before=prev_round_errors,
+            errors_after=list(gate_res.get("errors") or []), passed=bool(gate_res["passed"]),
+            memory_arm=ab_arm, prev_body=prev_draft_body,
+        )
         if gate_res["passed"]:
-            if revisions_used > 0 and first_round_errors:
-                MEM.record_verified_fix_lesson(source_kind, stream, first_round_errors)
-            if ab_arm == "treatment_shm":
-                MEM.record_lesson_outcome(mem_pack.get("lesson_keys") or [], passed_rev0=(revisions_used == 0))
+
             canon_set = set(mem_pack.get("canon_uses") or [])
             canon_reused = sum(1 for u in (op_obj.get("uses") or []) if str(u).strip() in canon_set)
             gate_res["md_path"] = rel_md
@@ -862,7 +868,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
                 "revisions_used": revisions_used, "auditor_score": gate_res["auditor_score"],
                 "critic_score": gate_res["critic_score"], "sympy_checks_passed": gate_res["sympy_checks_passed"],
                 "operator_class": op_obj.get("operator_card", {}).get("operator_class"),
-                "memory_ab_arm": ab_arm, "source_kind": source_kind, "canon_uses_reused": canon_reused,
+                "memory_ab_arm": ab_arm, "ab_epoch": "v2_triad", "source_kind": source_kind, "canon_uses_reused": canon_reused,
                 "wall_s": round(time.perf_counter() - t0, 1),
                 "graph_nodes": manifest["total_graph_nodes"],
             })
@@ -870,8 +876,8 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
                 state.stop_event.set()
             return
 
-        if rev_round == 0:
-            first_round_errors = list(gate_res.get("errors") or [])
+        prev_round_errors = list(gate_res.get("errors") or [])
+        prev_draft_body = draft_body
         if rev_round == 2:
             break
 
@@ -890,7 +896,9 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
 
         prose_errs = [e for e in body_errs if not e.startswith("derived_python_check_failed")]
         if prose_errs or aud_obj.get("unsupported_claims"):
+            repair_triad = OUTCOME.format_repair_outcome_triad(list(gate_res.get("errors") or [])) if ab_arm == "treatment_shm" else ""
             rev_prompt = (
+                (f"{repair_triad}\n\n" if repair_triad else "") +
                 "4-PILLAR TRUSTED GATE REVISION REQUEST (Stage 5B):\n"
                 f"- Deterministic Gate Errors: {prose_errs}\n"
                 f"- Faithfulness Auditor (`eng-18`) Flagged Claims: {json.dumps(aud_obj.get('unsupported_claims', []))}\n\n"
@@ -929,12 +937,10 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         conn.close()
     state.counters["quarantined_gate"] += 1
     append_per_work_growth(state, dom_eid, stream, tid, "quarantined", f"Quarantined on {gate_res.get('errors',[])[:3]} — avoid ungrounded glosses/untagged lines!")
-    if ab_arm == "treatment_shm":
-        MEM.record_lesson_outcome(mem_pack.get("lesson_keys") or [], passed_rev0=False)
     state.log_landing({
         "id": tid, "stream": stream, "title": canon["canonical_title"], "status": "quarantined",
         "dom_eid": dom_eid, "revisions_used": revisions_used, "errors": gate_res.get("errors", []),
-        "memory_ab_arm": ab_arm, "source_kind": source_kind,
+        "memory_ab_arm": ab_arm, "ab_epoch": "v2_triad", "source_kind": source_kind,
         "wall_s": round(time.perf_counter() - t0, 1),
     })
 
