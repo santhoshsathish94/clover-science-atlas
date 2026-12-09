@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0705.1158",
   "md_path": "streams/physics/solved/2007-models-of-f-r-cosmic-acceleration-that-evade-solar-system-tests-arxiv-0705.1158.md",
-  "md_sha256": "4f8c9890cdad13c9f672dc346f1bc55142b15dcbcaca197d393c979c6f32444a",
+  "md_sha256": "db1e9fc8b00d854bd6fc83e05606923129ad3bb9dca9e5def1500c70cfd9b10b",
   "source_sha256": "cc370f7ceec21b431e743456196886f9cd32fa48cea77e770f3fbee0d2cabb2d",
   "canonical_title": "Models of f(R) cosmic acceleration that evade solar system tests",
   "canonical_year": 2007,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:09:11.284116+00:00"
+  "verified_at": "2026-12-09T08:38:51.841284+00:00"
 }
