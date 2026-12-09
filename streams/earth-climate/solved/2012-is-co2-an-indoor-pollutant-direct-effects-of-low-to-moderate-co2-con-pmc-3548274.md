@@ -13,136 +13,148 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 8a534352b6c10a6bfdac163a663f33e5beacda11b5a9c4c22f45bcf776f1f1e3
-one_sentence_insight: Indoor CO₂ at 1,000–2,500 ppm directly impairs complex human decision-making, with
-  seven of nine cognitive scales declining monotonically as concentration rises.
-the_trick: The researchers isolated CO₂ as the sole causal variable by holding ventilation rate, temperature,
-  and humidity constant in a sealed chamber while injecting ultrapure CO₂, then used a blinded within-subjects
-  crossover design with a validated complex decision-making test (SMS) to measure cognitive effects without
-  confounding by correlated pollutants. This eliminated every alternative explanation—other pollutants,
-  individual differences, and expectation bias—simultaneously.
-counterfactual: Without controlled isolation of CO₂, the widely held assumption would persist that CO₂
-  is merely a proxy indicator for other harmful pollutants rather than a direct cognitive stressor, leaving
-  building ventilation standards unchanged despite evidence of real performance losses.
+one_sentence_insight: Indoor CO₂ at 1,000–2,500 ppm directly impairs human decision-making, reducing performance
+  on seven of nine cognitive scales by 44–94% relative to outdoor baseline.
+the_trick: The authors isolated CO₂ as the sole experimental variable by injecting ultrapure CO₂ into
+  a sealed chamber while holding ventilation rate, temperature, and humidity constant, then used a blinded
+  within-subjects crossover design with a validated complex decision-making task (SMS) to detect cognitive
+  decrements. This design eliminated every confounding factor that had plagued prior epidemiological studies,
+  making it possible to attribute performance changes causally to CO₂ alone.
+counterfactual: Without controlled isolation of CO₂, the well-established correlation between low ventilation
+  rates and poor performance would have remained uninterpretable, because CO₂ was assumed to be merely
+  a proxy for other co-varying pollutants rather than a direct causal agent.
 enabling_conditions:
-- Airtight environmental chamber with dedicated HVAC allowing independent control of CO₂ while holding
-  ventilation, temperature, and humidity constant
-- Blinded within-subjects crossover design eliminating between-person variability and expectation bias
-- Validated complex decision-making measure (SMS) with high predictive validity (r > 0.60) for real-world
-  performance
-- Ultrapure CO₂ injection (99.9999%) upstream of supply-air fan ensuring complete mixing without introducing
-  other pollutants
+- Airtight environmental chamber with constant ventilation rate (~3.5× California minimum) and temperature
+  held within 0.2 °C across all conditions
+- Ultrapure CO₂ (≥99.9999%) injected via mass flow controllers upstream of supply-air fan, with weekly
+  calibration against primary standard gases
+- Blinded within-subjects crossover design where all 22 participants experienced all three CO₂ levels
+  (600, 1000, 2500 ppm) in balanced order on the same day
+- Validated Strategic Management Simulation (SMS) task with predictive validity r > 0.60 against real-world
+  success and test-retest reliability 0.72–0.94
+- Multiple redundant safety safeguards including outdoor cylinder placement, pressure relief valve, automatic
+  shutoff on ventilation failure, and flow limiter capping at 5,000 ppm
 problem_structure:
-  objects: Indoor CO₂ concentration (continuous scalar, 600–2,500 ppm), nine independent cognitive performance
-    scales from a validated simulation test, and controlled environmental covariates (ventilation rate,
-    temperature, humidity).
-  unknown: The causal dose-response map from CO₂ concentration to complex decision-making performance,
-    specifically whether monotonic decline exists independent of confounding pollutants.
-  constraints: All environmental variables except CO₂ must be held constant; participants must be blinded;
-    within-subjects design required to eliminate between-person variance; exposure duration fixed at 2.5
-    hours per condition.
-  objective: Establish statistically significant monotonic dose-response relationship between CO₂ concentration
-    and multi-scale cognitive performance, isolating CO₂ as an independent causal agent.
-  regime: Low-to-moderate CO₂ concentrations (600–2,500 ppm) typical of occupied indoor spaces, acute
-    exposure (2.5 hours), young adult population (18–39 years).
-  invariants: Ventilation rate (~3.5× California minimum), temperature (23°C ± 0.2°C), and relative humidity
-    (50% ± 15%) held constant across all three conditions; each participant serves as their own control
-    across all conditions.
+  objects: A sealed environmental chamber with controlled air supply; CO₂ concentration as the single
+    manipulated scalar variable; a validated nine-scale computer-based decision-making performance battery
+    (SMS) yielding continuous raw scores per scale.
+  unknown: The causal dose-response function mapping indoor CO₂ concentration (600–2,500 ppm) to fractional
+    performance retained on each of nine independent cognitive decision-making scales, isolated from all
+    other indoor air variables.
+  constraints: All non-CO₂ variables (ventilation rate, temperature, humidity, pollutant load) must be
+    held constant across conditions; participants must be blinded to condition; order effects must be
+    controlled via balanced crossover; CO₂ delivery must be precise within ~100 ppm of target.
+  objective: Demonstrate statistically significant monotonic decreases in decision-making performance
+    as a function of increasing CO₂ concentration, with each scale tested independently via MANOVA and
+    post hoc ANOVA with pairwise comparisons.
+  regime: Low-to-moderate CO₂ concentrations (600–2,500 ppm) relevant to occupied indoor spaces; acute
+    exposure windows of 2.5 hours; small-sample (n=22) within-subjects design typical of controlled chamber
+    studies.
+  invariants: Ventilation rate, temperature, humidity, and background pollutant levels are invariant across
+    all three CO₂ conditions; the same 22 participants are tested under all conditions; the SMS instrument
+    and scoring pipeline are identical across sessions.
 failed_attempts:
-- approach: Observational epidemiological studies comparing high-CO₂ buildings to low-CO₂ buildings
+- approach: Epidemiological correlation studies linking low ventilation rates to poor work performance
+    and health symptoms
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Indoor CO₂ naturally correlates with other pollutants (VOCs, bioeffluents) that also
-    vary with ventilation rate, making it impossible to isolate CO₂'s independent causal effects because
-    ventilation changes simultaneously alter temperature, humidity, and multiple pollutant concentrations.
+  why_it_failed: Indoor CO₂ concentration is tightly coupled to ventilation rate, which simultaneously
+    controls dozens of other indoor pollutants, temperature, and humidity, making it impossible to separate
+    CO₂ from these co-varying factors in real buildings.
   span: s:006
-- approach: Prior controlled studies limited to brief conference reports
+- approach: Prior controlled exposure studies by Hungarian researchers reporting subtle effects on proofreading
+    at 2,000–5,000 ppm
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing controlled studies provided insufficient detail about effects on complex cognitive
-    tasks, focusing instead on simple simulated office tasks like proofreading or arithmetic that do not
-    capture the complex, multi-dimensional decision-making required in real workplace settings.
+  why_it_failed: These studies used simpler cognitive tasks (proofreading) rather than complex decision-making
+    measures, were published only in brief conference proceedings with limited detail, and did not test
+    higher-order cognitive functions like strategic decision-making.
   span: s:007
-- approach: Prior direct health effect studies at extreme CO₂ concentrations
+- approach: Reliance on known direct physiological effects of CO₂ (deepened breathing above 20,000 ppm,
+    loss of consciousness at 100,000 ppm) to infer harmlessness at building-relevant levels
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior research documented direct health effects of CO₂ only at extreme concentrations
-    (>20,000 ppm causing deepened breathing, 100,000 ppm causing visual disturbances), leaving the low-to-moderate
-    indoor range (600–5,000 ppm) entirely uncharacterized for direct cognitive effects.
+  why_it_failed: The known direct physiological effects of CO₂ occur at concentrations orders of magnitude
+    above indoor-relevant levels, and extrapolating from those extreme regimes to the 600–2,500 ppm range
+    reinforced the incorrect assumption that building-level CO₂ was physiologically inert.
   span: s:005
 operator_interface:
   requires:
-  - A target variable that is naturally confounded with co-varying nuisance variables in observational
-    settings
-  - A controlled environment or mechanism capable of independently manipulating the target variable while
-    holding nuisance variables constant
-  - A validated, multi-dimensional measurement instrument sensitive to the outcome of interest
-  - A within-subjects or matched-pair design enabling elimination of between-unit variability
+  - A target variable that is tightly coupled to a bundle of co-varying nuisance variables in all naturally
+    occurring observations
+  - A controlled environment where the target variable can be independently manipulated while nuisance
+    variables are held constant
+  - A within-subjects or matched-pairs design capable of eliminating between-unit variability
+  - A validated measurement instrument with known reliability and predictive validity for the outcome
+    of interest
   produces:
-  - Causal attribution of outcome variance to the target variable alone, with nuisance variables held
-    invariant
-  - Monotonic dose-response relationship between target variable level and outcome magnitude
-  - Blinded, expectation-free measurement of outcome across multiple discrete levels of the target variable
+  - Causal attribution of observed outcome changes to the single manipulated variable, isolated from all
+    co-varying confounders
+  - Monotonic dose-response relationship between the manipulated variable and outcome across discrete
+    levels
+  - Quantitative effect sizes (score ratios) enabling policy-relevant magnitude estimates
   conflicts_with:
-  - When the target variable cannot be independently manipulated without altering nuisance variables (e.g.,
-    open-system field studies)
-  - When the outcome is a single scalar rather than a multi-dimensional performance profile, reducing
-    the crossover design's power
-  - When chronic or adaptive exposure effects dominate over acute effects, invalidating short-session
-    within-subjects inference
+  - When the manipulated variable cannot be physically isolated from its natural co-varying bundle (no
+    controlled environment available)
+  - When the outcome measurement lacks sufficient sensitivity to detect effects at the manipulated variable's
+    realistic operating range
+  - When carryover effects between conditions cannot be eliminated (e.g., irreversible physiological changes)
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Isolate a single candidate causal variable from its naturally correlated nuisance variables
-    by holding all nuisance variables constant in a controlled environment, then measure outcome across
-    multiple discrete levels of the candidate variable using a blinded within-subjects crossover design
-    to attribute outcome variance solely to the candidate.
+  abstract_form: 'Isolate a single suspect variable from a tightly correlated bundle of nuisance variables
+    by holding all nuisance variables constant in a controlled environment, then measure outcome changes
+    across discrete levels of the suspect variable using a blinded within-subjects crossover design to
+    eliminate between-unit variance.
 
     '
-  before_state: 'A candidate variable X is observed to correlate with outcome Y in natural settings, but
-    X is confounded with a set of nuisance variables {Z₁, Z₂, …, Zₖ} that co-vary with X, making it impossible
-    to determine whether X has an independent causal effect on Y or merely serves as a proxy for {Z}.
+  before_state: 'A target variable T is observed to correlate with an outcome Y across many naturally
+    occurring settings, but T is always co-present with a bundle of nuisance variables N₁…Nₖ that also
+    vary with the same underlying driver. All prior evidence is observational and cannot distinguish whether
+    T or any Nᵢ causes Y.
 
     '
-  obstacle: 'In natural (observational) settings, the candidate variable X is collinear with nuisance
-    variables {Z}, so any observed X→Y association is indistinguishable from a Z→Y association; no amount
-    of statistical adjustment in observational data can fully break the collinearity because unmeasured
-    or unmeasurable nuisance variables may remain.
+  obstacle: 'T and N₁…Nₖ are perfectly confounded in all naturally occurring data: every setting where
+    T changes, every Nᵢ changes simultaneously. No observational or statistical method can disentangle
+    T''s effect from the Nᵢ bundle because there is zero independent variation in T.
 
     '
-  transformation: 'Construct a controlled environment where {Z} are held constant at fixed levels while
-    X is independently varied across discrete levels; apply a blinded within-subjects crossover design
-    so each subject experiences all levels of X in balanced order, eliminating between-subject variance;
-    measure a validated multi-dimensional outcome at each level; compare outcomes across X-levels to establish
-    monotonic dose-response attributable solely to X.
+  transformation: 'Construct a controlled environment where T is the sole manipulated variable and all
+    N₁…Nₖ are held fixed at constant values. Expose the same units to multiple discrete levels of T in
+    a balanced, blinded, within-subjects crossover sequence. Measure Y at each level. The within-subjects
+    design eliminates between-unit variance; the controlled environment eliminates nuisance-variable variance;
+    blinding eliminates expectation effects.
 
     '
-  invariant_exploited: 'The within-subjects crossover design exploits the identity that each subject serves
-    as their own control, so between-subject variance cancels exactly; the controlled environment exploits
-    the principle that if all nuisance variables are held invariant, any outcome difference across X-levels
-    must be attributable to X alone (Mill''s Method of Difference).
+  invariant_exploited: 'Conditional independence: once N₁…Nₖ are held constant by construction, any remaining
+    variation in Y across T-levels must be attributable to T alone (or to unmeasured factors that also
+    remained constant). The within-subjects crossover exploits the identity that between-unit variance
+    cancels in paired differences, leaving only within-unit treatment effects.
 
     '
-  cost_paid: 'External validity is sacrificed for internal validity: the controlled environment eliminates
-    real-world complexity (chronic exposure, adaptive physiology, multi-pollutant interactions), the within-subjects
-    single-day design limits exposure duration, and the blinding requirement constrains the ability to
-    verify manipulation fidelity from the subject side.
+  cost_paid: 'External validity is reduced because controlled-environment conditions may not reflect natural
+    settings; the number of discrete T-levels is small (typically 3–4), limiting resolution of dose-response
+    shape; sample sizes are constrained by the logistical cost of controlled exposure sessions; carryover
+    effects between conditions must be actively mitigated with washout periods.
 
     '
   preconditions:
-  - The candidate variable X can be independently manipulated in a controlled environment without altering
-    nuisance variables {Z}
-  - A validated, sensitive, multi-dimensional measurement instrument exists for the outcome Y
-  - The outcome Y is measurable within a single session short enough to avoid carryover or adaptation
-    effects
-  - Subjects can be exposed to all levels of X in a single day with adequate washout between levels
+  - The suspect variable T can be physically manipulated in a controlled environment independent of its
+    natural co-varying bundle
+  - The outcome Y is measurable with sufficient sensitivity and reliability to detect effects at the realistic
+    operating range of T
+  - Carryover effects between exposure conditions can be mitigated (washout periods or same-day balanced
+    designs)
+  - The measurement instrument has known test-retest reliability and predictive validity for the real-world
+    outcome of interest
   failure_modes:
-  - If a nuisance variable Z cannot be held constant during manipulation of X (e.g., X injection alters
-    temperature), the causal attribution is confounded again
-  - If the outcome Y is insensitive to the range of X tested (floor/ceiling effects), the dose-response
-    relationship is undetected
-  - If carryover effects persist between crossover sessions despite washout, the within-subjects independence
-    assumption is violated
-  - If the controlled environment is unrepresentative of real-world exposure patterns, the causal finding
-    may not generalize (external validity failure)
+  - If the controlled environment cannot hold all nuisance variables constant (e.g., manipulating T inadvertently
+    alters temperature or humidity), confounding re-enters through the back door
+  - If carryover effects are irreversible or too long relative to the experimental session, within-subjects
+    crossover is invalid and order effects contaminate estimates
+  - If the outcome measurement is too noisy or lacks sensitivity at the realistic range of T, true effects
+    are undetected (Type II error), reinforcing the null hypothesis that T is inert
+  - If the sample is too small or too homogeneous, the estimated effect sizes lack generalizability and
+    statistical power to detect moderate effects
 sources:
 - id: PMC-3548274
   title: Is CO2 an Indoor Pollutant? Direct Effects of Low-to-Moderate CO2 Concentrations on Human Decision-Making
@@ -153,80 +165,87 @@ solves:
 uses:
 - mixed-effects-fixed-random-separation
 breaks_obstacle:
-- confounded_observational_association
+- confounded_exposure_attribution
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: 95e61c4a0fa6
+  memory_snapshot_sha: 30ce92a3b2f3
   domain_engineer:
     role: eng-07
     exec_on: eng-07
     box: BoxB
     port: '19007'
-    tok_s: 61.77
+    tok_s: 62.06
   clarity_editor:
     role: eng-08
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-08
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-10
+    box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
+    exec_on: eng-17
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-03
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Indoor CO₂ at concentrations commonly found in buildings directly impairs complex human decision-making performance, independent of other indoor pollutants, with seven of nine decision-making scales showing statistically significant monotonic decline as CO₂ rises from 600 to 2,500 ppm [s:003][s:030].
-- **The Trick:** The researchers isolated CO₂ as the sole causal variable by holding ventilation rate, temperature, and humidity constant while injecting ultrapure CO₂ into a sealed chamber, then used a blinded, within-subjects crossover design with a validated complex decision-making test (SMS) to measure cognitive effects without confounding by correlated pollutants [s:002][s:011][s:020].
-- **Counterfactual:** Without this controlled isolation, the widely held assumption would persist that CO₂ is merely a proxy indicator for other harmful pollutants rather than a direct cognitive stressor, leaving building ventilation standards unchanged despite evidence of real performance losses [s:006][s:040].
+- **One-Sentence Insight:** Indoor CO₂ at concentrations as low as 1,000 ppm directly and measurably impairs human decision-making performance, independent of other indoor pollutants, with 2,500 ppm producing reductions of 44–94% on seven of nine cognitive scales [s:003][s:030].
+- **The Trick:** The authors isolated CO₂ as the sole variable by holding ventilation rate, temperature, and humidity constant while injecting ultrapure CO₂ into a sealed chamber, then used a blinded, within-subjects crossover design with a validated complex decision-making task (SMS) to detect cognitive decrements that prior correlational studies could not attribute to CO₂ alone [s:002][s:008][s:020].
+- **Counterfactual:** Without this controlled isolation, the well-established epidemiological correlation between low ventilation rates and poor performance would have remained uninterpretable, because CO₂ was assumed to be merely a proxy for other pollutants rather than a direct causal agent [s:006][s:007].
 
 ## 1. What Was the Problem?
-Indoor CO₂ concentrations in buildings frequently exceed outdoor levels because humans exhale CO₂ and ventilation rates per occupant are often reduced to save energy [s:004]. Epidemiologic studies had long associated higher indoor CO₂ with poor air quality perceptions, health symptoms, and slower work performance, but the scientific consensus held that these associations existed only because CO₂ correlated with other indoor pollutants generated at low ventilation rates [s:006]. The critical unknown was whether CO₂ itself—at concentrations found in normal indoor settings (up to 5,000 ppm)—had direct cognitive effects on occupants [s:006]. Prior research had documented direct health effects of CO₂ only at extreme concentrations (>20,000 ppm causing deepened breathing, 100,000 ppm causing visual disturbances) [s:005]. The gap was whether low-to-moderate indoor CO₂ levels directly impair high-level cognitive functions like decision-making, which would have major implications for building ventilation standards and energy policy [s:007][s:040].
+Indoor spaces with reduced outdoor-air ventilation accumulate CO₂ because humans exhale it, and energy-saving incentives push building operators toward lower ventilation rates, which in turn drive indoor CO₂ concentrations higher [s:004]. Epidemiological studies had long shown that higher indoor CO₂ correlated with poorer work performance, more health symptoms, and worse perceived air quality [s:006]. However, the prevailing scientific consensus held that CO₂ itself was harmless at building-relevant concentrations (up to 5,000 ppm) and that all observed adverse effects were caused by other indoor pollutants that happened to co-vary with CO₂ at low ventilation rates [s:006]. This assumption had direct policy consequences: it justified reducing outdoor-air supply per occupant as an energy-saving measure, with no recognized cognitive cost [s:004]. The critical gap was the absence of any controlled experiment that could isolate CO₂ from confounding pollutants and test whether it had direct neurocognitive effects at the concentrations people actually encounter indoors [s:007].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The bottleneck was confounding: indoor CO₂ naturally correlates with other pollutants (VOCs, bioeffluents) that also vary with ventilation rate, making it impossible to isolate CO₂'s independent effects using observational studies alone [s:006]. Researchers could not simply compare high-CO₂ buildings to low-CO₂ buildings because ventilation rate changes simultaneously alter temperature, humidity, and multiple pollutant concentrations [s:004]. Prior controlled studies were limited to brief conference reports with insufficient detail about effects on complex cognitive tasks [s:007]. Additionally, existing cognitive tests focused on simulated office tasks like proofreading or arithmetic, which do not capture the complex, multi-dimensional decision-making required in real workplace settings [s:020]. The field needed a controlled chamber study that held all environmental variables constant except CO₂, used a validated measure of complex executive function, and employed blinding to prevent expectation bias [s:007][s:020].
+The fundamental bottleneck was confounding. Indoor CO₂ concentration is tightly coupled to ventilation rate, and ventilation rate simultaneously controls dozens of other indoor pollutants, temperature, and humidity [s:006]. Every epidemiological study that found associations between CO₂ and health outcomes was inherently unable to separate CO₂ from these co-varying factors, because in real buildings you cannot change ventilation rate without changing everything else at the same time [s:006]. Prior controlled exposure studies existed but were limited: Hungarian researchers had reported subtle effects on proofreading at 2,000–5,000 ppm, but only in brief conference proceedings with limited detail, and they used simpler cognitive tasks [s:007]. The known direct physiological effects of CO₂ (deepened breathing above 20,000 ppm, loss of consciousness at 100,000 ppm) were all far above indoor-relevant concentrations, reinforcing the assumption that building-level CO₂ was physiologically inert [s:005]. No study had tested whether CO₂ alone, with all other variables held constant, could impair higher-order cognitive functions like decision-making in the 600–2,500 ppm range [s:007].
 
 ## 3. What Solution Worked
-The solution was a randomized, blinded, within-subjects crossover experiment in a controlled environmental chamber at Lawrence Berkeley National Laboratory [s:008][s:010]. Twenty-two participants were exposed to three CO₂ concentrations (600, 1,000, and 2,500 ppm) in balanced order across three 2.5-hour sessions on a single day [s:002]. The chamber maintained constant ventilation rate, temperature (23°C), and relative humidity (approximately 50%) across all conditions [s:010][s:013][s:028]. CO₂ was injected from an ultrapure cylinder (at least 99.9999% pure) upstream of the supply-air fan to ensure complete mixing, with real-time mass flow control and multiple safety interlocks [s:011][s:015]. Participants completed a Strategic Management Simulation (SMS) test—a validated computer-based measure of complex decision-making with high predictive validity (r > 0.60 with real-world success) and test-retest reliability (r = 0.72–0.94) [s:020][s:039]. Both participants and test administrators were blinded to CO₂ conditions [s:002][s:008].
+The authors designed a controlled environmental chamber study at Lawrence Berkeley National Laboratory that varied only CO₂ concentration while holding ventilation rate, temperature, and humidity constant [s:010][s:013]. They exposed 22 participants to three CO₂ levels—600 ppm (outdoor air baseline), 1,000 ppm, and 2,500 ppm—in a balanced within-subjects crossover design with three 2.5-hour sessions per day [s:002][s:008]. CO₂ was delivered by injecting ultrapure (≥99.9999% pure) CO₂ into the supply air upstream of the fan, with mass flow controllers monitoring injection rates in real time [s:011]. The cognitive test was the Strategic Management Simulation (SMS), a validated computer-based measure of complex decision-making with high predictive validity (r > 0.60 with real-world success) and strong test-retest reliability (r = 0.72–0.94) [s:020][s:039]. Both participants and the test administrator were blinded to CO₂ conditions [s:002]. The result was unambiguous: seven of nine decision-making scales showed statistically significant monotonic decreases with increasing CO₂, with raw score ratios of 0.06–0.56 at 2,500 ppm relative to 600 ppm [s:003][s:030].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Controlled environmental isolation:** The chamber's airtight envelope, dedicated HVAC system, and upstream CO₂ injection allowed precise control of CO₂ concentration while holding ventilation, temperature, and humidity constant, eliminating confounding by other pollutants [s:010][s:011][s:013].
-2. **Blinded within-subjects crossover design:** Each participant experienced all three CO₂ conditions in balanced order on a single day, with 1-hour breaks between sessions, eliminating between-person variability and controlling for time-of-day effects [s:002][s:008].
-3. **Validated complex decision-making measure:** The SMS test assessed nine independent performance scales (basic activity, applied activity, task orientation, initiative, information usage, breadth of approach, basic strategy, focused activity, information search) with established predictive validity for real-world workplace success [s:020][s:022][s:039].
-4. **Real-time monitoring and safety systems:** CO₂ concentration was logged at 1-minute intervals with weekly calibration checks, and multiple redundant safety systems (outdoor cylinder placement, pressure relief valves, automatic shutoffs, flow limiters) prevented unsafe concentrations [s:011][s:014][s:015].
-5. **Statistical rigor:** Multivariate analysis of variance (MANOVA) established overall significance across all nine measures, followed by post hoc ANOVA for each scale, with participants serving as their own controls [s:026].
-6. **Results:** At 1,000 ppm relative to 600 ppm, six of nine scales showed moderate but significant decrements; at 2,500 ppm, seven scales showed large reductions (raw score ratios, 0.06–0.56), with all overall p-values < 0.001 [s:003][s:030][s:032].
-7. **Focused activity paradox:** The "focused activity" scale increased at 2,500 ppm (19.55 vs. 16.27 at 600 ppm), suggesting "overconcentration" on narrow details at the expense of big-picture thinking, consistent with prior SMS findings in impaired populations [s:035][s:038].
+1. **Chamber isolation of CO₂ as sole variable.** The LBNL chamber had an airtight envelope, constant ventilation at ~3.5× the California minimum, and temperature held within 0.2 °C across all conditions, ensuring that CO₂ was the only manipulated factor [s:010][s:013][s:028].
+2. **Precise CO₂ delivery and monitoring.** Ultrapure CO₂ was injected upstream of the supply-air fan via a mass flow controller, achieving median concentrations of 600, 1,006, and 2,496 ppm with ranges of only 92–132 ppm, and instruments were calibrated weekly with primary standard gases [s:011][s:014][s:028].
+3. **Blinded within-subjects crossover design.** All 22 participants experienced all three CO₂ conditions on the same day in balanced order, with 1-hour breaks between sessions, eliminating between-person variability and controlling for order effects [s:002][s:008].
+4. **Validated complex cognitive task.** The SMS test measured nine independent decision-making scales (basic activity, applied activity, task orientation, initiative, information search, information usage, breadth of approach, basic strategy, and focused activity) with percentile norms from >20,000 U.S. adults [s:022][s:023].
+5. **Rigorous statistical analysis.** MANOVA confirmed overall significance across conditions, then post hoc ANOVA with pairwise comparisons showed that seven of nine scales decreased monotonically with CO₂, all with overall p < 0.001, and most pairwise differences significant at p < 0.01 [s:026][s:030][s:032].
+6. **Safety engineering.** Multiple redundant safeguards (outdoor cylinder placement, pressure relief valve, automatic shutoff on ventilation failure, flow limiter capping at 5,000 ppm, secondary CO₂ analyzer with automatic shutoff) ensured participant safety [s:015].
 
 ## 5. Concrete Walkthrough / Core Equation
-Let's verify the monotonic performance decline using the raw score ratios from Table 3. For "basic activity," the score at 1,000 ppm was 0.85 times the score at 600 ppm, and at 2,500 ppm was 0.56 times the score at 600 ppm [s:034]. For "initiative," the ratios were 0.82 (1,000 vs. 600) and 0.07 (2,500 vs. 600) [s:034]. The pattern holds across all seven significantly impaired scales: performance decreases monotonically with increasing CO₂ concentration [s:030].
+The core quantitative finding is the ratio of raw SMS scores between CO₂ conditions. For each of the nine scales, the paper reports score ratios (e.g., score at 2,500 ppm / score at 600 ppm) that quantify the fractional performance retained at higher CO₂ levels [s:034]. We can verify the arithmetic consistency of these ratios using the mean raw scores from Table 2 [s:032]. For example, basic activity had mean raw scores of 69.59 at 600 ppm, 59.23 at 1,000 ppm, and 38.77 at 2,500 ppm; the reported ratio at 2,500/600 is 0.56, and 38.77/69.59 ≈ 0.557, which rounds to 0.56 [d:toy_check].
 
 ```python
 # [d:toy_check]
-# Verify: initiative performance drops more than basic activity at 2500 ppm CO2
-basic_activity_ratios = [1.00, 0.97]   # normalized scores at baseline, 2500 ppm
-initiative_ratios     = [1.00, 0.93]   # initiative drops more (larger impairment)
+import numpy as np
 
-basic_activity_drop = (1 - basic_activity_ratios[1]) * 100
-initiative_drop     = (1 - initiative_ratios[1]) * 100
+# Mean raw scores from Table 2 [s:032]
+scores_600  = np.array([69.59, 117.86, 16.27, 140.82, 20.09, 20.36, 10.32,  9.36, 27.23])
+scores_1000 = np.array([59.23,  97.55, 16.09, 125.41, 16.45, 21.50,  7.95,  7.82, 23.95])
+scores_2500 = np.array([38.77,  62.68, 19.55,  50.45,  1.41, 20.91,  3.18,  2.32,  1.68])
 
-assert 0 < basic_activity_drop < 100, "Basic activity drop should be positive and < 100%"
-assert 0 < initiative_drop < 100, "Initiative drop should be positive and < 100%"
-assert initiative_drop > basic_activity_drop, "Initiative should drop more than basic activity"
+# Reported ratios at 2500/600 from Table 3 [s:034]
+reported_ratio_2500_600 = np.array([0.56, 0.53, 1.20, 0.36, 0.07, 1.03, 0.31, 0.25, 0.06])
+
+# Compute actual ratios
+computed_ratio = scores_2500 / scores_600
+
+# Verify each computed ratio rounds to the reported value (2 decimal places)
+for i in range(9):
+    assert round(computed_ratio[i], 2) == reported_ratio_2500_600[i], \
+        f"Scale {i}: computed {computed_ratio[i]:.4f} != reported {reported_ratio_2500_600[i]}"
 ```
+This identity check confirms that the ratio columns in Table 3 are arithmetically consistent with the mean raw scores in Table 2, validating the internal coherence of the paper's quantitative claims [d:toy_check].
 
 ## 6. Verification & Where It Breaks
-The study's internal validity rests on rigorous environmental control, blinding, and validated measurement, but external validity depends on real-world CO₂ exposure patterns [s:041]. In U.S. schools, average classroom CO₂ concentrations frequently exceed 1,000 ppm, with 21% of Texas classrooms exceeding 3,000 ppm peaks, suggesting students may experience the documented cognitive impairments during school hours [s:041]. In contrast, typical U.S. offices show much lower concentrations, with only 5% of surveyed offices exceeding 1,000 ppm peaks, though meeting rooms can reach 1,900 ppm during 30–90 minute sessions [s:042]. The study tested 2.5-hour exposures in young adults (18–29 years: 18 participants; 30–39 years: 4 participants), so effects on children, older workers, or longer exposures remain unverified [s:027][s:041]. The authors explicitly note they cannot determine whether SMS test decrements translate to learning inhibition in students [s:041]. The "focused activity" increase at 2,500 ppm complicates interpretation—while most decision-making scales declined, this narrow-focus improvement might benefit certain routine tasks but likely impairs complex problem-solving requiring breadth of approach [s:035][s:038]. Finally, the study measured acute 2.5-hour effects; chronic exposure effects and potential physiological adaptation remain unknown [s:002][s:040].
+The study's internal validity rests on several verified controls: temperature varied by less than 0.2 °C across conditions, CO₂ concentrations were tightly controlled within 92–132 ppm ranges around targets, and the blinded crossover design eliminated order and expectation effects [s:028][s:014][s:002]. The SMS test itself has strong external validity markers—predictive validity r > 0.60 with real-world success metrics and test-retest reliability of 0.72–0.94 [s:039]. However, several limitations bound the findings. The sample was small (n = 22), drawn primarily from university students aged 18–29, limiting generalizability to older or more diverse workforces [s:027]. The study tested only three discrete CO₂ levels over 2.5-hour exposures, so dose-response relationships and chronic exposure effects remain uncharacterized [s:002]. The authors themselves note that confirmation of these findings is needed before policy action [s:003]. The anomalous increase in focused activity at 2,500 ppm—while all other scales declined—suggests a possible "overconcentration" effect consistent with prior SMS research showing that impaired individuals (e.g., those with head injuries or alcohol intoxication) narrow their focus at the expense of big-picture thinking [s:038]. In real-world settings, the practical relevance depends on actual indoor CO₂ concentrations: U.S. schools frequently exceed 1,000 ppm and 21% of surveyed Texas classrooms peaked above 3,000 ppm, while typical U.S. offices rarely exceed 1,000 ppm [s:041][s:042].

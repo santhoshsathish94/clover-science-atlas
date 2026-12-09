@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3548274",
   "md_path": "streams/earth-climate/solved/2012-is-co2-an-indoor-pollutant-direct-effects-of-low-to-moderate-co2-con-pmc-3548274.md",
-  "md_sha256": "14580483e1936530b45f1eafb91c9d13a86c896a862b309ca6342a8ad0aaec7e",
+  "md_sha256": "08ed5cc18d52e27a4c19fc161cdea296834c43e3fca2229ccd73a584903bdd23",
   "source_sha256": "8a534352b6c10a6bfdac163a663f33e5beacda11b5a9c4c22f45bcf776f1f1e3",
   "canonical_title": "Is CO2 an Indoor Pollutant? Direct Effects of Low-to-Moderate CO2 Concentrations on Human Decision-Making Performance",
   "canonical_year": 2012,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:15:11.994154+00:00"
+  "verified_at": "2026-12-09T08:37:56.129421+00:00"
 }
