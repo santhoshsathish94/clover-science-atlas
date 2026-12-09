@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6717509",
+  "md_path": "streams/medicine/solved/2017-clonal-hematopoiesis-and-risk-of-atherosclerotic-cardiovascular-dise-pmc-6717509.md",
+  "md_sha256": "87236bcfae972edc76ef57ed60a60b47454b500b5b2d3b60ef4b3025c3bf9c37",
+  "source_sha256": "02f372a207a885e284186f1c64def3d670a043e72281f3e34b2d2ad898226ea8",
+  "canonical_title": "Clonal Hematopoiesis and Risk of Atherosclerotic Cardiovascular Disease",
+  "canonical_year": 2017,
+  "epistemic_status": "preclinical_in_vivo",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:31:55.294832+00:00"
+}
