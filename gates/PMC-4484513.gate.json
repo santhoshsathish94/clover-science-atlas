@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4484513",
+  "md_path": "streams/chemistry/solved/2015-methods-and-mechanisms-for-cross-electrophile-coupling-of-csp2-halid-pmc-4484513.md",
+  "md_sha256": "f744f8ff7ed016e21459a473fdd85d2600a45c5d01fe932dd51d6a09b001360d",
+  "source_sha256": "9c0da7e3d79034cf8a2bb56616f653788f8916a322ded66466c28e559fc83b3a",
+  "canonical_title": "Methods and Mechanisms for Cross-Electrophile Coupling of Csp2 Halides with Alkyl Electrophiles",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:52:17.444122+00:00"
+}
