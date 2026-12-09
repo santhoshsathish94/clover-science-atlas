@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3696580",
+  "md_path": "streams/biology-genetics/solved/2012-fast-and-accurate-genotype-imputation-in-genome-wide-association-stu-pmc-3696580.md",
+  "md_sha256": "4a5150b9f9c4f501d33340266bea7cad84429e6dcb2aef7fbb149f732e4857bf",
+  "source_sha256": "52716957f1e9e5beefe99f9b90bb5a55bb4afae83822f5f2a538a554f01ff7f2",
+  "canonical_title": "Fast and accurate genotype imputation in genome-wide association studies through pre-phasing",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:06:52.957754+00:00"
+}
