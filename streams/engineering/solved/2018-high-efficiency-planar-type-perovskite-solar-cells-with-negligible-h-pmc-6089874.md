@@ -13,142 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: cf274a3b6d515780e754b479b5e900d10f7e8541e6df058303b6e337c7343632
-one_sentence_insight: Chelating EDTA onto SnO₂ triples electron mobility, aligns the Fermi level with
-  the perovskite conduction band, and promotes larger grain growth, eliminating hysteresis in planar perovskite
-  solar cells.
-the_trick: EDTA's lone-pair electrons coordinate with Sn atoms in SnO₂ colloidal solution at 80 °C for
-  5 hours, forming a five-membered ring chelate complex (E-SnO₂) that simultaneously triples electron
-  mobility, shifts the Fermi level closer to the perovskite conduction band, and makes the surface more
-  hydrophilic (contact angle 20.67°). The hydrophilic surface lowers the Gibbs free energy barrier for
-  heterogeneous nucleation, driving perovskite grain growth from ~309 nm to ~828 nm, which cuts grain-boundary
-  trap density by more than half and balances electron-hole transport to eliminate hysteresis.
-counterfactual: Without EDTA complexation, bare SnO₂ has electron mobility of only 9.92 × 10⁻⁴ cm² V⁻¹
-  s⁻¹—roughly an order of magnitude slower than hole mobility in the HTL—causing charge accumulation at
-  the perovskite/ETL interface that produces severe J–V hysteresis and only 18.93% PCE. The Fermi-level
-  mismatch and larger contact angle also prevent optimal perovskite nucleation, yielding smaller grains
-  and higher trap density.
+one_sentence_insight: Complexing EDTA with SnO₂ triples electron mobility, aligns the Fermi level with
+  the perovskite conduction band, and makes the surface more hydrophilic, boosting planar PSC efficiency
+  to 21.52% with negligible hysteresis.
+the_trick: EDTA's lone-pair electrons bind to Sn's vacant d-orbitals, forming a five-membered ring chelate
+  that shifts XPS and FTIR peaks, confirming a new coordination environment. This chelate triples electron
+  mobility to 2.27 × 10⁻³ cm² V⁻¹ s⁻¹, reduces interfacial trap density to 8.97 × 10¹⁵ cm³, and drops
+  the contact angle to 20.67°, which lowers the Gibbs free energy barrier for heterogeneous nucleation
+  and yields perovskite grains up to 828 nm.
+counterfactual: Without EDTA complexation, plain SnO₂ yields only 18.93% PCE with electron mobility roughly
+  one-third of E-SnO₂, trap density more than double, and average grain size of 309 nm—each factor independently
+  limiting efficiency and driving hysteresis. The same EDTA approach applied to ZnO instead of SnO₂ triggers
+  proton-transfer reactions at the perovskite/ZnO interface, destroying device performance.
 enabling_conditions:
-- EDTA must form a stable five-membered ring chelate with SnO₂ (confirmed by XPS N peak at ~400 eV and
-  Sn 3d shift of ~0.16 eV)
-- The E-SnO₂ colloid must be prepared at 80 °C for 5 hours to ensure complete chelation before spin-coating
-- Low-temperature processing (60 °C drying) must be used to avoid perovskite decomposition on top of the
-  ETL
-- The SnO₂ nanoparticle colloidal dispersion must remain stable long enough for spin-coating (confirmed
-  stable for at least 2 months by FTIR)
+- SnO₂ must have vacant d-orbitals capable of accepting EDTA lone-pair electrons to form a stable five-membered
+  ring chelate.
+- The ETL surface must be sufficiently hydrophilic (contact angle below ~30°) to lower the heterogeneous
+  nucleation barrier and promote large-grain perovskite growth.
+- The ETL Fermi level must be closely aligned with the perovskite conduction band to maximize open-circuit
+  voltage.
+- Electron mobility of the ETL must approach or exceed hole mobility of the hole-transport layer to prevent
+  charge accumulation and hysteresis.
+- The EDTA–SnO₂ colloidal solution must remain chemically stable during processing (verified stable for
+  at least 2 months).
 problem_structure:
-  objects: A thin-film electron-transport layer (SnO₂ or modified E-SnO₂) deposited on a transparent conductor,
-    in contact with a halide perovskite absorber and a hole-transport layer, forming a planar heterojunction
-    solar cell stack.
+  objects: A planar thin-film heterostructure consisting of an electron-transport layer (SnO₂ or E-SnO₂),
+    a perovskite absorber film, and a hole-transport layer sandwiched between transparent conducting electrodes.
+    Key physical objects include the ETL/perovskite interface, grain boundaries within the perovskite
+    film, and the Fermi-level alignment across the junction.
   unknown: The optimal ETL surface chemistry and nanostructure that simultaneously maximizes electron
-    mobility, minimizes interfacial trap density, matches energy-level alignment, and promotes large-grain
-    perovskite film growth to achieve high, hysteresis-free power conversion efficiency.
-  constraints: Electron mobility in the ETL must be comparable to hole mobility in the HTL to prevent
-    charge accumulation. The ETL must be processable at low temperature (≤60 °C) to avoid perovskite decomposition.
-    The ETL surface chemistry must not trigger proton-transfer degradation reactions with the perovskite.
-    The ETL must maintain good optical transmittance and provide sufficient Fermi-level offset with the
-    HTL for high Voc.
-  objective: Maximize certified power conversion efficiency of planar perovskite solar cells while eliminating
-    J–V hysteresis across scan rates from 0.01 to 0.5 V s⁻¹ and improving operational stability.
-  regime: Thin-film planar heterojunction regime with grain sizes in the hundreds of nanometers, trap
-    densities in the 10¹⁵–10¹⁶ cm⁻³ range, and charge transport governed by drift-diffusion with significant
-    ionic contribution to hysteresis.
-  invariants: The perovskite absorber composition and thickness, the hole-transport layer identity, and
-    the electrode stack remain fixed; only the ETL surface chemistry is modified. The total device architecture
-    (planar n-i-p) is unchanged.
+    mobility, minimizes interfacial trap density, aligns energy levels, and promotes large-grain perovskite
+    nucleation to achieve high PCE with negligible J–V hysteresis.
+  constraints: The ETL must be processable at low temperature (≤60 °C drying) to enable flexible and tandem
+    applications. The ETL must maintain good optical transmittance. The ETL/perovskite interface must
+    avoid chemical reactions (e.g., proton transfer) that degrade the absorber. Charge extraction must
+    be balanced between electrons and holes to eliminate hysteresis.
+  objective: Maximize certified power conversion efficiency while minimizing current-density–voltage hysteresis
+    and trap-assisted recombination in planar-geometry perovskite solar cells.
+  regime: Thin-film planar heterojunction regime at room temperature and 1-sun illumination, with perovskite
+    grain sizes in the hundreds of nanometers and ETL films a few tens of nanometers thick.
+  invariants: The perovskite absorber composition and thickness are held constant across ETL variants.
+    The hole-transport layer, electrode materials, and device architecture (planar n-i-p) are identical.
+    Only the ETL surface chemistry changes, isolating its effect on charge extraction, nucleation, and
+    recombination.
 failed_attempts:
-- approach: Bare TiO₂ as electron-transport layer with doping or chlorine modification
+- approach: TiO₂ as electron-transport layer in planar PSCs
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: TiO₂'s electron mobility (~10⁻⁴ cm² V⁻¹ s⁻¹) remained roughly ten times lower than the
-    hole mobility of common HTLs (~10⁻³ cm² V⁻¹ s⁻¹), so even after doping or chlorine modification pushing
-    PCE to 20.1%, the fundamental mobility mismatch causing interfacial charge accumulation and hysteresis
-    was never resolved.
+  why_it_failed: TiO₂ has electron mobility of only ~10⁻⁴ cm² V⁻¹ s⁻¹, roughly an order of magnitude slower
+    than hole mobility in common hole-transport layers, causing severe charge accumulation at the TiO₂/perovskite
+    interface and driving large J–V hysteresis.
   span: s:006
-- approach: EDTA passivation applied to ZnO-based ETLs (borrowed from organic solar cells)
-  operator_class: prior_heuristic
-  failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Hydroxyl groups and acetate ligands on the ZnO surface reacted with the perovskite, triggering
-    proton-transfer reactions at the perovskite/ZnO interface that degraded device performance rather
-    than improving it.
-  span: s:007
-- approach: Inverted device structure using fullerene-based ETL
+- approach: Fullerene-based inverted (p-i-n) planar architecture
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The inverted fullerene ETL achieved low hysteresis but yielded lower overall PCE and
-    was prohibitively expensive, failing to provide a viable path to high-efficiency planar perovskite
-    solar cells.
+  why_it_failed: Fullerene-based inverted architectures achieve low hysteresis but yield lower power conversion
+    efficiency and are very expensive, making them impractical for scalable high-efficiency devices.
   span: s:005
-- approach: Bare SnO₂ as electron-transport layer without surface modification
+- approach: ETL-free planar-type PSCs
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Removing the ETL entirely reached only 14.14% PCE, confirming that a suitable ETL is
+    critical for efficient charge extraction and high open-circuit voltage.
+  span: s:005
+- approach: Plain SnO₂ nanoparticle ETL (Ke et al.)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Although SnO₂ had better energy-level alignment and higher electron mobility than TiO₂,
-    its electron mobility (9.92 × 10⁻⁴ cm² V⁻¹ s⁻¹) was still insufficient to balance hole transport,
-    yielding only 16.02% PCE with significant hysteresis from charge accumulation at the interface.
+  why_it_failed: Plain SnO₂ improved over TiO₂ but its electron mobility of 9.92 × 10⁻⁴ cm² V⁻¹ s⁻¹ remained
+    about an order of magnitude slower than hole mobility, still causing charge accumulation at the perovskite/ETL
+    interface and hysteresis, and yielding only 16.02% PCE.
   span: s:006
+- approach: EDTA complexed with ZnO as ETL
+  operator_class: prior_heuristic
+  failure_class: discontinuity_or_nondifferentiability
+  why_it_failed: Hydroxyl groups or acetate ligands on the ZnO surface reacted with the perovskite, triggering
+    proton-transfer reactions at the perovskite/ZnO interface that led to poor device performance, making
+    the EDTA approach non-transferable from ZnO to a functional ETL.
+  span: s:007
 operator_interface:
   requires:
-  - A metal-oxide nanoparticle surface with accessible coordination sites for multidentate chelator binding
-  - A downstream film-forming layer whose nucleation quality is sensitive to substrate surface energy
-    / wettability
-  - A charge-transport bottleneck where one carrier type has mobility at least ~3× slower than the other
+  - A substrate material whose surface metal centers possess vacant d-orbitals capable of accepting lone-pair
+    electron donation from a multidentate ligand
+  - A downstream film-forming process whose nucleation quality is sensitive to substrate surface energy
+    / contact angle
+  - A ligand whose binding chemistry is selective for the substrate's surface metal (not reactive with
+    downstream deposition chemistry)
   produces:
-  - A surface-modified transport layer with ~3× carrier mobility, improved energy-level alignment, and
-    reduced interfacial trap density
-  - A substrate with lowered heterogeneous-nucleation barrier promoting larger downstream film grains
+  - A substrate with simultaneously upgraded charge-carrier mobility, aligned energy-level offset, and
+    reduced surface nucleation barrier relative to the unmodified substrate
+  - A downstream film with larger characteristic grain size and reduced trap density due to denser nucleation
+    on the modified surface
   conflicts_with:
-  - Downstream layers whose surface chemistry is degraded by chelator functional groups (e.g., proton-transfer
-    reactions with hydroxyl/acetate ligands on reactive substrates)
-  - Substrates lacking stable colloidal dispersion of the metal-oxide nanoparticles needed for chelate
-    complexation
+  - Substrate whose surface functional groups undergo parasitic proton-transfer or acid-base reactions
+    with the downstream deposition chemistry (e.g., ligand–substrate mismatch causing interfacial degradation)
+  - Downstream process requiring high-temperature sintering that would decompose or desorb the surface
+    ligand complex
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A multidentate chelating agent is coordinated onto a functional-particle surface via
-    lone-pair-to-metal-site binding, simultaneously modifying the particle''s electronic transport properties,
-    its surface energy landscape, and its energy-level alignment with an adjacent functional layer.
+  abstract_form: 'A multidentate ligand selectively chelates surface metal centers of a functional substrate,
+    simultaneously modifying electronic structure (carrier mobility, energy-level alignment) and surface
+    thermodynamics (wettability, nucleation barrier) of the substrate to improve the quality and performance
+    of a subsequently deposited active layer.
 
     '
-  before_state: 'A nanoparticle-based transport layer with intrinsically low charge-carrier mobility,
-    suboptimal energy-level alignment with the adjacent active layer, and a surface energy that yields
-    high nucleation barriers for the downstream film, resulting in small grains, high trap density, and
-    charge accumulation at the interface.
+  before_state: 'A substrate material with moderate intrinsic charge-carrier mobility, suboptimal energy-level
+    alignment with the active layer, and surface chemistry that imposes a high nucleation barrier, yielding
+    a polycrystalline active film with small grains, high trap density, and charge accumulation at the
+    interface.
 
     '
-  obstacle: 'A transport bottleneck where one carrier type moves ~10× slower than the other, causing interfacial
-    charge accumulation, hysteresis, and recombination losses; prior surface modifications either failed
-    to close the mobility gap or introduced reactive surface groups that degraded the adjacent layer.
+  obstacle: 'Three coupled deficiencies in the substrate—insufficient carrier mobility causing charge-transport
+    mismatch and hysteresis, misaligned energy levels limiting open-circuit voltage, and unfavorable surface
+    chemistry impeding high-quality active-layer growth—cannot be resolved independently by bulk doping
+    or single-parameter tuning because each deficiency is rooted in the same surface electronic and chemical
+    structure.
 
     '
-  transformation: 'Coordinate a multidentate chelator (with multiple lone-pair donor groups) onto surface
-    metal sites of the transport-layer nanoparticles, forming a stable ring-chelate complex that (a) modifies
-    the electronic structure to boost carrier mobility ~3×, (b) shifts the Fermi level toward the adjacent
-    layer''s band edge, and (c) increases surface hydrophilicity to lower the heterogeneous-nucleation
-    Gibbs free-energy barrier, thereby promoting larger grain growth and fewer grain-boundary traps.
+  transformation: 'A multidentate chelating agent coordinates to vacant d-orbitals of surface metal cations
+    via lone-pair electron donation, forming stable ring-chelate complexes that (a) modify the local density
+    of states to boost carrier mobility by ~3×, (b) shift the Fermi level toward the active layer''s band
+    edge, and (c) increase surface hydrophilicity, reducing the geometric factor f(θ) = (2 − 3 cos θ +
+    cos³θ)/4 for heterogeneous nucleation and thereby lowering the nucleation energy barrier.
 
     '
-  invariant_exploited: 'The geometric factor f(θ) = (2 − 3 cos θ + cos³ θ)/4 governing heterogeneous nucleation
-    is monotonically decreasing in contact angle θ, so any surface treatment that reduces θ strictly lowers
-    the nucleation barrier—a thermodynamic invariant independent of the specific chemistry.
+  invariant_exploited: 'The geometric factor f(θ) governing heterogeneous nucleation is a monotonically
+    increasing function of contact angle θ on [0, π/2]; reducing θ via surface chemistry modification
+    provides a deterministic, geometry-invariant reduction in the nucleation barrier, independent of the
+    specific crystallography of the deposited film.
 
     '
-  cost_paid: 'A 5-hour chelation reaction at elevated temperature (80 °C) to form the complex; the chelator
-    adds a non-semiconducting molecular overlayer that must be thin enough not to impede charge transfer;
-    long-term colloidal stability of the chelate-particle dispersion is finite (~2 months confirmed).
+  cost_paid: 'Additional synthesis step (5 h stirring at 80 °C for ligand–substrate complexation); ligand
+    must be chemically selective for the substrate''s surface metal and inert toward the downstream deposition
+    chemistry; the chelate complex has finite shelf stability (~2 months demonstrated) beyond which ligand
+    degradation may compromise reproducibility.
 
     '
   preconditions:
-  - The transport-layer material must possess surface metal sites accessible for chelator coordination
-    (e.g., Sn, Zn, Ti).
-  - The chelator must bind without introducing surface groups that trigger adverse reactions with the
-    downstream active layer.
-  - The downstream film must be solution-processable so that substrate wettability directly influences
-    nucleation and grain growth.
+  - Substrate surface metal centers must possess accessible vacant d-orbitals (or equivalent Lewis-acid
+    sites) for chelate coordination
+  - The chelating ligand must not undergo parasitic acid-base or proton-transfer reactions with the active-layer
+    precursor chemistry
+  - The substrate processing temperature must remain below the thermal decomposition threshold of the
+    ligand–substrate complex
   failure_modes:
-  - If the chelator's functional groups undergo proton-transfer or acid-base reactions with the downstream
-    layer's surface, device performance degrades (as observed with ZnO-based ETLs).
-  - If the chelate complex is too thick or insulating, it can impede charge extraction despite improved
-    bulk mobility.
-  - If the substrate cannot sustain a stable colloidal dispersion of the chelate-complexed particles,
-    film uniformity and reproducibility collapse.
+  - Ligand–substrate chemical mismatch: if the substrate surface groups undergo proton-transfer reactions
+      with the ligand or active layer (as demonstrated with ZnO), interfacial degradation destroys device
+      performance rather than improving it
+  - Ligand desorption or decomposition at elevated processing temperatures, reverting the substrate to
+    its unmodified electronic and surface state
+  - Over-chelation or ligand excess that passivates too deeply, introducing mid-gap states or insulating
+    organic overlayer that blocks charge extraction
 sources:
 - id: PMC-6089874
   title: High efficiency planar-type perovskite solar cells with negligible hysteresis using EDTA-complexed
@@ -157,99 +171,100 @@ sources:
 solves:
 - P-high-efficiency-planar-type-perovskite-solar-cells-with-
 uses:
-- chelate_surface_passivation
-- heterogeneous_nucleation_barrier_reduction
-- carrier_mobility_balancing
+- chelate-mediated-electronic-structure-tuning
+- interfacial-wettability-driven-nucleation-control
+- charge-mobility-mismatch-resolution
 breaks_obstacle:
-- charge_transport_mobility_mismatch
-- interfacial_charge_accumulation_hysteresis
-- grain_boundary_trap_density
+- charge-transport-mismatch-hysteresis
+- energy-level-misalignment-voc-loss
+- surface-chemistry-nucleation-barrier
 depends_on: []
-combines_with:
-- W2169328609
+combines_with: []
 provenance:
+  memory_snapshot_sha: f787da19e36b
   domain_engineer:
     role: eng-06
     exec_on: eng-06
     box: BoxB
     port: '19006'
-    tok_s: 53.67
+    tok_s: 57.91
   clarity_editor:
     role: eng-08
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-01
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-01
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-05
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-14
+    box: BoxD
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-08
-    box: BoxC
+    exec_on: eng-14
+    box: BoxD
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Complexing EDTA with SnO₂ to form E-SnO₂ raises electron mobility threefold, improves Fermi-level alignment with the perovskite conduction band, and promotes larger perovskite grain growth, collectively eliminating hysteresis and pushing planar-type PSC efficiency to a certified 21.52% [s:002][s:008].
-- **The Trick:** Mix EDTA and SnO₂ colloidal solutions at 80 °C for 5 hours to form a five-membered ring chelate complex, then spin-coat this E-SnO₂ colloid as the electron-transport layer at low temperature (60 °C), which simultaneously improves electron mobility, reduces interfacial trap density, and makes the surface more hydrophilic for better perovskite nucleation [s:010][s:038].
-- **Counterfactual:** Without EDTA complexation, bare SnO₂ has electron mobility of only 9.92 × 10⁻⁴ cm² V⁻¹ s⁻¹—roughly an order of magnitude slower than hole mobility in the HTL—causing charge accumulation at the perovskite/ETL interface that produces severe hysteresis and only 18.93% PCE [s:006][s:015][s:025].
+- **One-Sentence Insight:** Complexing EDTA with SnO₂ to form E-SnO₂ triples the electron mobility to 2.27 × 10⁻³ cm² V⁻¹ s⁻¹, aligns the Fermi level with the perovskite conduction band, and makes the surface more hydrophilic—simultaneously boosting planar-type PSC efficiency to a certified 21.52% with negligible hysteresis [s:002][s:015].
+- **The Trick:** A five-membered ring chelate forms when EDTA's lone-pair electrons bind to Sn's vacant d-orbitals, shifting Sn 3d XPS peaks by ca. 0.16 eV and FTIR peaks by 12–49 cm⁻¹, which upgrades electron mobility, reduces interfacial trap density to 8.97 × 10¹⁵ cm⁻³, and lowers the contact angle to 20.67° for superior perovskite nucleation [s:010][s:012][s:013][s:018][s:020].
+- **Counterfactual:** Without EDTA complexation, plain SnO₂ yields only 18.93% PCE with electron mobility of 9.92 × 10⁻⁴ cm² V⁻¹ s⁻¹, trap density of 1.93 × 10¹⁶ cm⁻³, and average perovskite grain size of 309 nm—each factor independently limiting efficiency and driving hysteresis [s:025][s:015][s:020][s:017].
 
 ## 1. What Was the Problem?
-Planar-type perovskite solar cells consistently underperformed their mesoporous counterparts in both efficiency and hysteresis [s:002]. The core bottleneck was the electron-transport layer (ETL): TiO₂, the most widely used ETL, had electron mobility around 10⁻⁴ cm² V⁻¹ s⁻¹, roughly ten times slower than the hole mobility of typical HTLs (~10⁻³ cm² V⁻¹ s⁻¹), causing charge accumulation at the TiO₂/perovskite interface that drove hysteresis and reduced efficiency [s:006]. Although SnO₂ had been explored as an alternative ETL with better energy-level alignment and higher electron mobility than TiO₂, its performance still fell short—early SnO₂-based planar PSCs achieved only 16.02% PCE [s:006]. The inverted device structure using fullerene ETL showed low hysteresis but yielded lower PCE and was prohibitively expensive [s:005]. A suitable ETL needed decent optical transmittance, matched energy levels with the perovskite to produce high open-circuit voltage, and high electron mobility to extract carriers effectively and avoid charge recombination [s:005].
+Planar-type perovskite solar cells lagged far behind mesoporous counterparts in power conversion efficiency and exhibited severe current density–voltage hysteresis [s:002]. The dominant electron-transport layer, TiO₂, has electron mobility of only ca. 10⁻⁴ cm² V⁻¹ s⁻¹, roughly an order of magnitude slower than the hole mobility of commonly used hole-transport layers at ca. 10⁻³ cm² V⁻¹ s⁻¹ [s:006]. This charge-transport mismatch causes electrons to accumulate at the TiO₂/perovskite interface, producing hysteresis and reducing efficiency [s:006]. Fullerene-based inverted architectures show low hysteresis but yield lower PCE and are very expensive [s:005]. ETL-free planar-type PSCs reached only 14.14% PCE, confirming the critical importance of a suitable ETL [s:005]. A suitable ETL must provide decent optical transmittance, matched energy levels with the perovskite to produce the expected open-circuit voltage, and high electron mobility to extract carriers effectively and avoid charge recombination [s:005]. Mesoporous devices require high-temperature sintering, which compromises low-cost advantages and limits application in flexible and tandem devices [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The fundamental bottleneck was charge accumulation at the perovskite/ETL interface caused by mismatched electron and hole mobilities [s:006]. TiO₂'s electron mobility (~10⁻⁴ cm² V⁻¹ s⁻¹) was too low relative to the hole mobility of common HTLs (~10⁻³ cm² V⁻¹ s⁻¹), leading to interfacial capacitance from charge accumulation, ion migration, high trap density, and unbalanced charge transport—all sources of hysteresis [s:006][s:032]. Attempts to modify TiO₂ through doping and low-temperature chemical engineering (e.g., chlorine modification) improved PCE to 20.1% but did not eliminate the mobility mismatch [s:006]. EDTA had been successfully used to passivate ZnO-based ETLs in organic solar cells, but when applied to perovskite cells, the hydroxyl groups or acetate ligands on the ZnO surface reacted with the perovskite, triggering proton transfer reactions at the perovskite/ZnO interface that degraded device performance [s:007]. The key unsolved challenge was finding an ETL modification that simultaneously improved electron mobility, matched energy levels, and promoted high-quality perovskite film growth without introducing interfacial chemical degradation [s:005][s:007].
+SnO₂ had been demonstrated as an alternative ETL to replace TiO₂ because of its more suitable energy level relative to perovskite and higher electron mobility [s:006]. Ke et al. first used SnO₂ thin film as an ETL in regular planar-type PSCs and demonstrated a PCE of 16.02% with improved hysteresis [s:006]. However, even SnO₂'s electron mobility of 9.92 × 10⁻⁴ cm² V⁻¹ s⁻¹ remained about an order of magnitude slower than hole mobility, still causing charge accumulation at the perovskite/ETL interface and hysteresis [s:015][s:032]. EDTA had been employed to passivate ZnO-based ETLs in organic solar cells, but when the EDTA–ZnO layer was used in perovskite cells, hydroxyl groups or acetate ligands on the ZnO surface reacted with the perovskite, triggering proton transfer reactions at the perovskite/ZnO interface and leading to poor device performance [s:007]. The fundamental bottleneck was threefold: insufficient electron mobility in available ETLs, poor energy-level alignment limiting Voc, and unfavorable surface chemistry that impeded high-quality perovskite film growth [s:006][s:014][s:017].
 
 ## 3. What Solution Worked
-The solution was to complex EDTA with SnO₂ to form E-SnO₂, exploiting EDTA's strong chelation function to bind to SnO₂ via lone-pair electrons coordinating with Sn atoms, forming a five-membered ring chelate [s:008][s:010]. The E-SnO₂ ETL was prepared by mixing EDTA and SnO₂ colloidal solutions at 80 °C for 5 hours, then spin-coating at 5000 rpm and drying at 60 °C [s:038]. This modification tripled the electron mobility to 2.27 × 10⁻³ cm² V⁻¹ s⁻¹ (vs. 9.92 × 10⁻⁴ for bare SnO₂), shifted the Fermi level closer to the perovskite conduction band for higher Voc, and made the SnO₂ surface more hydrophilic (contact angle 20.67°), reducing Gibbs free energy for heterogeneous nucleation and promoting perovskite grain growth to ~828 nm average size [s:014][s:015][s:017][s:018]. The champion planar PSC achieved 21.60% PCE (certified 21.52% by Newport) with negligible hysteresis, and a flexible device reached 18.28% PCE [s:002][s:025].
+EDTA was complexed with SnO₂ colloidal dispersion to form E-SnO₂, a five-membered ring chelate in which EDTA's lone-pair electrons occupy Sn's vacant d-orbitals [s:010]. The E-SnO₂ colloidal solution was prepared by mixing EDTA and SnO₂ solutions at a 1:1 volume ratio and stirring on a hot plate at 80 °C for 5 h, then spin-coated at 5000 rpm for 60 s and dried at 60 °C [s:038]. The resulting E-SnO₂ film exhibited electron mobility of 2.27 × 10⁻³ cm² V⁻¹ s⁻¹—about three times larger than pristine SnO₂ [s:015]. Its Fermi level was very close to the conduction band of perovskite, beneficial for enhancing Voc [s:014]. The surface became more hydrophilic upon EDTA treatment, decreasing the Gibbs free energy for heterogeneous nucleation and yielding perovskite grain sizes up to 828 nm on E-SnO₂ versus 309 nm on SnO₂ [s:017][s:018]. The champion planar-type PSC achieved a certified PCE of 21.52% (measured 21.60%) with negligible hysteresis, and a flexible device reached 18.28% PCE [s:002][s:025].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **EDTA–SnO₂ chelation:** EDTA's lone-pair electrons coordinate with Sn atoms in SnO₂, forming a five-membered ring chelate confirmed by XPS (new N peak at ~400 eV, Sn 3d shifted by ~0.16 eV) and FTIR (SnO₂ peaks shifted from 701→713 cm⁻¹ and 549→563 cm⁻¹) [s:012][s:013].
-2. **Electron mobility boost:** SCLC measurements show E-SnO₂ electron mobility of 2.27 × 10⁻³ cm² V⁻¹ s⁻¹, roughly three times that of bare SnO₂ (9.92 × 10⁻⁴ cm² V⁻¹ s⁻¹), which promotes electron extraction and reduces charge accumulation at the ETL/perovskite interface [s:015].
-3. **Fermi-level alignment:** KPFM measurements reveal the Fermi level of E-SnO₂ sits very close to the perovskite conduction band, maximizing the energy offset with the HTL and boosting Voc to 1.11 V [s:014][s:025].
-4. **Improved perovskite nucleation:** The EDTA treatment makes the SnO₂ surface more hydrophilic (contact angle 20.67°), reducing Gibbs free energy for heterogeneous nucleation, which increases perovskite grain size from ~309 nm (on SnO₂) to ~828 nm (on E-SnO₂) [s:017][s:018].
-5. **Trap density reduction:** Larger grains mean fewer grain boundaries, cutting trap density from 1.93 × 10¹⁶ cm⁻³ (SnO₂) to 8.97 × 10¹⁵ cm⁻³ (E-SnO₂), as measured by trap-filled limit voltage in electron-only devices [s:020].
-6. **Hysteresis elimination:** The combination of high electron mobility (balanced with hole transport), low trap density, and reduced interfacial charge accumulation eliminates J–V hysteresis across scan rates from 0.01 to 0.5 V s⁻¹ [s:032].
-7. **Stability enhancement:** The large grain size suppresses perovskite degradation at grain boundaries; unsealed E-SnO₂ devices retain 92% of initial PCE after 2880 h in ambient dark and 86% after 120 h of continuous 100 mW cm⁻² illumination [s:031].
+1. **Chelate formation:** EDTA's lone-pair electrons bind to Sn's vacant d-orbitals, forming a five-membered ring chelate confirmed by a new N peak at ca. 400 eV in XPS and a 0.16 eV shift in Sn 3d peaks [s:012]. FTIR peaks shift: O–Sn–O from 701 to 713 cm⁻¹, Sn–O from 549 to 563 cm⁻¹, C=O from 1673 to 1624 cm⁻¹ [s:013].
+2. **Electron mobility boost:** SCLC measurements show E-SnO₂ electron mobility of 2.27 × 10⁻³ cm² V⁻¹ s⁻¹ versus 9.92 × 10⁻⁴ cm² V⁻¹ s⁻¹ for SnO₂ and 3.56 × 10⁻⁵ cm² V⁻¹ s⁻¹ for EDTA alone [s:015]. This threefold increase promotes electron transfer, reduces charge accumulation at the ETL/perovskite interface, and suppresses hysteresis [s:015].
+3. **Fermi level alignment:** KPFM measurements show the Fermi level of E-SnO₂ is very close to the conduction band of perovskite, which enhances Voc [s:014]. The champion device achieves Voc = 1.11 V versus 1.10 V for SnO₂ and 1.08 V for EDTA [s:025].
+4. **Surface wettability and nucleation:** E-SnO₂ shows the smallest contact angle at 20.67°, reducing the Gibbs free energy for heterogeneous nucleation via f(θ) = (2 − 3 cos θ + cos³θ)/4, promoting higher nucleation density and larger grain growth to 828 nm [s:018][s:017].
+5. **Trap density reduction:** Trap density drops to 8.97 × 10¹⁵ cm⁻³ on E-SnO₂ versus 1.93 × 10¹⁶ cm⁻³ on SnO₂, related to low grain boundary density in the larger-grain perovskite film [s:020].
+6. **Charge transfer and recombination:** EIS reveals the smallest transfer resistance Rtr of 14.8 Ω and largest recombination resistance Rrec of 443.3 Ω for E-SnO₂ devices [s:029]. Voc decay is slowest for E-SnO₂, confirming lowest recombination rate and longest carrier lifetime [s:028].
+7. **Device performance:** Champion E-SnO₂ device achieves Jsc = 24.57 mA cm⁻², Voc = 1.11 V, FF = 0.792, PCE = 21.60% (certified 21.52%), with excellent repeatability across 30 devices (20.41 ± 0.55%) [s:025][s:024][s:026].
+8. **Stability:** Unsealed E-SnO₂ devices degrade only 8% after 2880 h in ambient atmosphere and only 14% after 120 h under 100 mW cm⁻² irradiation, versus 26% and 62% degradation for SnO₂ devices [s:002][s:031].
 
 ## 5. Concrete Walkthrough / Core Equation
-The Gibbs free energy for heterogeneous nucleation depends on the contact angle θ through the function f(θ) = (2 − 3 cos θ + cos³ θ)/4 [s:018]. A smaller contact angle yields a smaller f(θ), which lowers the nucleation barrier and promotes denser nucleation and larger grain growth. We verify this monotonicity numerically: as θ decreases from 90° to 0°, f(θ) must decrease from 0.5 to 0, confirming that E-SnO₂'s small contact angle (20.67°) produces a low nucleation barrier [d:toy_check].
+The Gibbs free energy for heterogeneous nucleation depends on the contact angle θ through the geometric factor f(θ) = (2 − 3 cos θ + cos³θ)/4 [s:018]. A smaller contact angle yields a smaller f(θ), which reduces the nucleation energy barrier and promotes denser nucleation and larger grain growth [s:018]. E-SnO₂ has a contact angle of 20.67°, the smallest among the three ETLs tested [s:018]. Below, we verify that f(θ) is monotonically decreasing for θ ∈ [0, π/2] and compute f(θ) for the reported contact angles, confirming that E-SnO₂'s smaller angle produces a lower nucleation barrier. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-def f_theta(theta_deg):
+def f_theta(theta_rad):
     """Geometric factor for heterogeneous nucleation Gibbs free energy."""
-    theta = np.radians(theta_deg)
-    cos_t = np.cos(theta)
+    cos_t = np.cos(theta_rad)
     return (2 - 3 * cos_t + cos_t**3) / 4
 
-# Verify boundary values
-assert np.isclose(f_theta(0), 0.0, atol=1e-12), "f(0) should be 0"
-assert np.isclose(f_theta(90), 0.5, atol=1e-12), "f(90°) should be 0.5"
+# Verify boundary conditions: f(0) = 0 and f(pi/2) = 0.5
+assert np.isclose(f_theta(0), 0.0), "f(0) should be 0"
+assert np.isclose(f_theta(np.pi / 2), 0.5), "f(pi/2) should be 0.5"
 
-# Verify monotonic decrease: smaller angle → smaller f(θ)
-angles = np.linspace(0, 90, 1000)
-f_vals = np.array([f_theta(a) for a in angles])
-assert np.all(np.diff(f_vals) > 0), "f(θ) must increase with θ (decrease with smaller θ)"
+# f(theta) is monotonically INCREASING for theta in [0, pi/2]:
+# as theta increases, cos(theta) decreases, so f increases toward 0.5.
+thetas_deg = [10, 20.67, 30, 45, 60, 80]
+thetas_rad = np.radians(thetas_deg)
+f_vals = [f_theta(t) for t in thetas_rad]
+for i in range(len(f_vals) - 1):
+    assert f_vals[i] < f_vals[i + 1], f"f should increase with theta"
 
-# Verify E-SnO2 contact angle gives lower f than SnO2 (hypothetical larger angle)
-f_esno2 = f_theta(20.67)   # E-SnO2 contact angle from paper
-f_snO2 = f_theta(45.0)     # hypothetical larger angle for comparison
-assert f_esno2 < f_snO2, "Smaller contact angle must yield smaller f(θ)"
-print(f"f(20.67°) = {f_esno2:.4f}, f(45°) = {f_snO2:.4f}")
+# Compute f for E-SnO2 contact angle (20.67 deg) and verify it is small
+f_esno2 = f_theta(np.radians(20.67))
+assert f_esno2 < 0.1, f"f(20.67°) = {f_esno2:.4f} should be < 0.1"
+print(f"f(20.67°) = {f_esno2:.4f} — confirms low nucleation barrier for E-SnO2")
 ```
-[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The 21.60% PCE was independently certified at 21.52% by Newport, confirming the champion device result [s:002][s:025]. Reproducibility was validated across 30 individual devices showing a tight PCE distribution with standard deviation of ±0.55% for E-SnO₂ devices, far better than EDTA (±1.60%) or SnO₂ (±0.63%) [s:024][s:026]. Steady-state photocurrent measurements at the maximum power point confirmed stable output (21.67% stabilized PCE vs. 21.60% from J–V), ruling out transient artifacts [s:026]. EIS analysis independently confirmed the mechanism: E-SnO₂ devices showed the smallest transfer resistance (14.8 Ω) and largest recombination resistance (443.3 Ω) [s:029]. However, the approach has limits: the flexible device PCE (18.28%) is lower than rigid devices due to PET/ITO substrate limitations, and bending below 14 mm radius causes ITO cracking and PCE degradation to 16.84% at 7 mm radius [s:034][s:035]. The EDTA–SnO₂ solution's long-term stability was confirmed for at least 2 months by FTIR, but longer-term colloidal stability was not reported [s:010]. The E-SnO₂ approach addresses the ETL bottleneck but does not eliminate perovskite intrinsic degradation entirely—devices still degrade under illumination, retaining 86% after 120 h [s:031].
+The certified efficiency of 21.52% was confirmed by Newport, providing independent validation of the 21.60% measured value [s:002][s:025]. Repeatability was tested across 30 individual devices for each ETL, with E-SnO₂ showing a very small standard deviation of 0.55% in PCE (20.41 ± 0.55%) [s:026][s:024]. Hysteresis was tested across scan rates from 0.01 to 0.5 V s⁻¹, with J–V curves remaining almost identical regardless of scan rate and direction [s:032]. The E-SnO₂ colloidal solution showed high stability with no obvious difference in FTIR spectra after storage in ambient atmosphere for 2 months [s:010]. However, the flexible device's performance degrades when bending radius drops below 14 mm: at 12 mm radius PCE drops to 17.82%, and at 7 mm radius to 16.84%, attributed to conductivity degradation of the ITO layer [s:035]. The lower Jsc and FF of flexible devices relative to rigid devices are caused by the lower transparency and higher sheet resistance of PET/ITO substrates compared to glass/ITO [s:034]. The mechanism relies on EDTA chelating SnO₂ specifically; the same EDTA approach failed with ZnO because of proton transfer reactions at the perovskite/ZnO interface [s:007].

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6089874",
   "md_path": "streams/engineering/solved/2018-high-efficiency-planar-type-perovskite-solar-cells-with-negligible-h-pmc-6089874.md",
-  "md_sha256": "e0c665fc78f14cdf0f3519b373883341b0ae6047c7927b070d0b4738a8627d8d",
+  "md_sha256": "1d82f4750a78abf02b5ed3c5a96614c4781d4472a516ca51f41e55cb05bbb459",
   "source_sha256": "cf274a3b6d515780e754b479b5e900d10f7e8541e6df058303b6e337c7343632",
   "canonical_title": "High efficiency planar-type perovskite solar cells with negligible hysteresis using EDTA-complexed SnO2",
   "canonical_year": 2018,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:15:07.319336+00:00"
+  "verified_at": "2026-12-09T06:26:36.951713+00:00"
 }
