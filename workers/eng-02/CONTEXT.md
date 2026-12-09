@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:00 UTC] `ARXIV-1807.08173` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-08 23:03 UTC] `ARXIV-1807.09358` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:08 UTC] `ARXIV-1805.11867` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-08 23:13 UTC] `ARXIV-1807.00751` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:18 UTC] `ARXIV-1901.07677` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=dimensional_lifting)
@@ -27,3 +25,5 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-08 23:51 UTC] `ARXIV-1805.06146` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:55 UTC] `ARXIV-1805.08296` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 00:00 UTC] `ARXIV-1805.11711` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
+- [2026-12-09 00:18 UTC] `ARXIV-1810.08492` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 57, in <module>\nAssertionError: Generalized operator should succeed when zone A is empty'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 00:19 UTC] `ARXIV-1810.11193` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)

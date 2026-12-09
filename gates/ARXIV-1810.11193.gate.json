@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1810.11193",
+  "md_path": "streams/ai-solved-science/solved/2018-integrating-transformer-and-paraphrase-rules-for-sentence-simplifica-arxiv-1810.11193.md",
+  "md_sha256": "5090cd75a32a7a73fab22bb8b6ae0c991657e3e993dffd41305028b8c0221dde",
+  "source_sha256": "567c036db897410e5f1a2a43939f99c5a55f3bfc36db365c534396c17f099560",
+  "canonical_title": "Integrating Transformer and Paraphrase Rules for Sentence Simplification",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:19:52.154690+00:00"
+}
