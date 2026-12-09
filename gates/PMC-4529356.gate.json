@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4529356",
+  "md_path": "streams/chemistry/solved/2015-conversion-of-amides-to-esters-by-the-nickel-catalysed-activation-of-pmc-4529356.md",
+  "md_sha256": "d6f02b8d5e284e7eeb515eb26f8d6042e78ebb03d053e23f91b4d0a00b7891bf",
+  "source_sha256": "91e2c5a965afbf12600845b4f49799903b67ac3d62187fbbe9e10b233d26190b",
+  "canonical_title": "Conversion of amides to esters by the nickel-catalysed activation of amide C\u2013N bonds",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:36:20.614438+00:00"
+}
