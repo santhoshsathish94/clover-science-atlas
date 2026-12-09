@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3549297",
+  "md_path": "streams/medicine/solved/2010-improved-survival-with-ipilimumab-in-patients-with-metastatic-melano-pmc-3549297.md",
+  "md_sha256": "b4d478ddafe09a22837b883ba101eeffce74ae300a63ab4a8af4d0fe976b06d3",
+  "source_sha256": "2ebf7b134906562d62f011cf4e97599dcb3d07c67b06c3c87418b8e6be1efdb9",
+  "canonical_title": "Improved Survival with Ipilimumab in Patients with Metastatic Melanoma",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:44:54.703486+00:00"
+}

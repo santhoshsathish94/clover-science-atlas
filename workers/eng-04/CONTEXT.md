@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:18 UTC] `ARXIV-1806.00619` (`quarantined`): Quarantined on ['clarity_below_4:3', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:20 UTC] `ARXIV-1807.07880` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:21 UTC] `ARXIV-2003.04366` (`rejected_triage`): eng-11 rejected (SURVEY): The abstract (s:003) explicitly states "In these lectures, we review the basics of the quasiparticles dynamics, their interaction with the q
 - [2026-12-09 01:27 UTC] `ARXIV-1912.06772` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 01:39 UTC] `ARXIV-0710.3256` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("Here we review the state of the art" [s:001], "In this survey we try to present, in a coherent an
 - [2026-12-09 01:39 UTC] `ARXIV-2409.03787` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a periodic benchmark compilation: a least-squares adjustment producing recommended values of fundamental physical constants. Sp
 - [2026-12-09 01:44 UTC] `ARXIV-1910.03193` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 01:44 UTC] `ARXIV-0907.1182` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 11, in <module>\nAssertionError: p_c check failed: 1.9542815037158603'] — avoid ungrounded glosses/untagged lines!

@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:21 UTC] `PMC-2852313` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:22 UTC] `PMC-3150044` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:23 UTC] `PMC-3146043` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:41 UTC] `W3003217347` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:44 UTC] `PMC-4770258` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a cross-sectional prevalence and trend analysis using NHANES data (2003–2012). It reports descriptive epidemiological estimates
 - [2026-12-09 01:44 UTC] `PMC-9582631` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The document is a government-issued public-health guideline compilation, not a solved problem, discovery, mechanism, or method. Span s:002 e
 - [2026-12-09 01:44 UTC] `PMC-2763564` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=piecewise_decomposition)
+- [2026-12-09 01:44 UTC] `PMC-3549297` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
