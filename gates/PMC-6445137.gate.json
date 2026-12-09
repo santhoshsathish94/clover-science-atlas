@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6445137",
+  "md_path": "streams/materials/solved/2019-plant-inspired-adhesive-and-tough-hydrogel-based-on-ag-lignin-nanopa-pmc-6445137.md",
+  "md_sha256": "73c85f6458570d39e2d0108750b007a3072750f205f36c7b4fc4f354e769189d",
+  "source_sha256": "3ee5b2a0f5e12caec8f33d90e72b27f6a75e1093dae99be99c479613f238c2be",
+  "canonical_title": "Plant-inspired adhesive and tough hydrogel based on Ag-Lignin nanoparticles-triggered dynamic redox catechol chemistry",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:53:07.772278+00:00"
+}
