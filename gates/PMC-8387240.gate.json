@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8387240",
+  "md_path": "streams/biology-genetics/solved/2021-highly-accurate-protein-structure-prediction-for-the-human-proteome-pmc-8387240.md",
+  "md_sha256": "ab2d6551a56cbceada3aabc7974578cbd03524e09492529e63f7081a40a61d85",
+  "source_sha256": "32121ec70b66baf7273b94d47c791ab042e2af1262057e53c9cb349ecc855046",
+  "canonical_title": "Highly accurate protein structure prediction for the human proteome",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:34:23.790586+00:00"
+}
