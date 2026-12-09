@@ -6,3 +6,5 @@
 
 ## Live Empirical Growth Log
 - [2026-12-09 03:37 UTC] `PMC-4440623` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=game_theoretic_or_mechanism_design)
+- [2026-12-09 03:38 UTC] `W3010020228` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a review/survey of noncovalent interactions across the Periodic Table. Its primary contribution is a classification and naming
+- [2026-12-09 03:38 UTC] `PMC-8058701` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
