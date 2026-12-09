@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:06 UTC] `ARXIV-2209.03143` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:06 UTC] `W2585392941` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=evolutionary_or_program_search)
 - [2026-12-09 03:08 UTC] `ARXIV-1502.04759` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:10 UTC] `W2156413587` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:16 UTC] `PMC-4498753` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:17 UTC] `W2934302500` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is explicitly self-labelled "An opinion paper" (s:001) and its stated aim is to "identify the challenges" and "offer a set of rese
 - [2026-12-09 03:19 UTC] `ARXIV-1003.1409` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=evolutionary_or_program_search)
+- [2026-12-09 03:19 UTC] `PMC-11407280` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
