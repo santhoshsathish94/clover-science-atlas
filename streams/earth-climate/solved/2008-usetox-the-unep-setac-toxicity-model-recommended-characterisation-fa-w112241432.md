@@ -13,147 +13,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 603b470b9f982fcd2df8638649b5fdf7e7d36f599dbe353497999355d49297ed
-one_sentence_insight: USEtox unified seven divergent toxicity models into a single consensus framework
-  whose characterisation factors fall within the spread of all predecessors, reducing inter-model variability
-  by orders of magnitude.
-the_trick: Rather than proposing a single "best" model, the developers ran structured expert workshops
-  and a quantitative comparison on a 45-chemical test set to identify the most influential sources of
-  divergence across seven competing models, then harmonised those parameters. They adopted a parsimonious
-  matrix-algebra cause-effect-chain framework (fate × exposure × effect) that reproduced the full spread
-  of predecessor results with minimal structural complexity, making it a mimetic consensus rather than
-  a competing alternative.
-counterfactual: Without the consensus approach, LCIA practitioners would continue receiving characterisation
-  factors varying by up to 12 orders of magnitude between models for the same chemical, making comparative
-  toxic impact assessment effectively impossible. Toxicity would remain excluded from life cycle assessments
-  altogether due to irreconcilable disagreement among models.
+one_sentence_insight: USEtox harmonised seven divergent toxicity models into one consensus model, cutting
+  inter-model variability by two to three orders of magnitude while staying within every original model's
+  range.
+the_trick: Developers ran systematic comparison workshops on seven existing models, identifying which
+  specific structural choices—soil compartment setup, sedimentation formulations, open vs. closed system
+  boundaries—drove the massive divergence in characterisation factors. They then built a parsimonious
+  matrix-algebra framework decomposing each factor into fate, exposure, and effect components, keeping
+  only the indispensable elements so the consensus result fell within the range of all originals at minimum
+  complexity.
+counterfactual: Without this harmonisation, practitioners would continue facing characterisation factors
+  varying by six to ten orders of magnitude between models for freshwater ecotoxicity and twelve orders
+  of magnitude across chemicals, making comparative risk assessment and level-playing-field product comparisons
+  practically impossible.
 enabling_conditions:
-- A shared 45-chemical test set enabling apples-to-apples quantitative comparison across all seven models
-- Structured expert workshops establishing consensus principles on what a meaningful toxicity model must
-  capture
-- Identification and harmonisation of the most influential divergent parameters (compartment setup, sedimentation,
-  open vs. closed system assumptions)
-- A matrix-algebra framework (OMNIITOX) decomposing the cause-effect chain into fate, exposure, and effect
-  factors that multiply cleanly
-- Comprehensive chemical databases covering physico-chemical properties and toxicological/ecotoxicological
-  effect data for 5019 substances
+- Seven existing models available for systematic comparison on a shared test set of 45 organics
+- Matrix-algebra decomposition separating fate, exposure, and effect into independently parameterised
+  factors
+- UNEP-SETAC Life Cycle Initiative providing institutional mandate and expert workshop infrastructure
+  since 2002
+- Comprehensive chemical databases for physico-chemical properties, toxicological effects, and ecotoxicological
+  effects compiled under predefined quality criteria
+- Ability to classify factors as recommended versus interim based on data reliability thresholds
 problem_structure:
-  objects: Chemical substances mapped through environmental fate matrices (FF), human or ecological exposure
-    matrices (XF), and effect factors (EF), producing scalar characterisation factors (CF) per chemical
-    per receiving compartment.
-  unknown: A single recommended characterisation factor (CF) per chemical per emission compartment for
-    human toxicity (CTUh/kg) and freshwater ecotoxicity (PAF·m³/kg), replacing seven mutually inconsistent
-    estimates.
-  constraints: The consensus model must be mimetic—its results must fall within the range spanned by all
-    predecessor models rather than outside it. It must use a parsimonious structure simple enough for
-    global adoption. Interim vs. recommended CFs must be distinguished based on data quality and model
-    confidence.
-  objective: Minimise inter-model variability in characterisation factors while preserving the physical
-    and toxicological mechanisms each predecessor model captured, yielding a single set of factors with
-    quantified precision (factor 100–1000 for human health, 10–100 for freshwater ecotoxicity).
-  regime: Steady-state multimedia mass-balance regime across continental-scale environmental compartments
-    (air, freshwater, soil, sediment) for organic chemicals with known physico-chemical partitioning and
-    dose-response properties.
-  invariants: Mass conservation across fate compartments; linearity of dose-response assumption for human
-    effect factors (0.5/ED50); bioavailability correction via dissolved fraction for ecological exposure;
-    intake fraction (iF) as the product of fate and exposure matrices.
+  objects: Chemical emission-to-impact chains modelled as matrix products of fate factors (FF, days),
+    exposure factors (XF, day⁻¹), and effect factors (EF, cases/kg intake or PAF·m³/kg) across environmental
+    compartments for organic substances.
+  unknown: A single set of toxicity characterisation factors (CFs) for human toxicity and freshwater ecotoxicity
+    that best represents scientific consensus across seven divergent models for each of ~1000–1300 organic
+    substances.
+  constraints: The consensus model must be mimetic—differing from each original model no more than those
+    models differ among themselves. It must use minimum complexity (parsimony). Input data must be held
+    constant across model comparisons to isolate structural divergence from data uncertainty.
+  objective: Minimise inter-model variability in characterisation factors while maintaining coverage within
+    the full range of all seven original models, achieving precision within a factor of 100–1000 for human
+    health and 10–100 for freshwater ecotoxicity.
+  regime: Steady-state multimedia mass-balance regime for organic chemicals in freshwater and continental
+    environments, with linear dose-response assumptions for human health effects and bioavailability corrections
+    for ecological exposure.
+  invariants: Mass balance of chemical across environmental compartments; linearity of dose-response for
+    human effect factors (EF = 0.5/ED50); dissolved fraction as the sole ecological exposure multiplier;
+    additive combination of characterisation factors weighted by emitted mass across emission scenarios.
 failed_attempts:
-- approach: CalTOX standalone model for human toxicity LCIA
+- approach: CalTOX standalone fate-exposure-effect model
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: CalTOX used its own compartment setup and process formulations (e.g., specific soil sub-compartments,
-    sedimentation treatments) that differed structurally from other models, making its characterisation
-    factors incomparable and contributing to the 12-order-of-magnitude spread across models without a
-    shared framework to isolate which structural choices drove divergence.
+  why_it_failed: CalTOX made specific structural choices about soil compartment setup and process formulations
+    that differed from other models, producing characterisation factors that diverged by six to ten orders
+    of magnitude from other models for freshwater ecotoxicity, making it impossible to identify which
+    model's answer was correct.
+  span: s:007
+- approach: IMPACT 2002 midpoint-to-endpoint model
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: IMPACT 2002 adopted different process formulations for sedimentation and intermittent
+    rain compared to other models, contributing to structural divergence that practitioners could not
+    resolve without a principled comparison framework.
   span: s:021
-- approach: IMPACT 2002 toxicity characterisation
+- approach: USES-LCA multimedia fate model
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: IMPACT 2002 incorporated different fate, exposure, and effect algorithms without a shared
-    framework, so its results could not be reconciled with other models and practitioners had no principled
-    way to determine which CF to trust for comparative assessment.
-  span: s:009
-- approach: USES-LCA model for fate and exposure
+  why_it_failed: USES-LCA defined its environment as a closed system while other models used open system
+    boundaries, creating structural differences in fate modelling that produced incompatible characterisation
+    factors without a way to determine which boundary condition was more appropriate.
+  span: s:021
+- approach: EDIP, WATSON, and EcoSense models
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: USES-LCA assumed different environmental compartment structures and process formulations
-    than competing models, and parameter uncertainties were conflated with structural model differences,
-    preventing identification of which specific choices caused the enormous inter-model variability.
+  why_it_failed: These models each made independent choices about human exposure pathways, toxic effect
+    characterization, and data-gap handling, compounding the structural divergence so that characterisation
+    factors for individual chemicals spanned twelve orders of magnitude across all seven models.
   span: s:022
-- approach: EDIP, BETR, WATSON, and EcoSense models for ecotoxicity
+- approach: Ad-hoc model selection by practitioners
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Each of these models incorporated different compartment setups, process formulations,
-    and effect characterisation approaches without a shared cause-effect-chain framework, so freshwater
-    ecotoxicity factors varied by 6–10 orders of magnitude across models with no way to attribute divergence
-    to specific structural or parametric choices.
-  span: s:020
+  why_it_failed: Without identifying which specific model elements drove divergence, practitioners had
+    no principled way to choose between models or understand their uncertainty, leaving toxicity assessment
+    inconsistent across LCA studies and preventing level-playing-field comparisons.
+  span: s:018
 operator_interface:
   requires:
-  - A set of competing models producing divergent outputs on a shared test set of inputs
-  - A cause-effect-chain decomposable into sequential multiplicative stages (fate × exposure × effect)
-  - Physico-chemical property database and effect-factor database covering the input domain
-  - Expert consensus process to identify and harmonise the most influential divergent parameters
+  - A set of N competing models producing scalar outputs that diverge by orders of magnitude on a shared
+    test set
+  - A shared parameterization (physico-chemical or equivalent) enabling all models to be evaluated on
+    identical inputs
+  - A decomposable cause-effect chain expressible as a product of independent factor matrices
+  - Sufficient expert elicitation capacity to rank model components by divergence contribution
   produces:
-  - A single set of recommended characterisation factors whose values fall within the envelope of all
-    predecessor models
-  - A parsimonious matrix-algebra framework (FF · XF · EF) replacing heterogeneous model structures
-  - Quantified precision bounds (residual error) for each output factor
+  - A single consensus scalar output per input that lies within the range of all N original models
+  - Characterisation factors with residual error reduced by 2–3 orders of magnitude relative to inter-model
+    spread
+  - A parsimonious matrix-algebra representation (FF × XF × EF) replacing N bespoke model structures
   conflicts_with:
-  - Input classes where the cause-effect-chain decomposition is invalid (e.g., highly reactive or dissociating
-    substances)
-  - Domains where no shared test set or expert consensus process is available to identify divergent parameters
+  - Input categories where the shared parameterization is incomplete (e.g., speciation-dependent classes)
+  - Endpoints where no experimental effect data exists for any model
+  - Domains requiring sub-factor-of-10 precision (consensus precision floor is ~factor 10–100)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Multiple divergent predictive models over the same input domain are reduced to a single
-    consensus model by identifying the most influential sources of divergence through structured comparison,
-    harmonising those parameters, and expressing the result as a parsimonious sequential matrix-product
-    chain whose outputs fall within the envelope of all predecessor models.
+  abstract_form: 'N structurally divergent models sharing a decomposable multiplicative factor chain are
+    reduced to a single parsimonious consensus model whose output lies within the intersection of all
+    N original outputs, achieved by identifying and retaining only the factor-chain components that are
+    indispensable for matching the full output range.
 
     '
-  before_state: 'N competing models each produce outputs for the same input set, but outputs span many
-    orders of magnitude due to structural, parametric, and compartmental differences; no shared framework
-    exists for comparing or combining results.
+  before_state: 'N competing models, each with its own structural choices (compartment setup, process
+    formulations, boundary conditions), produce scalar outputs for identical inputs that diverge by 6–12
+    orders of magnitude, with no principled way to select among them.
 
     '
-  obstacle: 'Inter-model variability of up to 12 orders of magnitude for identical inputs, caused by heterogeneous
-    model structures, incompatible parameter choices, and absence of a common cause-effect-chain decomposition,
-    making comparative assessment impossible.
+  obstacle: 'Structural divergence among models without a clear decomposition of which components are
+    indispensable versus which introduce unnecessary complexity; practitioners cannot identify which model
+    elements drive disagreement, making selection arbitrary.
 
     '
-  transformation: '(1) Structured expert workshops establish consensus principles. (2) Quantitative comparison
-    on a shared test set identifies the most influential divergent parameters. (3) Those parameters are
-    harmonised. (4) The harmonised model is expressed as a sequential matrix-product chain (fate matrix
-    × exposure matrix × effect factor) that maps inputs to outputs through a single parsimonious algebraic
-    interface.
+  transformation: '(1) Evaluate all N models on a shared test set spanning the input domain. (2) Decompose
+    each model''s output into a product of independent factor matrices (fate × exposure × effect). (3)
+    Identify which factor-level parameters cause the largest divergence via systematic comparison of intermediate
+    outputs. (4) Construct a consensus model retaining only the minimal factor structure needed to reproduce
+    the full output range, discarding components that do not reduce inter-model variance. (5) Classify
+    outputs by data reliability into recommended vs. interim tiers.
 
     '
-  invariant_exploited: 'The cause-effect-chain structure is multiplicative and sequential, so the total
-    mapping factorises into independent stage-wise matrices; this factorisation is invariant to the specific
-    model that produced each stage, enabling harmonisation of individual stages without re-deriving the
-    full chain.
+  invariant_exploited: 'Multiplicative factor-chain decomposability: the total output is a product of
+    independent sub-factors (FF, XF, EF), so divergence in the total can be attributed to divergence in
+    individual factors, enabling component-wise consensus without requiring full structural agreement.
 
     '
-  cost_paid: 'Residual precision is bounded at 2–3 orders of magnitude (factor 100–1000 for human health,
-    10–100 for freshwater ecotoxicity); certain input classes (metals, dissociating substances, amphiphilics)
-    cannot be covered by the consensus model and receive only interim factors; the consensus process requires
-    expert workshops and a shared test set, which is a social and computational overhead not present in
-    single-model approaches.
+  cost_paid: '(1) Expert elicitation overhead across multiple workshops to rank divergence sources. (2)
+    Loss of model-specific mechanistic detail not shared across all N models. (3) Interim classification
+    for input categories where the shared parameterization is incomplete, reducing coverage. (4) Residual
+    uncertainty still spans 2–4 orders of magnitude (not eliminated, only reduced).
 
     '
   preconditions:
-  - At least two competing models exist for the same output quantity with a shared input domain
-  - A shared test set of inputs covering the property space can be assembled
-  - The underlying cause-effect chain is decomposable into sequential multiplicative stages
-  - Expert consensus process is available to identify and adjudicate divergent parameters
+  - All N models must share a common input parameterization (same physico-chemical or equivalent property
+    set)
+  - The cause-effect chain must be decomposable into a product of independent factor matrices
+  - A shared test set spanning the input domain must be constructible
+  - Expert panels must be available to adjudicate which factor-level parameters drive divergence
   failure_modes:
-  - Input classes outside the harmonised property space (e.g., highly reactive, dissociating, or amphiphilic
-    substances) yield only interim or no factors
-  - If the cause-effect chain is non-multiplicative or has feedback loops, the matrix-product decomposition
-    is invalid
-  - If no shared test set or expert consensus process exists, the harmonisation step cannot identify which
-    parameters to reconcile
-  - Exposure routes not included in the consensus model (e.g., indoor air, dermal) are silently omitted,
-    underestimating total impact
+  - Input categories where the shared parameterization is fundamentally incomplete (e.g., speciation-dependent
+    classes) yield only interim factors, not recommended ones
+  - Endpoints with zero experimental data across all N models cannot be consensus-harmonised
+  - If models are structurally non-decomposable (non-multiplicative coupling), the factor-chain decomposition
+    does not apply
+  - Consensus precision is bounded below by the narrowest inter-model disagreement; sub-factor-of-10 precision
+    is unachievable
 sources:
 - id: W112241432
   title: 'USEtox—the UNEP-SETAC toxicity model: recommended characterisation factors for human toxicity
@@ -162,98 +167,97 @@ sources:
 solves:
 - P-usetox-the-unep-setac-toxicity-model-recommended-charact
 uses:
-- matrix-algebra-cause-effect-chain
-- consensus-harmonisation-of-divergent-models
+- multiplicative-factor-chain-decomposition
+- consensus-model-intersection
 breaks_obstacle:
-- inter-model-variability-orders-of-magnitude
-- absence-of-shared-framework-for-comparative-assessment
+- structural-divergence-among-competing-models
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: 8dabaf4a6a80
+  memory_snapshot_sha: e71dd9a14667
   domain_engineer:
     role: eng-07
-    exec_on: eng-14
-    box: BoxD
-    port: '19014'
-    tok_s: 60.64
+    exec_on: eng-03
+    box: BoxA
+    port: '19003'
+    tok_s: 62.4
   clarity_editor:
     role: eng-08
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-08
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-10
+    box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-10
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-09
+    box: BoxC
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-13
-    box: BoxD
-    score: 5
+    exec_on: eng-04
+    box: BoxB
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-
-- **One-Sentence Insight:** USEtox resolved years of divergent toxicity characterisation factors across seven competing LCIA models by building a scientific consensus model whose results fall within the range of all predecessor models while using a parsimonious matrix-algebra framework linking fate, exposure, and effect [s:007][s:011].
-- **The Trick:** Rather than proposing a single "best" model, the developers identified the most influential sources of divergence through structured workshops, harmonised those parameters, and then adopted a cause-effect-chain matrix formulation (FF, XF, EF) that reproduced the spread of existing models with minimal complexity [s:010][s:011].
-- **Counterfactual:** Without this consensus approach, LCIA practitioners would continue receiving characterisation factors varying by up to 12 orders of magnitude between models for the same chemical, making comparative assessment of toxic emissions effectively impossible [s:022].
+- **One-Sentence Insight:** USEtox solved the problem of wildly divergent toxicity characterisation factors in Life Cycle Impact Assessment by building a scientific consensus model from seven existing models, reducing inter-model variability by two to three orders of magnitude while maintaining parsimony and transparency [s:007][s:024].
+- **The Trick:** The developers identified key sources of divergence through systematic model comparison workshops, then constructed a matrix-algebra framework linking emissions to impacts through fate, exposure, and effect steps, producing characterisation factors that fall within the range of all original models while using minimum complexity [s:011][s:018].
+- **Counterfactual:** Without this harmonisation process, practitioners would continue facing characterisation factors varying by 12 orders of magnitude between chemicals and 6–10 orders of magnitude between models for freshwater ecotoxicity, making comparative risk assessment practically impossible [s:020][s:022].
 
 ## 1. What Was the Problem?
-
-In 2005, the UNEP-SETAC Life Cycle Initiative launched a comprehensive comparison of toxicity characterisation models for Life Cycle Impact Assessment (LCIA), directly involving developers of CalTOX, IMPACT 2002, USES-LCA, BETR, EDIP, WATSON, and EcoSense [s:007]. The core problem was that different methods often failed to arrive at the same toxicity characterisation score for a given substance, creating confusion and preventing reliable comparative risk assessment [s:009]. The objectives were threefold: (i) identify specific sources of differences between models' results and structure, (ii) detect the indispensable model components, and (iii) build a scientific consensus model representing recommended practice [s:007]. A chemical test set of 45 organics covering a wide range of property combinations was selected so all models could be compared on identical inputs [s:007]. The ultimate goal was to produce recommended characterisation factors (CFs) for human toxicity and freshwater ecotoxicity using a methodology simple enough for worldwide use [s:009].
+Life Cycle Impact Assessment (LCIA) needed toxicity indicators for human health and ecosystem quality to enable comparative risk assessment and LCA applications for chemicals and emission scenarios [s:009]. However, different methods often failed to arrive at the same toxicity characterisation score for a substance, creating a fundamental barrier to consistent environmental assessment [s:009]. The UNEP-SETAC Life Cycle Initiative launched in 2002 aimed to establish recommended methodologies and guidelines for different impact categories, but toxicity characterisation remained problematic [s:008]. Seven existing models—CalTOX, IMPACT 2002, USES-LCA, BETR, EDIP, WATSON, and EcoSense—produced characterisation factors that differed substantially, with freshwater ecotoxicity factors varying by six to ten orders of magnitude before harmonisation [s:007][s:020]. This variation made it impossible for practitioners to select reliable factors or compare products and technologies on a level playing field [s:009].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-The fundamental bottleneck was enormous inter-model variability: characterisation factors for the same chemical differed by roughly 12 orders of magnitude across the seven competing models [s:022]. This variation arose from differences in model structure, compartment setup (e.g., soil sub-compartments, soil usage types), process formulations (sedimentation, intermittent rain), and whether a closed or open system environment was assumed [s:021]. Each model incorporated different fate, exposure, and effect algorithms without a shared framework, so practitioners could not determine which CF to trust [s:009]. Additionally, toxicity factors were typically not addressed in LCIA at all because of this inconsistency [s:009]. The lack of a consensus methodology meant that comparative assessments of chemical products and technologies remained unreliable, undermining the Life Cycle Initiative's goal of enabling consistent global life cycle thinking [s:008]. No single model had been validated against the full spectrum of approaches, and parameter uncertainties were conflated with structural model differences [s:022].
+The core bottleneck was structural divergence among models without a clear understanding of which model components were indispensable versus which introduced unnecessary complexity [s:007]. Each of the seven models made different choices about soil compartment setup, process formulations like sedimentation and intermittent rain, and whether to define closed or open system environments [s:021]. These structural differences, combined with varying approaches to fate modelling, human exposure pathways, and toxic effect characterization, produced characterisation factors spanning 12 orders of magnitude for individual chemicals [s:022]. The models also differed in how they handled data gaps, route-to-route extrapolation, and the distinction between recommended versus interim factors for metals, dissociating substances, and amphiphilics [s:015]. Without identifying which specific model elements drove these differences, practitioners had no principled way to choose between models or understand their uncertainty [s:018].
 
 ## 3. What Solution Worked
-
-The solution was a three-phase consensus process: expert workshops to establish principles, quantitative model comparison on a 45-chemical test set, and construction of the USEtox consensus model using a matrix-algebra cause-effect-chain framework [s:010][s:011]. USEtox calculates characterisation factors by linking emissions to impacts through three sequential steps—environmental fate (FF in [day]), exposure (XF in [day⁻¹] for human toxicity), and effects (EF in [cases/kg intake] for human toxicity or [PAF·m³/kg] for ecotoxicity)—combined via matrix algebra [s:011]. The fate and exposure matrices combine into an intake fraction matrix (iF) describing the fraction of emission taken in by the exposed population [s:012]. Human effect factors are calculated as 0.5/ED50 under a linear dose-response assumption [s:012]. The ecological exposure factor equals the dissolved fraction of a chemical, accounting for bioavailability [s:012]. This parsimonious structure reproduced results within the range of all predecessor models while being less complex [s:024].
+USEtox emerged as a scientific consensus model built through systematic comparison of seven existing models in three expert workshops [s:007][s:010]. The developers identified the most influential parameters causing divergence, then constructed a parsimonious matrix-algebra framework where characterisation factors are calculated as the product of fate factors (FF in days), exposure factors (XF in day⁻¹ for human toxicity), and effect factors (EF in cases/kg intake for human toxicity or PAF·m³/kg for ecotoxicity) [s:011]. The model calculates characterisation factors for 991 organic substances for human toxicity (plus 260 interim CFs) and 1299 organic substances for freshwater ecotoxicity (plus 1247 interim CFs) [s:021]. Crucially, USEtox's results fall within the range of all original models while using minimum complexity, satisfying the principle that it should be mimetic—differing from original models no more than they differ among themselves [s:018]. The model achieved precision within a factor of 100–1000 for human health and 10–100 for freshwater ecotoxicity, representing a two to three order of magnitude improvement over pre-harmonisation variability [s:022].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
+1. **Systematic model comparison identified divergence sources:** Seven models were compared on a test set of 45 organics covering a wide range of property combinations, with developers identifying key fate, exposure, and effect issues through comparison of final characterisation factors and intermediate outputs [s:007][s:010].
 
-1. **Expert workshops** established consensus principles on what a meaningful toxic impact model needed to capture, guiding subsequent model construction [s:010].
-2. **Quantitative comparison** of seven existing LCIA models on a 45-organic test set identified the most influential parameters and reasons for divergence between models [s:010].
-3. **Harmonisation** of the most influential model elements reduced variability to 4 orders of magnitude for human health impacts [s:019] and narrowed freshwater ecotoxicity variation to 2–4 orders of magnitude within 95% confidence intervals, down from 6–10 orders [s:020].
-4. **Matrix-algebra framework** (OMNIITOX) provided a systematic cause-effect-chain structure: fate matrices (FF), exposure matrices (XF), and effect factors (EF) multiply to yield characterisation factors [s:011].
-5. **Chemical database** compiled physico-chemical properties, toxicological effect data, and ecotoxicological effect data from existing reviewed databases, covering 5019 substances [s:013][s:016].
-6. **Recommended vs. interim CFs** were distinguished: 991 recommended CFs for total human health effects plus 260 interim, and 1299 recommended CFs for freshwater ecotoxicity plus 1247 interim [s:017][s:021].
-7. **Precision** of the new CFs was estimated within a factor of 100–1000 for human health and 10–100 for freshwater ecotoxicity, representing 2–3 orders of magnitude improvement over the 12-order spread [s:022].
+2. **Matrix-algebra framework linked emissions to impacts:** The cause-effect chain was modelled using matrices populated with fate factors (FF), exposure factors (XF), and effect factors (EF), combining into intake fraction matrices that describe the fraction of emission taken in by exposed populations [s:011][s:012].
+
+3. **Human effect factors used linear dose-response:** Under the assumption of a linear dose-response function for each disease endpoint and intake route, human effect factors were calculated as 0.5/ED50, where ED50 is the lifetime daily dose resulting in a probability of effect of 0.5 [s:012].
+
+4. **Ecological exposure accounted for bioavailability:** The ecological exposure factor equals the dissolved fraction of a chemical (dimensionless), converting fate factors from total concentration to dissolved concentration to account for bioavailability [s:012].
+
+5. **Comprehensive chemical database with quality criteria:** Three datasets were compiled—physico-chemical properties, toxicological effect data on laboratory animals, and ecotoxicological effect data for freshwater organisms—with existing reviewed databases selected based on predefined criteria [s:013].
+
+6. **Interim vs. recommended factors distinguished by reliability:** Characterisation factors for metals, dissociating substances, and amphiphilics were classified as interim due to high uncertainty, with dissociative substances identified systematically using pKa values [s:015][s:016].
+
+7. **Route-to-route extrapolation flagged when uncertain:** Factors based on extrapolation from ingestion to inhalation were marked interim when the expected fraction absorbed via inhalation was a factor of 1000 higher than via ingestion [s:017].
+
+8. **Harmonisation reduced residual error:** The harmonisation process reduced the residual error (standard error of the log of estimates) for aquatic ecotoxicity characterisation factors by a factor of two to three, narrowing variation within the 95% confidence interval to two to four orders of magnitude instead of six to ten [s:019][s:020].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-The core LCIA toxicity impact score formula from the paper is: IS_t = Σᵢ(CF_ti × Mᵢ), where Mᵢ is the mass emitted per scenario and CF_ti is the corresponding characterisation factor [s:025]. The paper provides a worked example: benzo[a]pyrene emissions of 0.1 kg to continental air and 0.2 kg to continental freshwater yield a human toxicity impact score of 2.82E-6 CTUh/kg [s:025]. Below is a deterministic numpy verification of this exact calculation using the paper's stated values [d:toy_check].
+Let's verify the human toxicity impact score calculation from Section 6.1 using benzo[a]pyrene as an example [d:toy_check]. The paper states: ISt = CFhum-tox-benzo[a]pyrene-to-cont-air × 0.1kg + CFhum-tox-benzo[a]pyrene-to-cont-freshwater × 0.2kg = 3.01E-6 CTUh × 0.1kg + 1.26E-5 CTUh × 0.2kg = 2.82E-6 CTUh/kg [s:025]. This demonstrates the linear summation of characterisation factors weighted by emitted mass across different emission scenarios.
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Characterisation factors from [s:025] for benzo[a]pyrene
-cf_air = 3.01e-6        # CTUh per kg emitted to continental air
-cf_freshwater = 1.26e-5  # CTUh per kg emitted to continental freshwater
+# Benzo[a]pyrene characterisation factors from paper [s:025]
+cf_air = 3.01e-6  # CTUh per kg
+cf_freshwater = 1.26e-5  # CTUh per kg
 
-# Mass emissions per functional unit from [s:025]
-m_air = 0.1             # kg to continental air
-m_freshwater = 0.2      # kg to continental freshwater
+# Emission masses per functional unit [s:025]
+mass_air = 0.1  # kg
+mass_freshwater = 0.2  # kg
 
-# Compute impact score: IS_t = CF_air * m_air + CF_freshwater * m_freshwater
-is_t = cf_air * m_air + cf_freshwater * m_freshwater
+# Calculate impact score using linear summation formula
+impact_score = cf_air * mass_air + cf_freshwater * mass_freshwater
 
-# Verify against paper's stated result of 2.82E-6 CTUh/kg
-assert np.isclose(is_t, 2.82e-6, rtol=1e-2), f"Got {is_t:.3e}, expected 2.82e-6"
+# Verify against paper's stated result: 2.82E-6 CTUh/kg
+expected = 2.82e-6
+assert np.isclose(impact_score, expected, rtol=1e-2), f"Expected {expected}, got {impact_score}"
 ```
 
-The calculation multiplies each emission mass by its characterisation factor and sums: (3.01E-6 × 0.1) + (1.26E-5 × 0.2) = 3.01E-7 + 2.52E-6 = 2.82E-6 CTUh/kg, matching the paper exactly [s:025][d:toy_check].
-
 ## 6. Verification & Where It Breaks
-
-USEtox was verified by demonstrating that its characterisation factors fall within the range produced by all seven predecessor models, satisfying the principle that it should be "mimetic, not differing more from the original models than these differ among themselves" [s:018]. The residual error (RE) metric—standard error of the log of the estimate—quantified precision: harmonisation reduced RE for freshwater ecotoxicity by a factor of two to three [s:020]. The estimated precision is within a factor of 100–1000 for human health and 10–100 for freshwater ecotoxicity [s:022]. However, the model breaks down or produces only interim factors for metals, dissociating substances, and amphiphilics (e.g., detergents) due to high uncertainty in fate and exposure modelling for these groups [s:015]. Additionally, certain human exposure routes such as indoor air and dermal exposure are not included, and data gaps exist for marine and terrestrial ecosystems [s:023]. Route-to-route extrapolation from ingestion to inhalation is flagged as interim when the expected fraction absorbed via inhalation is a factor of 1000 higher than via ingestion [s:017]. The model currently exists only as a research model in Excel, limiting reproducibility [s:026].
+USEtox's precision was verified through residual error analysis comparing harmonised models, showing the model falls within the range of all original models while being less complex [s:018][s:024]. The estimated precision is within a factor of 100–1000 for human health and 10–100 for freshwater ecotoxicity, significantly better than the 12 orders of magnitude variation between chemicals [s:022]. However, the model has clear limitations: missing data on human toxicity, ecotoxicity, biotransfer, and degradation forces reliance on QSAR methods with intrinsic uncertainties [s:023]. Certain human exposure routes like indoor air and dermal exposure are currently not included [s:023]. The model breaks down for metals, dissociating substances, and amphiphilics, which receive only interim characterisation factors due to high uncertainty in fate and human exposure modelling [s:015]. Marine and terrestrial ecosystem endpoints lack experimental data entirely [s:023]. The uncertainty estimates do not include parameter uncertainties attached to input data, as input data was kept constant across model comparisons [s:022]. Future work must address chronic data inclusion, metals accommodation, indoor emissions, and terrestrial/marine ecotoxicity endpoints [s:026][s:027].
