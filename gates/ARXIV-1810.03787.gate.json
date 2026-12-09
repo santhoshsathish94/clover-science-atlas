@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1810.03787",
+  "md_path": "streams/physics/solved/2019-quantum-convolutional-neural-networks-arxiv-1810.03787.md",
+  "md_sha256": "03433e73c00834a9afef1ce45efb2be0b0735ef0a458ee66d5c0138a906944c0",
+  "source_sha256": "01073e1aa74d75b577d3dec15aadf0e1f0dbf8eced732e0a75c5543ea2d1fbd4",
+  "canonical_title": "Quantum convolutional neural networks",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:33:11.660538+00:00"
+}
