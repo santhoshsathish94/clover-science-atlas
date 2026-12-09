@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1209.6457",
+  "md_path": "streams/earth-climate/solved/2013-bayesian-stable-isotope-mixing-models-arxiv-1209.6457.md",
+  "md_sha256": "34ea27a7167f3f9cea8d83fbb8827013fe971fecdcae0a9ebe44c51868f29850",
+  "source_sha256": "175ecb075bca8d84b2cace3f8de15365067600f06e4af47a20c0a30f6223779e",
+  "canonical_title": "Bayesian stable isotope mixing models",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:20:40.477359+00:00"
+}
