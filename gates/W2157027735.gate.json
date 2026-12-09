@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2157027735",
+  "md_path": "streams/ai-solved-science/solved/2009-the-dl-lite-family-and-relations-w2157027735.md",
+  "md_sha256": "9b91a169610851237a8f6237c1faa909a2dc992a28d5f55a154d7bf64aa6154c",
+  "source_sha256": "71c0aae8b8383fe1bb1a0d4da59ecf828f60b7501a259cf92bca7b35dbaa3004",
+  "canonical_title": "The DL-Lite Family and Relations",
+  "canonical_year": 2009,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:35:18.982402+00:00"
+}
