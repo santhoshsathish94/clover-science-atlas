@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:03 UTC] `PMC-2928471` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:03 UTC] `PMC-6361521` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a national epidemiological trend analysis reporting obesity prevalence estimates across NHANES survey periods (1988–2014). It
 - [2026-12-09 03:04 UTC] `PMC-5532074` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a meta-analytic synthesis that estimates effect sizes (OR, d) for gender differences in depression across nations and the lifes
 - [2026-12-09 03:04 UTC] `PMC-2944770` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports null results from a randomized controlled trial (PLCO) on prostate-cancer screening mortality. It does not introduce a new
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 03:08 UTC] `W4291016468` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:08 UTC] `PMC-7281356` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a descriptive case series reporting clinical characteristics (fever, rash, shock prevalence, coronary artery findings) of 58 c
 - [2026-12-09 03:09 UTC] `PMC-6112576` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is an international consensus guideline (166 recommendations and practice points) compiled from systematic reviews, expert panels
+- [2026-12-09 03:10 UTC] `PMC-4424520` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper applies a simple proportional assumption (50% female-only, 20–30% male-only, 20–30% combined) to estimate regional male-infertilit

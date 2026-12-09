@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6680214",
+  "md_path": "streams/economics/solved/2017-valuing-health-related-quality-of-life-an-eq-5d-5l-value-set-for-eng-pmc-6680214.md",
+  "md_sha256": "97860c5e9e7af186c17473de603d2b152da6aed911a135bed7dbfd4e82e7b53a",
+  "source_sha256": "eb017bb42c64ac1a54727f5dfc6be5615e89ab00dfcc5ab2f3d3f1b608e38c03",
+  "canonical_title": "Valuing health-related quality of life: An EQ-5D-5L value set for England",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:10:13.135624+00:00"
+}
