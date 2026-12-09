@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3849639",
+  "md_path": "streams/economics/solved/2013-bitcoin-meets-google-trends-and-wikipedia-quantifying-the-relationsh-pmc-3849639.md",
+  "md_sha256": "eda95758e8862f651e60128ba70f23f6db99d6b5088637c4c4fa4f94b320aa5d",
+  "source_sha256": "f048d66d7ed6b7f673eafd16824d16c95ccde88e6d38a143481f2099b203c5b6",
+  "canonical_title": "BitCoin meets Google Trends and Wikipedia: Quantifying the relationship between phenomena of the Internet era",
+  "canonical_year": 2013,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:57:28.999389+00:00"
+}
