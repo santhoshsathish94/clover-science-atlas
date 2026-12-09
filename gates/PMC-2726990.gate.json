@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2726990",
+  "md_path": "streams/biology-genetics/solved/2009-talos-a-hybrid-method-for-predicting-protein-backbone-torsion-angles-pmc-2726990.md",
+  "md_sha256": "3a03c25634e5797ae5bbfb93e155eda2d2b6c0544fbe702d5040218b726d173c",
+  "source_sha256": "028af0bd96b8e6db3cbc8a6f0fe953b7f98d1412f5f84f51da8c58adf39ad2c3",
+  "canonical_title": "TALOS+: a hybrid method for predicting protein backbone torsion angles from NMR chemical shifts",
+  "canonical_year": 2009,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:28:20.166959+00:00"
+}
