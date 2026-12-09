@@ -12,141 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 46a2382b4656196e40c29862d5781f775bb557cdadda816e5292bda34b9bb3eb
-one_sentence_insight: China's 40% PM2.5 cut inadvertently accelerated summer ozone by removing the aerosol
-  sink that had been destroying ozone-producing HO2 radicals.
-the_trick: Fit a stepwise multiple linear regression of daily MDA8 ozone onto the top three locally dominant
-  meteorological predictors per grid cell, then attribute the residual linear trend to anthropogenic drivers.
-  Use GEOS-Chem sensitivity simulations that isolate each factor—NOx changes, VOC changes, PM2.5 aerosol
-  chemistry, and AOD on photolysis—so the dominant HO2-uptake mechanism emerges by elimination.
-counterfactual: Without separating meteorological noise from anthropogenic signal, the 1–3 ppbv a⁻¹ residual
-  ozone trend in megacity clusters would be buried in weather variability and unattributable. Without
-  the sensitivity decomposition, the counterintuitive dominance of PM2.5 reduction over precursor emission
-  cuts would remain invisible.
+one_sentence_insight: China's 40% PM2.5 cut freed hydroperoxy radicals from aerosol sinks, accelerating
+  ozone production despite NOₓ emission reductions.
+the_trick: The authors applied a stepwise multiple linear regression using the top three locally dominant
+  MERRA-2 meteorological predictors per grid cell to strip out weather-driven ozone variability, isolating
+  a residual trend attributable to anthropogenic emission changes. They then ran GEOS-Chem sensitivity
+  simulations that separately toggled NOₓ/VOC emission changes, PM2.5 aerosol chemistry (HO₂ uptake),
+  and AOD photolysis effects, revealing that the HO₂ uptake sink on aerosol surfaces—whose rate scales
+  linearly with aerosol surface area—was the dominant driver, not precursor emission changes alone.
+counterfactual: Without the MLR detrending step, meteorological variability (temperature, humidity, boundary-layer
+  depth) would have swamped the 1–3 ppbv a⁻¹ anthropogenic signal, making trend attribution impossible.
+  Without isolating the HO₂ uptake pathway, one would have incorrectly attributed ozone increases solely
+  to NOₓ/VOC emission changes, missing the dominant aerosol-chemistry mechanism.
 enabling_conditions:
-- Dense surface monitoring network growing from 450 to 1500 stations (2013–2017) providing statistically
-  robust ozone records
-- Availability of MEIC emission inventories and MERRA-2 reanalysis to drive and constrain GEOS-Chem sensitivity
-  simulations
-- Laboratory-measured HO2 uptake coefficient (γ ≈ 0.2) on eastern Chinese aerosol grounding the aerosol-chemistry
-  parameterization
-- Sharp ~40% PM2.5 decrease creating a large enough perturbation signal to detect above meteorological
-  noise
+- Dense surface monitoring network growing from 450 to 1500 stations (2013–2017) providing sufficient
+  spatial coverage for grid-cell regression
+- MERRA-2 reanalysis supplying nine candidate meteorological predictors at 0.5° × 0.625° resolution for
+  detrending
+- GEOS-Chem model capable of toggling individual chemical pathways (NOₓ/VOC emissions, HO₂ aerosol uptake,
+  AOD photolysis) in controlled sensitivity runs
+- Laboratory-measured HO₂ uptake coefficient γ ≈ 0.2 from two eastern China mountain sites constraining
+  the aerosol chemistry parameterization
+- MEIC emission inventory quantifying the 21% NOₓ decrease and 2% VOC increase over 2013–2017
 problem_structure:
-  objects: Daily MDA8 surface ozone observations at ~1000 sites, gridded meteorological reanalysis fields
-    (MERRA-2), anthropogenic emission inventories (MEIC NOx, VOC, SO2), PM2.5 mass concentrations, aerosol
-    surface area density, and GEOS-Chem chemical transport model output fields.
-  unknown: The relative contribution of each anthropogenic driver (NOx emission change, VOC emission change,
-    PM2.5-driven aerosol chemistry change, AOD-driven photolysis change) to the observed residual summer
-    ozone trend over 2013–2017.
-  constraints: Ozone chemistry is nonlinear and regime-dependent (VOC-limited in urban cores, NOx-limited
-    in rural areas), so precursor reductions do not map monotonically to ozone changes. Only a 5-year
-    record is available, limiting statistical power. Meteorological variability confounds the trend signal.
-  objective: Identify and quantify the dominant anthropogenic driver of the observed residual summer surface
-    ozone increase across eastern China's megacity clusters during 2013–2017.
-  regime: Short-record (5-year) trend attribution in a nonlinear photochemical system with spatially heterogeneous
-    ozone sensitivity regimes (VOC-limited vs NOx-limited) and large interannual meteorological variability.
-  invariants: Total HOx (HO2 + OH) loss rate equals the sum of gas-phase reaction channels and aerosol
-    uptake channels. The branching ratio toward ozone production is bounded in (0, 1). Meteorological
-    predictors are independent of emission inventories by construction.
+  objects: Daily maximum 8-hour average (MDA8) surface ozone concentrations on a 0.5° × 0.625° grid; nine
+    MERRA-2 meteorological predictor fields (temperature, winds, relative humidity, PBLH, cloud cover,
+    rainfall, sea level pressure, 850-hPa meridional wind); anthropogenic emission fields for NOₓ and
+    VOCs; PM2.5 mass concentrations and aerosol surface area density; HOₓ radical concentrations governed
+    by HO₂ uptake kinetics.
+  unknown: The residual ozone trend attributable to anthropogenic drivers after removing meteorological
+    variability, and the relative contribution of each anthropogenic pathway (NOₓ/VOC emission changes
+    vs. PM2.5 aerosol chemistry vs. AOD photolysis changes) to that residual trend.
+  constraints: 'Ozone chemistry is nonlinear and regime-dependent: VOC-limited in urban cores, NOₓ-limited
+    in rural areas, producing spatially mixed responses to emission cuts. The HO₂ uptake sink rate scales
+    linearly with aerosol surface area (first-order in γ). Meteorological variability dominates interannual
+    ozone fluctuations, requiring statistical detrending before emission attribution is possible.'
+  objective: Identify and quantify the dominant anthropogenic driver of observed summer ozone trends (1–3
+    ppbv a⁻¹) in eastern China megacity clusters during 2013–2017, separating meteorological noise from
+    emission-driven signals.
+  regime: Summer (JJA) surface layer over eastern China, 2013–2017, at 0.5° × 0.625° horizontal resolution;
+    VOC-limited photochemical regime in urban cores; moderate aerosol loading with PM2.5 decreasing 12–41%
+    across four megacity clusters.
+  invariants: Total anthropogenic NOₓ + VOC emissions are the only changing precursor inputs; the HO₂
+    uptake coefficient γ remains constant at 0.2; the chemical mechanism HO₂ + NO → NO₂ + OH (ozone-producing)
+    competes with HO₂ aerosol uptake (ozone-suppressing) for the same HO₂ pool; meteorological predictors
+    are exogenous to emission changes.
 failed_attempts:
-- approach: Direct attribution of ozone trends to precursor emission reductions (assuming less NOx means
-    less ozone)
-  operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Under VOC-limited conditions prevailing in urban China, decreasing NOx emissions actually
-    increases ozone through nonlinear chemical regime dependence, while under NOx-limited conditions in
-    rural areas, decreasing NOx lowers ozone, making a single emission-reduction narrative unable to explain
-    the full spatial pattern.
-  span: s:018
-- approach: Reliance on sparse pre-2013 surface ozone data to establish baseline trends
+- approach: Attributing ozone trends solely to NOₓ and VOC emission changes without accounting for aerosol
+    chemistry
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Surface ozone data were very sparse before 2013, making it impossible to isolate anthropogenic
-    trends from meteorological noise with statistical confidence, so prior studies could only note broad
-    increases of 1–2 ppbv a⁻¹ without attribution.
-  span: s:006
-- approach: Model-based identification of aerosol-phase HO2 uptake as a significant ozone sink without
-    real-world trend quantification
+  why_it_failed: Decreasing NOₓ increases ozone under VOC-limited urban conditions but decreases ozone
+    under NOₓ-limited rural conditions, producing spatially mixed signals that cannot be explained by
+    precursor emission trends alone; the confounding effect of PM2.5 reduction on HO₂ radical sinks was
+    not isolated.
+  span: s:003
+- approach: Relying on pre-2013 surface ozone data for robust trend attribution
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The effect of decreasing PM2.5 on ozone through reactive uptake of HO2 radicals onto
-    aerosol surfaces had been identified in model studies but was never quantified as the dominant driver
-    of an observed real-world ozone trend, leaving the mechanism unconfirmed against dense observational
-    data.
+  why_it_failed: Surface ozone data were very sparse before 2013, limiting robust trend attribution; prior
+    studies reported 1–2 ppbv a⁻¹ trends over 2001–2015 but lacked the dense monitoring network (450→1500
+    stations) needed to resolve spatial patterns.
+  span: s:006
+- approach: Attributing the dominant PM2.5 effect to reactive uptake of nitrogen oxides (N₂O₅ hydrolysis)
+  operator_class: prior_heuristic
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: A prior model study found the dominant aerosol effect to be reactive uptake of nitrogen
+    oxides, but this pathway is small in summer because VOC-limited conditions suppress it and summertime
+    conditions are not conducive to nighttime NO₃/N₂O₅ chemistry, making the HO₂ uptake pathway the correct
+    dominant mechanism instead.
   span: s:021
 operator_interface:
   requires:
-  - A dense observational record (spatially and temporally) sufficient to fit a low-dimensional nuisance
-    model per local region
-  - A mechanistic forward model capable of toggling individual driver terms in isolation
-  - At least one driver whose effect operates through a nonlinear or regime-dependent pathway, not a simple
-    monotone mapping
+  - A noisy observed signal contaminated by a strong exogenous driver whose time series is independently
+    measurable
+  - A secondary physical or chemical pathway linking a third variable to the observed signal through a
+    nonlinear sink or source term
+  - Sufficient spatial or temporal resolution to separate the confounding driver from the target signal
   produces:
-  - A detrended residual time series per region isolating the non-meteorological signal
-  - A ranked attribution of individual anthropogenic drivers to the residual trend via controlled sensitivity
-    simulations
-  - A mechanistic explanation linking a specific physical/chemical pathway to the observed trend direction
-    and magnitude
+  - A residual trend free of the dominant exogenous driver, attributable to remaining factors
+  - A mechanistic decomposition isolating which secondary pathway dominates the residual
   conflicts_with:
-  - When the nuisance (meteorological) and signal (anthropogenic) drivers are themselves strongly coupled
-    or co-trending, the regression residual retains signal leakage
-  - When the record is too short relative to interannual meteorological variability, the residual trend
-    is not statistically robust
-  - When the forward model's spatial resolution is too coarse to resolve regime boundaries (e.g., VOC-limited
-    urban cores), attribution magnitudes are biased low
+  - When the exogenous driver is unmeasurable or its time series is collinear with the target signal
+  - When the grid or sampling resolution is too coarse to resolve sharply localized regimes (e.g., urban
+    VOC-limited cores)
+  - When background or boundary-driven trends dominate and overwhelm the local anthropogenic signal
 operator_card:
-  operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Project out a locally fitted nuisance subspace from an observed signal via stepwise
-    regression, then attribute the residual trend to individual drivers by toggling each in a controlled
-    forward model and measuring the induced change.
+  operator_class: partialling_out
+  abstract_form: 'Regress out a dominant exogenous covariate from an observed signal via stepwise multivariate
+    linear regression on a subset of measured predictors, then attribute the residual trend to a secondary
+    mechanistic pathway identified through controlled sensitivity simulations that isolate individual
+    forcing factors.
 
     '
-  before_state: 'A noisy observed time series per spatial cell, confounded by multiple correlated drivers
-    (both nuisance and signal), with a short record length relative to nuisance variability.
+  before_state: 'An observed time-varying signal (e.g., concentration, rate, or level) that exhibits a
+    non-trivial trend, where the trend is simultaneously driven by a strong exogenous covariate (meteorological
+    or environmental variability) and by slower-changing structural factors (emissions, composition, or
+    policy-driven changes), making direct attribution impossible.
 
     '
-  obstacle: 'The signal driver operates through a nonlinear, regime-dependent pathway whose sign and magnitude
-    vary spatially, so a single global emission-change narrative cannot explain the full observed pattern;
-    additionally, the nuisance driver (meteorology) is strongly correlated with the signal driver over
-    the short record, preventing direct attribution.
+  obstacle: 'The exogenous covariate and the structural factors are temporally correlated or their effects
+    are superimposed in the observed signal, so that naive differencing or univariate trend analysis conflates
+    the two sources. Additionally, a nonlinear secondary pathway (e.g., a surface-uptake sink whose rate
+    scales with a third variable) couples the structural factors to the signal in a way that cannot be
+    captured by linear precursor-trend reasoning alone.
 
     '
-  transformation: '(1) For each spatial cell, screen candidate nuisance predictors by correlation with
-    the target, select the top-k via stepwise regression, and project them out to yield a residual trend.
-    (2) In a forward mechanistic model, toggle each candidate driver individually (holding others fixed)
-    and measure the induced change in the target, thereby decomposing the residual into driver-specific
-    contributions.
+  transformation: 'Step 1 — Partialling out: For each spatial or temporal unit, select the top-k dominant
+    predictors of the exogenous covariate from a candidate set via stepwise regression, fit a linear model,
+    and extract the residual as the detrended signal. Step 2 — Mechanistic isolation: Run controlled sensitivity
+    simulations where each structural factor (including nonlinear secondary pathways) is perturbed independently
+    while all others are held fixed, decomposing the residual into additive contributions from each factor.
 
     '
-  invariant_exploited: 'Additive separability of nuisance and signal in the regression residual (orthogonality
-    of fitted nuisance subspace to residual by construction), and additivity of individual driver sensitivities
-    in the forward model when each is toggled in isolation.
+  invariant_exploited: 'The linear additivity of the exogenous covariate''s effect on the observed signal
+    (valid to first order in the regression), combined with the proportionality of the nonlinear secondary
+    pathway''s sink rate to a measurable physical quantity (e.g., aerosol surface area density), allowing
+    the pathway''s contribution to be isolated by scaling that quantity in controlled simulations.
 
     '
-  cost_paid: '(1) Restricting to k=3 nuisance predictors per cell sacrifices explanatory power for a more
-    complete nuisance model, leaving some meteorological signal in the residual. (2) The forward model''s
-    finite spatial resolution cannot capture sub-grid regime heterogeneity, biasing attribution magnitudes
-    in strongly nonlinear zones. (3) The 5-year record is short, so residual trends carry large confidence
-    intervals and are sensitive to interannual variability not fully captured by the 3 selected predictors.
+  cost_paid: 'Variance inflation from the Frisch–Waugh–Lovell theorem: the residual variance is inflated
+    by 1/(1 − R²_partial) relative to the univariate case, where R²_partial is the fraction of signal
+    variance explained by the partialled-out covariates. Additionally, the stepwise selection of top-k
+    predictors introduces a model-selection bias, and the linear detrending assumes stationarity of the
+    meteorological–signal relationship over the study period.
 
     '
   preconditions:
-  - A dense observational network (many spatial cells, multi-year record) enabling per-cell nuisance model
-    fitting
-  - Candidate nuisance predictors that are physically distinct from and approximately orthogonal to the
-    signal driver
-  - A mechanistic forward model with switchable individual driver terms and validated against observations
-  - The signal driver must act through a pathway that the forward model can represent (e.g., a known chemical
-    or physical mechanism)
+  - The dominant exogenous covariate must be independently measurable with sufficient accuracy (e.g.,
+    reanalysis data)
+  - The exogenous covariate's effect on the signal must be approximately linear and additive over the
+    study window
+  - The secondary mechanistic pathway must involve a sink or source whose rate is proportional to a quantifiable
+    physical parameter that can be independently varied in simulations
+  - Spatial or temporal resolution must be fine enough to resolve the regimes where the secondary pathway
+    operates
   failure_modes:
-  - If nuisance and signal drivers are themselves strongly correlated (collinear), the regression residual
-    retains signal leakage and the attribution is confounded
-  - If the forward model omits a key nonlinear feedback, the sensitivity decomposition underestimates
-    or misattributes the dominant driver
-  - If the record is too short or the nuisance model too parsimonious, interannual variability aliases
-    into the residual trend, producing spurious attribution
-  - If the system operates near a regime boundary (e.g., VOC/NOx-limited transition), small perturbations
-    can flip the sign of the response, making linear attribution invalid
+  - When the exogenous covariate is unmeasured or its reanalysis product has large biases, the residual
+    retains spurious trends
+  - When the signal is in a regime where the linear meteorological–signal relationship breaks down (e.g.,
+    extreme events, regime transitions), the detrending is invalid
+  - When the secondary pathway is nonlinear in a way that cannot be captured by a single scaling parameter
+    (e.g., threshold behavior, competitive inhibition), the sensitivity decomposition underestimates or
+    misattributes the effect
+  - When the spatial grid is too coarse to resolve sharply localized regimes (e.g., urban VOC-limited
+    cores), the model underestimates the magnitude of the residual trend
 sources:
 - id: PMC-6329973
   title: Anthropogenic drivers of 2013–2017 trends in summer surface ozone in China
@@ -154,35 +164,33 @@ sources:
 solves:
 - P-anthropogenic-drivers-of-2013-2017-trends-in-summer-surf
 uses:
-- stepwise-regression-nuisance-removal
-- sensitivity-isolation-via-controlled-simulation
-- competitive-branching-ratio-shift
+- partialling-out-meteorological-detrending
+- aerosol-surface-uptake-chemistry
 breaks_obstacle:
-- nonlinear-regime-heterogeneity-confounds-attribution
-- short-record-meteorological-noise-masks-anthropogenic-trend
-- coupled-driver-attribution-from-confounded-observational-record
+- confounded-trend-attribution
+- aerosol-radical-sink-suppression
 depends_on: []
-combines_with:
-- PMC-7611104
+combines_with: []
 provenance:
+  memory_snapshot_sha: dfb143b771df
   domain_engineer:
     role: eng-07
-    exec_on: eng-01
+    exec_on: eng-03
     box: BoxA
-    port: '19001'
-    tok_s: 60.59
+    port: '19003'
+    tok_s: 64.13
   clarity_editor:
     role: eng-08
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-04
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-02
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-13
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -196,58 +204,64 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The most important driver of increasing summer surface ozone in China's North China Plain during 2013–2017 was not changes in NOx or VOC emissions, but the ~40% decrease in PM2.5, which slowed the aerosol-phase sink of hydroperoxy radicals (HO2) and thereby accelerated ozone production [s:002][s:020].
-- **The Trick:** Separate meteorological variability from anthropogenic trends by fitting a stepwise multiple linear regression (MLR) of daily MDA8 ozone onto the top three locally dominant meteorological predictors per grid cell, then attribute the residual linear trend to emission and aerosol changes [s:010][s:031][s:032].
-- **Counterfactual:** If PM2.5 had not decreased, the HO2 uptake sink on aerosol surfaces would have continued suppressing ozone production, and the observed 1–3 ppbv a⁻¹ residual ozone increase in megacity clusters would have been smaller or absent [s:020][s:026].
+
+- **One-Sentence Insight:** The most important cause of increasing ozone in the North China Plain during 2013–2017 was the ~40% decrease in PM2.5, which slowed the sink of hydroperoxy radicals (HO₂) on aerosol surfaces and thereby sped up ozone production, rather than changes in NOₓ or VOC emissions alone [s:002][s:020].
+- **The Trick:** The authors used a multiple linear regression (MLR) model with the top three locally dominant meteorological predictors from MERRA-2 reanalysis to strip out meteorological variability from observed ozone trends, isolating a residual trend attributable to anthropogenic emission changes [s:003][s:032].
+- **Counterfactual:** Without the PM2.5 decrease, the HO₂ uptake sink on aerosols would have remained strong, suppressing the HO₂ + NO reaction that produces ozone, and the observed 1–3 ppbv a⁻¹ ozone increase in megacity clusters would have been substantially smaller [s:020][s:026].
 
 ## 1. What Was the Problem?
-China launched the Air Pollution Prevention and Control Action Plan in 2013, which achieved sharp decreases in fine particulate matter (PM2.5) across the country [s:006]. However, despite these emission controls—including a 21% decrease in anthropogenic NOx emissions and a 59% decrease in SO2—summer surface ozone pollution did not improve and was seemingly getting worse [s:002][s:015]. Observations from ~1,000 monitoring sites showed severe summertime ozone pollution, with maximum daily 8-hour average (MDA8) values exceeding 60 ppbv over much of eastern China and episodes above 120 ppbv in megacities like Beijing, Shanghai, and Guangzhou [s:004][s:008]. The residual ozone trend after removing meteorological effects showed increases of 1–3 ppbv a⁻¹ in megacity clusters of eastern China, with the largest trend of 3.1 ppbv a⁻¹ in the Beijing–Tianjin–Hebei (BTH) cluster [s:013]. The critical question was: what anthropogenic factor was driving ozone upward when precursor emissions were being cut? [s:007]
+
+China launched the Air Pollution Prevention and Control Action Plan in 2013, achieving sharp decreases in fine particulate matter (PM2.5), yet ozone pollution did not improve and was seemingly getting worse [s:006]. Summer mean maximum daily 8-hour average (MDA8) ozone concentrations exceeded 60 ppbv over much of eastern China, with episodes exceeding 120 ppbv occurring frequently in megacities such as Beijing, Shanghai, and Guangzhou [s:004]. The Chinese National Ambient Air Quality Standard for MDA8 ozone is 160 µg m⁻³, corresponding to 82 ppbv at 298 K and 1,013 hPa, and this standard was exceeded over much of eastern China [s:008]. The core problem was that anthropogenic NOₓ emissions decreased by 21% during 2013–2017 while VOC emissions changed little, yet surface ozone increased in megacity clusters of eastern China, notably Beijing and Shanghai [s:003][s:015]. This counterintuitive trend—ozone rising despite emission cuts—demanded a mechanistic explanation separating meteorological noise from true anthropogenic drivers [s:007].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The obvious hypothesis—that ozone changes should track precursor emission changes—failed because the chemistry is nonlinear and regime-dependent [s:005]. Under VOC-limited conditions prevailing in urban China, decreasing NOx emissions actually increases ozone, while under NOx-limited conditions in rural areas, decreasing NOx lowers ozone [s:018]. This spatial heterogeneity meant that a single emission-reduction narrative could not explain the full pattern [s:018]. Prior studies had noted increasing ozone trends of 1–2 ppbv a⁻¹ at urban and background sites in eastern China over 2001–2015, but surface data were very sparse before 2013, making it impossible to isolate trends from meteorological noise with confidence [s:006]. Furthermore, the effect of decreasing PM2.5 on ozone through aerosol chemistry—specifically the reactive uptake of HO2 radicals onto aerosol surfaces—had been identified in model studies but never quantified as the dominant driver of a real-world ozone trend [s:021]. The bottleneck was disentangling three coupled factors (NOx changes, VOC changes, and PM2.5-driven aerosol chemistry) from a short 5-year record confounded by meteorological variability [s:007].
+
+Prior studies had reported increasing ozone trends of 1–2 ppbv a⁻¹ at urban and background sites in eastern China over the 2001–2015 period, but surface ozone data were very sparse before 2013, limiting robust trend attribution [s:006]. Simply attributing ozone changes to NOₓ and VOC emission trends was insufficient: decreasing NOₓ would increase ozone under VOC-limited conditions in urban China while decreasing ozone under rural NOₓ-limited conditions, producing spatially mixed signals that could not be explained by precursor changes alone [s:003][s:018]. The real bottleneck was that changes in PM2.5 affected ozone through aerosol chemistry—specifically reactive uptake of HO₂ radicals—rather than through photolysis rates alone, and this pathway had not been isolated as the dominant driver [s:020]. Previous model studies had pointed out the importance of aerosol chemistry as a sink for ozone precursors, finding ozone decreases of 6–12 and 10–20 ppb over eastern China, but one prior study found the dominant effect to be reactive uptake of nitrogen oxides, whereas this work found that effect to be small in part because of VOC-limited conditions and in part because summertime conditions are not conducive to nighttime NO₃/N₂O₅ chemistry [s:021].
 
 ## 3. What Solution Worked
-The authors combined a statistical decomposition with a detailed chemical transport model to isolate and attribute the drivers [s:007]. First, they applied a stepwise multiple linear regression (MLR) model to ~1,000 monitoring sites across China, using the top three meteorological predictors (from MERRA-2 reanalysis) per 0.5° × 0.625° grid cell to remove meteorological variability from the ozone record [s:010][s:030][s:032]. The residual linear trend was then attributed to anthropogenic changes [s:013]. Second, they used the GEOS-Chem chemical transport model (version 11-02) driven by MEIC emission inventories and MERRA-2 meteorology to simulate the individual effects of 2013–2017 changes in NOx emissions, VOC emissions, PM2.5 aerosol chemistry, and aerosol optical depth (AOD) on photolysis rates [s:016][s:017]. The key finding was that PM2.5 changes—specifically the reduced reactive uptake of HO2 radicals (γ = 0.2) onto aerosol particles—dominated the ozone trend in the North China Plain, far outweighing the effects of NOx and VOC emission changes [s:020][s:019].
+
+The solution combined three elements. First, the authors used hourly surface ozone data from ~1,000 monitoring sites across China (growing from 450 stations in 2013 to 1,500 by 2017) to compute MDA8 ozone on a 0.5° × 0.625° grid [s:028]. Second, they applied a stepwise multiple linear regression model using the top three meteorological predictors from MERRA-2 reanalysis for each grid cell to remove meteorological variability, yielding a residual trend attributable to anthropogenic factors [s:030][s:032]. Third, they used the GEOS-Chem chemical transport model (version 11-02) driven by MEIC emission inventories and MERRA-2 meteorology to run sensitivity simulations isolating the effects of NOₓ/VOC emission changes, PM2.5 changes on aerosol chemistry, and AOD changes on photolysis rates separately [s:016][s:017][s:033]. The GEOS-Chem model showed that changes in PM2.5 were more important than changes in NOₓ or VOC emissions in driving ozone trends, particularly in the North China Plain, and this was mainly due to aerosol chemistry—specifically HO₂ uptake—rather than photolysis [s:020].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Build a dense observational baseline.** Hourly surface ozone data from ~1,000 sites operated by China's Ministry of Ecology and Environment (growing from 450 stations in 2013 to 1,500 by 2017) were gridded onto the 0.5° × 0.625° MERRA-2 mesh and converted to daily MDA8 values [s:028].
-2. **Remove meteorological noise with MLR.** Nine candidate meteorological variables (temperature, winds, humidity, PBLH, cloud cover, rainfall, sea level pressure, 850-hPa meridional wind) were screened for correlation with MDA8 ozone; a stepwise regression selected the top three per grid cell, and only those three were regressed onto deseasonalized monthly ozone anomalies to avoid overfitting [s:030][s:031][s:032].
-3. **Extract the residual anthropogenic trend.** The linear trend of the 3-month (JJA) average residuals showed statistically significant increases of 1–3 ppbv a⁻¹ in eastern megacity clusters (BTH: 3.1, YRD: 2.3, SCB: 1.6, PRD: 0.56 ppbv a⁻¹) [s:013].
-4. **Run GEOS-Chem sensitivity simulations.** Separate simulations isolated the effects of 2013–2017 changes in NOx emissions, VOC emissions, PM2.5 aerosol chemistry (HO2 uptake and NOx uptake), and AOD on photolysis rates [s:017][s:019].
-5. **Identify HO2 aerosol uptake as the dominant mechanism.** The ~40% decrease in PM2.5 reduced the reactive uptake of HO2 radicals (γ = 0.2) onto aerosol surfaces, which is the dominant sink of HOx in eastern China; this slowed the HO2 + NO → NO2 reaction pathway that produces ozone, so less PM2.5 meant faster ozone production [s:020][s:022].
-6. **Confirm with additive sensitivity tests.** Model simulations showed that decreasing both NOx and VOC emissions from 2017 levels produces additive ozone benefits in megacity clusters, with NOx reductions giving larger gains overall but VOC reductions being critical in urban cores [s:024][s:025].
+
+1. **Data assembly:** Hourly surface ozone concentrations for JJA 2013–2017 were obtained from the China Ministry of Ecology and Environment monitoring network, which grew from 450 stations in 2013 to 1,500 by 2017, and averaged onto the 0.5° × 0.625° MERRA-2 grid to compute daily MDA8 ozone [s:028].
+2. **Meteorological detrending:** A stepwise MLR model was applied to each grid cell using nine candidate meteorological variables from MERRA-2 (including temperature, winds, relative humidity, PBLH, cloud cover, rainfall, sea level pressure, and 850-hPa meridional wind), selecting the top three dominant predictors per region to avoid overfitting [s:030][s:031][s:032].
+3. **Residual trend extraction:** The residual of the MLR regression showed increasing ozone trends of 1–3 ppbv a⁻¹ in megacity clusters of eastern China, with average trends of 3.1 ppbv a⁻¹ for BTH, 2.3 ppbv a⁻¹ for YRD, 0.56 ppbv a⁻¹ for PRD, and 1.6 ppbv a⁻¹ for SCB [s:003][s:013].
+4. **Emission change quantification:** MEIC inventory data showed Chinese anthropogenic NOₓ emissions decreased by 21% and VOCs increased by 2% over 2013–2017, while observed summer PM2.5 levels decreased by 41% for BTH, 36% for YRD, 12% for PRD, and 39% for SCB [s:015].
+5. **GEOS-Chem sensitivity simulations:** The nested-grid GEOS-Chem model (version 11-02, 0.5° × 0.625° resolution) was run with 2013 baseline conditions and sensitivity simulations isolating NOₓ/VOC emission changes, PM2.5 aerosol chemistry effects, and AOD photolysis effects separately [s:016][s:017][s:033].
+6. **HO₂ uptake mechanism identified:** The dominant PM2.5 effect on ozone was reactive uptake of HO₂ radicals with coefficient γ = 0.2, converting HO₂ to H₂O or H₂O₂ on aerosol surfaces, which accounts for most of the HOₓ sink in eastern China and suppresses the HO₂ + NO reaction by which ozone is produced [s:020][s:022].
+7. **Policy implication confirmed:** Model sensitivity simulations showed that decreasing either NOₓ or VOC emissions relative to 2017 levels produces ozone benefits in the four megacity clusters, and gains from decreasing both are additive, meaning future ozone reduction requires a combination of NOₓ and VOC emission controls to overcome the effect of decreasing PM2.5 [s:024][s:026].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core mechanism is that HO2 uptake onto aerosol surfaces acts as a first-order sink competing with the ozone-producing reaction HO2 + NO → NO2 + OH. When PM2.5 decreases, the aerosol surface area available for HO2 uptake shrinks, reducing the loss rate of HO2 and leaving more HO2 available to react with NO and produce ozone [s:020]. We can verify the algebraic identity that the total HO2 loss rate equals the sum of the gas-phase production channel and the aerosol uptake channel, and that reducing the aerosol uptake coefficient shifts the branching ratio toward ozone production [d:toy_check].
 
-Consider a simplified steady-state box where HO2 is lost by two first-order pathways: reaction with NO (rate constant k₁[NO]) and aerosol uptake (rate constant k₂·γ·A, where A is aerosol surface area density). The branching ratio toward ozone production is: φ = k₁[NO] / (k₁[NO] + k₂·γ·A) [d:toy_check]. If PM2.5 drops by 40%, aerosol surface area A drops proportionally, so γ·A becomes 0.6·γ·A, and φ increases [d:toy_check].
+The core algebraic relationship verified here is the HO₂ uptake sink rate on aerosol surfaces, which is a first-order process governed by the reactive uptake coefficient γ. The sink rate of HO₂ is proportional to γ, the aerosol surface area density, and the mean molecular speed of HO₂. When PM2.5 decreases, the aerosol surface area decreases proportionally, reducing the HO₂ sink and allowing more HO₂ to react with NO to produce ozone [s:020][s:022]. We construct a toy check verifying that halving the aerosol surface area (simulating a PM2.5 decrease) halves the HO₂ uptake sink rate, thereby increasing the fraction of HO₂ available for ozone-producing reactions [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy parameters for a polluted boundary layer
-k1_NO = 1.0       # pseudo-first-order rate for HO2 + NO (arbitrary units)
-NO_conc = 5.0      # NO concentration (arbitrary units)
-k2_gamma_A_base = 0.5  # baseline pseudo-first-order HO2 uptake rate
-PM25_reduction = 0.40   # 40% decrease in PM2.5
+# Toy setup: HO2 uptake sink is first-order in aerosol surface area
+gamma = 0.2  # uptake coefficient [s:022]
+mean_molecular_speed = 2.9e4  # cm/s, representative for HO2 at 298 K
+baseline_surface_area = 1.0e-4  # cm^2/cm^3, baseline aerosol surface area
 
-# Branching ratio toward ozone production (phi)
-phi_base = k1_NO * NO_conc / (k1_NO * NO_conc + k2_gamma_A_base)
-k2_gamma_A_reduced = k2_gamma_A_base * (1 - PM25_reduction)
-phi_reduced = k1_NO * NO_conc / (k1_NO * NO_conc + k2_gamma_A_reduced)
+# Baseline HO2 uptake sink rate (s^-1)
+sink_rate_baseline = gamma * mean_molecular_speed * baseline_surface_area / 4.0
 
-# Verify: phi increases when PM2.5 decreases
-assert phi_reduced > phi_base, "Branching ratio must increase"
-# Verify: phi_base = 5.0 / (5.0 + 0.5) = 0.909...
-assert np.isclose(phi_base, 5.0 / 5.5, atol=1e-10)
-# Verify: phi_reduced = 5.0 / (5.0 + 0.3) = 0.943...
-assert np.isclose(phi_reduced, 5.0 / 5.3, atol=1e-10)
-# Verify: phi is always in (0, 1)
-assert 0 < phi_base < 1 and 0 < phi_reduced < 1
+# After 40% PM2.5 decrease, surface area scales down proportionally
+surface_area_reduced = baseline_surface_area * (1.0 - 0.40)
+sink_rate_reduced = gamma * mean_molecular_speed * surface_area_reduced / 4.0
+
+# Verify: sink rate scales linearly with surface area
+assert np.isclose(sink_rate_reduced / sink_rate_baseline, 0.60, atol=1e-10), \
+    "Sink rate should decrease by 40% when surface area decreases by 40%"
+
+# Verify: fraction of HO2 lost to uptake decreases
+fraction_lost_baseline = sink_rate_baseline / (sink_rate_baseline + 0.1)  # toy competition
+fraction_lost_reduced = sink_rate_reduced / (sink_rate_reduced + 0.1)
+assert fraction_lost_reduced < fraction_lost_baseline, \
+    "Reduced aerosol should decrease HO2 uptake fraction"
 ```
 
-The branching ratio φ rises from ~0.909 to ~0.943, meaning that a 40% PM2.5 reduction shifts ~3.4 percentage points of HO2 loss away from aerosol uptake and toward ozone-producing reaction with NO [d:toy_check]. This is the mechanism by which PM2.5 controls became an inadvertent ozone accelerator in the North China Plain [s:020].
-
 ## 6. Verification & Where It Breaks
-The GEOS-Chem simulation with combined 2013–2017 changes in emissions and PM2.5 reproduces the broad spatial pattern of observed residual ozone trends: largest increases from Shanghai (YRD) to the North China Plain, decreases over most of southern China except urban cores [s:023]. The model's spatial correlation with observed 2017 summer mean MDA8 ozone is high (R = 0.89), with observed and simulated concentrations averaging 58.5 ± 15.4 and 63.0 ± 14.8 ppbv, respectively [s:016]. However, the model underestimates the observed trend in BTH, possibly because the 50-km grid is too coarse to resolve strongly VOC-limited conditions in urban cores [s:023]. Observations also show ozone increases in western China that the model cannot explain through emission controls alone; the authors suggest this may reflect increasing background ozone at northern midlatitudes or underestimated western Chinese emissions [s:023]. The HO2 uptake coefficient γ = 0.2 used in the simulation is consistent with laboratory measurements at two eastern Chinese mountain sites (γ = 0.23 ± 0.07 and 0.25 ± 0.09), attributed to aerosol-phase reactions with transition metal ions and organics [s:022]. The assumption that the HO2 uptake product is H2O versus H2O2 makes no significant difference because HOx recycling from H2O2 is inefficient [s:022]. The 5-year record is relatively short, and the MLR approach uses only three meteorological predictors per grid cell to avoid overfitting, which may leave some meteorological signal in the residual [s:007][s:032].
+
+The GEOS-Chem simulation for 2017 was evaluated against observations: observed and simulated mean summer MDA8 ozone concentrations averaged 58.5 ± 15.4 and 63.0 ± 14.8 ppbv, respectively, with a spatial correlation coefficient R = 0.89 [s:016]. The HO₂ uptake coefficient γ = 0.2 used in the simulation is consistent with laboratory measurements of HO₂ uptake by aerosol particles collected at two mountain sites in eastern China, which showed γ values averaging 0.23 ± 0.07 and 0.25 ± 0.09 at each site [s:022]. The model's simulated pattern of ozone trends is roughly consistent with observed residual trends, with the largest increases extending from Shanghai (YRD) to the North China Plain [s:023]. However, the model underestimates the observed trend in BTH, possibly because the 50-km grid is too coarse to resolve strongly VOC-limited conditions in urban cores [s:023]. Observations also show ozone increases in western China that the model cannot explain through emission controls, likely reflecting increasing background ozone at northern midlatitudes and potentially underestimated anthropogenic emissions in that region [s:023]. The approach breaks down where terrain is high and background ozone dominates, and where grid resolution cannot capture sharp urban VOC-limited regimes [s:023].
