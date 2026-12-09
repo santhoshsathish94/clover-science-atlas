@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2115424783",
   "md_path": "streams/engineering/solved/1997-multiobjective-output-feedback-control-via-lmi-optimization-w2115424783.md",
-  "md_sha256": "8747e3842289ad1be5798cc78c3095a70e8e99ced960b036264f808760278ba7",
+  "md_sha256": "e3306a1e8ab4ff2624eb2f40b91dfc79a5cb15caf13ac914f8645578956f5806",
   "source_sha256": "0f3aeb711f7492cc1a8322293e1d23446bba408b5c63bd93060bf29af4b43042",
   "canonical_title": "Multiobjective output-feedback control via LMI optimization",
   "canonical_year": 1997,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 5,
+  "auditor_score": 4,
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:37:02.703033+00:00"
+  "verified_at": "2026-12-09T04:03:51.786545+00:00"
 }

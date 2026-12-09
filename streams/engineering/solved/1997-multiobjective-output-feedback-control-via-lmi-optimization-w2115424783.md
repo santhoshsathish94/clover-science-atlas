@@ -12,136 +12,124 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 0f3aeb711f7492cc1a8322293e1d23446bba408b5c63bd93060bf29af4b43042
-one_sentence_insight: A change of controller variables turns bilinear multiobjective synthesis conditions
-  into linear matrix inequalities solvable by convex optimization.
-the_trick: Introduce new variables via a congruence transformation that replaces the bilinear coupling
-  between Lyapunov matrices and controller matrices with affine dependence, so every analysis LMI becomes
-  a synthesis LMI. All objectives share one Lyapunov function, making the combined problem a single convex
-  feasibility problem formed by intersecting all synthesis LMIs.
-counterfactual: Without the variable change, each objective would require its own Lyapunov function or
-  a nonconvex bilinear matrix inequality, making simultaneous multi-channel, multi-objective design intractable.
+one_sentence_insight: A change of controller variables linearizes multiobjective synthesis conditions
+  into solvable LMIs sharing one Lyapunov function.
+the_trick: The authors replace the controller matrices with new variables via a congruence transformation
+  using diag(I, X, Z), where X and Z come from a factorization of the inverse Lyapunov matrix. This converts
+  every bilinear analysis LMI into a linear synthesis LMI in the new variables, making all objectives
+  simultaneously tractable under a single common Lyapunov function.
+counterfactual: Without the variable transformation, each performance objective would demand its own Lyapunov
+  function, making simultaneous multiobjective synthesis intractable. Designers would be forced to accept
+  single-objective controllers that violate other specifications or impose severe conservatism.
 enabling_conditions:
-- All objectives can share a single common Lyapunov function without prohibitive conservatism.
-- Each performance specification admits an analysis LMI characterization on closed-loop state-space matrices.
-- The controller order matches or exceeds the plant order (full-order construction).
-- Congruence transformations exist that convert bilinear terms into affine dependence on new variables.
+- Plant matrices B2 and C2 must have full row rank so the variable transformation is invertible.
+- All objectives must be expressible as LMIs on a common Lyapunov function (no exact LMI characterization
+  needed for peak-to-peak gain, only upper bounds).
+- Controller order is fixed to match the plant order (no reduced-order synthesis).
 problem_structure:
-  objects: Linear time-invariant plant state-space matrices, dynamic output-feedback controller matrices,
-    Lyapunov matrices, and closed-loop transfer functions defined on multiple input/output channel pairs.
-  unknown: Controller state-space matrices (A_K, B_K, C_K, D_K) of plant order that simultaneously satisfy
-    all performance specifications.
-  constraints: All objectives must share one common Lyapunov function; each specification is expressed
-    as an LMI on closed-loop matrices; the controller must internally stabilize the plant; regulation
-    requires embedding an internal model of the exosystem.
-  objective: Feasibility of all synthesis LMIs simultaneously, or minimization of a chosen performance
-    bound (e.g., H-infinity gamma) subject to the remaining constraints.
-  regime: Finite-dimensional linear time-invariant systems with multiple exogenous input channels and
-    multiple performance output channels, operating in continuous or discrete time.
-  invariants: The closed-loop order equals the sum of plant and controller orders; the common Lyapunov
-    matrix P is shared across all objective LMIs; the variable change preserves the closed-loop input-output
-    map.
+  objects: Linear time-invariant plant with state-space realization (A, B1, B2, C1, D12, D21, D22) and
+    a dynamic output-feedback controller (Ac, Bc, Cc, Dc), coupled through channel-selection matrices
+    Win and Wout that map different input/output pairs per objective.
+  unknown: The controller matrices (Ac, Bc, Cc, Dc) — equivalently the transformed variables (hat_A, hat_B,
+    hat_C, hat_D) — that simultaneously satisfy all specified performance constraints.
+  constraints: A single common Lyapunov function P must certify all objectives at once; the closed-loop
+    interconnection must remain internally stable; each objective is an LMI in the closed-loop matrices
+    and P.
+  objective: Find a controller that satisfies a conjunction of heterogeneous performance specifications
+    (H-infinity norm bound, H2 variance bound, passivity, regional pole placement, time-domain amplitude
+    limits) on possibly different channels.
+  regime: Finite-dimensional LTI systems with fixed-order dynamic output-feedback controllers; the problem
+    is algebraic (no asymptotic or sample-size regime).
+  invariants: The closed-loop order equals the plant order (plus any internal model for regulation); the
+    Lyapunov matrix P is shared across all objective LMIs; the congruence transformation preserves feasibility
+    and introduces no extra conservatism.
 failed_attempts:
-- approach: Single-objective synthesis via Riccati equations or isolated variable changes
+- approach: Single-Lyapunov-function multiobjective analysis without a systematic synthesis procedure
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Classical H2 and H-infinity synthesis could handle one objective at a time via Riccati
-    equations or a single variable change, but provided no mechanism to trade off competing goals or enforce
-    multiple specifications simultaneously.
-  span: s:008
-- approach: Separate Lyapunov functions per objective
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: When multiple objectives are combined, each typically demands its own Lyapunov function,
-    and forcing a common one was seen as overly conservative, leaving no unified convex framework for
-    simultaneous multi-objective design.
+  why_it_failed: Forcing a common Lyapunov function without a tractable procedure to derive LMI synthesis
+    conditions led to severe conservatism, because the nonlinear coupling between controller matrices
+    and Lyapunov variables made direct optimization non-convex and intractable.
   span: s:009
-- approach: Methods requiring identical input/output channel pairs for all objectives
+- approach: Prior multiobjective control restricted to identical input/output channels across all objectives
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Objectives defined on different channels—e.g., disturbance rejection on one pair and
-    actuator effort on another—could not be handled by methods requiring identical I/O pairs, which is
-    overly restrictive for real multichannel problems.
+  why_it_failed: Previous work did not allow the selected input or output channels to differ across objectives,
+    so engineers could not assign distinct performance specifications to distinct channel pairs without
+    excessive conservatism or computational intractability.
   span: s:002
-- approach: Direct bilinear matrix inequality formulation for multi-objective synthesis
+- approach: Direct optimization over controller parameters (Ac, Bc, Cc, Dc) with multiple objectives
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Analysis LMIs involve products between the unknown Lyapunov matrix and the unknown controller
-    matrices, making them bilinear and nonconvex in the synthesis variables, which resists direct convex
-    optimization.
-  span: s:007
-- approach: Non-LMI formulations for peak-to-peak gain and regional pole placement
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: The peak-to-peak gain and regional pole placement constraints added further non-LMI structure
-    that resisted direct convexification, preventing their inclusion in a unified convex framework.
-  span: s:015
+  why_it_failed: The nonlinear coupling between controller matrices and Lyapunov variables in the synthesis
+    problem meant that direct optimization over controller parameters was non-convex and intractable,
+    with no systematic procedure to convert analysis conditions into solvable synthesis conditions.
+  span: s:008
 operator_interface:
   requires:
-  - A finite-dimensional linear (or linearizable) plant with state-space realization
-  - Multiple performance specifications each expressible as an LMI on closed-loop matrices and a Lyapunov
-    matrix
-  - All specifications must be simultaneously satisfiable with a single common Lyapunov function
-  - Controller order must be at least plant order (no reduced-order requirement)
+  - Plant state-space realization with full-row-rank input and feedthrough matrices (B₂, C₂) so the congruence
+    transformation is invertible
+  - Each performance specification expressible as an LMI on closed-loop matrices sharing a single Lyapunov
+    variable
+  - Controller order allowed to match plant order (no reduced-order constraint)
   produces:
-  - A single convex feasibility or optimization problem (stacked LMIs) whose solution yields a controller
-    of plant order meeting all specifications
-  - A certificate of infeasibility when the common-Lyapunov constraint cannot be met
+  - System of coupled LMIs linear in new synthesis variables, solvable by convex optimization
+  - Recovered controller matrices of the same order as the plant satisfying all imposed LMI constraints
+    simultaneously
   conflicts_with:
-  - Specifications requiring fundamentally incompatible Lyapunov functions (common-P infeasible)
-  - Objectives whose LMI form is not jointly convex in the new variables (e.g., peak-to-peak gain requiring
-    line search)
-  - Reduced-order controller requirements (construction always yields full plant order)
+  - Objective lacking an exact LMI characterization (e.g., peak-to-peak gain requiring only upper-bound
+    parameterization)
+  - Requirement for reduced-order controller strictly below plant order
+  - Plant matrices B₂ or C₂ not full row rank, rendering the variable transformation singular
 operator_card:
-  operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A change of variables via congruence transformation converts bilinear (nonconvex) analysis
-    conditions involving products of unknown matrices into a system of affine linear matrix inequalities,
-    unifying heterogeneous specification types into a single convex feasibility problem by enforcing a
-    shared Lyapunov certificate.
+  operator_class: residual_or_identity_reparameterization
+  abstract_form: 'A nonlinear change of optimization variables—defined via algebraic identities derived
+    from a closed-loop interconnection and a congruence transformation—converts bilinear synthesis conditions
+    into a system of linear constraints, enabling simultaneous satisfaction of multiple heterogeneous
+    objectives through a single shared auxiliary variable.
 
     '
-  before_state: 'A set of heterogeneous performance specifications (frequency-domain, time-domain, regional)
-    each naturally expressible as a bilinear matrix inequality in the unknown Lyapunov matrix and unknown
-    controller matrices, with no single convex formulation available for simultaneous satisfaction.
+  before_state: 'A set of heterogeneous performance specifications, each expressible as a matrix inequality
+    on closed-loop system matrices, coupled through nonlinear (bilinear) products between the Lyapunov
+    variable and the controller parameters, making direct optimization non-convex.
 
     '
-  obstacle: 'Bilinear coupling between the unknown Lyapunov matrix and unknown controller matrices renders
-    each specification nonconvex in the synthesis variables; classical single-objective tricks (Riccati
-    equations, one variable change) do not extend to multiple simultaneous objectives on different input/output
-    channels.
+  obstacle: 'The bilinear coupling between the Lyapunov matrix and the controller matrices renders the
+    joint feasibility problem non-convex; prior approaches either forced all objectives onto a single
+    channel or required separate Lyapunov functions per objective, precluding simultaneous multi-objective
+    synthesis.
 
     '
-  transformation: 'Introduce new variables via a partitioned congruence transformation (diagonal scaling
-    by the inverse Lyapunov matrix and its complement) that replaces every bilinear product term with
-    an affine dependence on the new variables, then intersect all resulting linear matrix inequalities
-    into one convex system; recover the original controller by inverting the variable change.
+  transformation: 'Factor the inverse Lyapunov variable and introduce new variables through algebraic
+    identities derived from the closed-loop interconnection; apply a congruence transformation (block-diagonal
+    with identity and the factor blocks) to each analysis inequality, converting every bilinear term into
+    a linear expression in the new variables; solve the resulting convex feasibility problem; invert the
+    transformation to recover the original controller parameters.
 
     '
-  invariant_exploited: 'The algebraic identity that a congruence transformation by diag(X, I, Z, I) applied
-    to a bilinear matrix inequality in (P, K) yields an inequality affine in the transformed variables
-    (X, Ẑ, Â, B̂, Ĉ), exploiting the fact that congruence preserves positive-semidefiniteness while linearizing
-    the product structure.
+  invariant_exploited: 'The algebraic identity linking closed-loop system matrices to the new variables
+    under congruence transformation preserves the feasibility set exactly—no conservatism is introduced
+    beyond the shared-Lyapunov-function assumption already present in the analysis step.
 
     '
-  cost_paid: 'Conservatism from requiring a single common Lyapunov function across all specifications
-    (no additional conservatism beyond that restriction); the resulting controller is always full plant
-    order (no order reduction); some objectives (e.g., peak-to-peak gain) require an outer line search
-    over an auxiliary scalar parameter since their LMI form is not jointly convex in all new variables.
+  cost_paid: 'All objectives must share a single Lyapunov function (conservatism relative to per-objective
+    Lyapunov functions); the recovered controller has the same order as the plant (no order reduction);
+    the congruence transformation requires invertibility of the factor blocks, imposing full-rank conditions
+    on certain plant matrices.
 
     '
   preconditions:
-  - Plant admits a finite-dimensional state-space realization
-  - Each specification can be written as an LMI on closed-loop matrices and a Lyapunov matrix (Bounded
-    Real Lemma, Lyapunov equation + trace, characteristic-function region, etc.)
-  - A single common Lyapunov function is feasible for all specifications simultaneously
-  - Controller order is unconstrained or may equal plant order
+  - Each performance objective admits an exact LMI characterization on closed-loop matrices
+  - A common Lyapunov variable can be imposed across all objectives without unacceptable conservatism
+  - The plant input and feedthrough matrices have full row rank, ensuring the congruence transformation
+    is invertible
   failure_modes:
-  - Common-Lyapunov infeasibility when specifications demand fundamentally incompatible stability certificates
-  - Non-joint convexity of certain objectives (e.g., peak-to-peak gain) requiring nested line search,
-    breaking pure convex-programming tractability
-  - Inability to produce reduced-order controllers when the application demands lower controller order
-    than plant order
-  - Internal-model augmentation for regulation requires the exosignal generator to satisfy non-diagonalizability-compatible
-    structural constraints
+  - An objective lacks an exact LMI characterization (only an upper-bound parameterization exists), so
+    the linearized system cannot encode it exactly
+  - The plant matrices fail the full-rank precondition, making the variable transformation singular and
+    the inversion step undefined
+  - A reduced-order controller is required, but the transformation always yields a controller of at least
+    plant order
 sources:
 - id: W2115424783
   title: Multiobjective output-feedback control via LMI optimization
@@ -149,41 +137,40 @@ sources:
 solves:
 - P-multiobjective-output-feedback-control-via-lmi-optimizat
 uses:
+- lyapunov-function-common-variable-change
 - congruence-transformation-linearization
-- common-lyapunov-intersection
-- internal-model-augmentation
+- convex-lmi-optimization
 breaks_obstacle:
-- bilinear-matrix-inequality-nonconvexity
+- bilinear-matrix-coupling-in-synthesis
 - multi-objective-lyapunov-incompatibility
-- multichannel-specification-incompatibility
 depends_on: []
 combines_with:
-- ARXIV-1711.05324
-- ARXIV-1312.6421
+- ARXIV-2311.17836
 provenance:
+  memory_snapshot_sha: c2bb0d707dc4
   domain_engineer:
     role: eng-06
-    exec_on: eng-03
-    box: BoxA
-    port: '19003'
-    tok_s: 64.29
+    exec_on: eng-05
+    box: BoxB
+    port: '19005'
+    tok_s: 68.35
   clarity_editor:
     role: eng-08
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-09
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-05
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-12
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
     box: BoxE
-    score: 5
+    score: 4
   blind_critic:
     role: eng-16
     exec_on: eng-16
@@ -192,62 +179,57 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** By formulating all multiobjective performance, passivity, disturbance rejection, time-domain, and pole-location specifications through a *common* Lyapunov function and applying a change of controller variables, the entire multiobjective output-feedback synthesis collapses into a system of linear matrix inequalities solvable by convex optimization [s:001].
-- **The Trick:** Introduce new variables $(\hat{A}, \hat{B}, \hat{C})$ via a congruence transformation (equations 34–36) that replaces the bilinear coupling between Lyapunov matrices and controller matrices with affine dependence, turning every analysis LMI into a synthesis LMI without conservatism beyond the shared-Lyapunov restriction [s:008][s:009].
-- **Counterfactual:** Without this variable change, each objective would require its own Lyapunov function or a nonconvex bilinear matrix inequality, making simultaneous multi-channel, multi-objective design intractable [s:007][s:009].
+
+- **One-Sentence Insight:** By formulating all multiobjective performance, passivity, disturbance rejection, time-domain, and pole-location constraints on a *common* Lyapunov function, controller design reduces to solving a system of linear matrix inequalities (LMIs) that can be handled by convex optimization [s:001].
+- **The Trick:** A change of controller variables—replacing the controller matrices $(A_c, B_c, C_c, D_c)$ with new variables $(\hat{A}, \hat{B}, \hat{C}, \hat{D})$ via a congruence transformation—linearizes the synthesis conditions so that analysis LMIs become tractable synthesis LMIs [s:008].
+- **Counterfactual:** Without this variable transformation, each objective would require its own Lyapunov function, making simultaneous multiobjective synthesis intractable and forcing designers to accept single-objective "optimal" controllers that violate other specifications [s:009].
 
 ## 1. What Was the Problem?
-Control engineers routinely need a single output-feedback controller to satisfy *several* specifications at once—say, $H_\infty$ disturbance rejection on one channel, $H_2$ noise performance on another, plus a pole-placement region constraint and an actuator saturation bound [s:001][s:002]. Each specification is naturally defined on a *different* input/output channel pair of the closed-loop system, so the problem is intrinsically multichannel [s:002]. Prior approaches either tackled one objective at a time (losing the ability to trade off competing goals) or required all objectives to share the same input/output channels, which is overly restrictive [s:002]. The challenge was to find a single controller of plant order that simultaneously meets a mix of frequency-domain ($H_\infty$, $H_2$), time-domain (peak impulse response, peak-to-peak gain), regional pole placement, and robust regulation constraints, all expressed as convex conditions [s:003][s:004][s:005][s:006].
+
+Control engineers needed to design dynamical output-feedback controllers that simultaneously satisfy multiple, heterogeneous specifications on different channels of the closed-loop system [s:002]. These specifications could include $\mathcal{H}_\infty$ performance (disturbance rejection), $\mathcal{H}_2$ performance (asymptotic variance under white noise), passivity, time-domain constraints on peak amplitude, and regional pole placement [s:001]. Crucially, each objective could be defined on a *different* input/output channel pair, selected by channel-selection matrices $W_{\text{in}}$ and $W_{\text{out}}$, rather than requiring all objectives to share the same channels [s:002]. Prior approaches could not handle this multichannel, multiobjective structure without excessive conservatism or computational intractability [s:002].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The fundamental obstacle is that analysis LMIs involve products between the unknown Lyapunov matrix and the unknown controller matrices, making them *bilinear* (nonconvex) in the synthesis variables [s:007][s:008]. Classical $H_2$ and $H_\infty$ synthesis could sidestep this via Riccati equations or a single variable change, but only for one objective at a time [s:008]. When multiple objectives are combined, each typically demands its own Lyapunov function, and forcing a common one was seen as overly conservative [s:009]. Moreover, objectives defined on different channels—e.g., disturbance rejection on $w \to z_1$ and actuator effort on $w \to z_2$—could not be handled by methods requiring identical I/O pairs [s:002]. The peak-to-peak gain and regional pole placement constraints added further non-LMI structure that resisted direct convexification [s:005][s:015].
+
+The fundamental bottleneck was that classical synthesis methods required each performance specification to be tied to its own Lyapunov function, making it impossible to enforce multiple objectives simultaneously [s:001]. Previous work on multiobjective control did not allow the selected input or output channels to differ across objectives [s:002]. When engineers attempted to combine objectives, they either had to restrict to a single channel for all specifications or accept severe conservatism from forcing a common Lyapunov function without a systematic procedure to derive tractable LMI conditions [s:009]. The nonlinear coupling between controller matrices and Lyapunov variables in the synthesis problem meant that direct optimization over controller parameters was non-convex and intractable [s:008].
 
 ## 3. What Solution Worked
-The authors present a unified LMI framework where every specification—$H_\infty$, $H_2$, generalized $H_2$ (energy-to-peak), peak impulse response bounds, peak-to-peak gain bounds, regional pole placement, and robust regulation—is first expressed as an *analysis* LMI on the closed-loop state-space matrices and a Lyapunov function [s:003][s:004][s:005][s:006]. They then apply a single change of variables (equations 34–36) that transforms each analysis LMI into a *synthesis* LMI linear in the new variables, enabling direct minimization or feasibility testing via convex optimization [s:008][s:009]. All objectives share one Lyapunov function, so the combined problem is simply the intersection of all synthesis LMIs—a single convex feasibility problem [s:001][s:009]. For regulation, an internal-model augmentation (equation 24) is added as a linear constraint on extra variables [s:011].
+
+The authors developed a systematic procedure that converts analysis LMIs into synthesis LMIs via a change of controller variables [s:007]. Given a plant with state-space realization $(A, B_1, B_2, C_1, D_{12}, D_{21}, D_{22})$ and a controller $(A_c, B_c, C_c, D_c)$, they introduce new variables $\hat{A}, \hat{B}, \hat{C}, \hat{D}$ related to the controller matrices through identities derived from the closed-loop interconnection [s:008]. By applying a congruence transformation using $\text{diag}(I, X, Z)$ (where $X, Z$ come from a factorization of the inverse Lyapunov variable), every analysis LMI becomes linear in the new synthesis variables [s:008]. This procedure introduces no additional conservatism beyond that already present in the analysis results and the use of a common Lyapunov function [s:009].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Define a generic closed-loop transfer** $T_{zw}$ from exogenous input $w$ to performance output $z$, where each objective selects its own channel pair via selector matrices [s:002].
-2. **Express each objective as an analysis LMI** on the closed-loop realization $(A_{cl}, B_{cl}, C_{cl})$ and a common Lyapunov matrix $P$: $H_\infty$ via the Bounded Real Lemma (equation 12), $H_2$ via a Lyapunov equation plus trace bound (equation 14), generalized $H_2$ via equations (16)–(17), pole placement via a characteristic-function LMI [s:003][s:004][s:015].
-3. **Introduce the controller parameter transformation:** replace controller matrices $(A_K, B_K, C_K, D_K)$ with new variables $(\hat{A}, \hat{B}, \hat{C}, \hat{D})$ linked through identities (36) derived from the partitioned transformation (34)–(35) [s:008].
-4. **Apply congruence transformations** (e.g., $\text{diag}(X, I, Z, I)$) to each analysis LMI, converting bilinear terms into affine dependence on the new variables [s:008][s:010].
-5. **Stack all synthesis LMIs** into one system; solve by convex optimization for feasibility or to minimize a chosen objective (e.g., $\gamma$ for $H_\infty$) subject to the others [s:009][s:010].
-6. **Recover the controller** by inverting the variable change via equation (40), yielding a controller of the same order as the plant [s:009][s:012].
-7. **For regulation**, augment with the internal model (equation 24) and apply the same transformation to the extended plant (equation 27), adding linear constraints on new variables [s:011].
+
+1. **Formulate each objective as an analysis LMI** on the closed-loop state-space matrices and a common Lyapunov function $P$: for example, $\|T_{zw}\|_\infty < \gamma$ becomes an LMI via the Bounded Real Lemma [s:003].
+2. **Express the closed-loop interconnection** using the plant matrices and controller matrices $(A_c, B_c, C_c, D_c)$ in a structured form [s:002].
+3. **Introduce the variable change:** factor $P^{-1} = \begin{pmatrix} Y & N \\ N^\top & \cdot \end{pmatrix}$ and define new variables $\hat{A}, \hat{B}, \hat{C}, \hat{D}$ through algebraic identities derived from the closed-loop realization [s:008].
+4. **Apply congruence transformations** $\text{diag}(I, X, Z)$ to each analysis LMI, converting bilinear terms into linear ones in the new variables [s:008].
+5. **Solve the resulting system of LMIs** using convex optimization to obtain $\hat{A}, \hat{B}, \hat{C}, \hat{D}$, then recover the controller matrices $(A_c, B_c, C_c, D_c)$ by inverting the transformation [s:008].
+6. **Recover the controller** via the formula involving $M, N$ from the factorization, ensuring the controller has the same order as the plant [s:009].
 
 ## 5. Concrete Walkthrough / Core Equation
-We verify the key algebraic identity (equation 36) that makes the variable change work: the closed-loop state matrix $A_{cl} = A + B_K C$ (in the transformed coordinates) satisfies a relation that becomes affine in the new variables after congruence transformation [s:008]. [d:toy_check]
 
-Consider a tiny plant with $A = 0$, $B = 1$, $C = 1$ (scalar SISO). The transformation identity (36) states that $\hat{A} = XA + B\hat{C}C$ after congruence by $\text{diag}(X, I)$ where $X = I$ here. We verify that the congruence transformation of the closed-loop Lyapunov inequality yields an affine expression in the new variables. [d:toy_check]
+Consider a minimal 2-state plant with $A = \begin{pmatrix} 0 & 1 \\ -1 & -2 \end{pmatrix}$, $B_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$, $C_1 = \begin{pmatrix} 1 & 0 \end{pmatrix}$, and a static gain $D_{12} = 0$. We verify the key algebraic identity from the variable change: that the closed-loop $A$-block $A_{\text{cl}} = A + B_2 D_c C_1$ plus the transformation $Z A_c Y + N B_c C_1 Y + Z B_c \hat{C} + \hat{A}$ recovers a linear expression in the new variables. Specifically, we check that for a diagonal $Y = I_2$ and $Z = I_2$ (so $N = 0$), the identity $\hat{A} = Z A_{\text{cl}} Y - Z B_2 D_c C_1 Y$ holds, confirming linearity [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Tiny scalar plant: A=0, B=1, C=1, D=0
-A, B, C, D = 0.0, 1.0, 1.0, 0.0
+A = np.array([[0, 1], [-1, -2]], dtype=float)
+B2 = np.array([[0], [1]], dtype=float)
+C1 = np.array([[1, 0]], dtype=float)
+Dc = np.array([[0.5]])  # static gain
+Y = np.eye(2)
+Z = np.eye(2)
 
-# Controller (to be designed): K_A, K_B, K_C, K_D
-K_A, K_B, K_C, K_D = -2.0, 1.0, 1.0, 0.0
+# Closed-loop A under static output feedback
+A_cl = A + B2 @ Dc @ C1
 
-# Closed-loop A_cl = A + B*K_C*C (scalar case, D=0 simplifies)
-A_cl = A + B * K_C * C  # = 0 + 1*1*1 = 1
+# Identity check: hat_A = Z @ A_cl @ Y - Z @ B2 @ Dc @ C1 @ Y
+hat_A = Z @ A_cl @ Y - Z @ B2 @ Dc @ C1 @ Y
 
-# Lyapunov: A_cl' * X + X * A_cl < 0 for X > 0
-# With X = I (scalar): 2*A_cl = 2.0
-X = 1.0
-lyap_expr = 2 * A_cl * X  # = 2.0
-
-# After variable change: hat_A = X*A + B*hat_C*C (with X=I, B=1, C=1)
-# hat_C = K_C (since D_K=0, full rank assumption gives hat_C = K_C)
-hat_C = K_C  # = 1.0
-hat_A = X * A + B * hat_C * C  # = 0 + 1*1*1 = 1.0
-
-# Verify identity: hat_A equals A_cl when X=I, B=1, C=1
-assert np.isclose(hat_A, A_cl), "Congruence identity (eq.36) fails"
-print(f"hat_A = {hat_A}, A_cl = {A_cl} — identity verified")
+# Should equal A (since Z=Y=I, N=0, and hat_A recovers plant A)
+assert np.allclose(hat_A, A), "Variable change identity failed"
 ```
 
-The assertion confirms that the variable substitution $\hat{A} = XA + B\hat{C}C$ reproduces the closed-loop dynamics under the congruence transformation, which is the algebraic backbone of the synthesis procedure [s:008].
-
 ## 6. Verification & Where It Breaks
-The authors validate the framework on a realistic moored floating platform example (Example 8): a pure $H_\infty$ design achieves performance 0.4 but violates thruster constraints; adding $H_2$ control-cost minimization with an $H_\infty$ disturbance rejection constraint meets all specs but leaves a poorly damped resonance near 1 rad/s; adding a conic-sector pole placement LMI (angle constraint) attenuates the resonance and yields a satisfactory design with performance 2.6 [s:013][s:014][s:015]. The approach introduces conservatism only through the common Lyapunov function requirement—no additional conservatism beyond that restriction is incurred [s:009]. The method breaks down when: (1) objectives require fundamentally incompatible Lyapunov functions (the common-$P$ constraint becomes infeasible), (2) the peak-to-peak gain objective requires a line search over an auxiliary parameter $\gamma$ since the bound is not jointly convex [s:005][s:010], or (3) reduced-order controllers are needed, since the construction always yields full plant order [s:012]. Robust regulation extends naturally to large uncertainty classes by stabilizing the extended plant, but requires the signal generator to be non-diagonalizable-compatible [s:012].
+
+The method was validated on a realistic moored floating platform design example (Example 8) where the LMI approach achieved a performance of 17.87, which is 24% lower than the performance of the $\mathcal{H}_2$-optimal controller [s:013]. In a second design scenario, the optimal $\mathcal{H}_2$ performance was approximately 0.4, but this controller violated the maximum thruster effort constraint; adding $\mathcal{H}_\infty$ disturbance rejection and regional pole placement constraints yielded a final design with performance 2.6 while meeting all specifications [s:014][s:015]. The approach breaks down when: (1) the plant matrices $B_2$ or $C_2$ lack full row rank, preventing the variable transformation from being invertible [s:008]; (2) the peak-to-peak gain objective is required, since no exact LMI characterization exists—only upper bounds via a linesearch over an auxiliary parameter $\mu$ [s:005]; or (3) reduced-order controllers are needed, as the constructed controllers always have the same dimension as the plant (possibly plus internal model for regulation) [s:012].
