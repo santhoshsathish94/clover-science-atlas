@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3042021489",
+  "md_path": "streams/materials/solved/2020-a-mobile-robotic-chemist-w3042021489.md",
+  "md_sha256": "fdaa2a6e23305226774b671faa1eca37a5acbe84ffdebc97af15257f54fe0e5b",
+  "source_sha256": "0e6ade041e0dac5479d79194ed93e387ded3cd1fcb076b0a5d734b7b2374efee",
+  "canonical_title": "A mobile robotic chemist",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:27:49.856354+00:00"
+}

@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:11 UTC] `W2180885055` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:11 UTC] `ARXIV-2107.07511` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:11 UTC] `ARXIV-1902.04885` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a comprehensive survey and framework proposal, not a solved problem or novel mechanism.
 Span s:002 explicitly states "we provid
@@ -19,3 +18,4 @@ Span s:002 explicitly states "we provid
 - [2026-12-09 02:22 UTC] `ARXIV-2107.07511` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:25 UTC] `PMC-11186750` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:25 UTC] `ARXIV-2308.08747` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical study that observes and reports catastrophic forgetting phenomena across model scales, architectures, and tuning s
+- [2026-12-09 02:27 UTC] `W1854884267` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper presents SimLex-999, a gold-standard evaluation dataset for semantic similarity. Its core contribution is the compilation of a cur
