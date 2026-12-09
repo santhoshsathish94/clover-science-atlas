@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6839936",
+  "md_path": "streams/chemistry/solved/2019-integrated-textile-sensor-patch-for-real-time-and-multiplex-sweat-an-pmc-6839936.md",
+  "md_sha256": "4acb253d1f76bfed9ea5f17a96ffbc9a564a3e0356f3f3df31450a18f9939832",
+  "source_sha256": "132d091506ae9ac25c7c19c33084027b7c3495295686c93a1e1d80f6001ca605",
+  "canonical_title": "Integrated textile sensor patch for real-time and multiplex sweat analysis",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:53:09.926604+00:00"
+}
