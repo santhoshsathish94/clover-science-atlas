@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2136408596",
+  "md_path": "streams/earth-climate/solved/2002-tropospheric-aerosol-optical-thickness-from-the-gocart-model-and-com-w2136408596.md",
+  "md_sha256": "ca5ccd9be3ee23e75634e23dac8888e7474450a415db133ba15037f61ad1fc7f",
+  "source_sha256": "f01f970cec1aa5d322f55ab0e38ce0cbbfc0d452270e0789ad463ef674c562b9",
+  "canonical_title": "Tropospheric Aerosol Optical Thickness from the GOCART Model and Comparisons with Satellite and Sun Photometer Measurements",
+  "canonical_year": 2002,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:27:38.703058+00:00"
+}
