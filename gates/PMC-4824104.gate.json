@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4824104",
+  "md_path": "streams/biology-genetics/solved/2016-foxo3-circular-rna-retards-cell-cycle-progression-via-forming-ternar-pmc-4824104.md",
+  "md_sha256": "13ac1dc2860596efafdc8d8e6f93f0f71fbc4a36d25ef87342cab6356077fe92",
+  "source_sha256": "4ee44e0dffbdffe4915a453104be191a235dc5f9e35dc2af70f563a48d7b61de",
+  "canonical_title": "Foxo3 circular RNA retards cell cycle progression via forming ternary complexes with p21 and CDK2",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:30:55.543725+00:00"
+}
