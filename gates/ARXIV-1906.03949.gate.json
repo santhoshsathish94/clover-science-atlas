@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1906.03949",
+  "md_path": "streams/engineering/solved/2019-intelligent-reflecting-surface-versus-decode-and-forward-how-large-s-arxiv-1906.03949.md",
+  "md_sha256": "db9da63b06a5da4972749cfb6bd753282b7d60ab112edf570583b96927724df2",
+  "source_sha256": "3bf0e6a685d5647590f36f487ffe1d086a4457c54e2a5fa7bd0f11b365fb40b4",
+  "canonical_title": "Intelligent Reflecting Surface Versus Decode-and-Forward: How Large Surfaces are Needed to Beat Relaying?",
+  "canonical_year": 2019,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:55:07.166805+00:00"
+}
