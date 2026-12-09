@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13075137",
+  "md_path": "streams/materials/solved/2026-fast-dissolving-resveratrol-polyvinylpyrrolidone-nanofibrous-films-f-pmc-13075137.md",
+  "md_sha256": "431b00c1a1caeaf4ae33d8f75d1a52707bf088ff4c738a26f395684032e066e7",
+  "source_sha256": "1a8ebd16894ff95097154af0d9c20eb6d503798b001c529dcc8d7a1c890b5b73",
+  "canonical_title": "Fast Dissolving Resveratrol\u2013Polyvinylpyrrolidone Nanofibrous Films Fabricated in Bulk Using a Special Hole Electrospinning Technique",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:44:21.315339+00:00"
+}
