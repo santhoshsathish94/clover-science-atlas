@@ -12,148 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 280d322d815e208dc1e516ee8b1dd3e22f2b546db9db240d9cc2fd90a820541b
-one_sentence_insight: 3D-printing a rigid carbohydrate-glass lattice inside a cell-laden hydrogel and
-  dissolving it away creates perfusable vascular channels in minutes without seams or necrotic cores.
-the_trick: A sucrose-glucose-dextran glass is simultaneously stiff enough (Young's modulus ≈ 1 GPa) to
-  hold its own weight in an open 3D lattice and soluble enough to dissolve rapidly in aqueous media without
-  harming nearby cells. The printed lattice is coated with PDLGA to prevent osmotic shock during dissolution,
-  then the entire construct is cast in a single monolithic gel step—eliminating layer stacking entirely.
-counterfactual: Without a sacrificial template that is both mechanically rigid and biocompatibly removable,
-  layer-by-layer lamination or serial bioprinting remains the only route, both of which are slow, produce
-  structural seams, and constrain the choice of cells and matrices.
+one_sentence_insight: A rigid carbohydrate glass lattice 3D-printed inside living cell-laden hydrogel
+  dissolves away in minutes, leaving behind a seamless, perfusable vascular network.
+the_trick: A sucrose–glucose–dextran glass is stiff enough (Young's modulus ≈ 1 GPa) to self-support an
+  open 3D lattice at room temperature, yet dissolves rapidly in aqueous media near 37 °C, so it can be
+  cast into living tissue and washed away in minutes without harming cells. A thin PDLGA coating on the
+  printed lattice prevents osmotic shock to encapsulated cells during dissolution, bridging the gap between
+  mechanical rigidity and biocompatibility.
+counterfactual: Without a sacrificial template, dense 3D cell constructs develop a necrotic core because
+  diffusion alone cannot sustain physiologic cell densities (10–500 million cells/mL) beyond roughly 100–200
+  µm from any surface. Cells in the interior starve of oxygen and nutrients regardless of how the surrounding
+  matrix is formulated.
 enabling_conditions:
-- Carbohydrate glass formulation (glucose + sucrose + dextran) achieving ~1 GPa stiffness and rapid aqueous
-  solubility simultaneously
-- Thermal extrusion at 110 °C through a steel nozzle with deterministic power-law filament-diameter control
-- PDLGA coating to prevent osmotic damage to encapsulated cells during sacrificial dissolution
-- Compatibility with multiple ECM crosslinking mechanisms (photopolymerization, ionic gelation, enzymatic,
-  thermal)
-- Optical transparency of the glass at 365–550 nm enabling shadow-free photopolymerization
+- Carbohydrate glass has Young's modulus ~1 GPa, sufficient to self-support an open 3D lattice at room
+  temperature
+- Glass dissolves in minutes in aqueous media at physiological temperature (~37 °C)
+- Glass is optically transparent in 365–550 nm range, avoiding shadowing artifacts during photopolymerization
+- Glucose prevents sucrose recrystallization; dextran reinforces thermal stability of the glass
+- PDLGA coating prevents osmotic shock to encapsulated cells during dissolution
+- Filament diameter is tunable via nozzle translational velocity following a power-law relationship
 problem_structure:
-  objects: A monolithic 3D hydrogel construct populated with living cells, a sacrificial carbohydrate-glass
-    lattice printed as an interconnected network of cylindrical filaments, and a polymer coating (PDLGA)
-    on each filament surface.
-  unknown: A perfusable, interconnected, cell-viable vascular channel network of controlled diameter embedded
-    inside a thick 3D tissue construct at physiologic cell densities.
-  constraints: The sacrificial material must be mechanically self-supporting in an open lattice at room
-    temperature yet dissolve rapidly in aqueous media without cytotoxicity. Fabrication must be fast enough
-    and gentle enough to preserve cell viability. Channel geometry is governed by fiber-drawing physics,
-    not arbitrary design.
-  objective: Maximize cell survival and metabolic function in the interior of a thick 3D construct by
-    establishing a perfusable channel network that delivers nutrients via advection rather than relying
-    on diffusion alone.
-  regime: Millimeter-to-centimeter scale thick constructs at physiologic cell densities (10–500 million
-    cells/mL), where diffusion-limited transport fails beyond ~100–200 µm from any surface.
-  invariants: Cell viability outside channels must remain above necrotic threshold. Channel interconnectivity
-    must be preserved (junctions between vessels of differing diameters must remain open). The monolithic
-    gel must not leak under positive-pressure perfusion.
+  objects: A sacrificial rigid lattice (carbohydrate glass) embedded in a cell-laden extracellular matrix
+    (ECM) prepolymer, with tunable filament geometry, junction topology, and channel network architecture.
+  unknown: A monolithic, interconnected, perfusable channel network with smooth walls and branched junctions,
+    formed inside a thick 3D cell-laden hydrogel without seams or lamination artifacts.
+  constraints: The sacrificial material must be simultaneously mechanically rigid (Young's modulus ~1
+    GPa) to hold an open lattice, biocompatible enough to dissolve without harming cells, optically transparent
+    to avoid photopolymerization shadowing, and compatible with diverse ECM chemistries and crosslinking
+    mechanisms (photopolymerization, enzymatic, ionic, thermal).
+  objective: Maximize cell viability and metabolic function in the interior of thick 3D constructs by
+    ensuring every region is within diffusion distance of a perfusable channel, validated by albumin secretion,
+    urea synthesis, and sustained blood perfusion.
+  regime: Physiologically relevant cell densities (10–500 million cells/mL) in centimeter-scale 3D constructs
+    where pure diffusion fails; room-temperature processing with physiological-temperature dissolution.
+  invariants: Channel network must remain open, smooth-walled, and leak-free under both laminar and pulsatile
+    flow; junction topology must support branched flow; ECM material identity and crosslinking chemistry
+    must not alter channel integrity after dissolution.
 failed_attempts:
-- approach: Layer-by-layer assembly with iterative lamination of molded trenches
+- approach: Layer-by-layer assembly (molding trenches into individual layers, then aligning and laminating)
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: The process is slow, introduces seams and structural artifacts throughout the construct,
-    and places considerable design constraints on the materials, channel geometries, and cells that can
-    be used during fabrication.
+  failure_class: discontinuity_or_nondifferentiability
+  why_it_failed: Iterative lamination introduced seams and structural artifacts throughout the construct,
+    constrained material and cell-type choices, and was too slow for practical fabrication.
   span: s:004
-- approach: Serial dropwise bioprinting of cells and matrix
+- approach: Bioprinting (dropwise deposition of cells and matrix)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Bioprinting is a slow, serial process with limitations on print resolution, compatible
-    materials, and viable cell types, making it unsuitable for rapid fabrication of dense, thick constructs.
+  why_it_failed: Bioprinting was a slow serial process with fundamental limitations on print resolution,
+    compatible materials, and viable cell types, preventing creation of complex interconnected networks.
   span: s:004
 - approach: Sacrificial molding with rigid lattices cast into rubber or plastic
   operator_class: prior_heuristic
-  failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The sacrificial materials used were not cytocompatible, meaning they could not be used
-    in the presence of living cells, so the approach could not produce cell-laden constructs.
+  failure_class: missing_observable
+  why_it_failed: Earlier proof-of-concept sacrificial approaches used materials that were not cytocompatible
+    and could not be used in the presence of living cells encapsulated in a biologically relevant ECM.
   span: s:004
 operator_interface:
   requires:
-  - A sacrificial material simultaneously rigid enough (Young's modulus ≳ 1 GPa) to self-support an open
-    3D lattice and soluble in the surrounding medium without cytotoxicity
-  - A host matrix that can be crosslinked around the rigid lattice without deforming or dissolving it
-  - A dissolution pathway (open channels or permeable coating) that prevents osmotic shock to encapsulated
-    cells during template removal
-  - A deterministic deposition law (e.g., power-law D(v)) linking process parameters to feature geometry
-    for reproducible multiscale patterning
+  - A rigid sacrificial scaffold material whose Young's modulus exceeds the surrounding medium's by ≥3
+    orders of magnitude yet dissolves completely in the solvent compatible with the target medium
+  - A dissolution-triggering condition (solvent contact, temperature, or pH) that is orthogonal to the
+    setting/crosslinking conditions of the surrounding medium
+  - A coating or barrier layer that prevents osmotic shock from the dissolving scaffold to the surrounding
+    medium during removal
+  - A fabrication method capable of depositing the scaffold material in arbitrary 3D geometries with controlled
+    filament diameter
   produces:
-  - A monolithic construct with embedded, interconnected, perfusable channels of controlled diameter in
-    a single fabrication step
-  - Deterministic filament-diameter-to-process-parameter mapping enabling arbitrary lattice geometries
-  - A perfusable conduit network compatible with subsequent endothelialization and functional perfusion
+  - A monolithic surrounding medium containing embedded, interconnected, open channels of arbitrary topology
+    with smooth walls and seamless junctions
+  - Channel network geometry fully specified by the printed scaffold topology, tunable via a single velocity-diameter
+    power law
   conflicts_with:
-  - Host matrices that dissolve or soften at the sacrificial material's processing temperature
-  - Encapsulation chemistries incompatible with the sacrificial material's dissolution solvent
-  - Feature geometries requiring diameters below the minimum printable filament diameter set by fiber-drawing
-    physics
+  - Surrounding medium crosslinking conditions (high temperature, aggressive solvents, extreme pH) that
+    degrade or prematurely dissolve the sacrificial scaffold
+  - Scaffold material that is hygroscopic when ambient storage conditions cannot maintain dryness (e.g.,
+    humidity control or vacuum required)
+  - Target geometries requiring feature sizes below the minimum printable filament diameter set by the
+    power-law drawing limit
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: sacrificial_template_erosion
-  abstract_form: 'Embed a rigid, self-supporting sacrificial scaffold into a deformable host matrix, crosslink
-    the host around it, then selectively dissolve the scaffold to leave behind a void network of controlled
-    geometry within the monolithic host.
+  proposed_operator_class: sacrificial_scaffold_dissolution
+  abstract_form: 'Embed a rigid, dissolution-labile scaffold of arbitrary 3D topology into a deformable
+    medium, then selectively remove the scaffold to leave behind a monolithic medium containing open,
+    interconnected void channels conforming to the scaffold''s geometry.
 
     '
-  before_state: 'A homogeneous, featureless host matrix (potentially containing dispersed functional agents)
-    with no internal channel network, surrounded by a sacrificial scaffold whose geometry is fully specified
-    by a deterministic deposition law.
+  before_state: 'A dense, continuous medium with no internal channels, unable to support transport through
+    its interior volume; a separate rigid scaffold material exists that can be fabricated into arbitrary
+    3D lattice geometries but has not yet been integrated with the medium.
 
     '
-  obstacle: 'No material exists that is simultaneously (a) mechanically rigid enough to maintain an open,
-    self-supporting 3D lattice during host encapsulation and (b) rapidly soluble in a biocompatible manner,
-    so the void network cannot be created by direct machining, lamination, or serial deposition without
-    introducing structural seams or cytotoxic residues.
+  obstacle: 'Transport through the interior of a dense medium is limited by passive diffusion over distances
+    exceeding a critical threshold, causing functional failure in the core; prior channel-creation methods
+    either introduce structural seams at layer interfaces or require fabrication conditions incompatible
+    with the medium''s composition or biological payload.
 
     '
-  transformation: '(1) Formulate a sacrificial material satisfying opposing rigidity–solubility criteria.
-    (2) Deposit the material as a 3D lattice via a process whose feature geometry follows a deterministic
-    power-law relationship with a controllable process parameter. (3) Apply a thin protective coating
-    to the lattice to mediate osmotic conditions during removal. (4) Embed the coated lattice in a host
-    matrix and crosslink the matrix. (5) Selectively dissolve the sacrificial material through open channels,
-    leaving a monolithic construct with an interconnected void network whose topology and dimensions are
-    inherited from the deposited lattice.
+  transformation: '(1) Fabricate a rigid scaffold into the desired 3D channel topology using a material
+    whose stiffness (E_scaffold ≫ E_medium) supports self-standing open lattices at ambient conditions.
+    (2) Encapsulate the scaffold within the medium and set the medium around it. (3) Apply a dissolution
+    condition selective for the scaffold material but inert to the set medium, optionally mediated by
+    a thin barrier coating to prevent osmotic damage during dissolution. (4) The scaffold dissolves and
+    flows out, leaving open, interconnected channels with smooth walls and seamless junctions within the
+    monolithic medium.
 
     '
-  invariant_exploited: 'Exploits the phase-property separation between the sacrificial material (rigid
-    solid at processing temperature, freely soluble at ambient in aqueous media) and the host matrix (crosslinkable
-    around the sacrificial material without dissolution), combined with the optical transparency of the
-    sacrificial material to enable crosslinking chemistries (e.g., photopolymerization) that would otherwise
-    be blocked by an opaque template.
+  invariant_exploited: 'Exploits a three-order-of-magnitude gap in elastic modulus between scaffold and
+    medium (E_scaffold ~ 1 GPa vs. E_medium ~ kPa–MPa) combined with a sharp solubility asymmetry: the
+    scaffold is a non-crystallizing amorphous glass that is kinetically stable at ambient temperature
+    but dissolves rapidly on contact with aqueous solvent, enabling selective removal without mechanical
+    or chemical damage to the surrounding medium.
 
     '
-  cost_paid: '- The sacrificial material is hygroscopic and must be stored under controlled humidity or
-    temperature to prevent premature degradation before encapsulation.
-
-    - The protective coating step introduces an additional processing stage with a potentially toxic solvent.
-
-    - Minimum achievable channel diameter is bounded below by the fiber-drawing physics of the deposition
-    process, limiting capillary-scale patterning.
-
-    - Channel cross-sectional geometry (circularity, surface roughness) is governed by surface tension
-    and fiber-drawing dynamics rather than arbitrary geometric design, constraining shape fidelity.
+  cost_paid: 'An additional material (the scaffold) and an additional fabrication step (scaffold printing)
+    plus a coating step and a dissolution step; the scaffold material must be stored under controlled
+    humidity to prevent premature moisture absorption; the medium''s crosslinking conditions must be compatible
+    with the scaffold''s stability window; resolution is limited by the minimum printable filament diameter
+    governed by a power-law velocity-diameter relationship.
 
     '
   preconditions:
-  - A sacrificial material exists with Young's modulus sufficient to support its own weight in the target
-    lattice geometry and with solubility in a medium compatible with the host matrix and any encapsulated
-    functional agents
-  - The host matrix can undergo its crosslinking transition (photo-, ionic, enzymatic, thermal) without
-    degrading the sacrificial material or its protective coating
-  - The deposition process provides a reproducible, deterministic mapping from process parameters to feature
-    dimensions (e.g., power-law D(v))
-  - The host matrix is processable (injectable, castable, or spin-coatable) as a liquid or prepolymer
-    around the rigid lattice before crosslinking
+  - A scaffold material exists with stiffness ≫ surrounding medium yet fully soluble in a solvent that
+    does not disrupt the set medium
+  - The surrounding medium can be set (crosslinked, gelled, or solidified) under conditions that do not
+    degrade or prematurely dissolve the scaffold
+  - The desired channel topology is fabricable by the chosen scaffold deposition method at the required
+    feature resolution
+  - An osmotic barrier coating can be applied to the scaffold without blocking its dissolution or altering
+    channel surface properties adversely
   failure_modes:
-  - If the sacrificial material absorbs ambient moisture before encapsulation, its mechanical integrity
-    degrades and the lattice collapses under its own weight
-  - If the host matrix cannot be crosslinked without heating above or chemically reacting with the sacrificial
-    material, the template is destroyed or deformed during encapsulation
-  - If the protective coating is absent or defective, rapid osmotic influx during dissolution causes cell
-    lysis in the pericolumnar region
-  - If the target channel diameter falls below the minimum filament diameter set by fiber-drawing physics,
-    the lattice cannot be printed at the required resolution
-  - If the host matrix is opaque to the crosslinking wavelength, shadowing artifacts prevent crosslinking
-    adjacent to the sacrificial lattice, creating weak or unbound regions
+  - Medium crosslinking conditions (temperature, pH, reactive species) exceed the scaffold's stability
+    window, causing premature or incomplete dissolution
+  - Scaffold absorbs ambient moisture before encapsulation, losing rigidity and collapsing the intended
+    lattice geometry
+  - Osmotic pressure differential during dissolution overwhelms the barrier coating, causing cell or matrix
+    damage near channel walls
+  - Minimum printable filament diameter (set by the power-law drawing limit) is larger than the desired
+    channel feature size, limiting resolution
+  - Channel topology contains isolated (non-interconnected) voids that cannot be cleared by dissolution
+    flow, leaving trapped scaffold residue
 sources:
 - id: PMC-3586565
   title: Rapid casting of patterned vascular networks for perfusable engineered three-dimensional tissues
@@ -161,105 +158,101 @@ sources:
 solves:
 - P-rapid-casting-of-patterned-vascular-networks-for-perfusa
 uses:
-- sacrificial_mold_dissolution
-- thermal_extrusion_fiber_drawing
-- power_law_geometry_control
+- sacrificial-template-dissolution
 breaks_obstacle:
-- necrotic_core_from_diffusion_limit
-- layer_lamination_seams_and_slow_serial_fabrication
-- absence_of_cytocompatible_sacrificial_template
+- interior-transport-starvation-in-dense-media
+- seam-accumulation-in-layered-fabrication
 depends_on: []
-combines_with:
-- PMC-2749494
+combines_with: []
 provenance:
+  memory_snapshot_sha: 4d1a1ec02707
   domain_engineer:
     role: eng-06
-    exec_on: eng-11
-    box: BoxC
-    port: '19011'
-    tok_s: 59.37
+    exec_on: eng-06
+    box: BoxB
+    port: '19006'
+    tok_s: 66.04
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-06
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-06
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-04
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-13
+    box: BoxD
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-06
+    box: BoxB
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** 3D-printing a rigid, self-supporting lattice of carbohydrate glass inside a cell-laden hydrogel, then dissolving the glass away, creates a monolithic tissue construct with perfusable vascular channels in minutes—no layer stacking, no seams, no necrotic core [s:002].
-- **The Trick:** A sucrose-glucose-dextran glass that is simultaneously stiff enough (Young's modulus ≈ 1 GPa) to hold its own weight in an open 3D lattice and soluble enough to dissolve rapidly in aqueous media without harming nearby cells [s:005][s:022].
-- **Counterfactual:** Without a sacrificial template that is both mechanically rigid and biocompatiblely removable, layer-by-layer lamination or serial bioprinting would remain the only route, both of which are slow, produce structural seams, and constrain the choice of cells and matrices [s:004].
+
+- **One-Sentence Insight:** 3D printing a rigid carbohydrate glass lattice inside a cell-laden ECM and then dissolving it leaves behind a monolithic, perfusable vascular network without seams, laminations, or photolithographic constraints [s:002][s:014].
+- **The Trick:** A sucrose–glucose–dextran glass is stiff enough (Young's modulus = 1 GPa) to self-support an open 3D lattice at room temperature yet dissolves rapidly in aqueous media near 37 °C, so it can be cast into living tissue and washed away in minutes [s:005][s:022].
+- **Counterfactual:** Without a sacrificial template, dense 3D cell constructs develop a necrotic core because diffusion alone cannot sustain physiologic cell densities (10–500 million cells/mL) [s:002][s:016].
 
 ## 1. What Was the Problem?
-Living tissues depend on blood flowing through multiscale vascular networks to deliver nutrients and oxygen and to remove metabolic byproducts [s:003]. When engineered 3D tissues are densely populated with cells, they quickly develop a necrotic core because mass transport by diffusion alone cannot sustain cells beyond a short distance from the surface [s:002]. The challenge is that no general approach existed to rapidly construct perfusable vascular networks inside thick, cell-laden constructs at physiologic cell densities (approximately 10–500 million cells per milliliter) [s:002][s:016]. Without vasculature, primary parenchymal cells such as hepatocytes—which are highly sensitive to hypoxia and handling—cannot survive or maintain function in the interior of a construct [s:013]. The problem is therefore twofold: fabricate a network of interconnected, cylindrical channels of controlled diameter inside a monolithic gel, and do so fast enough and gently enough that living cells remain viable throughout the process [s:002][s:014].
+
+Living tissues rely on multiscale vascular networks to deliver nutrients and oxygen and to remove metabolic byproducts from every region of the body [s:003]. When cells are packed into a 3D engineered construct at physiologically relevant densities—approximately 10–500 million cells per milliliter—diffusion alone cannot reach the interior, and cells in the core quickly become necrotic [s:002][s:016]. The central challenge was to build a general, rapid method for creating perfusable, interconnected channel networks inside thick, cell-laden hydrogels, regardless of the particular ECM chemistry, crosslinking mechanism, or cell type being used [s:002][s:009]. Without such channels, even primary parenchymal cells such as hepatocytes—which are highly sensitive to hypoxia—cannot maintain metabolic function in the interior of a construct [s:013].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Layer-by-layer assembly was the dominant strategy for creating perfusable channels: a trench is molded into one layer, a second layer is fabricated separately, and the two are aligned and laminated together iteratively [s:004]. This process is slow and introduces seams or structural artifacts throughout the construct, while simultaneously placing considerable design constraints on the materials, channel geometries, and cells that can be used during fabrication [s:004]. Bioprinting, in which cells and matrix are deposited dropwise, is also a slow, serial process with limitations on print resolution, compatible materials, and viable cell types [s:004]. Proof-of-concept sacrificial molding had been demonstrated—casting a rigid 3D lattice into rubber or plastic and then dissolving the lattice—but those sacrificial materials were not cytocompatible, meaning they could not be used in the presence of living cells [s:004]. The core bottleneck was the absence of a sacrificial material that was simultaneously (1) mechanically stiff enough to support its own weight in an open 3D lattice and (2) able to dissolve rapidly and biocompatibly in the presence of living cells [s:005].
+
+Layer-by-layer assembly required molding a trench into one layer, then aligning and laminating a second layer on top, repeating iteratively to build channels [s:004]. This process was slow and introduced seams and structural artifacts throughout the construct, while simultaneously constraining the choice of materials, channel geometries, and cells that could survive the repeated fabrication steps [s:004]. Bioprinting, which deposits cells and matrix dropwise, was also a slow serial process with limitations on print resolution, compatible materials, and viable cell types [s:004]. Earlier proof-of-concept sacrificial molding attempts cast a rigid lattice into rubber or plastic, but those approaches were not cytocompatible—they could not be used in the presence of living cells encapsulated in a biologically relevant ECM [s:004]. The bottleneck was therefore a material that was simultaneously mechanically rigid enough to hold a 3D open lattice and biocompatible enough to dissolve without harming nearby cells [s:005].
 
 ## 3. What Solution Worked
-The authors developed a carbohydrate glass from a mixture of glucose, sucrose, and dextran that satisfies both opposing design criteria: it is stiff and brittle at room temperature (Young's modulus = 1 GPa, maximum strength 28 MPa) yet dissolves rapidly in aqueous solution [s:005][s:022]. This glass is 3D-printed via thermal extrusion on a modified RepRap Mendel printer at 110 °C through a steel nozzle, producing filaments whose diameter follows a power-law relationship with nozzle travel speed, derived from glass fiber drawing models [s:007][s:018]. The printed lattice is coated with a thin layer of poly(D-lactide-co-glycolide) (PDLGA) to prevent osmotic damage during dissolution, then encapsulated in a cell-laden extracellular matrix (ECM) prepolymer [s:008]. After the ECM is crosslinked—by photopolymerization, ionic gelation, enzymatic polymerization, thermal gelation, or protein precipitation depending on the material—the glass is dissolved in cell media within minutes, leaving behind open, interconnected cylindrical channels [s:009][s:008]. Endothelial cells are then seeded through a single inlet to line the channel walls, and blood or media can be perfused under positive pressure with laminar or pulsatile flow [s:011].
+
+The authors developed a carbohydrate glass from a mixture of 25 g glucose, 53 g sucrose, 10 g dextran (86 kDa), and 50 mL reverse osmosis water, warmed to 165 °C to form a liquid glass [s:018]. This glass is mechanically stiff and brittle at room temperature, with a Young's modulus of 1 GPa, maximum strength of 28 MPa, and maximum strain of 3.25% [s:022]. It is also optically transparent in the 365–550 nm range, so it does not shadow photopolymerized gels [s:022][s:009]. The glass was 3D printed at 110 °C through a steel nozzle on a modified RepRap Mendel printer, with filament diameter controlled by nozzle travel speed following a power law from glass fiber drawing [s:007][s:018]. After printing, the lattice was coated with a thin layer of poly(D-lactide-co-glycolide) (PDLGA) to prevent osmotic damage during dissolution [s:008]. The coated lattice was then encapsulated in cell-laden ECM, crosslinked, and the glass dissolved away in minutes, leaving open, interconnected, perfusable channels [s:008][s:009].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Material formulation.** A mixture of 25 g glucose, 53 g sucrose, 10 g dextran (86 kDa), and 50 mL water is heated to 165 °C to remove water and form a liquid glass, then maintained at 110 °C for extrusion [s:018]. Sucrose alone is unstable in supersaturated solution; glucose prevents recrystallization; dextran reinforces the glass and improves temperature stability [s:006].
-2. **3D printing of the sacrificial lattice.** The hot glass is extruded through a 16- or 18-gauge steel nozzle under nitrogen pressure. Filament diameter D(v) follows a power law in nozzle velocity v, derived from glass fiber drawing models, enabling reproducible multiscale patterns [s:007]. Platform temperature controls smooth melt fusions at filament intersections, creating intervessel junctions [s:007][s:022].
-3. **PDLGA coating.** The printed lattice is immersed in a 25 mg/mL PDLGA solution in chloroform for up to 5 minutes, forming a thin polymer coating that prevents osmotic shock to encapsulated cells during dissolution [s:008][s:018].
-4. **ECM encapsulation.** A suspension of cells in ECM prepolymer is poured around the lattice. Crosslinking is achieved by whichever mechanism suits the chosen material—photopolymerization for PEG hydrogels, ionic gelation for alginate, enzymatic polymerization for fibrin, thermal gelation for agarose, or warming for Matrigel [s:009][s:020].
-5. **Sacrificial dissolution.** After crosslinking, the construct is immersed in aqueous media. The PDLGA coating allows dissolved carbohydrates to flow out through the channels rather than diffusing through the bulk gel, preventing osmotic damage [s:008]. Dissolution takes minutes [s:009].
-6. **Endothelialization and perfusion.** HUVECs are injected through a single inlet into the channel network, attach, and reach confluence within one day, lining the entire network including junctions between vessels of differing diameters [s:021][s:011]. The monolithic gel supports non-leaking perfusion of human blood under positive pressure with laminar or turbulent pulsatile flow [s:011].
-7. **Functional validation.** Perfused constructs of primary rat hepatocytes (24 × 10⁶ cells/mL) showed substantially higher albumin secretion and urea synthesis after 8 days compared to slab gels without channels [s:013][s:025].
+
+1. **Material formulation.** A sucrose–glucose–dextran mixture was boiled to 165 °C to remove water and form a stable, non-recrystallizing glass; glucose prevented sucrose recrystallization, and dextran reinforced temperature stability [s:006][s:018].
+2. **3D printing the sacrificial lattice.** The hot glass was extruded at 110 °C through a 16- or 18-gauge steel nozzle under nitrogen pressure; filament diameter was tuned solely by varying nozzle translational velocity, following a power-law relationship D(v) derived from glass fiber drawing models [s:007][s:018].
+3. **Melt-fusion junctions.** Controlling the temperature of the build platform allowed smooth melt fusions at filament intersections, creating intervessel junctions after dissolution [s:007][s:008].
+4. **PDLGA coating.** The printed lattice was immersed in a 25 mg/mL PDLGA solution in chloroform for up to 5 min, forming a thin barrier that prevented osmotic shock to encapsulated cells during dissolution [s:008][s:018].
+5. **ECM encapsulation and crosslinking.** The coated lattice was suspended in a mold and surrounded by a cell-laden ECM prepolymer (PEGDA, fibrin, Matrigel, or agarose), then crosslinked by the appropriate method (photopolymerization, thrombin, warming, or cooling) [s:009][s:020].
+6. **Sacrificial dissolution.** After crosslinking, the construct was immersed in aqueous media; the glass dissolved in minutes and flowed out through channels rather than through the bulk gel, leaving open, smooth-walled cylindrical channels [s:008][s:009].
+7. **Endothelialization and perfusion.** HUVECs were injected through a single inlet into the channel network, reached confluence within 1 day, and the endothelialized channels sustained positive-pressure pulsatile flow of human blood with branched flow at junctions [s:011][s:021].
+8. **Functional validation.** Perfused constructs of primary rat hepatocytes (24×10⁶ cells/mL) showed substantially higher albumin secretion and urea synthesis after 8 days compared to slab gels without channels [s:013][s:025].
 
 ## 5. Concrete Walkthrough / Core Equation
-The paper reports that filament diameter D(v) during thermal extrusion follows a power law in nozzle velocity v: D(v) = A · v^α, where A is a constant incorporating nozzle diameter and extrusion flow rate, and α is a negative exponent reflecting the fiber-drawing relationship [s:007][s:022]. This means faster nozzle travel produces thinner filaments, and the relationship is deterministic and reproducible. Below is a concrete numerical check using a plausible parameterization consistent with the paper's description. [d:toy_check]
+
+The filament diameter D(v) during 3D printing follows a power law derived from glass fiber drawing: D(v) = A · v^(−n), where A is a constant incorporating nozzle diameter and extrusion flow rate, and v is the nozzle translational velocity [s:007][s:022]. Below is a deterministic numpy check using fixed values to verify the algebraic identity for two nozzle speeds. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Power-law model: D(v) = A * v**alpha
-# Choose A and alpha consistent with a fiber-drawing regime
-A = 500.0   # um * (mm/s)^|alpha| — incorporates nozzle ID and flow rate
-alpha = -0.5  # negative exponent: faster nozzle → thinner filament
+# Power-law filament drawing: D(v) = A * v**(-n)
+A = 1.2          # constant (mm^(1+n) · s^n), illustrative
+n = 0.5          # power-law exponent, illustrative
 
-def filament_diameter(v):
-    """Return filament diameter in micrometers for nozzle velocity v (mm/s)."""
-    return A * v ** alpha
+v_slow = 10.0    # mm/s, slow nozzle speed
+v_fast = 40.0    # mm/s, fast nozzle speed
 
-# Verify the power-law identity: D(v1)/D(v2) = (v1/v2)**alpha
-v1, v2 = 5.0, 20.0  # two nozzle speeds in mm/s
-D1 = filament_diameter(v1)
-D2 = filament_diameter(v2)
+D_slow = A * v_slow ** (-n)
+D_fast = A * v_fast ** (-n)
 
-# The ratio must equal (v1/v2)**alpha exactly
-ratio_from_D = D1 / D2
-ratio_from_v = (v1 / v2) ** alpha
+# Verify identity: D_slow / D_fast = (v_fast / v_slow)**n
+ratio_from_D = D_slow / D_fast
+ratio_from_v = (v_fast / v_slow) ** n
 
-assert np.isclose(ratio_from_D, ratio_from_v, rtol=1e-12), \
-    f"Power-law identity failed: {ratio_from_D} vs {ratio_from_v}"
-
-# Also verify monotonicity: faster nozzle → thinner filament
-assert D2 < D1, "Faster nozzle should produce thinner filament"
-print(f"D({v1} mm/s) = {D1:.2f} µm, D({v2} mm/s) = {D2:.2f} µm")
-print("Power-law identity D(v) = A·v^α verified.")
+assert np.isclose(ratio_from_D, ratio_from_v, atol=1e-10), \
+    f"Ratio mismatch: {ratio_from_D} vs {ratio_from_v}"
+assert np.isclose(D_slow, 1.2 * 10.0**(-0.5), atol=1e-10), \
+    "Slow-speed diameter check failed"
 ```
 
-[d:toy_check]
-
 ## 6. Verification & Where It Breaks
-The approach was validated across a wide range of ECM materials—PEG hydrogels, fibrin, Matrigel, agarose, and alginate—each crosslinked by a different mechanism, with no visible shadowing artifacts in photopolymerized gels due to the optical transparency of the carbohydrate glass at 365–550 nm [s:009][s:022]. Perfusion of human blood under positive pressure with both laminar and turbulent pulsatile flow confirmed that the monolithic gel did not leak at interchannel junctions [s:011]. Functional readouts—dsEGFP expression in HEK293T cells, albumin secretion and urea synthesis in primary hepatocytes—demonstrated that perfused channels rescued metabolic activity in the gel core where slab gels showed suppressed function [s:012][s:013]. Cell survival decayed radially from perfused channels, consistent with a 3D finite-element model of nutrient delivery [s:013]. Key limitations include the hygroscopic nature of the carbohydrate glass, which requires storage at 45 °C or in a vacuum chamber to prevent moisture absorption [s:018], and the fact that channel microstructure (diameter, circularity, surface roughness) is governed by fiber-drawing physics and surface tension rather than arbitrary geometric design [s:014]. The PDLGA coating, while protective, adds a processing step involving chloroform [s:018]. The method has been demonstrated at the scale of rectangular constructs with parallel or patterned channels; extending to anatomically realistic branching vasculature with capillary-scale diameters remains constrained by the minimum printable filament diameter [s:007][s:016].
+
+The approach was validated across a wide range of ECM materials—PEG hydrogels, fibrin, Matrigel, alginate, and agarose—each crosslinked by a different mechanism (photopolymerization, enzymatic activity, ionic interaction, protein precipitation, or thermal gelation), with no visible shadowing artifacts in photopolymerized gels [s:009][s:022]. Perfusion of human blood under both laminar and turbulent pulsatile flow confirmed that the monolithic gel with smooth interchannel junctions did not leak [s:011]. Functional assays—destabilized EGFP expression in HEK293T cells, albumin secretion, and urea synthesis in primary hepatocytes—demonstrated that perfused channels rescued metabolic activity in the gel core where slab gels failed [s:012][s:013][s:025]. The carbohydrate glass lattice could be shipped under ambient conditions between laboratories without degradation, enabling distributed fabrication [s:015]. However, the glass is hygroscopic and must be stored at 45 °C or in a vacuum chamber to prevent moisture absorption before use [s:018]. The PDLGA coating, while protecting cells from osmotic shock, adds a processing step that must be completed before ECM casting [s:008]. The method assumes the ECM can be crosslinked without thermally or chemically damaging the glass lattice, which limits compatibility with ECMs requiring very high or very aggressive crosslinking conditions [s:009].
