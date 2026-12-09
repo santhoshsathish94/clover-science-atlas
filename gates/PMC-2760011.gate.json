@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2760011",
+  "md_path": "streams/chemistry/solved/2009-postsynthetic-modifications-of-iron-carboxylate-nanoscale-metal-orga-pmc-2760011.md",
+  "md_sha256": "3782356f14f02cbd50cd7aa7fce7ad117d499ebbde624df59fd739c6a59275ef",
+  "source_sha256": "b5bbf7f52241c5bf2974fa9d0c8df9e7d236f29d51681336df76beadf9bac6d1",
+  "canonical_title": "Postsynthetic Modifications of Iron-Carboxylate Nanoscale Metal\u2212Organic Frameworks for Imaging and Drug Delivery",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:51:40.034980+00:00"
+}
