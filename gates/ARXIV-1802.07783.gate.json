@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1802.07783",
+  "md_path": "streams/engineering/solved/2018-multi-terminal-memtransistors-from-polycrystalline-monolayer-molybde-arxiv-1802.07783.md",
+  "md_sha256": "22a40b476c560d2b8fca35ef9e3aa3a825815802cf7526ccab44f2cf3ca58661",
+  "source_sha256": "1410b3edb0ad99f4ef69754ff96ff996af5b8603f6d6a1e6f5da298a0b72da89",
+  "canonical_title": "Multi-terminal memtransistors from polycrystalline monolayer molybdenum disulfide",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:56:34.402460+00:00"
+}
