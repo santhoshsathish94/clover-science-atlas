@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6499548",
+  "md_path": "streams/materials/solved/2019-single-atom-nanozymes-pmc-6499548.md",
+  "md_sha256": "a1d663a8c76d9bb2941d1e532533f414df900296420fa7b078587b5f79f3224a",
+  "source_sha256": "8367d03e04131f97dc6e27a1850dc2ca9c6186936da8e6bb517220cf585b73a3",
+  "canonical_title": "Single-atom nanozymes",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:58:02.827215+00:00"
+}
