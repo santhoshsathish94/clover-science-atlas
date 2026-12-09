@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2860687",
   "md_path": "streams/neuroscience/solved/2010-cargo-recognition-failure-is-responsible-for-inefficient-autophagy-i-pmc-2860687.md",
-  "md_sha256": "1851a3b43a2be97a96fd3843d28f7bbbec05905f14a4475691a12690da1799f6",
+  "md_sha256": "72e698f7e399f1d11add420d9c830f2caf828411557869c41f8593fad557fc72",
   "source_sha256": "f6634f98aa9b1fe65d65dc917c5e251bc52c22c5bf64884f2ed95da50133dd4f",
   "canonical_title": "Cargo recognition failure is responsible for inefficient autophagy in Huntington's disease",
   "canonical_year": 2010,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:13:46.298729+00:00"
+  "verified_at": "2026-12-09T08:42:39.584815+00:00"
 }
