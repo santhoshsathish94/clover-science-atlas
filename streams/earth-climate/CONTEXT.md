@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:15 UTC] `ARXIV-1306.6215` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 42, in <module>\nAssertionError: Downdraft should carry negative potential temperature flux'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:24 UTC] `ARXIV-2410.16087` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 31, in <module>\n  File "<string>", line 10, in bessel_J1\n  File "/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/__init__.py", line'] — avoid u
 - [2026-12-09 00:27 UTC] `ARXIV-2502.17104` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 20, in <module>\nAssertionError: Integral 34999.99988571674 != -V -35000.0'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:29 UTC] `ARXIV-2006.02160` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=fixed_point_or_contraction)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:10 UTC] `ARXIV-2401.09078` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an explicit review/survey chapter ("Below, we list and briefly describe the main geophysical methods used when studying offshor
 - [2026-12-09 01:18 UTC] `ARXIV-0904.2853` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-09 01:19 UTC] `ARXIV-0906.1931` (`rejected_triage`): eng-11 rejected (SURVEY): The paper explicitly describes itself as "a review of two such models of earthquake dynamics" (s:003). It surveys existing empirical laws (G
+- [2026-12-09 01:26 UTC] `ARXIV-1004.2180` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.15'] — avoid ungrounded glosses/untagged lines!
