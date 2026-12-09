@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2163287725",
+  "md_path": "streams/economics/solved/2009-new-evidence-on-the-interest-rate-effects-of-budget-deficits-and-deb-w2163287725.md",
+  "md_sha256": "8bcbca47a7f40947de783a61ea0133adb3cd1230761a005bada9647d5727734a",
+  "source_sha256": "06f4a58f45ea5c41caa9654f6462544e5910f9a06cc18ee7b73810088c64ae84",
+  "canonical_title": "New Evidence on the Interest Rate Effects of Budget Deficits and Debt",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:04:54.015549+00:00"
+}
