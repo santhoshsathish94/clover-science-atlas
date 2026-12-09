@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6573036",
+  "md_path": "streams/earth-climate/solved/2019-simulating-human-exposure-to-indoor-airborne-microplastics-using-a-b-pmc-6573036.md",
+  "md_sha256": "0c6d213efbc19877acaefea3b926e1ba7d85cb553ae45f01d3cb3cb3d1711496",
+  "source_sha256": "87d5885b3242367c9e8efa6b55cab2799eda16a5861ec1c203b610ba3f610730",
+  "canonical_title": "Simulating human exposure to indoor airborne microplastics using a Breathing Thermal Manikin",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:37:22.597346+00:00"
+}
