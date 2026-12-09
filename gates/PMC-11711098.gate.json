@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11711098",
+  "md_path": "streams/ai-solved-science/solved/2025-accurate-predictions-on-small-data-with-a-tabular-foundation-model-pmc-11711098.md",
+  "md_sha256": "8fcd82ba4ffcce5da15a5050da7399c4de587e3b005dad1bcb1ac32ba9bfb897",
+  "source_sha256": "b638ccbf7c3f1fca75dd767f0c0c35a1e431f3f243fa669f161d9528a04ff5d3",
+  "canonical_title": "Accurate predictions on small data with a tabular foundation model",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:30:20.273454+00:00"
+}
