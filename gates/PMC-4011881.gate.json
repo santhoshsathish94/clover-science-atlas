@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4011881",
   "md_path": "streams/ai-solved-science/solved/2014-ihc-profiler-an-open-source-plugin-for-the-quantitative-evaluation-a-pmc-4011881.md",
-  "md_sha256": "37a7677f64e4087310979e2b62d60cd6c6e950c6f1fb1890d5f02bed7eb026a9",
+  "md_sha256": "79705b902821f0d6e221f372d9adf1b93364e8eb336f349c5031a654268507a7",
   "source_sha256": "f480efc609b07847922362cf999083c57ba611b05d9cec5e5e67e8faa9d36b1f",
   "canonical_title": "IHC Profiler: An Open Source Plugin for the Quantitative Evaluation and Automated Scoring of Immunohistochemistry Images of Human Tissue Samples",
   "canonical_year": 2014,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:13:46.418392+00:00"
+  "verified_at": "2026-12-09T08:33:37.684090+00:00"
 }
