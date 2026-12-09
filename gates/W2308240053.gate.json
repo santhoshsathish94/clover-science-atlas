@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2308240053",
+  "md_path": "streams/economics/solved/2016-new-provincial-co2-emission-inventories-in-china-based-on-apparent-e-w2308240053.md",
+  "md_sha256": "dc4d1a3c3f81cb6aec9669800d531ba0a7b461153e721fe625187e36f968fc56",
+  "source_sha256": "333127fd06492387887de9b7b2941f1619d9534fe348aafc844515f0d4f78084",
+  "canonical_title": "New provincial CO2 emission inventories in China based on apparent energy consumption data and updated emission factors",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:23:54.838892+00:00"
+}
