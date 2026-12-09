@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1698059316",
+  "md_path": "streams/ai-solved-science/solved/2016-jaya-a-simple-and-new-optimization-algorithm-for-solving-constrained-w1698059316.md",
+  "md_sha256": "d9d826a7ff44e89395ba9adbd8b13ed7a6b859d582127eac64bc4fd6bd62d93c",
+  "source_sha256": "15684894c751e425fd0084d9587f2750668bbbb9919125fb658d701968e9cd74",
+  "canonical_title": "Jaya: A simple and new optimization algorithm for solving constrained and unconstrained optimization problems",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:08:29.480069+00:00"
+}
