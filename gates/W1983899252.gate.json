@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1983899252",
+  "md_path": "streams/chemistry/solved/2007-acid-catalysis-in-basic-solution-a-supramolecular-host-promotes-orth-w1983899252.md",
+  "md_sha256": "e402274a62f6785c7df41b3e02241d8ad0d3b0ad2150299347c3c6e67e1d3407",
+  "source_sha256": "3aa9558babf9d963407128941cab520d10b58db677aa5b4caab1ef4fcba3303e",
+  "canonical_title": "Acid Catalysis in Basic Solution: A Supramolecular Host Promotes Orthoformate Hydrolysis",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:30:50.345585+00:00"
+}
