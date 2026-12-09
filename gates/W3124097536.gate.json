@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3124097536",
+  "md_path": "streams/economics/solved/2004-an-area-wide-model-for-the-euro-area-w3124097536.md",
+  "md_sha256": "edde2d90d3a3f41498e8f18db099370a3d1590c70e68c0ea5a880aa2a4e6a8eb",
+  "source_sha256": "ba223865748b3742d97727f4881e25998389277ca375b85522b1288e580ab4bb",
+  "canonical_title": "An area-wide model for the euro area",
+  "canonical_year": 2004,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:26:23.157162+00:00"
+}
