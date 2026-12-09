@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1404.2331",
+  "md_path": "streams/materials/solved/2014-giant-bandgap-renormalization-and-excitonic-effects-in-a-monolayer-t-arxiv-1404.2331.md",
+  "md_sha256": "bfeee63bfdb714a365131117fa402b7493d3431c38f1044307f52adc5aae0e50",
+  "source_sha256": "7c82f578d1048eedb3dedfd1271ae216166b93b12e8ced3b085fe3b521af500e",
+  "canonical_title": "Giant bandgap renormalization and excitonic effects in a monolayer transition metal dichalcogenide semiconductor",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:05:16.305503+00:00"
+}
