@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6106865",
+  "md_path": "streams/chemistry/solved/2018-decarboxylative-sp3-c-n-coupling-via-dual-copper-and-photoredox-cata-pmc-6106865.md",
+  "md_sha256": "802a30a8f79de80d9b45761ff08981c46e941fd2345d901ed6ea7415e52737db",
+  "source_sha256": "94b39af4c1e3087b73391988ef341a821d6f8656f09e57d454f6ee8f2d600315",
+  "canonical_title": "Decarboxylative sp3 C\u2013N coupling via dual copper and photoredox catalysis",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:06:16.563319+00:00"
+}
