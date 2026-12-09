@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2113154377",
+  "md_path": "streams/earth-climate/solved/2010-organic-aerosol-components-observed-in-northern-hemispheric-datasets-w2113154377.md",
+  "md_sha256": "6686ec79b41f63524858a6deb51d66b0fae976e3124f777c78cf31121cf253fc",
+  "source_sha256": "005943bfef99e0633baf599e907592536c4d5a77792f957c5594f8b3a6bf1b7a",
+  "canonical_title": "Organic aerosol components observed in Northern Hemispheric datasets from Aerosol Mass Spectrometry",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:48:48.691162+00:00"
+}
