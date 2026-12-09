@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2302.06527",
+  "md_path": "streams/computer-science/solved/2023-an-empirical-evaluation-of-using-large-language-models-for-automated-arxiv-2302.06527.md",
+  "md_sha256": "f8d6338d59b8a8092fde02b95c16a548a7a82f7f6735c1b255eddb17cc034953",
+  "source_sha256": "8e64874b1cdd3640a4f0cefa8e82f4bf4bfaa2bea6b62c5b2e28e6b9e59a3753",
+  "canonical_title": "An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:31:10.187807+00:00"
+}
