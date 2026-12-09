@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:14 UTC] `PMC-5664923` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:16 UTC] `PMC-2583086` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 03:17 UTC] `PMC-7839219` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 03:17 UTC] `PMC-11426200` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=4/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 03:22 UTC] `PMC-5837046` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a perspective/review that frames the open question "How many human proteoforms are there?" and assembles known information from
 - [2026-12-09 03:24 UTC] `PMC-5465511` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:24 UTC] `PMC-3820005` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 03:26 UTC] `PMC-4862596` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)

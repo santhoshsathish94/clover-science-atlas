@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4862596",
+  "md_path": "streams/chemistry/solved/2016-enantioselective-decarboxylative-arylation-of-amino-acids-via-the-me-pmc-4862596.md",
+  "md_sha256": "83e6349480ccefa652123e9966e4730a5534501c2950a5772851f358dd9b79b0",
+  "source_sha256": "df29672ba79a54f7cd6cfe0cb6784097ed552ce983067c132ed83a9e177970f8",
+  "canonical_title": "Enantioselective Decarboxylative Arylation of \u03b1-Amino Acids via the Merger of Photoredox and Nickel Catalysis",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:26:28.214081+00:00"
+}
