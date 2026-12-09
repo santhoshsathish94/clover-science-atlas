@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1975568151",
   "md_path": "streams/engineering/solved/2014-exploration-and-development-of-high-entropy-alloys-for-structural-ap-w1975568151.md",
-  "md_sha256": "b21701e56d16c371469db09c770e78e3f466b94e00f2e2a4236892073d4b24d7",
+  "md_sha256": "1a5c542265e9b21b3513c5c64f076da1049e926ea18db8fa6aaaf46105d09a5b",
   "source_sha256": "4f4f3db9530179734d00e85a60f892591dfa73a0d5eb4dcc59f1bc6c4b4ed81c",
   "canonical_title": "Exploration and Development of High Entropy Alloys for Structural Applications",
   "canonical_year": 2014,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:30:22.899553+00:00"
+  "verified_at": "2026-12-09T06:46:25.906755+00:00"
 }
