@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5854668",
+  "md_path": "streams/ai-solved-science/solved/2018-detecting-and-classifying-lesions-in-mammograms-with-deep-learning-pmc-5854668.md",
+  "md_sha256": "595525cb035c3526eacd89ac5ec441859eb804385f0db5bb335809b4a8c1f3bc",
+  "source_sha256": "646d39e45cfc6998d6e4123ae2407a271f061ccfe89e1911e90f064bcf3ce2f7",
+  "canonical_title": "Detecting and classifying lesions in mammograms with Deep Learning",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:39:10.966672+00:00"
+}
