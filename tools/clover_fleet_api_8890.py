@@ -271,7 +271,7 @@ class FleetCoordinator:
                     continue
                 obj = json.loads(ln)
                 arm = obj.get("memory_ab_arm")
-                if not arm or obj.get("ab_epoch") != "v2_triad" or obj.get("status") not in ("trusted", "quarantined"):
+                if not arm or obj.get("ab_epoch") != "v3_confirmatory_200" or obj.get("status") not in ("trusted", "quarantined"):
                     continue
                 st = ab_stats.setdefault(arm, {"n": 0, "trusted": 0, "rev0_trusted": 0, "rev_sum": 0, "canon_reused": 0})
                 st["n"] += 1

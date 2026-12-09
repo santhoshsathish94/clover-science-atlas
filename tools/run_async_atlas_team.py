@@ -533,18 +533,20 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         source_kind = "arxiv_html"
 
     # Concurrent stratified 50/50 randomized A/B experiment (`treatment_shm` vs `control_no_mem`)!
-    with state.telemetry_lock:
-        b_key = f"{stream}:{source_kind}"
-        seq_i = state.ab_block_counters[b_key]
-        state.ab_block_counters[b_key] = seq_i + 1
-        blk_id = seq_i // 4
-        if (b_key, blk_id) not in state.ab_blocks:
-            import random as _rnd
-            _r = _rnd.Random(int.from_bytes(hashlib.sha256(f"perm4:{b_key}:{blk_id}".encode("utf-8")).digest()[:8], "big"))
-            _blk = ["treatment_shm", "treatment_shm", "control_no_mem", "control_no_mem"]
-            _r.shuffle(_blk)
-            state.ab_blocks[(b_key, blk_id)] = _blk
-        ab_arm = state.ab_blocks[(b_key, blk_id)][seq_i % 4]
+    b_key = f"v3_conf200:{stream}:{source_kind}"
+    with PG.rw_conn() as _ab_conn:
+        _seq_i = _ab_conn.cursor().execute("""
+            INSERT INTO ab_stratum_counters (stratum_key, next_idx) VALUES (%s, 1)
+            ON CONFLICT (stratum_key) DO UPDATE SET next_idx = ab_stratum_counters.next_idx + 1
+            RETURNING next_idx - 1
+        """, (b_key,)).fetchone()[0]
+        _ab_conn.commit()
+    _blk_id = int(_seq_i) // 4
+    import random as _rnd
+    _r = _rnd.Random(int.from_bytes(hashlib.sha256(f"perm4:{b_key}:{_blk_id}".encode("utf-8")).digest()[:8], "big"))
+    _blk = ["treatment_shm", "treatment_shm", "control_no_mem", "control_no_mem"]
+    _r.shuffle(_blk)
+    ab_arm = _blk[int(_seq_i) % 4]
     if ab_arm == "treatment_shm":
         mem_pack = MEM.build_shared_engineer_pack(f"{canon['canonical_title']} {spans_txt[:900]}", stream, source_kind, exclude_id=tid)
         state.counters["shm_memory_recalls"] += 1
@@ -855,7 +857,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
                 "revisions_used": revisions_used, "auditor_score": gate_res["auditor_score"],
                 "critic_score": gate_res["critic_score"], "sympy_checks_passed": gate_res["sympy_checks_passed"],
                 "operator_class": op_obj.get("operator_card", {}).get("operator_class"),
-                "memory_ab_arm": ab_arm, "ab_epoch": "v2_triad", "source_kind": source_kind, "canon_uses_reused": canon_reused,
+                "memory_ab_arm": ab_arm, "ab_epoch": "v3_confirmatory_200", "source_kind": source_kind, "canon_uses_reused": canon_reused,
                 "wall_s": round(time.perf_counter() - t0, 1),
                 "graph_nodes": manifest["total_graph_nodes"],
             })
@@ -923,7 +925,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
     state.log_landing({
         "id": tid, "stream": stream, "title": canon["canonical_title"], "status": "quarantined",
         "dom_eid": dom_eid, "revisions_used": revisions_used, "errors": gate_res.get("errors", []),
-        "memory_ab_arm": ab_arm, "ab_epoch": "v2_triad", "source_kind": source_kind,
+        "memory_ab_arm": ab_arm, "ab_epoch": "v3_confirmatory_200", "source_kind": source_kind,
         "wall_s": round(time.perf_counter() - t0, 1),
     })
 
@@ -984,7 +986,10 @@ def discovery_scout_loop(state: TeamState) -> None:
                     "For EACH hypothesis, include ONE self-contained ```python\n# [d:xstream_test]\nimport numpy as np\n...\nassert ...\n``` falsification script using ONLY `numpy`/`sympy`/stdlib (NO `scipy`!) that tests both the invariant AND where it breaks."
                 )
                 scout_md, _ = call_role(state, "eng-19", [{"role": "user", "content": prompt}], session_id=f"scout_{cur_t}", max_tokens=1900, pool_candidates=["eng-19"])
-                out_p = REPO_ROOT / "patterns" / "candidates" / f"scout-snapshot-{cur_t:04d}.md"
+                with PG.rw_conn() as _sc_conn:
+                    _s_seq = _sc_conn.cursor().execute("SELECT nextval('scout_snapshot_seq')").fetchone()[0]
+                    _sc_conn.commit()
+                out_p = REPO_ROOT / "patterns" / "candidates" / f"scout-snapshot-{_s_seq:04d}.md"
                 out_p.parent.mkdir(parents=True, exist_ok=True)
                 with state.git_lock:
                     out_p.write_text(scout_md + "\n", encoding="utf-8")
