@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5419702",
+  "md_path": "streams/materials/solved/2017-machine-learning-of-accurate-energy-conserving-molecular-force-field-pmc-5419702.md",
+  "md_sha256": "89b784e6aac624b0c873e4b864adbe25979b99ef4614c7844d69f01e749090fe",
+  "source_sha256": "3d5465492fa031ddbb7315e5a2e589d9132f4dfbfea7b10c28576971613f725e",
+  "canonical_title": "Machine learning of accurate energy-conserving molecular force fields",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:32:37.261647+00:00"
+}
