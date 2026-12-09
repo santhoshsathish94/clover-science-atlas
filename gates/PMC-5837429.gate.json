@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5837429",
+  "md_path": "streams/engineering/solved/2018-high-capacity-aqueous-zinc-batteries-using-sustainable-quinone-elect-pmc-5837429.md",
+  "md_sha256": "06bf6cb3b97cd095adc591ec82bb27d60049635e87a7218c2059c2e1209fc548",
+  "source_sha256": "cd98948ee72190acef7f260e50418d61b982c907c18f8f631347c2f3b58cca9f",
+  "canonical_title": "High-capacity aqueous zinc batteries using sustainable quinone electrodes",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:15:25.460163+00:00"
+}
