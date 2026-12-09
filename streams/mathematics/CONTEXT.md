@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:34 UTC] `ARXIV-2105.12168` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 01:35 UTC] `ARXIV-2201.01194` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a synthesis/survey of the recent DiD econometrics literature (s:002 "synthesizes recent advances", s:003 "attempt to
 - [2026-12-09 01:35 UTC] `ARXIV-1803.09015` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-09 01:36 UTC] `ARXIV-1904.02180` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:59 UTC] `ARXIV-0911.1393` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:59 UTC] `ARXIV-2206.03866` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:02 UTC] `W2132984323` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 02:04 UTC] `W2842089854` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
