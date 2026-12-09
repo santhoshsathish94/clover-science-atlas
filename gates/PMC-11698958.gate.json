@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11698958",
+  "md_path": "streams/engineering/solved/2025-triboelectric-tactile-sensor-for-pressure-and-temperature-sensing-in-pmc-11698958.md",
+  "md_sha256": "179d64a934e545553207280b5e02b08f0c9151c2a113779fa16dac2176fff1ce",
+  "source_sha256": "f1e609426a22c7cb7d035e71c9db031ba7b4e738794458db66e138a7d7bb15c9",
+  "canonical_title": "Triboelectric tactile sensor for pressure and temperature sensing in high-temperature applications",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:48:13.360157+00:00"
+}
