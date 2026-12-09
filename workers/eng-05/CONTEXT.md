@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:32 UTC] `ARXIV-1911.03703` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports a systematic ARPES and DFT study of the electronic band structure of EuIn₂As₂ across its magnetic phase transition. While
 - [2026-12-09 01:36 UTC] `ARXIV-0811.4412` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 01:36 UTC] `ARXIV-0802.2389` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 01:39 UTC] `ARXIV-1703.05892` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-09 01:55 UTC] `PMC-5854578` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article (s:002 "In this review, we will discuss…", s:006 "In this review article, we discuss…"). It surveys
 - [2026-12-09 01:57 UTC] `PMC-4283466` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:59 UTC] `ARXIV-0912.5485` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 02:00 UTC] `PMC-3642868` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3642868",
+  "md_path": "streams/materials/solved/2012-highly-stretchable-and-tough-hydrogels-pmc-3642868.md",
+  "md_sha256": "5116f9dce101e1098989185e370dd14587953e599627ac76e03688b744639542",
+  "source_sha256": "a6dc2c255fda74c35c7fcf6136ed336c06f92c7e323df53a549315f37fb2110c",
+  "canonical_title": "Highly stretchable and tough hydrogels",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:00:35.687671+00:00"
+}
