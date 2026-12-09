@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2101547937",
+  "md_path": "streams/economics/solved/2001-effect-of-trends-on-detrended-fluctuation-analysis-w2101547937.md",
+  "md_sha256": "938e7e0b0630d6cf1ed2568635f727a2d884bfb91e250e886ab6c35b79cba7d5",
+  "source_sha256": "b36b1d6313829c3dacfdb397bb9fa50e1f18db1831fc09c042a458f5e5e9e9b5",
+  "canonical_title": "Effect of trends on detrended fluctuation analysis",
+  "canonical_year": 2001,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:27:46.584454+00:00"
+}
