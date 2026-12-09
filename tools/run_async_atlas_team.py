@@ -323,7 +323,7 @@ def claim_next_stream_item(state: TeamState, stream: str) -> tuple[str, dict[str
                     break
             if not picked_row:
                 picked_row = conn.execute(
-                    "SELECT id, solved_by FROM tasks WHERE stream=? AND status='ready' AND n_spans >= 12 ORDER BY year DESC, n_spans DESC LIMIT 1",
+                    "SELECT id, solved_by FROM tasks WHERE stream=? AND status IN ('ready', 'ready_salvage') AND n_spans >= 12 ORDER BY CASE WHEN status='ready' THEN 0 ELSE 1 END, field_pct DESC, n_spans DESC LIMIT 1",
                     (stream,),
                 ).fetchone()
             if not picked_row:
@@ -561,7 +561,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         "1. Write ALL 7 exact Markdown headings below (~110-170 words per section, crisp plain English, zero academic fog).\n"
         "2. EVERY paragraph and bullet MUST end with at least one `[s:NNN]` citation (or `[d:toy_check]` for constructed walkthrough math in Section 5).\n"
         "3. NEVER add prior textbook names, history, or numbers that do not appear verbatim in the cited `[s:NNN]` span! Quote benchmark numbers EXACTLY as written in the cited span.\n"
-        "4. In `## 5. Concrete Walkthrough / Core Equation`, mark any constructed toy instantiation with `[d:toy_check]` AND include ONE self-contained executable Python 3 block using `numpy` or `sympy` starting with `# [d:toy_check]` and ending with `assert ...` that deterministically verifies the core mathematical relation!\n\n"
+        "4. In `## 5. Concrete Walkthrough / Core Equation`, mark any constructed toy instantiation with `[d:toy_check]` AND include ONE self-contained ~12-line Python 3 block using `sympy` or small fixed `numpy` arrays starting with `# [d:toy_check]` and ending with `assert ...` that verifies ONE exact algebraic formula/identity from the paper (NEVER write stochastic Monte Carlo or fragile multi-regime ODE simulations!).\n\n"
         "Required Headings:\n"
         "## 0. One-Sentence Insight & The Trick\n"
         "- **One-Sentence Insight:** ... [s:NNN]\n"
@@ -852,21 +852,47 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
             break
 
         revisions_used += 1
-        rev_prompt = (
-            "4-PILLAR TRUSTED GATE REVISION REQUEST (Stage 5B):\n"
-            f"- Deterministic Gate Errors: {gate_res['errors']}\n"
-            f"- Faithfulness Auditor (`eng-18`) Flagged Claims: {json.dumps(aud_obj.get('unsupported_claims', []))}\n\n"
-            "SURGICAL FIX INSTRUCTIONS:\n"
-            "1. Remove or rewrite ANY claim, prior-method name, or number not explicitly present in the cited `[s:NNN]` span.\n"
-            "2. Ensure EVERY paragraph and bullet (>=45 chars) ends with `[s:NNN]` (or `[d:toy_check]` in Section 5).\n"
-            "3. Keep ALL 7 exact headings (`## 0.` through `## 6.`) and a passing ```python\\n# [d:toy_check]\\n...``` block.\n"
-            "Output ONLY the complete revised Markdown starting at `## 0. One-Sentence Insight & The Trick`."
-        )
-        dom_msgs.extend([{"role": "assistant", "content": draft_body}, {"role": "user", "content": rev_prompt}])
-        draft_body, m_dom = call_role(state, dom_eid, dom_msgs, session_id=dom_session, stream=stream, max_tokens=4200, pool_candidates=[dom_eid] + list(state.fleet.eng_info.keys()))
-        idx_h0 = draft_body.find("## 0.")
-        if idx_h0 > 0:
-            draft_body = draft_body[idx_h0:]
+        op_err_prefixes = ("change_of_representation_", "unclassified_novel_", "invalid_operator_class", "operator_slot_too_short", "invalid_epistemic_status")
+        op_errs = [e for e in gate_res["errors"] if e.startswith(op_err_prefixes)]
+        body_errs = [e for e in gate_res["errors"] if not e.startswith(op_err_prefixes)]
+
+        if op_errs:
+            op_fix_p = (
+                f"Your `operator_card` YAML failed schema verification with: {op_errs}\n"
+                f"Current YAML object:\n```yaml\n{yaml.safe_dump(op_obj, sort_keys=False)}\n```\n"
+                "Fix the `operator_card` (choose a specific non-catch-all `operator_class`, or set `dimension_preserving: true` & `bijective: true` ONLY if strictly bijective, or `unclassified_novel` with `proposed_operator_class`). Output ONLY the corrected ```yaml ... ``` block."
+            )
+            op_obj, m_op = call_yaml_role(state, "eng-10", op_fix_p, session_id=f"v21_opfix_{tid}_r{rev_round}", max_tokens=1600, pool_candidates=["eng-10", "eng-09"] + list(state.fleet.eng_info.keys()))
+
+        prose_errs = [e for e in body_errs if not e.startswith("derived_python_check_failed")]
+        if prose_errs or aud_obj.get("unsupported_claims"):
+            rev_prompt = (
+                "4-PILLAR TRUSTED GATE REVISION REQUEST (Stage 5B):\n"
+                f"- Deterministic Gate Errors: {prose_errs}\n"
+                f"- Faithfulness Auditor (`eng-18`) Flagged Claims: {json.dumps(aud_obj.get('unsupported_claims', []))}\n\n"
+                "SURGICAL FIX INSTRUCTIONS:\n"
+                "1. Remove or rewrite ANY claim, prior-method name, or number not explicitly present in the cited `[s:NNN]` span.\n"
+                "2. Ensure EVERY paragraph and bullet (>=45 chars) ends with `[s:NNN]` (or `[d:toy_check]` in Section 5).\n"
+                "3. Keep ALL 7 exact headings (`## 0.` through `## 6.`) and a passing ```python\\n# [d:toy_check]\\n...``` block.\n"
+                "Output ONLY the complete revised Markdown starting at `## 0. One-Sentence Insight & The Trick`."
+            )
+            dom_msgs.extend([{"role": "assistant", "content": draft_body}, {"role": "user", "content": rev_prompt}])
+            draft_body, m_dom = call_role(state, dom_eid, dom_msgs, session_id=dom_session, stream=stream, max_tokens=4200, pool_candidates=[dom_eid] + list(state.fleet.eng_info.keys()))
+            idx_h0 = draft_body.find("## 0.")
+            if idx_h0 > 0:
+                draft_body = draft_body[idx_h0:]
+
+        # ALWAYS run surgical 3s Python-block repair if `# [d:toy_check]` fails after revision (or was the sole error)!
+        py_ok_r, py_errs_r, _ = VG.run_derived_python_checks(draft_body)
+        if not py_ok_r and VG.CODE_BLOCK_RE.search(draft_body):
+            py_fix_p2 = (
+                f"Your `# [d:toy_check]` Python block failed execution with:\n{py_errs_r}\n\n"
+                "Write ONLY a corrected ~12-line deterministic ```python\n# [d:toy_check]\n...\n``` block verifying ONE simple algebraic equation from the paper (NO random numbers or multi-regime simulations!)."
+            )
+            py_rep2, _ = call_role(state, dom_eid, [{"role": "user", "content": f"Draft Section 5:\n{draft_body[-1800:]}\n\n{py_fix_p2}"}], session_id=f"{dom_session}_pyfix_r{rev_round}", stream=stream, max_tokens=650, pool_candidates=[dom_eid] + list(state.fleet.eng_info.keys()))
+            m_cb2 = VG.CODE_BLOCK_RE.search(py_rep2)
+            if m_cb2:
+                draft_body = VG.CODE_BLOCK_RE.sub(lambda _: f"```python\n{m_cb2.group(1).strip()}\n```", draft_body, count=1)
 
     q_path = REPO_ROOT / "quarantine" / f"{tid}.md"
     q_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1021,7 +1047,7 @@ def main() -> None:
                 rows = conn.execute("""
                     SELECT stream,
                            SUM(CASE WHEN status IN ('trusted','in_progress') THEN 1 ELSE 0 END) AS active_or_done,
-                           SUM(CASE WHEN status='ready' THEN 1 ELSE 0 END) AS rdy
+                           SUM(CASE WHEN status IN ('ready','ready_salvage') THEN 1 ELSE 0 END) AS rdy
                     FROM tasks GROUP BY stream HAVING rdy > 0 ORDER BY active_or_done ASC, rdy DESC
                 """).fetchall()
                 conn.close()
@@ -1084,7 +1110,7 @@ def main() -> None:
         while not state.stop_event.is_set():
             with state.db_lock:
                 conn = sqlite3.connect(str(QUEUE_DB))
-                rem = conn.execute("SELECT COUNT(*) FROM tasks WHERE status IN ('ready', 'in_progress')").fetchone()[0]
+                rem = conn.execute("SELECT COUNT(*) FROM tasks WHERE status IN ('ready', 'ready_salvage', 'in_progress')").fetchone()[0]
                 conn.close()
             if rem == 0:
                 print("[async-team] Queue exhausted!", flush=True)

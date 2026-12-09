@@ -24,6 +24,20 @@ SCHEMA = json.loads((REPO_ROOT / "schema.json").read_text(encoding="utf-8"))
 OUT_DIR = Path("/mnt/nvme1/atlas-graph")
 
 
+
+INTERFACE_STOPWORDS = {
+    "data", "model", "models", "state", "states", "input", "inputs", "output", "outputs",
+    "system", "systems", "problem", "problems", "method", "methods", "function", "functions",
+    "value", "values", "vector", "vectors", "space", "parameter", "parameters", "set", "sets",
+    "representation", "representations", "structure", "structured", "bounded", "continuous",
+    "discrete", "linear", "nonlinear", "general", "arbitrary", "known", "given", "target",
+    "single", "multiple", "local", "global", "finite", "available", "defined", "valid",
+}
+
+def _iface_tech_tokens(items: list[Any]) -> set[str]:
+    blob = " ".join(str(x) for x in (items or [])).lower()
+    return {w for w in re.findall(r"[a-z]{5,}", blob) if w not in INTERFACE_STOPWORDS}
+
 def _norm_slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")[:80]
 
@@ -161,6 +175,8 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
     n_trusted = 0
     rejected_files: list[dict[str, str]] = []
     edge_rows: set[tuple[str, str, str, str]] = set()
+    raw_combines_candidates: list[tuple[str, str, str, str, dict[str, Any]]] = []
+    iface_by_id: dict[str, dict[str, Any]] = {}
 
     for mp in md_files:
         raw_bytes = mp.read_bytes()
@@ -220,6 +236,7 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
         op_card = meta["operator_card"]
         ps = meta["problem_structure"]
         oi = meta["operator_interface"]
+        iface_by_id[nid] = oi
         fa_list = meta["failed_attempts"]
         rel_path = str(mp.relative_to(repo_root)).replace("\\", "/")
         osi = str(meta["one_sentence_insight"]).strip()
@@ -324,10 +341,10 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
                 edge_rows.add((nid, "DEPENDS_ON", dep.strip(), "{}"))
 
         for cw in (meta.get("combines_with") or []):
-            if isinstance(cw, dict) and cw.get("id"):
-                edge_rows.add((nid, "COMBINES_WITH", str(cw["id"]).strip(), json.dumps({"reason": cw.get("reason", "")})))
-            elif isinstance(cw, str) and cw.strip():
-                edge_rows.add((nid, "COMBINES_WITH", cw.strip(), "{}"))
+            cw_id = str(cw.get("id") if isinstance(cw, dict) else cw).strip()
+            cw_sp = str(cw.get("span", "") if isinstance(cw, dict) else "").strip()
+            if cw_id:
+                raw_combines_candidates.append((nid, primary_stream, cw_id, cw_sp, oi))
 
         for src_p in (meta.get("sources") or []):
             if isinstance(src_p, dict) and src_p.get("id"):
@@ -400,6 +417,31 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
             conn.execute(
                 "INSERT OR REPLACE INTO tests VALUES (?, ?, ?, ?, ?)",
                 (t["id"], t["hypothesis_id"], int(t["exit_code"]), t["stdout"], t["executed_at"]),
+            )
+
+    # Filter `COMBINES_WITH`: require explicit `[s:NNN]` span OR >=2 shared non-stopword technical interface terms
+    for src_id, src_st, dst_id, cw_sp, src_oi in raw_combines_candidates:
+        if dst_id not in iface_by_id or dst_id == src_id:
+            continue
+        dst_oi = iface_by_id[dst_id]
+        shared_ab = _iface_tech_tokens(src_oi.get("produces", [])) & _iface_tech_tokens(dst_oi.get("requires", []))
+        shared_ba = _iface_tech_tokens(dst_oi.get("produces", [])) & _iface_tech_tokens(src_oi.get("requires", []))
+        shared = sorted(shared_ab | shared_ba)
+        if cw_sp or len(shared) >= 2:
+            edge_rows.add((src_id, "COMBINES_WITH", dst_id, json.dumps({"shared_interface_terms": shared[:6], "span": cw_sp})))
+        else:
+            lo_c, hi_c = (src_id, dst_id) if src_id < dst_id else (dst_id, src_id)
+            hid_c = f"COMP-{lo_c}__{hi_c}"
+            conn.execute(
+                "INSERT OR IGNORE INTO hypotheses VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    hid_c, f"Candidate composition: {lo_c} + {hi_c}",
+                    json.dumps([lo_c, hi_c]), json.dumps([src_st]),
+                    "operator_composition", json.dumps({"shared_terms": shared}), 0.15,
+                    "Proposed by /dev/shm recall; needs >=2 non-stopword interface match or [s:NNN] citation.",
+                    "Verify operator interface precondition/guarantee compatibility.", "{}", "{}",
+                    "downgraded_weak_combines_with", "candidate_composition",
+                ),
             )
 
     for s, r, d, mj in sorted(edge_rows):

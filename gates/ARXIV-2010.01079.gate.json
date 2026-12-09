@@ -18,5 +18,8 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-08T22:51:36.720032+00:00"
+  "verified_at": "2026-12-08T22:51:36.720032+00:00",
+  "selection_tier": "exploratory_valid",
+  "field_normalized_percentile": 0.0,
+  "fwci": 0.0
 }

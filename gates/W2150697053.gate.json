@@ -18,5 +18,8 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-08T22:41:54.348992+00:00"
+  "verified_at": "2026-12-08T22:41:54.348992+00:00",
+  "selection_tier": "horizon1_field_top2pct",
+  "field_normalized_percentile": 1.0,
+  "fwci": 80.68
 }
