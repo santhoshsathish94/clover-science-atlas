@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3354013",
+  "md_path": "streams/chemistry/solved/2012-catalytic-asymmetric-acylation-of-tertiary-amines-mediated-by-a-dual-pmc-3354013.md",
+  "md_sha256": "e728a280a1f7f468108498e18d0c41e542608e9fde6d16b07b6d5877650b92b6",
+  "source_sha256": "2aa7aac373559cfd555e2fc6192de1241c3ab3356f11b35f72a8ca4bf743482d",
+  "canonical_title": "Catalytic Asymmetric \u03b1-Acylation of Tertiary Amines Mediated by a Dual Catalysis Mode: N-Heterocyclic Carbene and Photoredox Catalysis",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:15:36.185915+00:00"
+}
