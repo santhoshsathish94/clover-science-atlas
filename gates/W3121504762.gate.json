@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3121504762",
+  "md_path": "streams/economics/solved/2003-why-are-foreign-firms-listed-in-the-u-s-worth-more-w3121504762.md",
+  "md_sha256": "f7a00743f76b64a8d0f078309920844e103c03be2cb6ef495fbc7f9a31bee7be",
+  "source_sha256": "57c2cc0b9e0fa40c25315b1ae8b9ee2dc2f0c33104b44211bf729da8504ec3a0",
+  "canonical_title": "Why are foreign firms listed in the U.S. worth more?",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:25:29.543451+00:00"
+}
