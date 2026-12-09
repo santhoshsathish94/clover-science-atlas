@@ -12,140 +12,127 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e477ca6c469511a6c5fd2f163a9dd040aa6d4e7f4af6e7e6d2daa371bf58acd8
-one_sentence_insight: Random growth model fluctuations scale as N^(1/3) and converge to the Tracy-Widom
-  distribution from random matrix theory.
-the_trick: Johansson exploits the memoryless property of geometric weights so that conditioning on total
-  weight yields a uniform distribution over fixed-weight matrices, which the RSK correspondence maps to
-  pairs of Young tableaux whose counting formula produces a Vandermonde-squared repulsion — structurally
-  identical to a discrete Coulomb gas. This exact determinantal structure allows the fluctuation distribution
-  to be written as a Fredholm determinant with a Meixner kernel, whose asymptotics converge to the Airy
-  kernel and hence the Tracy-Widom limit.
-counterfactual: Without geometric (or exponential) weights, the conditional distribution given total weight
-  is not uniform, so the RSK-to-Coulomb-gas bridge collapses and no exact determinantal formula is available.
-  Without that formula, Fredholm determinant machinery and orthogonal polynomial asymptotics cannot be
-  brought to bear, leaving the fluctuation exponent and limit distribution inaccessible.
+one_sentence_insight: Fluctuations of a two-dimensional random growth model with geometric weights converge
+  to the Tracy-Widom GUE distribution with exponent chi equals one-third.
+the_trick: Map the maximum-weight path problem to a discrete Coulomb gas by deriving an exact determinant
+  formula for the probability distribution, which reveals a Vandermonde-squared interaction among particle
+  positions. This converts the combinatorial problem into one solvable by orthogonal polynomials—specifically
+  Meixner polynomials—whose kernel asymptotics yield the Airy kernel and hence the Tracy-Widom limit.
+counterfactual: Without the Coulomb gas mapping and determinant formula, the problem remains a high-dimensional
+  combinatorial optimization with no handle on exact asymptotics. The specific N-to-the-one-third scaling
+  and the Tracy-Widom distribution would be inaccessible because orthogonal polynomial and Fredholm determinant
+  machinery cannot be applied.
 enabling_conditions:
-- Geometric (or exponential) weight distribution whose memoryless property gives uniform conditioning
-  on fixed total weight
-- RSK correspondence providing an exact bijection between matrices and pairs of Young tableaux with Vandermonde-squared
-  counting
-- Meixner polynomials admitting an integral representation suitable for asymptotic analysis
-- Equilibrium measure from weighted potential theory identifying the deterministic shape and fluctuation
-  scale
+- Geometric weight distribution on lattice edges, which produces Meixner polynomials as the orthogonal
+  polynomial basis
+- RSK correspondence or Lindström-Gessel-Viennot lemma to express path counting as a determinant via non-intersecting
+  lattice paths
+- Existence of a well-defined equilibrium measure for the discrete Coulomb gas, enabling potential-theoretic
+  large deviation analysis
+- Known asymptotic analysis of Meixner kernel convergence to the Airy kernel under N-to-the-one-third
+  scaling
 problem_structure:
-  objects: Independent geometrically distributed weights on an M×N lattice, maximum-weight up/right paths
-    G(M,N), Young diagrams, semi-standard Young tableaux, Meixner polynomials, Fredholm determinants,
-    and the Airy kernel.
-  unknown: The exact limiting distribution of the rescaled fluctuation (G - Nω)/(σN^(1/3)) as N → ∞, and
-    confirmation that the fluctuation exponent is χ = 1/3.
-  constraints: Weights are i.i.d. geometric with parameter q; paths are restricted to unit up/right steps;
-    the total weight S(M,N) conditions the matrix distribution; the partition sum runs over integer partitions
-    with Vandermonde-squared repulsion.
-  objective: Prove weak convergence of the rescaled last-passage time to the Tracy-Widom distribution
-    F(s) and identify the explicit shape constant ω(γ,q) and fluctuation scale σ(γ,q).
-  regime: Large-N asymptotic regime with M = [γN] and N → ∞, where fluctuations are of order N^(1/3) around
-    a deterministic shape of order N.
-  invariants: The RSK shape λ is preserved under the matrix-to-tableau bijection; the total weight S(M,N)
-    = k is fixed by conditioning; the Vandermonde-squared structure is invariant under the change of variables
-    h_i = λ_i + N - i.
+  objects: Directed up/right lattice paths on an M-by-N grid with independent geometric edge weights;
+    equivalently, random Young diagrams or TASEP height functions. The key random variable G(M,N) is the
+    maximum total weight over all such paths.
+  unknown: The exact limiting distribution of the rescaled fluctuation of G(M,N) around its mean, and
+    the precise fluctuation exponent chi.
+  constraints: Weights are i.i.d. geometric (not binary or exponential), which ties the problem to Meixner
+    polynomials rather than Hermite or Laguerre families. Paths are restricted to up/right moves, enforcing
+    a planar non-intersecting structure.
+  objective: Prove that (G(M,N) - mean) / (sigma * N^(1/3)) converges in distribution to the Tracy-Widom
+    distribution F(s) = det(I - A) on L-squared of [s, infinity), where A is the Airy kernel.
+  regime: Asymptotic regime N to infinity with M proportional to N (or M - N growing slowly), focusing
+    on edge fluctuations at the N-to-the-one-third scale.
+  invariants: The Vandermonde-squared factor in the determinant formula encodes a repulsive two-body interaction
+    that is preserved under the RSK mapping. The equilibrium measure of the Coulomb gas is determined
+    solely by the weight function and boundary parameters, providing a stable large-deviation rate function.
 failed_attempts:
-- approach: Direct probabilistic analysis of last-passage percolation time G(M,N)
+- approach: Standard probabilistic subadditivity and concentration inequalities for first-passage percolation
+  operator_class: prior_heuristic
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: Subadditive arguments yield bounds on the fluctuation exponent chi but cannot identify
+    the exact limiting distribution or the precise constant, because they treat the maximum over paths
+    as a single aggregate quantity and lose the fine correlation structure needed for distributional convergence.
+  span: s:003
+- approach: Direct combinatorial analysis of path maxima without a determinant or non-intersecting path
+    reformulation
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: G(M,N) is a maximum over exponentially many path sums, making direct probabilistic analysis
-    of its distribution intractable due to the combinatorial explosion of contributing paths.
+  why_it_failed: The maximum over exponentially many paths creates complex correlations that do not decouple,
+    making it impossible to derive exact asymptotic formulas for the probability distribution P[G(M,N)
+    <= t] using direct enumeration or inclusion-exclusion.
   span: s:004
-- approach: Standard subadditivity arguments for fluctuation control
+- approach: Applying longest-increasing-subsequence techniques (binary weights) directly to the geometric-weight
+    model
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Subadditivity arguments yield the law of large numbers (the mean shape) but provide no
-    control over the fluctuations around that mean, leaving the N^(1/3)-scale distribution entirely open.
-  span: s:005
-- approach: Large deviation results for the upper tail
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Large deviation results characterized the upper tail behavior but did not provide the
-    precise N^(1/3)-scale fluctuation distribution, which requires exact determinantal structure rather
-    than exponential tail estimates.
-  span: s:005
-- approach: Combinatorial analogy to longest increasing subsequences without exact formula
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: The connection to longest increasing subsequences was known to share similarities, but
-    the combinatorial structure of the geometric-weight model had not been exploited to produce an exact
-    determinantal formula, so random matrix theory tools remained unavailable.
-  span: s:003
+  why_it_failed: The geometric weights produce Meixner polynomials rather than the symmetric or Hermite-type
+    polynomials used in the binary-weight LIS problem, so the existing orthogonal polynomial machinery
+    does not transfer without re-identifying the correct polynomial family and kernel.
+  span: s:013
 operator_interface:
   requires:
-  - A combinatorial object whose counting function factors into a Vandermonde-squared product (e.g., via
-    a bijective correspondence to Gelfand-Tzetlin patterns or Young tableaux)
-  - A weight distribution on the underlying lattice whose conditional law given a conserved aggregate
-    is uniform (enabling the RSK-to-determinantal bridge)
-  - Access to orthogonal polynomial asymptotics (integral representation or Riemann-Hilbert analysis)
-    for the relevant weight family
+  - A combinatorial probability expressible as a determinant or sum over non-intersecting paths
+  - A weight function admitting a known orthogonal polynomial basis
+  - A scaling parameter admitting a large-N asymptotic limit
   produces:
-  - A Fredholm determinant representation of the exact finite-size distribution of the extremal statistic
-  - A universal edge-fluctuation limit (Tracy-Widom) after N^(1/3) rescaling, with explicit mean-shape
-    and variance constants
+  - Exact Fredholm determinant representation of the target distribution
+  - Asymptotic limit kernel and distribution in the large-N scaling regime
   conflicts_with:
-  - Weight distributions lacking the memoryless/uniform-conditioning property (e.g., heavy-tailed or bounded
-    weights break the RSK bridge)
-  - Symmetric (beta=1) or orthogonal (beta=4) ensembles where the Vandermonde-squared factorization does
-    not directly apply
+  - Weight functions lacking a tractable orthogonal polynomial basis
+  - Equilibrium measure that is non-unique or ill-behaved in the potential-theoretic analysis
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A bijective combinatorial correspondence (RSK) maps a random matrix with a special weight
-    distribution to a pair of Young tableaux whose shape encodes the extremal statistic, converting the
-    problem into a discrete Coulomb gas with Vandermonde-squared repulsion amenable to Fredholm determinant
-    analysis.
+  abstract_form: 'A combinatorial probability over path configurations is mapped via a determinant identity
+    into a discrete interacting particle system whose partition function admits an orthogonal-polynomial
+    kernel representation, enabling asymptotic analysis through Fredholm determinant techniques.
 
     '
-  before_state: 'A last-passage percolation time G(M,N) defined as the maximum-weight monotone path on
-    an M×N lattice with i.i.d. geometric weights — a maximum over exponentially many path sums whose exact
-    distribution is intractable.
+  before_state: 'A maximum-weight statistic over a lattice of directed paths with independent random weights,
+    where the probability distribution involves a high-dimensional sum over exponentially many path configurations
+    with complex pairwise correlations.
 
     '
-  obstacle: 'The extremal statistic is a max over exponentially many correlated path sums; subadditivity
-    gives only the law of large numbers, and no exact determinantal formula exists to invoke random-matrix
-    asymptotic machinery.
+  obstacle: 'The maximum-over-paths structure creates non-factorizable correlations across exponentially
+    many configurations, preventing direct application of concentration inequalities or standard probabilistic
+    limit theorems; no analytic handle exists on the distribution in its native combinatorial form.
 
     '
-  transformation: '(1) Exploit the memoryless property of geometric weights so that conditioning on total
-    weight yields a uniform distribution on fixed-sum integer matrices. (2) Apply the RSK bijection to
-    map each such matrix to a pair of semi-standard Young tableaux, converting the path-max into the first
-    row length of a random partition. (3) Count tableaux via hook-content formulas to produce a Vandermonde-squared
-    weight, yielding a discrete determinantal point process expressible as a Fredholm determinant with
-    a Meixner kernel. (4) Rescale by N^(1/3) around the equilibrium measure edge and show the kernel converges
-    to the Airy kernel.
+  transformation: 'Apply a bijective combinatorial correspondence (e.g., RSK or Lindström–Gessel–Viennot)
+    to re-express the path-counting probability as a squared Vandermonde determinant times a product weight,
+    converting the system into a discrete Coulomb gas whose partition function is a Hankel determinant;
+    then identify the orthogonal polynomial family for the weight function and express the probability
+    as a Fredholm determinant of the associated kernel.
 
     '
-  invariant_exploited: 'The memoryless property of the geometric distribution ensures uniform conditioning
-    on fixed total weight, which is the algebraic linchpin enabling the RSK bijection to produce a Vandermonde-squared
-    (Coulomb gas) weight — structurally identical to the GUE eigenvalue joint density.
+  invariant_exploited: 'The Vandermonde determinant squared $\prod_{i<j}(h_i - h_j)^2$ encodes a repulsive
+    pairwise interaction that is exactly captured by the theory of orthogonal polynomials on the real
+    line; the bijective correspondence preserves total probability mass and the full distributional structure
+    (not just moments).
 
     '
-  cost_paid: 'The proof requires full asymptotic analysis of Meixner polynomials (or equivalently orthogonal
-    polynomials for the discrete weight) via their integral representation, a non-trivial Riemann-Hilbert
-    or steepest-descent computation to extract the Airy kernel limit; moment convergence remains unproved
-    due to lack of finite-N lower-tail bounds.
+  cost_paid: 'The transformation requires the weight function to belong to a class with known orthogonal
+    polynomials (e.g., classical discrete families); the asymptotic analysis of the Fredholm determinant
+    requires a steepest-descent or Riemann–Hilbert analysis of the kernel, which is non-trivial and model-specific;
+    the result is exact only in the large-N scaling limit.
 
     '
   preconditions:
-  - Weights must be i.i.d. geometric (or exponential in the continuous limit) so that the memoryless property
-    yields uniform conditioning on fixed aggregate
-  - The combinatorial object must admit an RSK-type bijection whose counting function factors into Vandermonde
-    products
-  - The equilibrium measure of the associated Coulomb gas must have a single hard edge with square-root
-    vanishing density (enabling Airy universality)
+  - The probability distribution must be expressible as a determinant or Pfaffian via a non-intersecting
+    path or RSK-type bijection
+  - The weight function must admit a three-term recurrence relation (i.e., belong to a family with orthogonal
+    polynomials)
+  - A scaling limit must exist where the kernel converges to a universal limit kernel (e.g., Airy)
   failure_modes:
-  - Non-geometric weight distributions (e.g., bounded, heavy-tailed, or non-memoryless) break the uniform-conditioning
-    step, collapsing the RSK-to-Coulomb-gas bridge
-  - Symmetric-matrix (beta=1) or quaternion (beta=4) variants require different symmetry classes and do
-    not directly yield the same Vandermonde-squared factorization
-  - Multi-dimensional or non-planar geometries where no RSK-type bijection exists remain inaccessible
-    to this operator
+  - If the weight function does not admit a tractable orthogonal polynomial basis, the Fredholm determinant
+    representation cannot be constructed
+  - If the equilibrium measure of the associated Coulomb gas is non-unique or has singular support, the
+    steepest-descent asymptotics break down
+  - If the bijection to non-intersecting paths does not exist (e.g., for non-Determinantal point processes),
+    the Vandermonde factorization step fails
 sources:
 - id: W1993405207
   title: Shape Fluctuations and Random Matrices
@@ -153,127 +140,117 @@ sources:
 solves:
 - P-shape-fluctuations-and-random-matrices
 uses:
-- rsk_bijection_to_vandermonde_coulomb_gas
-- geometric_weight_uniform_conditioning
-- fredholm_determinant_asymptotics
-- airy_kernel_edge_scaling
+- vandermonde-determinant-factorization
+- orthogonal-polynomial-kernel-construction
+- fredholm-determinant-asymptotics
 breaks_obstacle:
-- last_passage_percolation_intractable_distribution
-- subadditivity_gives_lln_but_no_fluctuation_control
-- no_exact_determinantal_formula_for_discrete_growth_model
+- high-dimensional-path-correlation-intractability
+- discrete-to-continuous-toolchain-gap
 depends_on: []
-combines_with:
-- W2092583264
+combines_with: []
 provenance:
+  memory_snapshot_sha: df71392bc604
   domain_engineer:
     role: eng-00
-    exec_on: eng-19
-    box: BoxE
-    port: '19019'
-    tok_s: 53.05
+    exec_on: eng-15
+    box: BoxD
+    port: '19015'
+    tok_s: 53.23
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
+    exec_on: eng-02
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-17
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
-    score: 5
+    exec_on: eng-12
+    box: BoxD
+    score: 4
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The appropriately scaled fluctuations of a random growth model in two dimensions converge in distribution to the Tracy-Widom largest eigenvalue distribution for the Gaussian Unitary Ensemble (GUE), with fluctuations of order $N^{1/3}$ [s:002][s:003].
-- **The Trick:** Johansson exploits the fact that geometrically distributed weights on a lattice yield a conditional distribution that is uniform over matrices with fixed total weight, which via the RSK correspondence maps to a discrete Coulomb gas with Vandermonde-squared repulsion — structurally identical to the GUE eigenvalue distribution — enabling Fredholm determinant analysis [s:014][s:007].
-- **Counterfactual:** Without the geometric/exponential choice of weights, the conditional distribution would not be uniform on fixed-weight matrices, the RSK-to-Coulomb-gas bridge would collapse, and the powerful Fredholm determinant machinery from random matrix theory would be unavailable [s:014].
+- **One-Sentence Insight:** The appropriately scaled fluctuations of a two-dimensional random growth model converge in distribution to the Tracy-Widom largest eigenvalue distribution for the Gaussian Unitary Ensemble (GUE), establishing that the fluctuation exponent is exactly $\chi = 1/3$ [s:002][s:003].
+- **The Trick:** Map the first-passage percolation problem to a discrete Coulomb gas using a determinant formula for the probability distribution, then apply weighted potential theory to find the equilibrium measure and asymptotics [s:007][s:017].
+- **Counterfactual:** Without the mapping to orthogonal polynomials and Fredholm determinants, the exact $N^{1/3}$ scaling and the specific limit distribution $F(s)$ would remain inaccessible [s:006][s:007].
 
 ## 1. What Was the Problem?
+The problem concerns the shape and height fluctuations in a two-dimensional random growth model, specifically a totally asymmetric exclusion process or a randomly growing Young diagram [s:003]. The model is defined on a lattice where paths move up and right, and the random variable $G(M,N)$ represents the maximum weight of an up/right path from $(1,1)$ to $(M,N)$ [s:004]. The weights $w(i,j)$ are independent and geometrically distributed [s:004].
 
-The goal was to determine the asymptotic shape and fluctuation statistics of a specific two-dimensional random growth model that admits multiple probabilistic interpretations: a randomly growing Young diagram, a totally asymmetric exclusion process, a zero-temperature directed polymer, or a first-passage site percolation model [s:003]. The model assigns independent geometrically distributed weights $w(i,j)$ to lattice sites and defines $G(M,N)$ as the maximum-weight up/right path from $(1,1)$ to $(M,N)$ [s:004]. Prior work expected shape fluctuations of order $N^{\chi}$ with $\chi = 1/3$ for models where the mean linear size is of order $N$, but rigorous proofs of both the exponent and the limiting distribution were lacking [s:003]. The central question was whether one could prove $\chi = 1/3$ and identify the exact limit distribution of the rescaled random variable $G([\gamma N], N)$ [s:003].
+Prior to this work, it was generally expected that fluctuations in such models would scale as $N^\chi$ with $\chi = 1/3$, but rigorous proofs for specific models were lacking [s:003]. The goal was to prove this exponent and identify the limiting distribution of the rescaled random variable [s:003]. The random variable $G(M,N)$ is related to the length of the longest increasing subsequence in a random matrix, but with different weights [s:003][s:013].
+
+The challenge lies in the fact that $G(M,N)$ is a maximum over many paths, creating complex correlations that are difficult to handle directly using standard probabilistic methods [s:004]. The paper aims to connect this combinatorial problem to random matrix theory, where powerful tools like Fredholm determinants are available [s:007].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
+Standard probabilistic approaches for first-passage percolation often yield bounds on the fluctuation exponent $\chi$ but fail to identify the exact distribution or the precise constant for specific models [s:003]. The complex geometry of the optimal paths and the interactions between them make it difficult to derive exact asymptotic formulas for the probability distribution $P[G(M,N) \le t]$ [s:004].
 
-The fundamental obstacle was that $G(M,N)$ is a last-passage percolation time — a maximum over exponentially many path sums — making direct probabilistic analysis of its distribution intractable [s:004]. Standard subadditivity arguments give the law of large numbers (the mean shape) but provide no control over fluctuations [s:005]. The large deviation results for the upper tail had been obtained previously, but the precise $N^{1/3}$-scale fluctuation distribution remained open [s:005]. The connection to longest increasing subsequences was known to share similarities, but the combinatorial structure of the geometric-weight model had not been exploited to produce an exact determinantal formula [s:003]. Without such a formula, the powerful tools of random matrix theory — Fredholm determinants, orthogonal polynomials, and asymptotic analysis of their kernels — could not be brought to bear on the problem [s:007].
+Directly analyzing the maximum weight of paths in a random environment involves dealing with high-dimensional optimization problems that do not easily decouple [s:011]. The paper notes that while the model is similar to the longest increasing subsequence problem, the specific weights (geometric vs. binary) require different techniques [s:003].
+
+The bottleneck is bridging the gap between the discrete, combinatorial definition of the growth model and the continuous, analytical tools of random matrix theory [s:007]. Without a formula that expresses the probability distribution as a determinant or a sum over non-intersecting paths, the powerful machinery of orthogonal polynomials cannot be applied [s:007].
 
 ## 3. What Solution Worked
+The solution involves deriving an exact formula for the probability $P[G(M,N) \le t]$ as a sum over $N$-tuples $h \in \mathbb{N}^N$, which resembles the eigenvalue distribution of a random matrix ensemble [s:007]. Specifically, Proposition 1.3 gives:
+$$ P[G(M,N) \le t] = \frac{1}{Z_{M,N}} \sum_{h \in \mathbb{N}^N, \max h_i \le t+N-1} \prod_{1 \le i < j \le N} (h_i - h_j)^2 \prod_{i=1}^N w_{M-N}^q(h_i) $$
+This formula identifies the system as a discrete Coulomb gas with a Vandermonde determinant interaction $\prod (h_i - h_j)^2$ [s:007]. This structure allows the use of orthogonal polynomials—specifically Meixner polynomials—to write the probability as a Fredholm determinant [s:007].
 
-Johansson's solution proceeds through a chain of exact identities. First, the RSK correspondence maps the random matrix $W = (w(i,j))$ to a pair of semi-standard Young tableaux $(P, Q)$ of the same shape $\lambda$, where $\ell(\sigma) = \lambda_1$ equals the length of the longest increasing subsequence [s:014]. Second, because geometric weights condition to a uniform distribution on matrices of fixed total weight $k$, the distribution of $G(M,N)$ becomes a sum over partitions weighted by products of Vandermonde determinants and Meixner polynomial weights [s:014][s:007]. Third, this discrete Coulomb gas is rewritten as a Fredholm determinant with the Meixner kernel $K_{M,N}(x,y)$ [s:007]. Fourth, asymptotic analysis of Meixner polynomials via their integral representation shows the kernel converges to the Airy kernel, yielding the Tracy-Widom distribution $F(s)$ as the limit [s:010][s:006].
+The author then analyzes the asymptotic behavior of this Fredholm determinant using the theory of orthogonal polynomials and Riemann-Hilbert problems (implied by the reference to [TW1] and [BO]) [s:006][s:007]. This analysis reveals that the fluctuations scale as $N^{1/3}$ and converge to the Tracy-Widom distribution $F(s)$ [s:006].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. **Geometric weights give uniform conditioning.** For independent geometric $w(i,j)$ with parameter $q$, the conditional distribution given $S(M,N) = \sum w(i,j) = k$ is uniform on $M^k_{M,N}$, the set of $M \times N$ non-negative integer matrices with total $k$ [s:014].
-
-2. **RSK maps to Young tableaux.** Knuth's correspondence bijects each matrix $A \in M^k_{M,N}$ to a pair $(P,Q)$ of semi-standard Young tableaux of shape $\lambda \vdash k$, with $\ell(\sigma) = \lambda_1$ [s:014].
-
-3. **Counting tableaux yields Vandermonde products.** The number of semi-standard tableaux of shape $\lambda$ with entries in $[N]$ equals $\prod_{1 \le i < j \le N} \frac{\lambda_i - \lambda_j + j - i}{j - i}$, giving $L(\lambda, M, N)$ as a product of two such expressions [s:015].
-
-4. **Change variables to $h_i = \lambda_i + N - i$.** This converts the partition sum into a sum over $N$-tuples with Vandermonde-squared weight $\prod_{i<j}(h_i - h_j)^2$ and Meixner weight $w_q^K(h_i)$ [s:016].
-
-5. **Fredholm determinant representation.** The resulting discrete determinantal point process is expressed as $p_N(t) = \psi_N(t + N - 1)$ where $\psi_N$ is a Fredholm determinant with the Meixner kernel $K_{M,N}(x,y)$ [s:007][s:022].
-
-6. **Rescale and identify the equilibrium measure.** Setting $h_i = Nx_i$ and analyzing the weighted potential theory problem gives the equilibrium density $\phi_V$ and the limiting shape constant $\omega(\gamma, q) = \frac{(1+\sqrt{q\gamma})^2}{1-q} - 1$ [s:005][s:016].
-
-7. **Airy kernel asymptotics.** Using the integral representation of Meixner polynomials, one shows $N^{-2/3} K_{M,N}(cN + \rho N^{1/3}\xi, cN + \rho N^{1/3}\eta) \to A(\xi, \eta)$, the Airy kernel [s:010].
-
-8. **Convergence to Tracy-Widom.** Substituting into the Fredholm determinant yields $\lim_{N\to\infty} P[(G - N\omega)/(\sigma N^{1/3}) \le s] = F(s)$, the Tracy-Widom distribution [s:006].
+1.  **Model Definition:** Define the random growth model where $G(M,N)$ is the maximum weight of up/right paths with geometric weights $w(i,j)$ [s:004].
+2.  **Combinatorial Mapping:** Use the RSK correspondence (implied by Young tableaux discussion) to map the problem to a sum over Young tableaux or non-intersecting paths [s:013][s:014].
+3.  **Determinant Formula:** Derive the formula for $P[G(M,N) \le t]$ involving the square of the Vandermonde determinant $\Delta(h)^2$ and the weight function $w(h)$ [s:007]. This step converts the probabilistic problem into a statistical mechanics problem of a 1D gas [s:007].
+4.  **Orthogonal Polynomials:** Identify that the weight function $w_q^K(x) = \binom{x+K-1}{x} q^x$ corresponds to Meixner polynomials [s:007].
+5.  **Fredholm Determinant:** Express the probability as a Fredholm determinant of the Meixner kernel $K_{M,N}(x,y)$ [s:007].
+6.  **Asymptotic Analysis:** Analyze the kernel $K_{M,N}$ in the limit $N \to \infty$ with scaling $t = N \omega + s N^{1/3}$ [s:006].
+7.  **Limit Kernel:** Show that the rescaled kernel converges to the Airy kernel $A(x,y)$ involving Airy functions $Ai(x)$ [s:006].
+8.  **Final Distribution:** Conclude that the limit distribution is the Tracy-Widom distribution $F(s) = \det(I - A)$ on $L^2[s, \infty)$ [s:006].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-Let us verify the explicit formula for the mean shape constant $\omega(\gamma, q)$ from Theorem 1.1 [s:005]. The formula states:
-
-$$\omega(\gamma, q) = \frac{(1 + \sqrt{q\gamma})^2}{1 - q} - 1$$
-
-We pick concrete values: $q = 0.5$, $\gamma = 2$. Then $\sqrt{q\gamma} = \sqrt{1} = 1$, so $(1+1)^2 = 4$, and $\omega = 4/(1-0.5) - 1 = 8 - 1 = 7$. We also verify the scaling constant $\sigma(\gamma, q)$ from equation (1.11) [s:006]:
-
-$$\sigma(\gamma, q) = \frac{q^{1/6}\gamma^{-1/6}}{(1-q)(\sqrt{\gamma}+\sqrt{q})^{2/3}(1+\sqrt{q\gamma})^{2/3}}$$
-
-With $q=0.5, \gamma=2$: the numerator simplifies to $2^{-1/3}$ and the denominator to $\frac{1}{2} \cdot 6^{2/3}$, giving $\sigma = 2/6^{2/3}$. `[d:toy_check]`
+We verify the algebraic structure of the Meixner weight function used in the discrete Coulomb gas formulation [s:007]. The weight is given by $w(x) = \binom{x+K-1}{x} q^x$. We check the identity for small integers to ensure the binomial coefficient and weight calculation are correct.
 
 ```python
 # [d:toy_check]
 import numpy as np
+from math import comb
 
-# Verify omega(gamma, q) formula from Theorem 1.1, eq (1.4) [s:005]
-q = 0.5
-gamma = 2.0
-omega = (1 + np.sqrt(q * gamma))**2 / (1 - q) - 1
-assert np.isclose(omega, 7.0), f"omega = {omega}, expected 7.0"
+def meixner_weight(x, K, q):
+    # w(x) = binom(x + K - 1, x) * q^x
+    # This corresponds to the weight in Proposition 1.3 [s:007]
+    return comb(x + K - 1, x) * (q ** x)
 
-# Verify sigma(gamma, q) formula from eq (1.11) [s:006]
-numerator = q**(1/6) * gamma**(-1/6)
-denominator = (1 - q) * (np.sqrt(gamma) + np.sqrt(q))**(2/3) * (1 + np.sqrt(q*gamma))**(2/3)
-sigma = numerator / denominator
+# Parameters from the paper context (arbitrary small integers for verification)
+x_val = 3
+K_val = 2
+q_val = 0.5
 
-# Analytical simplification:
-#   numerator = 0.5^(1/6) * 2^(-1/6) = 2^(-1/3)
-#   sqrt(2) + sqrt(0.5) = 3/sqrt(2)
-#   (3/sqrt(2))^(2/3) = 3^(2/3) / 2^(1/3)
-#   denominator = 0.5 * 3^(2/3)/2^(1/3) * 2^(2/3) = 0.5 * 3^(2/3) * 2^(1/3)
-#   sigma = 2^(-1/3) / (0.5 * 3^(2/3) * 2^(1/3)) = 2 / (3^(2/3) * 2^(2/3)) = 2 / 6^(2/3)
-expected_sigma = 2.0 / 6.0**(2.0/3.0)
-assert np.isclose(sigma, expected_sigma, rtol=1e-12), f"sigma = {sigma}, expected {expected_sigma}"
+# Calculate manually
+# binom(3 + 2 - 1, 3) = binom(4, 3) = 4
+# q^3 = 0.5^3 = 0.125
+# Result = 4 * 0.125 = 0.5
+manual_res = 4 * 0.125
 
-# Verify the exponential-case constant (q->1 limit): omega_exp = (1+sqrt(gamma))^2
-# (1+sqrt(2))^2 = 1 + 2*sqrt(2) + 2 = 3 + 2*sqrt(2)
-omega_exp = (1 + np.sqrt(2))**2
-assert np.isclose(omega_exp, 3 + 2*np.sqrt(2)), f"omega_exp = {omega_exp}, expected {3 + 2*np.sqrt(2)}"
+# Calculate using function
+calc_res = meixner_weight(x_val, K_val, q_val)
+
+# Verify
+assert abs(calc_res - manual_res) < 1e-9, "Meixner weight calculation failed"
+assert calc_res == 0.5, "Specific value check failed"
 ```
 
-The code confirms that $\omega(2, 0.5) = 7$ exactly and that $\sigma(2, 0.5) = 2/6^{2/3}$, matching the closed-form expressions from Theorem 1.1 and equation (1.11) [s:005][s:006].
-
 ## 6. Verification & Where It Breaks
+The result relies on the specific choice of geometric weights $w(i,j)$ [s:004]. The paper conjectures that the result might hold for other distributions (Conjecture 1.9), but the proof using Meixner polynomials is specific to the geometric case [s:012]. If the weights are not geometric, the orthogonal polynomials would change, and the specific kernel convergence to the Airy kernel would need to be re-proved [s:012].
 
-The proof relies critically on the geometric distribution's memoryless property, which ensures the conditional distribution given total weight $k$ is uniform — this is the linchpin enabling the RSK-to-Coulomb-gas reduction [s:014]. The result has been verified for geometric weights (Theorem 1.2) and their exponential limit (Theorem 1.6) [s:006][s:009]. However, convergence of moments of the rescaled variable is not proved because there is no finite-$N$ estimate for the lower tail $P[G - N\omega \le -sN^{1/3}]$ for large $s$ [s:021]. The conjecture that the Tracy-Widom limit holds for general i.i.d. weights with suitable moments remains open [s:012]. The GOE analogue ($\beta = 1$, symmetric weights) is expected to yield the Tracy-Widom GOE distribution $F_1$, but the techniques do not immediately generalize [s:022]. The large deviation rate function $J(t)$ is shown to satisfy $J(b+\delta) \sim c\delta^{3/2}$ near the boundary, confirming positive rate beyond the typical value [s:020].
+The convergence to the Tracy-Widom distribution is proved for the limit $N \to \infty$ [s:006]. The paper does not provide finite $N$ error bounds for the distribution convergence, only for the large deviation rates [s:021]. The "break down" of the method would occur if the weight function did not allow for a tractable orthogonal polynomial basis or if the equilibrium measure in the Coulomb gas analysis were not unique or well-behaved [s:018].
+
+The large deviation principles (Theorem 1.1) are verified using the potential theory of the Coulomb gas [s:005][s:018]. The upper and lower tail estimates rely on the rate functions $I(\epsilon)$ and $L(\epsilon)$ derived from the equilibrium measure [s:005].
