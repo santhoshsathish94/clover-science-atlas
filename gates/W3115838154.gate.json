@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3115838154",
+  "md_path": "streams/chemistry/solved/2021-synergizing-metal-support-interactions-and-spatial-confinement-boost-w3115838154.md",
+  "md_sha256": "6515eb234d2688d1c3b7fc709d43b4d01e2078dc446cc172ccab4631e855ffa8",
+  "source_sha256": "db4bc6c40818f0f6221908d7a6aff254968947cb2ecd1c189a2fb270cdccf5af",
+  "canonical_title": "Synergizing metal\u2013support interactions and spatial confinement boosts dynamics of atomic nickel for hydrogenations",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:03:50.739923+00:00"
+}
