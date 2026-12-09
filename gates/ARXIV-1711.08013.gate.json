@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1711.08013",
+  "md_path": "streams/mathematics/solved/2020-osqp-an-operator-splitting-solver-for-quadratic-programs-arxiv-1711.08013.md",
+  "md_sha256": "fc3c25bddce22aceca4c9135bd6cb70d517b0f2eb126ef2287bcd0a9fa8dfa60",
+  "source_sha256": "c9cd3888bcfdea3b8f6b2be0247b7fb6b70a324e3b3eaf3c2a3d03dfb504ff63",
+  "canonical_title": "OSQP: an operator splitting solver for quadratic programs",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:35:42.759683+00:00"
+}
