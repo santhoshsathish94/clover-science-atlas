@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8053943",
+  "md_path": "streams/biology-genetics/solved/2021-biological-structure-and-function-emerge-from-scaling-unsupervised-l-pmc-8053943.md",
+  "md_sha256": "1c2e0fd4e99f3c4c83eb380866512e58f8b5f11ad5aaf854124b384ab6db62ee",
+  "source_sha256": "ffa35d138ff31740ed9be4dce1b517648c23cb5de71c7cc5f32f03345d4a151d",
+  "canonical_title": "Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:13:07.554582+00:00"
+}
