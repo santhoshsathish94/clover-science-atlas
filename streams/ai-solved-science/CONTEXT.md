@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:51 UTC] `ARXIV-1805.06146` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:55 UTC] `ARXIV-1805.08296` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 00:00 UTC] `ARXIV-1805.11711` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 00:18 UTC] `ARXIV-1810.08492` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 57, in <module>\nAssertionError: Generalized operator should succeed when zone A is empty'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 00:52 UTC] `ARXIV-1910.09260` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 00:57 UTC] `ARXIV-1911.08362` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 01:15 UTC] `ARXIV-2403.18607` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 01:22 UTC] `ARXIV-2312.14438` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2312.14438",
+  "md_path": "streams/ai-solved-science/solved/2023-pc-conv-unifying-homophily-and-heterophily-with-two-fold-filtering-arxiv-2312.14438.md",
+  "md_sha256": "08e73933c118415d96aa6d8ec0b752ac6446c0c6f6f42e97b6225ae25caf2066",
+  "source_sha256": "e03652d7b020bf53f41c773f7d924e8a8030a16e062e97099a18ee8fa45f9c91",
+  "canonical_title": "PC-Conv: Unifying Homophily and Heterophily with Two-fold Filtering",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:22:24.063690+00:00"
+}
