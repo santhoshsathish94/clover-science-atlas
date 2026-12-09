@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.01022",
+  "md_path": "streams/economics/solved/2020-a-novel-approach-for-multi-agent-cooperative-pursuit-to-capture-grou-arxiv-2006.01022.md",
+  "md_sha256": "0b60c59bd6f3f250ff568fe153df683ff3c716905436b911cab8f3c82aa13ec5",
+  "source_sha256": "5d2efe6df0e671c0010acc43c9671b49a17a15cb8a658bb5bff4a740ece3cd96",
+  "canonical_title": "A novel approach for multi-agent cooperative pursuit to capture grouped evaders",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:34:10.238598+00:00"
+}
