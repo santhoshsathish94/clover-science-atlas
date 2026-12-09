@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4411528087",
+  "md_path": "streams/computer-science/solved/2025-dpm-solver-fast-solver-for-guided-sampling-of-diffusion-probabilisti-w4411528087.md",
+  "md_sha256": "62cd51769a6576aec01d6dfcbeeb7ff3165b3eadb4b4c235c74aa1c702356233",
+  "source_sha256": "275151da8fa159d1d8d41645174d9f366c031ca259dc9e42c9dfc78eaa1ba557",
+  "canonical_title": "DPM-Solver++: Fast Solver for Guided Sampling of Diffusion Probabilistic Models",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:10:26.503101+00:00"
+}
