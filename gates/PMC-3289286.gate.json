@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3289286",
+  "md_path": "streams/chemistry/solved/2010-diamine-ligands-in-copper-catalyzed-reactions-pmc-3289286.md",
+  "md_sha256": "3913ba621a621fcf30823f1270f5ab1fc05553859abff9972026ee6308ac9590",
+  "source_sha256": "9f6aba905310e64bfdfe65ec007d1ce81c1dce1dfc9d97b6f5672d4207327960",
+  "canonical_title": "Diamine ligands in copper-catalyzed reactions",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:03:46.835864+00:00"
+}
