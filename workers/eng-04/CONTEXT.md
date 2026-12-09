@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:10 UTC] `ARXIV-1710.01833` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("This article reviews recent developments in tests of fundamental physics using atoms and molecule
 - [2026-12-09 03:12 UTC] `W2090940374` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:13 UTC] `PMC-10567572` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:16 UTC] `ARXIV-0903.3178` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 03:27 UTC] `ARXIV-0901.3775` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=renormalization_or_coarse_graining)
 - [2026-12-09 03:27 UTC] `ARXIV-1904.06759` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 03:29 UTC] `ARXIV-1011.0544` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "detailed review of a number of popular models of modified gravity" (s:007). It surveys existing theories (F(R), H
+- [2026-12-09 03:30 UTC] `W2036968656` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("This review discusses instabilities of the Fermi-liquid state…", s:001; "In this review we want to give a
