@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6925219",
+  "md_path": "streams/neuroscience/solved/2019-dual-microglia-effects-on-blood-brain-barrier-permeability-induced-b-pmc-6925219.md",
+  "md_sha256": "c10b3155b42a7805cf032386f52f6f69b17cfca940740024a4a35813abbb31a7",
+  "source_sha256": "6793913bd8f38b77a9521572b4d9916fe47b84484bb9bb441952a8a6656ab2fe",
+  "canonical_title": "Dual microglia effects on blood brain barrier permeability induced by systemic inflammation",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:50:05.420998+00:00"
+}
