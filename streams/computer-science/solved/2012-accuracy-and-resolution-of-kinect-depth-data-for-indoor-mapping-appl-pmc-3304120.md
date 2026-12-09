@@ -12,141 +12,140 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 21f1bd9982759c2d05ac0b2bf789796f3da29c0d7270a27495805c2fbd72cd3b
-one_sentence_insight: The Kinect's depth error grows quadratically with distance, and a simple linear
-  fit in inverse-depth space calibrates the sensor without recovering unidentifiable physical parameters.
-the_trick: The authors collapse the physically inseparable baseline and reference distance into two composite
-  coefficients of a single linear equation relating inverse depth to normalized disparity, sidestepping
-  the need to recover each parameter individually. These two coefficients are then estimated by a straightforward
-  least-squares line fit to eight known-distance measurements, yielding a closed-form quadratic error-growth
-  law.
-counterfactual: Without the linear inverse-depth reparameterization, the physical baseline and reference
-  distance remain entangled inside the normalization constants, making them impossible to recover separately
-  from the quantized disparity output. The uncalibrated point cloud then shows clearly larger discrepancies
-  against a reference laser scanner, confirming that raw disparity values cannot be trusted without the
-  denormalization step.
+one_sentence_insight: The Kinect's depth error grows as the square of distance because inverse depth is
+  linear in normalized disparity, a relation derivable in closed form from structured-light triangulation
+  geometry.
+the_trick: Instead of calibrating the full 1,280 × 1,024 infrared sensor, the authors calibrate directly
+  on the reduced 640 × 480 disparity images that the sensor actually streams, sidestepping the USB bandwidth
+  bottleneck and internal resizing pipeline. They then exploit the similar-triangles geometry to show
+  that inverse depth (1/Z) is a linear function of normalized disparity, which yields a closed-form quadratic
+  error law σ_Z = (m/fb)·Z²·σ_d′ without any empirical curve-fitting.
+counterfactual: Without calibrating on the reduced images, the systematic errors from the internal downsampling
+  and a 4-pixel x-shift between disparity and infrared frames would remain uncorrected, inflating point-cloud
+  discrepancies against the laser scanner reference. Prior time-of-flight calibration methods would also
+  fail because they assume a linear depth-disparity relation, whereas the Kinect's structured-light triangulation
+  produces an inverse (nonlinear) relation.
 enabling_conditions:
-- The disparity-to-depth relation is exactly linear in inverse-depth space after denormalization, allowing
-  a two-parameter fit to capture all physics.
-- The Kinect's internal processor outputs normalized 11-bit disparity values, which are affine functions
-  of true disparity, preserving linearity through the pipeline.
-- A standard photogrammetric calibration on the reduced 640×480 infrared images yields focal length and
-  principal point independently of the depth model.
-- A 4-pixel horizontal shift between disparity and infrared images is identified and corrected before
-  calibration.
+- The structured-light triangulation geometry guarantees that inverse depth is exactly linear in normalized
+  disparity, enabling closed-form error propagation.
+- The sensor's internal processor downsamples to a fixed 640 × 480 grid, making it possible to calibrate
+  on the actual streamed images rather than the raw 1,280 × 1,024 sensor.
+- A high-accuracy reference laser scanner (FARO LS 880, 0.7 mm at 10 m) is available to validate the calibration
+  empirically.
+- The disparity values are quantized to 11-bit integers (0–2,047), giving a known discrete resolution
+  that bounds the minimum measurable depth step.
 problem_structure:
-  objects: Raw normalized disparity values (11-bit integers) per pixel, camera intrinsic parameters (focal
-    length, principal point, lens distortion coefficients), known reference distances, and 3D point coordinates
-    derived from disparity.
-  unknown: The mapping from normalized disparity to metric depth (two composite coefficients), the camera
-    intrinsics on the reduced image grid, and the resulting depth uncertainty as a function of distance.
-  constraints: Physical baseline and reference distance are entangled inside normalization constants and
-    cannot be individually identified; disparity is quantized to 11 bits; USB bandwidth limits resolution
-    to 640×480; a fixed pixel shift exists between disparity and infrared image planes.
-  objective: Derive a closed-form depth model with calibrated parameters, prove the quadratic error-growth
-    law analytically, and validate accuracy against a reference laser scanner.
-  regime: Indoor structured-light triangulation at distances from 0.5 m to 5 m, with quantized disparity
-    and reduced-resolution imagery typical of consumer depth cameras.
-  invariants: The linear relation between inverse depth and normalized disparity holds across all calibrated
-    distances; the quadratic scaling of depth error with distance is an analytical consequence of the
-    model, not an empirical fit.
+  objects: Raw disparity images (640 × 480, 11-bit quantized), normalized disparity values d′, infrared
+    camera intrinsic parameters (focal length f, baseline b, denormalization parameters m and n), and
+    3D object coordinates (X, Y, Z) derived via triangulation.
+  unknown: The mapping from raw disparity to metric 3D coordinates, specifically the linear coefficients
+    (slope and intercept) relating inverse depth to normalized disparity, and the resulting per-pixel
+    depth uncertainty as a function of distance.
+  constraints: Inverse depth must be linear in normalized disparity (a geometric consequence of similar
+    triangles in structured-light triangulation). Disparity is quantized to 1,024 usable levels. The infrared
+    sensor is downsampled by a factor of 2 in each axis, and a 4-pixel x-shift exists between disparity
+    and infrared image grids.
+  objective: Derive a closed-form expression for depth accuracy (standard deviation σ_Z) as a function
+    of distance Z, calibrate the model empirically, and verify against an independent high-accuracy laser
+    scanner reference.
+  regime: Indoor range of 0.5 m to 5 m, where the sensor operates in its structured-light triangulation
+    mode with sufficient speckle contrast and ambient light levels.
+  invariants: The linear relation between inverse depth and normalized disparity is invariant across all
+    distances within the sensor's operating range. The focal length, baseline, and denormalization parameters
+    are fixed hardware constants once calibrated.
 failed_attempts:
-- approach: Time-of-flight calibration models applied to the Kinect's structured-light sensor
+- approach: Applying time-of-flight range camera calibration methods (designed for SwissRanger and PMD
+    sensors) to the Kinect.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Existing calibration methods for range cameras assumed time-of-flight physics, which
-    is fundamentally different from the Kinect's speckle-pattern triangulation principle, making those
-    models inapplicable to this sensor type.
+  why_it_failed: Time-of-flight sensors measure depth by timing light pulses, which produces a linear
+    depth-to-signal relationship, whereas the Kinect uses structured-light triangulation whose depth-to-disparity
+    relation is inverse (nonlinear). The fundamental physics differ, so calibration models built for time-of-flight
+    sensors do not transfer to the Kinect's measurement principle.
   span: s:004
-- approach: Standard camera calibration on the raw 1280×1024 infrared sensor grid
+- approach: Standard camera calibration on the full 1,280 × 1,024 infrared sensor resolution.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Kinect's internal processor downsamples disparity images to 640×480 due to USB bandwidth
-    limits, so standard camera calibration on the raw sensor does not directly apply to the disparity
-    images actually used for depth computation.
+  why_it_failed: The Kinect's internal processor downsamples the infrared sensor to 640 × 480 before streaming
+    over USB, so the disparity images the user receives are already at reduced resolution with a 4-pixel
+    x-shift relative to the raw sensor grid. Calibrating on the full-resolution sensor does not account
+    for this internal pipeline, making the calibration parameters non-identifiable with respect to the
+    actual streamed data.
   span: s:012
-- approach: Attempting to recover physical baseline and reference distance separately from normalized
-    disparity
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: The raw disparity values are normalized and quantized to 11-bit integers, meaning the
-    physical baseline and reference distance cannot be recovered separately from the normalization parameters,
-    creating an entanglement that blocked direct calibration.
-  span: s:014
 operator_interface:
   requires:
-  - A raw measurement signal whose relation to the target quantity is nonlinear but becomes linear under
-    a known invertible reparameterization (here inverse-depth vs disparity)
-  - A set of known ground-truth calibration points spanning the operating range to fit the linear model
-    by least squares
-  - A quantized or normalized raw signal whose physical parameters are entangled and cannot be individually
-    recovered
+  - A measurable raw signal whose relation to the target quantity is nonlinear (inverse) but becomes linear
+    under a known reparameterization
+  - A set of known-distance calibration targets spanning the operating range
+  - Access to the reduced-resolution output stream (not the full-resolution raw sensor)
+  - A reference measurement system with known accuracy for validation
   produces:
-  - A closed-form linear model mapping raw signal to target quantity with two composite coefficients
-  - An analytical error-propagation law showing how measurement noise scales with the target variable
-    (quadratic in distance)
-  - A depth-resolution bound as a function of distance, enabling application-level accuracy planning
+  - A closed-form parametric model mapping raw signal to target quantity with calibrated parameters
+  - A derived error-propagation law expressing uncertainty as a function of the target variable
+  - Quantified accuracy bounds at each operating distance
   conflicts_with:
-  - Operating conditions where the raw signal is corrupted by ambient interference (e.g., strong external
-    illumination washing out the projected pattern)
-  - Target surfaces that violate the uniform-disparity assumption (specular, transparent, or highly absorptive
-    surfaces)
-  - Regimes where the linear model in the reparameterized space does not hold (non-trivial higher-order
-    distortions)
+  - Operating regimes where the linear inverse relation breaks down (e.g., very large distances where
+    quantization dominates)
+  - Surfaces that violate the underlying measurement physics (specular, transparent, or strongly absorbing)
+  - Scenarios where the raw signal quantization level is insufficient for the required resolution at the
+    target distance
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A nonlinear measurement-to-quantity relation is reparameterized into a linear form via
-    an invertible change of variables (inverse of the target quantity), allowing entangled physical parameters
-    to be collapsed into two composite coefficients estimated by least-squares line fitting on known calibration
-    points.
+  abstract_form: 'A nonlinear measurement relation is reparameterized into a linear form via an invertible
+    change of variable (inverse transform), enabling closed-form parameter estimation by least-squares
+    and analytic error propagation through the Jacobian of the inverse map.
 
     '
-  before_state: 'A raw quantized signal whose relationship to the target physical quantity is nonlinear
-    and whose underlying physical parameters are entangled through normalization, making individual parameter
-    recovery impossible.
+  before_state: 'A raw sensor signal whose relationship to the target physical quantity is nonlinear (specifically,
+    inverse-proportional), with unknown calibration parameters, quantized to a finite number of discrete
+    levels, and delivered at a resolution lower than the physical sensor array.
 
     '
-  obstacle: 'The normalization and quantization of the raw signal entangle multiple physical parameters
-    (baseline, reference distance, focal length, normalization constants) into a single composite output,
-    so no direct algebraic inversion to recover the target quantity exists without first identifying the
-    correct reparameterization that linearizes the relation.
+  obstacle: 'The nonlinear (inverse) relation between raw signal and target quantity prevents direct linear
+    regression; the sensor''s internal downsampling means the physical-sensor calibration does not transfer
+    to the output stream; and the finite quantization of the raw signal introduces a distance-dependent
+    noise floor that grows quadratically.
 
     '
-  transformation: 'Apply the invertible map Q → 1/Q (inverse of the target quantity) to the target variable,
-    yielding a linear relation in the reparameterized space: 1/Q = α·d'' + β, where α and β are composite
-    coefficients absorbing all entangled physical parameters. Fit α and β by ordinary least squares on
-    known calibration pairs, then invert back to recover Q from any raw signal d''.
+  transformation: 'Apply the invertible map x ↦ 1/x to the target quantity, converting the nonlinear raw-signal-to-target
+    relation into a linear equation in the transformed variable. Calibrate the linear model parameters
+    (slope, intercept) by least-squares on known-target observations. Propagate variance through the Jacobian
+    of the inverse map to obtain a closed-form error law as a function of the target variable.
 
     '
-  invariant_exploited: 'The projective-geometric identity that disparity in a triangulation system is
-    a Möbius (rational-linear) function of depth, which becomes exactly linear under inversion of depth—exploiting
-    the algebraic structure of similar-triangle relations to achieve parameter decoupling.
+  invariant_exploited: 'The projective-geometric identity that disparity is inversely proportional to
+    depth (similar-triangles relation), which becomes exactly linear under the reciprocal transform; additionally,
+    the linearity of the inverse-depth relation is preserved under denormalization (affine reparameterization
+    of the raw signal).
 
     '
-  cost_paid: '(1) Requires a set of known ground-truth calibration measurements spanning the operating
-    range; (2) the linear fit assumes the reparameterized relation is exactly linear, so any higher-order
-    systematic distortion not captured by the model remains as unmodeled bias; (3) error propagation through
-    the nonlinear inversion amplifies noise quadratically with distance (σ_Q ∝ Q²), imposing a fundamental
-    resolution floor that grows with range.
+  cost_paid: 'Quadratic growth of measurement uncertainty with distance (σ_Z ∝ Z²), meaning the useful
+    operating range is bounded by the quantization step of the raw signal; the reciprocal transform amplifies
+    noise near the zero-disparity limit; calibration requires known-target observations at multiple distances;
+    the reduced-resolution output stream imposes a hard ceiling on spatial resolution regardless of the
+    physical sensor''s native resolution.
 
     '
   preconditions:
-  - The raw signal must be a monotone function of the target quantity (ensuring the reparameterization
-    is bijective over the operating range)
-  - The nonlinear relation must become linear under a known invertible transformation of the target variable
-  - At least two known calibration points are needed to fit the two composite coefficients; more points
-    improve robustness
-  - The raw signal must be free of gross outliers or corruption at calibration distances
+  - The physical measurement principle must yield a relation that is nonlinear but becomes linear under
+    a known invertible reparameterization (e.g., inverse, logarithmic)
+  - The raw signal must be quantized to a known bit-depth, establishing a minimum resolvable step in the
+    transformed variable
+  - A set of calibration targets at known distances (or values) spanning the intended operating range
+    must be available
+  - The sensor output stream must be accessible at the resolution at which the model will be applied (not
+    necessarily the native sensor resolution)
   failure_modes:
-  - Ambient interference corrupts the raw signal non-uniformly, breaking the monotonicity assumption and
-    creating gaps or outliers in the disparity map
-  - The target surface violates the uniform-disparity assumption (specular reflection, transparency, sub-resolution
-    roughness), causing the linear model to produce biased estimates
-  - At extreme distances the quadratic noise amplification dominates, making the reparameterized measurement
-    useless (resolution degrades beyond application tolerance)
-  - If the true relation has higher-order terms not captured by the linear model in reparameterized space,
-    systematic residuals grow with distance and are not detected by the calibration fit alone
+  - At large distances the quadratic error growth exceeds the application's tolerance, and quantization
+    of the raw signal causes the target surface to fragment into multiple discrete layers
+  - Surfaces that violate the measurement physics (specular reflections, transparent materials, strong
+    ambient interference) produce missing or corrupted raw signal values, breaking the linear model at
+    those pixels
+  - If the linear inverse relation is only approximately valid (e.g., due to lens distortion or non-ideal
+    optics), systematic residuals grow away from the calibration distances, degrading accuracy outside
+    the fitted range
 sources:
 - id: PMC-3304120
   title: Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications
@@ -154,30 +153,31 @@ sources:
 solves:
 - P-accuracy-and-resolution-of-kinect-depth-data-for-indoor-
 uses:
-- least_squares_linear_fit
-- error_propagation_via_differentiation
-- triangulation_geometry
+- linear-inverse-depth-disparity-model
+- reduced-resolution-calibration
+- variance-propagation-error-law
 breaks_obstacle:
-- entangled_calibration_parameters
-- unknown_disparity_to_depth_mapping
+- nonlinear-inverse-measurement-relation
+- raw-sensor-resolution-mismatch
+- unknown-disparity-to-depth-mapping
 depends_on: []
-combines_with:
-- ARXIV-1512.03385
+combines_with: []
 provenance:
+  memory_snapshot_sha: 423e5b847697
   domain_engineer:
     role: eng-01
-    exec_on: eng-04
+    exec_on: eng-07
     box: BoxB
-    port: '19004'
-    tok_s: 57.68
+    port: '19007'
+    tok_s: 60.62
   clarity_editor:
     role: eng-08
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-04
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-16
+    box: BoxE
   intake_triage:
     role: eng-11
     exec_on: eng-17
@@ -195,65 +195,68 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The Kinect's depth measurement error grows quadratically with distance from the sensor, and this quadratic law can be derived in closed form from a simple disparity-to-depth linear model calibrated by least-squares regression on known distances [s:022][s:029].
-- **The Trick:** Instead of trying to recover the physical baseline $b$ and reference distance $Z_o$ separately, the authors collapse them into a single linear relation between inverse depth and normalized disparity $Z_k^{-1} = (m/fb)\,d' + (Z_o^{-1} + n/fb)$, whose two coefficients are estimated by a simple line fit to measured distances [s:014][s:015][s:029].
-- **Counterfactual:** Without this calibration, the uncalibrated Kinect point cloud shows clearly larger discrepancies against a reference laser scanner, confirming that raw disparity values cannot be trusted without the linear denormalization step [s:035].
+
+- **One-Sentence Insight:** The Kinect's depth measurement error grows as the *square* of distance from the sensor, and this quadratic law can be derived in closed form from a linear relation between inverse depth and normalized disparity, then verified experimentally against a high-end laser scanner [s:022][s:038].
+- **The Trick:** Rather than calibrating the full physical infrared sensor (1,280 × 1,024 pixels), the authors calibrate directly on the reduced 640 × 480 disparity images that the sensor actually streams, sidestepping the USB bandwidth bottleneck and the internal resizing pipeline entirely [s:012][s:013].
+- **Counterfactual:** Without this calibration, the uncalibrated point cloud shows clearly larger discrepancies against the laser scanner reference, confirming that systematic errors dominate before correction [s:035].
 
 ## 1. What Was the Problem?
-The Microsoft Kinect, a consumer-grade range camera released in November 2010, promised low-cost indoor 3D mapping at up to 30 frames per second with roughly 300,000 points per frame [s:002][s:003]. However, no published analysis existed of the geometric quality of its depth data—neither systematic errors from miscalibration nor random errors from disparity quantization had been characterized [s:004]. Prior geometric investigations covered time-of-flight sensors like the SwissRanger and PMD, but the Kinect uses structured-light triangulation, making those models inapplicable [s:004]. Without knowing the accuracy and resolution limits, mapping applications could not reliably use the sensor or weight its data in registration pipelines [s:003][s:005].
+
+The Kinect sensor, released in November 2010, promised a low-cost alternative to expensive laser scanners for indoor mapping, surveillance, robotics, and forensics [s:002]. It captures depth and color images simultaneously at up to 30 fps, producing roughly 300,000 points per frame [s:003]. However, because it was a recent consumer product, almost no information existed about the geometric quality of its depth data [s:004]. Prior geometric investigations had focused on time-of-flight sensors like the SwissRanger and PMD, which are fundamentally different from the Kinect's triangulation-based measurement principle [s:004]. Without knowing the systematic and random error characteristics, the sensor could not be reliably used for mapping applications where point accuracy matters [s:003][s:005].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Existing calibration methods for range cameras assumed time-of-flight physics, which is fundamentally different from the Kinect's speckle-pattern triangulation principle [s:004]. The Kinect's internal processor outputs disparity images at 640×480 pixels, downsampled from the actual 1,280×1,024 infrared sensor due to USB bandwidth limits, so standard camera calibration on the raw sensor does not directly apply to the disparity images [s:012]. Furthermore, the raw disparity values are normalized and quantized to 11-bit integers (0–2,047), meaning the physical baseline $b$ and reference distance $Z_o$ cannot be recovered separately from the normalization parameters $m$ and $n$ [s:014][s:015]. This entanglement of calibration parameters was the core obstacle: no one had identified that a simple linear fit in inverse-depth space sidesteps the problem entirely [s:015].
+
+Existing calibration work on range cameras targeted time-of-flight sensors, which measure depth by timing light pulses — a completely different physics from the Kinect's structured-light triangulation [s:004]. The Kinect projects a fixed speckle pattern via a diffraction grating, captures it with an infrared camera, and computes disparity by correlating against a stored reference pattern taken at a known distance [s:007]. This means the depth-to-disparity relationship is nonlinear (inverse), not linear as in time-of-flight sensors [s:009]. Furthermore, the raw disparity values are normalized and quantized to 11-bit integers (0–2,047), with one bit reserved for no-data pixels, leaving only 1,024 disparity levels [s:014][s:024]. The internal processor also downsamples the infrared sensor from 1,280 × 1,024 to 640 × 480 pixels due to USB bandwidth limits, so standard camera calibration on the physical sensor does not directly apply to the disparity images [s:012].
 
 ## 3. What Solution Worked
-The authors derived a complete mathematical model mapping raw disparity $d'$ to 3D coordinates $(X, Y, Z)$ using five calibration parameters: focal length $f$, principal point offsets $(x_o, y_o)$, and the two coefficients of the linear inverse-depth relation [s:010][s:011][s:016]. Camera calibration (focal length, principal point, lens distortion) was performed on the reduced 640×480 infrared images using Photomodeler with the Brown distortion model, after correcting a 4-pixel shift between disparity and infrared images [s:012][s:013][s:026]. The disparity-depth relation was calibrated by measuring eight known distances, plotting their inverses against observed normalized disparities, and fitting a line by least squares, yielding slope $-2.85 \times 10^{-5}$ and intercept $0.03$ [s:029]. A theoretical random error model was then derived by propagating disparity variance through the depth equation, showing $\sigma_Z = (m/fb)\,Z^2\,\sigma_{d'}$—a quadratic growth law [s:022].
+
+The authors derived a complete mathematical model for converting raw disparity measurements into 3D object coordinates, then calibrated it empirically [s:005][s:016]. The core insight is that inverse depth (1/Z) is a linear function of normalized disparity d′, expressed as Z⁻¹ = (m/fb)·d′ + (Z₀⁻¹ + n/fb), where m, n are denormalization parameters, f is focal length, b is baseline, and Z₀ is the reference plane distance [s:014][s:015]. They calibrated the infrared camera on the reduced 640 × 480 images (correcting a 4-pixel x-shift between disparity and infrared images), estimated the linear disparity-depth relation by least-squares regression on eight known distances, and performed a stereo calibration between the IR and RGB cameras for color-depth alignment [s:013][s:026][s:029]. From this model, they derived closed-form expressions for random error propagation: σ_Z = (m/fb)·Z²·σ_d′, showing quadratic growth with distance [s:022].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Identify the measurement principle:** The Kinect projects a speckle pattern via a diffraction grating; disparity between captured and reference patterns encodes depth through triangulation with baseline $b$ and focal length $f$ [s:007][s:009].
-2. **Derive the depth model:** From similar triangles, depth $Z_k$ relates to disparity $d$ via $Z_k = Z_o / (1 + Z_o\,fb/d)$, which after substituting the linear denormalization $d = md' + n$ becomes the linear form $Z_k^{-1} = (m/fb)\,d' + (Z_o^{-1} + n/fb)$ [s:009][s:014][s:015].
-3. **Calibrate camera intrinsics on reduced images:** Standard photogrammetric calibration on the 640×480 infrared images (with laser covered) yields $f$, $(x_o, y_o)$, and lens distortion parameters; a 4-pixel x-shift between disparity and IR images is corrected [s:012][s:013][s:026].
-4. **Calibrate the disparity-depth relation:** Measure eight known distances, plot $1/Z$ vs. $d'$, fit a line by least squares to get the two composite coefficients [s:029].
-5. **Derive the error propagation law:** Propagating variance of $d'$ through $Z(d')$ gives $\sigma_Z \propto Z^2$, and similarly $\sigma_X, \sigma_Y \propto Z^2$ [s:022].
-6. **Derive depth resolution:** The depth difference between two adjacent disparity levels is $\Delta Z = (m/fb)\,Z^2$, also quadratic in distance [s:024].
-7. **Validate experimentally:** Plane-fitting residuals at distances from 0.5 m to 5.0 m confirm quadratic error growth from a few millimeters to about 4 cm at 5 m [s:038].
+
+1. **Model the depth-disparity relation.** From similar triangles, depth Z_k relates to normalized disparity d′ through Z⁻¹ = (m/fb)·d′ + (Z₀⁻¹ + n/fb), a linear equation in inverse depth [s:014][s:015].
+2. **Calibrate on reduced images.** Standard camera calibration (Brown distortion model with K1, K2, P1 parameters) was performed on the 640 × 480 reduced infrared images, correcting a 4-pixel x-shift to align with disparity images [s:013][s:026].
+3. **Estimate disparity-depth parameters.** Depth values were measured at eight known distances with a measuring tape; plotting inverse distance against normalized disparity confirmed linearity, yielding slope −2.85e−5 and intercept 0.03 via least-squares regression [s:029].
+4. **Derive error propagation.** Propagating variance through the depth equation gives σ_Z = (m/fb)·Z²·σ_d′, a quadratic function of distance [s:022].
+5. **Verify against laser scanner.** A FARO LS 880 scanner (nominal accuracy 0.7 mm at 10 m) provided reference data; ICP registration showed mean discrepancies near zero and about 84% of point pairs within 3 cm [s:030][s:035][s:036].
+6. **Confirm quadratic error law.** Plane-fitting tests at distances from 0.5 m to 5.0 m showed depth error growing from a few millimeters to about 4 cm, matching the theoretical quadratic model [s:038][s:041].
 
 ## 5. Concrete Walkthrough / Core Equation
-We verify the core identity from Equation (7): the standard deviation of depth $\sigma_Z$ equals $(m/(fb))\,Z^2\,\sigma_{d'}$. This comes from differentiating $Z = 1/(\alpha\,d' + \beta)$ with respect to $d'$, where $\alpha = m/(fb)$ and $\beta = Z_o^{-1} + n/(fb)$ [s:014][s:022]. The derivative $\partial Z/\partial d' = -\alpha/(\alpha\,d' + \beta)^2 = -\alpha\,Z^2$, so $\sigma_Z = \alpha\,Z^2\,\sigma_{d'}$ [d:toy_check].
+
+Let's verify the core identity from Equation (7): the standard deviation of depth σ_Z = (m / (f·b)) · Z² · σ_d′. This comes from propagating the variance of normalized disparity through the inverse-depth relation Z⁻¹ = (m/fb)·d′ + const [s:022]. We'll use sympy to confirm that differentiating Z with respect to d′ and squaring yields the stated formula. [d:toy_check]
 
 ```python
 # [d:toy_check]
-import numpy as np
+import sympy as sp
 
-# Calibration coefficients from the paper's linear model: Z^{-1} = alpha * d' + beta
-alpha = 2.85e-5   # |slope| from least-squares fit [s:029]
-beta  = 0.03      # intercept [s:029]
-sigma_dp = 0.5    # assumed std dev of normalized disparity (arbitrary but fixed)
+# Define symbols
+Z, d_prime, m, f, b, sigma_d = sp.symbols(
+    'Z d_prime m f b sigma_d', positive=True
+)
 
-# Pick a test depth
-Z_test = 2.0  # meters
+# Inverse depth relation: 1/Z = (m/(f*b)) * d' + const
+# => Z = 1 / ((m/(f*b)) * d' + const)
+const = sp.Symbol('const', positive=True)
+Z_expr = 1 / ((m / (f * b)) * d_prime + const)
 
-# Compute depth from a normalized disparity
-d_prime = (1.0 / Z_test - beta) / alpha
-Z_computed = 1.0 / (alpha * d_prime + beta)
-assert np.isclose(Z_computed, Z_test), "Round-trip depth failed"
+# Derivative dZ/dd'
+dZ_dd = sp.diff(Z_expr, d_prime)
 
-# Analytical derivative: dZ/dd' = -alpha * Z^2
-dZ_dd_prime_analytical = -alpha * Z_test**2
+# Simplify: should equal -(m/(f*b)) * Z^2
+dZ_dd_simplified = sp.simplify(dZ_dd + (m / (f * b)) * Z_expr**2)
+assert dZ_dd_simplified == 0, "Derivative identity failed"
 
-# Numerical derivative for verification (central difference)
-# eps must be large enough relative to machine precision vs d_prime (~1e4)
-eps = 1e-4
-Z_plus  = 1.0 / (alpha * (d_prime + eps) + beta)
-Z_minus = 1.0 / (alpha * (d_prime - eps) + beta)
-dZ_dd_prime_numerical = (Z_plus - Z_minus) / (2 * eps)
+# Variance propagation: sigma_Z = |dZ/dd'| * sigma_d'
+# = (m/(f*b)) * Z^2 * sigma_d'
+sigma_Z = sp.Abs(dZ_dd) * sigma_d
+sigma_Z_simplified = sp.simplify(sigma_Z - (m / (f * b)) * Z_expr**2 * sigma_d)
+assert sigma_Z_simplified == 0, "Variance propagation identity failed"
 
-assert np.isclose(dZ_dd_prime_analytical, dZ_dd_prime_numerical, rtol=1e-4), \
-    "Derivative mismatch"
-
-# Verify sigma_Z = alpha * Z^2 * sigma_dp
-sigma_Z = abs(dZ_dd_prime_analytical) * sigma_dp
-assert np.isclose(sigma_Z, alpha * Z_test**2 * sigma_dp), "Error propagation failed"
+print("Equation (7) verified: sigma_Z = (m/(f*b)) * Z^2 * sigma_d'")
 ```
 
+The symbolic check confirms that ∂Z/∂d′ = −(m/(fb))·Z², so the propagated standard deviation is exactly σ_Z = (m/(fb))·Z²·σ_d′, matching Equation (7) from the paper [s:022][d:toy_check].
+
 ## 6. Verification & Where It Breaks
-The calibration was validated against a FARO LS 880 laser scanner with nominal range accuracy of 0.7 mm at 10 m [s:030]. After ICP registration, about 84% of 1,000 sampled point pairs were less than 3 cm apart, and mean/median discrepancies were close to zero, confirming no systematic shift remained [s:035][s:036]. Plane-fitting experiments at 0.5 m intervals from 0.5 m to 5.0 m confirmed the quadratic error law: residuals grew from a few millimeters at 0.5 m to about 4 cm at 5 m [s:038]. However, the method breaks down in several practical scenarios: strong ambient light washes out the laser speckle pattern, creating gaps [s:020]; smooth or shiny surfaces cause overexposure in the infrared image and prevent disparity measurement [s:021]; and occluded or shadowed regions produce missing data [s:020]. At distances beyond 3 m, the depth resolution degrades to about 2.5 cm at 3 m and 7 cm at 5 m, causing planar surfaces to appear as layered point clouds when viewed from the side [s:039]. The authors recommend acquiring data within 1–3 m for reliable mapping [s:042].
+
+The calibration was validated by comparing the Kinect point cloud against a FARO LS 880 laser scanner (nominal range accuracy 0.7 mm at 10 m, average point spacing 5 mm) [s:030]. After ICP registration, mean and median discrepancies between the two clouds were close to zero, confirming no systematic shifts remained [s:035]. About 84% of 1,000 randomly sampled point pairs were less than 3 cm apart [s:036]. A scale test found a scale factor of 1.01, whose largest effect (5 cm at the furthest point) was within the random error and depth resolution of the data [s:033]. The quadratic error law was confirmed experimentally: plane-fitting residuals grew from a few millimeters at 0.5 m to about 4 cm at 5 m [s:038]. However, the method breaks down at larger distances — at 5 m the depth resolution is about 7 cm, causing planar surfaces to appear as multiple layers of points [s:039][s:041]. The authors recommend acquiring data within 1–3 m for mapping applications, beyond which noise and low resolution degrade quality significantly [s:042]. Smooth, shiny, or overexposed surfaces create gaps in the point cloud, and strong ambient light reduces speckle contrast [s:020][s:021].
