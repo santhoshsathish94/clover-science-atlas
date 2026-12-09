@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3121807858",
+  "md_path": "streams/economics/solved/2012-bank-competition-and-stability-cross-country-heterogeneity-w3121807858.md",
+  "md_sha256": "ede27e786099fb4f0bc50791afcb2d5aaff321c42dbe1eb18d5a1dbeba41c7b3",
+  "source_sha256": "6299f8304e0e67347e3b293ce5c221be47f0d673a0d65866f6c4b53ec18d8966",
+  "canonical_title": "Bank competition and stability: Cross-country heterogeneity",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:22:42.471547+00:00"
+}
