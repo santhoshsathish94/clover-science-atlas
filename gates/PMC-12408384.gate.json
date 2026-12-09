@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12408384",
+  "md_path": "streams/economics/solved/2025-a-prudent-planetary-limit-for-geologic-carbon-storage-pmc-12408384.md",
+  "md_sha256": "6588070e775d64372bf0f15690d55713af7dbf175d526ecc6900c3a3dfea7216",
+  "source_sha256": "f7003092da82792edffbba8271b485c1b607f91540e66a54508e146d7841f5be",
+  "canonical_title": "A prudent planetary limit for geologic carbon storage",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:38:49.315197+00:00"
+}
