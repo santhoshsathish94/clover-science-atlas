@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2131598171",
+  "md_path": "streams/mathematics/solved/1999-filtering-via-simulation-auxiliary-particle-filters-w2131598171.md",
+  "md_sha256": "d5836b75c7ea693d9ab0e245924ca443ae221c0b1224e66d23257110a22a3467",
+  "source_sha256": "17283b3dc2dfebd14736f37179051f470bcf64907865ea4dfc310afc5ea051c5",
+  "canonical_title": "Filtering via Simulation: Auxiliary Particle Filters",
+  "canonical_year": 1999,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:15:37.737277+00:00"
+}
