@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0810.3286",
+  "md_path": "streams/computer-science/solved/2010-a-singular-value-thresholding-algorithm-for-matrix-completion-arxiv-0810.3286.md",
+  "md_sha256": "37b2fd12f2263e139402690ac01f09cb4b85c2c51850e2becd4ce4707118303e",
+  "source_sha256": "ec8f30d1849f61cd000695e445b7e567cfa1ff1d72c30b86b31966345427215f",
+  "canonical_title": "A Singular Value Thresholding Algorithm for Matrix Completion",
+  "canonical_year": 2010,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:15:37.504692+00:00"
+}
