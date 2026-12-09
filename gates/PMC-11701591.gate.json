@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11701591",
+  "md_path": "streams/chemistry/solved/2024-jpost-environment-accelerates-the-reuse-and-reanalysis-of-public-pro-pmc-11701591.md",
+  "md_sha256": "9836fe73edc9ea5a5a0e5ef70fd5cedebc98684383ed337b2156049f1a5308ed",
+  "source_sha256": "417787cc5478a4621b68cb51c6a1d6c66fef9c3190162111584cb4bd0d7362fb",
+  "canonical_title": "jPOST environment accelerates the reuse and reanalysis of public proteome mass spectrometry data",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:23:30.310089+00:00"
+}
