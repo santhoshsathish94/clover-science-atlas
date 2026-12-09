@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9792464",
+  "md_path": "streams/ai-solved-science/solved/2022-a-large-language-model-for-electronic-health-records-pmc-9792464.md",
+  "md_sha256": "3841c2bc2256fbb456da8144327be061bfc66dd081299120586603e5c615ccf9",
+  "source_sha256": "2f18202fe111b2ba6ea2674011a2aac0b7f0e8fb84e712d9aa06fbc3def6ecaf",
+  "canonical_title": "A large language model for electronic health records",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:08:08.228492+00:00"
+}
