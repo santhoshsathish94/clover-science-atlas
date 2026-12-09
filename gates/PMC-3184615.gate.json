@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3184615",
+  "md_path": "streams/chemistry/solved/2011-from-mechanism-to-mouse-a-tale-of-two-bioorthogonal-reactions-pmc-3184615.md",
+  "md_sha256": "94906355246fe2bce3a512dea6fa040443eb1b187b7ff8a44781ba4fc856c6b2",
+  "source_sha256": "cfffd6144725559a928cd128219bede829c4b82a62359038b7fdcabfef93fcb2",
+  "canonical_title": "From Mechanism to Mouse: A Tale of Two Bioorthogonal Reactions",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:27:38.613063+00:00"
+}
