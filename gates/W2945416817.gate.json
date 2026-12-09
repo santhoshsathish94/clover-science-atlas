@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2945416817",
+  "md_path": "streams/chemistry/solved/2019-chloride-capture-using-a-c-h-hydrogen-bonding-cage-w2945416817.md",
+  "md_sha256": "548ca08e8bc13a4518181f1be92403be2b992326c12dea2e85b9ae7808c19a75",
+  "source_sha256": "669cc79079a61c40bad62a510ac83c13b0a0474d3ed2efb6c7758854c14ef902",
+  "canonical_title": "Chloride capture using a C\u2013H hydrogen-bonding cage",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:34:29.859631+00:00"
+}
