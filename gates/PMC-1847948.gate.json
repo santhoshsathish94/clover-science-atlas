@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-1847948",
+  "md_path": "streams/chemistry/solved/2007-large-scale-mapping-of-human-protein-protein-interactions-by-mass-sp-pmc-1847948.md",
+  "md_sha256": "60d805c7e69239816a137a04612f59831ac02232a3ef16667295bce2a6127d79",
+  "source_sha256": "2c719d309a74995f436c9a6b201111164179c5aa14f963b3c569abaf2ecd5ad5",
+  "canonical_title": "Large\u2010scale mapping of human protein\u2013protein interactions by mass spectrometry",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:13:44.939947+00:00"
+}
