@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, experimental verification tier, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:13 UTC] `PMC-3733119` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:13 UTC] `PMC-6323992` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This is a standard database update / resource description paper. It describes the UniProt Knowledgebase as a curated collection of protein s
 - [2026-12-09 02:15 UTC] `PMC-1434783` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a first-in-human dose-escalation safety/tolerability study of a curcuminoid formulation. It reports toxicity grading, serum det
 - [2026-12-09 02:16 UTC] `PMC-4344395` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
@@ -27,3 +26,4 @@ Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, exp
 - [2026-12-09 02:28 UTC] `PMC-2749494` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:29 UTC] `PMC-6943051` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:30 UTC] `PMC-4910866` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive cohort study: it analyses whole-genome sequences of 560 breast cancers to catalogue somatic mutations
+- [2026-12-09 02:31 UTC] `PMC-4532895` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
