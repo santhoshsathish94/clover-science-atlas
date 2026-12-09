@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7112372",
+  "md_path": "streams/medicine/solved/2003-coronavirus-as-a-possible-cause-of-severe-acute-respiratory-syndrome-pmc-7112372.md",
+  "md_sha256": "e27078ce17b9d17d2a3eae2361d1b5080bc6bbbcae8cab62bc199986f3a9fbe0",
+  "source_sha256": "b66346d7e1bdca04a3cdc912ac8ca0babc3e10142a3966ab1910143882301ed1",
+  "canonical_title": "Coronavirus as a possible cause of severe acute respiratory syndrome",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:31:55.447143+00:00"
+}
