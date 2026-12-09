@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2011.05007",
+  "md_path": "streams/ai-solved-science/solved/2020-to-what-degree-can-language-borders-be-blurred-in-bert-based-multili-arxiv-2011.05007.md",
+  "md_sha256": "9d38fdf115efa0744b82f43e27585b66117e6b0b3d5462edd9ea69b16a78def6",
+  "source_sha256": "19e61134737cbdf4248d0a67d32a4e826d1f8e0dff2660a3cad296d0116b19e6",
+  "canonical_title": "To What Degree Can Language Borders Be Blurred In BERT-based Multilingual Spoken Language Understanding?",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:42:06.940311+00:00"
+}

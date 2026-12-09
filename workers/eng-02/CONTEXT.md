@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:24 UTC] `ARXIV-1811.08973` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 23:30 UTC] `ARXIV-1810.04554` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:37 UTC] `ARXIV-1903.03557` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:41 UTC] `ARXIV-1902.02905` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-09 00:31 UTC] `ARXIV-2007.07455` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper explicitly frames itself as a systematic evaluation/benchmarking effort: it takes existing state-of-the-art geoparsers (BiLSTM-CRF
 - [2026-12-09 00:33 UTC] `ARXIV-2006.11161` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 40, in <module>\nAssertionError: Back-projection should reduce MSE: refined=4.25, naive=4.25'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:40 UTC] `ARXIV-2011.08671` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 00:42 UTC] `ARXIV-2011.05007` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
