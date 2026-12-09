@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:08 UTC] `ARXIV-2109.15064` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:11 UTC] `W2058046601` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 26, in <module>\nAssertionError: Mismatch: numeric=4089.9876, analytic=20.2235'] — avoid ungrounded glosses/untagged l
 - [2026-12-08 23:14 UTC] `ARXIV-1906.00731` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
 - [2026-12-08 23:14 UTC] `W2187636587` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:2.67', 'ungrounded_number_in_claim:0.0669', 'ungrounded_number_in_claim:0.0020'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-08 23:49 UTC] `ARXIV-1010.4820` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:53 UTC] `ARXIV-1103.3099` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-09 00:02 UTC] `ARXIV-1502.02609` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 46, in <module>\nValueError: matmul: Input operand 0 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?)'] — avoid un
+- [2026-12-09 00:11 UTC] `ARXIV-2604.17457` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
