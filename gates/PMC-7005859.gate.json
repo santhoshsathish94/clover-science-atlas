@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7005859",
+  "md_path": "streams/chemistry/solved/2020-rapid-and-site-specific-deep-phosphoproteome-profiling-by-data-indep-pmc-7005859.md",
+  "md_sha256": "de2cb129fd3dbb6653a4dad37740504434052cca601fc7f7464e1afa70a8e497",
+  "source_sha256": "e3c609db4160e71ef81b97e653a1eb849f00cab9c2b9046e3af00599f6894eea",
+  "canonical_title": "Rapid and site-specific deep phosphoproteome profiling by data-independent acquisition without the need for spectral libraries",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:31:06.940021+00:00"
+}
