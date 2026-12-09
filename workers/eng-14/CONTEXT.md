@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:11 UTC] `PMC-3770474` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
-- [2026-12-09 02:11 UTC] `PMC-3146551` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:13 UTC] `PMC-7658227` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:15 UTC] `PMC-2859951` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 02:15 UTC] `PMC-4348009` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -27,3 +25,5 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 02:21 UTC] `PMC-8951218` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a clinical practice guideline (ESHRE 2022) that synthesizes existing evidence into 109 recommendations on diagnosis and manage
 - [2026-12-09 02:25 UTC] `PMC-2856322` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large multi-center case-control association study that reports odds ratios and mutation frequencies of GBA mutations in Parki
 - [2026-12-09 02:25 UTC] `PMC-3770474` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 02:26 UTC] `PMC-4143591` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale open-label observational/clinical trial mapping the geographic extent and severity of artemisinin resistance acro
+- [2026-12-09 02:26 UTC] `PMC-3146551` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
