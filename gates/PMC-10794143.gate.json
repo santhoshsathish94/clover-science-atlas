@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10794143",
+  "md_path": "streams/ai-solved-science/solved/2024-solving-olympiad-geometry-without-human-demonstrations-pmc-10794143.md",
+  "md_sha256": "299ccf407c2a01d317a91ae54c77130b95b1c43e54dd386ca16708b04c8e8aa5",
+  "source_sha256": "509813dfce2857623bc826352f4b294d8cd86cc43e1d65bca3a89284ffaf618d",
+  "canonical_title": "Solving olympiad geometry without human demonstrations",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:53:47.961974+00:00"
+}
