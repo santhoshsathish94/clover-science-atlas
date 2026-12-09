@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1810.01943",
+  "md_path": "streams/ai-solved-science/solved/2019-ai-fairness-360-an-extensible-toolkit-for-detecting-and-mitigating-a-arxiv-1810.01943.md",
+  "md_sha256": "fa47975c297a5095925ed11a94d1cd6831865b5adaa0d027833bcdba23bd3663",
+  "source_sha256": "89b8d2775be9eeba7da4366e11923fb662ad46b222e5decf95ff3122c107cc32",
+  "canonical_title": "AI Fairness 360: An extensible toolkit for detecting and mitigating algorithmic bias",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:55:41.702492+00:00"
+}
