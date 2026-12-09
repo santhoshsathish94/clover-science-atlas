@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2256159506",
+  "md_path": "streams/economics/solved/2015-imported-inputs-and-productivity-w2256159506.md",
+  "md_sha256": "29cd000202b9cf156af57acb27a4016832bfebc89d5af7779f67ef522ed8e591",
+  "source_sha256": "b74afaadb16b4bd1d5688911dd6128ceaa4db581800d407d06ba2b004a353d42",
+  "canonical_title": "Imported Inputs and Productivity",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:06:20.271043+00:00"
+}
