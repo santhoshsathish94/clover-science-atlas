@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1710.06644",
+  "md_path": "streams/mathematics/solved/2017-a-computerised-classification-of-some-almost-minimal-triangle-free-r-arxiv-1710.06644.md",
+  "md_sha256": "7db6646f7345c1adf748d2ed2c1c11258d15cc38c72306f3b9fe088bff8c0e30",
+  "source_sha256": "e182d0d13d15b90e23d4ee4a106db87470a8801378366fc1b6b3c562eae83c2e",
+  "canonical_title": "A computerised classification of some almost minimal triangle-free Ramsey graphs",
+  "canonical_year": 2017,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:51:23.937841+00:00"
+}
