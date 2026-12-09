@@ -76,6 +76,8 @@ class TeamState:
         self.db_lock = threading.Lock()
         self.git_lock = threading.Lock()
         self.telemetry_lock = threading.Lock()
+        self.ab_block_counters: dict[str, int] = defaultdict(int)
+        self.ab_blocks: dict[tuple[str, int], list[str]] = {}
         self.stop_event = threading.Event()
         self.started_at = time.time()
         self.counters: dict[str, int] = defaultdict(int)
@@ -557,7 +559,18 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         source_kind = "arxiv_html"
 
     # Concurrent stratified 50/50 randomized A/B experiment (`treatment_shm` vs `control_no_mem`)!
-    ab_arm = "treatment_shm" if (hashlib.sha256(f"ab_v2_triad:{stream}:{source_kind}:{tid}".encode("utf-8")).digest()[0] % 2 == 0) else "control_no_mem"
+    with state.telemetry_lock:
+        b_key = f"{stream}:{source_kind}"
+        seq_i = state.ab_block_counters[b_key]
+        state.ab_block_counters[b_key] = seq_i + 1
+        blk_id = seq_i // 4
+        if (b_key, blk_id) not in state.ab_blocks:
+            import random as _rnd
+            _r = _rnd.Random(int.from_bytes(hashlib.sha256(f"perm4:{b_key}:{blk_id}".encode("utf-8")).digest()[:8], "big"))
+            _blk = ["treatment_shm", "treatment_shm", "control_no_mem", "control_no_mem"]
+            _r.shuffle(_blk)
+            state.ab_blocks[(b_key, blk_id)] = _blk
+        ab_arm = state.ab_blocks[(b_key, blk_id)][seq_i % 4]
     if ab_arm == "treatment_shm":
         mem_pack = MEM.build_shared_engineer_pack(f"{canon['canonical_title']} {spans_txt[:900]}", stream, source_kind, exclude_id=tid)
         state.counters["shm_memory_recalls"] += 1
@@ -972,7 +985,8 @@ def discovery_scout_loop(state: TeamState) -> None:
             state.last_scout_at_trusted = cur_t
             try:
                 DE.run_builtin_hypothesis_tests()
-                conn = sqlite3.connect(str(GRAPH_DIR / "science_graph.sqlite3"))
+                _gdb = MEM.SHM_DB if MEM.SHM_DB.is_file() else (GRAPH_DIR / "science_graph.sqlite3")
+                conn = sqlite3.connect(f"file:{_gdb}?mode=ro", uri=True, timeout=15.0)
                 rows = conn.execute("SELECT id, title, streams_json, one_sentence_insight, operator_json FROM nodes WHERE kind='solved_problem' ORDER BY rowid DESC LIMIT 24").fetchall()
                 hyps = conn.execute("SELECT id, title, slot_match_score, status FROM hypotheses ORDER BY slot_match_score DESC LIMIT 12").fetchall()
                 conn.close()
@@ -1037,10 +1051,10 @@ def run_live_planted_canary_check(state: TeamState, tag: str = "startup") -> Non
 
 
 def check_operator_concentration() -> dict[str, Any]:
-    db = GRAPH_DIR / "science_graph.sqlite3"
+    db = MEM.SHM_DB if MEM.SHM_DB.is_file() else (GRAPH_DIR / "science_graph.sqlite3")
     if not db.is_file():
         return {}
-    conn = sqlite3.connect(str(db))
+    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=15.0)
     rows = conn.execute("SELECT operator_json FROM nodes WHERE kind='solved_problem'").fetchall()
     conn.close()
     total = len(rows)
@@ -1153,10 +1167,13 @@ def main() -> None:
             if cur_tr > 0 and cur_tr % 20 == 0 and state.counters.get("last_canary_at", 0) != cur_tr:
                 state.counters["last_canary_at"] = cur_tr
                 run_live_planted_canary_check(state, tag=f"t{cur_tr}")
-            conc = check_operator_concentration()
-            if conc.get("alerts"):
-                state.counters["operator_concentration_alerts"] = len(conc["alerts"])
-            state.write_status_snapshot()
+            try:
+                conc = check_operator_concentration()
+                if conc.get("alerts"):
+                    state.counters["operator_concentration_alerts"] = len(conc["alerts"])
+                state.write_status_snapshot()
+            except Exception as hb_exc:
+                print(f"[HEARTBEAT WARN] {hb_exc}", flush=True)
             time.sleep(6)
     finally:
         state.stop_event.set()
