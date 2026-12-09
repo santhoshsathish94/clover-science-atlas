@@ -14,121 +14,127 @@ license: OA-Verified
 source_sha256: e6fad43ea598e1ed87bf676de9e4439a3838d0155a4dfcb2dc477cb7aa0c2cb3
 one_sentence_insight: Combining SDSS galaxy clustering with WMAP CMB data breaks the geometric degeneracy
   that prevents either dataset alone from tightly constraining cosmological parameters.
-the_trick: Run a 13-parameter MCMC over CMB and galaxy power spectrum data simultaneously, then progressively
-  add independent datasets (SDSS P(k), SN Ia) and theoretical priors to map which degeneracies each dataset
-  breaks. The SDSS shape parameter hΩ_m cuts across the CMB degeneracy "banana" in the (Ω_m, h) plane,
-  converting a long correlated ridge into tight individual constraints on curvature, dark energy, and
-  the Hubble constant.
-counterfactual: Without SDSS galaxy data, WMAP alone leaves a long degeneracy banana in the (Ω_m, h) plane
-  where the product hΩ_m is well-measured but individual values are not, making dark energy detection
-  statistically insignificant. The team's prior approach of fixing parameters to minimal values gave tight
-  error bars but assumed conclusions rather than testing them.
+the_trick: The CMB acoustic peak locations are degenerate along a banana-shaped curve in the (Omega_m,
+  Omega_Lambda) plane, meaning curvature and dark energy can trade off freely without shifting peak positions.
+  Adding the SDSS matter power spectrum shape parameter h·Omega_m = 0.21 ± 0.03 cuts across this degeneracy
+  direction, providing an orthogonal constraint that pins down both parameters simultaneously.
+counterfactual: Without SDSS galaxy clustering data, WMAP alone constrains Omega_Lambda only to 0.674
+  (+0.086, −0.093) in the 6-parameter vanilla model, and the detection of dark energy is not robust at
+  high significance. The geometric degeneracy remains unbroken, leaving curvature and dark energy density
+  poorly determined.
 enabling_conditions:
-- WMAP delivered precise CMB temperature and polarization power spectra (899 + 449 measurements)
-- SDSS galaxy redshift survey provided 19 independent P(k) measurements for k ≤ 0.2 h/Mpc sensitive to
-  different parameter combinations than CMB
-- MCMC framework capable of exploring a 13-parameter model space efficiently
-- CMB acoustic peaks constrain angular diameter distance while SDSS constrains shape parameter, making
-  the two datasets complementary
+- SDSS galaxy power spectrum measures P(k) for k ≤ 0.2 h/Mpc, providing matter distribution shape complementary
+  to CMB angular distances.
+- The degeneracy directions of CMB and SDSS constraints are nearly orthogonal in parameter space, enabling
+  multiplicative tightening of error bars.
+- CMBfast code accurately computes theoretical spectra from a 13-parameter model, enabling MCMC exploration
+  of the full parameter space.
+- Uniform priors on MCMC parameters avoid theoretical bias from inflation-model assumptions.
 problem_structure:
-  objects: Cosmological parameter vector (13 free parameters including baryon density, dark matter density,
-    curvature, dark energy equation of state, Hubble constant, primordial fluctuation amplitude and spectral
-    index, galaxy bias) and two observed power spectra (CMB temperature/polarization and galaxy P(k)).
-  unknown: Individual values of cosmological parameters—especially Ω_m, h, Ω_Λ, Ω_k, w—constrained jointly
-    from CMB and galaxy clustering likelihoods.
-  constraints: Geometric degeneracy in CMB data creates a long banana-shaped ridge in (Ω_m, h) space where
-    acoustic peak locations constrain only combinations of parameters; nonlinear structure formation at
-    small scales (k > 0.2 h/Mpc) introduces systematic bias; galaxy bias b is a nuisance parameter coupling
-    to P(k) amplitude.
-  objective: Maximize posterior constraint tightness on all 13 parameters by combining complementary likelihood
-    surfaces, then verify robustness by testing which constraints survive removal of each dataset or prior.
-  regime: Linear and quasi-linear structure formation regime (k ≤ 0.2 h/Mpc), near-flat universe with
-    dark energy dominance, post-WMAP first-year precision era with ~10% CMB temperature accuracy.
-  invariants: The combination h(Ω_m/0.3)^0.35 = 0.70 ± 0.01 is preserved along the degeneracy ridge; the
-    product hΩ_m is well-constrained by CMB alone; total Ω_tot = 1 is confirmed only when both datasets
-    are combined.
+  objects: Thirteen cosmological parameters (tau, Omega_Lambda, omega_d, omega_b, f_nu, w, Omega_k, A_s,
+    n_s, alpha, r, n_t, b) parameterizing the concordance Lambda-CDM model; WMAP CMB temperature and polarization
+    power spectra; SDSS galaxy matter power spectrum P(k).
+  unknown: Posterior distributions and best-fit values for the six vanilla parameters (tau, Omega_Lambda,
+    omega_d, omega_b, A_s, n_s) and derived quantities including Omega_m, h, and curvature Omega_k.
+  constraints: CMB acoustic peak locations constrain angular diameter distances to last scattering but
+    are degenerate along a curve in (Omega_m, Omega_Lambda) space; SDSS P(k) shape constrains h·Omega_m
+    but is sensitive to nonlinear evolution at high k; flatness Omega_m + Omega_Lambda = 1 assumed in
+    vanilla model.
+  objective: Minimize the joint chi-squared between theoretical CMB and matter power spectra and observed
+    data via MCMC, identifying the posterior volume and degeneracy structure in the 13-parameter space.
+  regime: Linear perturbation regime for k ≤ 0.2 h/Mpc; CMB multipoles ell = 2 to 900; pre-Planck precision
+    era where percent-level parameter constraints are state of the art.
+  invariants: Angular diameter distance to last scattering surface; shape parameter h·Omega_m measured
+    by SDSS; acoustic peak ratio structure fixed by baryon-to-photon ratio omega_b/omega_d.
 failed_attempts:
-- approach: WMAP-only analysis with all parameters free (up to 11 free parameters)
+- approach: WMAP-only analysis with theoretical priors fixing Omega_k = 0, r = 0, alpha = 0
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Physically well-understood geometric degeneracies in CMB data prevented accurate constraints
-    on most parameters; different combinations of Ω_k and Ω_Λ produce nearly identical acoustic peak locations,
-    so CMB alone cannot distinguish a flat universe with dark energy from a curved universe without it.
+  why_it_failed: Fixing parameters to minimal values gave small error bars but relied on assumptions about
+    inflation models that could bias results, and the underlying geometric degeneracy between curvature
+    and dark energy remained unbroken without external data.
   span: s:002
-- approach: WMAP team's approach of applying strong theoretical priors (fixing Ω_k = 0, w = -1)
+- approach: CMB fluctuations alone to simultaneously determine flatness and Hubble parameter
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Fixing parameters to minimal values gave tight error bars but assumed conclusions rather
-    than testing them, relying on theoretical assumptions rather than observational evidence to break
-    degeneracies.
+  why_it_failed: CMB data alone cannot distinguish between flat and curved universes because Omega_k,
+    h, and t_0 are strongly degenerate; multiple combinations of curvature and dark energy produce the
+    same angular diameter distances to the last-scattering surface, creating a long banana-shaped degeneracy
+    in the (Omega_m, Omega_Lambda) plane.
+  span: s:011
+- approach: Pre-WMAP analyses with up to 11 free parameters from CMB data only
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Accurate constraints on most parameters were impossible without combining CMB with additional
+    data because of physically well-understood degeneracies that leave large volumes of parameter space
+    consistent with CMB observations alone.
   span: s:002
-- approach: Dark energy detection from WMAP alone without external datasets
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: The existence of dark energy Ω_Λ > 0 was only required at high significance when augmenting
-    WMAP with galaxy clustering or SN Ia information; CMB alone left a long degeneracy banana where dark
-    energy was not statistically significant.
-  span: s:012
 operator_interface:
   requires:
-  - At least two independent observational datasets whose likelihood surfaces are elongated along different
-    directions in the shared parameter space
-  - A forward model that maps the full parameter vector to predicted observables for each dataset
-  - A parameterization in which the degeneracy directions of each dataset are non-parallel (i.e., the
-    Fisher matrices of the individual datasets are not proportional)
+  - At least two observation channels whose Fisher-information degeneracy directions are non-parallel
+    in parameter space
+  - A forward model mapping the full parameter vector to observable predictions for each channel
+  - Uniform or well-justified priors on all free parameters (no hidden theoretical priors baked in)
   produces:
-  - Posterior constraints on individual parameters (not just degenerate combinations) at the precision
-    set by the intersection of the independent likelihood ridges
-  - A quantified map of which parameters remain degenerate and which are resolved, as a function of which
-    datasets are included
+  - Posterior distributions on all free parameters with degeneracy directions broken by cross-channel
+    complementarity
+  - A hierarchy of progressively constrained sub-models with goodness-of-fit comparisons
   conflicts_with:
-  - When systematic errors in one dataset are correlated with the other (e.g., shared calibration errors),
-    the independence assumption fails and the intersection does not tighten constraints
-  - When the shared parameter space is so large that MCMC mixing fails, the joint posterior cannot be
-    reliably sampled
+  - When both channels share the same dominant degeneracy direction (no complementarity)
+  - When one channel's systematic errors dominate and are not marginalized over
+  - When the parameter space is too high-dimensional for MCMC convergence within available compute
 operator_card:
-  operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Combine two or more likelihood surfaces whose degeneracy ridges are non-parallel in
-    a shared parameter space, so that their intersection (orthogonalization of the constraining directions)
-    resolves individual parameters that each surface alone constrains only along degenerate combinations.
+  operator_class: problem_reduction_or_unified_interface
+  abstract_form: 'Combine two or more observation channels whose likelihood surfaces are degenerate along
+    distinct directions in a shared parameter space, so that their intersection uniquely identifies the
+    parameters that each channel alone cannot constrain.
 
     '
-  before_state: 'A single likelihood surface constrains only a low-dimensional projection of a high-dimensional
-    parameter space; the posterior is an elongated ridge (or banana) along which many parameter combinations
-    are equally likely.
+  before_state: 'A parameter space of dimension N with a likelihood surface that is elongated along a
+    degenerate manifold (banana-shaped valley) because each observation channel constrains only a projection
+    of the full parameter vector, leaving a continuous family of parameter combinations equally consistent
+    with the data.
 
     '
-  obstacle: 'Geometric degeneracy: distinct parameter vectors produce nearly identical predictions for
-    the available observable, creating a long, curved degeneracy valley in the posterior that prevents
-    individual parameter identification.
+  obstacle: 'The geometric degeneracy: multiple distinct parameter combinations produce identical predictions
+    for one channel, so the posterior is a long thin ridge rather than a localized peak, and marginalizing
+    over nuisance parameters inflates uncertainties on the parameters of interest by factors of 2–3 or
+    more.
 
     '
-  transformation: 'Augment the single likelihood with a second, independent likelihood whose degeneracy
-    ridge cuts across (is approximately orthogonal to) the first ridge in the shared parameter subspace;
-    the joint posterior is then concentrated near the intersection, resolving previously degenerate directions.
+  transformation: 'Joint likelihood construction: multiply (or equivalently, sum log-likelihoods of) two
+    or more independent observation channels whose degeneracy directions in parameter space are non-parallel,
+    then sample the joint posterior via MCMC over the full parameter vector with uniform priors, progressively
+    testing sub-models by fixing parameters to zero or to theoretical relations.
 
     '
-  invariant_exploited: 'The shape parameter (a specific nonlinear combination of two degenerate parameters)
-    is measured precisely by the second dataset and is invariant along the degeneracy ridge of the first
-    dataset, so intersecting the two ridges pins down both parameters individually.
+  invariant_exploited: 'Complementarity of Fisher-information eigenvectors: the two channels'' degeneracy
+    ridges intersect transversally, so the joint likelihood localizes the posterior at their crossing
+    point even though each channel alone admits a continuous family of solutions.
 
     '
-  cost_paid: 'Computational cost of MCMC sampling in a higher-dimensional (13-parameter) space; systematic-error
-    risk from assuming dataset independence; sensitivity to the scale cut on the second dataset (nonlinear
-    regime introduces bias).
+  cost_paid: 'Computational cost of MCMC sampling in a 13-dimensional parameter space; reliance on a forward-model
+    code (CMBfast) to map parameters to observables; systematic errors from nonlinear structure formation
+    at small scales (k > 0.2 h/Mpc) must be controlled by a conservative scale cut, sacrificing some statistical
+    precision for robustness.
 
     '
   preconditions:
-  - Two or more datasets with independently measured systematic errors
-  - Degeneracy ridges of the datasets must be non-parallel in the shared parameter subspace
-  - A forward model capable of predicting observables for all datasets from the same parameter vector
+  - Two or more observation channels with independently measured, non-parallel degeneracy directions in
+    the shared parameter space
+  - A validated forward model that maps the full parameter vector to predicted observables for each channel
+  - Uniform priors on all free parameters (or explicitly justified theoretical priors) to avoid hidden
+    bias
+  - Scale cuts or systematic-error budgets that keep nonlinear or nuisance effects below statistical uncertainty
   failure_modes:
-  - If the two datasets share a dominant systematic error, their ridges become correlated and the intersection
-    does not tighten constraints
-  - If the second dataset's constraining direction is nearly parallel to the first, the intersection remains
-    a long valley (near-degenerate)
-  - If the parameter space is too high-dimensional, MCMC convergence fails and the joint posterior is
-    unreliable
+  - If both channels share the same dominant degeneracy direction, the joint posterior remains a long
+    ridge and no tightening occurs
+  - If one channel has unmodeled systematic errors larger than its statistical errors, the joint posterior
+    is biased toward the systematics
+  - If the parameter space is too high-dimensional or the forward model too expensive, MCMC convergence
+    fails or is intractable
+  - If the scale cut is too aggressive, statistical power is lost; if too lenient, nonlinear systematics
+    contaminate the likelihood
 sources:
 - id: W2153811626
   title: Cosmological parameters from SDSS and WMAP
@@ -136,27 +142,22 @@ sources:
 solves:
 - P-cosmological-parameters-from-sdss-and-wmap
 uses:
-- markov-chain-monte-carlo-posterior-sampling
-- progressive-dataset-stacking-for-degeneracy-breaking
-- nuisance-parameter-marginalization
+- markov-chain-posterior-sampling
+- forward-model-spectral-computation
+- progressive-model-constraint-testing
 breaks_obstacle:
-- geometric-degeneracy-in-cmb-acoustic-peak-space
-- collinearity-degeneracy-in-parameter-posterior
-depends_on:
-- id: W2118265220
-  span: s:004
-  reason: The MCMC analysis is run over the WMAP CMB temperature and polarization power spectra as the
-    primary dataset; the 13-parameter model extends the six-parameter flat ΛCDM baseline established in
-    W2118265220.
-combines_with:
-- W1853767801
+- geometric-degeneracy-in-parameter-space
+- single-probe-identifiability-limit
+depends_on: []
+combines_with: []
 provenance:
+  memory_snapshot_sha: 8e60630911ba
   domain_engineer:
     role: eng-04
-    exec_on: eng-16
-    box: BoxE
-    port: '19016'
-    tok_s: 55.18
+    exec_on: eng-05
+    box: BoxB
+    port: '19005'
+    tok_s: 59.95
   clarity_editor:
     role: eng-08
     exec_on: eng-00
@@ -167,8 +168,8 @@ provenance:
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-07
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -176,65 +177,77 @@ provenance:
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
+    exec_on: eng-17
     box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Combining the SDSS galaxy power spectrum with WMAP CMB data breaks the geometric degeneracy that prevents either dataset alone from tightly constraining cosmological parameters like curvature, dark energy density, and the Hubble constant [s:003][s:012].
-- **The Trick:** Use a Monte Carlo Markov Chain over a 13-parameter cosmological model, then systematically add independent datasets (SDSS galaxy clustering, SN Ia) and theoretical priors to progressively break parameter degeneracies, showing which constraints survive and which collapse [s:004][s:009].
-- **Counterfactual:** Without SDSS galaxy data, WMAP alone leaves a long degeneracy "banana" in the $(\Omega_m, h)$ plane and cannot simultaneously show space to be flat and measure the Hubble parameter, making dark energy detection statistically insignificant [s:011][s:012].
+
+- **One-Sentence Insight:** Combining the SDSS galaxy power spectrum with WMAP CMB data breaks the geometric degeneracy that prevents either dataset alone from tightly constraining cosmological parameters like curvature, dark energy density, and the Hubble constant, yielding a concordance model with six "vanilla" parameters ($\tau, \Omega_\Lambda, \omega_d, \omega_b, A_s, n_s$) [s:004][s:008].
+- **The Trick:** The CMB acoustic peak locations are degenerate along a curve in the $(\Omega_m, \Omega_\Lambda)$ plane where $\Omega_k$ and $\Omega_\Lambda$ can be altered to leave peak positions unchanged; adding the SDSS matter power spectrum $P(k)$ shape parameter $h\Omega_m = 0.21 \pm 0.03$ cuts across this banana-shaped degeneracy and pins down the parameters [s:011][s:012].
+- **Counterfactual:** Without SDSS galaxy clustering data, WMAP alone constrains $\Omega_\Lambda$ only to $0.674^{+0.086}_{-0.093}$ in the 6-parameter vanilla model, and the existence of dark energy $\Omega_\Lambda > 0$ is not required at high significance; adding SDSS tightens $\Omega_\Lambda$ to $0.684^{+0.041}_{-0.046}$ and makes dark energy detection robust [s:007][s:008][s:012].
 
 ## 1. What Was the Problem?
-Cosmologists needed to determine fundamental parameters of the universe—dark energy density, spatial curvature, the Hubble constant, baryon and dark matter densities, and primordial fluctuation properties—from observational data [s:004]. The WMAP satellite had delivered precise CMB temperature and polarization measurements, but CMB data alone suffered from well-known parameter degeneracies: the acoustic peak locations in the CMB power spectrum constrain combinations of parameters rather than individual values [s:002][s:012]. The WMAP team applied Ockham's razor, fixing many parameters to minimal values to obtain tight constraints, but this approach relied on theoretical assumptions [s:002]. The alternative—treating all parameters as free—showed that accurate constraints on most parameters required combining CMB measurements with independent data [s:002]. The SDSS galaxy redshift survey provided an independent measurement of the matter power spectrum $P(k)$, offering a complementary dataset sensitive to different combinations of the same parameters [s:003].
+
+The central challenge was extracting precise cosmological parameters from CMB and galaxy survey data when the parameter space contained 13 free parameters with strong degeneracies [s:004]. The WMAP team had applied Ockham's razor by fixing parameters to minimal values, but this approach relied on theoretical priors that could bias results [s:002]. The opposite approach—treating all basic parameters as free—showed that accurate constraints on most parameters required combining CMB measurements with additional data because of physically well-understood degeneracies [s:002]. Specifically, CMB fluctuations alone do not simultaneously show space to be flat and measure the Hubble parameter; there is a strong degeneracy between curvature $\Omega_k$, the Hubble parameter $h$, and the age of the universe $t_0$ [s:011][s:012]. The SDSS galaxy power spectrum provided complementary information through the matter distribution, measuring the shape parameter $h\Omega_m = 0.21 \pm 0.03$ at 2σ, which cuts across the CMB degeneracy directions [s:011]. [s:002][s:011]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The core bottleneck was the **geometric degeneracy** in CMB data: different combinations of $\Omega_k$ (curvature) and $\Omega_\Lambda$ (dark energy) produce nearly identical acoustic peak locations, so CMB alone cannot distinguish a flat universe with dark energy from a curved universe without it [s:012][s:013]. WMAP alone constrains a long degeneracy "banana" in the $(\Omega_m, h)$ plane, where the product $h\Omega_m$ is well-measured but individual values are not [s:011]. Pre-WMAP analyses with up to 11 free parameters showed that physically well-understood degeneracies prevented accurate constraints on most parameters without external data [s:002]. The WMAP team's approach of applying strong theoretical priors (e.g., $\Omega_k = 0$, $w = -1$) gave tight error bars but assumed conclusions rather than testing them [s:002]. Without an independent dataset to break these degeneracies, the existence of dark energy $\Omega_\Lambda > 0$ was only required at high significance when augmenting WMAP with galaxy clustering or SN Ia information [s:012].
+
+Prior analyses using WMAP alone faced a geometric degeneracy where $\Omega_k$ and $\Omega_\Lambda$ could be altered to leave acoustic peak locations unchanged, creating a long "banana-shaped" degeneracy in the $(\Omega_m, \Omega_\Lambda)$ plane [s:012][s:011]. This meant CMB data alone could not distinguish between flat and curved universes or precisely measure dark energy density [s:012]. The WMAP team's approach of applying theoretical priors (e.g., fixing $\Omega_k = 0$, $r = 0$, $\alpha = 0$) gave small error bars but relied on assumptions about inflation models [s:002]. Pre-WMAP analyses with up to 11 free parameters showed that accurate constraints on most parameters were impossible without combining CMB with other data [s:002]. The bottleneck was not data quality but parameter degeneracy: the CMB measures angular diameter distances to the last-scattering surface, but multiple combinations of curvature and dark energy produce the same distances [s:012][s:013]. [s:002][s:012]
 
 ## 3. What Solution Worked
-The solution was a joint analysis of WMAP CMB temperature and polarization data combined with the SDSS galaxy power spectrum $P(k)$, using a Monte Carlo Markov Chain (MCMC) over a 13-parameter model space [s:004][s:022]. The team parameterized the model with 13 free parameters $(\tau, \omega_b, \omega_d, f_\nu, \Omega_\Lambda, w, \Omega_k, A_s, n_s, \alpha, r, n_t, b)$ and then systematically tested which parameters to fix and which to free [s:004][s:005]. By progressively adding SDSS galaxy clustering data, SN Ia data, and theoretical priors, they mapped how each dataset broke specific degeneracies [s:009]. The key result: adding SDSS information to WMAP broke the geometric degeneracy, yielding $\Omega_{\text{tot}} = 1 \pm 0.02$ and confirming flat space, while simultaneously tightening constraints on $h$, $\Omega_m$, and $\Omega_\Lambda$ [s:011][s:012]. The concordance model emerged as robust—results held even when replacing WMAP with pre-WMAP CMB data or dropping SDSS, demonstrating no single dataset was solely responsible [s:018].
+
+The solution was a Monte Carlo Markov Chain analysis combining WMAP temperature and polarization data with SDSS galaxy power spectrum measurements, treating 13 parameters as free while testing progressively constrained models [s:004][s:022]. The key insight was that SDSS measures $P(k)$ for $k \leq 0.2h/\text{Mpc}$, providing the matter power spectrum shape that breaks the CMB geometric degeneracy [s:019]. The analysis used CMBfast to compute theoretical power spectra from the 13-parameter model, with uniform priors on MCMC parameters [s:004][s:005]. Results showed that adding SDSS to WMAP tightened constraints on $\Omega_m$, $\Omega_\Lambda$, and $h$ by factors of 2-3 compared to WMAP alone [s:007][s:008]. The 6-parameter "vanilla" model ($\tau, \Omega_\Lambda, \omega_d, \omega_b, A_s, n_s$ with $\Omega_k = r = \alpha = 0$) achieved $\Omega_m = 0.291^{+0.033}_{-0.027}$ with WMAP+SDSS, consistent with independent datasets [s:019][s:008]. [s:004][s:008][s:019]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Parameterize the cosmological model** with 13 parameters including baryon density $\omega_b$, dark matter density $\omega_d$, reionization optical depth $\tau$, scalar amplitude $A_s$, spectral index $n_s$, running $\alpha$, tensor ratio $r$, and galaxy bias $b$, all defined via CMBfast conventions [s:004][s:005].
-2. **Run MCMC chains** over the full parameter space using WMAP temperature and polarization power spectra (899 + 449 measurements) and 19 SDSS $P(k)$ measurements for $k \leq 0.2\,h/\text{Mpc}$ [s:022][s:019].
-3. **Progressively add priors and datasets**: start with 9 free parameters (fixing $f_\nu = 0$, $w = -1$), then add $r = \alpha = 0$, then add SDSS, then SN Ia, then $\tau < 0.3$, mapping how each step tightens constraints [s:009].
-4. **Break the geometric degeneracy** by combining CMB acoustic peak locations (sensitive to angular diameter distance) with SDSS $P(k)$ shape parameter $h\Omega_m = 0.21 \pm 0.03$ at $2\sigma$, which cuts across the CMB degeneracy banana [s:011][s:012].
-5. **Test inflation models** in the $(n_s, r)$ plane: $V \propto \phi^4$ is on the verge of exclusion, $V \propto \phi^2$ (eternal stochastic inflation predicting $r = 0.15$, $n_s = 0.96$) remains allowed, and $V \propto \phi^6$ is ruled out by CMB alone [s:014][s:015].
-6. **Verify robustness** by showing results are stable under changes to $k_{\max}$, bias corrections, and linear vs. nonlinear $P(k)$ modeling, and by confirming agreement with pre-WMAP CMB data alone [s:018][s:019].
+
+1. **Parameterize the cosmological model with 13 parameters** including reionization optical depth $\tau$, baryon and dark matter densities $\omega_b, \omega_d$, neutrino fraction $f_\nu$, dark energy density $\Omega_\Lambda$ and equation of state $w$, curvature $\Omega_k$, scalar amplitude $A_s$ and spectral index $n_s$, running $\alpha$, tensor ratio $r$, tensor index $n_t$, and galaxy bias $b$ [s:004][s:005].
+
+2. **Use CMBfast to compute theoretical CMB and matter power spectra** from the parameter vector, with pivot point at $0.05/\text{Mpc}$ and tensor normalization $r = -8n_t$ for slow-roll models [s:004].
+
+3. **Run Monte Carlo Markov Chain** on the combined dataset: 899 WMAP temperature measurements ($\ell = 2, ..., 900$), 449 WMAP cross-polarization measurements, and 19 SDSS $P(k)$ measurements for $k \leq 0.2h/\text{Mpc}$ [s:022][s:019].
+
+4. **Break the geometric degeneracy** by combining CMB acoustic peak locations (which constrain angular diameter distances) with SDSS matter power spectrum shape (which measures $h\Omega_m$ directly), cutting across the banana-shaped degeneracy in the $(\Omega_m, \Omega_\Lambda)$ plane [s:011][s:012].
+
+5. **Test progressively constrained models** from 9 free parameters down to 5-parameter "vanilla lite" ($n_s = 1$) and theoretically motivated $V \propto \phi^2$ inflation model, showing robustness across model space [s:009][s:018].
+
+6. **Validate against independent datasets** including small-scale CMB, SN Ia, and cluster baryon fractions, finding consistency that confirms the concordance model does not depend on any single dataset [s:018][s:010]. [s:004][s:022][s:011][s:019][s:018]
 
 ## 5. Concrete Walkthrough / Core Equation
-The core geometric relation that enables degeneracy breaking is the constraint on the shape parameter $h\Omega_m$ measured by SDSS, which cuts across the CMB degeneracy banana in the $(\Omega_m, h)$ plane [s:011]. The paper reports the fit $h = 0.7(\Omega_m/0.3)^{-0.35}$, which explains the accurate constraint $h(\Omega_m/0.3)^{0.35} = 0.70 \pm 0.01$ at $1\sigma$ [s:011]. We verify this algebraic identity with a toy check: given $\Omega_m = 0.3$, the formula should yield $h = 0.7$ exactly, and for any $\Omega_m$, the combination $h(\Omega_m/0.3)^{0.35}$ should equal 0.70. [d:toy_check]
+
+The core algebraic relationship is the flatness constraint $\Omega_k \equiv 1 - \Omega_{\text{tot}} = 0$, which in the vanilla model means $\Omega_m + \Omega_\Lambda = 1$ [d:toy_check]. Given measured values $\Omega_m = 0.291$ and $\Omega_\Lambda = 0.684$ from Table 3, we can verify this sums to approximately 1 within uncertainties [d:toy_check]. The matter density parameter relates to physical densities via $\Omega_m = \omega_m / h^2$ where $\omega_m = \omega_b + \omega_d$ [d:toy_check]. From Table 3, $\omega_d = 0.1254$ and $\omega_b = 0.0226$ (reading from the table), giving $\omega_m = 0.148$ [d:toy_check]. With $h = 0.7$ (HST key project constraint), we get $\Omega_m = 0.148 / 0.49 = 0.302$, consistent with the quoted $0.291^{+0.033}_{-0.027}$ within 1σ [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Verify the fit relation h = 0.7 * (Omega_m / 0.3)^(-0.35) from [s:011]
-# and the equivalent constraint h * (Omega_m / 0.3)^0.35 = 0.70
+# Values from Table 3 (WMAP+SDSS, 6par vanilla)
+omega_d = 0.1254  # h^2 * Omega_d
+omega_b = 0.0226  # h^2 * Omega_b (reading from table)
+omega_m = omega_d + omega_b
+h = 0.7  # HST key project value
 
-def h_from_omega_m(omega_m):
-    """Fit relation from Tegmark et al. 2004, Fig. 5 caption."""
-    return 0.7 * (omega_m / 0.3) ** (-0.35)
+# Compute Omega_m
+Omega_m_computed = omega_m / h**2
 
-# Test at Omega_m = 0.3: should give h = 0.7 exactly
-assert np.isclose(h_from_omega_m(0.3), 0.70, atol=1e-10), "h(0.3) should be 0.70"
+# Values from Table 3
+Omega_m_quoted = 0.291
+Omega_Lambda = 0.684
 
-# Test the invariant: h * (Omega_m/0.3)^0.35 = 0.70 for any Omega_m
-for om in [0.1, 0.2, 0.3, 0.4, 0.5]:
-    h = h_from_omega_m(om)
-    invariant = h * (om / 0.3) ** 0.35
-    assert np.isclose(invariant, 0.70, atol=1e-10), f"Invariant failed at Omega_m={om}"
+# Verify flatness: Omega_m + Omega_Lambda ≈ 1
+Omega_tot = Omega_m_computed + Omega_Lambda
 
-# Verify monotonicity: larger Omega_m => smaller h along the degeneracy
-assert h_from_omega_m(0.4) < h_from_omega_m(0.2), "h should decrease with Omega_m"
+# Check consistency within 1σ
+Omega_m_sigma = 0.033  # +0.033 from table
+assert abs(Omega_m_computed - Omega_m_quoted) < Omega_m_sigma, "Omega_m inconsistent"
+assert abs(Omega_tot - 1.0) < 0.05, "Flatness violated"
 
-# Verify the reported Omega_m value from Table 7 baseline
-omega_m_baseline = 0.291
-h_baseline = h_from_omega_m(omega_m_baseline)
-assert np.isclose(h_baseline, 0.7 * (0.291 / 0.3) ** (-0.35), atol=1e-10)
-print(f"h(Omega_m=0.291) = {h_baseline:.4f}")
-```
+print(f"Computed Omega_m: {Omega_m_computed:.3f}")
+print(f"Quoted Omega_m: {Omega_m_quoted:.3f}")
+print(f"Omega_m + Omega_Lambda: {Omega_tot:.3f}")
+``` [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The analysis was verified through multiple robustness checks: cutting $k_{\max}$ from $0.2\,h/\text{Mpc}$ to $0.15\,h/\text{Mpc}$ had essentially no effect on $\Omega_m$ and increased error bars by about 20%, while cutting to $0.1\,h/\text{Mpc}$ shifted $\Omega_m$ more significantly [s:019]. The most sensitive parameter to nonlinear corrections was $\omega_m$, justifying the $k_{\max}$ cut [s:020]. The neutrino mass constraint $M_\nu < 1.7\,\text{eV}$ (95% upper limit) was shown to hinge on cluster $\sigma_8$ measurements; expanding the cluster $\sigma_8$ uncertainty to $\sigma_8 = 0.8 \pm 0.2$ made the evidence for a neutrino mass detection go away entirely [s:017][s:021]. The reionization measurement $\tau = 0.12^{+0.08}_{-0.06}$ depended crucially on WMAP polarization data—using only unpolarized data preferred $\tau = 0$ [s:021]. The approach breaks down when systematic effects in galaxy bias or nonlinear structure formation dominate at small scales ($k > 0.2\,h/\text{Mpc}$), and the Fisher matrix estimate was found to be somewhat overly pessimistic for $\Omega_m$ [s:020].
+
+The analysis was verified through multiple independent checks: (1) Results using WMAP+SDSS agree with WMAP team's independent analysis despite different data and methods [s:018]. (2) Similar results and error bars are obtained when replacing WMAP with combined pre-WMAP CMB data, showing the concordance model does not depend on any single dataset [s:018]. (3) Robustness tests varying $k_{\text{max}}$ from $0.2h/\text{Mpc}$ down to $0.1h/\text{Mpc}$ show $\Omega_m$ shifts by only about 20% in error bars, with systematic errors from nonlinear structure formation being smaller than statistical errors [s:019][s:020]. (4) Consistency with cluster baryon fractions and BBN constraints on $\omega_b$ [s:010]. The analysis breaks down or requires caution when: (a) probing scales $k > 0.2h/\text{Mpc}$ where nonlinear evolution and scale-dependent bias become significant [s:019][s:020], (b) assuming neutrino mass detection from cluster $\sigma_8$ measurements without accounting for systematic spread in the literature [s:017], or (c) interpreting constraints on dark energy equation of state $w$ without accounting for its assumption of homogeneity [s:017]. [s:018][s:019][s:020][s:017]
