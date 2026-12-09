@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:05 UTC] `PMC-3597245` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:05 UTC] `PMC-8943045` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:05 UTC] `PMC-7169883` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive survey of observed environmental changes (air quality, noise, waste, beaches) during early 2020 lockdowns. It rep
 - [2026-12-09 03:06 UTC] `PMC-3627314` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper presents TRY, a global data-infrastructure initiative that aggregates existing plant trait data from 93 contributed databases into
@@ -19,3 +18,4 @@
 - [2026-12-09 03:08 UTC] `PMC-5062567` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper presents a national-scale spatial analysis (UCMR3, 2013–2015) correlating PFAS detection frequencies and concentrations with indus
 - [2026-12-09 03:11 UTC] `ARXIV-0911.3184` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:11 UTC] `W3026378761` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=unclassified_novel)
+- [2026-12-09 03:13 UTC] `PMC-5584675` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
