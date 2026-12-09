@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3070428",
+  "md_path": "streams/biology-genetics/solved/2011-uniprot-knowledgebase-a-hub-of-integrated-protein-data-pmc-3070428.md",
+  "md_sha256": "4a5028f0b36cb2bbb9e1e455520f003d36b68c7dbf0e78430dafb62038424ec3",
+  "source_sha256": "809e23952669fb45288b6c19d1ab6a2e137ca70b9d4e0655246f9f5aef87c521",
+  "canonical_title": "UniProt Knowledgebase: a hub of integrated protein data",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:08:41.192198+00:00"
+}
