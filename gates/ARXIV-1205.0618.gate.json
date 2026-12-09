@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1205.0618",
+  "md_path": "streams/engineering/solved/2013-wireless-information-and-power-transfer-architecture-design-and-rate-arxiv-1205.0618.md",
+  "md_sha256": "d6da53207795e3120c674f48514791bb12276babbad4bff760d1ea7578c15201",
+  "source_sha256": "ea06828201f332284c4b47d2ab03f2b9fde144b11716e22935e67ae0fd58a304",
+  "canonical_title": "Wireless Information and Power Transfer: Architecture Design and Rate-Energy Tradeoff",
+  "canonical_year": 2013,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:52:42.958441+00:00"
+}
