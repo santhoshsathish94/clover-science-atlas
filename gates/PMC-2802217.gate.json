@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2802217",
+  "md_path": "streams/engineering/solved/2009-multiscale-photoacoustic-microscopy-and-computed-tomography-pmc-2802217.md",
+  "md_sha256": "441c5161b41cf82bd1b0728ce5c6f45a99607e9306e5db584694f5233b63a0d9",
+  "source_sha256": "ca9ed5ad5d971dc878f6f8ce510b3e3b1ff230dea5855ebf8daba8b5d488986f",
+  "canonical_title": "Multiscale photoacoustic microscopy and computed tomography",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:25:50.545675+00:00"
+}
