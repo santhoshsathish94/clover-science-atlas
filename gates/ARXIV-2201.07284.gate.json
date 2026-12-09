@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2201.07284",
   "md_path": "streams/ai-solved-science/solved/2022-tranad-deep-transformer-networks-for-anomaly-detection-in-multivaria-arxiv-2201.07284.md",
-  "md_sha256": "2f2993463a2a74a985d10ace7b21e1960015e9296a206de3a970dabe629b8502",
+  "md_sha256": "5e5e63956630de8b353151f42e08a0a05aa2b58665966b6a8d947dd556f25f26",
   "source_sha256": "2ab9247cde553b5b2fdfba1a3abd05148432a80726cb66cab223e5716de2352b",
   "canonical_title": "TranAD: deep transformer networks for anomaly detection in multivariate time series data",
   "canonical_year": 2022,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:03:04.332294+00:00"
+  "verified_at": "2026-12-09T05:34:54.824053+00:00"
 }
