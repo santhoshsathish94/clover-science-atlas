@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2879878",
+  "md_path": "streams/chemistry/solved/2009-ligand-enabled-reactivity-and-selectivity-in-a-synthetically-versati-pmc-2879878.md",
+  "md_sha256": "f1c1bf940ba023d4efe6a1b5f43ce46c38ac2d11780e86ce29a3cc626e90fbe6",
+  "source_sha256": "c50c99770f3997f2fdbea3d9f1e905543544c345b16b67caae57d5f7355bc813",
+  "canonical_title": "Ligand-Enabled Reactivity and Selectivity in a Synthetically Versatile Aryl C\u2013H Olefination",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:29:09.062735+00:00"
+}
