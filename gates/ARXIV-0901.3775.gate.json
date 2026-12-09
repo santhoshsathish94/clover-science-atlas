@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0901.3775",
   "md_path": "streams/physics/solved/2009-quantum-gravity-at-a-lifshitz-point-arxiv-0901.3775.md",
-  "md_sha256": "9f8c72f94ee74f20246b9667624ead06a20e824866f05447129cd35255a52d64",
+  "md_sha256": "3c87955d08188273d9c5494df0f9e720beae55b34f3045610ddfe061201def74",
   "source_sha256": "a60d76503ff7d18f592e0a4a2b3734e23a9e8f35d054706f3aef4c57a7f24af7",
   "canonical_title": "Quantum gravity at a Lifshitz point",
   "canonical_year": 2009,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:27:38.174061+00:00"
+  "verified_at": "2026-12-09T05:55:59.234623+00:00"
 }
