@@ -375,10 +375,10 @@ def run_solver_script(py_code: str, best_witness: Any | None) -> tuple[bool, Any
         try:
             r = subprocess.run(
                 ["/opt/clover-atlas/venv/bin/python", str(sp_f)],
-                cwd=td, capture_output=True, text=True, timeout=14.0, env=env,
+                cwd=td, capture_output=True, text=True, timeout=22.0, env=env,
             )
         except subprocess.TimeoutExpired:
-            return False, None, "CPU solver timed out (>14.0s budget); tighten search loop or CP-SAT max_time_in_seconds=10.0"
+            return False, None, "CPU solver timed out (>22.0s hard wall budget); cap internal search loop at <= 10.0s so witness.json always writes cleanly!"
         out = (r.stdout or "") + "\n" + (r.stderr or "")
         if r.returncode != 0:
             err_lns = [ln.strip() for ln in out.strip().splitlines() if ln.strip()]
@@ -654,14 +654,36 @@ def arena_worker_loop(fleet: OpenFleet, arena: str, slot_idx: int, stop_ev: thre
             if is_lean:
                 m_l = LEAN_BLOCK_RE.search(reply)
                 lean_src = m_l.group(1).strip() if m_l else re.sub(r"^```lean4?\s*\n?", "", reply.strip()).rstrip("`").strip()
-                tool_used, unused_tools = detect_tools_used(lean_src, is_lean=True)
                 ok_a, ok_b, score, w_sha, obs = V.verify_lean4_proof(lean_src, prob["spec"]["theorem_header"], prob["spec"]["theorem_name"])
+                if not ok_a:
+                    numbered = "\n".join(f"{i+1:3d}: {ln}" for i, ln in enumerate(lean_src.splitlines()))
+                    fix_p = (
+                        f"Your Lean 4.16.0 draft failed kernel check with:\n{obs}\n\n"
+                        f"Your line-numbered draft:\n```lean\n{numbered}\n```\n\n"
+                        f"Fix the exact error line(s) above (remember: NEVER alter `{prob['spec']['theorem_header']}`, NEVER use `sorry` or Mathlib `pow_add` — use `Nat.pow_succ`/`Int.pow_succ`/`omega`/`decide`, and if `no goals to be solved` appeared, delete the redundant tactic after the goal closed!). Output ONLY the complete corrected ```lean ... ``` block."
+                    )
+                    rep2, eid, box, tok_s = fleet.call_engineer(arena, fix_p, session_id=f"open_{pid}_c{prob['cycles_run']+1}_{slot_idx}_fix", max_tokens=4400)
+                    m_l2 = LEAN_BLOCK_RE.search(rep2)
+                    lean_src = m_l2.group(1).strip() if m_l2 else re.sub(r"^```lean4?\s*\n?", "", rep2.strip()).rstrip("`").strip()
+                    ok_a, ok_b, score, w_sha, obs = V.verify_lean4_proof(lean_src, prob["spec"]["theorem_header"], prob["spec"]["theorem_name"])
+                tool_used, unused_tools = detect_tools_used(lean_src, is_lean=True)
                 witness_payload: Any = lean_src
             else:
                 m_p = PY_BLOCK_RE.search(reply)
                 py_src = m_p.group(1).strip() if m_p else re.sub(r"^```python\s*\n?", "", reply.strip()).rstrip("`").strip()
-                tool_used, unused_tools = detect_tools_used(py_src, is_lean=False)
                 run_ok, witness_payload, run_msg = run_solver_script(py_src, best_witness)
+                if not run_ok:
+                    numbered = "\n".join(f"{i+1:3d}: {ln}" for i, ln in enumerate(py_src.splitlines()[-90:]))
+                    fix_p = (
+                        f"Your solver script failed before producing a valid `witness.json`:\n{run_msg}\n\n"
+                        f"Your script (tail with line numbers):\n```python\n{numbered}\n```\n\n"
+                        f"Fix the bug/timeout (cap search loop at <= 9.5s, compile C++ only to `./solver`, and ALWAYS write `witness.json` before exiting!). Output ONLY the complete corrected ```python ... ``` block."
+                    )
+                    rep2, eid, box, tok_s = fleet.call_engineer(arena, fix_p, session_id=f"open_{pid}_c{prob['cycles_run']+1}_{slot_idx}_fix", max_tokens=4400)
+                    m_p2 = PY_BLOCK_RE.search(rep2)
+                    py_src = m_p2.group(1).strip() if m_p2 else re.sub(r"^```python\s*\n?", "", rep2.strip()).rstrip("`").strip()
+                    run_ok, witness_payload, run_msg = run_solver_script(py_src, best_witness)
+                tool_used, unused_tools = detect_tools_used(py_src, is_lean=False)
                 if not run_ok:
                     ok_a, ok_b, score, w_sha, obs = False, False, None, hashlib.sha256(py_src.encode("utf-8")).hexdigest(), run_msg
                 else:
