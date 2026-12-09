@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0705.2180",
+  "md_path": "streams/materials/solved/2007-observation-of-electron-hole-puddles-in-graphene-using-a-scanning-si-arxiv-0705.2180.md",
+  "md_sha256": "3eadb995ca6476f7e8328ff598b4c39d5b52394cae55c221e62c669e19490cbd",
+  "source_sha256": "4e77f85f009ecabc9f83244d879561252fd79420cd345cd054ec1167843e1e36",
+  "canonical_title": "Observation of electron\u2013hole puddles in graphene using a scanning single-electron transistor",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:27:49.431174+00:00"
+}
