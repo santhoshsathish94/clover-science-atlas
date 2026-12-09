@@ -13,130 +13,134 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: bb972b7abbaaf3ebaa68ae02c193e6681e402ee2d83aa4d5b96f45c13d6241fb
-one_sentence_insight: A four-signal composite search pipeline (16S rRNA, gyrB, recA, tetra-nucleotide)
-  followed by OrthoANI at 95% cutoff automatically reidentified 27% of all qualified bacterial genomes
-  in NCBI.
-the_trick: Instead of relying on any single identification marker, the pipeline pools candidate taxa from
-  four complementary search signals—16S rRNA gene, gyrB, recA, and tetra-nucleotide composition z-scores—then
-  narrows to a final species call via OrthoANI at a 95% identity cutoff. This redundancy ensures that
-  even genomes entirely lacking a 16S rRNA gene (4,285 out of 62,362) still receive a phylogenetically
-  grounded taxonomic assignment.
-counterfactual: Without the composite pipeline, genomes missing 16S rRNA sequences would be assigned as
-  "Unidentified," and the 16,701 mislabeled assemblies would persist in NCBI under incorrect depositor-assigned
-  names, corrupting downstream comparative genomics and clinical microbiology.
+one_sentence_insight: A multi-step composite pipeline combining gene-based searches and tetra-nucleotide
+  composition followed by OrthoANI calculation correctly reidentified 27% of misclassified bacterial genomes
+  in public databases.
+the_trick: Rather than relying on any single marker gene, the pipeline uses a layered composite search
+  engine that first narrows candidates via 16S rRNA, gyrB, and recA gene hits plus tetra-nucleotide z-scores,
+  then applies OrthoANI with a 95% cutoff for final species delineation. This ensures all phylogenetically
+  neighbouring taxa are captured before the decisive whole-genome ANI computation, overcoming the resolution
+  ceiling of any single method.
+counterfactual: Without the composite approach, 4,285 whole-genome assemblies lacking 16S rRNA gene sequences
+  would have been impossible to place phylogenetically, and the 16,701 genomes with incorrect taxonomic
+  names deposited by primary submitters would have remained misidentified.
 enabling_conditions:
-- Availability of a curated Reference Genome Database (RefGD) with quality-controlled 16S rRNA and whole-genome
-  assemblies under a consistent taxonomic hierarchy
-- Existence of OrthoANI as a fast, genome-scale pairwise identity metric replacing laborious DNA-DNA hybridization
-- Automated genome annotation pipeline capable of predicting 16S rRNA, gyrB, and recA genes and computing
-  tetra-nucleotide compositions from raw assemblies
-- usearch enabling high-speed similarity searches across all four signals at database scale
+- Availability of a curated Reference Genome Database (RefGD) holding tetra-nucleotide compositions, gyrB,
+  and recA sequences from type or representative strains
+- Use of usearch for rapid gene-based searching instead of blastn to enable genome-scale candidate screening
+- OrthoANI algorithm providing a fast and accurate whole-genome similarity metric replacing laborious
+  DNA-DNA hybridization
+- Composite candidate list construction ensuring all phylogenetically neighbouring taxa are included before
+  final ANI computation
 problem_structure:
-  objects: Whole-genome assemblies (WGAs) from NCBI, each containing predicted gene sequences (16S rRNA,
-    gyrB, recA) and tetra-nucleotide composition profiles; a Reference Genome Database (RefGD) of quality-controlled
-    type-strain genomes with verified taxonomic labels.
-  unknown: The correct species-level taxonomic assignment for each query WGA, which may differ from the
-    depositor-assigned name in NCBI.
-  constraints: Some WGAs lack 16S rRNA gene sequences entirely (4,285 of 62,362). Tetra-nucleotide composition
-    is not phylogenetic and is biased by lateral gene transfer. Species boundaries are defined by a 95%
-    OrthoANI cutoff. Only genomes passing quality screening enter the pipeline. Taxa lacking type or representative
-    16S rRNA sequences are excluded.
-  objective: Maximize correct taxonomic identification of all qualified WGAs by pooling four complementary
-    search signals and applying a genome-wide ANI threshold, minimizing misidentification relative to
-    depositor-assigned labels.
-  regime: Large-scale database regime (~70,000 genomes in NCBI Assembly Database); each genome is individually
-    queried against a curated reference set, making the problem one of high-throughput classification
-    rather than phylogenetic tree reconstruction.
-  invariants: The 95% OrthoANI species cutoff is fixed and applied uniformly. The four search signals
-    are always pooled before finalization. Quality screening is a hard gate—only qualified genomes proceed.
-    The taxonomic hierarchy (phylum through species) is anchored by maximum-likelihood phylogenetic trees
-    built from manually aligned 16S rRNA sequences.
+  objects: Whole-genome assemblies (WGAs) of bacterial and archaeal strains, each represented as a nucleotide
+    sequence with associated gene sequences (16S rRNA, gyrB, recA) and tetra-nucleotide composition profiles.
+  unknown: The correct species-level taxonomic assignment (or genus-level if species resolution is insufficient)
+    for each query WGA, mapping it to the appropriate node in the Linnean hierarchy of Bacteria and Archaea.
+  constraints: Some WGAs lack 16S rRNA gene sequences entirely (4,285 out of 62,362 qualified WGAs). Tetra-nucleotide
+    composition alone is biased by large-scale lateral gene transfer. Species delineation requires a hard
+    95% OrthoANI threshold. Type strain genomes may be unavailable for some taxa.
+  objective: Maximize the fraction of WGAs correctly identified at the species or subspecies level while
+    minimizing misidentification, using a pipeline that is robust to missing markers and lateral gene
+    transfer artifacts.
+  regime: 'Large-scale genomic census regime: approximately 70,000 publicly available genome assemblies
+    spanning thousands of species, where no single identification method covers all cases and computational
+    throughput matters.'
+  invariants: The 95% OrthoANI threshold for species delineation is fixed. The taxonomic hierarchy (phyla,
+    classes, orders, families, genera, species) provides a fixed structural framework. Type strain genomes
+    serve as the ground-truth anchor for each named species.
 failed_attempts:
-- approach: 16S rRNA gene alone for species identification
+- approach: 16S rRNA gene-based classification alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Nearly identical 16S rRNA gene sequences could correspond to distinct species, making
-    species-level identification unreliable when used as the sole marker.
+  why_it_failed: Even almost identical 16S rRNA gene sequences may not guarantee that two strains belong
+    to the same species, making 16S-based classification unreliable at the species level. Additionally,
+    4,285 qualified WGAs contained no 16S rRNA gene sequences at all, making purely 16S-based identification
+    impossible for those genomes.
   span: s:003
-- approach: DNA-DNA hybridization as the experimental gold standard
+- approach: DNA-DNA hybridization for species delineation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: DNA-DNA hybridization was error-prone and labor-intensive, making it impractical at the
-    scale of tens of thousands of genome assemblies in public databases.
+  why_it_failed: DNA-DNA hybridization was used to complement 16S rRNA gene-based classification but is
+    error-prone and laborious, making it impractical for genome-scale screening of tens of thousands of
+    assemblies.
   span: s:003
-- approach: Tetra-nucleotide composition as a standalone identification signal
+- approach: Tetra-nucleotide composition as sole identification method
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Tetra-nucleotide composition is not a phylogenetic approach and is prone to bias from
-    large-scale lateral gene transfer, so it cannot serve as the sole criterion for taxonomic assignment.
-  span: s:015
-- approach: 16S rRNA-only pipeline applied to all genomes
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: 4,285 out of 62,362 qualified whole-genome assemblies contained no 16S rRNA gene sequences
-    at all, meaning any pipeline relying solely on 16S rRNA would fail for those genomes.
+  why_it_failed: Tetra-nucleotide composition alone is not a phylogenetic approach and is prone to bias
+    by large-scale lateral gene transfer, which can cause distantly related organisms to appear compositionally
+    similar.
   span: s:015
 operator_interface:
   requires:
-  - A set of candidate entities each annotated with multiple complementary similarity signals (at least
-    two independent markers)
-  - A curated reference database of quality-screened exemplar entities with verified labels
-  - A scalar similarity metric computable between query and reference entities
+  - A query entity whose identity must be resolved against a curated reference set
+  - Multiple independent, partially redundant similarity signals available for the query entity
+  - A reference database with quality-controlled entries spanning the relevant taxonomic or functional
+    space
+  - A calibrated scalar-distance threshold separating same-class from different-class pairs
   produces:
-  - A corrected taxonomic/label assignment for each query entity, with a confidence flag (identified vs.
-    novel vs. unidentified)
-  - A unified database linking query entities to reference entities under a consistent hierarchical classification
+  - A taxonomically validated species-level (or equivalent class-level) assignment for each query entity
+  - A corrected label set replacing depositor-assigned labels with pipeline-verified labels
+  - A hierarchical classification tree spanning phylum-to-species granularity
   conflicts_with:
-  - When fewer than two independent similarity signals are available for a query entity, the composite
-    pipeline degrades to single-marker identification and loses its redundancy guarantee
-  - When the reference database lacks coverage for an entity's clade, the entity falls into an unidentified
-    bucket regardless of pipeline sophistication
+  - Query entity lacks all required marker signals (no gene-based or composition-based evidence available)
+  - Reference database does not yet contain representatives of the relevant class, causing false 'unidentified'
+    assignments
+  - High rates of horizontal signal transfer between lineages corrupt the composition-based filter signal
 operator_card:
-  operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A composite identification pipeline that pools candidates from multiple complementary
-    similarity signals, then reduces the final assignment to a single scalar-threshold decision against
-    a curated reference set, unifying heterogeneous evidence into one consistent label.
+  operator_class: divide_and_conquer_or_multiscale
+  abstract_form: 'A multi-stage filtering pipeline progressively narrows a large candidate set using complementary
+    coarse-grained similarity signals, then applies a decisive high-resolution scalar-distance threshold
+    at the final stage to resolve identity at the target granularity.
 
     '
-  before_state: 'A large population of entities, each carrying depositor-assigned labels of unverified
-    accuracy, with heterogeneous and incomplete marker coverage (some entities lack one or more signal
-    types).
+  before_state: 'A large set of entities with depositor-assigned labels of unknown reliability, plus a
+    curated reference set of quality-controlled exemplars, with no validated mapping between query entities
+    and reference classes.
 
     '
-  obstacle: 'No single similarity signal reliably resolves identity at the target granularity; some entities
-    are missing the primary signal entirely; and the traditional gold-standard verification method is
-    too costly to apply at scale.
+  obstacle: 'No single similarity signal achieves sufficient resolution at the target granularity: some
+    signals lack discriminative power at fine scales (ceiling effect), some are absent for a non-trivial
+    fraction of queries, and some are corrupted by large-scale transfer of signal components between lineages,
+    making any one signal insufficient for reliable classification.
 
     '
-  transformation: '(1) Screen all entities for quality. (2) For each entity, query multiple complementary
-    signals against a curated reference database and pool all candidate hits. (3) Compute a pairwise scalar
-    similarity between the entity and each candidate. (4) Apply a fixed threshold to the best similarity
-    to assign a final label or flag as novel/unidentified.
+  transformation: '(1) Screen queries for minimum quality. (2) For each query, apply multiple independent
+    coarse filters (gene-based searches and composition-based z-scores) against a reference database,
+    unioning their best hits into a candidate list that captures all plausible phylogenetic neighbours.
+    (3) Compute a high-resolution pairwise scalar distance (OrthoANI) between the query and each candidate.
+    (4) Apply a fixed threshold (95 %) to the scalar distance for final class assignment. (5) Assign ''unidentified''
+    if no candidate passes or if all coarse filters return empty.
 
     '
-  invariant_exploited: 'Redundancy across independent signals: even if one signal is absent or misleading
-    for a given entity, at least one other signal may provide a correct candidate, so the pooled candidate
-    set is robust to individual signal failure. The scalar threshold exploits the empirical observation
-    that within-species similarity clusters tightly above a cutoff while between-species similarity clusters
-    below it.
+  invariant_exploited: 'The scalar-distance threshold at the final stage exploits the empirical observation
+    that intra-class pairwise distances cluster tightly above a sharp boundary (≈ 95 %) while inter-class
+    distances fall below it, creating a near-bimodal distribution that permits a single cutoff to separate
+    classes with high precision.
 
     '
-  cost_paid: 'Requires maintaining a curated, quality-screened reference database (expensive upfront curation).
-    The scalar threshold is a hard cutoff that cannot express graded uncertainty. Entities outside the
-    reference database''s coverage are irrecoverably unidentified. Tetra-nucleotide-style composition
-    signals are non-phylogenetic and biased by horizontal transfer, limiting their standalone reliability.
+  cost_paid: 'Multiple database searches per query (gene-based + composition-based) increase computational
+    cost relative to a single-marker approach; the 95 % threshold is a fixed cutoff that may misclassify
+    borderline cases; the pipeline cannot resolve entities for which all coarse-filter signals are absent,
+    yielding a small but nonzero ''unidentified'' rate.
 
     '
   preconditions:
-  - At least two independent, complementary similarity signals must be computable for each entity
-  - A curated reference database with verified labels and quality-screened exemplars must exist
-  - A scalar similarity metric with empirically validated threshold must be available
+  - A curated reference database with quality-controlled exemplars spanning the relevant class space
+  - At least two partially independent similarity signals available per query entity
+  - A scalar-distance metric whose intra-class vs. inter-class distributions are empirically separable
+    at a fixed threshold
+  - Query entities pass a minimum quality screen before pipeline entry
   failure_modes:
-  - If all signals for an entity fall outside the reference database's coverage, the entity is assigned
-    as unidentified (36/62 362 in the source)
-  - If a non-phylogenetic signal dominates the candidate pool due to horizontal transfer bias, it may
-    introduce false candidates that survive to the threshold step
-  - Taxa lacking any representative exemplar in the reference database are entirely excluded from identification
+  - Query entity lacks all coarse-filter signals (no gene-based or composition-based evidence), yielding
+    'unidentified'
+  - Reference database is incomplete for a given class, causing false negatives at the final threshold
+    stage
+  - High rates of horizontal signal transfer between lineages corrupt the composition-based filter, admitting
+    misleading candidates
+  - Borderline cases near the 95 % threshold are sensitive to sequencing error or assembly quality, potentially
+    flipping classification
 sources:
 - id: PMC-5563544
   title: 'Introducing EzBioCloud: a taxonomically united database of 16S rRNA gene sequences and whole-genome
@@ -145,29 +149,28 @@ sources:
 solves:
 - P-introducing-ezbiocloud-a-taxonomically-united-database-o
 uses:
-- multi-signal-candidate-pooling
-- scalar-similarity-threshold-species-delineation
-- quality-screened-reference-database-construction
+- multi-marker-candidate-filtering
+- scalar-distance-threshold-delineation
 breaks_obstacle:
-- single-marker-insufficient-resolution
-- unverified-depositor-metadata
+- single-marker-resolution-ceiling
+- noisy-per-unit-variance-from-few-replicates
 depends_on: []
-combines_with:
-- PMC-7145624
+combines_with: []
 provenance:
+  memory_snapshot_sha: c3058275c288
   domain_engineer:
     role: eng-13
-    exec_on: eng-13
-    box: BoxD
-    port: '19013'
-    tok_s: 66.28
+    exec_on: eng-02
+    box: BoxA
+    port: '19002'
+    tok_s: 71.7
   clarity_editor:
     role: eng-08
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-02
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-06
+    exec_on: eng-05
     box: BoxB
   intake_triage:
     role: eng-11
@@ -175,73 +178,74 @@ provenance:
     box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-14
-    box: BoxD
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-16
+    box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A composite bioinformatics pipeline combining 16S rRNA gene, *gyrB*, *recA*, and tetra-nucleotide composition searches followed by OrthoANI calculation can automatically and correctly reassign taxonomic identity for 27 % of all qualified whole-genome assemblies in the NCBI Assembly Database, correcting 16 701 misidentified genomes [s:016].
-- **The Trick:** Rather than relying on any single marker, the pipeline casts a wide net with four complementary search signals—16S rRNA, *gyrB*, *recA*, and tetra-nucleotide z-scores—then narrows candidates through OrthoANI at a 95 % species cutoff, ensuring that even genomes lacking a 16S rRNA gene (4 285 out of 62 362) still receive a phylogenetically grounded identification [s:015].
-- **Counterfactual:** Without this composite approach, genomes missing 16S rRNA sequences would be assigned as "Unidentified," and the 16 701 mislabeled assemblies would persist in NCBI under incorrect depositor-assigned names, corrupting downstream comparative genomics and clinical microbiology [s:016].
+
+- **One-Sentence Insight:** A composite bioinformatics pipeline combining gene-based searches (16S rRNA, gyrB, recA) and tetra-nucleotide composition followed by OrthoANI calculation can taxonomically identify whole-genome assemblies at the species level, correcting 16 737 misidentified genomes (27 % of qualified WGAs) in the NCBI Assembly Database [s:016].
+- **The Trick:** Rather than relying on any single marker, the pipeline uses a multi-step composite search engine that first narrows candidates via 16S rRNA, gyrB, recA gene hits and tetra-nucleotide z-scores, then applies OrthoANI with a 95 % cutoff for final species delineation, ensuring all phylogenetically neighbouring taxa are captured before the decisive ANI computation [s:010][s:015].
+- **Counterfactual:** Without this composite approach, 4 285 WGAs lacking 16S rRNA gene sequences would have been impossible to place phylogenetically, and the 16 701 genomes with incorrect taxonomic names deposited by primary submitters would have remained misidentified [s:015][s:016].
 
 ## 1. What Was the Problem?
-Nearly 70 000 genome sequences were available in public databases such as the NCBI Assembly Database, but their taxonomic metadata—species names, genus assignments—had never been systematically curated or verified [s:005]. Depositors assigned names at submission time, and no automated pipeline checked whether those names matched the actual genomic content [s:016]. Meanwhile, the 16S rRNA gene, long the workhorse of bacterial identification, had a critical limitation: even almost identical 16S rRNA gene sequences could belong to different species, making species-level identification unreliable [s:003]. The experimental gold standard, DNA–DNA hybridization, was error-prone and laborious [s:003]. There was no unified, quality-controlled database that linked verified 16S rRNA gene sequences to whole-genome assemblies under a consistent taxonomic hierarchy for Bacteria and Archaea [s:002].
+
+Almost 70 000 genome sequences were available in primary public databases such as the NCBI Assembly Database, but their metadata and taxonomic names required substantial curation because they had been assigned originally by primary data depositors and were frequently incorrect [s:005][s:016]. The current species definition for Bacteria and Archaea is based on comparison of genome sequences between type strains and other strains in a given species, making a quality-controlled genome database with correct taxonomic information a prerequisite for exploring prokaryotic diversity, discovering novel species, and performing routine identifications [s:002]. Without such a database, researchers lacked a unified, taxonomically validated reference against which to classify newly sequenced genomes, hindering both fundamental taxonomy and clinical microbiology [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The 16S rRNA gene alone could not resolve species boundaries because nearly identical sequences could correspond to distinct species [s:003]. DNA–DNA hybridization, the traditional complement, was error-prone and labor-intensive, making it impractical at genome-database scale [s:003]. Tetra-nucleotide composition, while fast for rapid genomic comparison, is not a phylogenetic approach and is prone to bias from large-scale lateral gene transfer [s:015]. Furthermore, 4 285 out of 62 362 qualified whole-genome assemblies contained no 16S rRNA gene sequences at all, meaning any pipeline relying solely on 16S rRNA would fail for those genomes [s:015]. No existing system combined all these signals into a single automated identification workflow that could handle genomes with or without 16S rRNA genes, and no database enforced quality control on both the 16S rRNA sequences and the genome assemblies before taxonomic assignment [s:002].
+
+PCR followed by sequencing of 16S rRNA genes had revolutionized understanding of phylogeny, and comprehensive 16S rRNA gene databases covering almost all known species had significantly improved the rate of discovering novel species [s:003]. However, 16S rRNA gene-based classification has a critical limitation at the species level: even almost identical 16S rRNA gene sequences may not guarantee that two strains belong to the same species [s:003]. DNA–DNA hybridization was used to complement 16S rRNA gene-based classification, but it is error-prone and laborious [s:003]. Furthermore, tetra-nucleotide composition alone is not a phylogenetic approach and is prone to bias by large-scale lateral gene transfer [s:015]. Additionally, out of 62 362 qualified WGAs, 4 285 contain no 16S rRNA gene sequences at all, making purely 16S-based identification impossible for those genomes [s:015].
 
 ## 3. What Solution Worked
-The team built EzBioCloud, an integrated database holding a complete taxonomic hierarchy of Bacteria and Archaea represented by quality-controlled 16S rRNA gene and genome sequences [s:002]. Every whole-genome assembly in the NCBI Assembly Database was screened for low quality and then subjected to a composite identification pipeline [s:002]. The pipeline uses four complementary search signals: 16S rRNA gene sequences, *gyrB* and *recA* protein-coding phylogenetic markers, and tetra-nucleotide composition z-scores, all queried against a Reference Genome Database (RefGD) via usearch for speed [s:008]. Candidate taxa from all four signals are pooled, and final species assignment is made by OrthoANI calculation with a 95 % cutoff [s:010]. The result is a database of 61 700 species/phylotypes including 13 132 whole-genome assemblies, with 16 737 WGAs (27 %) reidentified from their original NCBI names [s:013].
+
+EzBioCloud was built as an integrated database holding the taxonomic hierarchy of Bacteria and Archaea, represented by quality-controlled 16S rRNA gene and genome sequences [s:002]. The pipeline screens all WGAs in the NCBI Assembly Database for low quality, then subjects them to a composite identification bioinformatics pipeline employing gene-based searches (16S rRNA, gyrB, recA) followed by tetra-nucleotide composition z-scores, and finally OrthoANI calculation with a 95 % cutoff for species delineation [s:002][s:010]. The database comprises 61 700 species/phylotypes organized in a hierarchy of 207 phyla, 433 classes, 1 019 orders, 2 805 families, 11 446 genera, and 387 subspecies [s:013]. The composite search engine ensures that all possible phylogenetically neighbouring taxa are chosen for final ANI calculations, overcoming the limitations of any single marker [s:015].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Quality screening:** All WGAs in the NCBI Assembly Database were screened for low quality; only qualified genomes entered the pipeline [s:002].
-2. **16S rRNA curation:** For each type strain, the best-quality 16S rRNA gene sequence was selected—preferably extracted from the whole-genome assembly; PCR-derived sequences were manually checked via secondary-structure-aware alignment using EzEditor [s:006].
-3. **Phylogenetic backbone:** Maximum-likelihood phylogenetic trees were generated per taxonomic group (phyla, classes, orders, families) from manually aligned 16S rRNA gene sequences using RAxML, establishing the hierarchical taxonomy with a 97 % similarity cutoff for phylotype recognition [s:006].
-4. **Genome annotation:** Each WGA was processed through a genome annotation pipeline that predicted 16S rRNA, *gyrB*, and *recA* genes and computed tetra-nucleotide compositions [s:008].
-5. **Composite candidate search:** The query WGA's predicted genes and tetra-nucleotide profile were searched against RefGD using usearch; best hits from all four signals were pooled into a candidate list [s:010].
-6. **OrthoANI finalization:** Pairwise OrthoANI was computed between the query and all candidates; a 95 % ANI cutoff delineated species boundaries [s:010].
-7. **Fallback handling:** If none of the four markers could identify the genome, it was assigned as "Unidentified" (36 WGAs fell into this category) [s:010].
+
+1. All WGAs in the NCBI Assembly Database were screened for low quality and processed through a genome annotation pipeline using a combination of software tools and databases [s:008].
+2. A Reference Genome Database (RefGD) was compiled holding tetra-nucleotide compositions, gyrB, and recA sequences from all available genome sequences of type or representative strains [s:008].
+3. The 16S rRNA, gyrB, and recA gene sequences of a query WGA were searched against respective databases using usearch (instead of blastn to speed up the search), and best hits were added to a candidate list [s:007][s:010].
+4. Tetra-nucleotide composition correlation values (z-scores) were calculated against all WGAs in RefGD, and best hits were added to the candidate list [s:010].
+5. Final identification was carried out by comparing OrthoANI values between the query WGA and candidates in the list, using 95 % as the cutoff for species delineation [s:010].
+6. If identification at the genus level was not possible due to lack of 16S rRNA, gyrB, and recA gene sequences, the WGA was assigned as 'Unidentified' [s:010].
+7. As a result, 42 136 WGAs were identified at the species level, 15 794 at the subspecies level, and 4 432 at the genus level, while 36 WGAs could not be identified [s:016].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a toy scenario where a query genome (WGA) is compared against three reference genomes to determine species identity via OrthoANI at a 95 % cutoff [d:toy_check]. The query has OrthoANI values of 96.2 % with Reference A, 93.1 % with Reference B, and 97.8 % with Reference C. The species assignment rule is: select the reference with the highest ANI, and if that ANI ≥ 95 %, assign the query to that reference's species; otherwise, flag as a candidate novel species [d:toy_check]. Reference C wins with 97.8 %, which exceeds 95 %, so the query is assigned to Reference C's species [d:toy_check].
+
+Consider a toy scenario where a query WGA is compared against three candidate reference genomes using OrthoANI values to determine species membership at the 95 % cutoff [d:toy_check]. The decision rule is: if OrthoANI ≥ 95 %, the query and reference belong to the same species; otherwise they do not [s:010]. Below is a deterministic numpy verification of this threshold-based species delineation identity:
 
 ```python
 # [d:toy_check]
 import numpy as np
 
 # Toy OrthoANI values between a query WGA and three reference genomes
-ref_names = ["Reference_A", "Reference_B", "Reference_C"]
-ani_values = np.array([96.2, 93.1, 97.8])  # percent identity
+# Candidate A: 98.7% (matches Blautia hansenii example from paper)
+# Candidate B: 98.6% (matches Vibrio alginolyticus example from paper)
+# Candidate C: 93.2% (below threshold, different species)
+ani_values = np.array([98.7, 98.6, 93.2])
+threshold = 95.0
 
-# Species delineation cutoff from the paper
-ANI_CUTOFF = 95.0  # percent [s:010]
+# Species delineation: ANI >= threshold means same species
+same_species = ani_values >= threshold
 
-# Step 1: find the best-matching reference
-best_idx = int(np.argmax(ani_values))
-best_ref = ref_names[best_idx]
-best_ani = ani_values[best_idx]
+# Verify: first two are same species, third is not
+assert same_species[0] == True, "Candidate A should be same species"
+assert same_species[1] == True, "Candidate B should be same species"
+assert same_species[2] == False, "Candidate C should be different species"
 
-# Step 2: apply the 95% ANI species cutoff
-if best_ani >= ANI_CUTOFF:
-    assignment = best_ref
-    status = "identified"
-else:
-    assignment = "candidate_novel_species"
-    status = "novel"
-
-# Verify the logic
-assert best_ref == "Reference_C", "Best match should be Reference_C"
-assert best_ani == 97.8, "Best ANI should be 97.8%"
-assert assignment == "Reference_C", "Query should be assigned to Reference_C"
-assert status == "identified", "Query should be identified, not novel"
-print(f"Query assigned to {assignment} (ANI={best_ani}%, status={status})")
+# Verify the count of species-level identifications
+n_same_species = np.sum(same_species)
+assert n_same_species == 2, "Exactly 2 candidates should pass species threshold"
 ```
 
+The 98.7 % ANI value corresponds to the identification of strain 6_1_63FAA as Blautia hansenii, and the 98.6 % OrthoANIu value corresponds to strain TUMSAT_H03_S5 being identified as Vibrio alginolyticus, both exceeding the 95 % species boundary [s:017][d:toy_check].
+
 ## 6. Verification & Where It Breaks
-The pipeline was validated by OrthoANI-supported reidentification: 16 701 WGAs were found to carry incorrect taxonomic names originally assigned by depositors, and these corrections were confirmed by OrthoANI values [s:016]. Concrete examples include strain 6_1_63FAA, deposited as *Lachnospiraceae bacterium* but reidentified as *Blautia hansenii* at 98.7 % ANI, and strain TUMSAT_H03_S5, deposited as *Vibrio parahaemolyticus* but reidentified as *Vibrio alginolyticus* at 98.6 % OrthoANIu [s:017]. The pipeline breaks down in two documented scenarios: first, 36 WGAs could not be identified at all by the current version of RefGD, landing in an "Unidentified" bucket [s:016]. Second, tetra-nucleotide composition alone is not phylogenetic and is biased by large-scale lateral gene transfer, which is why it is only one of four signals and never used as the sole criterion [s:015]. Additionally, taxa lacking type or representative 16S rRNA gene sequences are excluded from the database entirely [s:013], meaning the system cannot cover organisms for which no 16S rRNA sequence exists.
+
+The pipeline successfully identified 42 136 WGAs at the species level, 15 794 at the subspecies level, and 4 432 at the genus level, while only 36 WGAs could not be identified by the current version of RefGD [s:016]. The taxonomic names of 16 701 WGAs were found to be incorrect, supported by OrthoANI values, and 16 737 WGAs (27 % of total qualified WGAs) had their names changed from the original NCBI Assembly Database assignments [s:016]. The system breaks down when a WGA lacks 16S rRNA, gyrB, and recA gene sequences entirely, in which case it is assigned as 'Unidentified' [s:010]. The tetra-nucleotide composition component alone is prone to bias by large-scale lateral gene transfer, which is why it is only used as a preliminary filter and not for final species assignment [s:015]. The authors expect that the portion of WGAs identified at the species/subspecies level will increase as more genome sequences become available for type strains [s:016].
