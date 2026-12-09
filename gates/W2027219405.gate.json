@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2027219405",
+  "md_path": "streams/earth-climate/solved/2013-a-trend-preserving-bias-correction-the-isi-mip-approach-w2027219405.md",
+  "md_sha256": "2ad52e4a14e72aac4e094cb612e57430191b346cdabbca25a02de0e08b9eace0",
+  "source_sha256": "8ad639d1fb450de1d8629796fdeb5f8c76108e3ac0057e1fd18f93b416d9bb67",
+  "canonical_title": "A trend-preserving bias correction \u2013 the ISI-MIP approach",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:14:28.508141+00:00"
+}
