@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9225255",
+  "md_path": "streams/mathematics/solved/2022-global-impact-of-the-first-year-of-covid-19-vaccination-a-mathematic-pmc-9225255.md",
+  "md_sha256": "3b050cab9733f22bf3d75d7cb7a6ce9ea6d1a1914e99401508033b1ca6969c4b",
+  "source_sha256": "f98053ac2d4159623a07cb0253254cb701ec2b0cd61c8b7884e4ce52f13b34b8",
+  "canonical_title": "Global impact of the first year of COVID-19 vaccination: a mathematical modelling study",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:31:19.224849+00:00"
+}
