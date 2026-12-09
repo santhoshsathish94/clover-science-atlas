@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7319546",
+  "md_path": "streams/biology-genetics/solved/2020-netmhcpan-4-1-and-netmhciipan-4-0-improved-predictions-of-mhc-antige-pmc-7319546.md",
+  "md_sha256": "e812df3b2e943c7e4ada7e6aa8eb414ab84c6475266bcf19c43e2112feaed4f9",
+  "source_sha256": "2396c7b8e350c5a7767c7a546af98e7d2d172221cd6b25701db81e5464fa9a73",
+  "canonical_title": "NetMHCpan-4.1 and NetMHCIIpan-4.0: improved predictions of MHC antigen presentation by concurrent motif deconvolution and integration of MS MHC eluted ligand data",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:13:02.860679+00:00"
+}
