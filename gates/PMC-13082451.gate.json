@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13082451",
+  "md_path": "streams/computer-science/solved/2026-merlin-a-computed-tomography-vision-language-foundation-model-and-da-pmc-13082451.md",
+  "md_sha256": "ef8424807ba4f2d27364455e9f3aacb26b21fb4dc9ec8c32696be0217db9a398",
+  "source_sha256": "3bb9349e66568fc020d35564f51c9f9b2273093345e2eed088bd89fb9370ec44",
+  "canonical_title": "Merlin: a computed tomography vision\u2013language foundation model and dataset",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:11:48.063702+00:00"
+}
