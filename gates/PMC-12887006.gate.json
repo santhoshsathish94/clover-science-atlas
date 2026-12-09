@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12887006",
+  "md_path": "streams/engineering/solved/2026-anti-aggregation-self-assembled-monolayers-enable-high-performance-a-pmc-12887006.md",
+  "md_sha256": "b9c90ac88c0b3d6e66a410a3b22be8a6c47e3b57ca949043c082a8d3988e5bdd",
+  "source_sha256": "5fb72c45c15285ef2703c70e4d06177eb91ee60d541d0eea95a3a978350a1f72",
+  "canonical_title": "Anti-aggregation self-assembled monolayers enable high-performance and scalable perovskite solar cells",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:03:59.526005+00:00"
+}
