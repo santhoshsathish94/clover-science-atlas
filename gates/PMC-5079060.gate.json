@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5079060",
+  "md_path": "streams/earth-climate/solved/2016-thousands-of-microbial-genomes-shed-light-on-interconnected-biogeoch-pmc-5079060.md",
+  "md_sha256": "240f8e1c6e45ecb5cc8f46c7cffe1bad3437282013281d2d4f9fd52c0a3615a5",
+  "source_sha256": "f4a06a10d4b3bc26a17fd4c092b8bfcdd0250f52d4bc28b049dcf4df1abb473f",
+  "canonical_title": "Thousands of microbial genomes shed light on interconnected biogeochemical processes in an aquifer system",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:07:40.962817+00:00"
+}
