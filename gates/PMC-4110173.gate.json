@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4110173",
+  "md_path": "streams/materials/solved/2014-improved-performance-and-stability-in-quantum-dot-solar-cells-throug-pmc-4110173.md",
+  "md_sha256": "3f50fdfebaeecfa19fbe828ae3fb37954a00487780eecb90e9d3128aefcae8ad",
+  "source_sha256": "2904cea6090b1f8a67df3c432047e2240deb7698024c09ca01ee12c7f597d807",
+  "canonical_title": "Improved performance and stability in quantum dot solar cells through band alignment engineering",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:03:01.912660+00:00"
+}
