@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4538456",
+  "md_path": "streams/engineering/solved/2015-fast-anion-exchange-in-highly-luminescent-nanocrystals-of-cesium-lea-pmc-4538456.md",
+  "md_sha256": "c574b93f6dbcbc822bef6735fba2f3bf7b55c3f533612cc7306105ab413c4ea8",
+  "source_sha256": "a816235ed1e9cb17def5a97f46aed891ea5b6dbcdefe181ee3de218a32f9e753",
+  "canonical_title": "Fast Anion-Exchange in Highly Luminescent Nanocrystals of Cesium Lead Halide Perovskites (CsPbX3, X = Cl, Br, I)",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:36:17.703619+00:00"
+}
