@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1003.1145",
+  "md_path": "streams/physics/solved/2010-helical-liquids-and-majorana-bound-states-in-quantum-wires-arxiv-1003.1145.md",
+  "md_sha256": "f33a55c6050cd9049c9ead10c5d8166f82ba84ffd68135bc2d4663d917777155",
+  "source_sha256": "8912430ef846daee9c0f14a5a3fa8352425bbcc8885d2325b9f28b76f37c2e39",
+  "canonical_title": "Helical Liquids and Majorana Bound States in Quantum Wires",
+  "canonical_year": 2010,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:33:03.987428+00:00"
+}
