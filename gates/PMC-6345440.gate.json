@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6345440",
+  "md_path": "streams/ai-solved-science/solved/2019-predicting-survival-from-colorectal-cancer-histology-slides-using-de-pmc-6345440.md",
+  "md_sha256": "5974f8ce386959ef386cf448907cdebd8f98ae22111cdf362b4fb6c4a8c26589",
+  "source_sha256": "91929dceb1d39605fdf0f0423065bac446d1d66c6cbd36a0b21d675a812bb772",
+  "canonical_title": "Predicting survival from colorectal cancer histology slides using deep learning: A retrospective multicenter study",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:09:48.610453+00:00"
+}
