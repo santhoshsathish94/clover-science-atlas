@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4841236",
   "md_path": "streams/chemistry/solved/2016-decarboxylative-cross-electrophile-coupling-of-n-hydroxyphthalimide-pmc-4841236.md",
-  "md_sha256": "e050de5a60ccb2d44886c6ef9f530011f65a1bfe1b85975765a1848076c731e4",
+  "md_sha256": "c595f8d17a2a7ee9dc2c1e25a9dbf9b06a6908518149e1e84df002b97b0e8048",
   "source_sha256": "2428b2472506f6340e6e25ed97ad840062618b32e6990dd7d6a496803bc11987",
   "canonical_title": "Decarboxylative Cross-Electrophile Coupling of N -Hydroxyphthalimide Esters with Aryl Iodides",
   "canonical_year": 2016,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T12:34:27.425610+00:00"
+  "verified_at": "2026-12-09T12:34:41.246144+00:00"
 }
