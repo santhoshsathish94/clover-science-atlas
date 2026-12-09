@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2121990892",
+  "md_path": "streams/materials/solved/2007-a-graphene-field-effect-device-w2121990892.md",
+  "md_sha256": "ae6e71f27fef8edab348526929fa8528e2fa1ea8b8e72ee6a380ae930ffc9e6e",
+  "source_sha256": "e82403cd0729c2649f74eb532c87bd1fd3709a0761c4e952c2ad075cfb863992",
+  "canonical_title": "A Graphene Field-Effect Device",
+  "canonical_year": 2007,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:11:56.811948+00:00"
+}
