@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3276682",
+  "md_path": "streams/medicine/solved/2012-inflammasome-mediated-dysbiosis-regulates-progression-of-nafld-and-o-pmc-3276682.md",
+  "md_sha256": "92e34c22109f74203e887bc7f7985dab2a9dff59786e2344abdb58823da4f051",
+  "source_sha256": "29eb1020980f1c1f81db43483ae1990abaa846b84b73791173b83d0c8641cf67",
+  "canonical_title": "Inflammasome-mediated dysbiosis regulates progression of NAFLD and obesity",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:35:27.230177+00:00"
+}
