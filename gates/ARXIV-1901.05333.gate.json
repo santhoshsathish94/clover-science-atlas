@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1901.05333",
+  "md_path": "streams/earth-climate/solved/2019-laboratory-investigations-of-the-bending-rheology-of-floating-saline-arxiv-1901.05333.md",
+  "md_sha256": "565986ccaf2a9d8c170743286d6c8a8a4ee02cbc1efcff06f0c0a92b99e63057",
+  "source_sha256": "fe6c55dc106d60b0a8076709054787a00c8acba57060fbae184d85c67000565e",
+  "canonical_title": "Laboratory investigations of the bending rheology of floating saline ice, and physical mechanisms of wave damping, in the HSVA ice tank",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:49:44.701746+00:00"
+}

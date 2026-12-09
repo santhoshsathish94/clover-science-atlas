@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:31 UTC] `ARXIV-2212.02628` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-08 23:37 UTC] `ARXIV-2604.26295` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:41 UTC] `ARXIV-0906.0429` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("In this paper, we review the electrification processes of a thunderstorm, lightning processes and their a
 - [2026-12-08 23:46 UTC] `ARXIV-2202.03182` (`rejected_triage`): eng-11 rejected (METHOD): The paper is a mission concept / instrument proposal (C3IEL) still at the end of Phase A. It describes a planned constellation of nanosatell
@@ -19,3 +18,4 @@
 - [2026-12-09 00:37 UTC] `ARXIV-2006.02581` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 30, in <module>\nAssertionError: Median probability should map to Z≈0, got 1.1774101235221501'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:38 UTC] `ARXIV-2012.04996` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
 - [2026-12-09 00:45 UTC] `ARXIV-1809.06467` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
+- [2026-12-09 00:49 UTC] `ARXIV-1901.05333` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
