@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1504.03028",
+  "md_path": "streams/physics/solved/2015-strongly-constrained-and-appropriately-normed-semilocal-density-func-arxiv-1504.03028.md",
+  "md_sha256": "996e7298aef2bf4a351c9b73f86f0982c992f8b263ed3151f99e4e637d943634",
+  "source_sha256": "c0f57f147e9b562d8532e0684fca28ceee54b2af162635fe12b1b8f2a95c8c3b",
+  "canonical_title": "Strongly Constrained and Appropriately Normed Semilocal Density Functional",
+  "canonical_year": 2015,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:02:47.096826+00:00"
+}
