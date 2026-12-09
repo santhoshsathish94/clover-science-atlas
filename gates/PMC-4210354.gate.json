@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4210354",
+  "md_path": "streams/neuroscience/solved/2014-engineering-a-memory-with-ltd-and-ltp-pmc-4210354.md",
+  "md_sha256": "4403b848b8535872445393cb2e88a40bf6bcf911a46050c7c061b7f7aa60ebb8",
+  "source_sha256": "154fc20b07fd5a5aa9ee79565b3c433e521f4c65052456b9781d6ced76aa589c",
+  "canonical_title": "Engineering a memory with LTD and LTP",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:18:16.583879+00:00"
+}
