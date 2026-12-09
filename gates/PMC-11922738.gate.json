@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11922738",
+  "md_path": "streams/materials/solved/2025-a-generative-model-for-inorganic-materials-design-pmc-11922738.md",
+  "md_sha256": "fe34d3510cfe01c236ccf986148c53cb81ff4bd69b48ecce2cf53d96ebac742e",
+  "source_sha256": "203a0a78a833b2d525dbd206afa13e71f37b1ca31c2ba49116664f9a8bbdc265",
+  "canonical_title": "A generative model for inorganic materials design",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:02:14.122677+00:00"
+}
