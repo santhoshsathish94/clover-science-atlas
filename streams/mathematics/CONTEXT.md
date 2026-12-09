@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:23 UTC] `ARXIV-2104.04850` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
 - [2026-12-09 01:25 UTC] `ARXIV-2107.01311` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:30 UTC] `ARXIV-1907.05603` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
 - [2026-12-09 01:34 UTC] `ARXIV-1511.05741` (`rejected_triage`): eng-11 rejected (SURVEY): The paper explicitly self-identifies as a review: "The present article reviews the most recent theoretical and methodological developments f
@@ -19,3 +18,4 @@
 - [2026-12-09 01:45 UTC] `ARXIV-2303.09521` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 01:53 UTC] `ARXIV-2409.02159` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_lifting)
 - [2026-12-09 01:56 UTC] `PMC-3881361` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
+- [2026-12-09 01:57 UTC] `PMC-7121484` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive epidemiological analysis of the first 425 laboratory-confirmed NCIP cases in Wuhan. It reports demographic charac
