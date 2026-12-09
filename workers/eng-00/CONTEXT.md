@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract exact mathematical problem, why prior proof methods hit a wall, the key proof/construction trick, a tiny numeric/toy walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:59 UTC] `ARXIV-0911.1393` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:59 UTC] `ARXIV-2206.03866` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:02 UTC] `W2132984323` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:04 UTC] `W2842089854` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 - [2026-12-09 02:11 UTC] `W2116341229` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 22, in <module>\nAssertionError: S*T*S should equal T^{-1}'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:12 UTC] `W2061356302` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 02:13 UTC] `W2097673562` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:13 UTC] `PMC-6350423` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a pedagogical tutorial/review that restates well-known descriptive statistics (mean, median, mode, SD, CV) and standard normali
