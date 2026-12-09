@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:30 UTC] `ARXIV-1206.4896` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
 - [2026-12-09 00:33 UTC] `ARXIV-1203.2447` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 36, in <module>\nAssertionError: Asymptotic magnitude check failed: ratio=5108.710477080146'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:37 UTC] `ARXIV-1210.0462` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
 - [2026-12-09 00:39 UTC] `ARXIV-1208.6110` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-09 01:24 UTC] `ARXIV-1905.12497` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 01:27 UTC] `ARXIV-1909.09435` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a comprehensive spectroscopic characterisation study of SnV⁻ centres in diamond — measuring single-photon emission, polarisatio
 - [2026-12-09 01:32 UTC] `ARXIV-1911.03703` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports a systematic ARPES and DFT study of the electronic band structure of EuIn₂As₂ across its magnetic phase transition. While
+- [2026-12-09 01:36 UTC] `ARXIV-0811.4412` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
