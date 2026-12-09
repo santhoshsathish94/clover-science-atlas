@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2111.12533",
+  "md_path": "streams/mathematics/solved/2021-tight-bounds-on-the-expected-number-of-holes-in-random-point-sets-arxiv-2111.12533.md",
+  "md_sha256": "e094dc2a99f1fa67df54635181b4135aa8dccff967ed4560023828b53b879faf",
+  "source_sha256": "0f279f5ae4ce8478f8e802f78b7a1de846e3cde3db3e8ccaeb9d2bdf276a3bc6",
+  "canonical_title": "Tight bounds on the expected number of holes in random point sets",
+  "canonical_year": 2021,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:20:46.291695+00:00"
+}
