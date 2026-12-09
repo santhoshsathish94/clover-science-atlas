@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12119322",
+  "md_path": "streams/earth-climate/solved/2025-a-foundation-model-for-the-earth-system-pmc-12119322.md",
+  "md_sha256": "386f109ba014ded263e9c4b70856d5906073fb71c1c7343f05fdd15bca8a222d",
+  "source_sha256": "8bfdaee2ae782fad70ef2002ff448c6fcbc11d56d8ae8bd3bfe488a7000bb7bc",
+  "canonical_title": "A foundation model for the Earth system",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:33:23.161570+00:00"
+}
