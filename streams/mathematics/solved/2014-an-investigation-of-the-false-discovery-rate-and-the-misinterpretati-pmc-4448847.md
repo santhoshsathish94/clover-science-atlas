@@ -78,66 +78,72 @@ operator_interface:
   requires:
   - A known or estimable prevalence (base rate) of true effects among all tests performed
   - A known or estimable power (sensitivity) of the test under the alternative hypothesis
-  - A known significance threshold α (specificity = 1 − α)
-  - Binary outcome classification (positive / negative) per test
+  - A fixed significance threshold α controlling the false-positive rate under the null
   produces:
-  - A concrete numerical false discovery rate (FDR) conditional on a positive result
-  - A calibrated mapping from (prevalence, power, α) to expected proportion of false positives among discoveries
-  - A quantified effect-size inflation factor among significant results
+  - A concrete false discovery rate (FDR) — the conditional probability that a significant result is a
+    false positive given prevalence, power, and α
+  - A tree-diagram or simulation-based decomposition of positive results into true and false components
   conflicts_with:
-  - When prevalence of true effects is unknown or unestimable, the FDR cannot be computed and the operator
-    degenerates to a parametric family of possible values
-  - When test assumptions (e.g., normality, independence) are violated, the simulated or tree-diagram
+  - When the prevalence of true effects is unknown or unestimable, the FDR cannot be computed and the
+    operator degenerates to a parametric family of possible values
+  - When test assumptions (e.g., distributional form, independence) are violated, the simulated or analytic
     FDR is unreliable
 operator_card:
-  operator_class: randomized_or_monte_carlo_sampling
-  abstract_form: 'Replace a conditional-probability quantity that is routinely misread by computing it
-    explicitly via a two-branch mixture model (null branch and alternative branch) weighted by prevalence,
-    then verify the analytic result by large-scale stochastic simulation of both branches.
+  operator_class: unclassified_novel
+  proposed_operator_class: base_rate_conditional_decomposition
+  abstract_form: 'Map a conditional-probability tree from a well-understood domain (diagnostic screening
+    with prevalence, sensitivity, specificity) onto a structurally isomorphic but misinterpreted domain
+    (significance testing with effect prevalence, power, α), then compute the conditional probability
+    of a false positive given a positive result by decomposing the positive-result population into true
+    and false components weighted by their respective base rates.
 
     '
-  before_state: 'A decision-maker observes a single scalar test statistic (p-value) from a hypothesis
-    test and interprets it as the probability that the result is a false positive, conflating P(data |
-    null) with P(null | data).
+  before_state: 'A decision-making framework where a single scalar statistic (analogous to a p-value)
+    is routinely misread as the posterior probability that a finding is real, despite the statistic being
+    defined only under the null hypothesis. The population of tests contains an unknown mixture of null
+    and alternative cases, and no decomposition of positive results into true/false components is performed.
 
     '
-  obstacle: 'The quantity of interest—P(null | significant)—requires Bayes-style inversion that demands
-    two additional parameters (prevalence of real effects and test power) which are absent from the p-value
-    alone; without them the conditional probability is structurally underdetermined, and the standard
-    pedagogical fix (restate the definition) has failed to correct the misinterpretation.
+  obstacle: 'The conditional probability P(real effect | significant result) is not computable from the
+    null-conditional statistic alone; it requires the prior prevalence of real effects and the test''s
+    power under the alternative. Without these two additional quantities, the researcher lacks the information
+    needed to compute the long-run false discovery rate, yet the missing quantities are structurally invisible
+    in the standard reporting framework.
 
     '
-  transformation: '(1) Map the hypothesis-testing scenario onto a two-branch mixture: a null branch with
-    probability (1 − π) producing false positives at rate α, and an alternative branch with probability
-    π producing true positives at rate equal to power. (2) Compute FDR = (1 − π)·α / [(1 − π)·α + π·power]
-    via a tree diagram. (3) Validate by running N simulated tests under each branch, combining them at
-    the correct mixture weights, and measuring the empirical proportion of false positives among all positives.
+  transformation: 'Construct a two-branch tree diagram (null branch with probability N₀/N and false-positive
+    rate α; alternative branch with probability N₁/N and detection rate = power), compute the expected
+    counts of false positives (N₀ × α) and true positives (N₁ × power) among all positive results, and
+    report FDR = (N₀ × α) / (N₀ × α + N₁ × power). Validate by Monte Carlo simulation: sample from both
+    branches at the stated mixture proportions, apply the threshold, and empirically measure the fraction
+    of positives that are false.
 
     '
-  invariant_exploited: 'The law of total probability applied to a binary latent state (null vs. real effect):
-    the marginal probability of a positive result decomposes as a prevalence-weighted sum of branch-conditional
-    rates, making the posterior odds computable once all three parameters are known.
+  invariant_exploited: 'The structural isomorphism between diagnostic screening (prevalence, sensitivity,
+    specificity → FDR) and significance testing (effect prevalence, power, α → FDR) — both are instances
+    of Bayes'' theorem applied to a binary latent state with known conditional probabilities, so the same
+    tree-decomposition arithmetic applies identically in both domains.
 
     '
-  cost_paid: 'Requires knowledge or estimation of the prevalence π of true effects, which is typically
-    unknown and field-dependent; the FDR is therefore only as reliable as this estimate. Additionally,
-    large-scale simulation (10⁵ trials) is needed for verification, though the analytic formula itself
-    is closed-form.
+  cost_paid: 'Requires knowledge or estimation of the prevalence of true effects (N₁/N), which is typically
+    unknown and field-dependent; the FDR is therefore only as reliable as this prior estimate. Additionally,
+    the analytic formula assumes exact test calibration (e.g., correct Type I error rate, correct power),
+    so model misspecification inflates the true FDR beyond the computed value.
 
     '
   preconditions:
-  - A binary hypothesis test with a known or fixed significance threshold α
-  - A known or estimable power (probability of rejecting the null when the alternative is true)
-  - A known or estimable prevalence π of real effects among all tests conducted
-  - Test assumptions (distributional form, independence) hold at least approximately
+  - The test's Type I error rate α is correctly calibrated under the null hypothesis
+  - The test's power under the alternative is known or estimable
+  - The prevalence of true effects among all tests is known or can be reasonably estimated
+  - Test assumptions (distributional form, independence, sample size adequacy) are satisfied
   failure_modes:
-  - When π is unknown or highly uncertain, the computed FDR is itself uncertain and may span a wide range
-    (e.g., π = 0.05 gives FDR ≈ 62%, π = 0.50 gives FDR ≈ 6%)
-  - When test assumptions are violated (non-normal data, correlated tests, improper randomization), the
-    nominal α and power do not reflect actual operating characteristics, invalidating the tree-diagram
-    calculation
-  - When the alternative hypothesis is composite (wide range of true effect sizes), a single power value
-    is insufficient and the FDR becomes a mixture over effect sizes
+  - When prevalence of true effects is very low (e.g., exploratory research), FDR approaches 1 even at
+    strict α, making any single significant result nearly uninformative
+  - When test assumptions are violated (non-normal data, correlated tests, p-hacking), the nominal α and
+    power are miscalibrated and the computed FDR underestimates the true false discovery rate
+  - When effect sizes are heterogeneous across the alternative branch, a single power value is insufficient
+    and the FDR formula becomes an approximation whose accuracy depends on the variance of true effect
+    sizes
 sources:
 - id: PMC-4448847
   title: An investigation of the false discovery rate and the misinterpretation of p -values
@@ -152,7 +158,7 @@ breaks_obstacle:
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: 7c0e3b3dbf5b
+  memory_snapshot_sha: 3ebd5f3841e9
   domain_engineer:
     role: eng-00
     exec_on: eng-00
@@ -161,25 +167,25 @@ provenance:
     tok_s: 62.15
   clarity_editor:
     role: eng-08
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-06
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-06
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-16
+    box: BoxE
     score: 5
 ---
 
