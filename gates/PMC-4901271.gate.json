@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4901271",
+  "md_path": "streams/neuroscience/solved/2016-comparison-of-deep-neural-networks-to-spatio-temporal-cortical-dynam-pmc-4901271.md",
+  "md_sha256": "ac4158332237f2b606ab7efad55b7a84e94ddb3bc7b725ee6af03ed1b4b91a1f",
+  "source_sha256": "3477bb03ed5a765d741adfe6f7d3b93084c6c8db5d5002db6cba6ecc0613a520",
+  "canonical_title": "Comparison of deep neural networks to spatio-temporal cortical dynamics of human visual object recognition reveals hierarchical correspondence",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:21:36.988097+00:00"
+}
