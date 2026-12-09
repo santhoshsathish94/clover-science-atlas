@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8762581",
+  "md_path": "streams/medicine/solved/2020-b-cells-and-tertiary-lymphoid-structures-promote-immunotherapy-respo-pmc-8762581.md",
+  "md_sha256": "131e44ef2852e93af8eaf2561bcc498dd31a897baeef315e96ababeeac631c73",
+  "source_sha256": "4b7b5cee1b515519808d784b918bed026cdd923a561713255473596928ce159b",
+  "canonical_title": "B cells and tertiary lymphoid structures promote immunotherapy response",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:36:28.876402+00:00"
+}
