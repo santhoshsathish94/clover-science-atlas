@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3125133634",
+  "md_path": "streams/economics/solved/2004-from-physical-to-human-capital-accumulation-inequality-and-the-proce-w3125133634.md",
+  "md_sha256": "22f8ec2671d8a957e8edea0bd95f9435ba8aecb3c89a6aa47929a0afd8831f7c",
+  "source_sha256": "7721c0a0c112923462cf4200fde3dc516b4e8518f26d3f615807508048e5f2c5",
+  "canonical_title": "From Physical to Human Capital Accumulation: Inequality and the Process of Development",
+  "canonical_year": 2004,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:55:18.393987+00:00"
+}
