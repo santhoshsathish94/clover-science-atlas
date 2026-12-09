@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1404.3606",
+  "md_path": "streams/computer-science/solved/2015-pcanet-a-simple-deep-learning-baseline-for-image-classification-arxiv-1404.3606.md",
+  "md_sha256": "55421aaef6cd813f48b3a628919e7b5540e5adc5524ecb07b30fd8e92890dccd",
+  "source_sha256": "f334c6f9badd125c89ad23766195afe3ade6c26a1a56afd163dc53b9b8b0f032",
+  "canonical_title": "PCANet: A Simple Deep Learning Baseline for Image Classification?",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:17:12.638949+00:00"
+}
