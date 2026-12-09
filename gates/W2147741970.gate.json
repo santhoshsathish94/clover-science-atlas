@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2147741970",
+  "md_path": "streams/mathematics/solved/2003-monotone-control-systems-w2147741970.md",
+  "md_sha256": "61ef634ba25d36799e5fad0d36b6ff7b71dfeae913d25f7b13f9e1191c132a48",
+  "source_sha256": "fc31d6d3b6fe5a75c629c6cd679a34a0743af1c01b0569d6fecb0b292572f8ae",
+  "canonical_title": "Monotone control systems",
+  "canonical_year": 2003,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:49:22.449652+00:00"
+}
