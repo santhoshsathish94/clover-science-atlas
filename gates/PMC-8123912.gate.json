@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8123912",
+  "md_path": "streams/ai-solved-science/solved/2021-deep-emotion-facial-expression-recognition-using-attentional-convolu-pmc-8123912.md",
+  "md_sha256": "912b72b27d83d23ea5641daf54f24facebb7702fc26093e9234b76e47f428fbc",
+  "source_sha256": "ef686727bac865e8cf9cdff5133a95979c376caaa9a00ff60f4129a62b108b85",
+  "canonical_title": "Deep-Emotion: Facial Expression Recognition Using Attentional Convolutional Network",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:12:07.936965+00:00"
+}
