@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1405.5038",
+  "md_path": "streams/materials/solved/2015-high-efficiency-dielectric-huygens-surfaces-arxiv-1405.5038.md",
+  "md_sha256": "0ea12819b9a05dfdc3aa86fb072c3b2d51bc25c632e5e35b4db8a02a1f259277",
+  "source_sha256": "d880cdab5a5ad0b623507a6ad3837989ade49a79ecc8921a1e05202e6f9740e2",
+  "canonical_title": "High\u2010Efficiency Dielectric Huygens\u2019 Surfaces",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:12:37.708445+00:00"
+}
