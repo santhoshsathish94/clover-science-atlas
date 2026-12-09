@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2502.06608",
+  "md_path": "streams/computer-science/solved/2025-triposg-high-fidelity-3d-shape-synthesis-using-large-scale-rectified-arxiv-2502.06608.md",
+  "md_sha256": "b68baab609156e76f9ab0ec695f4b57444875ef370dd48ab10cf6daf15dabc40",
+  "source_sha256": "bc4327f5c0821d2be39a91a46b7fc67368beed8d29431e7215b42b4f1652012e",
+  "canonical_title": "TripoSG: High-Fidelity 3D Shape Synthesis Using Large-Scale Rectified Flow Models",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:20:30.322207+00:00"
+}
