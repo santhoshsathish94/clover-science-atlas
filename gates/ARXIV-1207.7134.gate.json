@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1207.7134",
+  "md_path": "streams/computer-science/solved/2012-improved-approximation-algorithms-for-low-density-instances-of-the-m-arxiv-1207.7134.md",
+  "md_sha256": "fba6c596bd7239ab709be429b70fbc21ea7250a5630e5ade9833726dbe9917ce",
+  "source_sha256": "ca7e17714d6c4d65fb4aa4fdb4059b2e794b28cc1fe422f0dea0813d7c29ae6c",
+  "canonical_title": "Improved approximation algorithms for low-density instances of the Minimum Entropy Set Cover Problem",
+  "canonical_year": 2012,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:43:15.182732+00:00"
+}
