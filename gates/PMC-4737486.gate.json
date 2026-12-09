@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4737486",
+  "md_path": "streams/neuroscience/solved/2016-oxytocin-dependent-consolation-behavior-in-rodents-pmc-4737486.md",
+  "md_sha256": "4fd66e588cd1e0f7c1aba4609a595fe518776b4d0910cce7613d5b7fca00579f",
+  "source_sha256": "17bc0d01adf18548e2db18d935c1bd916fe8650b8c7fd08ae835a25105687057",
+  "canonical_title": "Oxytocin-dependent consolation behavior in rodents",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:05:50.709126+00:00"
+}
