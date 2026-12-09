@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2015053255",
+  "md_path": "streams/earth-climate/solved/2010-global-threats-to-human-water-security-and-river-biodiversity-w2015053255.md",
+  "md_sha256": "72bd4342a439aa40d5dcb309a4065c3e749ca9fe93b4db284d3030f45c6422b9",
+  "source_sha256": "eb739c11fd5005a10f985fb3942200b59e88298bbd816bd68c2b6f4e68e26087",
+  "canonical_title": "Global threats to human water security and river biodiversity",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:40:36.139123+00:00"
+}
