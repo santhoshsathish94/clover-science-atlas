@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8137882",
+  "md_path": "streams/ai-solved-science/solved/2021-med-bert-pretrained-contextualized-embeddings-on-large-scale-structu-pmc-8137882.md",
+  "md_sha256": "886d77fdd2582acd8b0f27bc291a4cb9002f0c66dc5ddba523c158fbe4d52485",
+  "source_sha256": "1e062ac0aa032883717cb42d39b3d0a5aac143d2211508493399776bc2a89138",
+  "canonical_title": "Med-BERT: pretrained contextualized embeddings on large-scale structured electronic health records for disease prediction",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:54:37.152106+00:00"
+}
