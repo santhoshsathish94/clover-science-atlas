@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10227069",
+  "md_path": "streams/materials/solved/2023-computation-based-regulation-of-excitonic-effects-in-donor-acceptor-pmc-10227069.md",
+  "md_sha256": "9abb01aa5aafb1c04d3dd65b9efc5456d37cccc09645cf1d432fac9797bb077e",
+  "source_sha256": "792435d075472a3ab74aa872901d4beaea5bcb2e8174d0aadf35f9f313c82709",
+  "canonical_title": "Computation-based regulation of excitonic effects in donor-acceptor covalent organic frameworks for enhanced photocatalysis",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:28:29.910009+00:00"
+}
