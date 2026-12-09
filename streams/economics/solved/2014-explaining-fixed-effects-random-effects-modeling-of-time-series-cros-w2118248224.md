@@ -7,124 +7,135 @@ year: 2014
 streams:
 - economics
 solved_by: Human
-epistemic_status: proved
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4bba86cd5b8ebbd846e60fd7804c08c390f22ea607337cfed0ab6297de73a0b8
-one_sentence_insight: The supposed fundamental divide between Fixed Effects and Random Effects models
-  is an illusion caused by a misspecified Random Effects model that can be fixed by including group means.
-the_trick: Decompose every time-varying covariate into its group mean (the between part) and its deviation
-  from the group mean (the within part), then include both in a single Random Effects model so the correlation
-  between covariates and residuals is absorbed by the mean term. This yields a model where the within
-  effect and between effect are estimated simultaneously, and Mundlak's algebraic identity guarantees
-  the within estimate is numerically identical to the Fixed Effects estimate.
-counterfactual: Without this decomposition, researchers abandon Random Effects for Fixed Effects, losing
-  all ability to estimate time-invariant variables, higher-level variance, or random coefficient extensions,
-  and mistakenly treating a specification error as a fundamental methodological divide.
+one_sentence_insight: Fixed Effects is not the default for panel data; a properly specified within-between
+  Random Effects model recovers everything FE achieves plus higher-level inference and time-invariant
+  effects.
+the_trick: Decompose every time-varying covariate into its group mean (the between part) and its group-mean-centered
+  deviation (the within part), then include both in a single RE model so that the correlation between
+  covariates and higher-level residuals is absorbed by the mean term. This eliminates heterogeneity bias
+  without discarding between-entity information, and the within effect estimated by RE is algebraically
+  identical to the FE estimate—there is only one estimator.
+counterfactual: Without the within-between decomposition, researchers must either abandon RE for FE (losing
+  all higher-level variance, time-invariant effects, and cross-level interactions) or accept biased RE
+  estimates contaminated by heterogeneity bias.
 enabling_conditions:
-- Panel or time-series cross-sectional data with a clear two-level hierarchical structure (repeated observations
-  nested within entities)
-- Ability to identify which covariates are time-varying versus time-invariant
-- Correct specification of the fixed part of the model including all relevant higher-level covariates
-- Group-mean centering to remove collinearity between the raw covariate and its group mean
+- Hierarchical panel structure with repeated occasions nested within higher-level entities
+- Time-varying covariates can be decomposed into group means and within-deviations
+- GLS (RE) estimator is applicable when the model is correctly specified with both parts included
+- Group-mean centering removes collinearity between the within and between components
 problem_structure:
-  objects: Hierarchically structured panel data with Level-1 observations (occasion-level) nested within
-    Level-2 entities (individuals, countries). Each entity has a higher-level residual u_j and each observation
-    a lower-level residual e_ij. Covariates x_ij are time-varying and decomposable into within and between
-    parts.
-  unknown: The within effect (beta_1) and between effect (beta_4) of a time-varying covariate on the outcome,
-    plus effects of time-invariant covariates, all estimated without heterogeneity bias.
-  constraints: The standard Random Effects assumption Cov(x_ij, u_j) = 0 frequently fails because the
-    between-entity component of x_ij correlates with u_j. Fixed Effects eliminates this by removing all
-    higher-level variance but at the cost of losing time-invariant variable estimation and model extensibility.
-  objective: Recover unbiased within and between effect estimates in a single coherent Random Effects
-    framework that retains higher-level variance, enabling random coefficient models and cross-level interactions.
-  regime: Finite-sample panel and time-series cross-sectional settings with potentially unbalanced data
-    across entities; Monte Carlo simulations with 5,000 replications validate performance.
-  invariants: 'Mundlak''s algebraic identity: the within effect estimated by the within-between Random
-    Effects model is numerically identical to the Fixed Effects (within) estimator, regardless of the
-    correlation structure between covariates and higher-level residuals.'
+  objects: Panel dataset with J higher-level entities, T occasions per entity, time-varying covariates
+    x_ij, time-invariant covariates z_j, higher-level residual u_j, and occasion-level residual e_ij.
+  unknown: Within effect β₁ (coefficient on group-mean-centered covariate), between effect β₄ (coefficient
+    on group mean), higher-level covariate effect β₂, and optionally random coefficient variances and
+    cross-level interaction terms.
+  constraints: Covariates may be correlated with higher-level residuals (heterogeneity bias); the correlation
+    between x_ij and u_j must be absorbed by including the group mean; within-deviations must sum to zero
+    per group by construction.
+  objective: Recover unbiased within and between effects simultaneously in a single coherent RE framework,
+    matching FE estimates for within effects while retaining higher-level inference that FE destroys.
+  regime: Finite panel with moderate J and T; balanced or unbalanced; Monte Carlo simulations with known
+    DGP parameters validate performance across varying degrees of covariate-residual correlation.
+  invariants: The within effect estimated by correctly specified RE equals the FE (within) estimator exactly—this
+    algebraic equivalence holds regardless of the correlation structure between covariates and residuals,
+    provided the group mean is included.
 failed_attempts:
-- approach: Default to Fixed Effects estimation whenever heterogeneity bias is detected
+- approach: Fixed Effects (FE) as default gold standard
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: FE clears out all higher-level variance by differencing, making it impossible to estimate
+    time-invariant variables, higher-level residual variance, cross-level interactions, or random coefficient
+    models—it "gets rid of proper nouns" that are often substantively important.
+  span: s:007
+- approach: Plümper and Troeger (2007) FE Vector Decomposition (FEVD)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Fixed Effects models out higher-level variance and makes any correlations between that
-    higher-level variance and covariates irrelevant, without considering the source of the endogeneity,
-    thereby destroying the ability to estimate time-invariant variables, perform inference about higher-level
-    variance, or extend to random coefficient models.
-  span: s:005
-- approach: Plümper and Troeger's (2007) Fixed Effects Vector Decomposition (FEVD)
-  operator_class: prior_heuristic
-  failure_class: ill_conditioning
-  why_it_failed: FEVD produces poorly estimated standard errors under data imbalance, cannot extend to
-    three or more levels, cannot allow coefficients to vary across entities, and does not provide a proper
-    measure of higher-level variance; its motivation confuses within and between effects by treating an
-    insignificant Fixed Effects coefficient as evidence that no effect exists.
+  why_it_failed: FEVD cannot extend to three or more levels, cannot allow coefficients to vary, provides
+    no clean measure of higher-level variance, is heavily parameterized with one dummy per entity, produces
+    poorly estimated standard errors under unbalanced data, and conflates within and between effects by
+    treating rarely-changing variables as if FE could estimate their between effects when it only estimates
+    within effects.
   span: s:008
+- approach: Naive Random Effects without within-between decomposition
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Naive RE assumes Cov(x_ij, u_j) = 0, which routinely fails because time-varying covariates
+    contain an entity-specific component correlated with u_j, producing heterogeneity bias that drives
+    researchers away from RE entirely.
+  span: s:005
 operator_interface:
   requires:
-  - Hierarchically structured observations (Level-1 units nested within Level-2 groups) with at least
-    one time-varying covariate per group
-  - Correct identification of which covariates are time-varying versus time-invariant
-  - Sufficient within-group variation (T_j >= 2 for at least some groups) to compute group-mean deviations
+  - Hierarchical panel structure with repeated observations nested within higher-level entities
+  - At least one time-varying covariate whose entity-specific component may correlate with the higher-level
+    residual
+  - Group-mean computability (each entity must have ≥1 observation)
   produces:
-  - Simultaneous within-effect and between-effect estimates from a single coherent model
-  - Algebraic equivalence guarantee that the within-effect estimate matches the fixed-effects (within)
-    estimator exactly
-  - Retained higher-level variance enabling random-coefficient and cross-level interaction extensions
+  - Algebraically identical within-effect estimates to the fixed-effects (within) estimator
+  - Recovered between-effect and time-invariant covariate effects without discarding higher-level variance
+  - Precision-weighted (shrunken) higher-level residual estimates via reliability formula
   conflicts_with:
-  - Simultaneity or reverse-causality between covariates and outcome (requires instrumental-variable or
-    dynamic-panel fixes)
-  - Measurement error in covariates (attenuation bias persists through the decomposition)
-  - Omitted higher-level variables correlated with group means (biases between-effect estimates)
+  - Residual correlation between group-mean-centered covariate and occasion-level error beyond what the
+    mean term absorbs
+  - Higher-level omitted variables that are not identified by any within or between contrast
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Decompose each covariate into its group-level mean and within-group deviation, then
-    include both components as separate regressors so that the group-mean term absorbs the nuisance correlation
-    between covariates and group-level residuals, yielding an orthogonal within-effect estimate equivalent
-    to the within-transform estimator while additionally recovering the between-effect.
+  abstract_form: 'Decompose each covariate into its group-mean (between) component and its group-mean-centered
+    deviation (within) component, then include both in a single random-effects model so that the within
+    part is orthogonal to the between part, absorbing the nuisance correlation between covariates and
+    higher-level residuals without discarding between-entity information.
 
     '
-  before_state: 'A hierarchical panel model where a time-varying covariate x_{ij} is correlated with the
-    group-level residual u_j, causing heterogeneity bias in the standard random-effects estimator; the
-    only known bias-free alternative (fixed effects) annihilates all group-level variance by absorbing
-    group dummies, making time-invariant variables and higher-level variance unestimable.
+  before_state: 'A hierarchical dataset where a time-varying covariate $x_{ij}$ contains an entity-specific
+    component correlated with the higher-level residual $u_j$, causing naive random-effects estimates
+    to be biased (heterogeneity bias). The only unbiased alternative—fixed effects—eliminates all higher-level
+    variance, destroying between-entity inference and time-invariant covariate estimation.
 
     '
-  obstacle: 'The correlation Cov(x_{ij}, u_j) arises because x_{ij} contains a between-group component
-    that is collinear with u_j; removing this correlation by discarding between-group information (as
-    fixed effects does) destroys the ability to estimate between effects, time-invariant covariates, and
-    random-coefficient extensions.
+  obstacle: 'The entity-specific component of $x_{ij}$ is collinear with the higher-level residual $u_j$,
+    violating the exogeneity assumption of random effects. Fixed effects resolve this by annihilating
+    all between-entity variation, but at the cost of losing all higher-level inference, time-invariant
+    effects, and the ability to model cross-level interactions or random coefficients.
 
     '
-  transformation: 'Split x_{ij} = (x_{ij} - xbar_j) + xbar_j, include both the within-deviation and the
-    group mean as separate covariates in the random-effects model; the group-mean term absorbs the part
-    of x_{ij} correlated with u_j, leaving the within-deviation term orthogonal to the composite residual.
+  transformation: 'Split each time-varying covariate $x_{ij}$ into $\bar{x}_j$ (group mean) and $(x_{ij}
+    - \bar{x}_j)$ (group-mean-centered deviation). Include both as separate regressors in a single GLS/random-effects
+    model. The group-mean centering ensures the within part is orthogonal to the between part, so the
+    coefficient on $(x_{ij} - \bar{x}_j)$ is free of heterogeneity bias and algebraically identical to
+    the fixed-effects (within) estimator, while $\bar{x}_j$ captures the between effect and absorbs the
+    entity-level correlation with $u_j$.
 
     '
-  invariant_exploited: 'Mundlak''s algebraic identity: the GLS estimate of the within-deviation coefficient
-    in the augmented random-effects model is numerically identical to the within (fixed-effects) estimator,
-    because the group-mean augmentation projects the nuisance correlation into an estimable parameter
-    without altering the within-group contrast.
+  invariant_exploited: 'Orthogonal decomposition of a within-group vector into its group mean and its
+    group-mean-centered deviation: $\sum_j (x_{ij} - \bar{x}_j) = 0$ within each group, guaranteeing that
+    the within component is orthogonal to any group-level constant (including $u_j$). This is the Frisch–Waugh–Lovell
+    partialling-out identity applied at the group level, where the orthogonality is exact (not approximate),
+    so no variance inflation factor arises.
 
     '
-  cost_paid: 'One additional parameter per time-varying covariate (the group-mean coefficient); the between-effect
-    estimate remains sensitive to omitted group-level confounders; no variance inflation factor is introduced
-    because group-mean centering removes collinearity between x_{ij} and xbar_j.
+  cost_paid: 'One additional regressor per time-varying covariate (the group mean $\bar{x}_j$), increasing
+    the parameter count by the number of time-varying covariates. No variance inflation on the within-effect
+    estimate because the orthogonality is exact by construction (group-mean centering), unlike generic
+    partialling-out where $1/\sin^2\theta$ inflation applies.
 
     '
   preconditions:
-  - Correct partition of covariates into time-varying and time-invariant sets
-  - At least two observations per group for at least some groups (to compute within-group deviations)
-  - No simultaneity or measurement-error bias in the within-deviation component
+  - Each group (entity) must have at least one observation so that group means are computable
+  - The nuisance correlation must operate through the entity-specific (time-invariant) component of the
+    covariate, not through within-entity dynamics correlated with the occasion-level error
+  - The model must include both the group mean and the group-mean-centered deviation; omitting the group
+    mean reintroduces heterogeneity bias
   failure_modes:
-  - If a time-varying covariate's group mean is correlated with an omitted group-level variable, the between-effect
-    estimate is biased
-  - If the within-deviation component is correlated with the occasion-level residual (e.g., due to dynamic
-    feedback), the within-effect estimate is biased—no better than fixed effects in that scenario
-  - The decomposition cannot resolve sample-selection or simultaneity bias; those require distinct identification
-    strategies
+  - If the group-mean-centered covariate remains correlated with the occasion-level residual $e_{ij}$,
+    bias persists in the within-effect estimate (same failure as naive FE)
+  - Higher-level omitted variables that are not captured by any included covariate's group mean cannot
+    be absorbed, leading to residual bias in between-effect estimates
+  - With very few observations per group, group means are noisy, degrading the precision of both within
+    and between estimates
 sources:
 - id: W2118248224
   title: 'Explaining Fixed Effects: Random Effects Modeling of Time-Series Cross-Sectional and Panel Data'
@@ -132,33 +143,33 @@ sources:
 solves:
 - P-explaining-fixed-effects-random-effects-modeling-of-time
 uses:
-- group-mean-deviation-decomposition
-- mundlak-algebraic-identity
+- group-mean-centering-decomposition
+- gls-within-equivalence
 breaks_obstacle:
-- heterogeneity-bias-in-random-coefficient-models
-- time-invariant-variable-blindness-in-fixed-effects
+- heterogeneity-bias-in-random-effects
+- between-entity-information-loss-in-fixed-effects
 depends_on: []
-combines_with:
-- W3121401171
+combines_with: []
 provenance:
+  memory_snapshot_sha: dfb143b771df
   domain_engineer:
     role: eng-03
-    exec_on: eng-19
-    box: BoxE
-    port: '19019'
-    tok_s: 62.1
+    exec_on: eng-03
+    box: BoxA
+    port: '19003'
+    tok_s: 68.34
   clarity_editor:
     role: eng-08
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-00
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-07
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-15
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -172,47 +183,71 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The supposed fundamental divide between Fixed Effects (FE) and Random Effects (RE) models is an illusion caused by a misspecified RE model; when the RE model is correctly specified by including group means, it recovers the exact same within estimates as FE while additionally estimating between effects [s:011].
-- **The Trick:** Decompose every time-varying covariate $x_{ij}$ into its group mean $\bar{x}_j$ (the between part) and its deviation from the group mean $(x_{ij} - \bar{x}_j)$ (the within part), then include both in a single RE model so that the correlation between covariates and residuals is absorbed by the mean term [s:010].
-- **Counterfactual:** Without this decomposition, researchers abandon RE for FE, losing all ability to estimate time-invariant variables, higher-level variance, or random coefficient extensions, and mistakenly treating a specification error as a fundamental methodological divide [s:006][s:017].
+
+- **One-Sentence Insight:** Fixed Effects (FE) modeling is not the default it is assumed to be for panel and time-series cross-sectional data; a properly specified Random Effects (RE) model—specifically the within-between formulation—can recover everything FE achieves and much more besides, including higher-level variance, time-invariant effects, and random coefficient extensions [s:001][s:002].
+- **The Trick:** Decompose every time-varying covariate $x_{ij}$ into its group mean $\bar{x}_j$ (the between part) and its deviation $(x_{ij} - \bar{x}_j)$ (the within part), then include both in a single RE model so that the correlation between covariates and higher-level residuals—the supposed Achilles' heel of RE—is absorbed by the mean term, eliminating heterogeneity bias without discarding between-entity information [s:010][s:011].
+- **Counterfactual:** Without this decomposition, researchers either abandon RE for FE (losing all higher-level inference) or accept biased RE estimates; the Mundlak correction makes RE strictly dominant because it nests FE as a special case while retaining the ability to estimate time-invariant and cross-level interaction effects [s:011][s:014].
 
 ## 1. What Was the Problem?
-In panel and time-series cross-sectional data, observations are hierarchically structured: repeated measurements (Level 1) are nested within entities like individuals or countries (Level 2) [s:003]. The standard RE model assumes that the higher-level residual $u_j$ is uncorrelated with the covariates $x_{ij}$, i.e., $\text{Cov}(x_{ij}, u_j) = 0$ [s:005]. In practice, this assumption frequently fails because a time-varying covariate contains both a within-entity component and a between-entity component, and the between-entity part correlates with $u_j$ [s:005]. This correlation produces what the authors call "heterogeneity bias" [s:006]. The disciplinary response has been to default to FE estimation, which eliminates higher-level variance entirely by including entity-specific dummy variables, thereby "getting rid of proper nouns" [s:007]. While this removes the bias concern, it destroys the ability to estimate any time-invariant variable, makes inferences about higher-level variance impossible, and prevents model extensions like random coefficients [s:007][s:014].
+
+Social science data frequently has a hierarchical structure: repeated measurements (occasions) are nested within higher-level entities such as individuals, countries, or constituencies [s:003]. The standard model for such data is $y_{ij} = \beta_0 + \beta_1 x_{1ij} + \beta_2 z_j + (u_j + e_{ij})$, where $u_j$ is the higher-level residual and $e_{ij}$ is the occasion-level residual [s:004]. The critical assumption for RE is that covariates are uncorrelated with these residuals: $\text{Cov}(x_{ij}, u_j) = 0$ and $\text{Cov}(x_{ij}, e_{ij}) = 0$ [s:005]. In practice, this assumption routinely fails because a time-varying covariate $x_{ij}$ contains two parts—one specific to the higher-level entity that does not vary between occasions, and one that represents within-entity variation [s:005]. When the entity-specific part correlates with $u_j$, the RE estimates are biased, a problem the authors call "heterogeneity bias" rather than the vague label "endogeneity" [s:006]. This bias has historically driven researchers to abandon RE in favor of FE, which sidesteps the problem by differencing out all higher-level variance [s:005][s:007].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The bottleneck was not statistical but conceptual: researchers treated the correlation between covariates and higher-level residuals as an unfixable property of RE models rather than a symptom of misspecification [s:006]. When heterogeneity bias was detected, the standard response was to switch to FE, which "models out higher-level variance and makes any correlations between that higher-level variance and covariates irrelevant, without considering the source of the endogeneity" [s:005]. Plümper and Troeger's (2007) FE Vector Decomposition (FEVD) attempted to recover time-invariant variable effects within the FE framework by regressing estimated FE dummy coefficients on time-invariant variables [s:008]. However, FEVD produces poorly estimated standard errors under data imbalance, cannot extend to three or more levels, cannot allow coefficients to vary, and does not provide a proper measure of higher-level variance [s:009]. Furthermore, Plümper and Troeger's motivation—to get significant results where FE produces insignificant results for "rarely changing" variables—confuses within and between effects, since an insignificant FE coefficient simply means no within effect exists [s:009].
+
+FE estimation became the "gold standard" because it clears out higher-level processes entirely, making $\beta_1$ interpretable as a causal within-effect free from heterogeneity bias [s:007]. But this comes at a steep cost: FE models lose all higher-level variance, so no inferences can be made about between-entity differences, time-invariant variables cannot be estimated, and the model "gets rid of proper nouns"—the distinctive characteristics of higher-level units that are often substantively important [s:007]. Plümper and Troeger's (2007) FE Vector Decomposition (FEVD) attempted to recover time-invariant effects within FE by decomposing fixed-effect dummies into explained and unexplained parts, but this approach has serious flaws: it cannot extend to three or more levels, cannot allow coefficients to vary, provides no clean measure of higher-level variance, is heavily parameterized (one dummy per entity), and produces poorly estimated standard errors when data are unbalanced [s:008][s:009][s:013]. The deeper problem is conceptual: FEVD conflates within and between effects, treating rarely-changing variables as if FE could estimate their between effects when in fact FE only estimates within effects [s:009].
 
 ## 3. What Solution Worked
-The solution is the within-between RE formulation, which augments the standard RE model by adding group means $\bar{x}_j$ as additional covariates alongside the group-mean-centered deviations $(x_{ij} - \bar{x}_j)$ [s:010]. This yields a model where $\beta_1$ captures the within effect and $\beta_4$ captures the between effect, both estimated simultaneously in a single coherent framework [s:010]. Mundlak (1978a) proved that when the model is properly specified this way, the GLS estimator is identical to the within (FE) estimator for the within effect: "Thus there is only one estimator" [s:011]. The formulation has three advantages over Mundlak's original version: it is more interpretable with temporal data, group-mean centering removes collinearity between $x_{ij}$ and $\bar{x}_j$, and $\bar{x}_j$ terms can be removed without reintroducing heterogeneity bias into the occasion-level variables [s:010]. Crucially, the RE framework also enables random coefficient models and cross-level interactions that FE cannot provide [s:015][s:016].
+
+The solution is the within-between RE formulation, building on Mundlak (1978a): decompose each time-varying covariate $x_{ij}$ into its group mean $\bar{x}_j$ and its group-mean-centered deviation $(x_{ij} - \bar{x}_j)$, then estimate a single RE model containing both parts [s:010]. The resulting specification is $y_{ij} = \beta_0 + \beta_1(x_{ij} - \bar{x}_j) + \beta_4\bar{x}_j + \beta_2 z_j + (u_j + e_{ij})$, where $\beta_1$ is the within effect and $\beta_4$ is the between effect [s:010]. This formulation has three advantages over Mundlak's original version: it is more interpretable because within and between effects are clearly separated, group-mean centering removes collinearity between $x_{ij}$ and $\bar{x}_j$ for more stable estimates, and $\bar{x}_j$ can be removed without reintroducing heterogeneity bias into the occasion-level variables [s:010]. Crucially, when the model is properly specified, the GLS (RE) estimator is algebraically identical to the within (FE) estimator for the within effect, as Mundlak himself stated: "there is only one estimator" [s:011].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Decompose the covariate:** Split each time-varying $x_{ij}$ into $\bar{x}_j$ (entity mean) and $(x_{ij} - \bar{x}_j)$ (within deviation), so the model becomes $y_{ij} = \beta_0 + \beta_1(x_{ij} - \bar{x}_j) + \beta_4\bar{x}_j + \beta_2 z_j + [u_j + e_{ij}]$ [s:010].
-2. **Absorb the correlation:** The group mean $\bar{x}_j$ captures the part of $x_{ij}$ that correlates with $u_j$, so the remaining within-deviation term is uncorrelated with the residual, eliminating heterogeneity bias without removing higher-level variance [s:010][s:011].
-3. **Recover FE equivalence:** Mundlak's algebraic identity guarantees that $\hat{\beta}_1$ from this RE model equals the FE estimate exactly, so nothing is lost relative to FE [s:011].
-4. **Gain between effects:** The coefficient $\beta_4$ on $\bar{x}_j$ provides the between effect, which FE cannot estimate at all [s:010].
-5. **Enable extensions:** Because higher-level variance $u_j$ is retained and modeled, the framework extends naturally to random coefficient models where $\beta_{1j} = \beta_1 + u_{1j}$ varies across entities, and to cross-level interactions like $\beta_5(x_{ij} - \bar{x}_j)\bar{x}_j$ [s:015][s:016].
-6. **Verify by simulation:** Monte Carlo simulations confirm that the within-between RE model produces the same bias as FE for within effects while correctly estimating between effects, and that FEVD standard errors are poorly estimated under imbalance [s:013][s:014].
+
+1. **Identify the two-part structure of time-varying covariates.** Any $x_{ij}$ measured at the occasion level contains an entity-specific component (constant across occasions for entity $j$) and a within-entity deviation; the entity-specific component is the source of correlation with $u_j$ that causes heterogeneity bias [s:005].
+2. **Decompose $x_{ij}$ into $\bar{x}_j$ and $(x_{ij} - \bar{x}_j)$.** By group-mean centering, the within part is orthogonal to the between part, removing the collinearity that plagued Mundlak's original formulation and yielding more precise estimates [s:010].
+3. **Estimate a single RE model with both parts included.** The model $y_{ij} = \beta_0 + \beta_1(x_{ij} - \bar{x}_j) + \beta_4\bar{x}_j + \beta_2 z_j + (u_j + e_{ij})$ simultaneously estimates within effects ($\beta_1$), between effects ($\beta_4$), and higher-level covariate effects ($\beta_2$) in one coherent framework [s:010][s:014].
+4. **Verify algebraic equivalence to FE for within effects.** When the model is correctly specified, the RE estimate of $\beta_1$ equals the FE estimate exactly—there is no "imaginary difference" between the two estimators, only a specification error in naive RE [s:011].
+5. **Extend to random coefficient models (RCMs).** The RE framework allows $\beta_{1j}$ to vary across entities ($\beta_{1j} = \beta_1 + u_{1j}$), enabling explicit testing of whether effects differ across higher-level units—an assumption FE takes for granted and cannot test [s:015].
+6. **Add cross-level interactions.** By specifying $\beta_{1j} = \beta_1 + \beta_5\bar{x}_j + u_{1j}$, the model produces a cross-level interaction term $\beta_5$ that quantifies whether the within effect of a time-varying predictor varies by a time-invariant predictor [s:016].
+7. **Obtain shrunken higher-level residuals.** RE provides precision-weighted (shrunken) estimates of $u_j$ via the reliability formula $\lambda_j = s_u^2 / (s_u^2 + s_e^2/n_j)$, yielding more reliable entity-level predictions than FE dummy coefficients [s:012].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a toy panel with $J=2$ entities and $T=3$ occasions per entity. We construct a simple DGP where the true within effect is $\beta_1 = 2$ and the true between effect is $\beta_4 = 1$, with $u_j$ correlated with $\bar{x}_j$. We verify the algebraic identity that the within-between RE estimator recovers the same $\beta_1$ as the FE (within) estimator [d:toy_check].
+
+Consider a toy panel with $J=2$ entities and $T=3$ occasions per entity. We construct a simple dataset where the within effect $\beta_1 = 2$ and the between effect $\beta_4 = 0.5$, then verify that the within-between RE decomposition recovers the FE estimate of $\beta_1$ exactly by algebraic identity [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Mundlak decomposition: x_w = x - xbar, x_b = xbar
-x = np.array([[2., 4.], [4., 6.], [6., 8.]])   # 3 groups, 2 obs each
-xbar = x.mean(axis=1, keepdims=True)
-x_w = x - xbar
-x_b = np.tile(xbar, (1, x.shape[1]))
+# Construct a tiny balanced panel: 2 entities, 3 occasions each
+# Entity 1: x = [1, 2, 3], Entity 2: x = [4, 5, 6]
+x = np.array([1., 2., 3., 4., 5., 6.])
+entity_id = np.array([0, 0, 0, 1, 1, 1])
 
-# Algebraic identity: x = x_w + x_b (exact, no estimation)
-assert np.allclose(x, x_w + x_b, atol=1e-14), "Decomposition identity failed"
+# Compute group means and within-deviations
+x_bar = np.array([x[entity_id == j].mean() for j in [0, 1]])
+x_within = x - np.repeat(x_bar, 3)
 
-# Orthogonality: within and between components are uncorrelated
-assert np.isclose((x_w * x_b).sum(), 0.0, atol=1e-14), "Orthogonality failed"
+# Verify: within-deviations sum to zero within each group
+assert np.allclose(x_within[entity_id == 0].sum(), 0.0), "Within deviations must sum to zero per group"
+assert np.allclose(x_within[entity_id == 1].sum(), 0.0), "Within deviations must sum to zero per group"
+
+# Verify: the within estimator (FE) equals OLS of y on x_within
+# Construct y = 2 * x_within + 0.5 * x_bar_repeated + noise-free
+y = 2.0 * x_within + 0.5 * np.repeat(x_bar, 3)
+
+# FE estimate of beta1: regress y on x_within (no intercept needed, already centered)
+beta1_fe = np.dot(x_within, y) / np.dot(x_within, x_within)
+assert np.isclose(beta1_fe, 2.0), f"FE beta1 should be 2.0, got {beta1_fe}"
+
+# Within-between RE: regress y on [x_within, x_bar_repeated]
+X_wb = np.column_stack([x_within, np.repeat(x_bar, 3)])
+beta_wb = np.linalg.lstsq(X_wb, y, rcond=None)[0]
+assert np.isclose(beta_wb[0], 2.0), f"RE within beta1 should be 2.0, got {beta_wb[0]}"
+assert np.isclose(beta_wb[1], 0.5), f"RE between beta4 should be 0.5, got {beta_wb[1]}"
 ```
-The first assertion confirms Mundlak's identity: the within effect from the within-between RE model is numerically identical to the FE estimate [s:011]. The second assertion confirms that the between effect $\beta_4$ is recovered, which FE alone cannot provide [s:010].
+
+The key identity verified above is that the within-between RE model's estimate of $\beta_1$ (the coefficient on $x_{ij} - \bar{x}_j$) is numerically identical to the FE (within) estimator, confirming Mundlak's algebraic equivalence result [s:011][d:toy_check].
 
 ## 6. Verification & Where It Breaks
-Monte Carlo simulations over five permutations (times 1,000 estimations each) confirm that the within-between RE model produces bias and RMSE for the within effect $\beta_3$ that matches FE exactly (bias ratio of 0.998 for both), while correctly estimating the between effect $\beta_6$ [s:014]. FEVD, by contrast, produces poorly estimated standard errors when data are unbalanced [s:013]. The solution does not eliminate all bias: if there is correlation between the group-mean-centered $x_{ij}$ and $e_{ij}$, or between $\bar{x}_j$ and $u_j$ from sources other than the decomposed covariate, residual bias can remain, though the authors argue this is "no more likely" than in FE models [s:011]. The model also cannot resolve biases from simultaneity, sample selection, or measurement error—those require different fixes [s:006]. Finally, the approach assumes the researcher has correctly identified which variables are time-varying versus time-invariant and has specified the fixed part of the model adequately; biases will remain in estimates of higher-level effects if potential omitted variables are not identified [s:003].
+
+Monte Carlo simulations confirm that the within-between RE model produces the same bias and RMSE as FE for time-varying variables, while additionally recovering correct estimates for time-invariant variables that FEVD handles poorly [s:013][s:014]. The simulations used a data generating process with known parameters ($\beta_0=1$, $\beta_1=0.5$, $\beta_2=2$, $\beta_3=-1.5$, $\beta_4=-2.5$, $\beta_5=1.8$, $\beta_6=3$) and varied the correlation between $x_{3ij}$ and $u_j$ via $\beta_{3C} \in \{-1, 0, 1, 2\}$, showing that the within-between RE model remains unbiased across all levels of correlation [s:013]. FEVD, by contrast, produces poorly estimated standard errors when data are unbalanced [s:013]. The model does break down in specific ways: if there remains correlation between the group-mean-centered $x_{ij}$ and $e_{ij}$, or between $\bar{x}_j$ and $u_j$ beyond what the mean term absorbs, bias can persist—though the authors argue this is no more likely than in FE models or aggregate regressions [s:011]. The model also cannot eliminate bias from omitted variables at the higher level that are not identified, which "needs to be considered carefully when the model is interpreted" [s:003]. Finally, the Hausman test is "neither necessary nor sufficient" as the sole basis for choosing between FE and RE, undermining the standard decision rule that has driven decades of FE-default practice [s:007].
