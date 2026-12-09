@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4850918",
+  "md_path": "streams/biology-genetics/solved/2016-diet-induced-extinctions-in-the-gut-microbiota-compound-over-generat-pmc-4850918.md",
+  "md_sha256": "4eb2a5a6b620b7d9b281361121fcc2d1ee986c722518d33fe60e87eb0f057273",
+  "source_sha256": "5297d16445b83750261b4c3b2c3cad39261a88e697963862ee5e3733f668201e",
+  "canonical_title": "Diet-induced extinctions in the gut microbiota compound over generations",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:56:02.694565+00:00"
+}
