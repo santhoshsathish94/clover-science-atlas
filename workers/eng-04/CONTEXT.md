@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:22 UTC] `ARXIV-1102.3841` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 00:26 UTC] `ARXIV-1104.3296` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:32 UTC] `ARXIV-1111.5603` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 00:36 UTC] `ARXIV-1108.2586` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 19, in <module>\nAssertionError: Approximation should converge for large n0=100'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:37 UTC] `ARXIV-1204.3692` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=interferometric_differential_sensing)
@@ -27,3 +25,5 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 01:20 UTC] `ARXIV-1807.07880` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:21 UTC] `ARXIV-2003.04366` (`rejected_triage`): eng-11 rejected (SURVEY): The abstract (s:003) explicitly states "In these lectures, we review the basics of the quasiparticles dynamics, their interaction with the q
 - [2026-12-09 01:27 UTC] `ARXIV-1912.06772` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
+- [2026-12-09 01:33 UTC] `ARXIV-1008.2026` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article (s:002: "We review theoretical models, materials properties and experimental results…"; s:002: "We
+- [2026-12-09 01:34 UTC] `ARXIV-2111.13710` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=4/5, op=renormalization_or_coarse_graining)
