@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2890811553",
   "md_path": "streams/economics/solved/2001-how-to-compete-the-impact-of-workplace-practices-and-information-tec-w2890811553.md",
-  "md_sha256": "093b1dab414b981a96380ffb9d31ca87d75897f300d8d4af9ee2b946b1f3c8c3",
+  "md_sha256": "b59e30121c78331ad1ac2430a588599ef580eb9cd1cba81ffc7e2b02ec5910d7",
   "source_sha256": "29ac173edbd7c5859e2743bc0873d1af04880c89393b744af4ac379f26fcc95a",
   "canonical_title": "How to Compete: The Impact of Workplace Practices and Information Technology on Productivity",
   "canonical_year": 2001,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:35:22.921915+00:00"
+  "verified_at": "2026-12-09T06:56:28.371329+00:00"
 }
