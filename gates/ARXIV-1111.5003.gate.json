@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1111.5003",
+  "md_path": "streams/computer-science/solved/2011-construction-of-almost-disjunct-matrices-for-group-testing-arxiv-1111.5003.md",
+  "md_sha256": "ca9c25a199d78ed53fcf473c52af2f4fb5e8e259b11f383764bad4f72b7d6056",
+  "source_sha256": "b12bb940b0b318b86397a66725e94c281a52b0a196d2e270f04a45d7bdb033a3",
+  "canonical_title": "Construction of Almost Disjunct Matrices for Group Testing",
+  "canonical_year": 2011,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:03:20.856161+00:00"
+}
