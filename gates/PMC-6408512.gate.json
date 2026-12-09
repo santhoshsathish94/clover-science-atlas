@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6408512",
+  "md_path": "streams/earth-climate/solved/2019-global-monitoring-of-antimicrobial-resistance-based-on-metagenomics-pmc-6408512.md",
+  "md_sha256": "e2be3e2a8b892662b6d7a28283456a102f304f39fdfa26be71cf3a1fea90d163",
+  "source_sha256": "7460d89097aa32fbaa48511b6376b41c51d1f23415d31702873b457d365bede3",
+  "canonical_title": "Global monitoring of antimicrobial resistance based on metagenomics analyses of urban sewage",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:27:28.407193+00:00"
+}
