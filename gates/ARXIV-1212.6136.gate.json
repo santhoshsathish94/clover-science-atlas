@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1212.6136",
+  "md_path": "streams/materials/solved/2013-heralded-entanglement-between-solid-state-qubits-separated-by-three-arxiv-1212.6136.md",
+  "md_sha256": "7aeeaec5ca4279fa69d72a71438c86067f61dbd9067d22673b2013f48070e14c",
+  "source_sha256": "b44fb4b59fc4f96d92da143395e3e653cf4d4803c036f82956e366c5b3dcbf38",
+  "canonical_title": "Heralded entanglement between solid-state qubits separated by three metres",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:48:26.705482+00:00"
+}
