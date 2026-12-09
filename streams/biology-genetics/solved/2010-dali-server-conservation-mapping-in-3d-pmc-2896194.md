@@ -12,140 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 71069e0a959708492890034a8aa9cb17f6750036810841a95be7b80f9d764246
-one_sentence_insight: Dali's walking strategy discovers remote evolutionary connections between protein
-  structures by traversing a precomputed sparse similarity network, making exhaustive comparison unnecessary
-  at PDB scale.
-the_trick: Instead of comparing a query against every structure in the PDB, the server first finds a shortlist
-  of ~100 promising candidates, then "walks" outward through a precomputed sparse network of pairwise
-  structural similarities. At each step it selects the "high road" — the intermediate structure P that
-  maximizes the minimum Z-score between the query and a second-hop target R — and uses the transitive
-  alignment induced by (Q,P) and (P,R) as a refinement seed rather than optimizing from scratch.
-counterfactual: Without the walking strategy, one-versus-all comparison against the full weekly-updated
-  PDB is computationally unaffordable, and overly aggressive pruning of the search space loses interesting
-  remote homologues that sequence analysis alone cannot detect.
+one_sentence_insight: The Dali server scales protein structural comparison to the full PDB by walking
+  through a precomputed sparse similarity network, focusing search on neighbours of neighbours rather
+  than exhaustively comparing against every entry.
+the_trick: Instead of comparing a query against every PDB structure, the server maintains a sparse network
+  of precomputed pairwise structural similarities and uses a walking strategy that selects new comparison
+  targets from the neighbours of neighbours found so far. Transitive alignments induced by intermediate
+  structures serve as starting points for refinement, avoiding optimization from scratch and making each
+  comparison dramatically cheaper.
+counterfactual: Without the walking strategy, one-versus-all comparison against the full PDB is computationally
+  unaffordable at modern scale, and overly aggressive pruning of the search space risks losing biologically
+  interesting remote homologs, making it impossible to scale structural comparison as the PDB grew a hundred
+  times larger.
 enabling_conditions:
-- A precomputed sparse network of structural alignments within PDB90 stored in an internal database, updated
-  twice a year
-- Structural similarity being approximately transitive, so that alignments (Q,P) and (P,R) induce a usable
-  transitive alignment (Q,R)
-- Fast filters capable of shortlisting ~100 promising candidates before the walking phase begins
-- Non-metric Z-score similarity measure that still permits meaningful ranking of structural neighbours
+- A precomputed sparse network of pairwise structural similarities within the PDB stored in an internal
+  database
+- Approximate transitivity of structural similarity so that alignments induced by intermediate structures
+  provide useful starting points
+- Fast filters capable of identifying a shortlist of about 100 promising candidates from the full PDB
+  before full comparison
+- Non-metric Z-score similarity measure that tolerates structural plasticity (shifts, rotations, deformations
+  of secondary structure elements)
 problem_structure:
-  objects: Protein three-dimensional structures represented as sets of backbone atoms (N, CA, C, O) with
-    minimum chain length of 30 amino acids, stored in the PDB and organized into a sparse network of precomputed
-    pairwise structural alignments.
-  unknown: A ranked list of up to 500 structural neighbours of a query protein, ordered by Z-score, along
-    with residue-level alignment data revealing conserved and non-conserved positions.
-  constraints: Structural similarity measures are non-metric, so matches cannot be retrieved in strictly
-    decreasing Z-score order. Optimization from a seed alignment may or may not converge to the global
-    optimum. The sparse network's connectivity determines which neighbourhoods are reachable during walking.
-  objective: Maximize sensitivity (retrieval of biologically meaningful remote homologues) while keeping
-    the number of full structural comparisons tractable, targeting a balance between speed and completeness.
-  regime: The full PDB has grown roughly 100-fold since the server's inception, with hundreds of new entries
-    weekly, placing the problem in a regime where exhaustive pairwise comparison is infeasible and search
-    must exploit network structure.
-  invariants: Homologous proteins are expected to maintain structural continuity (conservation of fold,
-    secondary structure topology, and key residue positions) even when sequence identity is low. The Z-score
-    similarity measure and the transitive alignment property remain the fundamental scoring and traversal
-    primitives throughout the walk.
+  objects: Protein 3D structures represented as chains of backbone atoms (N, CA, C, O) with minimum length
+    30 amino acids, stored as entries in the Protein Data Bank (PDB).
+  unknown: A ranked list of up to 500 structural neighbours of a query structure, ordered by Z-score,
+    along with per-residue structure conservation values indicating evolutionary continuity.
+  constraints: Structural similarity is non-metric (matches cannot be retrieved in strictly decreasing
+    Z-score order), optimization from seed alignments may not converge to the global optimum, and the
+    precomputed similarity network may be disconnected or only approximately transitive.
+  objective: Retrieve a comprehensive set of structurally similar PDB entries with high Z-scores while
+    keeping the number of full structural comparisons tractable, then compute per-residue conservation
+    to identify functionally important sites.
+  regime: Modern PDB scale (hundred times larger than when the server started, with hundreds of new entries
+    weekly), where exhaustive one-versus-all comparison is unaffordable and the similarity network is
+    sparse.
+  invariants: Homologous proteins should rank at the top of the match list; conserved residues cluster
+    in 3D space around active sites and ligands; structural similarity at the boundary between divergent
+    and convergent folds is family-specific.
 failed_attempts:
-- approach: Exhaustive one-versus-all comparison of the query against every structure in the full PDB
+- approach: Exhaustive one-versus-all comparison of a query structure against every PDB entry
   operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: The PDB has grown a hundred times larger than when the server started, with hundreds
-    of new entries added every week, making exhaustive pairwise structural comparison computationally
-    unaffordable.
+  failure_class: quadratic_or_superlinear_scaling
+  why_it_failed: One-versus-all comparison is not affordable at the scale of the modern PDB, which has
+    grown a hundred times larger than when the server started, with hundreds of new entries added every
+    week.
   span: s:021
-- approach: Aggressive pruning of the search space to reduce the number of comparisons
+- approach: Overly aggressive pruning of the search space to reduce computational cost
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Overly aggressive pruning of the search space may lose interesting matches, eliminating
-    remote evolutionary connections that sequence analysis alone cannot reveal.
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Overly aggressive pruning of the search space may lose interesting matches, creating
+    a fundamental speed-versus-sensitivity tradeoff that makes it impossible to reliably discover remote
+    evolutionary connections.
   span: s:021
-- approach: Direct retrieval of matches in strictly decreasing Z-score order using metric-space indexing
+- approach: Structural alignment methods relying on RMSD criteria or metric similarity measures
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Measures of structural similarity used by Dali are not metric, which means matches cannot
-    be retrieved in strictly decreasing order of Z-scores, defeating standard metric-space search strategies.
-  span: s:017
-- approach: Optimizing each pairwise alignment from scratch without leveraging transitive seeds
-  operator_class: prior_heuristic
-  failure_class: ill_conditioning
-  why_it_failed: Optimization from a seed alignment may or may not converge to the global optimum, and
-    without transitive alignment seeds the search lacks a reliable starting point for refinement, making
-    results dependent on optimization luck.
+  why_it_failed: Measures of structural similarity are not metric, meaning matches cannot be retrieved
+    in strictly decreasing order of Z-scores, and optimization from a seed alignment may or may not converge
+    to the global optimum, adding uncertainty to the ranking.
   span: s:017
 operator_interface:
   requires:
-  - A precomputed sparse similarity graph over a large corpus where edges encode pairwise similarity scores
-  - An approximately transitive similarity relation such that two pairwise alignments induce a usable
-    composite alignment
-  - A non-metric similarity measure for which exhaustive sorted retrieval is infeasible or unaffordable
-  - A connectivity threshold on the sparse graph sufficient to reach relevant neighbours within bounded
-    hops
+  - A precomputed sparse graph of pairwise similarities over a large indexed corpus, where edges encode
+    approximate transitivity of the similarity relation
+  - A fast approximate filter capable of producing a shortlist of promising candidates from the full corpus
+    at sublinear cost
+  - A seed alignment (or partial correspondence) between two elements that can be composed to induce a
+    candidate alignment for a third element
   produces:
-  - A ranked list of high-similarity neighbours retrieved via bounded-hop graph traversal without exhaustive
-    pairwise comparison
-  - Composite (transitive) alignments seeded from intermediate paths, usable as starting points for refinement
+  - A ranked list of up to N nearest neighbours in the similarity graph, ordered by a non-metric score,
+    retrieved without exhaustive all-pairs comparison
+  - A refined alignment for each discovered neighbour, seeded by transitive composition rather than cold-start
+    optimization
   conflicts_with:
-  - When the sparse similarity graph is disconnected or has low connectivity, the walk cannot reach relevant
-    distant neighbours
-  - When the similarity measure is highly non-transitive, induced composite alignments are poor seeds
-    and refinement may diverge
+  - When the sparse similarity graph is disconnected or has low connectivity, the walk cannot reach true
+    neighbours and recall collapses
+  - When the similarity relation is highly non-transitive, induced seed alignments are poor and refinement
+    may fail to converge to the global optimum
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace exhaustive pairwise comparison over a large corpus with a bounded-hop walk through
-    a precomputed sparse similarity graph, selecting at each step the bottleneck-maximizing intermediate
-    node ("high road") and seeding refinement from transitive composite alignments rather than from scratch.
+  abstract_form: 'A two-phase search operator that first uses a fast approximate filter to identify a
+    shortlist of candidates from a large corpus, then expands the search via a graph walk over a precomputed
+    sparse similarity network, seeding each new comparison by transitive composition of existing alignments
+    rather than optimizing from scratch.
 
     '
-  before_state: 'A large corpus of items with pairwise similarity scores that are non-metric (no consistent
-    global ordering), a query item, and a sparse precomputed similarity graph over a subset of the corpus.
-    Exhaustive one-versus-all comparison is computationally unaffordable at corpus scale.
+  before_state: 'A large indexed corpus of pairwise similarity scores stored as a sparse graph, and a
+    single query element whose nearest neighbours in a non-metric similarity space are unknown.
 
     '
-  obstacle: 'The similarity measure is non-metric, so matches cannot be retrieved in strictly decreasing
-    order of scores; exhaustive search is unaffordable; and aggressive pruning of the search space risks
-    losing relevant matches.
+  obstacle: 'Exhaustive all-pairs comparison scales linearly with corpus size and is computationally infeasible;
+    aggressive pruning risks missing true neighbours; the similarity measure is non-metric so neighbours
+    cannot be retrieved in strictly decreasing score order, and optimization from a cold start may not
+    converge to the global optimum.
 
     '
-  transformation: '(1) Fast filters shortlist ~100 candidates from the corpus. (2) If strong matches are
-    found, initiate a walk: select targets from neighbours-of-neighbours in the sparse graph. (3) At each
-    step, choose the intermediate node P maximizing min(Z(Q,P), Z(P,R)) — the "high road" bottleneck criterion.
-    (4) Use the transitive alignment induced by (Q,P) and (P,R) as a seed for refinement rather than optimizing
-    from scratch. (5) Add refined results to the first-neighbour shell and iterate until a stopping criterion
-    (no new second-shell neighbours, hit count, or comparison budget) is met.
+  transformation: 'Phase 1 — Fast filter: apply a cheap approximate scoring function to the full corpus
+    to produce a shortlist of ~100 candidates; full structural comparison is run only on the shortlist.
+    Phase 2 — Graph walk: starting from the best shortlist hits, select targets from the second-neighbour
+    shell (neighbours of neighbours) in the precomputed sparse similarity graph; for each candidate pair
+    (Q,P) and (P,R), compose the existing alignments to induce a seed alignment (Q,R), refine it, and
+    add R to the first shell if the induced alignment exceeds previously found ones. Terminate when no
+    new second-shell neighbours exist or a cap on hits/comparisons is reached.
 
     '
-  invariant_exploited: 'Approximate transitivity of the similarity relation: if alignment (Q,P) and (P,R)
-    exist, they induce a usable composite alignment (Q,R). The bottleneck-max (maximin) selection rule
-    exploits the idea that the weakest link in a two-hop path bounds the reliability of the composite
-    match.
+  invariant_exploited: 'Approximate transitivity of the similarity relation: if Q is similar to P and
+    P is similar to R, then Q and R are likely similar enough that the alignment (Q,P)∘(P,R) provides
+    a useful seed, even though the similarity measure is not a metric and does not satisfy the triangle
+    inequality in a strict sense.
 
     '
-  cost_paid: 'Dependence on connectivity of the precomputed sparse graph — disconnected or poorly connected
-    regions of similarity space are unreachable. Non-metric similarity means the walk order is not guaranteed
-    to be monotonically decreasing in score. Refinement from a transitive seed may or may not converge
-    to the global optimum. Bounded comparison budget (e.g., 1000 comparisons) truncates the search.
+  cost_paid: '(1) The sparse graph must be precomputed and maintained, costing O(N²) pairwise comparisons
+    once over the corpus (amortized over queries). (2) The walk may miss true neighbours if the graph
+    is disconnected or if the ''high road'' heuristic (maximize min(Z(Q,P), Z(P,R))) prunes a necessary
+    intermediate. (3) Refinement from a seed alignment may converge to a local rather than global optimum.
+    (4) The fast filter introduces a recall bottleneck: true neighbours absent from the shortlist are
+    never reached unless discovered via the walk.
 
     '
   preconditions:
-  - A precomputed sparse similarity graph exists over a representative subset of the corpus (e.g., a reduced-redundancy
-    representative set)
-  - The similarity relation is approximately transitive so that two-hop composite alignments are informative
-    seeds
-  - The sparse graph has sufficient connectivity to reach biologically relevant neighbours within the
-    hop budget
-  - A fast pre-filter can shortlist a manageable candidate set (~100) from the full corpus
+  - A precomputed sparse similarity graph over the corpus exists and is approximately connected (every
+    cluster of true neighbours shares at least one graph edge path of length ≤ 2)
+  - The similarity relation exhibits approximate transitivity at the scale of the graph edges (neighbour-of-neighbour
+    is a plausible candidate)
+  - A fast approximate filter exists that achieves high recall at low computational cost relative to full
+    comparison
+  - A refinement procedure exists that can improve a seed alignment toward a local optimum
   failure_modes:
-  - Sparse graph is disconnected or has low local connectivity, causing the walk to miss relevant distant
-    neighbours
-  - Similarity is highly non-transitive, so induced composite alignments are poor seeds and refinement
-    diverges or stalls
-  - The bottleneck-max criterion selects a misleading high road when one leg of the path has a spuriously
-    high score
-  - Query is structurally distant from all representatives in the precomputed graph, falling outside the
-    walkable region
+  - Graph disconnection — if the sparse similarity graph has isolated components, the walk cannot reach
+    true neighbours in other components, causing systematic false negatives
+  - Non-transitivity collapse — if the similarity relation is highly non-transitive (e.g., structurally
+    diverse families), induced seed alignments are uninformative and refinement fails to improve scores
+  - Filter recall failure — if the fast filter's shortlist excludes true neighbours and the walk cannot
+    discover them through graph connectivity, those neighbours are permanently lost
+  - Local-optimum trap — refinement from a poor seed alignment converges to a local optimum below the
+    threshold for inclusion, causing the walk to prune a branch that contains the true best match
 sources:
 - id: PMC-2896194
   title: 'Dali server: conservation mapping in 3D'
@@ -153,106 +155,95 @@ sources:
 solves:
 - P-dali-server-conservation-mapping-in-3d
 uses:
-- transitive-alignment-graph-walk
-- bottleneck-path-maxmin-selection
+- transitive-alignment-seeding
+- sparse-similarity-graph-walk
+- fast-filter-shortlisting
 breaks_obstacle:
-- non-metric-similarity-precludes-exhaustive-sorted-search
+- exhaustive-all-pairs-comparison-infeasibility
+- non-metric-similarity-ranking
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: a8c3b9ad5451
+  memory_snapshot_sha: c789c92e3a8b
   domain_engineer:
     role: eng-13
-    exec_on: eng-13
-    box: BoxD
-    port: '19013'
-    tok_s: 74.15
+    exec_on: eng-01
+    box: BoxA
+    port: '19001'
+    tok_s: 73.58
   clarity_editor:
     role: eng-08
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-07
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
+    exec_on: eng-01
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-06
+    box: BoxB
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-14
-    box: BoxD
+    exec_on: eng-17
+    box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-
-- **One-Sentence Insight:** The Dali server solves the problem of discovering remote evolutionary connections between protein structures by using a "walking" strategy through a precomputed sparse network of structural similarities, enabling it to retrieve biologically meaningful structural neighbours from a PDB that has grown a hundred times larger than when the server started [s:021].
-- **The Trick:** Rather than performing an exhaustive one-versus-all comparison (which is unaffordable at PDB scale) or overly aggressive pruning (which loses interesting matches), the walking strategy focuses the search to the neighbourhood of similar structures found so far, selecting the "high road" — the path where the minimum of Z-scores Z(Q,P) and Z(P,R) is as high as possible — and using transitive alignments as starting points for refinement rather than optimizing from scratch [s:011].
-- **Counterfactual:** Without the walking strategy, one-versus-all comparison against the full PDB is not affordable, and overly aggressive pruning of the search space may lose interesting matches, leaving structural biologists unable to detect evolutionary discoveries not found by sequence analysis alone [s:021][s:002].
+- **One-Sentence Insight:** The Dali server maps protein structural conservation in 3D by comparing newly solved structures against the Protein Data Bank using a walking strategy that focuses the search to the neighbourhood of similar structures found so far, enabling evolutionary discoveries not detected by sequence analysis alone [s:002][s:010].
+- **The Trick:** Rather than exhaustively comparing a query against every PDB entry, the walking strategy selects targets from the neighbours of neighbours found so far, using a precomputed sparse network of pairwise structural similarities within the PDB; transitive alignments induced by intermediate structures serve as starting points for refinement rather than optimizing from scratch [s:011].
+- **Counterfactual:** Without the walking strategy, one-versus-all comparison against the full PDB is not affordable, and overly aggressive pruning of the search space may lose interesting matches, making it impossible to scale structural comparison as the PDB grew a hundred times larger [s:021].
 
 ## 1. What Was the Problem?
-
-Comparative analyses of protein sequences and structures play a fundamental role in understanding proteins and their functions, assuming an evolutionary continuity of structure and function [s:003]. Newly solved protein structures are compared against those in the PDB in the hope of discovering remote evolutionary connections, with homologous proteins expected to rank at the top of the match list [s:016]. The most widespread purpose of structural alignment has been to identify homologous residues — those encoded by the same codon in the genome of a common ancestor — while mutations manifest in plastic deformations, shifts, and rotations of secondary structure elements [s:003]. The PDB has grown a hundred times bigger than when the Dali server started, with hundreds of new entries added every week, making exhaustive one-versus-all comparison unaffordable [s:021]. The challenge is to find structural neighbours efficiently while maintaining sensitivity to detect remote evolutionary connections that sequence analysis alone cannot reveal [s:002].
+Comparative analyses of protein sequences and structures play a fundamental role in understanding proteins and their functions, assuming an evolutionary continuity of structure and function [s:003]. Newly solved protein structures are compared against those in the PDB in the hope of discovering remote evolutionary connections, and homologous proteins should rank at the top of the match list [s:016]. The most widespread purpose of structural alignment has been to identify homologous residues encoded by the same codon in the genome of a common ancestor [s:003]. However, mutations manifest in plastic deformations, shifts and rotations of secondary structure elements, making structural comparison non-trivial [s:003]. The PDB has grown a hundred times larger than when the server started, with hundreds of new entries added every week, making exhaustive one-versus-all comparison unaffordable [s:021].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-One versus all comparison against the full, weekly-updated PDB is not affordable at scale, and overly aggressive pruning of the search space may lose interesting matches [s:021]. A wide spectrum of structural alignment methods exist, which differ in their treatment of structural variations, scoring functions, and optimization algorithms [s:003]. Measures of structural similarity used by Dali are not metric, which means that matches cannot be retrieved in strictly decreasing order of Z-scores [s:017]. Optimization from a seed alignment may or may not converge to the global optimum [s:017]. The sampling of a structural neighbourhood during walking is dependent on the connectivity of the underlying sparse network of precomputed structural similarities [s:017]. Contact map-based methods such as Dali are tolerant of structural plasticity and typically generate longer alignments than methods based on root mean square deviation (RMSD) criteria, but the non-metric nature of the similarity measure complicates exhaustive search [s:020].
+One versus all comparison of a query structure against every PDB entry is not affordable at the scale of the modern PDB, which is now a hundred times bigger than when the server started [s:021]. Overly aggressive pruning of the search space may lose interesting matches, creating a fundamental speed-versus-sensitivity tradeoff [s:021]. A wide spectrum of structural alignment methods exist, which differ in their treatment of structural variations, scoring functions and optimization algorithms [s:003]. Contact map-based methods such as Dali are tolerant of structural plasticity and typically generate longer alignments than methods based on root mean square deviation (RMSD) criteria, but the measures of structural similarity are not metric, meaning matches cannot be retrieved in strictly decreasing order of Z-scores [s:020][s:017]. Optimization from a seed alignment may or may not converge to the global optimum, adding further uncertainty [s:017].
 
 ## 3. What Solution Worked
-
-The Dali server implements a walking strategy that focuses the search for structural neighbours to the neighbourhood of similar structures found so far [s:010]. A sparse network of alignments within the PDB is stored in an internal database, and once query Q is aligned to some PDB structure(s), a complete set of similar structures can be collected by walking, provided that the network is connected and similarity is approximately transitive [s:010]. The server uses fast filters to identify a shortlist of about 100 promising candidates; if these produce strong matches, the search proceeds by walking, otherwise the query structure is compared with PDB90 in one versus all fashion, followed by a walk to collect matches to redundant PDB structures [s:009]. The Dali Database is updated twice a year and contains precomputed structural alignments of PDB90 against the full PDB, with the query structure mapped to the closest representative in PDB90 and comparison scores recomputed using the transitive alignment via the representative [s:008]. The server aims to retrieve a list of 500 structural neighbours with the highest Z-scores [s:009].
+The Dali server uses a walking strategy that focuses the search for structural neighbours to the neighbourhood of similar structures found so far [s:010]. A sparse network of alignments within the PDB is stored in an internal database, and once a query Q is aligned to some PDB structure(s), a complete set of similar structures can be collected by walking, provided that the network is connected and similarity is approximately transitive [s:010]. The server aims to retrieve a list of 500 structural neighbours with the highest Z-scores, using fast filters to identify a shortlist of about 100 promising candidates [s:009]. If these produce strong matches, the search proceeds by walking; otherwise, the query structure is compared with PDB90 in one versus all fashion, followed by a walk to collect matches to redundant PDB structures [s:009]. The walk ends when either there are no new neighbours in the second shell, a specified number of hits (1000) have been reported, or a maximum number of comparisons (1000) have been performed [s:011].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. The input to the server is one or two protein structures in PDB format, with all backbone atoms (N, CA, C, O) required and a minimum chain length of 30 amino acids [s:006].
-2. Fast filters identify a shortlist of about 100 promising candidates from the PDB; if these produce strong matches, the search proceeds by walking [s:009].
-3. Walking selects targets for structural comparison from the neighbours of neighbours found so far, using a precomputed sparse network of similarities stored in an internal database [s:011].
-4. Pairwise alignments (Q,P) and (P,R) induce a transitive alignment (Q,R), which is used as the starting point of refinement rather than optimizing the alignment from scratch [s:011].
-5. The "high road" is selected: the minimum of the Z-scores Z(Q,P) and Z(P,R) should be as high as possible, and this high road may change as more structures are added to the first neighbour shell [s:011].
-6. To avoid redundant comparisons, only induced alignments which are longer than previously obtained ones are tested [s:011].
-7. When alignment (Q,R) has been refined, R is added to the first neighbour shell, and the walk ends when either there are no new neighbours in the second shell, a specified number of hits (1000) have been reported, or a maximum number of comparisons (1000) have been performed [s:011].
-8. The primary result is a list of structural neighbours ranked by Z-score, with alignment data presented as plain text for downloading and as hypertext for interactive analysis [s:012].
-9. Sequence and structure conservation are calculated within the selected subset of matches, with red positions maximally conserved and blue positions not conserved, enabling identification of active sites by clusters of conserved residues and ligands [s:013][s:019].
+1. The user submits a query structure as a PDB identifier plus chain identifier, or uploads a PDB file; all backbone atoms (N, CA, C, O) are required and the minimum chain length is 30 amino acids [s:006].
+2. Fast filters identify a shortlist of about 100 promising candidates from the full PDB [s:009].
+3. If the shortlist produces strong matches, the walking strategy begins: targets for structural comparison are selected from the neighbours of neighbours found so far [s:011].
+4. Pairwise alignments (Q,P) and (P,R) induce a transitive alignment (Q,R), which is used as the starting point of refinement rather than optimizing from scratch [s:011].
+5. The 'high road' is selected: the minimum of the Z-scores Z(Q,P) and Z(P,R) should be as high as possible, and only induced alignments longer than previously obtained ones are tested to avoid redundant comparisons [s:011].
+6. When alignment (Q,R) has been refined, R is added to the first neighbour shell, and the walk continues until termination criteria are met (no new second-shell neighbours, 1000 hits reported, or 1000 comparisons performed) [s:011].
+7. Results are ranked by Z-score, with the default page reporting the top 500 matches to all chains in the PDB [s:012].
+8. Sequence and structure conservation are computed within the selected subset of matches, and active sites can be recognized by clusters of conserved residues and ligands in 3D superimposition [s:013].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-The walking strategy relies on transitive alignment: if alignment (Q,P) and (P,R) exist, they induce a transitive alignment (Q,R) [s:011]. The "high road" selection criterion picks the intermediate structure P that maximizes the minimum of Z-scores Z(Q,P) and Z(P,R) [s:011]. Below is a deterministic verification of this min-max selection rule using fixed numpy arrays [d:toy_check].
+The structure conservation metric from the Dali server quantifies how frequently a given residue position is aligned across structural neighbours. For a query position i, structure conservation equals the fraction of selected structural neighbours k (out of N total) where position i of structure k is aligned to the query structure [s:014]. Below is a deterministic numpy verification of this formula using a small fixed example with 5 neighbours and 4 positions. `[d:toy_check]`
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Fixed Z-score matrix for walking: query Q vs candidates P1, P2, P3
-# and candidate P1, P2, P3 vs target R1, R2, R3
-Z_QP = np.array([0.85, 0.72, 0.60])  # Z(Q, P1), Z(Q, P2), Z(Q, P3)
-Z_PR = np.array([[0.70, 0.90, 0.50],  # Z(P1, R1), Z(P1, R2), Z(P1, R3)
-                  [0.65, 0.80, 0.55],  # Z(P2, R1), Z(P2, R2), Z(P2, R3)
-                  [0.55, 0.60, 0.75]]) # Z(P3, R1), Z(P3, R2), Z(P3, R3)
+# alignment matrix: 1 if position i of neighbour k is aligned to query, 0 otherwise
+# rows = neighbours (k=0..4), cols = positions (i=0..3)
+alignment = np.array([
+    [1, 1, 0, 1],  # neighbour 0
+    [1, 0, 0, 1],  # neighbour 1
+    [1, 1, 1, 1],  # neighbour 2
+    [0, 1, 0, 1],  # neighbour 3
+    [1, 1, 0, 0],  # neighbour 4
+], dtype=float)
 
-# High road criterion: for each (P_i, R_j) pair, compute min(Z(Q,P_i), Z(P_i,R_j))
-# Then select the pair maximizing this minimum
-min_scores = np.minimum(Z_QP[:, None], Z_PR)  # shape (3, 3)
-best_pair = np.unravel_index(np.argmax(min_scores), min_scores.shape)
+N = alignment.shape[0]  # 5 neighbours
+# structure conservation for each position = column sum / N
+structure_conservation = alignment.sum(axis=0) / N
 
-# Verify: the high road picks (P1, R2) with bottleneck 0.85
-# min_scores[0,1] = min(0.85, 0.90) = 0.85 — this is the global max
-assert best_pair == (0, 1), f"Expected (P1, R2) but got {best_pair}"
-assert min_scores[0, 1] == 0.85, f"Expected bottleneck 0.85 but got {min_scores[0, 1]}"
-# Confirm no other pair beats 0.85
-assert np.max(min_scores) == 0.85
-# Verify the min-max logic directly: min(0.85, 0.90) = 0.85
-assert min(0.85, 0.90) == 0.85
+# Expected: position 0 -> 4/5, position 1 -> 4/5, position 2 -> 1/5, position 3 -> 4/5
+expected = np.array([4/5, 4/5, 1/5, 4/5])
+assert np.allclose(structure_conservation, expected), f"Got {structure_conservation}, expected {expected}"
 ```
 
-[d:toy_check]
-
 ## 6. Verification & Where It Breaks
-
-The ability of the walking strategy to retrieve biologically interesting hits was assessed by comparison with the SCOP classification, a hierarchical classification of protein structures curated by experts [s:016]. The average AUC per query is 0.79, 0.87, and 0.92 at fold, superfamily, and family level, respectively [s:016]. Several factors influence this evaluation: ranking by Z-scores approximates but does not reproduce the SCOP hierarchy at any cut-offs; the sampling of a structural neighbourhood during walking depends on the connectivity of the underlying sparse network; measures of structural similarity are not metric; and optimization from the seed alignment may or may not converge to the global optimum [s:017]. The amount of structural similarity at the transition between divergent and convergent folds is family specific, so manual inspection of results is recommended [s:005]. In favourable cases, protein structure comparison can lead to evolutionary discoveries not detected by sequence analysis, as demonstrated with PDB entry 3kk7 where three key pieces of evidence for homology — functional similarity (pore formation), conservation of three glycine residues at a hinge, and conservation of the complex core fold — were identified [s:018]. The Dali server operates with a satisfactory balance between speed and sensitivity, but the non-metric nature of structural similarity and the dependence on network connectivity mean that some remote homologues may be missed [s:021][s:017].
+The ability of the walking strategy to retrieve biologically interesting hits was assessed by comparison with the SCOP classification, a hierarchical classification of protein structures curated by experts [s:016]. The average AUC per query is 0.79, 0.87 and 0.92 at fold, superfamily and family level, respectively [s:016]. Several factors limit this evaluation: ranking by Z-scores approximates but does not reproduce the SCOP hierarchy at any cut-offs, since SCOP considers other criteria than structural similarity [s:017]. The sampling of a structural neighbourhood during walking is dependent on the connectivity of the underlying sparse network of precomputed structural similarities [s:017]. The measures of structural similarity are not metric, meaning matches cannot be retrieved in strictly decreasing order of Z-scores, and optimization from the seed alignment may or may not converge to the global optimum [s:017]. In favourable cases, protein structure comparison can lead to evolutionary discoveries not detected by sequence analysis, but manual inspection of results is recommended because the amount of structural similarity at the transition between divergent and convergent folds is family specific [s:002][s:005].
