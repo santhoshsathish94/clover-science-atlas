@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1308.3898",
+  "md_path": "streams/ai-solved-science/solved/2013-firefly-algorithm-recent-advances-and-applications-arxiv-1308.3898.md",
+  "md_sha256": "1614968dae65eafe5c877c1a817cc108a4b2ebbee6771fa1c1f759c6a923e022",
+  "source_sha256": "cc01e10e9d62eed33284cbede888c20eec09aed6e6ffbc57518de2491dd577f8",
+  "canonical_title": "Firefly algorithm: recent advances and applications",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:28:42.195685+00:00"
+}
