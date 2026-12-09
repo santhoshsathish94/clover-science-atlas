@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3855844",
+  "md_path": "streams/biology-genetics/solved/2012-fiji-an-open-source-platform-for-biological-image-analysis-pmc-3855844.md",
+  "md_sha256": "054b83f63c6b505d0a346bf88046ad1b9cb1ae8fe0cfe1f2a3ae9dc2df5fd49e",
+  "source_sha256": "baa96ba57677b9e9b99435ef42138ad7d6097a24177a75c17a99e3eec54d45fe",
+  "canonical_title": "Fiji: an open-source platform for biological-image analysis",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:29:50.546730+00:00"
+}
