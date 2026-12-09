@@ -12,18 +12,7 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 ## Your Specific Role & Quality Bar
 Extract exact mathematical problem, why prior proof methods hit a wall, the key proof/construction trick, a tiny numeric/toy walkthrough, and `[s:NNN]` anchors.
 
-## Live Empirical Growth Log
-- [2026-12-09 03:15 UTC] `W2163848058` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
-- [2026-12-09 03:17 UTC] `ARXIV-2306.14243` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_lifting)
-- [2026-12-09 03:18 UTC] `ARXIV-2410.23534` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 11, in <module>\nAssertionError: Partition of unity failed: max deviation 1.0'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 03:20 UTC] `ARXIV-2304.01262` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_lifting)
-- [2026-12-09 03:21 UTC] `ARXIV-2603.12713` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 03:22 UTC] `ARXIV-2410.23614` (`rejected_triage`): eng-11 rejected (SURVEY): The work is explicitly a monograph/textbook offering "a humble, but unified, treatment of e-values for education and research" (s:002). Its
-- [2026-12-09 03:22 UTC] `ARXIV-1108.0775` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a monograph/survey presenting and comparing existing optimization techniques (proximal methods, block-coordinate des
-- [2026-12-09 03:22 UTC] `PMC-6409418` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 03:23 UTC] `ARXIV-2107.02637` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=causal_identification_or_iv)
-- [2026-12-09 03:25 UTC] `ARXIV-1503.05133` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
-- [2026-12-09 03:27 UTC] `PMC-7094100` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
-- [2026-12-09 03:30 UTC] `ARXIV-0706.1678` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
-- [2026-12-09 03:31 UTC] `W2139577967` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
-- [2026-12-09 03:35 UTC] `ARXIV-1812.09970` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
+## Permanent Verified Engineering Rules (Curated by Lead & Opus 5.5)
+- Every paragraph and bullet (>=45 chars) MUST end with `[s:NNN]` (or `[d:toy_check]` in Section 5).
+- Quote empirical benchmark numbers verbatim from `[s:NNN]`; never insert external textbook lore absent from the spans.
+- In Section 5 `# [d:toy_check]`, write ONE ~12-line deterministic `sympy` or fixed-array `numpy` algebraic identity check (NEVER unseeded `np.random` or multi-regime ODE simulations).

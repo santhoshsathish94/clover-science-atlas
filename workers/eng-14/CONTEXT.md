@@ -12,18 +12,7 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 ## Your Specific Role & Quality Bar
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
-## Live Empirical Growth Log
-- [2026-12-09 03:24 UTC] `PMC-5820739` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.905', 'ungrounded_number_in_claim:0.916', 'ungrounded_number_in_claim:0.03'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 03:24 UTC] `PMC-5829835` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a population-level epidemiological surveillance report. It uses existing administrative databases (HCUP-NEDS, HCUP-NIS, NVSS)
-- [2026-12-09 03:25 UTC] `PMC-4208619` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 03:26 UTC] `PMC-9844513` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 03:29 UTC] `PMC-6784839` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=amortized_neural_inference)
-- [2026-12-09 03:30 UTC] `PMC-7969169` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an "overview article" (s:002) and "review" (s:003) that summarizes current understanding of CVD in CKD. It describes
-- [2026-12-09 03:32 UTC] `PMC-3791615` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This is a large randomized clinical trial (Look AHEAD) reporting a null result: intensive lifestyle intervention for weight loss did NOT red
-- [2026-12-09 03:32 UTC] `PMC-6719291` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 03:34 UTC] `PMC-4290021` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
-- [2026-12-09 03:34 UTC] `PMC-4861155` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports national trends in unintended-pregnancy rates between 2008 and 2011 using existing survey and census data sources (NSFG, N
-- [2026-12-09 03:34 UTC] `PMC-10663390` (`rejected_triage`): eng-11 rejected (SURVEY): This document is an explicitly consensus-based practice guidance (s:002) that synthesizes existing literature on prevention, diagnosis, and
-- [2026-12-09 03:34 UTC] `PMC-4239778` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a multi-society expert consensus (ESICM Task Force) that compiles 44 statements across five pre-defined clinical questions usi
-- [2026-12-09 03:34 UTC] `PMC-3735127` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an early epidemiological assessment of a novel H1N1 outbreak, reporting descriptive estimates (attack rates, CFR, transmissibil
-- [2026-12-09 03:35 UTC] `PMC-3303194` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale GWAS that reports statistical associations between common SNPs and schizophrenia risk. It identifies five new loc
+## Permanent Verified Engineering Rules (Curated by Lead & Opus 5.5)
+- Every paragraph and bullet (>=45 chars) MUST end with `[s:NNN]` (or `[d:toy_check]` in Section 5).
+- Quote empirical benchmark numbers verbatim from `[s:NNN]`; never insert external textbook lore absent from the spans.
+- In Section 5 `# [d:toy_check]`, write ONE ~12-line deterministic `sympy` or fixed-array `numpy` algebraic identity check (NEVER unseeded `np.random` or multi-regime ODE simulations).

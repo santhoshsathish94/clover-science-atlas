@@ -12,18 +12,7 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 ## Your Specific Role & Quality Bar
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
-## Live Empirical Growth Log
-- [2026-12-09 03:12 UTC] `ARXIV-2506.13538` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical study that surveys 1,899 open-source MCP servers, cataloguing their health, security, and maintainability characte
-- [2026-12-09 03:12 UTC] `ARXIV-1811.06128` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("This paper surveys the recent attempts…") and a methodological perspective/tour d'horizon. Spans s:001–s:
-- [2026-12-09 03:15 UTC] `PMC-3304120` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
-- [2026-12-09 03:17 UTC] `ARXIV-1605.05488` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
-- [2026-12-09 03:18 UTC] `ARXIV-1701.00879` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper presents PlatEMO, a software platform that compiles and bundles 50+ existing MOEAs, 110+ test problems, and standard performance i
-- [2026-12-09 03:18 UTC] `ARXIV-0909.4061` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
-- [2026-12-09 03:21 UTC] `W2926701059` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
-- [2026-12-09 03:23 UTC] `PMC-3325791` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
-- [2026-12-09 03:23 UTC] `W2260783129` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive survey of NFV state-of-the-art and open research challenges. Span s:004 states "this paper presents
-- [2026-12-09 03:24 UTC] `ARXIV-1803.08494` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 03:25 UTC] `ARXIV-1505.03540` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 03:28 UTC] `ARXIV-2511.07820` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 03:33 UTC] `ARXIV-1709.01507` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=unclassified_novel)
-- [2026-12-09 03:34 UTC] `ARXIV-2101.08158` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
+## Permanent Verified Engineering Rules (Curated by Lead & Opus 5.5)
+- Every paragraph and bullet (>=45 chars) MUST end with `[s:NNN]` (or `[d:toy_check]` in Section 5).
+- Quote empirical benchmark numbers verbatim from `[s:NNN]`; never insert external textbook lore absent from the spans.
+- In Section 5 `# [d:toy_check]`, write ONE ~12-line deterministic `sympy` or fixed-array `numpy` algebraic identity check (NEVER unseeded `np.random` or multi-regime ODE simulations).
