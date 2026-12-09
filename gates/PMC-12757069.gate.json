@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12757069",
+  "md_path": "streams/engineering/solved/2026-hysteresis-free-and-dynamically-resilient-strain-sensor-enabled-by-i-pmc-12757069.md",
+  "md_sha256": "5ae5127580dc18b56ee3404ab055475527508b2007cd38b01fd16c9eba8ddcde",
+  "source_sha256": "ea29b838a2276a131ef73e9c6545015de5398c9e09709f8b151d2605e4a16c82",
+  "canonical_title": "Hysteresis-free and dynamically resilient strain sensor enabled by interfacial coordination",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:58:07.713488+00:00"
+}
