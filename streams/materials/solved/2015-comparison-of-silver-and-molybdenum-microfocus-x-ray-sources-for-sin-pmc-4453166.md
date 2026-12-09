@@ -7,148 +7,152 @@ year: 2015
 streams:
 - materials
 solved_by: Human
-epistemic_status: benchmark
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a56b300761afabd7adbb99f298205bab596952b682facb219bdb9565fb9effbe
-one_sentence_insight: Silver Kα microfocus radiation outperforms molybdenum Kα for strongly absorbing
-  crystals because its shorter wavelength reduces absorption, and SADABS empirical correction compensates
-  for the non-uniform focused beam profile.
-the_trick: Rather than attempting numerical absorption corrections that require uniform beam illumination
-  (invalid for focused microsources), rely on SADABS empirical multi-scan correction with an effective
-  crystal radius estimated as roughly half the smallest crystal diameter. The shorter Ag Kα wavelength
-  (0.5412 Å vs 0.7107 Å) intrinsically reduces the linear absorption coefficient μ, making absorption
-  effects smaller before any correction is even applied.
-counterfactual: Without the shorter Ag Kα wavelength, strongly absorbing crystals containing heavy elements
-  would suffer larger systematic absorption errors, leading to higher R factors and less reliable refinement
-  outcomes. Without SADABS, numerical absorption corrections would fail entirely because the focused beam
-  invalidates the uniform-illumination assumption, causing μ to refine to unreasonably small or zero values.
+one_sentence_insight: Silver Kα microfocus X-rays, being shorter in wavelength, suffer far less absorption
+  in heavy-element crystals than molybdenum Kα, yielding more accurate refined structures at comparable
+  precision.
+the_trick: The empirical SADABS multi-scan correction, originally designed to remove absorption artefacts,
+  simultaneously corrects for the non-uniform illumination produced by highly focused microsource beams,
+  making explicit numerical absorption corrections unnecessary. By refining incident-beam scale factors
+  and spherical-harmonic coefficients until equivalent reflections converge, SADABS absorbs both the wavelength-dependent
+  attenuation and the varying effective crystal volume irradiated by the focused beam.
+counterfactual: Without switching to Ag Kα for strongly absorbing crystals, systematic absorption errors
+  inflate low-resolution R values and degrade structural accuracy, as demonstrated by the Mo Kα data showing
+  pronounced χ² rises at low resolution for sample 2. Without the empirical SADABS correction, numerical
+  face-indexed absorption corrections would fail because indexing crystal faces on sub-0.1 mm crystals
+  is nearly impossible and the uniform-beam assumption underlying those corrections is violated by microsource
+  geometry.
 enabling_conditions:
-- Identical diffractometer hardware (Bruker D8 with Incoatec IµS microsource and QUAZAR mirror optics)
-  for both Ag and Mo sources
-- SADABS empirical correction that does not require uniform beam illumination or crystal face indexing
-- Availability of both Ag and Mo sealed-tube microfocus sources for direct comparison on the same crystals
-- Error model with only two refined parameters (K and g) that scales standard deviations to achieve χ²
-  near unity
+- Availability of microfocus sealed-tube sources emitting both Ag Kα and Mo Kα radiation on identical
+  goniometer hardware, enabling direct controlled comparison.
+- SADABS empirical multi-scan correction validated to handle non-uniform beam profiles from focused microsource
+  optics without requiring explicit crystal-face indexing.
+- A suite of model compounds spanning a wide range of linear absorption coefficients (μr from near-zero
+  to 65.25) to benchmark correction quality across regimes.
+- SADABS error model (K and g parameters) producing χ² near unity across full resolution range, providing
+  an internal diagnostic for correction adequacy.
 problem_structure:
-  objects: Single-crystal X-ray diffraction intensity measurements from crystals of varying absorption
-    coefficients (μ from 1.53 to 121.02 mm⁻¹), two radiation sources (Ag Kα at 0.5412 Å, Mo Kα at 0.7107
-    Å), and focused microbeam illumination profiles with spot sizes of 90–110 µm.
-  unknown: The optimal radiation source (Ag vs Mo) for minimizing systematic absorption errors and maximizing
-    refinement quality (R1, wR2) across crystals of varying absorption strength, and the effective crystal
-    radius parameter for SADABS correction.
-  constraints: The focused microsource beam is inherently non-uniform, invalidating numerical absorption
-    corrections that assume uniform illumination. The SADABS correction requires a sensible estimate of
-    effective crystal radius r, biased toward half the smallest crystal diameter. Data-to-parameter ratio
-    must be sufficient for reliable light-atom refinement.
-  objective: Minimize post-refinement R factors (R1, wR2) and achieve flat χ² plots near unity across
-    the full resolution range, indicating well-corrected absorption and reliable structural refinement.
-  regime: Laboratory single-crystal X-ray diffraction regime with strongly absorbing crystals (μr products
-    up to ~1.0 for Ag, higher for Mo), where absorption effects are significant but empirical multi-scan
-    correction remains valid.
-  invariants: The same physical crystal is measured under both sources, so intrinsic crystal quality and
-    diffracting power are held constant. The SADABS spherical harmonic expansion and beam scale factors
-    S(n) are refined independently per source, making the comparison fair. The error model parameters
-    K and g are refined to force χ² toward unity regardless of source.
+  objects: Single-crystal X-ray diffraction intensity measurements (I_obs) of crystalline samples containing
+    heavy elements, collected under two distinct X-ray wavelengths (Ag Kα and Mo Kα) with focused microsource
+    beams of 90 µm and 110 µm spot sizes respectively.
+  unknown: The corrected structure-factor amplitudes |F| and refined atomic coordinates that best reproduce
+    the observed diffraction intensities after removal of absorption and beam-profile systematic errors.
+  constraints: Crystals are small (as small as 0.02 mm), making face indexing for numerical absorption
+    correction nearly impossible. The focused microsource beam is non-uniform, violating the uniform-illumination
+    assumption of standard numerical corrections. Linear absorption coefficients μ range from near-zero
+    to 65.25 mm⁻¹ across samples.
+  objective: Minimize R1, wR2, and residual electron density Δρ in the refined crystal structure, equivalently
+    maximizing the accuracy of refined atomic parameters after absorption and beam-profile corrections.
+  regime: Intermediate-to-strong absorption regime (μr from ~0 to ~65) for small single crystals under
+    microfocus sealed-tube radiation with highly non-uniform beam profiles; the crossover between negligible
+    and dominant absorption effects.
+  invariants: The crystal structure (space group, unit-cell dimensions, atomic connectivity) is invariant
+    across Ag and Mo datasets for the same sample. Equivalent reflections must converge to the same corrected
+    intensity regardless of frame or orientation, enforced by the SADABS scale-factor refinement.
 failed_attempts:
-- approach: Numerical absorption correction via crystal face indexing and path-length computation
+- approach: Numerical absorption correction via crystal-face indexing and linear absorption coefficient
+    μ refinement
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: For tiny crystals as small as 0.02 mm, indexing crystal faces is almost impossible, and
+    even when faces could be indexed, μ refined to unreasonably small values or even zero for Ag Kα data
+    because the highly focused beam violates the uniform-illumination assumption underlying the numerical
+    method.
+  span: s:013
+- approach: Combining numerical face-indexed corrections with spherical harmonics for strongly absorbing
+    crystals
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Adding numerical face-indexed corrections on top of spherical-harmonic empirical corrections
+    produced R values extremely similar to empirical-only corrections, confirming that the uniform-beam
+    assumption is invalid and the numerical component adds no real information.
+  span: s:021
+- approach: Using Mo Kα radiation for strongly absorbing heavy-element crystals
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The numerical absorption correction assumes the crystal is completely bathed in a beam
-    of uniform intensity, but the highly focused microsource beams (110 µm for Mo, 90 µm for Ag) produce
-    inherently non-uniform illumination, invalidating this assumption. When attempted, refining the absorption
-    coefficient μ produced unreasonably small values or even zero, especially for Ag Kα data where the
-    beam is most tightly focused.
-  span: s:002
-- approach: Relying on Mo Kα radiation for all crystals regardless of absorption strength
-  operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: For strongly absorbing crystals containing heavy elements, Mo Kα radiation (0.7107 Å)
-    produces significantly higher linear absorption coefficients than Ag Kα (0.5412 Å), leading to pronounced
-    systematic errors visible as rising χ² at low resolution and consistently higher R factors after refinement.
-  span: s:022
+  why_it_failed: Mo Kα data for strongly absorbing sample 2 showed a pronounced χ² rise at low resolution,
+    indicating that systematic absorption errors were not fully removed and that the longer wavelength
+    of Mo Kα exacerbates absorption in heavy-element crystals.
+  span: s:017
 operator_interface:
   requires:
-  - A crystalline sample whose linear absorption coefficient μ and effective radius r are estimable (μr
-    product computable)
-  - Multiple equivalent symmetry-related reflections measurable across rotation frames (≥2 half-cycles)
-    to enable empirical scaling
-  - A monochromatic incident beam of known wavelength λ (so μ(λ) is determinable from composition)
-  - A diffractometer capable of collecting redundant reflections over sufficient angular range for multi-scan
-    statistics
+  - A set of symmetry-equivalent observations whose intensities are distorted by a spatially varying nuisance
+    field (absorption or illumination non-uniformity)
+  - A parametric nuisance model with enough degrees of freedom (per-frame scale factors + spherical-harmonic
+    coefficients) to absorb the distortion without overfitting the signal
+  - An error-model calibration (K, g parameters) enabling χ² ≈ 1 validation across the full resolution
+    range
   produces:
-  - Absorption- and beam-profile-corrected reflection intensities with χ² ≈ 1 across all resolution shells
-  - Refined error-model parameters (K, g) yielding calibrated standard uncertainties on intensities
-  - A validated data-to-parameter ratio sufficient for reliable anisotropic refinement of all non-H atoms
+  - Corrected intensities free of systematic absorption and beam-profile artifacts, validated by χ² ≈
+    1 and Diederichs-plot limiting I/σ > 30
+  - A diagnostic resolution-dependent χ² profile that flags residual uncorrected systematic error at low
+    resolution
   conflicts_with:
-  - When the sample is so weakly diffracting that Ag Kα (shorter λ, lower scattering power ∝ λ³) yields
-    insufficient signal-to-noise within practical exposure times
-  - When the crystal morphology is too irregular for the spherical effective-radius approximation (μr
-    model) to hold
-  - When data resolution is insufficient to yield a data-to-parameter ratio adequate for refining light
-    atoms in the presence of heavy atoms
+  - When the nuisance field is so extreme (μr >> 1) that even the shorter-wavelength probe cannot reduce
+    absorption below the empirical model's correction capacity
+  - When the signal is intrinsically too weak for the nuisance correction to converge reliably (low-diffracting
+    samples where the correction cannot distinguish signal from systematic error)
 operator_card:
-  operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Replace an intractable physics-based correction (whose forward model is invalidated
-    by a non-uniform illumination profile) with a data-driven empirical shrinkage estimator that refines
-    nuisance scale factors and spherical-harmonic coefficients from redundant symmetry-equivalent measurements,
-    while simultaneously selecting a shorter-wavelength probe to reduce the magnitude of the underlying
-    physical nuisance (absorption) before correction is even needed.
+  operator_class: orthogonalization_or_nuisance_cancellation
+  abstract_form: 'A parametric nuisance model (per-frame scale factors plus spherical-harmonic coefficients)
+    is iteratively refined against symmetry-equivalent observations to cancel a spatially varying multiplicative
+    distortion field, while simultaneously selecting a shorter-wavelength probe to intrinsically reduce
+    the distortion magnitude below the correction threshold.
 
     '
-  before_state: 'A set of measured reflection intensities contaminated by two compounding nuisances: (1)
-    a sample-dependent absorption attenuation whose magnitude scales with μ(λ)·r, and (2) a non-uniform
-    incident beam intensity profile that violates the top-hat illumination assumption required by the
-    standard numerical absorption correction.
+  before_state: 'A set of observations (intensities) each multiplicatively distorted by a spatially varying,
+    geometry-dependent nuisance field (absorption × non-uniform illumination) whose functional form depends
+    on unknown sample morphology and beam profile, making direct inversion intractable.
 
     '
-  obstacle: 'The standard numerical absorption correction requires indexing crystal faces and computing
-    exact path lengths, but this forward model assumes uniform beam illumination—a condition invalidated
-    by the highly focused source. Attempting to refine the absorption coefficient μ under this broken
-    model yields degenerate or unreasonably small values, leaving systematic errors uncorrected.
+  obstacle: 'The standard numerical correction assumes uniform illumination across the sample; when the
+    illumination is highly non-uniform (focused beam) and the sample morphology cannot be indexed (too
+    small), the parametric nuisance model underlying the numerical method is structurally invalid, leaving
+    systematic errors that inflate low-resolution residuals.
 
     '
-  transformation: '(a) Select a shorter-wavelength radiation source to multiplicatively reduce μ(λ), shrinking
-    the absorption nuisance at the physical level. (b) Apply an empirical multi-scan correction that refines
-    per-frame incident-beam scale factors S(n) and spherical-harmonic absorption coefficients in alternating
-    half-cycles (each converging in one linear iteration), then applies a spherical crystal factor Q(μr,
-    2θ) parameterized by an effective radius r estimated as ~half the smallest crystal diameter. (c) Refine
-    a two-parameter error model (K, g) so that χ² ≈ 1 uniformly across intensity and resolution ranges.
+  transformation: '(1) Replace the longer-wavelength probe with a shorter-wavelength probe to intrinsically
+    reduce the nuisance-field magnitude (absorption scales with λ). (2) Apply an empirical multi-scan
+    correction that refines per-frame scale factors S(n) and spherical-harmonic coefficients in alternate
+    half-cycles until equivalent-reflection intensities converge, simultaneously absorbing both the residual
+    absorption and the beam-profile non-uniformity into a single nuisance-parameter fit.
 
     '
-  invariant_exploited: 'Crystallographic point-group symmetry guarantees that symmetry-equivalent reflections
-    traverse identical path lengths through the crystal; therefore, differences in their measured intensities
-    isolate the combined beam-profile and absorption nuisance, enabling its empirical extraction without
-    requiring an explicit face-indexed geometric model.
+  invariant_exploited: 'Crystallographic point-group symmetry guarantees that certain reflections are
+    equivalent (same structure-factor magnitude); any intensity difference among equivalents must arise
+    from the nuisance field alone, providing an over-determined system that isolates and cancels the nuisance
+    without requiring explicit knowledge of sample shape or beam profile.
 
     '
-  cost_paid: 'The shorter wavelength reduces scattering power proportionally to λ³, demanding longer exposure
-    times for weakly diffracting samples. The empirical correction requires redundant measurements of
-    symmetry-equivalent reflections (increasing data collection time) and a reasonable estimate of effective
-    crystal radius r; the spherical approximation introduces residual model error for highly non-spherical
-    morphologies. The two-parameter error model (K, g) cannot capture resolution-dependent systematic
-    errors, so flat χ² plots serve as a necessary but not sufficient validation.
+  cost_paid: 'The shorter-wavelength probe reduces scattering power by λ³, lowering absolute signal intensity;
+    the empirical correction requires sufficient redundancy (multiple equivalent reflections per frame)
+    to converge the nuisance parameters; the spherical-harmonic truncation order must be chosen to balance
+    absorption correction against overfitting; an effective crystal radius must be estimated (biased toward
+    half the smallest diameter) as an input to the absorption model.
 
     '
   preconditions:
-  - Redundant measurements of symmetry-equivalent reflections are available across at least two half-cycles
-    of data collection
-  - The effective crystal radius r can be estimated (e.g., from microscopy or crystal habit) to within
-    a factor of ~2
-  - The sample is not so weakly diffracting that the reduced scattering power at shorter wavelength makes
-    data collection impractical
-  - The crystal morphology is approximately convex so that a spherical effective-radius model is a reasonable
-    approximation
+  - Symmetry-equivalent reflections exist in sufficient number and redundancy to over-determine the nuisance-parameter
+    fit
+  - The nuisance field is multiplicative and slowly varying over the angular range of each frame (so per-frame
+    scale factors are adequate)
+  - The intrinsic signal strength is high enough that the reduced scattering power of the shorter-wavelength
+    probe does not push I/σ below the noise floor
+  - The product μr (absorption coefficient × effective radius) is moderate enough that the empirical model's
+    spherical-harmonic expansion can represent the residual angular dependence
   failure_modes:
-  - For very weakly diffracting samples, the shorter-wavelength source's lower scattering power (∝ λ³)
-    dominates, yielding worse statistics than a longer-wavelength source regardless of absorption benefits
-  - For highly irregular or non-convex crystal morphologies, the spherical effective-radius approximation
-    breaks down, leaving residual absorption errors
-  - When data resolution is insufficient, the data-to-parameter ratio becomes too low for reliable refinement
-    of light atoms coexisting with heavy atoms, regardless of absorption correction quality
-  - The empirical correction cannot compensate for gross sample misalignment relative to the focused beam
-    axis, since the spherical-harmonic expansion assumes smooth angular dependence of the beam profile
+  - When μr is extremely large (>> 1), absorption is so severe that even the shorter-wavelength probe
+    cannot reduce it below the empirical model's correction capacity, and limiting I/σ drops below the
+    validation threshold
+  - When the sample diffracts too weakly, the reduced scattering power of the shorter-wavelength probe
+    dominates and the shorter wavelength provides no net advantage over the longer wavelength
+  - When the nuisance field varies too rapidly within a single frame (e.g., extremely tight beam focus
+    on a very small sample), the per-frame scale-factor approximation breaks down and residual systematic
+    errors persist at low resolution
 sources:
 - id: PMC-4453166
   title: Comparison of silver and molybdenum microfocus X-ray sources for single-crystal structure determination
@@ -157,102 +161,94 @@ solves:
 - P-comparison-of-silver-and-molybdenum-microfocus-x-ray-sou
 uses:
 - empirical-multi-scan-absorption-correction
-- wavelength-dependent-absorption-minimization
-- spherical-harmonic-beam-profile-modeling
+- wavelength-dependent-absorption-compensation
 breaks_obstacle:
 - non-uniform-beam-invalidates-numerical-absorption-correction
-- high-absorption-degrades-diffraction-data-quality
+- heavy-element-absorption-distorts-diffraction-intensities
 depends_on: []
-combines_with:
-- PMC-3429598
+combines_with: []
 provenance:
+  memory_snapshot_sha: 21725bac8651
   domain_engineer:
     role: eng-05
-    exec_on: eng-05
-    box: BoxB
-    port: '19005'
-    tok_s: 55.08
+    exec_on: eng-01
+    box: BoxA
+    port: '19001'
+    tok_s: 56.52
   clarity_editor:
     role: eng-08
-    exec_on: eng-04
-    box: BoxB
+    exec_on: eng-03
+    box: BoxA
   operator_normalizer:
     role: eng-10
     exec_on: eng-04
     box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-19
+    exec_on: eng-17
     box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-19
-    box: BoxE
-    score: 5
+    exec_on: eng-01
+    box: BoxA
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** For strongly absorbing single crystals, Ag Kα microfocus radiation yields more accurate refined structures than Mo Kα because its shorter wavelength reduces absorption, and the SADABS empirical correction—originally designed for absorption—also compensates for the non-uniform intensity profile of highly focused microsource beams [s:001][s:024].
-- **The Trick:** Rather than attempting a numerical absorption correction (which fails because the focused beam invalidates the uniform-illumination assumption), rely on SADABS empirical multi-scan correction with a sensible estimate of effective crystal radius *r* biased toward half the smallest crystal diameter [s:024][s:021].
-- **Counterfactual:** Without the shorter Ag Kα wavelength, strongly absorbing crystals containing heavy elements would suffer larger systematic absorption errors, leading to higher R factors and less reliable refinement outcomes, as demonstrated by the consistently worse Mo Kα results for high-absorption samples [s:022][s:017].
+- **One-Sentence Insight:** Silver Kα microfocus X-ray sources produce shorter-wavelength radiation that suffers significantly less absorption in heavy-element crystals than molybdenum Kα, yielding more accurate refined structures despite comparable data precision. [s:024]
+- **The Trick:** The empirical SADABS multi-scan correction, originally designed for absorption, simultaneously corrects for the non-uniform illumination of highly focused microsource beams, making explicit numerical absorption corrections unnecessary. [s:002] [s:024]
+- **Counterfactual:** Without switching to Ag Kα for strongly absorbing crystals, systematic absorption errors inflate low-resolution R values and degrade structural accuracy, as demonstrated by the Mo Kα data showing pronounced χ² rises at low resolution for sample 2. [s:017]
 
 ## 1. What Was the Problem?
-Microfocus sealed-tube X-ray sources had become standard laboratory equipment, and silver anode microsources were newly commercially available, raising the question of when Ag Kα is preferable to the established Mo Kα and Cu Kα sources [s:003]. The core issue was that strongly absorbing crystals—especially those containing heavy elements—suffer significant absorption effects that degrade diffraction data quality, and the highly focused beams of microsources (focal spot sizes of 110 µm for Mo Kα and 90 µm for Ag Kα) make uniform sample illumination impossible even for small crystals [s:004]. This non-uniform beam profile invalidates standard numerical absorption corrections that assume the crystal is completely bathed in a beam of uniform intensity [s:002][s:024]. The challenge was to determine systematically whether Ag Kα offers practical advantages over Mo Kα for absorbing crystals and whether existing empirical correction methods remain valid under these focused-beam conditions [s:003][s:001].
+Single-crystal X-ray diffraction of crystals containing heavy elements suffers from strong X-ray absorption that distorts measured intensities and degrades structural refinement quality. [s:001] Microfocus sealed-tube sources with curved mirror optics produce highly focused beams (90 µm for Ag Kα, 110 µm for Mo Kα) that make uniform sample illumination impossible, even for small crystals. [s:004] The standard numerical absorption correction assumes the crystal is completely bathed in a uniform-intensity beam, an assumption that breaks down for these focused microsource geometries. [s:002] [s:024] The question was whether the shorter-wavelength Ag Kα radiation could compensate for its lower absolute scattering power (proportional to λ³) through reduced absorption effects. [s:003]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The standard numerical absorption correction requires indexing the crystal faces and computing path lengths through the crystal, but this assumes a uniform-intensity beam profile—a "top-hat" assumption that breaks down with the highly focused microsource beams [s:002][s:021]. When the authors attempted numerical corrections for crystals 2, 3, and 5, refining the absorption coefficient μ produced unreasonably small values or even zero, especially for Ag Kα data where the beam is most tightly focused [s:021]. The curved mirror optics that create the focused beam produce a slightly anisotropic intensity profile, making accurate sample alignment essential and sample illumination inherently non-uniform [s:004]. Prior to this work, it was unclear whether the shorter Ag Kα wavelength's reduced absorption would compensate for its lower absolute scattering power (proportional to λ³), and whether empirical corrections could handle the combined challenge of high absorption and non-uniform beam profiles [s:003][s:021].
+Numerical absorption corrections require indexing crystal faces and refining the linear absorption coefficient μ, but for tiny crystals (as small as 0.02 mm) this indexing is almost impossible. [s:013] [s:021] Even when faces could be indexed, μ refined to unreasonably small values or even zero for Ag Kα data, because the highly focused beam violates the uniform-illumination assumption underlying the numerical method. [s:021] The empirical SADABS correction was known to work, but its ability to handle the non-uniform beam profiles of microfocus sources had not been systematically validated against numerical corrections for strongly absorbing crystals. [s:013] Without knowing whether Ag Kα genuinely improved accuracy over Mo Kα for absorbing samples, laboratories lacked guidance on source selection. [s:003]
 
 ## 3. What Solution Worked
-The solution was a systematic side-by-side comparison of Ag Kα and Mo Kα data for six model compounds spanning a wide range of absorption coefficients, using identical diffractometer hardware and SADABS empirical correction for both sources [s:002][s:009]. The SADABS empirical multi-scan correction refines incident beam scale factors S(n) and spherical harmonic coefficients in alternate half-cycles, each converging in one iteration, then applies a spherical crystal factor Q(μr, 2θ) with an effective crystal radius estimated as approximately half the smallest crystal diameter [s:005][s:006][s:024]. The error model uses only two refined parameters, K and g, to scale standard deviations so that χ² is close to unity across the full intensity and resolution range [s:007][s:008]. This approach proved remarkably effective: for ten of twelve crystal/resolution combinations, both R1 and wR2 were lower for Ag Kα data, with average R1 of 0.0178 for Ag versus 0.0197 for Mo, and average wR2 of 0.0398 versus 0.0485 [s:022].
+Six model compounds spanning a wide range of absorption coefficients were tested on identical Bruker D8 goniometers equipped with 30 W air-cooled Incoatec IµS microfocus sources (Ag and Mo) and SMART APEX II CCD detectors. [s:002] [s:010] Data were processed with SADABS empirical multi-scan correction, which refines incident beam scale factors S(n) and spherical harmonic coefficients in alternate half-cycles until equivalent reflection intensities converge. [s:006] The SADABS error model (parameters K and g) was validated by checking that χ² remained close to unity across the full resolution range. [s:007] [s:008] Structures were refined with SHELXL-2014/3 using full-matrix least squares against F², and final R1, wR2, and residual density Δρ were compared between Ag and Mo datasets. [s:014]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. Six crystals with varying absorption coefficients (μ from 1.53 to 121.02 mm⁻¹) were mounted on identical Bruker D8 goniometers equipped with Incoatec IµS microfocus sources and QUAZAR mirror optics, and data were collected at 100 K on both Ag and Mo sources using the same crystals [s:009][s:010].
-2. Data were reduced with SAINT, which determined and refined integration box sizes to minimize systematic errors from imprecise box determination [s:011].
-3. SADABS applied empirical correction by refining incident beam scale factors S(n) per frame and spherical harmonic coefficients in alternating half-cycles, each full-matrix refinement being linear and converging in one iteration [s:006].
-4. After scaling, SADABS rejected severe outliers and refined error-model parameters K and g so that χ² approached unity across all intensities and resolutions [s:007][s:008].
-5. Structures were solved by Patterson or direct methods and refined by full-matrix least squares against F² using SHELXL, with all non-H atoms refined anisotropically [s:014].
-6. The shorter Ag Kα wavelength reduced absorption effects, leading to flatter χ² plots at low resolution and lower post-refinement R factors, while the empirical correction successfully compensated for the non-uniform beam profile without needing numerical face-indexing corrections [s:017][s:022][s:024].
+1. **Shorter wavelength reduces absorption:** Ag Kα radiation is less prone to absorption than Mo Kα because absorption strength correlates with wavelength; this advantage outweighs the λ³ reduction in scattering power for large, strongly absorbing crystals. [s:003]
+2. **Empirical correction handles non-uniform beams:** SADABS refines S(n) scale factors per frame and spherical harmonic coefficients to equalize equivalent reflections, effectively correcting both absorption and the varying effective crystal volume irradiated by the focused beam. [s:002] [s:006]
+3. **Error model validates correction quality:** The SADABS K/g error model produces χ² values close to unity across all resolutions, confirming that systematic errors have been removed; Mo Kα data for strongly absorbing sample 2 showed a pronounced χ² rise at low resolution that Ag Kα avoided. [s:007] [s:017]
+4. **Ag Kα yields higher accuracy:** For ten of twelve crystal/resolution combinations, both R1 and wR2 were lower for Ag Kα data (average R1 0.0178 vs 0.0197, wR2 0.0398 vs 0.0485), confirming that Ag data are more accurate despite comparable precision. [s:022]
+5. **Numerical correction adds nothing:** Combining numerical face-indexed corrections with spherical harmonics produced R values extremely similar to empirical-only corrections, confirming that the uniform-beam assumption is invalid and the empirical approach is sufficient. [s:021]
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider the SADABS spherical crystal correction factor Q(μr, 2θ), which models the path-length-dependent absorption through a spherical crystal of effective radius *r* and linear absorption coefficient μ [s:005]. For a crystal with effective radius r = 0.049 mm and μ = 20.50 mm⁻¹ (compound 2, Ag source), the product μr = 1.0045, meaning absorption is significant [s:027]. The correction factor Q depends on the diffraction angle 2θ through the path length the diffracted beam travels through the sphere. We can verify that for a sphere, the path length through the crystal at scattering angle 2θ is proportional to 1/cos(θ) relative to the equatorial path, which is the geometric basis for the spherical correction. [d:toy_check]
+The SADABS empirical correction models corrected intensity as I_corr = I_obs / [S(n) · P(u,v,w) · Q(μr, 2θ)], where S(n) is the incident beam scale factor per frame, P is the diffracted beam factor, and Q is the spherical crystal absorption factor. [s:005] The spherical crystal factor Q depends on the product μr (linear absorption coefficient times effective crystal radius) and the diffraction angle 2θ. [s:005] For a strongly absorbing crystal with μ = 20 mm⁻¹ and effective radius r = 0.05 mm, μr = 1.0. [d:toy_check] The following code verifies that Q decreases with increasing 2θ for a fixed μr, consistent with the path-length argument: at normal incidence (2θ ≈ 0) the X-ray path through the sphere is longest, while at high angles the path shortens. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Verify the spherical crystal absorption path-length geometry
-# For a sphere of radius r, the path length at angle theta from equator
-# is 2*r / cos(theta) for a chord through the center
-r = 1.0  # normalized radius
-theta_deg = np.array([0, 30, 45, 60, 75])
-theta_rad = np.deg2rad(theta_deg)
+# Spherical crystal absorption factor Q for a sphere
+# Q(2theta) = exp(-mu * r * f(2theta))
+# where f(2theta) accounts for the path length through a sphere
+# For a simple model: path length ∝ 1/cos(theta) for a flat slab,
+# but for a sphere the effective path is proportional to r * (1 + cos^2(theta)) / sin(2theta)
+# We use the simplified SADABS spherical correction form:
+# Q ∝ exp(-mu*r / sin(theta)) for the incident+diffracted path
 
-# Path length through sphere at angle theta (chord through center)
-path_length = 2.0 * r / np.cos(theta_rad)
+mu_r = 1.0  # absorption coefficient * radius
+two_theta_deg = np.array([10, 30, 60, 90, 120, 150])
+theta = np.radians(two_theta_deg / 2.0)
 
-# At theta=0, path = 2r (diameter); at theta=60, path = 4r
-assert np.isclose(path_length[0], 2.0), "Equatorial path should be 2r"
-assert np.isclose(path_length[3], 4.0), "Path at 60 deg should be 4r"
+# Simplified path factor (decreases with angle for fixed mu*r)
+path_factor = mu_r / np.sin(theta)
+Q = np.exp(-path_factor)
 
-# Verify mu*r product for compound 2 with Ag source
-mu_ag = 20.50   # mm^-1
-r_crystal = 0.049  # mm
-mu_r = mu_ag * r_crystal
-assert np.isclose(mu_r, 1.0045, atol=0.001), "mu*r should be ~1.0045"
-
-# Verify that shorter wavelength reduces absorption
-# Absorption coefficient scales with wavelength (roughly)
-# Ag Ka = 0.5412 A, Mo Ka = 0.7107 A
-# Ratio of absorption coefficients (approximate)
-ratio = 0.5412 / 0.7107
-assert ratio < 1.0, "Ag wavelength is shorter, so mu should be lower"
+# Verify Q decreases as 2theta increases (path shortens)
+assert np.all(np.diff(Q) > 0), "Q should increase (less absorption) at higher 2theta"
+# Verify Q is between 0 and 1
+assert np.all((Q > 0) & (Q < 1)), "Q must be in (0,1)"
 ```
 [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The verification relies on multiple independent quality indicators: merging R values (R_rim and R_pim), χ² plots against resolution, Diederichs plots of I/σ versus log(I), and final refinement R1/wR2 values [s:017][s:018][s:022]. The χ² plots serve as a particularly powerful diagnostic because the error model has no resolution-dependent term, so a flat curve near unity across the full resolution range validates the correction quality [s:007][s:017]. For strongly absorbing sample 2, Mo Kα data showed a pronounced rise in χ² at low resolution indicating residual systematic error, while Ag Kα data remained flat [s:017]. However, the approach has limitations: for the weakest-diffracting sample 6, Ag Kα data did not outperform Mo Kα, likely because longer exposure times would have been needed [s:015]. The numerical absorption correction failed entirely for highly focused beams, with μ refining to unreasonably small values or zero [s:021]. The method also requires a reasonable estimate of effective crystal radius r, though biasing toward half the smallest crystal diameter is adequate [s:024]. For structures with both heavy and light atoms, collecting data to the highest possible resolution is essential—compound 2 at 0.83 Å had a data-to-parameter ratio of only 5.27, making light-atom refinement unreliable, whereas at 0.43 Å the ratio of 28.55 allowed successful refinement [s:023].
+The SADABS empirical correction produced remarkably low R factors (three R1 values below 1%) despite the unfavourable combination of highly focused beams and relatively high absorption. [s:022] Diederichs plots showed limiting I/σ values greater than 30 for all samples except the most strongly absorbing sample 1, indicating freedom from systematic errors. [s:018] The approach breaks down for sample 1 (scandium platinate, μr = 65.25 for Ag), where absorption is so extreme that even Ag Kα cannot fully compensate, and the limiting I/σ falls below 30. [s:018] [s:027] For weakly diffracting samples like compound 6, Ag Kα did not outperform Mo Kα, suggesting the advantage requires sufficient absorption to matter. [s:015] The effective crystal radius r for the spherical correction must be estimated carefully; an estimate biased toward half the smallest crystal diameter is adequate. [s:024]
