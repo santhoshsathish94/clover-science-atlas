@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6416793",
+  "md_path": "streams/engineering/solved/2019-going-deeper-in-spiking-neural-networks-vgg-and-residual-architectur-pmc-6416793.md",
+  "md_sha256": "34ca3a67c734661b9545895efde1c42abdbc6fdd5aebc1d8ec81b2696ed6ae95",
+  "source_sha256": "1836f127c70e015ee5190a5ff42ee1bfedfdb3cd19c8df7bbccbc058834e8f62",
+  "canonical_title": "Going Deeper in Spiking Neural Networks: VGG and Residual Architectures",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:23:08.682041+00:00"
+}
