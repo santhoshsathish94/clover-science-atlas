@@ -13,136 +13,151 @@ source_tier: A
 license: OA-Verified
 source_sha256: 54a8a35623967d55222f080a46f133202ca011e51f58c56c2b8e917fe322e4d4
 one_sentence_insight: NOMA serves multiple users on the same time-frequency resource by assigning different
-  power levels and using successive interference cancellation to decode each message.
+  power levels, achieving significant spectral efficiency gains over orthogonal multiple access.
 the_trick: Allocate more transmit power to the user with the weaker channel so that user can decode its
-  own message by treating the stronger user's signal as noise. The strong user first decodes the weak
-  user's higher-power message, subtracts it via SIC, then decodes its own message at near-full SNR — reversing
-  conventional water-filling power allocation.
-counterfactual: Without NOMA, bandwidth assigned to weak-channel users is locked and cannot be reused
-  by strong-channel users, causing spectral efficiency to drop significantly. Opportunistic scheduling
-  recovers throughput but sacrifices fairness by abandoning weak users entirely.
+  message directly by treating the other user's signal as noise. The stronger-channel user then employs
+  successive interference cancellation to first decode the weaker user's message, subtract it from the
+  received signal, and decode its own message—recovering bandwidth that OMA would waste on poor-channel
+  users.
+counterfactual: Without power-domain superposition and SIC, bandwidth allocated to users with weak channels
+  sits idle under OMA because those resources cannot be shared with users who have strong channels. Opportunistic
+  scheduling alone maximizes throughput but abandons fairness entirely, leaving weak-channel users unserved.
 enabling_conditions:
-- Users must have sufficiently heterogeneous channel gains for power-domain separation to be meaningful
-- The strong user must be able to perform SIC (decode and subtract the weak user's message before decoding
-  its own)
-- Channel state information must be available at the transmitter for power allocation and user ordering
-- High SNR regime where the strong user's post-SIC rate approaches full single-user capacity
+- Users must have sufficiently different channel conditions for power-domain separation to be meaningful
+- The strong user must be able to perform successive interference cancellation (decode and subtract the
+  weak user's signal)
+- Channel state information must be available at the receiver for decoding and ordering
+- High-SNR regime where NOMA's sum-rate advantage over OMA is realized
 problem_structure:
-  objects: Downlink wireless channels with heterogeneous gains, transmit power allocation coefficients,
-    superimposed multi-user signals, and receiver-side SIC decoders.
-  unknown: Optimal power allocation coefficients and user ordering that maximize sum rate while ensuring
-    every user is served on the same resource block.
-  constraints: Orthogonal resource assignment in OMA forces a bandwidth-splitting factor (e.g., 1/2 for
-    two users). Power allocation must satisfy a total power budget. SIC ordering is determined by power
-    levels, not channel quality alone.
-  objective: Maximize sum rate (spectral efficiency) across all users sharing the same time/frequency/code
-    resource while maintaining user fairness.
-  regime: High-SNR downlink regime with two or more users sharing a single resource block; extends to
-    MIMO and multi-cluster scenarios.
-  invariants: Total transmit power is conserved across users. Each user's message is recoverable at its
-    intended receiver. The SIC decoding order is fixed by the power allocation hierarchy.
+  objects: Downlink wireless channels with per-user channel gains, transmit power allocation coefficients,
+    and superimposed multi-user signals sharing the same time-frequency-code resource block.
+  unknown: Optimal power allocation coefficients and user ordering that maximize sum rate while guaranteeing
+    each user a positive throughput.
+  constraints: Total transmit power is fixed and must be split among users; each user's channel gain is
+    fixed per coherence interval; SIC decoding order is constrained by channel strength ordering; perfect
+    CSI at the receiver is assumed but difficult to realize at the transmitter.
+  objective: Maximize cell-average and cell-edge spectral efficiency (sum rate) subject to fairness—every
+    user must achieve a positive rate.
+  regime: High-SNR downlink regime with multiple users sharing identical time-frequency resources; extends
+    to MIMO with multiple transmit antennas and to massive IoT connectivity with heavy user overloading.
+  invariants: Total transmit power per resource block is conserved; the number of users sharing a resource
+    block is fixed once clustering is decided; each user's channel gain is quasi-static over the coherence
+    interval.
 failed_attempts:
-- approach: Orthogonal Multiple Access (OFDMA) with dedicated subcarrier slices per user
+- approach: Orthogonal multiple access (OFDMA) with exclusive subcarrier allocation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: OMA assigns each user a dedicated, non-overlapping slice of time, frequency, or code,
-    so bandwidth allocated to a weak-channel user is locked and cannot be exploited by a strong-channel
-    user, causing spectral efficiency to drop significantly.
+  why_it_failed: Bandwidth resources are partitioned orthogonally so that when some users have poor channel
+    conditions, their allocated subcarriers deliver low throughput while those resources cannot be accessed
+    by users with strong channels, wasting spectral efficiency.
   span: s:004
 - approach: Opportunistic scheduling (serving only strong-channel users)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Opportunistic scheduling improves throughput by serving only users with strong channels
-    but sacrifices user fairness entirely, abandoning weak-channel users and violating the requirement
-    that every user must be served.
-  span: s:004
-- approach: Conventional water-filling power allocation (more power to stronger channels)
+  why_it_failed: Opportunistic scheduling maximizes system throughput but abandons fairness entirely,
+    leaving weak-channel users completely unserved, which is unacceptable for practical cellular systems.
+  span: s:009
+- approach: Conventional water-filling power allocation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Water-filling allocates more power to users with stronger channels, which maximizes throughput
-    but starves weak users — the opposite of what fairness demands — and if throughput alone were the
-    goal, all power would go to the strong user and the weak user would not be served at all.
+  why_it_failed: Water-filling allocates more power to users with strong channel conditions, which is
+    the opposite of what NOMA requires—NOMA needs more power on the weaker user to enable SIC decoding
+    at the strong user.
   span: s:006
-- approach: OMA scaling to massive IoT connectivity (trillions of devices)
+- approach: Information-theoretic throughput maximization without fairness constraints
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: The information-theoretic literature focused mainly on maximizing system throughput rather
+    than balancing throughput with user fairness, leaving a gap that NOMA was designed to fill by ensuring
+    all users are served.
+  span: s:009
+- approach: Exhaustive user clustering for multi-user NOMA
+  operator_class: prior_heuristic
+  failure_class: combinatorial_blowup
+  why_it_failed: User clustering for multi-user NOMA is an NP-hard combinatorial optimization problem,
+    making exhaustive search computationally prohibitive for practical deployment.
+  span: s:033
+- approach: NOMA protocols requiring full CSI at the transmitter
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: OMA's one-resource-per-user model cannot scale to massive IoT because connecting thousands
-    of IoT devices requires prohibitively many orthogonal resources, making the approach computationally
-    and spectrally infeasible.
-  span: s:009
+  why_it_failed: Many NOMA protocols require channel state information at the transmitter, causing significant
+    system overhead because more pilot signals reduce spectral efficiency, negating NOMA's gains.
+  span: s:036
 operator_interface:
   requires:
-  - A set of agents sharing a single resource dimension but exhibiting heterogeneous channel/signal strengths
-    (ordered by a measurable quality metric)
-  - A receiver with sufficient dynamic range to resolve and subtract a stronger interfering component
-    from a composite signal
-  - Channel-state information (or at minimum a user-ordering) available at the transmitter for power-allocation
-    design
+  - A shared resource (time/frequency/code) accessible to multiple agents with heterogeneous channel or
+    coupling strengths
+  - Ability to assign asymmetric resource weights (power levels) across agents on the same resource
+  - At least one agent possesses sufficient signal-to-noise ratio to decode and subtract another agent's
+    signal before decoding its own
+  - Channel state information (or at minimum a coarse ordering of channel qualities) available at the
+    receiver or transmitter
   produces:
-  - Simultaneous full-bandwidth access for all agents on a single shared resource, with sum-rate strictly
-    exceeding orthogonal partitioning at high SNR
-  - A strict ordering of decoding complexity proportional to the number of superimposed agents (sequential
-    SIC)
+  - Simultaneous multi-agent service on a single shared resource with strictly higher sum-rate than orthogonal
+    partitioning at high SNR
+  - Guaranteed positive rate for every agent including the weakest, preserving fairness without sacrificing
+    throughput
   conflicts_with:
-  - When channel-state information is unavailable or stale, power allocation and SIC ordering fail
-  - When the number of superimposed agents grows large, SIC complexity and error propagation become prohibitive
-  - When agents have homogeneous channel strengths, the power-domain separation vanishes and SIC cannot
-    distinguish layers
+  - When channel state information is unavailable or stale, SIC ordering cannot be determined and decoding
+    fails
+  - When the number of superimposed agents exceeds the SIC decoding capability of the strongest agent,
+    residual interference accumulates
+  - When pilot overhead for CSI acquisition consumes more spectral resources than NOMA recovers, net efficiency
+    drops below OMA
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Superimpose multiple signals at distinct power levels onto a single shared resource,
-    then apply ordered sequential cancellation at each receiver to peel off stronger components and recover
-    weaker ones, converting a resource-partitioning problem into a power-domain decomposition with interference
-    subtraction.
+  abstract_form: 'Superimpose multiple signals at asymmetric power levels onto a single shared resource,
+    then apply ordered successive interference cancellation at the strongest receiver to peel off weaker
+    signals before decoding its own, converting an orthogonal resource-partitioning problem into a non-orthogonal
+    one resolved by power-domain ordering and iterative cancellation.
 
     '
-  before_state: 'N agents each require access to a single shared resource dimension, but their channel/signal
-    strengths are heterogeneous and ordered; orthogonal partitioning assigns each agent a disjoint slice,
-    wasting capacity on the resource allocated to the weakest agent.
+  before_state: 'A set of agents sharing a common communication medium, each with heterogeneous channel
+    strengths, where the medium is partitioned orthogonally so that each agent receives an exclusive,
+    non-overlapping slice of the resource.
 
     '
-  obstacle: 'The orthogonality constraint forces a one-to-one mapping between agents and resource slices,
-    so bandwidth (or equivalent resource) allocated to a weak agent cannot be reused by a strong agent,
-    capping sum throughput and sacrificing fairness when channel qualities are disparate.
+  obstacle: 'Orthogonal partitioning forces bandwidth (or equivalent resource) allocation proportional
+    to the number of agents regardless of their channel quality, so agents with weak channels consume
+    disproportionate resources for low throughput while resources allocated to them are inaccessible to
+    agents with strong channels, yielding structurally low spectral efficiency.
 
     '
-  transformation: '(1) Allocate power asymmetrically — more power to the weaker agent — so that the composite
-    signal is ordered by decodability. (2) The weakest agent decodes its own message by treating all others
-    as noise. (3) Each stronger agent sequentially decodes and subtracts (cancels) the messages of all
-    weaker agents via successive interference cancellation, then decodes its own message at residual-free
-    SNR. This replaces orthogonal resource splitting with power-domain superposition plus ordered cancellation.
+  transformation: '(1) Assign non-uniform power weights to agents on the shared resource, allocating more
+    power to the weaker-channel agent. (2) The weaker agent decodes its own signal by treating the stronger
+    agent''s signal as additive noise, enabled by the higher power weight. (3) The stronger agent performs
+    ordered successive interference cancellation: it first decodes the weaker agent''s message, subtracts
+    the reconstructed signal from its observation, then decodes its own message from the residual.
 
     '
-  invariant_exploited: 'The strict ordering of channel/signal strengths across agents creates a natural
-    decoding hierarchy: the strongest interfering component is always the most reliably decodable, enabling
-    perfect (or near-perfect) cancellation before the next layer is decoded — an ordered annihilation
-    of interference analogous to Gram-Schmidt orthogonalization but in the power domain rather than a
-    vector-space basis.
+  invariant_exploited: 'At high SNR, the sum-rate of the non-orthogonal power-domain scheme approaches
+    the sum of unconstrained single-user capacities (log₂(ρ|h|²) per user), which strictly exceeds the
+    half-bandwidth-split OMA sum-rate, because the full resource is exploited by each user rather than
+    fractionally.
 
     '
-  cost_paid: '(1) SIC complexity scales linearly with the number of superimposed agents (sequential decoding).
-    (2) Error propagation: a decoding failure at any layer corrupts all subsequent layers. (3) Requires
-    channel-state information at the transmitter for power allocation and at receivers for SIC ordering,
-    incurring pilot/feedback overhead. (4) User clustering for >2 agents is NP-hard in general. (5) The
-    weak agent''s rate is reduced by treating stronger agents'' signals as noise (SINR loss).
+  cost_paid: 'SIC decoding complexity at the stronger receiver (sequential decoding of all weaker users),
+    sensitivity to imperfect channel state information (pilot overhead and feedback bits), NP-hard user-clustering
+    combinatorial optimization in multi-user extensions, and potential error propagation when SIC mis-orders
+    or mis-decodes weaker signals.
 
     '
   preconditions:
-  - Agents exhibit strictly ordered and measurable channel/signal strengths (heterogeneity is essential)
-  - Transmitter has channel-state information (or at least a reliable ordering) to set power allocation
-    coefficients
-  - Receiver dynamic range and processing capability suffice to resolve and subtract the strongest interfering
-    component
-  - Number of superimposed agents is small enough that SIC complexity and error propagation remain manageable
+  - Agents exhibit sufficiently heterogeneous channel strengths so that power-domain ordering is well-defined
+    and SIC is feasible
+  - The stronger agent's SNR is high enough to reliably decode the weaker agent's signal before cancellation
+  - Channel state information (or at least a coarse ordering of channel qualities) is available at the
+    receiver or transmitter with acceptable overhead
+  - The number of superimposed agents does not exceed the SIC decoding capability of the strongest agent
   failure_modes:
-  - When channel strengths are nearly equal, power-domain separation vanishes and SIC cannot reliably
-    decode and cancel layers
-  - When CSI is stale or absent, power allocation is suboptimal and SIC ordering may be wrong, causing
-    cascading decoding failures
-  - When the number of superimposed agents is large, SIC depth and error accumulation degrade all but
-    the last-decoded layer
-  - When the weak agent's SINR (after treating stronger signals as noise) falls below the decoding threshold,
-    the weakest agent is effectively dropped
+  - When CSI is imperfect or stale, SIC ordering errors cause error propagation that degrades all users
+    below OMA performance
+  - When pilot overhead for CSI acquisition exceeds the spectral efficiency recovered by non-orthogonal
+    sharing, net throughput drops below OMA
+  - When channel strengths are nearly equal, the power-domain ordering becomes ambiguous and SIC gains
+    vanish
+  - In multi-user NOMA, exhaustive user-clustering search is NP-hard, making optimal deployment computationally
+    prohibitive at scale
 sources:
 - id: ARXIV-1511.08610
   title: Application of Non-Orthogonal Multiple Access in LTE and 5G Networks
@@ -150,29 +165,29 @@ sources:
 solves:
 - P-application-of-non-orthogonal-multiple-access-in-lte-and
 uses:
-- power-domain-superposition
 - successive-interference-cancellation
-- asymmetric-power-allocation
+- power-domain-superposition
+- beamforming-spatial-clustering
 breaks_obstacle:
-- orthogonal-resource-partitioning
-- weak-channel-spectral-waste
+- orthogonal-resource-partitioning-spectral-waste
+- opportunistic-scheduling-fairness-abandonment
 depends_on: []
-combines_with:
-- ARXIV-2310.02559
+combines_with: []
 provenance:
+  memory_snapshot_sha: 038ee161ab87
   domain_engineer:
     role: eng-06
-    exec_on: eng-05
-    box: BoxB
-    port: '19005'
-    tok_s: 58.12
+    exec_on: eng-02
+    box: BoxA
+    port: '19002'
+    tok_s: 61.61
   clarity_editor:
     role: eng-08
-    exec_on: eng-02
+    exec_on: eng-00
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-02
+    exec_on: eng-00
     box: BoxA
   intake_triage:
     role: eng-11
@@ -180,8 +195,8 @@ provenance:
     box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-13
+    box: BoxD
     score: 5
   blind_critic:
     role: eng-16
@@ -191,60 +206,58 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** NOMA achieves higher spectral efficiency than OMA by serving multiple users on the same time/frequency/code resource but at different power levels, then using successive interference cancellation (SIC) at the strong-user receiver to peel off and decode each message [s:002][s:006].
-- **The Trick:** Allocate *more* power to the user with the *weaker* channel so that user can decode directly by treating the other's signal as noise, while the strong user first decodes the weak user's message, subtracts it, and then decodes its own — a reversal of conventional water-filling power allocation [s:006].
-- **Counterfactual:** Without NOMA, bandwidth allocated to users with poor channel conditions is wasted because OMA splits resources orthogonally; NOMA lets strong-channel users reuse those same resources, recovering spectral efficiency that OMA forfeits [s:004].
+- **One-Sentence Insight:** NOMA serves multiple users simultaneously on the same time/frequency/code resource by assigning different power levels, yielding a significant spectral efficiency gain over conventional orthogonal multiple access [s:002].
+- **The Trick:** Allocate more power to the user with the weaker channel so that user can decode directly, while the stronger user employs successive interference cancellation (SIC) to first decode the weaker user's message, subtract it, and then decode its own [s:006].
+- **Counterfactual:** Without NOMA's power-domain sharing, bandwidth allocated to users with poor channel conditions sits idle under OMA; NOMA lets users with strong channel conditions also access those resources, recovering otherwise wasted spectral efficiency [s:004].
 
 ## 1. What Was the Problem?
-Conventional orthogonal multiple access (OMA) techniques such as OFDMA, used in 3GPP-LTE, split bandwidth resources (e.g., subcarriers) among users so that each user occupies an orthogonal slice of time, frequency, or code [s:004]. When some users have poor channel conditions, the bandwidth allocated to them yields low data rates, and that spectrum cannot be reused by users with strong channels — spectral efficiency drops significantly [s:004]. Opportunistic scheduling helps throughput but sacrifices user fairness by serving only users with strong channels [s:004]. For 5G, which must support massive IoT connectivity (trillions of devices), OMA's one-resource-per-user model cannot scale: connecting thousands of IoT devices under OMA requires prohibitively many orthogonal resources [s:009]. The core problem is therefore how to serve users with heterogeneous channel conditions on the same resource while maintaining both high throughput and fairness [s:004][s:009].
+Conventional orthogonal multiple access (OMA) techniques like OFDMA in 3GPP-LTE suffer from low spectral efficiency when bandwidth resources such as subcarrier channels are allocated to users with poor channel conditions [s:004]. Each user receives an exclusive slice of time, frequency, or code, so when some users have weak links they consume disproportionate spectral resources for low throughput [s:004]. The problem is compounded in 5G, which must support massive IoT connectivity—trillions of devices—where OMA would require separating bandwidth for each device, introducing long delays and wasting spectrum [s:009]. NOMA was proposed for 3GPP LTE-Advanced and envisioned as a key component of 5G mobile systems to address this fundamental spectral efficiency bottleneck [s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-OMA's fundamental constraint is orthogonality: each user gets a dedicated, non-overlapping slice of time, frequency, or code, which means bandwidth allocated to a weak-channel user is effectively locked and cannot be exploited by a strong-channel user [s:004]. Conventional power-allocation strategies like water-filling allocate *more* power to users with *strong* channels, which maximizes throughput but starves weak users — the opposite of what fairness demands [s:006][s:009]. If throughput alone were the goal, all power would go to the strong user and the weak user would not be served at all [s:009]. The bottleneck is that OMA cannot simultaneously achieve high spectral efficiency and user fairness because its orthogonal resource assignment prevents any spectral reuse among users with disparate channel quality [s:004][s:009].
+The core bottleneck of OMA is structural: bandwidth resources are partitioned orthogonally, so when some users have poor channel conditions, their allocated subcarriers deliver low throughput while those resources cannot be accessed by users with strong channels [s:004]. Opportunistic scheduling—serving only users with strong channels—maximizes throughput but abandons fairness entirely, leaving weak-channel users unserved [s:009]. Conventional power allocation strategies like water-filling allocate more power to users with strong channel conditions, which is the opposite of what NOMA requires [s:006]. The information-theoretic literature focused mainly on maximizing system throughput, not on balancing throughput with user fairness, leaving a gap that NOMA was designed to fill [s:009]. Additionally, practical deployment faces challenges: perfect CSI is difficult to realize, pilot overhead reduces spectral efficiency, and many NOMA protocols require CSI at the transmitter, causing significant system overhead [s:0036].
 
 ## 3. What Solution Worked
-NOMA solves this by using the power domain as a multiple-access dimension: multiple users share the same time/frequency/code resource but transmit at different power levels [s:002][s:006]. The base station sends a superimposed signal containing all users' messages. The weak user treats the strong user's signal as noise and decodes its own message directly. The strong user employs SIC: it first decodes the weak user's message (which has higher power), subtracts it from the received signal, and then decodes its own message [s:006]. This yields a sum rate strictly larger than OMA at high SNR while ensuring every user is served [s:008][s:009]. The concept extends to MIMO-NOMA (beamforming or spatial multiplexing), cooperative NOMA (strong users relay for weak users), and interplay with cognitive radio [s:005][s:010][s:017][s:022]. Standardization efforts (3GPP MUST in Release 13) have confirmed approximately 20 % cell-average and cell-edge throughput gains [s:028].
+NOMA uses the power domain for multiple access: users share the same time/frequency/code resource but receive different power levels [s:002]. The BS transmits a superimposed signal containing messages for multiple users, with more power allocated to the user with the weaker channel [s:006]. The weak user treats the other user's signal as noise and decodes directly, while the strong user performs SIC—first decoding the weak user's message, subtracting it, then decoding its own [s:006]. This design extends to MIMO-NOMA via beamforming (NOMA-BF) or spatial multiplexing (NOMA-SM) [s:010], cooperative NOMA where strong users relay for weak users [s:017], and interplay with cognitive radio for QoS-guaranteed power allocation [s:024]. Standardization efforts in 3GPP Release 13 (MUST) and 5G candidates (SCMA, PDMA, MUSA) have demonstrated approximately 20% cell-average and cell-edge throughput gains [s:028].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. The BS superimposes messages for multiple users at different power levels on the same time/frequency/code resource, allocating *more* power to the user with the weaker channel [s:006].
-2. The weak user (User A, $|h_A|^2 < |h_B|^2$) treats the strong user's signal as noise and decodes its own message directly, because the high power $a_A$ on its message ensures sufficient SINR [s:006][s:008].
-3. The strong user (User B) first decodes User A's message (which has higher power), then performs SIC — subtracting User A's decoded signal from the composite received signal — and finally decodes its own message at full SNR [s:006].
-4. At high SNR, User B's rate approaches $\log_2(\rho|h_B|^2)$ (full bandwidth, no splitting), while User A's rate approaches $\log_2(\rho a_A |h_A|^2)$, yielding a NOMA sum rate that exceeds the OMA sum rate of $\frac{1}{2}\log_2(\rho|h_A|^2) + \frac{1}{2}\log_2(\rho|h_B|^2)$ [s:008].
-5. The gain arises because NOMA gives each user access to the full bandwidth (no $\frac{1}{2}$ splitting factor), and the power-domain superposition plus SIC converts the strong user's channel advantage into an interference-cancellation capability rather than a resource-allocation advantage [s:004][s:008].
-6. This framework extends to MIMO via beamforming (spatial clustering + intra-cluster NOMA) or spatial multiplexing (multiple independent streams per antenna), to cooperative NOMA (strong users relay decoded messages for weak users), and to cognitive radio (strong user acts as secondary user on primary user's band) [s:011][s:015][s:017][s:022].
+1. **Power-domain superposition:** The BS sends a superimposed mixture of messages for multiple users at the same time/frequency/code, with more power allocated to the weaker-channel user [s:006].
+2. **Weak-user direct decoding:** The user with the weaker channel condition detects its message by treating the other user's signal as noise, enabled by the higher power allocation [s:006].
+3. **Strong-user SIC:** The user with the stronger channel condition first decodes the weaker user's message, subtracts it from its observation, then decodes its own message—this is successive interference cancellation [s:006].
+4. **High-SNR sum-rate gain:** At high SNR, NOMA's sum rate approximates $\log_2(\rho|h_B|^2) + \log_2(\rho|h_A|^2)$, which exceeds OMA's $\frac{1}{2}\log_2(\rho|h_A|^2) + \frac{1}{2}\log_2(\rho|h_B|^2)$ because NOMA does not split bandwidth [s:008].
+5. **Fairness-throughput balance:** Unlike pure throughput maximization (which allocates all power to the strong user), NOMA ensures all users are served while still exceeding OMA throughput [s:009].
+6. **Extension to MIMO:** NOMA-BF uses beamforming to create spatial clusters, then applies NOMA within each cluster; NOMA-SM increases throughput by a factor of the number of transmit antennas [s:011][s:015].
+7. **Cooperative NOMA:** Strong users relay decoded messages to weak users in a second phase, providing diversity gain without extra decoding complexity at the weak user [s:017].
 
 ## 5. Concrete Walkthrough / Core Equation
-We verify the high-SNR NOMA sum-rate advantage over OMA for a two-user downlink. Consider User A with channel gain $|h_A|^2 = 1$ and User B with $|h_B|^2 = 4$, power allocation $a_A = 0.8$, $a_B = 0.2$, and transmit SNR $\rho = 100$ [s:008]. At high SNR, OMA splits bandwidth so each user gets rate $\frac{1}{2}\log_2(1 + \rho|h|^2)$, while NOMA gives User A rate $\log_2\!\bigl(1 + \frac{\rho a_A |h_A|^2}{1 + \rho a_B |h_A|^2}\bigr)$ and User B rate $\log_2(1 + \rho a_B |h_B|^2)$ [s:008]. We check that NOMA sum rate exceeds OMA sum rate. [d:toy_check]
+[d:toy_check] We verify the high-SNR NOMA sum-rate advantage over OMA for a two-user downlink. Consider User A with channel gain $|h_A|^2 = 1$ and User B with $|h_B|^2 = 4$, transmit SNR $\rho = 100$, and power allocation coefficients $a_A = 0.8$, $a_B = 0.2$. At high SNR, OMA splits bandwidth so each user gets rate $\frac{1}{2}\log_2(1 + \rho|h|^2)$, while NOMA gives User A rate $\log_2\!\left(1 + \frac{\rho a_A |h_A|^2}{1 + \rho a_B |h_A|^2}\right)$ and User B rate $\log_2(1 + \rho a_B |h_B|^2)$. We confirm NOMA's sum rate exceeds OMA's sum rate.
 
 ```python
 # [d:toy_check]
 import numpy as np
 
 rho = 100.0
-hA2 = 1.0   # |h_A|^2
-hB2 = 4.0   # |h_B|^2
-aA  = 0.8   # power coeff for weak user A
-aB  = 0.2   # power coeff for strong user B
+hA_sq = 1.0   # weak user channel gain squared
+hB_sq = 4.0   # strong user channel gain squared
+aA = 0.8      # power allocation for weak user
+aB = 0.2      # power allocation for strong user
 
-# OMA: each user gets half the bandwidth
-rate_oma_A = 0.5 * np.log2(1 + rho * hA2)
-rate_oma_B = 0.5 * np.log2(1 + rho * hB2)
+# OMA: bandwidth split in half
+rate_oma_A = 0.5 * np.log2(1 + rho * hA_sq)
+rate_oma_B = 0.5 * np.log2(1 + rho * hB_sq)
 sum_rate_oma = rate_oma_A + rate_oma_B
 
-# NOMA: full bandwidth for both users
-# User A decodes treating B's signal as noise
-rate_noma_A = np.log2(1 + (rho * aA * hA2) / (1 + rho * aB * hA2))
-# User B decodes A's message first (SIC), then its own at full SNR
-rate_noma_B = np.log2(1 + rho * aB * hB2)
+# NOMA: full bandwidth, SIC at strong user
+rate_noma_A = np.log2(1 + (rho * aA * hA_sq) / (1 + rho * aB * hA_sq))
+rate_noma_B = np.log2(1 + rho * aB * hB_sq)
 sum_rate_noma = rate_noma_A + rate_noma_B
 
-# Verify NOMA sum rate > OMA sum rate
-assert sum_rate_noma > sum_rate_oma, "NOMA should exceed OMA"
-# Verify individual rates: NOMA gives User B full bandwidth advantage
-assert rate_noma_B > rate_oma_B, "Strong user should benefit from full bandwidth"
+# NOMA sum rate must exceed OMA sum rate
+assert sum_rate_noma > sum_rate_oma, "NOMA should outperform OMA"
+# Weak user still gets positive rate (fairness)
+assert rate_noma_A > 0, "Weak user must achieve positive rate"
 print(f"OMA sum rate: {sum_rate_oma:.4f}, NOMA sum rate: {sum_rate_noma:.4f}")
 ```
-
-The assertion confirms that NOMA's sum rate exceeds OMA's because both users access the full bandwidth instead of splitting it, and the power-domain superposition with SIC at the strong user recovers the interference cost [s:008][d:toy_check].
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The 3GPP MUST study item (Release 13) confirmed approximately 20 % cell-average and cell-edge throughput gains from non-orthogonal transmission schemes, validating the theoretical gain in practical link-level and system-level evaluations [s:028]. However, several conditions limit the approach. First, most existing work assumes perfect CSI at both transmitter and receiver, which is difficult to realize because sending more pilot signals to improve channel estimation accuracy reduces spectral efficiency [s:036]. Second, many NOMA protocols require CSI at the transmitter, causing significant system overhead; a promising mitigation is using only a few feedback bits to convey the ordering of users' channel conditions [s:036]. Third, extending NOMA beyond two users introduces a combinatorial user-clustering problem that is NP-hard, making exhaustive search computationally prohibitive [s:033]. Fourth, in NOMA with spatial multiplexing, the strong user must jointly detect multiple signals twice, which can be computationally demanding at the receiver [s:035]. Finally, power allocation coefficients critically impact performance, and optimal power allocation for cooperative NOMA remains an open research topic [s:020].
+The MUST study item in 3GPP Release 13 demonstrated approximately 20% cell-average and cell-edge throughput gains from non-orthogonal transmission schemes [s:028]. MUSA achieves remarkable gains especially when the user overloading factor exceeds 300% [s:030]. PDMA can promote 1–2 times increase of system spectral efficiency [s:031]. However, NOMA's performance relies on perfect CSI, which is difficult to realize in practice since more pilot signals reduce spectral efficiency [s:036]. Many NOMA protocols require CSI at the transmitter, causing significant system overhead; a promising mitigation is using only a few feedback bits to convey the ordering of users' channel conditions [s:036]. User clustering for multi-user NOMA is an NP-hard combinatorial optimization problem, making exhaustive search computationally prohibitive [s:033]. NOMA-SM receivers face high complexity because a strong user must jointly detect multiple signals twice [s:035]. Optimal joint user allocation and beamforming schemes remain unexplored due to prohibitively high computational complexity [s:035]. Cross-layer optimization—jointly designing scheduling, power allocation, pilot, and retransmission schemes—is critical but unsolved for NOMA's practical deployment [s:037].
