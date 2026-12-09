@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:46 UTC] `PMC-5655781` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:46 UTC] `PMC-4162310` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): ABIDE is a large-scale data-sharing consortium that aggregates 1112 existing resting-state fMRI datasets into a common open-access repositor
 - [2026-12-09 01:46 UTC] `PMC-6454898` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper reports a large-scale GWAS meta-analysis that identifies five genome-wide significant loci and seven additional shared loci for A
 - [2026-12-09 01:46 UTC] `PMC-4006295` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a narrative review proposing a theoretical framework ("we propose a biologically plausible, multilevel theory"), syn
@@ -27,3 +26,4 @@ Extract circuit/coding/measurement bottleneck, exact neural computation or optic
 - [2026-12-09 01:48 UTC] `PMC-12908160` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a review/perspective article (published in JAMA Neurology as a invited review) that synthesizes existing evidence linking amyl
 - [2026-12-09 01:48 UTC] `W4225741213` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper reports the final results of two randomized phase 3 clinical trials (EMERGE and ENGAGE) of aducanumab in early Alzheimer's diseas
 - [2026-12-09 01:48 UTC] `PMC-5094372` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 01:48 UTC] `PMC-2635947` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)

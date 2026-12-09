@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2635947",
+  "md_path": "streams/neuroscience/solved/2006-cortical-substrates-for-exploratory-decisions-in-humans-pmc-2635947.md",
+  "md_sha256": "fb312a4ef2f1ea60e4856c9084ef7fb36c08b4c6d809b92a8d216d5483ad3a36",
+  "source_sha256": "6ce89893feaf66c2a29ff251bac16f6cf91df3508935477785ba89e1638e4a33",
+  "canonical_title": "Cortical substrates for exploratory decisions in humans",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:48:51.018739+00:00"
+}
