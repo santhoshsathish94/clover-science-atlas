@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2998712",
+  "md_path": "streams/biology-genetics/solved/2009-genome-wide-association-study-of-blood-pressure-and-hypertension-pmc-2998712.md",
+  "md_sha256": "a9f6800c9142f9f595c5dbe1b2b28961eec42927bbd9abb199c397e6bc57c312",
+  "source_sha256": "65a1d2b28e135967683ca75528ded07dbbdfe8c5f3649d2a7707f97b48d9bc42",
+  "canonical_title": "Genome-wide association study of blood pressure and hypertension",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:47:39.147249+00:00"
+}
