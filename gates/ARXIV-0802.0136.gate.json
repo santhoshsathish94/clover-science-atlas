@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0802.0136",
+  "md_path": "streams/engineering/solved/2008-silica-on-silicon-waveguide-quantum-circuits-arxiv-0802.0136.md",
+  "md_sha256": "39ff98b72eb9d4bdcbc8d7f13536b5cb9a571289d3633b3544bd1781765225ad",
+  "source_sha256": "b9ea05edce3d14da42f6551170c79cbbee6d4da1fdcd36bd7dfcc253a7e8cb38",
+  "canonical_title": "Silica-on-Silicon Waveguide Quantum Circuits",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:17:26.534772+00:00"
+}
