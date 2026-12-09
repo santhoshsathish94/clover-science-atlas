@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2162953324",
+  "md_path": "streams/earth-climate/solved/2006-interannual-variability-in-global-biomass-burning-emissions-from-199-w2162953324.md",
+  "md_sha256": "2907f17c9a7c30415bc3b451ab448c430e2e4c331a77b8a972fbd8818a932a34",
+  "source_sha256": "4ddabe48f5857f91016488244a5e1e2c78d468831e57a3b77c21c8436e9afda8",
+  "canonical_title": "Interannual variability in global biomass burning emissions from 1997 to 2004",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:21:33.022729+00:00"
+}
