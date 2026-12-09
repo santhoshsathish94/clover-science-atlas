@@ -11,7 +11,7 @@ clover_best_verified: 64
 cycles_investigated: 54
 investigation_status: OPEN_INVESTIGATION_IN_PROGRESS
 best_witness_file: "open_problems/witnesses/NEED-DIAG-POOL-2DISJUNCT-64_45a5628301.json"
-updated_utc: "2026-12-09T13:05:01Z"
+updated_utc: "2026-12-09T13:08:05Z"
 ---
 
 # HUMANITY NEED: 2-Disjunct Single-Round Clinical Pooling Matrix for N=64 Patients (Minimize Assays T < 24)

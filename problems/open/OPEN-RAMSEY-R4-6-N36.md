@@ -8,10 +8,10 @@ published_world_best: 35
 open_target_bound: 36
 sense: max
 clover_best_verified: none_yet
-cycles_investigated: 120
+cycles_investigated: 121
 investigation_status: OPEN_INVESTIGATION_IN_PROGRESS
 best_witness_file: ""
-updated_utc: "2026-12-09T13:05:01Z"
+updated_utc: "2026-12-09T13:08:05Z"
 ---
 
 # OPEN Classical Ramsey R(4,6) >= 37: Construct 36-Vertex Graph with Zero K_4 and Zero I_6
@@ -19,9 +19,10 @@ updated_utc: "2026-12-09T13:05:01Z"
 - **Canonical Open-Status Source:** `Radziszowski Survey: 36 <= R(4,6) <= 40 (35-vertex witness known; n=36 OPEN!)`
 - **Published Best-Known Bound:** `35` | **Open Unsolved Target:** `36` (`max`)
 - **Clover Best Dual-Verified Result So Far:** **`none_yet`** (`OPEN_INVESTIGATION_IN_PROGRESS`)
-- **Total Solver Cycles Investigated:** `120`
+- **Total Solver Cycles Investigated:** `121`
 
 ## Recent Solver Attempts & Recorded Deterministic Obstacles
+- **Cycle 121** (`eng-14` on `BoxD`, tool=`g++_native+numpy`, valid=`False`, score=`0.0`): Adjacency matrix must have EXACTLY n=36 vertices (got bad)
 - **Cycle 120** (`eng-14` on `BoxD`, tool=`g++_native+numpy`, valid=`False`, score=`-150.0`): [FRESH_RESTART] [min_viol=150] Graph on n=36 has 150+ I_6 indep-sets (e.g. [[0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 6]])
 - **Cycle 119** (`eng-14` on `BoxD`, tool=`numpy`, valid=`False`, score=`None`): CPU solver timed out (>22.0s hard wall budget); cap internal search loop at <= 10.0s so witness.json always writes cleanly!
 - **Cycle 118** (`eng-14` on `BoxD`, tool=`g++_native+numpy`, valid=`False`, score=`0.0`): Adjacency matrix must have EXACTLY n=36 vertices (got bad)
@@ -33,4 +34,3 @@ updated_utc: "2026-12-09T13:05:01Z"
 - **Cycle 112** (`eng-14` on `BoxD`, tool=`numpy`, valid=`False`, score=`-150.0`): [min_viol=150] Graph on n=36 has 150+ I_6 indep-sets (e.g. [[0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 9]])
 - **Cycle 111** (`eng-14` on `BoxD`, tool=`g++_native+numpy`, valid=`False`, score=`0.0`): Adjacency matrix must have EXACTLY n=36 vertices (got bad)
 - **Cycle 110** (`eng-19` on `BoxE`, tool=`numpy`, valid=`False`, score=`0.0`): Adjacency matrix must have EXACTLY n=36 vertices (got bad)
-- **Cycle 109** (`eng-09` on `BoxC`, tool=`numpy`, valid=`False`, score=`None`): CPU solver timed out (>22.0s hard wall budget); cap internal search loop at <= 10.0s so witness.json always writes cleanly!
