@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5345924",
+  "md_path": "streams/materials/solved/2017-a-highly-stretchable-transparent-and-conductive-polymer-pmc-5345924.md",
+  "md_sha256": "5f94d34d682f14177b5ae99973de4c045c15ae14700b9dc2b033105d30ced367",
+  "source_sha256": "527e994d375ab8afe544f103a89725be654fc364e463952a4dfa200c6ba77406",
+  "canonical_title": "A highly stretchable, transparent, and conductive polymer",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:39:07.791951+00:00"
+}
