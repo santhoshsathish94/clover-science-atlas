@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:01 UTC] `PMC-6192026` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:01 UTC] `PMC-7093535` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-09 03:02 UTC] `PMC-5596335` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:03 UTC] `PMC-6399703` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:10 UTC] `PMC-3316730` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale comparative proteomic survey of 11 cell lines, reporting identification and quantification of ~11,731 proteins an
 - [2026-12-09 03:12 UTC] `PMC-6323926` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:14 UTC] `PMC-5664923` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 03:16 UTC] `PMC-2583086` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
