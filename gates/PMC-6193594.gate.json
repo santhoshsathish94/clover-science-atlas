@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6193594",
+  "md_path": "streams/mathematics/solved/2018-what-is-the-proper-way-to-apply-the-multiple-comparison-test-pmc-6193594.md",
+  "md_sha256": "d40c397a1a5095cfa5388dc29820e23a69b5056d51a01848386221cd555b704d",
+  "source_sha256": "5920bce250c02383d16d231259a0667553f1a27990f20f25df7042d51cbcc659",
+  "canonical_title": "What is the proper way to apply the multiple comparison test?",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:49:10.605007+00:00"
+}
