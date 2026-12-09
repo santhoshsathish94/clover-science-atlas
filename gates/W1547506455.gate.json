@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1547506455",
+  "md_path": "streams/mathematics/solved/2007-enhanced-routines-for-instrumental-variables-generalized-method-of-m-w1547506455.md",
+  "md_sha256": "c880797c7e45861a964ca442d90797dde18bd90992b980e68d57d6c95b4f6073",
+  "source_sha256": "e918637795cc45de82d62cf561d2836d7c85fc0a03750091cd2f7ba696b5f640",
+  "canonical_title": "Enhanced Routines for Instrumental Variables/Generalized Method of Moments Estimation and Testing",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:32:10.031286+00:00"
+}
