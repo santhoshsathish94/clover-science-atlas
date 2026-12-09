@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2202.06105",
+  "md_path": "streams/computer-science/solved/2022-on-federated-learning-with-energy-harvesting-clients-arxiv-2202.06105.md",
+  "md_sha256": "500ee0f4ecb0d420df5b7c4894a51f1929d19e0485fef19877d9edb64a9b531f",
+  "source_sha256": "9837e8464b77822e49b4bba39836cd45ae6e700fafceb67189c4049d007c9be3",
+  "canonical_title": "On Federated Learning with Energy Harvesting Clients",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:26:12.495953+00:00"
+}
