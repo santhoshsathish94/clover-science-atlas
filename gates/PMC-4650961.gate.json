@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4650961",
+  "md_path": "streams/medicine/solved/2015-difficult-airway-society-2015-guidelines-for-management-of-unanticip-pmc-4650961.md",
+  "md_sha256": "304098aff490e4ae6e7b3d2734a5c07930e279e5a5bd2aa526f7b646a2f2a0df",
+  "source_sha256": "357e836564ae1c7badb787074f5855de8b2142cd0acefb2c6eab51eb40af0a79",
+  "canonical_title": "Difficult Airway Society 2015 guidelines for management of unanticipated difficult intubation in adults",
+  "canonical_year": 2015,
+  "epistemic_status": "clinical_consensus",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:32:15.082572+00:00"
+}
