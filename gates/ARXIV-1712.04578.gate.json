@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1712.04578",
+  "md_path": "streams/ai-solved-science/solved/2018-over-the-air-deep-learning-based-radio-signal-classification-arxiv-1712.04578.md",
+  "md_sha256": "0c0afda61063cd39ad685cc952c42f218b7cf6801e762275b116791e62957958",
+  "source_sha256": "1b2e8b02fc960f31c4613720258c3dbdcdfaa494131ade60201f79386d5dea5b",
+  "canonical_title": "Over-the-Air Deep Learning Based Radio Signal Classification",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:27:42.219559+00:00"
+}
