@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9385482",
+  "md_path": "streams/engineering/solved/2022-a-compute-in-memory-chip-based-on-resistive-random-access-memory-pmc-9385482.md",
+  "md_sha256": "b5cb4f60189a24fb958c19b352dbec8b594c4c50112bccb34edc9714f42a9a94",
+  "source_sha256": "131c654b8722fb841ac2ef591f4c514492733a93896d21435e0502ca69818e28",
+  "canonical_title": "A compute-in-memory chip based on resistive random-access memory",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:41:27.243147+00:00"
+}
