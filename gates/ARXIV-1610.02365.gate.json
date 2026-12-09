@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1610.02365",
+  "md_path": "streams/ai-solved-science/solved/2017-deep-learning-with-coherent-nanophotonic-circuits-arxiv-1610.02365.md",
+  "md_sha256": "e2f853f15c3ce83c4e69ea106e9212def1b8e7d0a747d61ca733ec6ff7700091",
+  "source_sha256": "30779733d4f6e272af4ec785860df1040dda9ace2bfc84ad51f25728ed5c9010",
+  "canonical_title": "Deep learning with coherent nanophotonic circuits",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:10:24.917563+00:00"
+}
