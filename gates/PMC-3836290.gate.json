@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3836290",
+  "md_path": "streams/earth-climate/solved/2013-ingested-plastic-transfers-hazardous-chemicals-to-fish-and-induces-h-pmc-3836290.md",
+  "md_sha256": "8bea660a7009b37776be786bd85ad2a1b00c2bcdaf77c43e5f768e9848046592",
+  "source_sha256": "033d052c7bcbfafe94198ed68103c10c3a7140a85f7bf7c32fae42d9d6ae9cbd",
+  "canonical_title": "Ingested plastic transfers hazardous chemicals to fish and induces hepatic stress",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:13:51.325680+00:00"
+}
