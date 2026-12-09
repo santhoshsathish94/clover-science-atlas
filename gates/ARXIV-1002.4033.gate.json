@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1002.4033",
   "md_path": "streams/physics/solved/2010-majorana-fermions-and-a-topological-phase-transition-in-semiconducto-arxiv-1002.4033.md",
-  "md_sha256": "e83cc6c67d844ef29ab74b64271bc5dc42bbc7910461071284156f8bfc3ab9aa",
+  "md_sha256": "aa7926f083e7c6cc7b260621eb1a243efd444ee710c03846410757080f80e053",
   "source_sha256": "f56da5ce51cff83e915d83d663c1613c7dd40443b94ab923ed15084edad108f8",
   "canonical_title": "Majorana Fermions and a Topological Phase Transition in Semiconductor-Superconductor Heterostructures",
   "canonical_year": 2010,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:39:35.885595+00:00"
+  "verified_at": "2026-12-09T06:10:37.425420+00:00"
 }
