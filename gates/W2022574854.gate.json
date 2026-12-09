@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2022574854",
+  "md_path": "streams/physics/solved/1996-bound-states-of-strings-and-p-branes-w2022574854.md",
+  "md_sha256": "2d5bfd0099b51db94232ede4f2a1e8b899e160bc2ecdcb202ec0a51f336ffc0b",
+  "source_sha256": "b15a1521bee5d66152769f2777e0ba956eac03d282e94d4bb53d66966f2d5b42",
+  "canonical_title": "Bound states of strings and p-branes",
+  "canonical_year": 1996,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:10:45.272510+00:00"
+}
