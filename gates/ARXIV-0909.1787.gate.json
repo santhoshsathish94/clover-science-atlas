@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0909.1787",
+  "md_path": "streams/materials/solved/2009-energy-gaps-and-a-zero-field-quantum-hall-effect-in-graphene-by-stra-arxiv-0909.1787.md",
+  "md_sha256": "4a6498fa140290cd3ec307e00226d6f8fd74006a8f2821a60d57ae29b5db94fc",
+  "source_sha256": "8ef6326902d278610bf287cb4f15e293d57ac383d2ca7c6cad07439884debead",
+  "canonical_title": "Energy gaps and a zero-field quantum Hall effect in graphene by strain engineering",
+  "canonical_year": 2009,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:45:25.123958+00:00"
+}
