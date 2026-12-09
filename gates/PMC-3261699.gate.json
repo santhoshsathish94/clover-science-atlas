@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3261699",
+  "md_path": "streams/biology-genetics/solved/2011-fast-scalable-generation-of-high-quality-protein-multiple-sequence-a-pmc-3261699.md",
+  "md_sha256": "e23abe7816c5d7eb4af1f91533e7ce290d56a62ad6af6abf32ffc88640fab5e4",
+  "source_sha256": "1f776ed4b01de3d248e0a670021a955fe1fa465c45d931249e3c50460fe04f35",
+  "canonical_title": "Fast, scalable generation of high\u2010quality protein multiple sequence alignments using Clustal Omega",
+  "canonical_year": 2011,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:16:39.800985+00:00"
+}
