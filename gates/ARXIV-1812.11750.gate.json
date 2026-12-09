@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1812.11750",
+  "md_path": "streams/ai-solved-science/solved/2020-federated-learning-via-over-the-air-computation-arxiv-1812.11750.md",
+  "md_sha256": "2b05d1df7a775257a882e94b46d3988d8d7a992585ab8f7b043058e62c523a5b",
+  "source_sha256": "37b8475e5a2badba6b4e0a5ff98bf6e577506998a3320cbf8fd65fcc9a796925",
+  "canonical_title": "Federated Learning via Over-the-Air Computation",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:06:28.204513+00:00"
+}
