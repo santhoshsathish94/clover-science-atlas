@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:21 UTC] `PMC-2846291` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:24 UTC] `PMC-5342654` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 02:25 UTC] `PMC-3156815` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 02:28 UTC] `PMC-5529999` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("This review describes…", s:001; "Herein, we review…", s:003) that surveys existing one-pot and pot-econom
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 02:37 UTC] `PMC-4201045` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:37 UTC] `PMC-6379049` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive atlas: it generates quantitative proteome and transcriptome abundance data across 29 healthy human ti
 - [2026-12-09 02:37 UTC] `PMC-4406487` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:38 UTC] `PMC-4403737` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
