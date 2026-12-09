@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4154346",
+  "md_path": "streams/neuroscience/solved/2014-ica-based-artefact-removal-and-accelerated-fmri-acquisition-for-impr-pmc-4154346.md",
+  "md_sha256": "ef03f65cbdb27dea5f5d3888ffa28d90d8cbeadfe2298072f1e85ac1c789b527",
+  "source_sha256": "251f2d4d53e3d8cd32301d224c3f85386e444f52e46fe12cff98559a9621e20f",
+  "canonical_title": "ICA-based artefact removal and accelerated fMRI acquisition for improved resting state network imaging",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:42:08.425955+00:00"
+}
