@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:58 UTC] `PMC-2933358` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a molecular, biological, and epidemiological surveillance study that documents the prevalence, distribution, clonality, and pla
 - [2026-12-09 01:58 UTC] `PMC-7791137` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a cross-sectional and longitudinal observational study characterizing plasma Hsp90 levels in SSc patients versus healthy contro
 - [2026-12-09 01:58 UTC] `PMC-9670241` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a descriptive epidemiological burden estimate: it extracts existing GLOBOCAN 2020 incidence/mortality data, computes age-standa
 - [2026-12-09 01:58 UTC] `PMC-5882485` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 19, in <module>\nAssertionError: Bound 0.8954418749468914 outside expected range'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 02:00 UTC] `PMC-6919336` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale pooled descriptive analysis of existing survey data (298 surveys, 146 countries) reporting prevalence estimates
 - [2026-12-09 02:00 UTC] `PMC-5754190` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:00 UTC] `PMC-8095372` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:00 UTC] `PMC-5899442` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive epidemiological study: it compiles pharmaceutical sales data (IQVIA MIDAS) for 76 countries over 2000

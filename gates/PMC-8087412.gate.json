@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8087412",
+  "md_path": "streams/earth-climate/solved/2021-more-than-1000-rivers-account-for-80-of-global-riverine-plastic-emis-pmc-8087412.md",
+  "md_sha256": "43e50196937a50b6b88e5571554626330b6f811fe505c37808e34c4ef061465e",
+  "source_sha256": "9a5af434f2eedc1e02d8a2ba56903fd32607e721df2bc6e8e41b50a8e6266aaa",
+  "canonical_title": "More than 1000 rivers account for 80% of global riverine plastic emissions into the ocean",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:00:46.375010+00:00"
+}
