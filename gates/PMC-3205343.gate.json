@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3205343",
+  "md_path": "streams/chemistry/solved/2011-ms3-eliminates-ratio-distortion-in-isobaric-multiplexed-quantitative-pmc-3205343.md",
+  "md_sha256": "2e1a42d2655d7d04edb54ce1b7f4745279a60abf1f196dac4ba9eb579aa55838",
+  "source_sha256": "36c7bd925a78a3c2092981ac6a01fb895653251143eac71f6b35935a76d74ecb",
+  "canonical_title": "MS3 eliminates ratio distortion in isobaric multiplexed quantitative proteomics",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:26:26.529210+00:00"
+}
