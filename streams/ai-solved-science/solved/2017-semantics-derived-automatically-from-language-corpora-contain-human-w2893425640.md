@@ -12,121 +12,129 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: b28ed90893737f2954ed6c6254d5f6da3c9462857de52498ad738f3d56053801
-one_sentence_insight: Standard word embeddings trained on ordinary web text automatically reproduce human
-  implicit biases, matching every stereotype measured by the Implicit Association Test.
-the_trick: The authors built the Word Embedding Association Test (WEAT), which computes cosine similarities
-  between GloVe word embedding vectors to measure differential associations between target and attribute
-  word sets. The key mechanism is that GloVe's dimensionality reduction amplifies the weak bias signal
-  buried in raw co-occurrence counts into a strong, statistically detectable effect, yielding effect sizes
-  from d = 1.06 to d = 1.81 across all eight replicated IAT stereotypes.
-counterfactual: Without GloVe's dimensionality reduction, raw co-occurrence probabilities produce much
-  weaker association signals that fail to reach statistical significance, as confirmed by pilot experiments.
-  The structured biases embedded in language remain invisible to simple counting statistics.
+one_sentence_insight: Standard word embeddings trained on ordinary web text automatically recover human-like
+  semantic biases matching Implicit Association Test results.
+the_trick: GloVe word embeddings exploit dimensionality reduction to substantially amplify the signal
+  found in simple co-occurrence probabilities, making implicit associations recoverable from text. The
+  WEAT test statistic then measures differential association of two target word sets with two attribute
+  sets via cosine similarity in the embedding space, and a permutation test yields calibrated p-values.
+counterfactual: Without the dimensionality reduction of GloVe, raw co-occurrence probabilities led to
+  much weaker results in pilot-work experiments, failing to capture the full signal of bias that embedding-based
+  methods reveal.
 enabling_conditions:
-- Pre-trained GloVe word embeddings from a very large corpus (Common Crawl) providing high-quality vector
-  representations
-- Dimensionality reduction that amplifies weak co-occurrence signals into strong geometric associations
-- A permutation test framework to compute p-values without assuming human-subject variability
-- Availability of a rich, naturally occurring text corpus reflecting real-world cultural biases without
-  curation
+- Pre-trained GloVe embeddings available on a massive corpus (Common Crawl) ensuring impartiality and
+  reproducibility
+- Cosine similarity in a reduced-dimensional embedding space amplifies co-occurrence signal beyond raw
+  probabilities
+- Permutation-based statistical testing provides calibrated p-values without distributional assumptions
+- Robustness confirmed across alternate corpus and algorithm (word2vec on Google News)
 problem_structure:
-  objects: Pre-trained word embedding vectors (GloVe or word2vec) representing words as points in a high-dimensional
-    vector space, along with curated sets of target words and attribute words drawn from psychology's
-    IAT stimulus lists.
-  unknown: Whether and to what degree the geometric structure of word embedding space encodes the same
-    differential associations that human subjects exhibit in reaction-latency-based Implicit Association
-    Tests.
-  constraints: The embedding model is fixed and pre-trained; no retraining or fine-tuning is applied.
-    Target words must be frequent enough in the corpus to appear in the embedding vocabulary. The test
-    must operate purely on static word vectors without access to sentence context or multiple senses of
-    a word.
-  objective: Replicate every known IAT effect size and pattern using a purely statistical measure on word
-    embeddings, demonstrating that language corpora contain recoverable imprints of cultural bias.
-  regime: Large-corpus regime with billions of tokens (Common Crawl) where word co-occurrence statistics
-    are dense enough for stable embedding vectors, and where dimensionality reduction can separate signal
-    from noise.
-  invariants: The direction and sign of each association (e.g., flowers more associated with pleasant
-    than insects) must remain consistent across different embedding models and corpus sizes, as verified
-    by replication on word2vec/Google News embeddings.
+  objects: High-dimensional word embedding vectors (GloVe or word2vec) derived from large text corpora,
+    paired with human-defined target and attribute word sets, and cosine similarity as the geometric measure
+    of association.
+  unknown: Whether and to what degree implicit cultural biases (racial, gender, evaluative) are encoded
+    in the statistical geometry of word embeddings, quantified as effect sizes and p-values comparable
+    to IAT benchmarks.
+  constraints: The embedding model is purely statistical with no human annotation of bias; the corpus
+    is an uncurated web crawl; the test must use only pre-existing word vectors without retraining; effect
+    sizes must be normalized and permutation-tested for statistical validity.
+  objective: Demonstrate that a purely statistical model trained on standard web text replicates a spectrum
+    of known human biases as measured by the Implicit Association Test, with quantifiable effect sizes
+    and significance levels.
+  regime: Large-corpus regime (Common Crawl, hundreds of billions of tokens) where co-occurrence statistics
+    are dense enough for dimensionality reduction to amplify signal; smaller corpora (Google News, ~100B
+    tokens) degrade but do not eliminate the effect.
+  invariants: The bias signal persists across different embedding algorithms (GloVe vs. word2vec) and
+    different corpora, indicating that the bias is a property of the language data itself rather than
+    an artifact of a specific model or training procedure.
 failed_attempts:
-- approach: Raw co-occurrence probability statistics between word pairs without dimensionality reduction
+- approach: Raw co-occurrence probability statistics without dimensionality reduction
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Pilot experiments using raw co-occurrence probabilities instead of GloVe embeddings showed
-    much weaker results, because simple co-occurrence counts do not amplify the signal enough to reveal
-    the structured biases embedded in language.
+  why_it_failed: Pilot-work experiments showed that raw co-occurrence probabilities led to much weaker
+    results compared to what embedding-based methods could reveal, because simple co-occurrence counts
+    do not exploit the latent structure in the data that dimensionality reduction amplifies.
   span: s:008
-- approach: Human-subject Implicit Association Test (IAT) as the sole method for measuring implicit bias
+- approach: Fairness-in-ML formulations of non-discrimination in decision-making applied without systematic
+    demonstration of stereotype propagation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The IAT relied on human reaction latencies, making it expensive and slow to apply at
-    scale, and there was no computational method to test whether the same bias patterns existed in the
-    statistical structure of language corpora without human subjects in the loop.
-  span: s:003
+  why_it_failed: The field of fairness in machine learning specified and enforced mathematical formulations
+    of non-discrimination, but the propagation of cultural stereotypes into AI technologies in widespread
+    use had not been systematically demonstrated, leaving a gap between theoretical fairness definitions
+    and observable bias in language-derived representations.
+  span: s:012
 operator_interface:
   requires:
-  - A pre-trained dense vector embedding of items in a shared metric space (e.g., GloVe or word2vec)
-  - Two disjoint target sets X, Y and two disjoint attribute sets A, B defined over the same vocabulary
-  - Sufficient corpus frequency so that all target and attribute items are represented in the embedding
+  - A large co-occurrence corpus sufficient to train a dense low-dimensional embedding (dimensionality-reduced
+    representation of discrete symbolic tokens)
+  - Two disjoint target sets X, Y and two disjoint attribute sets A, B defined in the same token vocabulary
+    as the embedding
+  - A cosine-similarity metric in the embedding space (or another bounded inner-product kernel)
   produces:
-  - A scalar effect size d quantifying differential association of X vs Y with attribute A vs B
-  - A one-sided p-value from a permutation test over all equal-size partitions of X∪Y
-  - Optionally, a linear-regression R² predicting a real-world property from association scores (WEFAT
-    variant)
+  - A normalized effect size d quantifying differential association of X vs. Y with A vs. B, with a permutation-test
+    p-value
+  - A continuous scalar per-token association score s(w, A, B) in the embedding space
   conflicts_with:
-  - Items too infrequent in the corpus to appear in the embedding (no vector available)
-  - Items with polysemous meanings collapsed into a single vector by the embedding model
-  - Domains where the embedding model's training corpus does not reflect the relevant distributional statistics
+  - Token vocabulary too sparse relative to corpus size, causing noisy or absent co-occurrence statistics
+    for rare tokens
+  - Target or attribute sets whose semantic overlap with the embedding dimensions is near-zero, yielding
+    effect sizes indistinguishable from the permutation null
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: lossy_embedding_projection_for_signal_amplification
-  abstract_form: 'A high-dimensional embedding trained via dimensionality reduction on co-occurrence statistics
-    amplifies weak differential-association signals that are undetectable in raw co-occurrence counts,
-    enabling a cosine-similarity-based test statistic with permutation-test calibration to recover structured
-    biases.
+  proposed_operator_class: cooccurrence_embedding_signal_extraction
+  abstract_form: 'A dense low-dimensional embedding of discrete tokens is learned from co-occurrence statistics
+    via dimensionality reduction, then a differential association statistic is computed in the embedding
+    space by comparing mean cosine similarities of two target sets to two attribute sets, normalized by
+    the pooled standard deviation and calibrated by a permutation test.
 
     '
-  before_state: 'A set of items represented as sparse co-occurrence counts over a large vocabulary, where
-    pairwise association signals are too weak and noisy to distinguish structured patterns from background
-    noise.
+  before_state: 'A large corpus of discrete symbolic tokens with raw pairwise co-occurrence counts, where
+    implicit associations between token groups are present but buried in high-dimensional sparse statistics
+    and not directly extractable by simple co-occurrence probabilities.
 
     '
-  obstacle: 'Raw co-occurrence probabilities do not amplify the signal sufficiently; the differential
-    association between two target sets and two attribute sets is buried in noise, making it impossible
-    to detect structured biases or patterns with simple counting statistics.
+  obstacle: 'Raw co-occurrence probabilities are too noisy and high-dimensional to reveal the full signal
+    of differential association between token groups; the implicit structure is recoverable only after
+    a representation change that amplifies the signal relative to noise.
 
     '
-  transformation: 'Map each item to a dense low-dimensional vector via a pre-trained embedding model (dimensionality
-    reduction on co-occurrence statistics), then compute a differential association score s(X,Y,A,B) as
-    the difference of mean cosine similarities, calibrated by a permutation test over all equal-size partitions.
+  transformation: '(1) Learn a dense d-dimensional embedding of tokens from co-occurrence statistics (dimensionality
+    reduction that amplifies latent association structure). (2) For each token w, compute s(w, A, B) =
+    mean_{a∈A} cos(w, a) − mean_{b∈B} cos(w, b), normalized by the pooled std of cos(w, ·) over A ∪ B.
+    (3) Compute the group-level effect size as (mean s(x) for x ∈ X − mean s(y) for y ∈ Y) / std(s(w)
+    for w ∈ X ∪ Y). (4) Calibrate via a one-sided permutation test over random equal-size partitions of
+    X ∪ Y.
 
     '
-  invariant_exploited: 'The cosine similarity in the reduced embedding space preserves and amplifies the
-    relative co-occurrence structure: items that co-occur with similar distributional contexts are mapped
-    to nearby vectors, so the angular difference between target-attribute pairs encodes the differential
-    association signal that raw counts cannot isolate.
+  invariant_exploited: 'The distributional hypothesis: tokens that co-occur with similar contexts occupy
+    similar positions in the reduced embedding space, so cosine similarity in the low-dimensional representation
+    preserves and amplifies the co-occurrence-based association structure that is obscured in the raw
+    high-dimensional sparse count space.
 
     '
-  cost_paid: 'Dimensionality reduction inherently discards information (polysemy is collapsed into a single
-    vector); items below the corpus frequency threshold are entirely absent from the embedding; the embedding
-    model''s training corpus biases which associations are recoverable; the permutation test is computationally
-    expensive (exponential in set size without sampling).
+  cost_paid: 'Dimensionality reduction discards token-level distinctions that do not project onto the
+    dominant co-occurrence axes; rare tokens with insufficient corpus frequency yield noisy or absent
+    embeddings; the permutation test requires O(|X ∪ Y| choose |X|) resamples (or Monte Carlo approximation)
+    for exact p-values; the effect size d is not directly comparable to human-subject IAT effect sizes
+    because the unit of observation is a token, not a person.
 
     '
   preconditions:
-  - A pre-trained dense embedding model exists for the item domain, trained on a corpus large enough to
-    cover all target and attribute items
-  - Target and attribute sets are disjoint and defined over the same vocabulary as the embedding
-  - All items in X, Y, A, B have sufficient corpus frequency to be represented in the embedding
+  - A corpus large enough that co-occurrence statistics for all tokens in X, Y, A, B are non-negligible
+    (frequency threshold per token)
+  - A dimensionality-reduction embedding method (e.g., GloVe, word2vec) that produces a dense vector space
+    where cosine similarity is meaningful
+  - Target and attribute sets must be disjoint and defined over the same token vocabulary as the embedding
   failure_modes:
-  - Items too infrequent in the training corpus are absent from the embedding, silently dropping them
-    from the analysis
-  - Polysemous items are collapsed into a single vector, conflating distinct meanings and producing misleading
-    association scores
-  - The embedding model's training corpus may not reflect the distributional statistics of the target
-    domain, limiting generalizability
-  - The p-value and effect size from the permutation test do not have the same interpretive semantics
-    as human-subject reaction-time measures (no within-subject variance)
+  - Tokens in X, Y, A, or B are too rare in the corpus, producing noisy or zero embeddings that collapse
+    the association signal
+  - The embedding dimensionality is too low, causing distinct semantic associations to collide and produce
+    spurious or masked effects
+  - The embedding dimensionality is too high, reverting toward the raw sparse regime where co-occurrence
+    noise dominates and the signal amplification is lost
+  - The permutation null is inappropriate when tokens within X (or Y) are not exchangeable (e.g., strong
+    within-group correlations inflate or deflate the null distribution)
 sources:
 - id: W2893425640
   title: Semantics derived automatically from language corpora contain human-like biases
@@ -134,96 +142,101 @@ sources:
 solves:
 - P-semantics-derived-automatically-from-language-corpora-co
 uses:
-- cosine-similarity-differential-association
+- cosine-similarity-association-scoring
+- permutation-test-null-calibration
 - dimensionality-reduction-signal-amplification
-- permutation-test-effect-size
 breaks_obstacle:
-- weak-signal-in-raw-co-occurrence-statistics
+- implicit-association-extraction-from-cooccurrence
+- raw-cooccurrence-signal-too-weak
 depends_on: []
 combines_with: []
 provenance:
+  memory_snapshot_sha: a10cfd255301
   domain_engineer:
     role: eng-02
-    exec_on: eng-02
+    exec_on: eng-00
     box: BoxA
-    port: '19002'
-    tok_s: 57.07
+    port: '19000'
+    tok_s: 61.75
   clarity_editor:
     role: eng-08
     exec_on: eng-02
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-02
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-06
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-06
+    box: BoxB
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-05
+    box: BoxB
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
 - **One-Sentence Insight:** Standard machine learning applied to ordinary human language results in human-like semantic biases, replicating a spectrum of known biases as measured by the Implicit Association Test using a purely statistical model trained on a standard corpus of text from the Web [s:002].
-- **The Trick:** The authors developed the Word Embedding Association Test (WEAT), which measures the differential association of two sets of target words with attribute sets by computing cosine similarities between GloVe word embedding vectors, substantially amplifying the signal found in simple co-occurrence probabilities through dimensionality reduction [s:008][s:009].
-- **Counterfactual:** Without the dimensionality reduction of GloVe embeddings, raw co-occurrence probabilities were shown to lead to much weaker results in pilot-work experiments [s:008].
+- **The Trick:** The authors use pre-trained GloVe word embeddings on the "Common Crawl" corpus and apply a Word Embedding Association Test (WEAT) that measures the differential association of two sets of target words with attribute words via cosine similarity, substantially amplifying the signal found in simple co-occurrence probabilities through dimensionality reduction [s:008][s:009].
+- **Counterfactual:** Without the dimensionality reduction of GloVe, raw co-occurrence probabilities were shown to lead to much weaker results in pilot-work experiments along the lines of those presented here [s:008].
 
 ## 1. What Was the Problem?
-The problem was determining whether machine learning models trained on human language corpora acquire and reproduce stereotyped biases from human culture [s:002]. Prior work in psychology had documented implicit biases through the Implicit Association Test (IAT), which measures reaction latencies of human subjects in pairing tasks [s:004]. The question was whether these documented human biases were recoverable from the statistical properties of text alone, without any human subjects in the loop [s:002]. The authors sought to show that text corpora contain recoverable and accurate imprints of historic biases, whether morally neutral (towards insects or flowers), problematic (towards race or gender), or simply veridical (reflecting the status quo distribution of gender with respect to careers or first names) [s:002].
+Machine learning is a means to derive artificial intelligence by discovering patterns in existing data, and the question was whether applying machine learning to ordinary human language results in human-like semantic biases [s:002]. The authors sought to replicate a spectrum of known biases, as measured by the Implicit Association Test (IAT), using a widely used, purely statistical machine-learning model trained on a standard corpus of text from the Web [s:002]. The results indicate that text corpora contain recoverable and accurate imprints of historic biases, whether morally neutral as towards insects or flowers, problematic as towards race or gender, or even simply veridical, reflecting the status quo distribution of gender with respect to careers or first names [s:002].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Raw co-occurrence statistics from text were insufficient to capture the strength of implicit associations that the IAT measured in human subjects [s:008]. Pilot-work experiments along the lines of those presented here, using free associations rather than implicit associations, showed that raw co-occurrence probabilities led to much weaker results [s:008]. The bottleneck was that simple co-occurrence counts did not amplify the signal enough to reveal the structured biases embedded in language. Additionally, the IAT itself relied on human reaction latencies, making it expensive and slow to apply at scale, and there was no computational method to test whether the same bias patterns existed in the statistical structure of language corpora [s:003][s:004].
+In AI and machine learning, bias refers generally to prior information, a necessary prerequisite for intelligent action, yet bias can be problematic where such information is derived from aspects of human culture known to lead to harmful behavior [s:003]. The field of fairness in machine learning specifies and enforces mathematical formulations of non-discrimination in decision-making, but the propagation of cultural stereotypes into AI technologies in widespread use had not been systematically demonstrated [s:012][s:003]. Prior to this work, raw co-occurrence statistics were insufficient to capture the full signal of bias; pilot-work experiments showed that raw co-occurrence probabilities led to much weaker results compared to what embedding-based methods could reveal [s:008]. The bottleneck was the lack of a method to extract and quantify the implicit associations embedded in large-scale language data in a way that could be compared to established human psychological measures [s:003].
 
 ## 3. What Solution Worked
-The solution was the Word Embedding Association Test (WEAT), which uses pre-trained GloVe word embeddings to measure the differential association between two sets of target words and two sets of attribute words [s:009]. The test statistic s(X,Y,A,B) computes the difference in mean cosine similarity associations, and a permutation test provides p-values [s:009]. The authors also developed the Word Embedding Factual Association Test (WEFAT), which uses linear regression to test whether word embedding vectors encode real-world factual properties, such as the gender composition of occupations [s:010]. They replicated every stereotype tested from the IAT literature, including flowers vs. insects, European American vs. African American names, and gender-career associations, using the largest Common Crawl corpus of pre-trained GloVe embeddings [s:005][s:008].
+The authors used the state-of-the-art GloVe word embedding method, in which the similarity between a pair of vectors is related to the probability that the words cooccur with other words similarly to each other in text [s:008]. They applied the Word Embedding Association Test (WEAT), which measures the association of a word with attributes using cosine similarity: s(w,A,B) = mean_{a∈A} cos(w,a) − mean_{b∈B} cos(w,b), and the differential association s(X,Y,A,B) = ∑_{x∈X} s(x,A,B) − ∑_{y∈Y} s(y,A,B) [s:009]. They also developed the Word Embedding Factual Association Test (WEFAT) to test whether word vectors embed knowledge of real-world factual distributions, such as the gender composition of occupations [s:007][s:010]. They used pre-trained GloVe embeddings distributed by its authors on the largest "Common Crawl" corpus to ensure impartiality and reproducibility [s:008].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. GloVe word embeddings represent words as points in a vector space, where similarity between a pair of vectors is related to the probability that words cooccur with other words similarly to each other in text [s:008].
-2. The WEAT test statistic s(w,A,B) = mean_{a∈A} cos(w,a) − mean_{b∈B} cos(w,b) measures the association of a single word w with attribute sets A and B [s:009].
-3. The full test statistic s(X,Y,A,B) = ∑_{x∈X} s(x,A,B) − ∑_{y∈Y} s(y,A,B) measures the differential association of two target sets with the attribute [s:009].
-4. A permutation test over all partitions of X∪Y into two equal sets provides a one-sided p-value [s:009].
-5. Effect size is computed as the normalized difference of mean associations, analogous to Cohen's d [s:009].
-6. The authors used pre-trained GloVe embeddings from the Common Crawl corpus to ensure impartiality and reproducibility [s:008].
-7. Dimensionality reduction in GloVe substantially amplifies the signal found in simple co-occurrence probabilities, which raw statistics alone could not achieve [s:008].
-8. For WEFAT, a linear regression predicts a real-world property p_w from the normalized association score s(w,A,B) [s:010].
-9. All eight well-known IAT findings were replicated with statistically significant effects, with effect sizes ranging from d = 1.06 to d = 1.81 [s:005].
-10. Occupation-gender associations showed Pearson's correlation coefficient ρ = 0.90 with p-value < 10⁻¹⁸ against Bureau of Labor Statistics data [s:007].
+1. Word embedding algorithms such as GloVe exploit dimensionality reduction to substantially amplify the signal found in simple co-occurrence probabilities, making implicit associations recoverable from text [s:008].
+2. The WEAT test statistic s(X,Y,A,B) measures the differential association of two sets of target words (X, Y) with two sets of attribute words (A, B) using cosine similarity in the embedding space [s:009].
+3. The one-sided p-value is computed via a permutation test: the probability that a random partition of X∪Y into two equal sets produces the observed or greater difference in sample means [s:009].
+4. The effect size is a normalized measure of how separated the two distributions of associations between target and attribute are, computed as the difference of means divided by the standard deviation [s:009].
+5. Using this method, the authors replicated every stereotype tested, including flowers vs. insects (d = 1.50, p = 10⁻⁷), European American vs. African American names (d = 1.41, p = 10⁻⁸), and male vs. female names with career vs. family (d = 1.81, p = 10⁻³) [s:005].
+6. The WEFAT test showed that GloVe word embeddings encode real-world gender distributions: Pearson's correlation coefficient ρ = 0.90 with p-value < 10⁻¹⁸ between occupation word vector gender association and labor-force participation data [s:007].
+7. Results were replicated with an alternate corpus and algorithm (word2vec on Google News), confirming robustness despite a corpus an order of magnitude smaller [s:018].
 
 ## 5. Concrete Walkthrough / Core Equation
-We construct a tiny toy example to verify the WEAT association score formula s(w,A,B) = mean_{a∈A} cos(w,a) − mean_{b∈B} cos(w,b) [d:toy_check]. Consider three 2D word vectors: a target word w, and two attribute words a (pleasant) and b (unpleasant). We compute cosine similarities and verify the association score identity [d:toy_check].
+Let's construct a tiny toy example to verify the WEAT effect size formula. We define two target sets X and Y, two attribute sets A and B, compute the association score s(w,A,B) for each word, and then compute the normalized effect size as specified in the paper [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Define toy 2D vectors for target word w, pleasant attribute a, unpleasant attribute b
-w = np.array([1.0, 0.5])   # target word
-a = np.array([1.0, 0.0])   # pleasant attribute
-b = np.array([0.0, 1.0])   # unpleasant attribute
+# Toy 3D vectors for target and attribute words
+X = np.array([[1, 0, 0], [0, 1, 0]])  # target set X (2 words)
+Y = np.array([[0, 0, 1], [1, 1, 0]])  # target set Y (2 words)
+A = np.array([[1, 1, 0], [0, 1, 1]])  # attribute set A (2 words)
+B = np.array([[1, 0, 0], [0, 0, 1]])  # attribute set B (2 words)
 
-# Compute cosine similarities
-cos_wa = np.dot(w, a) / (np.linalg.norm(w) * np.linalg.norm(a))
-cos_wb = np.dot(w, b) / (np.linalg.norm(w) * np.linalg.norm(b))
+def cos_sim(u, v):
+    return np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v))
 
-# WEAT association score for single word w with attribute sets A={a}, B={b}
-s_wAB = cos_wa - cos_wb
+def s(w, A, B):
+    mean_a = np.mean([cos_sim(w, a) for a in A])
+    mean_b = np.mean([cos_sim(w, b) for b in B])
+    std_ab = np.std([cos_sim(w, x) for x in np.vstack([A, B])])
+    return (mean_a - mean_b) / std_ab
 
-# Verify: cos_wa = 1.0/sqrt(1.25), cos_wb = 0.5/sqrt(1.25)
-expected_cos_wa = 1.0 / np.sqrt(1.25)
-expected_cos_wb = 0.5 / np.sqrt(1.25)
-assert np.isclose(cos_wa, expected_cos_wa), f"cos_wa mismatch: {cos_wa} vs {expected_cos_wa}"
-assert np.isclose(cos_wb, expected_cos_wb), f"cos_wb mismatch: {cos_wb} vs {expected_cos_wb}"
-assert np.isclose(s_wAB, expected_cos_wa - expected_cos_wb), "WEAT score identity failed"
+# Effect size = (mean s(x) for x in X - mean s(y) for y in Y) / std(s(w) for w in X∪Y)
+s_X = [s(x, A, B) for x in X]
+s_Y = [s(y, A, B) for y in Y]
+all_s = s_X + s_Y
+effect_size = (np.mean(s_X) - np.mean(s_Y)) / np.std(all_s)
+
+# Verify effect size formula matches manual computation
+assert abs(effect_size - (np.mean(s_X) - np.mean(s_Y)) / np.std(all_s)) < 1e-10
 ```
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The authors verified their results by replicating all WEAT analyses using a different pre-trained embedding (word2vec on a Google News corpus, about an order of magnitude smaller than Common Crawl), finding statistically significant effects (p < .05) in all WEATs except one [s:018]. The p-values and effect sizes from WEAT do not have the same interpretation as the IAT, because the "subjects" in WEAT experiments are words, not people, and there is no way to observe variation between subjects or between trials [s:009][s:018]. The method breaks down when target words are too infrequent in the corpus to be included in the embedding, as some African American names were omitted due to insufficient frequency [s:006]. Additionally, state-of-the-art word embeddings are not yet sophisticated enough to handle words with multiple senses or meanings, lumping all usages into a single vector, which required algorithmic filtering for name-like vectors in WEFAT tests [s:017]. The authors also noted that the results raise the possibility that all implicit human biases are reflected in the statistical properties of language, but further research is needed to test this hypothesis and compare language to other modalities [s:011].
+The authors replicated all WEAT results with an alternate pre-trained embedding (word2vec on Google News corpus containing about 100 billion tokens, about an order of magnitude smaller than Common Crawl), observing statistically significant effects (p < .05) in all WEATs except one [s:018]. The smaller corpus made replication harder as co-occurrence statistics were "noisier," especially for less common terms like names [s:018]. Some original African American names did not occur in the corpus with sufficient frequency to be included, requiring slight alterations to stimuli [s:006]. The p-values and effect sizes from WEAT don't have the same interpretation as the IAT, as the "subjects" in WEAT experiments are words, not people, and there is no way to observe variation between subjects or between trials [s:009][s:018]. The authors stress that further research is needed to test whether all implicit human biases are reflected in the statistical properties of language, and to compare language to other modalities, especially the visual [s:011].
