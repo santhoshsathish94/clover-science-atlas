@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3125604427",
+  "md_path": "streams/economics/solved/2014-does-innovation-stimulate-employment-a-firm-level-analysis-using-com-w3125604427.md",
+  "md_sha256": "45db45c4363ff162684517a2f70d22e59a9f88bc05f7c712feb3c16bb95bceac",
+  "source_sha256": "cdb2d34fed1a1c41bf0d3ddf1188be4df16daa0539fbd377c771fa80f9708e1a",
+  "canonical_title": "Does innovation stimulate employment? A firm-level analysis using comparable micro-data from four European countries",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:07:51.749461+00:00"
+}
