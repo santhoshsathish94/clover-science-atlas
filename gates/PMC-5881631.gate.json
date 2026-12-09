@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5881631",
+  "md_path": "streams/neuroscience/solved/2018-tau-protein-liquid-liquid-phase-separation-can-initiate-tau-aggregat-pmc-5881631.md",
+  "md_sha256": "834bea262bcf4eb748e3c5399150ce624ab728a8ff3fbdcc0756b478f3378e2f",
+  "source_sha256": "6c1a9666b32c832b8be52c0536d0fba570bf129acc1f29a5994ad04e2cab1c72",
+  "canonical_title": "Tau protein liquid\u2013liquid phase separation can initiate tau aggregation",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:43:57.037402+00:00"
+}
