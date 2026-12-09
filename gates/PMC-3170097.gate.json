@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3170097",
+  "md_path": "streams/neuroscience/solved/2011-the-ageing-systemic-milieu-negatively-regulates-neurogenesis-and-cog-pmc-3170097.md",
+  "md_sha256": "2f41704283a91a4e853b18a509c6b3ddfc150e44ad56a2a7ec9e40c72292e628",
+  "source_sha256": "0664beedccab1532d633110bef1bc7ff557de86887e75868f7320f67366528d1",
+  "canonical_title": "The ageing systemic milieu negatively regulates neurogenesis and cognitive function",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:21:48.141219+00:00"
+}
