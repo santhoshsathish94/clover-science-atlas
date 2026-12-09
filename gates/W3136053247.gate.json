@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3136053247",
+  "md_path": "streams/earth-climate/solved/2021-protecting-the-global-ocean-for-biodiversity-food-and-climate-w3136053247.md",
+  "md_sha256": "8799134ea4fabebff4305df073b6187d5950ccdd39dcf0e8ebe40e31fcd0ea06",
+  "source_sha256": "c078824cce9fb783f08070b5f5374c2be043490cf894bd197a2e89cef91d05f7",
+  "canonical_title": "Protecting the global ocean for biodiversity, food and climate",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:47:41.849960+00:00"
+}
