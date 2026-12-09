@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5161591",
+  "md_path": "streams/neuroscience/solved/2016-locus-coeruleus-and-dopaminergic-consolidation-of-everyday-memory-pmc-5161591.md",
+  "md_sha256": "195820c73a09b707a665b7b26c03b7f5780ac447c500d0efec8e1bc0878e3ed6",
+  "source_sha256": "469b45adab988858aa0fc54c71de76982fee7a639d47062766f6124ecee4a339",
+  "canonical_title": "Locus coeruleus and dopaminergic consolidation of everyday memory",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:26:43.740912+00:00"
+}
