@@ -171,6 +171,16 @@ def extract_ncbi_bioc_spans(pmcid: str) -> tuple[list[dict[str, Any]], str] | No
         if len(spans) >= 14:
             return spans, u
     except Exception:
+        pass
+    try:
+        u_ef = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={pmc_clean[3:]}&tool=CloverScienceAtlas&email=research@cloverframework.com"
+        xml_txt = urllib.request.urlopen(urllib.request.Request(u_ef, headers=HEADERS), timeout=14).read().decode("utf-8", errors="replace")
+        xml_txt = re.sub(r"<ref-list[^>]*>.*?</ref-list>", " ", xml_txt, flags=re.DOTALL | re.IGNORECASE)
+        paras_x = [html_lib.unescape(re.sub(r"<[^>]+>", " ", pr)) for pr in re.findall(r"<p[^>]*>(.*?)</p>", xml_txt, flags=re.DOTALL | re.IGNORECASE)]
+        spans_x = _chunk_paragraphs_to_spans(paras_x)
+        if len(spans_x) >= 14:
+            return spans_x, u_ef
+    except Exception:
         return None
     return None
 
@@ -331,7 +341,7 @@ class RankedHarvester:
                     self.q_pdf.put(cand)
             except Exception:
                 pass
-            time.sleep(0.42)  # polite <=2.4 req/s on NCBI BioC
+            time.sleep(1.25)  # 3 workers * ~0.7 req/s = ~2.1 req/s <= 3 req/s NCBI limit
 
     def pdf_worker(self) -> None:
         while True:
@@ -391,7 +401,8 @@ class RankedHarvester:
 
                 ids = w.get("ids") or {}
                 oa_id = str(w["id"]).split("/")[-1]
-                pmcid_raw = str(ids.get("pmcid") or "").split("/")[-1].strip()
+                m_p = re.search(r"(?:PMC)?(\d{5,10})/?$", str(ids.get("pmcid") or ""), re.IGNORECASE)
+                pmcid_raw = f"PMC{m_p.group(1)}" if m_p else ""
                 arxiv_raw = ""
                 best_oa = w.get("best_oa_location") or {}
                 for loc_u in (str(best_oa.get("landing_page_url") or ""), str(best_oa.get("pdf_url") or ""), str(w.get("doi") or "")):
@@ -445,7 +456,7 @@ class RankedHarvester:
         ensure_schema()
         # Start 1 arXiv HTML worker, 1 NCBI BioC worker, and 4 multi-domain OA PDF workers!
         threading.Thread(target=self.arxiv_worker, daemon=True).start()
-        threading.Thread(target=self.pmc_worker, daemon=True).start()
+        for _ in range(3): threading.Thread(target=self.pmc_worker, daemon=True).start()
         for _ in range(4):
             threading.Thread(target=self.pdf_worker, daemon=True).start()
 
