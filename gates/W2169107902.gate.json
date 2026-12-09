@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2169107902",
+  "md_path": "streams/economics/solved/2001-lag-length-selection-and-the-construction-of-unit-root-tests-with-go-w2169107902.md",
+  "md_sha256": "47c3c4a3d04ba75ab467555e5800da1694f58021d994967ebde564599490ca06",
+  "source_sha256": "e231bd86241e4f6e5854995b3aaf5db43ac6034701649a085800683aa98de3dd",
+  "canonical_title": "LAG Length Selection and the Construction of Unit Root Tests with Good Size and Power",
+  "canonical_year": 2001,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:54:56.544036+00:00"
+}
