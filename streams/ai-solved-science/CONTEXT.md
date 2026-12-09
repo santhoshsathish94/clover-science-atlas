@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:03 UTC] `ARXIV-2007.15745` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey/tutorial of hyperparameter optimization techniques. Span s:002 states "We introduce several state-of-the-ar
 - [2026-12-09 03:03 UTC] `W1888026739` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a tutorial/survey ("This tutorial surveys neural network models from the perspective of natural language processing
 - [2026-12-09 03:05 UTC] `W1517993545` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:06 UTC] `ARXIV-2209.03143` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:14 UTC] `ARXIV-1906.08101` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:14 UTC] `ARXIV-1712.00468` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an overview and review of Graph Signal Processing (GSP). Span s:001 states "we first provide an overview of core ide
 - [2026-12-09 03:15 UTC] `W2151170651` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:16 UTC] `PMC-4498753` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
