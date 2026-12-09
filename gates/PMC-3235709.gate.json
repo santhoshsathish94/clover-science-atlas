@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3235709",
+  "md_path": "streams/neuroscience/solved/2011-flexible-foldable-actively-multiplexed-high-density-electrode-array-pmc-3235709.md",
+  "md_sha256": "0ac09ac1768d8555025181d79a7a6855a8b5696b001cdc024ce3b58063126ff7",
+  "source_sha256": "d95a33e3bd7ecb0cb8c68470da6fb9ec9ded91d1a44fdc26f907494d8239c1b1",
+  "canonical_title": "Flexible, foldable, actively multiplexed, high-density electrode array for mapping brain activity in vivo",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:05:26.062457+00:00"
+}
