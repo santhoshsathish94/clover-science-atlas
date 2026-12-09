@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7110798",
+  "md_path": "streams/mathematics/solved/2020-preliminary-estimation-of-the-basic-reproduction-number-of-novel-cor-pmc-7110798.md",
+  "md_sha256": "e57a0556ed8d751b3800bb7f7df6698c60b272bc3bdc93a7548aaf6920b4203b",
+  "source_sha256": "abcebef460d70547c97177e6406f381796cad169b9273bf1f326b868f19ec4c6",
+  "canonical_title": "Preliminary estimation of the basic reproduction number of novel coronavirus (2019-nCoV) in China, from 2019 to 2020: A data-driven analysis in the early phase of the outbreak",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:19:16.344512+00:00"
+}
