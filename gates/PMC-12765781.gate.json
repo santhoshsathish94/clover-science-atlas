@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12765781",
+  "md_path": "streams/engineering/solved/2026-interfacial-evolution-and-accelerated-aging-mechanism-for-lifepo4-gr-pmc-12765781.md",
+  "md_sha256": "0ac8a566475b4c8f9b6ae11d9cb3b004eb0a992de06856f33c82e87c4918f159",
+  "source_sha256": "927c850ecdc41d88834f45bb5b9a7376fd0c2afa9e08fb7bde5656badb85a00f",
+  "canonical_title": "Interfacial Evolution and Accelerated Aging Mechanism for LiFePO4/Graphite Pouch Batteries Under Multi-Step Indirect Activation",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:10:19.275839+00:00"
+}
