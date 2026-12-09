@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4393182100",
+  "md_path": "streams/ai-solved-science/solved/2024-feature-selection-strategies-a-comparative-analysis-of-shap-value-an-w4393182100.md",
+  "md_sha256": "40852167c6f4c5418a3e0ef9505d0d1dd45a0ffd556d6ef941fc7ce2445bc576",
+  "source_sha256": "6bf82c5321be05be0e3156deb7c8b6253dcb21814a75312154682f9e74500022",
+  "canonical_title": "Feature selection strategies: a comparative analysis of SHAP-value and importance-based methods",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:15:20.466830+00:00"
+}
