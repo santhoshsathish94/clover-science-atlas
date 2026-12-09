@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3107972",
+  "md_path": "streams/medicine/solved/2010-mutations-in-gna11-in-uveal-melanoma-pmc-3107972.md",
+  "md_sha256": "77b2eaa99f03b0e7df2627ccc746689775d13fc8f9dc7b2f5c7460e28ea0ebb7",
+  "source_sha256": "de68b1acfa8ed21ea2ba670f99f585ecbb6eb494b55550f97426c1e9ce0d7e87",
+  "canonical_title": "Mutations in GNA11 in Uveal Melanoma",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:24:09.471955+00:00"
+}
