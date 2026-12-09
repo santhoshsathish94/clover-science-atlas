@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5007947",
+  "md_path": "streams/medicine/solved/2013-a-molecular-marker-of-artemisinin-resistant-plasmodium-falciparum-ma-pmc-5007947.md",
+  "md_sha256": "8041e94871d6385d9fa2a5d130a193b95ff0d74ef4983f952011f29123103e15",
+  "source_sha256": "a6775fb4d58de74a028738230a2cdfd41a23e89aa527918bf73bb02782a0ac4a",
+  "canonical_title": "A molecular marker of artemisinin-resistant Plasmodium falciparum malaria",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:26:20.743920+00:00"
+}
