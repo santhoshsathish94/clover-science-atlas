@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11374696",
+  "md_path": "streams/ai-solved-science/solved/2024-ai-generates-covertly-racist-decisions-about-people-based-on-their-d-pmc-11374696.md",
+  "md_sha256": "2a9e9e28236980fd665be63214e2350ebc5ae5a4362e355d2499e3bb2ebef697",
+  "source_sha256": "4c54482229de8afa40ffbbca87529b54a6842514d41ed68134eefb90fcbcadba",
+  "canonical_title": "AI generates covertly racist decisions about people based on their dialect",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:26:25.501358+00:00"
+}
