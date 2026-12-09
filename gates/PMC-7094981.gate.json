@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7094981",
+  "md_path": "streams/mathematics/solved/2005-superspreading-and-the-effect-of-individual-variation-on-disease-eme-pmc-7094981.md",
+  "md_sha256": "765f52e84a071d66dc013fc004ada62f803691bf7190c8b2e0934ef5f3556b5d",
+  "source_sha256": "5333642e2067a95136b16a2cf7b5ac7fedf1f2e5638b70b7016cbe29cfe2c6eb",
+  "canonical_title": "Superspreading and the effect of individual variation on disease emergence",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:26:02.264359+00:00"
+}
