@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2225109326",
+  "md_path": "streams/mathematics/solved/2016-a-calibration-hierarchy-for-risk-models-was-defined-from-utopia-to-e-w2225109326.md",
+  "md_sha256": "f83bef2db7bcdec880817a0ef79ff0518972782459f1364dcc216e76dbcf8fc1",
+  "source_sha256": "e01cf08d164dc8ce167261e5f59d1a338505b589070da00c500ca54ae4276a30",
+  "canonical_title": "A calibration hierarchy for risk models was defined: from utopia to empirical data",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:17:46.786538+00:00"
+}
