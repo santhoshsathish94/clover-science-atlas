@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2835736",
+  "md_path": "streams/biology-genetics/solved/2010-fasttree-2-approximately-maximum-likelihood-trees-for-large-alignmen-pmc-2835736.md",
+  "md_sha256": "26618f88b09f856ccbad3eafbfb8635f2015fdc2dec270750985cb3144395a84",
+  "source_sha256": "013215e6e202704b74fe7f4a9643b0b7b6e5a4796dac783a4466a4c22c5a4f5b",
+  "canonical_title": "FastTree 2 \u2013 Approximately Maximum-Likelihood Trees for Large Alignments",
+  "canonical_year": 2010,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:49:18.269687+00:00"
+}
