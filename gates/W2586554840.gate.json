@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2586554840",
+  "md_path": "streams/chemistry/solved/2017-postsynthetic-tuning-of-metal-organic-frameworks-for-targeted-applic-w2586554840.md",
+  "md_sha256": "e15e762213c608dbce4ae53997b1e27ced841007e5a86612a556330ae976e7bf",
+  "source_sha256": "ac89d13385a5d11c9a5dc5a28bfbe998fedb730c87947eab39f4ebb6b71ece0e",
+  "canonical_title": "Postsynthetic Tuning of Metal\u2013Organic Frameworks for Targeted Applications",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:07:31.097494+00:00"
+}
