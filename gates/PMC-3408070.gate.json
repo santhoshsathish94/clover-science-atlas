@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3408070",
+  "md_path": "streams/biology-genetics/solved/2012-bayesian-phylogenetics-with-beauti-and-the-beast-1-7-pmc-3408070.md",
+  "md_sha256": "50f60ec26bda55acdae9e6f9d78abceeb28fc4d626f3f5cda813b85f6300ce59",
+  "source_sha256": "ad14cbaf10fbf15fba4d253bc59b70c5d5b767f61450111bacb7e65b08ca7968",
+  "canonical_title": "Bayesian Phylogenetics with BEAUti and the BEAST 1.7",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:28:37.260483+00:00"
+}

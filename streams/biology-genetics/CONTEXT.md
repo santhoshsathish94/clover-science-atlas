@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:11 UTC] `PMC-2749494` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:12 UTC] `PMC-6323933` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper describes the NHGRI-EBI GWAS Catalog, a curated database resource that aggregates published GWAS results, summary statistics, and
 - [2026-12-09 02:13 UTC] `PMC-7145640` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a descriptive resource report for the IPD-IMGT/HLA Database. It catalogs over 25,000 allele sequences across 45 MHC genes, desc
 - [2026-12-09 02:13 UTC] `PMC-3272464` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:23 UTC] `PMC-3471149` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:25 UTC] `PMC-3272464` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:25 UTC] `PMC-3733119` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:28 UTC] `PMC-3408070` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
