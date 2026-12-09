@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2107.04460",
+  "md_path": "streams/mathematics/solved/2021-new-bounds-for-ramsey-numbers-r-k-k-e-k-l-e-arxiv-2107.04460.md",
+  "md_sha256": "690624a40dcfab5cf3e459941c01ea2c62b624b23c2e19dd9d21ea9cd42601d6",
+  "source_sha256": "ac1f7ea8bedf9d9f1d1ea025e63f32792495ec07f860f4a1f34560eea38f9ab5",
+  "canonical_title": "New bounds for Ramsey numbers $R(K_k-e,K_l-e)$",
+  "canonical_year": 2021,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:01:32.077306+00:00"
+}
