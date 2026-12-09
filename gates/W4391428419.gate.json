@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4391428419",
+  "md_path": "streams/economics/solved/2024-sustainability-limits-needed-for-co-2-removal-w4391428419.md",
+  "md_sha256": "811198f6bc21f90b1c9fac8d2b687801833ecd922897bc962845bc573f5ad907",
+  "source_sha256": "dd33a1644790e26aa1013827559deb868c946c7b0d34ea2b0fcc4eab5932aee1",
+  "canonical_title": "Sustainability limits needed for CO 2 removal",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:33:28.560509+00:00"
+}
