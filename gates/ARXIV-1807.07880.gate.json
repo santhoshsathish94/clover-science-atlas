@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.07880",
+  "md_path": "streams/physics/solved/2018-generalized-su-schrieffer-heeger-model-in-one-dimensional-optomechan-arxiv-1807.07880.md",
+  "md_sha256": "520ef3b6d5dd2ddedf6ddf366397d6127e0f9b8caf95d07ee631d3fb6c85b658",
+  "source_sha256": "5672202c7205df756ca45110144e198cab79ac0ad34a1ca1acf63e2fef26d32c",
+  "canonical_title": "Generalized Su-Schrieffer-Heeger model in one dimensional optomechanical arrays",
+  "canonical_year": 2018,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:20:12.246434+00:00"
+}
