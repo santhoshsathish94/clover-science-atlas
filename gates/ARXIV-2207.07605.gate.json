@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2207.07605",
+  "md_path": "streams/ai-solved-science/solved/2023-algorithms-to-estimate-shapley-value-feature-attributions-arxiv-2207.07605.md",
+  "md_sha256": "141b9e5917b9d8345092ccb46822658045861ec33c6b5fef03c92525d85ac7f1",
+  "source_sha256": "6b4183aef33fc8067ee8fc2dd61ae5d65226046005021fbeed92de76bde796a4",
+  "canonical_title": "Algorithms to estimate Shapley value feature attributions",
+  "canonical_year": 2023,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:29:03.743890+00:00"
+}
