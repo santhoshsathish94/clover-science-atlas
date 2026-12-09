@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8791835",
+  "md_path": "streams/ai-solved-science/solved/2022-deep-physical-neural-networks-trained-with-backpropagation-pmc-8791835.md",
+  "md_sha256": "a779e5249920203d7a115cc5efc1bd1bfdd2e1a4494c876d32e221879fc0ebee",
+  "source_sha256": "5bb7a1e06b4faf542b9100781e63eb086252b5d81cf677fe7205fecafa1d811a",
+  "canonical_title": "Deep physical neural networks trained with backpropagation",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:13:43.705358+00:00"
+}
