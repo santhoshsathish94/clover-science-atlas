@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5531611",
+  "md_path": "streams/biology-genetics/solved/2017-architecture-of-the-human-interactome-defines-protein-communities-an-pmc-5531611.md",
+  "md_sha256": "198aa4b7249d011eb7cad03cb0f43008ff70fa37501f20b47e79fa0f1e90cfa6",
+  "source_sha256": "40d0edb44c0d985ee736070ccb06abecd88201dd1a70382b5a8c96b36de8fe41",
+  "canonical_title": "Architecture of the human interactome defines protein communities and disease networks",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:11:10.349829+00:00"
+}
