@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3120450552",
+  "md_path": "streams/earth-climate/solved/2021-phanerozoic-paleotemperatures-the-earth-s-changing-climate-during-th-w3120450552.md",
+  "md_sha256": "0df470550c21dc25f2e1b4db374896d3c81808617fcefe53364ed25deaf27744",
+  "source_sha256": "77f0cd4c3b77927f098e70b1fc260fa65acc59fceef2b19073396950b59280f4",
+  "canonical_title": "Phanerozoic paleotemperatures: The earth\u2019s changing climate during the last 540 million years",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T04:04:25.644739+00:00"
+}
