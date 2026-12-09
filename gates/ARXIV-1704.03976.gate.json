@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1704.03976",
+  "md_path": "streams/computer-science/solved/2018-virtual-adversarial-training-a-regularization-method-for-supervised-arxiv-1704.03976.md",
+  "md_sha256": "7b3232a3026663ad5d23389bb7c7fa9125845bd7b44e4ebba3a5dc140e3dd416",
+  "source_sha256": "c0c9304994a0dc651a3104ee4976fdd90d189864fc9ff89d6b507e071022e463",
+  "canonical_title": "Virtual Adversarial Training: A Regularization Method for Supervised and Semi-Supervised Learning",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:10:30.368083+00:00"
+}
