@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1210.4752",
+  "md_path": "streams/ai-solved-science/solved/2013-discrete-signal-processing-on-graphs-arxiv-1210.4752.md",
+  "md_sha256": "726c70b81934436c17a3141b5d6ed8553f96e3a6e8996de5060d9e9c5e863193",
+  "source_sha256": "70dedd44b4e07a49b10c2b23de8ca7c904f0790184dcf9e9effe0a5c8ad2be6b",
+  "canonical_title": "Discrete Signal Processing on Graphs",
+  "canonical_year": 2013,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:17:34.563643+00:00"
+}
