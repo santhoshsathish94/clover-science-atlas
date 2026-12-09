@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3049940",
+  "md_path": "streams/neuroscience/solved/2011-agrp-neurons-are-sufficient-to-orchestrate-feeding-behavior-rapidly-pmc-3049940.md",
+  "md_sha256": "17fc5ceda95705d71a2275df1bac1cc29602406ba42531a51e73d5f9aba7c81b",
+  "source_sha256": "8b59219c513324616029b8e76379e8d3d2d7139d6dce51502fc9a0b7440fac43",
+  "canonical_title": "AGRP neurons are sufficient to orchestrate feeding behavior rapidly and without training",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:05:19.986966+00:00"
+}
