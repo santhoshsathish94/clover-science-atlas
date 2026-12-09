@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3656821",
+  "md_path": "streams/biology-genetics/solved/2010-highly-efficient-reprogramming-to-pluripotency-and-directed-differen-pmc-3656821.md",
+  "md_sha256": "c7be05651c4d11713acd72fd4d93ea8d818a97fae28642df057c9cf34e238671",
+  "source_sha256": "2da6b306087052c3ff04471cf0bf1c41167309cca61e2190a21d0c048fa19cc3",
+  "canonical_title": "Highly Efficient Reprogramming to Pluripotency and Directed Differentiation of Human Cells with Synthetic Modified mRNA",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:05:50.706124+00:00"
+}
