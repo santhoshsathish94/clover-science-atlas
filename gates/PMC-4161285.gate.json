@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4161285",
+  "md_path": "streams/neuroscience/solved/2014-colony-stimulating-factor-1-receptor-signaling-is-necessary-for-micr-pmc-4161285.md",
+  "md_sha256": "4e708117c0a8051eb3a934fb5bf21f966c5a64741cd109ef897cd8d7dd45c3b1",
+  "source_sha256": "0c2a2ac78cd6044e062dd9c28edc90294ec0fd9a0d27ebedc21565065a67af5d",
+  "canonical_title": "Colony-Stimulating Factor 1 Receptor Signaling Is Necessary for Microglia Viability, Unmasking a Microglia Progenitor Cell in the Adult Brain",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:39:14.691077+00:00"
+}
