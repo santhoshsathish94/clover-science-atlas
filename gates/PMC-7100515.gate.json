@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7100515",
+  "md_path": "streams/medicine/solved/2020-characterization-of-spike-glycoprotein-of-sars-cov-2-on-virus-entry-pmc-7100515.md",
+  "md_sha256": "a3a5d61e82541fec8d072bfc199914dd2faf7e6ad7c060fe5b1350e74ea88ba2",
+  "source_sha256": "457258ea3ab1727dfeb84d103b4e6c81f7741f2562ecc2f4890038690e8c3ec5",
+  "canonical_title": "Characterization of spike glycoprotein of SARS-CoV-2 on virus entry and its immune cross-reactivity with SARS-CoV",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:59:15.987894+00:00"
+}
