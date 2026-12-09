@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2855406",
+  "md_path": "streams/biology-genetics/solved/2010-evidence-of-rnai-in-humans-from-systemically-administered-sirna-via-pmc-2855406.md",
+  "md_sha256": "6d730f5f1f525f0b4ea8d7b4a3146ab6fe3a438f497b42187da138339a76bb8b",
+  "source_sha256": "92bd71a94a56ad8898704adda538b6815d55bcda5eb04785498bb09602c30b41",
+  "canonical_title": "Evidence of RNAi in humans from systemically administered siRNA via targeted nanoparticles",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:22:48.407583+00:00"
+}
