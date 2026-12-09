@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2128859735",
+  "md_path": "streams/computer-science/solved/2005-clustering-by-compression-w2128859735.md",
+  "md_sha256": "e0abf38a5e22b1dc5d697be2ba9cb99c60b18150589f4d6dc70beb88ddda2361",
+  "source_sha256": "806e54400728a55e7d3f5d92c6d16e7f9f16daf87c8dccfeec17d6ecbc48bebe",
+  "canonical_title": "Clustering by Compression",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:54:58.410789+00:00"
+}
