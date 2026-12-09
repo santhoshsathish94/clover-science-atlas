@@ -97,74 +97,67 @@ failed_attempts:
   span: s:009
 operator_interface:
   requires:
-  - A target agent whose sustained elimination is necessary for a downstream aggregate to form
-  - A selective molecular inhibitor achieving near-complete target-cell ablation with adequate tissue
-    penetrance
-  - Ablation initiated before the formation window of the downstream aggregate opens
-  - A measurable downstream aggregate whose formation can be quantified pre- and post-ablation
+  - A target cell population whose survival depends on a single druggable receptor
+  - A pharmacological inhibitor with sufficient tissue penetrance to reach the target compartment
+  - A formation or aggregation window during which the target must be absent from its entirety
+  - A measurable downstream product whose production is independent of the ablated population
   produces:
-  - Causal attribution of aggregate formation to the eliminated agent versus passive self-assembly
-  - Redirection of aggregate material to alternative compartments when the primary aggregation site is
-    removed
-  - Dissociation of aggregate localization from aggregate production rate
+  - Causal attribution of a downstream aggregate phenotype to the ablated population
+  - Redirection of aggregate material to an alternative compartment when the primary sink is removed
+  - Quantitative separation of aggregate formation from aggregate production
   conflicts_with:
-  - When the eliminated agent also provides a protective containment function, its removal may worsen
-    downstream damage at the aggregate periphery
-  - When incomplete or regionally variable ablation occurs, residual target cells permit aggregate formation
-    in those regions
-  - When aggregate production rate (not just localization) is the primary therapeutic target, removing
-    the aggregation site merely redirects burden without reducing total load
+  - When the target population also serves a protective or containment function, its removal may worsen
+    secondary damage even as it blocks primary pathology
+  - When incomplete or regionally variable ablation leaves residual pockets that nucleate the same pathology
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively and sustainably eliminate a specific intermediary agent from a system during
-    the entire formation window of a downstream aggregate, thereby establishing whether the agent is a
-    necessary causal contributor to aggregate formation or merely a passive responder.
+  abstract_form: 'Selectively and sustainably eliminate a specific cell population via a high-penetrance
+    receptor inhibitor during an entire formation window, thereby causally attributing a downstream aggregate
+    phenotype to that population and revealing an alternative deposition pathway.
 
     '
-  before_state: 'A system in which a downstream aggregate is observed to form, and a candidate intermediary
-    agent is suspected of facilitating aggregation but cannot be causally implicated because no method
-    exists to remove the agent for the full duration of the formation window.
+  before_state: 'A downstream aggregate phenotype (plaque-like structures) co-occurs with a candidate
+    cell population that harbors aggregation-competent conditions internally, but the causal direction
+    is unknown because the population cannot be removed for the full duration of the formation window.
 
     '
-  obstacle: 'The candidate intermediary agent cannot be selectively and sustainably eliminated with sufficient
-    spatial coverage and duration to span the entire formation window, leaving its causal role confounded
-    by its concurrent presence.
+  obstacle: 'The candidate causal agent (a specific cell type) cannot be depleted with sufficient specificity,
+    brain penetrance, and sustained duration to cover the entire pre-onset and formation window, leaving
+    correlation indistinguishable from causation.
 
     '
-  transformation: 'Design a highly selective molecular inhibitor with adequate tissue penetrance and sustained-release
-    formulation to achieve near-complete elimination of the target agent from system onset through aggregate
-    maturation, then quantify changes in aggregate formation metrics relative to untreated controls while
-    verifying that upstream production rates remain unchanged.
+  transformation: 'Design a selective, high-penetrance small-molecule inhibitor of a single receptor essential
+    for the target population''s survival; formulate for chronic oral delivery; initiate treatment before
+    aggregate onset; maintain near-complete population elimination throughout the formation window; measure
+    aggregate burden, composition, and alternative deposition sites relative to untreated controls.
 
     '
-  invariant_exploited: 'The target agent''s survival depends on a single essential receptor signaling
-    pathway; ablating that pathway eliminates the agent without directly altering the upstream production
-    rate of the aggregating material, cleanly separating localization from generation.
+  invariant_exploited: 'The target population''s obligate dependence on a single receptor for survival
+    creates a clean binary ablation switch; aggregate production (molecular synthesis) is invariant to
+    population presence, while aggregate deposition (spatial localization and compaction) is not—allowing
+    clean causal separation of formation from production.
 
     '
-  cost_paid: 'Loss of all functions the eliminated agent performs, including potentially protective roles
-    (e.g., containment barriers around aggregates); possible redirection of aggregate burden to alternative
-    compartments with unknown downstream consequences; incomplete regional penetrance may leave residual
-    agent populations.
+  cost_paid: 'Loss of all functions the ablated population provides, including protective containment
+    (dystrophic neurite halo worsens), potential vascular compromise from redirected aggregate deposition
+    (cerebral amyloid angiopathy, microbleeds), and regionally incomplete ablation in deep-brain structures;
+    total aggregate burden is unchanged, only redistributed.
 
     '
   preconditions:
-  - The target agent must be selectively eliminable via a single receptor or signaling dependency without
-    off-target systemic effects
-  - The inhibitor must achieve sufficient tissue penetrance to reach all relevant compartments
-  - The formation window of the downstream aggregate must be known or estimable so that ablation timing
-    covers it entirely
-  - The upstream production rate of the aggregating material must be independently measurable to confirm
-    it is unaffected by ablation
+  - Target population is critically dependent on a single druggable receptor for survival
+  - A small-molecule inhibitor exists or can be engineered with sufficient tissue penetrance (>10%) to
+    reach all relevant compartments
+  - The aggregate formation window is long enough to permit chronic dosing before onset
+  - Aggregate molecular production is mechanistically independent of the target population
   failure_modes:
-  - Incomplete or regionally variable ablation permits residual agent populations to nucleate aggregates
-    in uncovered regions
-  - The eliminated agent may perform protective containment functions whose loss worsens collateral damage
-    even as aggregate formation decreases
-  - Redirected aggregate burden to alternative compartments may cause novel pathology not present in the
-    original configuration
-  - If the target agent is not necessary for aggregate formation (i.e., passive self-assembly suffices),
-    ablation produces no change in aggregate metrics, yielding a null result
+  - Incomplete or regionally variable ablation (e.g., deep-brain residual populations) permits local aggregate
+    nucleation
+  - The ablated population also provides a protective or containment function, so its removal worsens
+    secondary damage (e.g., enhanced neuritic dystrophy)
+  - Redirected aggregate deposition to a secondary compartment causes novel pathology (e.g., vascular
+    amyloid deposition, microbleeds)
+  - The model system uses aggressive overexpression pathology that may not generalize to endogenous disease
 sources:
 - id: PMC-6704256
   title: Sustained microglial depletion with CSF1R inhibitor impairs parenchymal plaque development in
@@ -175,33 +168,33 @@ solves:
 uses:
 - sustained-targeted-cellular-ablation-via-selective-receptor-inhibition
 breaks_obstacle:
-- insufficient-duration-targeted-ablation-during-formation-window
+- insufficient-duration-target-ablation-during-formation-window
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: a58d3466bc56
+  memory_snapshot_sha: 122f1f046939
   domain_engineer:
     role: eng-15
-    exec_on: eng-00
-    box: BoxA
-    port: '19000'
-    tok_s: 57.49
+    exec_on: eng-10
+    box: BoxC
+    port: '19010'
+    tok_s: 54.87
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-08
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-06
+    box: BoxB
   intake_triage:
     role: eng-11
     exec_on: eng-00
     box: BoxA
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-04
-    box: BoxB
+    exec_on: eng-00
+    box: BoxA
     score: 5
   blind_critic:
     role: eng-16

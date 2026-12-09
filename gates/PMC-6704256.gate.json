@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6704256",
   "md_path": "streams/neuroscience/solved/2019-sustained-microglial-depletion-with-csf1r-inhibitor-impairs-parenchy-pmc-6704256.md",
-  "md_sha256": "574f31d6ac3cbb45635dffeab11e6f8c410fcacca83d8ae83d8b877d0e468fde",
+  "md_sha256": "22794be7a1de781a5806bde3c6e9c7e1b986e9e5af3e5780fa73c0a294b3292f",
   "source_sha256": "acd2f33358f8370a7d3335babd4c5b63df3a13d7dd4e615d170fc7ab6253e916",
   "canonical_title": "Sustained microglial depletion with CSF1R inhibitor impairs parenchymal plaque development in an Alzheimer\u2019s disease model",
   "canonical_year": 2019,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T12:00:31.683783+00:00"
+  "verified_at": "2026-12-09T12:07:06.084148+00:00"
 }
