@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3338985",
+  "md_path": "streams/neuroscience/solved/2012-probing-sporadic-and-familial-alzheimer-s-disease-using-induced-plur-pmc-3338985.md",
+  "md_sha256": "ed12ac8b774e3ca1402d75ffcd411073a8b76698b030402ac4314b836e24fa9e",
+  "source_sha256": "b4abb89b2ca6479cb542121a406c41625c3924611158c45ab919fda4166cb32a",
+  "canonical_title": "Probing sporadic and familial Alzheimer\u2019s disease using induced pluripotent stem cells",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:12:52.170897+00:00"
+}
