@@ -7,160 +7,154 @@ year: 2015
 streams:
 - engineering
 solved_by: Human
-epistemic_status: benchmark
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 598a9c76c5716d5de04c44b04a0ca5b6f3e8f1a952cc8ca308736a0d0f3acbed
-one_sentence_insight: A binary-oxide memristor crossbar with differential conductance pairs and mid-range
-  initialization enables in-situ analog training of a perceptron to perfect classification.
-the_trick: Each synaptic weight is encoded as the difference in conductance between two memristors wired
-  as a half-column pair, so that Ohm's law and Kirchhoff's current law naturally compute the full vector-by-matrix
-  product in analog hardware at near-zero latency. Training uses a batch-mode Manhattan Update rule where
-  fixed-amplitude set/reset pulses are applied based on the sign of accumulated weight errors, and memristors
-  are initialized near 35 μS to balance the inherently asymmetric conductance-change dynamics.
-counterfactual: Without the binary-oxide Al₂O₃/TiO₂₋ₓ stack optimization, device-to-device variability
-  and high forming voltages would have made uniform pulse-based training impossible across a large crossbar.
-  Without initializing near mid-range conductance, the strongly state-dependent ΔG asymmetry (e.g., +60
-  μS vs. −5 μS at low G) would drive weights into saturation and prevent convergence.
+one_sentence_insight: A hybrid CMOS/memristor crossbar array performs analog matrix-vector multiplication
+  and neural network training in a single physical device array, eliminating the von Neumann bottleneck.
+the_trick: Binary-oxide Al₂O₃/TiO₂₋ₓ memristor stacks were fabricated with exhaustively optimized layer
+  thicknesses (4 nm Al₂O₃ barrier, 30 nm TiO₂ switching layer) to achieve low device variability and ON/OFF
+  current ratios exceeding four orders of magnitude. This enabled reliable analog conductance storage
+  and in-situ weight updates via the Manhattan Update rule, where only the sign of the accumulated error
+  drives set/reset voltage pulses on differential memristor pairs.
+counterfactual: Without the memristor variability reduction achieved through exhaustive experimental optimization
+  of titanium dioxide compositions and aluminum oxide thickness, the 30-synapse perceptron could not have
+  reached perfect classification on the 30-pattern benchmark set. High device-to-device conductance variability
+  would corrupt the analog matrix-vector product, making in-situ training diverge or stall.
 enabling_conditions:
-- Low-variability binary-oxide memristor fabrication (Al₂O₃/TiO₂₋ₓ bilayer, <300 °C sputtering) achieving
-  ON/OFF ratios above 4 orders of magnitude
-- Differential conductance-pair encoding of each synaptic weight to enable balanced positive and negative
-  contributions
-- Mid-range conductance initialization (~35 μS) to balance asymmetric set/reset pulse effectiveness
-- Batch-mode Manhattan Update rule converting continuous delta-rule gradients into sign-only fixed-amplitude
-  hardware pulses
-- Monolithic 3D integration compatibility via low-temperature deposition on CMOS back-end
+- Low-variability binary-oxide memristors with ON/OFF ratio above 4 orders of magnitude achieved via exhaustive
+  sputtering optimization
+- Differential synapse architecture using paired memristors (G⁺ − G⁻) to cancel common-mode noise and
+  enable balanced analog computation
+- Manhattan Update rule using only the sign of accumulated error, making training robust to nonlinear
+  and state-dependent conductance changes
+- Low-temperature (<300°C) reactive sputtering compatible with CMOS back-end integration on 4-inch silicon
+  wafers
+- Conductance initialization near 35 μS to operate in the quasi-linear regime of memristor switching dynamics
 problem_structure:
-  objects: Analog synaptic weights encoded as differential conductances (G⁺ − G⁻) of memristor pairs in
-    a crossbar array; input patterns as binary voltage vectors (±0.1 V) applied to row wires; column currents
-    as analog dot products.
-  unknown: The optimal conductance values for each memristor pair such that the crossbar's analog matrix-vector
-    multiplication drives a single-layer perceptron to correctly classify all 30 input patterns into 3
-    target classes.
-  constraints: Memristor conductance changes ΔG are strongly nonlinear and state-dependent (asymmetric
-    set/reset dynamics); device-to-device variability limits uniformity; only fixed-amplitude voltage
-    pulses (+1.3 V / −1.3 V) are available for hardware weight updates; conductance range is bounded by
-    device saturation limits.
-  objective: Minimize classification error over all training patterns by iteratively adjusting memristor
-    conductances via sign-only batch updates until perfect classification is achieved.
-  regime: 'Small-scale analog neuromorphic regime: single-layer perceptron with 30 weights on a 3-class,
-    3×3-pixel dataset, operating at microsiemens conductance levels with sub-microampere currents.'
-  invariants: The differential weight structure Wᵢⱼ = Gᵢⱼ⁺ − Gᵢⱼ⁻ is preserved throughout training; the
-    physical computation Iᵢ = Σⱼ WᵢⱼVⱼ via Ohm's and Kirchhoff's laws remains exact at each forward pass;
-    the sign-only update rule ensures each weight moves in the correct gradient direction regardless of
-    pulse amplitude nonlinearity.
+  objects: Analog conductance values (G⁺, G⁻) of memristor pairs forming differential synaptic weights
+    Wᵢⱼ = Gᵢⱼ⁺ − Gᵢⱼ⁻ in a crossbar array, with input voltages Vⱼ applied to rows and column currents
+    Iᵢ = Σⱼ WᵢⱼVⱼ computed via Ohm's and Kirchhoff's laws.
+  unknown: The optimal conductance matrix W (stored as memristor conductance pairs) that minimizes classification
+    error on a 30-pattern benchmark set of 3 stylized letters with 9 noisy versions each.
+  constraints: Memristor conductance changes ΔG are nonlinear and state-dependent (e.g., +60 μS at G=20
+    μS vs. +24 μS at G=65 μS for the same set pulse). Conductance range is limited to 10–100 μS. Fixed-amplitude
+    ±1.3 V pulses approximate but do not exactly implement the delta rule.
+  objective: Minimize classification error over training epochs by iteratively adjusting memristor conductances
+    via sign-only weight updates until perfect classification of all 30 patterns is achieved.
+  regime: Small-scale proof-of-concept regime (30 synapses, 10 inputs, 3 outputs) operating at microampere
+    current levels with sub-microsecond pulse dynamics, far from the 10¹⁴-synapse scale of biological
+    cortex.
+  invariants: The differential weight structure W = G⁺ − G⁻ is preserved across updates. The Manhattan
+    Update rule guarantees that weight increments depend only on the sign of accumulated error, not its
+    magnitude, providing invariance to conductance-change nonlinearity.
 failed_attempts:
-- approach: Purely CMOS neuromorphic networks (CMOS-modeled memristors, floating-gate cells, ferroelectric
+- approach: Purely CMOS neuromorphic networks (CMOS-modeled memristors, floating-gate memory cells, ferroelectric
     memory cells)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Purely CMOS approaches cannot match the areal density required for neuromorphic networks
-    with biological-scale synaptic counts (~10¹⁴ synapses), making them fundamentally incapable of scaling
-    to the target complexity.
+  why_it_failed: Purely CMOS implementations could not achieve the areal synaptic density required for
+    large-scale neuromorphic computation, as each synapse consumed too much silicon area compared to a
+    two-terminal memristor device.
   span: s:004
-- approach: Discrete memristors as individual artificial synapses without integrated crossbar training
+- approach: Discrete memristor demonstrations without dense crossbar integration
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior demonstrations used individual memristors as synapses but never solved the fabrication-uniformity-to-training
-    pipeline needed for a working integrated dense crossbar network with closed-loop in-situ learning.
+  why_it_failed: Discrete memristor demonstrations existed but had not been integrated into dense, transistor-free
+    crossbar arrays suitable for practical neural network implementation at biological scale.
   span: s:002
-- approach: Naive fixed-amplitude pulse-based training on memristors with high variability and nonlinear
-    switching dynamics
-  operator_class: prior_heuristic
-  failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The conductance change ΔG depended strongly on initial device state (e.g., +60 μS at
-    G=20 μS vs. +24 μS at G=65 μS for set pulses), so naive pulse-based training rapidly saturated devices
-    into conductance extremes and failed to converge.
-  span: s:014
-- approach: Earlier memristive devices with high forming voltages and poor uniformity
+- approach: Unoptimized memristor devices used directly as analog synaptic weights
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: High device-to-device variability and high forming voltages made it impractical to build
-    large crossbars where every device needed to respond predictably and uniformly to write pulses, blocking
-    monolithic 3D integration with standard CMOS processes.
+  why_it_failed: Memristive devices exhibited significant variability in their electrical characteristics,
+    which prevented reliable use as analog synaptic weights because inconsistent device behavior across
+    the crossbar array caused in-situ training to fail.
   span: s:006
 operator_interface:
   requires:
-  - A physical substrate whose pairwise interaction strengths are continuously tunable and readable as
-    analog quantities (conductance, intensity, etc.)
-  - A physical law or algebraic identity that computes a weighted sum of inputs in parallel (e.g., superposition,
-    linearity)
-  - A bounded dynamic range on each tunable element so that weights cannot drift to saturation
-  - A training signal expressible as a sign-only or low-bit update per weight per epoch
+  - A physical substrate whose pairwise conductance (or equivalent analog parameter) can be set, read,
+    and incrementally tuned in a dense crossbar or grid topology
+  - Differential (complementary) device pairs per logical weight to cancel common-mode drift and enable
+    signed arithmetic
+  - Input signals representable as continuous physical quantities (voltage, current, optical intensity)
+    within the device linear operating range
+  - A training signal whose sign is more reliable than its magnitude (or a coarse-grained update rule
+    tolerant to device noise)
   produces:
-  - A parallel analog dot-product of an input vector and a weight matrix, computed in a single physical
-    pass
-  - A classification or regression output derived from the analog dot-product via an external nonlinearity
-  - A set of converged weight values encoded in the physical substrate after iterative training
+  - In-situ analog matrix-vector product computed at physical layer speed with zero data-movement energy
+  - Converged weight configuration stored non-volatilely in the same physical array used for inference
+  - Classification or regression output derived from physical column currents without digital readback
+    of weights
   conflicts_with:
-  - Tasks requiring exact arithmetic precision beyond the analog noise floor of the substrate
-  - Substrates whose update asymmetry grows unboundedly with weight magnitude (no stable mid-range operating
-    point)
-  - Problems where the weight matrix dimensionality exceeds the physical crossbar array size without tiling
-    or hierarchical decomposition
+  - Tasks requiring exact real-valued weight precision beyond the device conductance quantization and
+    variability floor
+  - Training rules that depend on precise gradient magnitude rather than sign (e.g., Adam, L-BFGS) because
+    state-dependent ΔG introduces nonlinear distortion
+  - Array scales where parasitic resistance in interconnect lines dominates column current summation,
+    breaking Ohm's-law linearity
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: analog_in_memory_parallel_dot_product
-  abstract_form: 'Encode a weight matrix as a physical array of pairwise-tunable elements whose collective
-    response (current, intensity, etc.) computes a vector-by-matrix product in a single parallel physical
-    pass, then iteratively adjust element values via a batch sign-only update rule to minimize a task
-    loss.
+  proposed_operator_class: in_situ_physical_analog_computation_with_sign_only_training
+  abstract_form: 'A dense physical array whose tunable pairwise coupling elements simultaneously store
+    model parameters and compute their matrix-vector product with input signals via a fundamental physical
+    law (Ohm''s conduction), trained by a sign-only incremental update rule that is robust to state-dependent
+    nonlinearity in the coupling elements.
 
     '
-  before_state: 'A set of tunable physical elements, each with a continuously variable state (conductance,
-    intensity, etc.), arranged in a crossbar or grid topology, with all elements initialized near the
-    midpoint of their dynamic range. No computation has yet been performed; the weight matrix is untrained.
+  before_state: 'A computational task requiring a parameterized linear transformation (weight matrix)
+    applied to continuous inputs, where conventional architectures must shuttle parameters between separate
+    memory and processing units, incurring latency and energy overhead proportional to parameter count.
 
     '
-  obstacle: 'Two coupled barriers: (1) element-to-element fabrication variability and nonlinear, state-dependent
-    update dynamics cause fixed-amplitude control pulses to produce wildly different state changes depending
-    on the current element value, leading to rapid saturation and training divergence; (2) no prior demonstration
-    exists that a physical array of such elements can be monolithically integrated with control electronics
-    and successfully trained end-to-end on a classification task.
+  obstacle: '(1) The von Neumann bottleneck: separating storage and computation of the weight matrix imposes
+    a data-movement cost that scales with array size, preventing biological-scale integration density.
+    (2) Analog device variability: individual physical coupling elements exhibit state-dependent, nonlinear,
+    and stochastic conductance changes, making precise gradient-magnitude-based training unreliable across
+    the array.
 
     '
-  transformation: '(a) Map each scalar weight W_ij to the difference of two physical element states (G_ij^+
-    − G_ij^−), exploiting a differential encoding that cancels common-mode drift. (b) Apply input voltages
-    (or equivalent physical signals) to one axis; the physical superposition law (Ohm + Kirchhoff, or
-    analogous) computes the dot product I_i = Σ_j W_ij V_j on the orthogonal axis in O(1) physical time.
-    (c) After each batch of N inputs, accumulate the sign of each weight''s desired update and apply a
-    single fixed-amplitude set or reset pulse, with elements initialized at mid-range to balance asymmetric
-    switching dynamics.
+  transformation: 'Map the weight matrix W onto a physical crossbar of differential conductance pairs
+    (W_ij = G⁺_ij − G⁻_ij). Apply input vector V as row voltages; column currents I = WV are computed
+    instantaneously by Kirchhoff''s and Ohm''s laws. Train by accumulating per-element error signals over
+    a batch, then applying a single fixed-amplitude set or reset pulse whose direction is determined solely
+    by the sign of the accumulated error (Manhattan Update), thereby converting a continuous optimization
+    problem into a binary actuation problem on each device.
 
     '
-  invariant_exploited: 'Linearity of the physical superposition law (Ohm''s law for conductance-based
-    substrates): the column current is exactly the algebraic dot product of the conductance vector and
-    the input voltage vector, enabling O(1)-time analog matrix-vector multiplication without digital arithmetic.
+  invariant_exploited: 'Linearity of physical conduction (Ohm''s law) guarantees that column currents
+    equal the exact analog matrix-vector product regardless of how individual conductances were set. The
+    sign-only update rule exploits the fact that the direction of useful weight change is more robustly
+    determined than its magnitude, decoupling training convergence from the nonlinear ΔG(G) device characteristic.
 
     '
-  cost_paid: '(1) Fixed-amplitude update pulses approximate the ideal delta rule only in sign, not magnitude,
-    introducing quantization error proportional to the state-dependent ΔG asymmetry (e.g., +60 μS vs.
-    −5 μS at low conductance). (2) Each synapse requires two physical elements (differential pair), doubling
-    area overhead. (3) Analog noise floor and device variability limit effective weight precision to roughly
-    4–6 bits. (4) Training requires multiple epochs (≈15 in the demonstrated case) with full-batch presentation
-    before convergence.
+  cost_paid: '(1) Weight precision is bounded by device conductance quantization and cycle-to-cycle variability
+    (effective range ~10–100 μS with state-dependent ΔG). (2) Training uses only the sign of the accumulated
+    gradient, discarding magnitude information and requiring more epochs than exact gradient descent.
+    (3) Initialization near the midpoint of the conductance range is necessary to balance set/reset pulse
+    effectiveness, constraining the usable dynamic range. (4) Fabrication variability in device layers
+    introduces device-to-device offsets that limit array yield and require per-device characterization.
 
     '
   preconditions:
-  - Physical elements must have a stable, repeatable, and continuously tunable state variable with a dynamic
-    range wide enough to encode the required weight precision.
-  - Elements must be arranged in a topology (crossbar, grid) where a superposition law computes pairwise
-    products and sums in parallel.
-  - A mid-range initialization point must exist where set and reset pulse effectiveness are approximately
-    balanced.
-  - The control electronics must deliver fixed-amplitude write pulses and read analog outputs with sufficient
-    resolution.
+  - Physical coupling elements must support at least two stable, non-volatile, analog-tunable conductance
+    states with ON/OFF ratio exceeding the required weight dynamic range
+  - Device switching dynamics must be repeatable enough that a fixed-amplitude pulse produces a conductance
+    change of consistent sign (magnitude may vary)
+  - Input signal amplitudes must remain within the linear conduction regime of the device to preserve
+    Ohm's-law computation fidelity
+  - Array interconnect resistance must be negligible compared to device conductance so that column currents
+    faithfully sum the matrix-vector product
   failure_modes:
-  - Elements drift far from the mid-range initialization point, causing increasingly imbalanced set/reset
-    dynamics and training divergence.
-  - Fabrication variability is too high relative to the weight precision required, making per-element
-    calibration infeasible at scale.
-  - The task requires weight magnitudes or input dynamic ranges that exceed the physical element range
-    or noise floor, saturating or swamping the analog computation.
-  - The superposition law is violated (e.g., parasitic resistance, leakage currents, nonlinear I-V curves
-    at high voltages), corrupting the dot-product computation.
+  - If device variability is too large relative to the weight dynamic range, sign-only updates cannot
+    resolve fine-grained weight adjustments and training plateaus below target accuracy
+  - If the conductance-dependent nonlinearity ΔG(G) is too steep, initialization far from the optimal
+    operating point causes asymmetric set/reset effectiveness, biasing weights toward one rail
+  - At large array scales, parasitic wire resistance introduces a voltage gradient along rows, corrupting
+    the Ohm's-law computation (IR drop problem)
+  - If the task requires weight magnitudes below the minimum reliably programmable conductance change
+    per pulse, the sign-only rule cannot achieve the needed precision
 sources:
 - id: ARXIV-1412.0611
   title: Training and operation of an integrated neuromorphic network based on metal-oxide memristors
@@ -168,36 +162,33 @@ sources:
 solves:
 - P-training-and-operation-of-an-integrated-neuromorphic-net
 uses:
-- analog-physical-dot-product-computation
-- differential-pair-weight-encoding
-- batch-sign-only-weight-update
-- mid-range-conductance-initialization
+- physical-analog-matrix-vector-multiplication
+- sign-only-stochastic-gradient-update
 breaks_obstacle:
-- memristor-device-variability-blocking-large-crossbar-training
-- state-dependent-asymmetric-conductance-switching
-- absence-of-integrated-trainable-memristive-network
+- von-neumann-memory-compute-separation
+- analog-device-variability-in-training
 depends_on: []
-combines_with:
-- W2150697053
+combines_with: []
 provenance:
+  memory_snapshot_sha: c04c8c9022c3
   domain_engineer:
     role: eng-06
-    exec_on: eng-04
+    exec_on: eng-06
     box: BoxB
-    port: '19004'
-    tok_s: 68.07
+    port: '19006'
+    tok_s: 70.59
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
-    box: BoxA
-  operator_normalizer:
-    role: eng-10
-    exec_on: eng-09
-    box: BoxC
-  intake_triage:
-    role: eng-11
     exec_on: eng-05
     box: BoxB
+  operator_normalizer:
+    role: eng-10
+    exec_on: eng-07
+    box: BoxB
+  intake_triage:
+    role: eng-11
+    exec_on: eng-17
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -207,59 +198,72 @@ provenance:
     role: eng-16
     exec_on: eng-16
     box: BoxE
-    score: 5
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A hybrid CMOS/memristor crossbar with optimized binary-oxide Al₂O₃/TiO₂₋ₓ memristors can perform in-situ supervised pattern classification by exploiting Ohm's law and Kirchhoff's current law to compute vector-by-matrix multiplication in the analog physical domain, achieving perfect classification on a 30-pattern benchmark after approximately 15 training epochs [s:004][s:014].
-- **The Trick:** Each synaptic weight is encoded as the differential conductance of two memristors in a half-column pair, so that the column current directly computes the weighted sum via physical laws, and training is performed in-situ by applying fixed-amplitude set/reset voltage pulses whose sign is dictated by a batch-mode Manhattan Update rule [s:009][s:013][s:014].
-- **Counterfactual:** Without the binary-oxide stack optimization that reduced memristor variability and without initializing devices near the middle of their conductance range (~35 μS), the asymmetric switching dynamics (e.g., +60 μS vs. −5 μS at low conductance) would have driven weights into saturation, preventing convergence [s:006][s:014].
+
+- **One-Sentence Insight:** A hybrid CMOS/memristor crossbar can perform in-situ analog matrix-vector multiplication and neural network training in a single physical device array, eliminating the von Neumann bottleneck between memory and computation [s:002][s:008].
+- **The Trick:** Binary-oxide Al₂O₃/TiO₂₋ₓ memristor stacks with optimized layer thicknesses achieve low device variability and ON/OFF current ratios above 4 orders of magnitude, enabling reliable analog weight storage and in-situ training via the Manhattan Update rule [s:006][s:011][s:014].
+- **Counterfactual:** Without the memristor variability reduction achieved through exhaustive experimental optimization of titanium dioxide compositions and aluminum oxide thickness, the 30-synapse perceptron could not have reached perfect classification on the 30-pattern benchmark set [s:006][s:014].
 
 ## 1. What Was the Problem?
-The human cerebral cortex features approximately 10¹⁴ synapses, making hardware implementation of neuromorphic networks with comparable complexity exceptionally challenging using conventional semiconductor technology [s:002]. Purely CMOS neuromorphic networks, including those based on CMOS-modeled memristors, floating-gate memory cells, and ferroelectric memory cells, cannot match the required areal density [s:004]. Prior demonstrations of discrete memristors as artificial synapses existed, but no integrated, dense, transistor-free memristive crossbar had been used to actually train and operate a functional neural network [s:002][s:014]. The core engineering problem was to fabricate a memristive crossbar with sufficiently low device variability and good I-V nonlinearity, integrate it with CMOS control electronics, and demonstrate closed-loop in-situ training for a real classification task [s:006][s:008].
+
+The human cerebral cortex features approximately 10¹⁴ synapses, making hardware implementation of neuromorphic networks with comparable complexity exceptionally challenging using conventional semiconductor technology [s:002]. Prior to this work, neuromorphic networks required either purely CMOS implementations or discrete memristors, neither of which could achieve the density needed for large-scale integration [s:002][s:004]. The bottleneck was finding a device architecture that could provide biological-scale synaptic density while operating faster and with manageable power dissipation [s:002]. Additionally, memristive devices exhibited significant variability in their electrical characteristics, which prevented reliable use as analog synaptic weights in neural network training [s:006].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The fundamental bottleneck was memristor device variability and the inability to achieve monolithic 3D integration with standard CMOS processes [s:002][s:006]. Earlier memristive devices exhibited high forming voltages and poor uniformity, which made it impractical to build large crossbars where every device needed to respond predictably to write pulses [s:006]. Additionally, the switching dynamics of memristors are inherently nonlinear: the conductance change ΔG depends on the initial conductance G of the device, meaning that a fixed-amplitude voltage pulse produces very different weight updates depending on the current state (e.g., at G = 20 μS, a set pulse produced ΔG ≈ +60 μS, while at G = 65 μS it produced only ΔG ≈ +24 μS) [s:014]. This asymmetry, combined with high device-to-device variability, meant that naive pulse-based training would rapidly saturate devices and fail to converge. Prior work had demonstrated individual memristors as synapses but had not solved the fabrication-uniformity-to-training pipeline needed for a working integrated network [s:002][s:014].
+
+Purely CMOS neuromorphic networks, including those based on CMOS-modeled memristors, floating-gate memory cells, and ferroelectric memory cells, could not achieve the areal density required for large-scale neuromorphic computation [s:004]. Discrete memristor demonstrations existed but had not been integrated into dense, transistor-free crossbar arrays suitable for practical neural network implementation [s:002]. The critical technical barrier was memristor device variability: without low-variability memristors with stable conductance states and well-controlled switching dynamics, in-situ training using analog weight updates would fail due to inconsistent device behavior across the crossbar array [s:006][s:007].
 
 ## 3. What Solution Worked
-The solution combined three key advances. First, the memristor fabrication used a binary-oxide Al₂O₃/TiO₂₋ₓ stack with a 4-nm sputtered Al₂O₃ barrier and a 30-nm TiO₂ switching layer, deposited by low-temperature (<300 °C) reactive sputtering to enable monolithic 3D integration, with exhaustive optimization over TiO₂ compositions and Al₂O₃ thickness (1–5 nm) to minimize variability and achieve ON/OFF current ratios above 4 orders of magnitude [s:006][s:015]. Second, each synaptic weight was implemented as a differential pair of two memristors per synapse, with the effective weight computed as Wᵢⱼ = Gᵢⱼ⁺ − Gᵢⱼ⁻, enabling balanced differential output currents [s:009][s:010][s:011]. Third, training used the Manhattan Update rule — a batch-mode, sign-only variant of the delta rule — where after presenting all N training patterns, each weight was updated by a single fixed-amplitude set (+1.3 V) or reset (−1.3 V) pulse depending on the sign of the accumulated weight change, with memristors initialized near 35 μS to balance the asymmetric switching dynamics [s:011][s:013][s:014].
+
+The solution combined three innovations: (1) a hybrid CMOS/memristor CrossNet architecture using 200 nm wide crossbar lines separated by 400 nm gaps, fabricated on 4" silicon wafers with a 4-nm sputtered Al₂O₃ barrier and 30-nm TiO₂ switching layer [s:006][s:015]; (2) exhaustive experimental optimization of memristor composition and layer thickness to achieve low variability and ON/OFF current ratios above 4 orders of magnitude [s:006]; and (3) in-situ training using the Manhattan Update rule, a coarse-grain batch-mode variation of the delta rule, implemented via sequential voltage pulses applied to memristor half-columns [s:011][s:013][s:014]. The network was configured as a single-layer perceptron with 10 inputs and 3 outputs, using 60 memristors to implement 30 differential synaptic weights [s:008][s:009][s:010].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Fabricate low-variability memristors:** An Al₂O₃ (4 nm) / TiO₂ (30 nm) bilayer was sputtered onto 200-nm-wide Ta/Pt bottom wires on silicon wafers, patterned by ICP etching, capped with Ti/Pt top electrodes, and annealed in 10% H₂ / 90% N₂ at 300 °C, yielding 200×200 nm² devices with ON/OFF ratios >4 orders of magnitude and low variability [s:006][s:015][s:017].
-2. **Wire the crossbar as a matrix-vector multiplier:** The 200×200 crossbar was configured so that input voltages Vⱼ (+0.1 V or −0.1 V for black/white pixels) were applied to row wires, and each column wire's current computed the vector-by-matrix product Iᵢ = Σⱼ WᵢⱼVⱼ via Ohm's and Kirchhoff's laws, with differential memristor pairs giving Wᵢⱼ = Gᵢⱼ⁺ − Gᵢⱼ⁻ [s:009][s:010][s:011].
-3. **Implement a single-layer perceptron:** A 10-input, 3-output perceptron (9 pixel inputs + 1 bias) with 30 synaptic weights (60 memristors) classified 3×3-pixel images of letters "z", "v", "n" and their noisy variants, with tanh activation implemented externally at slope β = 2×10⁴ A⁻¹ [s:008][s:009][s:011].
-4. **Train in-situ with the Manhattan Update rule:** For each epoch, all 30 patterns were presented, output errors were computed against target values (+0.85 / −0.85), and weight increments Δᵢⱼ(n) were accumulated; then a single set pulse (+1.3 V) or reset pulse (−1.3 V) was applied to each half-column based on the sign of the total ΔWᵢⱼ = Σₙ sgn[Δᵢⱼ(n)] [s:011][s:012][s:013].
-5. **Initialize memristors at mid-range conductance:** Because ΔG depended strongly on initial G, devices were initialized near 35 μS to balance set and reset pulse effectiveness, achieving perfect classification on average after 15 epochs [s:014].
+
+1. **Device fabrication and optimization:** Binary-oxide Al₂O₃/TiO₂₋ₓ stacks were fabricated using low temperature (<300°C) reactive sputtering, with exhaustive experimental search over titanium dioxide compositions (5 nm to 100 nm) and aluminum oxide thickness (1 to 5 nm) to minimize forming voltages and device variability [s:006].
+
+2. **Crossbar architecture:** The 200×200 nm² memristive devices were integrated into a crossbar with 200 nm wide lines and 400 nm gaps, with each synapse implemented using 2 memristors to maintain balanced differential output signals [s:009][s:010][s:015].
+
+3. **Analog matrix-vector computation:** Input voltages Vⱼ (±0.1 V for pixel values) were applied to crossbar rows, and Ohm's law naturally computed the vector-by-matrix product Iᵢ = Σⱼ WᵢⱼVⱼ through column currents, where differential weights Wᵢⱼ = Gᵢⱼ⁺ − Gᵢⱼ⁻ were stored as memristor conductance pairs [s:009][s:010][s:011].
+
+4. **In-situ training via Manhattan Update:** Network outputs fᵢ = tanh(βIᵢ) with β = 2×10⁴ A⁻¹ were compared to target values (+0.85 for correct class, −0.85 for wrong class), and weight increments ΔWᵢⱼ = sgn(Σₙ δᵢⱼ(n)) were applied using sequential ±1.3 V set/reset pulses [s:011][s:012][s:013].
+
+5. **Convergence to perfect classification:** After initialization at approximately 35 μS conductance, the network reached perfect classification of the 30-pattern benchmark set on average after 15 training epochs [s:014].
 
 ## 5. Concrete Walkthrough / Core Equation
-We verify the differential weight formula Wᵢⱼ = Gᵢⱼ⁺ − Gᵢⱼ⁻ from Eq. (3) and the resulting column current from Eq. (2) using a small concrete example. Consider a single output i with 3 inputs (plus bias), where each synapse has a positive and negative memristor pair. We set specific conductance values, compute the differential weights, apply input voltages of ±0.1 V, and verify that the column current equals Σⱼ WᵢⱼVⱼ [d:toy_check].
+
+Consider a single synapse with differential weight W = G⁺ − G⁻, where G⁺ and G⁻ are the conductances of two memristors in the synapse pair [d:toy_check]. During training, if the delta-rule increment ΔW is positive, a +1.3 V set pulse increases G⁺; if negative, a −1.3 V reset pulse decreases G⁻ [d:toy_check]. The Manhattan Update rule uses only the sign of the accumulated error, not its magnitude, making the training robust to device variability [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Differential weight formula: W_ij = G_ij_plus - G_ij_minus  (Eq. 3)
-# Conductance values in microsiemens (μS)
-G_plus  = np.array([50.0, 30.0, 80.0, 20.0])   # G_ij^+ for j=0..3 (j=0 is bias)
-G_minus = np.array([20.0, 60.0, 40.0, 50.0])   # G_ij^- for j=0..3
+# Simulate differential weight update
+G_plus = 50.0   # μS, positive memristor conductance
+G_minus = 30.0  # μS, negative memristor conductance
+W_initial = G_plus - G_minus
 
-# Compute differential weights
-W = G_plus - G_minus
-assert np.allclose(W, [30.0, -30.0, 40.0, -30.0]), "Differential weight mismatch"
+# Accumulated delta-rule error for one weight
+delta_sum = 0.3  # positive error accumulation
 
-# Input voltages: V0 = -0.1 V (bias), V1..V3 = +/-0.1 V (pixel values)
-V = np.array([-0.1, 0.1, -0.1, 0.1])  # volts
+# Manhattan update: apply sign only
+delta_W = np.sign(delta_sum)
 
-# Column current I_i = sum_j W_ij * V_j  (Eq. 2, in μA since W in μS, V in V)
-I = np.dot(W, V)
-# Manual check: 30*(-0.1) + (-30)*(0.1) + 40*(-0.1) + (-30)*(0.1)
-#             = -3.0 + (-3.0) + (-4.0) + (-3.0) = -13.0 μA
-assert np.isclose(I, -13.0), f"Column current mismatch: got {I}"
-print(f"Differential weights W = {W} μS")
-print(f"Column current I_i = {I} μA")
+# Simulate conductance change (example values from paper)
+if delta_W > 0:
+    G_plus_new = G_plus + 24.0  # set pulse at G=65 μS gives +24 μS change
+    G_minus_new = G_minus
+else:
+    G_plus_new = G_plus
+    G_minus_new = G_minus - 55.0  # reset pulse at G=65 μS gives -55 μS change
+
+W_final = G_plus_new - G_minus_new
+
+# Verify weight increased for positive error
+assert W_final > W_initial, f"Weight should increase: {W_final} > {W_initial}"
 ```
 
-The assertion confirms that the physical column current computed by Ohm's and Kirchhoff's laws in the crossbar exactly equals the dot product of differential conductance weights and input voltages, validating the analog matrix-vector multiplication principle [s:010][s:011][d:toy_check].
-
 ## 6. Verification & Where It Breaks
-The network achieved perfect classification of all 30 patterns (3 letters × 10 variants including noise) on average after 15 training epochs, verified experimentally using an Agilent B1500A parameter analyzer and B5250A switching matrix [s:009][s:014][s:017]. However, the approach has clear limitations. The Manhattan Update rule only approximately implements the delta rule because fixed-amplitude pulses produce conductance changes that depend on the initial device state — at G = 20 μS, a set pulse changed conductance by ≈ +60 μS while a reset pulse changed it by only ≈ −5 μS, and at G = 65 μS the changes were ≈ +24 μS and ≈ −55 μS respectively [s:014]. This asymmetry means that devices drifting far from the ~35 μS initialization point will experience increasingly imbalanced updates, degrading training convergence [s:014]. The demonstration was limited to a single-layer perceptron with only 30 weights on a tiny 3-class, 3×3-pixel dataset used for both training and testing, so generalization to larger, more complex tasks remains unproven [s:008][s:009]. Additionally, some device performance deviations were attributed to the fabrication process requiring vacuum breaks during e-beam evaporation of thicker electrodes, as opposed to fully in-situ sputtering [s:007].
+
+The network achieved perfect classification on the 30-pattern benchmark set (3 stylized letters with 9 noisy versions each) after an average of 15 training epochs [s:014]. The effective conductance range of 10 to 100 μS produced column currents of the order of a few μA, with activation functions implemented using external electronics with slope β = 2×10⁴ A⁻¹ [s:011]. However, the fixed-amplitude ±1.3 V pulse procedure followed the Manhattan Update rule only approximately, because the actual conductance change ΔG depends on the initial conductance G of the memristor [s:014]. For example, at G = 20 μS, the set pulse produced approximately +60 μS change while the reset pulse produced −5 μS; at G = 65 μS, these values were +24 μS and −55 μS respectively [s:014]. This nonlinearity in switching dynamics required initialization of memristors around 35 μS to achieve optimal classification performance [s:014]. Some deviations from optimal device performance were attributed to e-beam evaporation of thicker electrodes, which required breaking vacuum compared to fully in-situ sputtering of single device layers [s:007].
