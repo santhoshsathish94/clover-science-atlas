@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1611.05234",
+  "md_path": "streams/materials/solved/2018-two-dimensional-materials-from-high-throughput-computational-exfolia-arxiv-1611.05234.md",
+  "md_sha256": "00bb242e29eb013db4128970e28b6dba2cb4b12e8565d38c0e6dbd2b92594b45",
+  "source_sha256": "2d3bf86e21fae1863a875ecf762078f60341d2bc69eb2ccc8ee5994fe45ffe22",
+  "canonical_title": "Two-dimensional materials from high-throughput computational exfoliation of experimentally known compounds",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:08:42.459820+00:00"
+}
