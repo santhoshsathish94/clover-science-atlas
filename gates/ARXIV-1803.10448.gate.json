@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1803.10448",
+  "md_path": "streams/engineering/solved/2018-continuous-time-integral-dynamics-for-aggregative-game-equilibrium-s-arxiv-1803.10448.md",
+  "md_sha256": "2bca661297e5d6be0fa071d356f3a70267e9677d685c1a3d0c2e7900c695b1cd",
+  "source_sha256": "769dd5dc98c2c1a54ec4ed3d717281cd8091897cb40abb48cf7ae96b606f0b19",
+  "canonical_title": "Continuous-time integral dynamics for Aggregative Game equilibrium seeking",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:55:44.066927+00:00"
+}
