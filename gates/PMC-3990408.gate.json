@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3990408",
+  "md_path": "streams/neuroscience/solved/2013-hippocampal-place-cell-sequences-depict-future-paths-to-remembered-g-pmc-3990408.md",
+  "md_sha256": "582c9bdbaaa8cb9755a7f307ea28fa64b31eee49f57bd3dc127030736772169d",
+  "source_sha256": "18b94b3999a159ef705f7c177e31e11f1a906b1a8c5f392cf780570307eb97b9",
+  "canonical_title": "Hippocampal place-cell sequences depict future paths to remembered goals",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:27:59.698307+00:00"
+}
