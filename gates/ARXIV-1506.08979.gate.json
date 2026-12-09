@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1506.08979",
+  "md_path": "streams/materials/solved/2014-strong-tough-and-stiff-bioinspired-ceramics-from-brittle-constituent-arxiv-1506.08979.md",
+  "md_sha256": "80ed4545cbcd27071d08718266ca111aa2043d734d0d9826c254c3f44d04d00c",
+  "source_sha256": "c983ca13869a12e78ca5b6393d3142c92369ecadb6e2417e42cd52281e2f1021",
+  "canonical_title": "Strong, tough and stiff bioinspired ceramics from brittle constituents",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:59:20.691258+00:00"
+}
