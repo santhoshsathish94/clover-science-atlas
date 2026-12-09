@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:04 UTC] `PMC-2944770` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports null results from a randomized controlled trial (PLCO) on prostate-cancer screening mortality. It does not introduce a new
 - [2026-12-09 03:04 UTC] `PMC-5687509` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive genomic characterization of 412 muscle-invasive bladder cancers using multiple TCGA platforms. It rep
 - [2026-12-09 03:04 UTC] `PMC-7477893` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a consensus-based clinical practice guideline update (AASLD). It synthesizes existing evidence into risk-factor screening reco
 - [2026-12-09 03:07 UTC] `PMC-9021021` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=empirical_bayes_shrinkage)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:10 UTC] `PMC-4424520` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper applies a simple proportional assumption (50% female-only, 20–30% male-only, 20–30% combined) to estimate regional male-infertilit
 - [2026-12-09 03:10 UTC] `PMC-3182531` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 03:10 UTC] `PMC-3525527` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale systematic analysis / prevalence estimation study. It applies a Bayesian hierarchical model to 277 surveys to pro
+- [2026-12-09 03:12 UTC] `PMC-3322371` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
