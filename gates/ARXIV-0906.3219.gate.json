@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0906.3219",
+  "md_path": "streams/physics/solved/2010-liouville-correlation-functions-from-four-dimensional-gauge-theories-arxiv-0906.3219.md",
+  "md_sha256": "b435684a6dc3fecf2f8af632709ec6cc53e7581b827edf91bdc1ffd12fd051bb",
+  "source_sha256": "bec59aae89a6e7a44d069775fd802d84740c7eeb6bf1da08f82291b790945122",
+  "canonical_title": "Liouville Correlation Functions from Four-Dimensional Gauge Theories",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:35:28.684097+00:00"
+}
