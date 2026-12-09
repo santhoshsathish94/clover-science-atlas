@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1205.7073",
+  "md_path": "streams/physics/solved/2012-zero-bias-peaks-and-splitting-in-an-al-inas-nanowire-topological-sup-arxiv-1205.7073.md",
+  "md_sha256": "262f1938936638c8bc259537edfbf82c65488f8e41ce96dd8cf27b4e6b3d0a40",
+  "source_sha256": "ee51052734bc7a042f076530fe69f60b29cde14f515cfbfeb0abc6eb51393396",
+  "canonical_title": "Zero-bias peaks and splitting in an Al\u2013InAs nanowire topological superconductor as a signature of Majorana fermions",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:45:33.286519+00:00"
+}
