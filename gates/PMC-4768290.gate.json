@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4768290",
+  "md_path": "streams/chemistry/solved/2016-practical-ni-catalyzed-aryl-alkyl-cross-coupling-of-secondary-redox-pmc-4768290.md",
+  "md_sha256": "c9f34a641b5f82d523162084c00e316aa9eb44d29209d68a79ae430e1ec6c46a",
+  "source_sha256": "dd2efbcf82a298ecfc9daa03c3f451fe0a9f93252c26d79835f0c79f04ba271f",
+  "canonical_title": "Practical Ni-Catalyzed Aryl\u2013Alkyl Cross-Coupling of Secondary Redox-Active Esters",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:16:10.661738+00:00"
+}
