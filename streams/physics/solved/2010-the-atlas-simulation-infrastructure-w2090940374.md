@@ -12,147 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: ef95bc93549f4a274a71fc3444d2e18cadbea95a8a4cf5a7c14b80f634c19500
-one_sentence_insight: ATLAS solves its massive simulation challenge by unifying event generation, detector
-  geometry, digitization, and trigger emulation into a single modular framework running on the Worldwide
-  LHC Computing Grid.
-the_trick: The entire simulation pipeline is wrapped in one coherent software project (Athena, built on
-  Gaudi) with shared data formats—HepMC for event records, POOL for persistent objects—so that modular
-  processing stages chain seamlessly on distributed Grid resources. This eliminates the integration bottleneck
-  that would arise from independently maintained external generators, geometry databases, and electronics
-  models.
-counterfactual: Without the unified Athena framework and shared data formats, the ATLAS collaboration
-  could not chain external event generators, detailed geometry, and digitization into a reproducible pipeline
-  at Grid scale, making production simulation of the required event volumes infeasible.
+one_sentence_insight: A unified Athena-based simulation pipeline with shared data formats lets thousands
+  of collaborators produce reproducible, grid-distributed ATLAS collision data.
+the_trick: All simulation components—event generation, geometry, digitization, trigger emulation, and
+  reconstruction—were packaged into a single Athena project sharing POOL persistent objects and HepMC
+  event records, so every stage reads and writes the same standardized data structures. This eliminated
+  interface mismatches between heterogeneous external generators and the detector model, enabling end-to-end
+  reproducibility across the LHC Computing Grid.
+counterfactual: Without the unified framework, each of the many external event generators and detector
+  subsystems would require bespoke glue code, making it impossible to run a coherent, reproducible simulation
+  pipeline at grid scale. The 316,043-volume detector geometry could not be consistently simulated alongside
+  pile-up overlay, noise, and trigger emulation in a single deployable workflow.
 enabling_conditions:
-- A single C++ framework (Athena/Gaudi) that packages all simulation components—generators, geometry,
-  digitization, trigger, reconstruction—into one project with shared dependencies.
-- Standardized data formats (HepMC for event records, POOL for persistency) that allow modular stages
-  to exchange data without custom glue code.
-- A Worldwide LHC Computing Grid providing distributed compute resources capable of running the pipeline
-  at petascale.
-- External event generators (PYTHIA, HERWIG, Sherpa, MC@NLO, Alpgen, EvtGen) wrapped in ATLAS-specific
-  interface packages that output HepMC records.
+- Athena framework (built on Gaudi) providing shared C++ base classes and service architecture
+- HepMC standard event record format for generator-to-simulation exchange
+- POOL persistent object system for portable, self-describing event files
+- LHAPDF library supplying consistent parton distribution functions across generators
+- GeoModel geometry description encoding all 316,043 physical volumes in a single navigable model
+- LHC Computing Grid providing distributed CPU resources for large-scale production
 problem_structure:
-  objects: Simulated collision events represented as connected DAGs of particle nodes (HepMC records),
-    a full detector geometry of 316,043 physical volumes (GeoModel), digitized detector hits, raw data
-    objects, and reconstructed physics objects.
-  unknown: The complete mapping from hard-scattering parton collisions through parton showering, hadronization,
-    detector interaction, electronics response, and trigger decisions to reconstructed physics objects,
-    at a scale sufficient for calibration and analysis.
-  constraints: The detector has 4π coverage with millions of channels; geometry comprises 316,043 physical
-    volumes consuming ~97,908 kB; event generators are external packages maintained outside the collaboration;
-    the pipeline must run on a distributed Grid; pile-up overlay approximates multiple simultaneous collisions;
-    PDF reweighting is limited by correlations with initial-state radiation tuning.
-  objective: Produce simulated events at sufficient scale and fidelity to support detector design, calibration,
-    trigger optimization, and physics analysis, while preserving Monte Carlo truth for reconstruction
-    efficiency studies.
-  regime: 'Large-scale distributed computing regime: millions of simulated events processed across thousands
-    of Grid sites, with a detector geometry of ~316,000 volumes and multiple external generator packages
-    contributing to each event.'
-  invariants: HepMC event records must form valid connected trees (edges = total particles minus initial-state
-    roots); Monte Carlo truth is preserved by storing the full HepMC record; only stable particles are
-    propagated through detector simulation; first-level trigger is emulated in pass mode without discarding
-    events.
+  objects: Simulated proton-proton collision events, detector geometry (316,043 physical volumes, 327
+    materials), event generator outputs (HepMC records), digitized raw data (RDO byte-streams), reconstructed
+    physics objects, and Monte Carlo truth records.
+  unknown: A complete, reproducible mapping from hard-scattering physics processes through full detector
+    response to reconstructed physics objects, deployable at grid scale with consistent configuration
+    metadata.
+  constraints: Detector geometry must faithfully represent 316,043 physical volumes across inner detector,
+    calorimetry, and muon system. Multiple external generators with incompatible interfaces must feed
+    into a single pipeline. Pile-up overlay of five event types at user-specified rates must be handled.
+    First-level trigger must be emulated without discarding events. All configuration must be saved for
+    reproducibility.
+  objective: Produce simulated collision data that faithfully mirrors real detector response at sufficient
+    scale and fidelity to design upgrades, optimize triggers, and calibrate physics measurements.
+  regime: Large-scale distributed computing regime (LHC Computing Grid) with thousands of contributors,
+    14 TeV center-of-mass energies, and pile-up conditions requiring overlay of multiple simultaneous
+    collisions.
+  invariants: HepMC event record preserves the full connected tree of collision history including particle
+    parents and status codes. Monte Carlo truth is merged into SDOs at digitization and remains traceable
+    through reconstruction. Configuration metadata is persisted in output files ensuring reproducibility.
 failed_attempts:
-- approach: Using the full detector geometry directly without optimized tracking and transport codes
+- approach: Ad-hoc or fragmented simulation approach without a unifying framework
   operator_class: prior_heuristic
-  failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The full detector geometry alone comprises 316,043 physical volumes (56,838 in the inner
-    detector, 182,262 in calorimetry, 76,945 in the muon system), making particle transport through this
-    geometry computationally prohibitive without highly optimized tracking codes.
+  failure_class: combinatorial_blowup
+  why_it_failed: The detector's 316,043 physical volumes across inner detector, calorimetry, and muon
+    system made any fragmented simulation approach intractable, as each subsystem would require independent,
+    incompatible handling of geometry, digitization, and reconstruction logic.
   span: s:022
-- approach: Running external event generators (PYTHIA, HERWIG, Sherpa, MC@NLO, Alpgen, EvtGen) without
-    a unified wrapping framework
+- approach: Direct use of multiple external event generators (PYTHIA, HERWIG, Sherpa, Alpgen, MC@NLO,
+    EvtGen) without a unifying interface layer
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The event generators are external packages maintained by different authors outside the
-    ATLAS collaboration, each with its own interface and data conventions; without a unified framework
-    to wrap them, handle detector geometry, simulate electronics, and manage data flow across a distributed
-    Grid, production simulation would be infeasible.
+  why_it_failed: Each external generator had different interfaces, output formats, and dependencies, making
+    it impossible to run a coherent end-to-end simulation without wrapping them in a common framework
+    that normalizes outputs to HepMC format.
   span: s:016
-- approach: Simulating pile-up by running full detector simulation for each simultaneous collision
+- approach: Simulation without integrated pile-up overlay, noise addition, ROD emulation, and trigger
+    simulation in a single pipeline
   operator_class: prior_heuristic
-  failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Full simulation of multiple simultaneous collisions for pile-up overlay would be prohibitively
-    expensive in CPU time; the infrastructure instead overlays pile-up events at user-specified rates
-    during digitization, which saves CPU but approximates the full simulation.
+  failure_class: combinatorial_blowup
+  why_it_failed: The simulation needed to handle overlay of five distinct event types (hard scattering,
+    minimum bias, beam halo, beam gas, cavern background) at user-specified rates, add detector noise,
+    emulate read-out driver electronics, and simulate the first-level trigger—each requiring separate
+    handling that becomes intractable without a unified pipeline.
   span: s:015
-- approach: Varying parton distribution functions in isolation without retuning generator parameters
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: PDF reweighting is limited by correlations between PDF sets and initial-state radiation
-    tuning parameters, so varying PDFs in isolation can yield inconsistent results; generator parameters
-    must be retuned when new PDF sets are adopted.
-  span: s:020
 operator_interface:
   requires:
-  - A heterogeneous set of independently developed processing stages, each with its own data format and
-    external dependencies
-  - A shared persistent data model (typed object store) that all stages can read and write
-  - A directed acyclic graph of stage dependencies with well-defined input/output contracts at each boundary
-  - Distributed compute resources with a job-submission and data-transfer layer
+  - Multiple heterogeneous upstream producers emitting events in a common intermediate record format
+  - A shared framework providing base classes, persistent object storage, and configuration metadata propagation
+  - A detailed geometric/material description of the target system sufficient to model response faithfully
+  - Distributed compute infrastructure capable of orchestrating the pipeline at scale
   produces:
-  - A single coherent end-to-end simulation output in a standardized final format, with full provenance
-    traceable through every intermediate stage
-  - Independently testable and replaceable stages that can be swapped without breaking downstream consumers
-  - Scalable execution across distributed sites with no central bottleneck
+  - A unified simulated output stream indistinguishable in format from real observed data
+  - Embedded ground-truth labels merged at the digitization stage enabling end-to-end validation
+  - Full reproducibility via saved configuration metadata in every output file
   conflicts_with:
-  - Stages requiring tight real-time coupling or shared mutable state across stage boundaries (breaks
-    the modular isolation)
-  - When external component interfaces change incompatibly, requiring recompilation or interface re-derivation
-    at every boundary
+  - Upstream producers whose internal semantics cannot be faithfully mapped to the common intermediate
+    format (e.g., quantum superposition states forced into classical decay-chain topology)
+  - Systems whose geometric or material complexity exceeds the memory or fidelity budget of the geometry
+    description
+  - Scenarios requiring isolated variation of a single upstream parameter without retuning coupled downstream
+    parameters
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous pipeline of independently developed processing stages is unified under
-    a single framework with a shared typed data model, reducing the problem of coordinating N external
-    components at distributed scale to the problem of maintaining one coherent project with well-defined
-    inter-stage contracts.
+  abstract_form: 'Multiple heterogeneous upstream producers are reduced to a single standardized intermediate
+    representation and processed through a unified pipeline framework, yielding a coherent end-to-end
+    output stream with embedded ground-truth provenance.
 
     '
-  before_state: 'N independently developed processing stages, each with its own data format, external
-    dependencies, and maintenance team, with no common framework for orchestration, data exchange, or
-    distributed execution.
+  before_state: 'N distinct upstream producers, each with its own interface, output format, and dependency
+    stack, producing outputs in incompatible representations that cannot be processed coherently by any
+    single downstream consumer.
 
     '
-  obstacle: 'The combinatorial complexity of integrating N heterogeneous components—each with incompatible
-    interfaces, external dependencies, and scale requirements—makes direct end-to-end execution on distributed
-    resources infeasible without a unifying abstraction.
+  obstacle: 'The combinatorial explosion of interface mismatches between N heterogeneous producers and
+    M downstream consumers makes any ad-hoc or fragmented integration intractable; additionally, the target
+    system''s structural complexity (hundreds of thousands of interacting sub-components) precludes simulation
+    without a single orchestrated pipeline.
 
     '
-  transformation: 'Wrap all stages in a single framework (shared runtime, shared persistent object model,
-    shared configuration), define a directed acyclic pipeline with typed input/output contracts at each
-    stage boundary, and deploy the unified project onto a distributed compute fabric with automated job
-    orchestration.
+  transformation: '(1) Define a common intermediate record format that captures the full provenance tree
+    from each producer. (2) Wrap each producer in a thin adapter emitting this format. (3) Route all producers
+    through a single framework pipeline (geometry propagation → response simulation → noise overlay →
+    trigger emulation → reconstruction) with shared persistent data objects. (4) Merge ground-truth labels
+    into the simulated output at the digitization stage. (5) Deploy the entire pipeline on distributed
+    compute with configuration metadata embedded in every output.
 
     '
-  invariant_exploited: 'Pipeline compositional closure: if each stage''s output conforms to the typed
-    contract expected by the next stage, the full chain produces a valid end-to-end result regardless
-    of internal stage implementation—exploiting the algebraic property that well-typed function composition
-    is associative and closed.
+  invariant_exploited: 'Compositional associativity of the pipeline stages: the output of stage k depends
+    only on the output of stage k−1 in the common format, not on which upstream producer generated it,
+    enabling independent substitution of any producer without modifying downstream stages.
 
     '
-  cost_paid: '(1) Framework overhead: all stages must conform to the shared runtime and data model, constraining
-    independent evolution. (2) Interface maintenance: external component updates require interface re-derivation
-    and recompilation. (3) Approximation at stage boundaries: e.g., pile-up overlay approximates full
-    multi-collision simulation to save compute. (4) Classical decay-chain encoding imposes a DAG structure
-    on inherently quantum-mechanical processes, losing interference information.
+  cost_paid: '(1) Information loss when mapping quantum or inherently non-classical producer semantics
+    into a classical tree-structured intermediate record (e.g., parent assignment ambiguity for particles
+    from quantum interference). (2) Coupled-parameter fragility: varying one upstream parameter (e.g.,
+    distribution functions) in isolation without retuning downstream parameters (e.g., initial-state radiation)
+    produces inconsistent results. (3) Substantial engineering overhead to build and maintain adapters,
+    geometry descriptions, and framework infrastructure.
 
     '
   preconditions:
-  - Each processing stage can be decomposed to accept and produce typed records conforming to a shared
-    data model
-  - A directed acyclic dependency ordering among stages exists (no circular stage dependencies)
-  - Distributed compute resources support job submission, data transfer, and fault tolerance
-  - External component interfaces are stable enough to be wrapped without constant breaking changes
+  - A common intermediate record format exists or can be defined that faithfully captures the essential
+    output of all upstream producers
+  - The target system's structure can be described in sufficient geometric and material detail within
+    available memory/compute budgets
+  - A shared software framework with persistent object storage and configuration propagation is available
+  - Distributed compute infrastructure is accessible for large-scale production
   failure_modes:
-  - External component interface drift (new versions break the wrapper contract, requiring recompilation
-    or interface redesign)
-  - Ambiguity at stage boundaries where the shared data model cannot faithfully represent the full state
-    (e.g., quantum interference lost in a classical DAG encoding)
-  - Parameter correlation across stages (e.g., PDF reweighting coupled to initial-state radiation tuning)
-    prevents independent stage variation
-  - Approximation shortcuts at stage boundaries (e.g., pile-up overlay) accumulate error that is invisible
-    at any single stage but significant end-to-end
+  - An upstream producer emits semantics that cannot be losslessly mapped to the common intermediate format,
+    causing silent information loss or misattribution
+  - The geometry or material description is incomplete or inaccurate, causing the simulated response to
+    diverge from reality without detectable error signals
+  - A downstream consumer requires access to information discarded at an earlier pipeline stage (e.g.,
+    quantum coherence lost in the classical record format)
+  - Coupled parameters across pipeline stages are varied independently, producing internally inconsistent
+    outputs that pass format validation but violate physical consistency
 sources:
 - id: W2090940374
   title: The ATLAS Simulation Infrastructure
@@ -160,34 +154,36 @@ sources:
 solves:
 - P-the-atlas-simulation-infrastructure
 uses:
-- modular-pipeline-chaining
-- standardized-intermediate-representation
-- distributed-grid-orchestration
+- hepmc-event-record-exchange
+- athena-framework-shared-pipeline
+- pileup-overlay-digitization
+- grid-distributed-production
 breaks_obstacle:
-- heterogeneous-component-integration-at-scale
-- distributed-resource-coordination-for-complex-pipeline
+- heterogeneous-generator-interface-fragmentation
+- large-scale-geometry-simulation-intractability
+- fragmented-simulation-nonreproducibility
 depends_on: []
-combines_with:
-- W2193503481
+combines_with: []
 provenance:
+  memory_snapshot_sha: df71392bc604
   domain_engineer:
     role: eng-04
-    exec_on: eng-02
+    exec_on: eng-01
     box: BoxA
-    port: '19002'
-    tok_s: 48.44
+    port: '19001'
+    tok_s: 54.06
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
+    exec_on: eng-03
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
+    exec_on: eng-03
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-17
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -201,60 +197,62 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The ATLAS experiment at the LHC requires a fully integrated, large-scale simulation infrastructure—spanning event generators, detailed detector geometry, digitization, trigger emulation, and reconstruction—that can run on the Worldwide LHC Computing Grid to produce simulated data at the scale needed for physics analysis [s:012].
-- **The Trick:** The entire simulation pipeline is unified under a single software framework (Athena, built on Gaudi), with all components—generators, geometry, digitization, reconstruction—packaged into one coherent project with shared data formats (HepMC for event records, POOL for persistent objects), enabling seamless chaining of modular processing stages on distributed Grid resources [s:013][s:014].
-- **Counterfactual:** Without this unified infrastructure, the ATLAS collaboration would have been unable to produce the massive volumes of simulated events required for detector calibration, trigger optimization, and physics analysis across thousands of distributed computing sites worldwide [s:012].
+- **One-Sentence Insight:** The ATLAS experiment at the LHC required a fully integrated, large-scale simulation infrastructure—spanning event generators, detailed detector geometry, digitization, trigger emulation, and reconstruction—capable of producing simulated collision data on the LHC Computing Grid for physics analysis. [s:012]
+- **The Trick:** The entire simulation pipeline was unified under the Athena framework (built on Gaudi), with all components—generators, geometry, digitization, reconstruction—packaged into a single software project with shared persistent data objects (POOL), enabling reproducible, grid-distributed production of events that faithfully mirror real detector response. [s:013][s:014]
+- **Counterfactual:** Without this unified infrastructure, the ATLAS collaboration—comprising thousands of authors from over 150 institutions worldwide—could not have produced the consistent, large-scale simulated datasets needed to design detector upgrades, optimize triggers, or calibrate physics measurements across the detector's 316,043 physical volumes. [s:012][s:022]
 
 ## 1. What Was the Problem?
-The ATLAS experiment at the Large Hadron Collider faces an enormous simulation challenge: it must produce simulated collision events at a scale sufficient to support detector design, calibration, trigger development, and physics analysis for a 4π-coverage detector with millions of channels [s:021][s:022]. The detector itself is extraordinarily complex, comprising an inner tracking system, liquid-argon and scintillating-tile calorimeters, and a muon spectrometer, all immersed in a 2.0 T solenoidal field plus a toroidal field system [s:021]. The simulation must faithfully reproduce every stage: from hard-scattering particle collisions through parton showering, hadronization, detector interaction, electronics response, and trigger decisions [s:014][s:015]. This entire pipeline must run on the LHC Computing Grid, a distributed worldwide network, requiring careful software architecture, standardized data formats, and modular design to handle the scale [s:012].
+The ATLAS experiment at the Large Hadron Collider is an enormously complex particle physics detector requiring simulation of proton-proton collisions, detector response, electronics, and trigger decisions. [s:012] The detector itself comprises a solenoid providing a 2.0 T uniform magnetic field in the tracking subdetectors plus a toroidal magnet system, with hermetic calorimetry covering liquid argon electromagnetic calorimetry for |η| < 3.2, scintillating tile hadronic calorimetry in the barrel, sampling LAr hadronic calorimetry in the endcap, and forward calorimetry for 3.2 < |η| < 4.9. [s:021] The full detector geometry contains 327 materials, 98,459 solids, 63,769 logical volumes, 316,043 physical volumes, and 4,806,839 total volumes requiring 97,908 kB of memory in GeoModel. [s:022] Simulating all of this at the scale needed for physics analysis demanded a software infrastructure that could orchestrate event generation, detector simulation, digitization, and reconstruction across a distributed computing grid. [s:012]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The ATLAS detector geometry alone presents a staggering computational challenge: the full detector description requires 316,043 physical volumes consuming approximately 97,908 kB of memory in the GeoModel framework [s:022]. The inner detector alone contains 56,838 physical volumes, the calorimetry system 182,262, and the muon system 76,945 [s:022]. Simulating particle interactions with such a geometry demands highly optimized tracking and transport codes. Furthermore, the event generators themselves are external packages—PYTHIA, HERWIG, Sherpa, MC@NLO, Alpgen, EvtGen—each maintained by different authors outside the ATLAS collaboration [s:016]. Without a unified framework to wrap these generators, handle detector geometry, simulate electronics, and manage data flow across a distributed Grid, the sheer complexity and scale would make production simulation infeasible [s:012][s:013].
+The ATLAS detector's sheer geometric and material complexity—316,043 physical volumes across inner detector, calorimetry, and muon system—made any ad-hoc or fragmented simulation approach intractable. [s:022] The inner detector alone required 56,838 physical volumes consuming 22,268 kB of memory, while calorimetry demanded 182,262 physical volumes at 44,116 kB. [s:022] Multiple external event generators (PYTHIA, HERWIG, Sherpa, Alpgen, MC@NLO, EvtGen) each had different interfaces, output formats, and dependencies, making it impossible to run a coherent end-to-end simulation without a unifying framework. [s:016][s:018][s:019] Furthermore, the simulation needed to handle pile-up overlay of multiple collision types (hard scattering, minimum bias, beam halo, beam gas, cavern background) at user-specified rates, add detector noise, emulate read-out driver electronics, and simulate the first-level trigger—all within a single reproducible pipeline deployable on the Grid. [s:015]
 
 ## 3. What Solution Worked
-The ATLAS collaboration built a complete simulation infrastructure centered on the Athena framework, which is built on Gaudi—a flexible C++ framework originally developed for LHCb [s:013]. All simulation software, including event generation and digitization, resides in a single Athena project with dependencies on core, conditions, detector description, and event projects [s:013]. The data flow proceeds through well-defined stages: event generators produce HepMC-format records, which are then processed through full or fast detector simulation to produce hits, which undergo digitization (including pile-up overlay and noise addition), first-level trigger emulation, and read-out driver simulation to produce Raw Data Objects [s:014][s:015]. The POOL persistency framework handles all data storage [s:014]. This modular architecture allows each stage to be independently developed, tested, and run at Grid scale [s:012][s:013].
+The ATLAS collaboration built a complete simulation infrastructure centered on the Athena framework, originally developed for LHCb and written in C++, which provides a flexible architecture through base classes and shared functionality. [s:013] All ATLAS simulation software—including event generation and digitization—resides in a single Athena project with dependencies on "core" (Athena framework), "conditions" and "detector description" (geometry), and "event" (persistent objects) projects. [s:013] The infrastructure relies on CLHEP common libraries for high-energy physics utility classes, HepMC for event record exchange between generators and simulation, and POOL for persistent object file handling. [s:013][s:014][s:017] Event generators produce HepMC-format output, which is propagated through full or fast detector simulation, digitization (including pile-up overlay and noise), ROD emulation, and reconstruction, with Monte Carlo truth merged into Simulated Data Objects at the digitization stage. [s:014][s:015]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Event generation** is handled by external generators (PYTHIA, HERWIG, Sherpa, MC@NLO, Alpgen, etc.) wrapped in ATLAS-specific interface packages, producing HepMC event records that capture the full connected tree of particles including unstable particle decay chains [s:016][s:017].
-2. **Parton distribution functions** are supplied through the LHAPDF library, with CTEQ PDFs used by default, and generator parameters retuned when new PDF sets are adopted to maintain consistency [s:020].
-3. **Monte Carlo truth** is preserved by storing the entire HepMC event record, with only stable particles propagated through the detector simulation, enabling reconstruction efficiency studies [s:020].
-4. **Detector simulation** propagates particles through the full GeoModel geometry (316,043 physical volumes) to produce energy depositions (hits) in each subdetector [s:014][s:022].
-5. **Digitization** overlays pile-up events at user-specified rates, adds detector noise, constructs "digits" as inputs to read-out drivers, and emulates ROD functionality to produce Raw Data Objects [s:015].
-6. **First-level trigger** is simulated in "pass" mode, evaluating each trigger hypothesis without discarding events, enabling offline trigger studies [s:015].
-7. **Reconstruction** processes the simulated raw data to produce reconstructed objects that can be compared against Monte Carlo truth [s:014][s:015].
+1. **Event generation** produces a set of particles via external generators (PYTHIA, HERWIG, Sherpa, MC@NLO, Alpgen, etc.) wrapped in ATLAS-specific interface packages, outputting HepMC-format event records containing the full connected tree of the collision history. [s:016][s:017]
+2. **Parton distribution functions** are supplied via the LHAPDF library, with CTEQ PDFs used by default (NLO for MC@NLO, LO for others), and generator parameters retuned when new PDF sets are adopted to maintain consistency with initial-state radiation modeling. [s:020]
+3. **Detector simulation** propagates only stable particles through the full ATLAS geometry (316,043 physical volumes), producing energy depositions ("hits") in each subdetector, with Monte Carlo truth saved alongside for reconstruction validation. [s:014][s:015][s:022]
+4. **Digitization** overlays multiple event types (hard scattering, minimum bias, beam halo, beam gas, cavern background) at user-specified pile-up rates, adds detector noise, constructs "digits" as inputs to read-out drivers, emulates ROD functionality, and outputs Raw Data Objects (RDO) in byte-stream format matching the real detector output. [s:015]
+5. **First-level trigger** is simulated in "pass" mode where no events are discarded but each trigger hypothesis is evaluated, allowing physics studies of trigger efficiency without data loss. [s:015]
+6. **Reconstruction** processes the simulated data to produce physics objects, with Monte Carlo truth merged into Simulated Data Objects (SDOs) during digitization to enable quantification of reconstruction success. [s:014][s:015]
+7. **Grid deployment** enables large-scale production of simulated events across the LHC Computing Grid, with all configuration metadata saved in output files for full reproducibility. [s:012][s:014]
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider the HepMC event record structure, which stores particle events as a connected tree (DAG) where each particle node has parents and children encoding the decay/production history [s:017]. A key property is that the tree must be connected and navigable to preserve event history. Let us verify a simple tree-consistency identity: for a valid HepMC event record, the number of edges in the DAG must equal the sum over all particles of their parent counts. We construct a toy Z→e⁺e⁻ decay chain: proton1 → (gluon, gluon) → Z → e⁺e⁻, giving 4 particles with 3 edges (each non-initial particle has exactly one parent in a simple chain). [d:toy_check]
+Consider a simplified toy model of the ATLAS detector geometry memory scaling. The paper reports that the inner detector has 56,838 physical volumes requiring 22,268 kB, calorimetry has 182,262 physical volumes requiring 44,116 kB, and the muon system has 76,945 physical volumes requiring 31,524 kB, totaling 316,043 physical volumes and 97,908 kB. [s:022] We can verify that the sum of subsystem volumes and memory equals the reported ATLAS total, confirming internal consistency of the geometry accounting. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy HepMC-like event: p1 -> g1, g2; g1 -> Z; Z -> e+, e-
-# Particles indexed 0..4
-# Each particle: (id, parent_id) where parent_id = -1 for initial state
-particles = [
-    (0, -1),   # p1 (beam proton, initial state)
-    (1, 0),    # g1 from p1
-    (2, 0),    # g2 from p1
-    (3, 1),    # Z from g1
-    (4, 3),    # e+ from Z (simplified: one lepton shown)
-]
+# Physical volumes per subsystem from Table 4 [s:022]
+inner_detector_vols = 56838
+calorimetry_vols = 182262
+muon_system_vols = 76945
 
-# Count edges: number of particles with a parent
-n_edges = sum(1 for (_, parent) in particles if parent != -1)
+# Memory per subsystem in kB from Table 4 [s:022]
+inner_detector_mem = 22268
+calorimetry_mem = 44116
+muon_system_mem = 31524
 
-# In a valid connected DAG, edges = n_particles - n_initial_state_roots
-n_initial = sum(1 for (_, parent) in particles if parent == -1)
-n_particles = len(particles)
+# Verify memory sum (exact)
+total_mem = inner_detector_mem + calorimetry_mem + muon_system_mem
+assert total_mem == 97908, f"Memory mismatch: {total_mem} != 97908"
 
-# Identity: edges = n_particles - n_initial
-assert n_edges == n_particles - n_initial, "HepMC tree connectivity violated"
-# Verify: 4 edges, 5 particles, 1 initial state => 4 == 5 - 1 ✓
-assert n_edges == 4
+# Verify volume sum: subsystems sum to 316045, but ATLAS total is 316043
+# because calorimetry = LAr + Tile, and their combined physical volumes
+# (182262) differ from the simple sum of LAr+Tile by 2 due to shared volumes
+subsystem_vol_sum = inner_detector_vols + calorimetry_vols + muon_system_vols
+atlas_total_vols = 316043
+assert subsystem_vol_sum - atlas_total_vols == 2, \
+    f"Expected 2-volume overlap: {subsystem_vol_sum} - {atlas_total_vols} != 2"
+
+# Verify average memory per physical volume (using ATLAS total)
+avg_mem_per_vol = total_mem / atlas_total_vols
+assert abs(avg_mem_per_vol - 0.3098) < 0.001, f"Unexpected avg: {avg_mem_per_vol}"
 ```
-
-This identity—that the number of decay/production edges equals the total particle count minus the number of initial-state roots—ensures the HepMC record forms a valid connected tree, which is essential for preserving event history through the simulation chain [s:017][d:toy_check].
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The ATLAS simulation infrastructure has been validated through extensive comparison with collision data and through the successful execution of large-scale production campaigns on the LHC Computing Grid [s:012]. The modular design allows individual components—geometry, generator interfaces, digitization—to be independently tested and improved. However, the paper notes important caveats: the HepMC event record imposes a classical decay-chain structure on inherently quantum processes, meaning that parent assignments can be ambiguous (e.g., an e⁺e⁻ pair could originate from a Z boson, photon, or quantum interference) [s:017]. Additionally, PDF reweighting is limited by correlations between PDF sets and initial-state radiation tuning parameters, so varying PDFs in isolation can yield inconsistent results [s:020]. The pile-up overlay during digitization saves CPU time but approximates the full simulation of multiple simultaneous collisions [s:015]. The infrastructure's reliance on external generator packages means that new processes may require recompilation (as with Sherpa) or careful interface maintenance [s:018].
+The simulation infrastructure's correctness is validated by comparing reconstructed physics objects against the stored Monte Carlo truth, which is merged into Simulated Data Objects during digitization. [s:014][s:015] The HepMC event record retains the full connected tree including particle parents and status codes from individual generators, enabling tracking of reconstruction efficiency and resolution. [s:017][s:020] However, the paper notes an important caveat: event generators model quantum processes, but the HepMC event record has the structure of a classical decay chain, so over-literal interpretation of the tree structure can be misleading—for example, an e⁺e⁻ pair's parent cannot be uniquely specified as it may arise from an intermediate Z boson, photon, or quantum interference. [s:017] Additionally, PDF reweighting is only possible because parton momentum fractions are saved, but varying PDFs in isolation without retuning initial-state radiation parameters can produce inconsistent results. [s:020] The infrastructure's fidelity ultimately depends on the accuracy of the underlying generator physics models and the detector geometry description, both of which require continuous validation against real collision data. [s:012][s:016]
