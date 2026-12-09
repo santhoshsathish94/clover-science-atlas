@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.10362",
+  "md_path": "streams/engineering/solved/2019-high-performance-hybrid-silicon-and-lithium-niobate-mach-zehnder-mod-arxiv-1807.10362.md",
+  "md_sha256": "ba4d08578d822f47109adf26b7d16580c457cb61bf0cc348d96d655877747c24",
+  "source_sha256": "0e6e1eab72ec7663e7c06bab2ffda249c2f1d140510c66a885d48b758f12e35a",
+  "canonical_title": "High-performance hybrid silicon and lithium niobate Mach\u2013Zehnder modulators for 100 Gbit s\u22121 and beyond",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:57:55.068482+00:00"
+}
