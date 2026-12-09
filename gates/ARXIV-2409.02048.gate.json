@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2409.02048",
+  "md_path": "streams/computer-science/solved/2025-viewcrafter-taming-video-diffusion-models-for-high-fidelity-novel-vi-arxiv-2409.02048.md",
+  "md_sha256": "f28c7713b0af7722750326477c59740718ce8872281e9c22e44fba53715be5af",
+  "source_sha256": "b89eadeabda075e40a31613fde373b7342e23c4f39315f5163e0d8f418d3f433",
+  "canonical_title": "ViewCrafter: Taming Video Diffusion Models for High-Fidelity Novel View Synthesis",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:37:29.628989+00:00"
+}
