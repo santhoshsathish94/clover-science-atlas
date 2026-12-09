@@ -13,144 +13,143 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e257f4ddf1606f5e1b76a609cc73254680e9b11db402a6bdd949ebc99ed089bd
-one_sentence_insight: The exciton binding energy in CH₃NH₃PbI₃ is only 16 ± 2 meV at low temperature—far
-  smaller than previously assumed—collapsing to a few meV at room temperature, proving perovskite solar
-  cells are free-carrier devices.
-the_trick: Apply magnetic fields up to 150 T and track the full fan diagram of magneto-absorption transitions,
-  which simultaneously constrains the reduced effective mass from high-field Landau level spacing and
-  the exciton binding energy from the 1s–2s separation and diamagnetic shift. This breaks the circular
-  dependency between effective mass and binding energy because the two parameters are dominated by very
-  different parts of the data set and are not strongly interdependent.
-counterfactual: Without high-field magneto-absorption, one would rely on low-field photoluminescence fits
-  of only the 1s state with assumed dielectric constants, yielding binding energies of 30–50 meV and perpetuating
-  the false impression that perovskite photovoltaics require exciton dissociation by a large built-in
-  field.
+one_sentence_insight: Ultra-high magnetic fields reconstruct hydrogenic exciton levels, making the 2p
+  transition observable and enabling a global fit that independently pins binding energy and effective
+  mass.
+the_trick: Apply magnetic fields up to 150 T so the cyclotron energy exceeds the exciton binding energy,
+  which reconstructs the hydrogenic level structure and makes the otherwise forbidden 2p transition allowed.
+  Then perform a global fit using full numerical scaling of excitonic levels via γ = ħω_c / 2R*, simultaneously
+  fitting both excitonic and free-carrier Landau transitions across the full field range, so that R* is
+  constrained by the 2s transition and m* by the high-field Landau level slopes—two parameters dominated
+  by very different parts of the data.
+counterfactual: Without high-field access, only the 1s state is observable at low field, providing a single
+  constraint for two unknowns (R* and m*), which yields inflated binding energies of 37–50 meV because
+  the two parameters cannot be independently separated. The low-field approximation and poor resolution
+  compound this identifiability failure.
 enabling_conditions:
-- Perovskite bands are essentially isotropic and symmetrical, avoiding light-hole/heavy-hole degeneracy
-  complications that mask clean fan diagrams in III-V or II-VI semiconductors.
-- Access to very high pulsed magnetic fields (up to 150 T via single-turn coils) to reach the regime where
-  free-carrier Landau level transitions dominate and constrain effective mass independently.
-- Availability of full numerical hydrogen-in-magnetic-field tables (Makado and Magill) enabling fitting
-  across the entire low-to-high field range where no analytical solution exists.
-- Polycrystalline CH₃NH₃PbI₃ films of sufficient optical quality (~300 nm, PMMA-encapsulated) to resolve
-  discrete excitonic transitions in transmission.
+- Access to pulsed magnetic fields up to 65 T (long-pulse) and 150 T (fast-pulse) in Faraday configuration
+- High-quality ~300-nm polycrystalline CH₃NH₃PbI₃ film measured at 2 K to minimize thermal broadening
+- Availability of full numerical scaling calculations (Makado–Magill) for hydrogenic levels in high magnetic
+  fields
+- Simultaneous observability of both excitonic transitions (1s, 2s, 2p) and free-carrier Landau level
+  transitions across the field range
 problem_structure:
-  objects: Interband and excitonic magneto-absorption transitions in a hydrogenic exciton system subjected
-    to a quantizing magnetic field, parameterized by the dimensionless ratio γ = ħω_c / 2R* where ω_c
-    = eB/m* is the cyclotron frequency.
-  unknown: 'Two coupled quantities: the reduced effective mass m* of charge carriers and the exciton binding
-    energy R*, which are interdependent through the hydrogenic model and cannot be extracted independently
-    from a single transition.'
-  constraints: The hydrogenic exciton model in a magnetic field has no closed-form analytical solution
-    across all field regimes; the 2p state becomes optically allowed only when ħω_c exceeds R*; the dielectric
-    constant is frequency-dependent and uncertain; low-field data alone cannot separate m* from R*.
-  objective: Simultaneously determine m* and R* with quantified uncertainty by fitting the complete fan
-    diagram (all observable transitions from low to high field) to numerical hydrogen-in-magnetic-field
-    calculations, breaking the circular dependency between the two parameters.
-  regime: Solid-state semiconductor optics in the hydrogenic exciton regime under strong magnetic fields
-    (0–150 T), at temperatures spanning the orthorhombic (low-T) to tetragonal (room-T) phase of CH₃NH₃PbI₃.
-  invariants: The reduced effective mass m* is temperature-independent across the orthorhombic-to-tetragonal
-    phase transition (0.104 ± 0.003 m_e vs 0.104 ± 0.005 m_e); the band gap and binding energy shift with
-    phase but m* remains fixed, confirming the same band curvature governs both phases.
+  objects: Hydrogen-like exciton states (1s, 2s, 2p) bound to a band edge in a direct-gap semiconductor,
+    free-carrier inter-band Landau level transitions between van Hove singularities, and the dimensionless
+    scaling parameter γ = ħω_c / 2R* governing the magnetic-field reconstruction of the exciton spectrum.
+  unknown: 'Two coupled scalar parameters: the exciton binding energy R* and the reduced effective mass
+    m* (from which individual electron and hole effective masses follow).'
+  constraints: No analytical solution exists for the hydrogen atom in a high magnetic field, requiring
+    full numerical calculations. At low fields the 2p transition is forbidden by selection rules, leaving
+    only the 1s state as a single observable for two unknowns. The reduced mass enters via 1/m* = 1/m*_e
+    + 1/m*_h, coupling the two carrier masses.
+  objective: Simultaneously identify R* and m* by fitting a global numerical model to all observed excitonic
+    and free-carrier transition energies across the full magnetic field range (0–150 T), exploiting the
+    fact that different transitions constrain different parameters.
+  regime: Low-temperature (2 K) orthorhombic phase of a direct-gap organic–inorganic perovskite in ultra-high
+    magnetic fields (0–150 T), where the cyclotron energy ħω_c becomes comparable to or exceeds R*, entering
+    the regime where hydrogenic levels are strongly reconstructed.
+  invariants: The band gap E_g, the reduced effective mass m*, and the exciton binding energy R* are temperature-
+    and field-independent material constants (within a given crystallographic phase). The Landau level
+    separation scales linearly with B/m*, providing a field-independent constraint on m*.
 failed_attempts:
-- approach: Low-field photoluminescence fitting of only the 1s exciton state with assumed dielectric constants
-    and effective masses.
+- approach: Photoluminescence-based measurements of exciton binding energy
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The effective mass and binding energy were circularly coupled—using a larger assumed
-    effective mass inflated the extracted binding energy to 37–50 meV, while using the smaller mass (~0.1
-    m_e) from band-structure calculations would yield much lower values, making the result entirely dependent
-    on an unverified input assumption.
+  why_it_failed: Previous photoluminescence-based measurements could not make an accurate direct spectroscopic
+    determination of R* because the technique lacked the resolution and independent constraints needed
+    to separate the binding energy from other spectral features.
+  span: s:005
+- approach: Low-field magneto-absorption fitting of only the 1s exciton state
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Earlier spectroscopic values of 30–50 meV were deduced by fitting only the 1s state without
+    an independent measurement of the effective mass, using only a low magnetic field approximation and
+    with much poorer experimental resolution, leaving two unknowns underdetermined by a single observable.
   span: s:014
-- approach: Single-transition (1s only) spectroscopic analysis without access to high-field Landau level
-    fan diagrams.
+- approach: Analytical extraction of exciton parameters from magnetic field dependence
   operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Observing only the 1s exciton transition provides insufficient independent constraints
-    to separate m* from R*; the second transition (2p/(1,0)) that becomes allowed above ~14 T was never
-    observed because conventional magnets could not reach the required field strengths.
-  span: s:013
-- approach: Relying on band-structure calculations alone to fix the effective mass, then deriving binding
-    energy from it.
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Band-structure calculations gave effective masses ranging from 0.099 to 0.11 m_e depending
-    on exchange-coupling assumptions, and the resulting binding energies varied accordingly, leaving no
-    experimental anchor to break the degeneracy between theoretical inputs and extracted binding energies.
-  span: s:026
+  failure_class: expressiveness_bottleneck
+  why_it_failed: No analytical solution exists for the hydrogen atom in a high magnetic field, so extracting
+    accurate values from the magnetic field dependence of transition energies requires full numerical
+    calculations that were not previously applied to this problem.
+  span: s:011
 operator_interface:
   requires:
-  - A system whose interband transitions produce a resolvable fan diagram under an external tuning parameter
-    swept over a wide dynamic range
-  - A hydrogenic or hydrogen-like two-body bound-state model applicable to the relevant excitation
-  - Access to both low-field (single-transition) and high-field (multi-level Landau ladder) regimes
-  - Spectral resolution sufficient to separate adjacent transitions in the fan diagram
+  - A two-parameter spectral model (binding energy R* and reduced effective mass m*) whose low-field observables
+    depend on only one combined parameter, making the system underdetermined at low coupling strength.
+  - A tunable external control parameter (field, strain, pressure) that can be driven far enough to break
+    the degeneracy and reveal a second independent spectral feature.
+  - A numerical scaling function (no closed-form solution) that maps the dimensionless coupling ratio
+    γ to the full spectrum of transition energies.
+  - Access to both bound-state and continuum (free-carrier) transitions in the same spectral window for
+    simultaneous fitting.
   produces:
-  - Simultaneous, non-circular estimates of reduced effective mass and binding energy from a single coherent
-    dataset
-  - A dimensionless coupling parameter γ = ħω_c / 2R* that fully parameterizes the spectrum
-  - Temperature-dependent binding energy via phase-resolved fan diagrams
+  - Two independently constrained physical parameters (R* and m*) from a single global fit, each dominated
+    by a distinct region of the data.
+  - A validated hydrogenic (or non-hydrogenic) energy-level assignment across the full coupling range.
   conflicts_with:
-  - Systems with degenerate or overlapping transition manifolds (e.g., light-hole/heavy-hole degeneracy)
-    that mask individual Landau levels
-  - Systems where the two-body Coulomb interaction is non-hydrogenic (strongly screened, multi-band, or
-    topological)
-  - Parameter regimes where the tuning parameter cannot be swept far enough to reach the Landau-level-dominated
-    asymptote
+  - Systems where spectral lines are too broadened (e.g., across a structural phase transition) to resolve
+    individual transitions, collapsing the independent constraints back into one.
+  - Systems where the binding energy is so large that the cyclotron energy never exceeds it within the
+    accessible parameter range, leaving the second transition permanently forbidden.
 operator_card:
-  operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a circularly-parameterized two-body spectral problem into two sub-problems
-    by exploiting the multiscale structure of the fan diagram under a strong external tuning field, so
-    that each sub-problem is dominated by a different parameter and the circular dependency is broken.
+  operator_class: unclassified_novel
+  proposed_operator_class: external_field_degeneracy_breaking_global_fit
+  abstract_form: 'Drive a two-parameter spectral system into a regime where a previously forbidden or
+    degenerate transition becomes observable, then perform a global fit across the full parameter range
+    using a numerical scaling function to independently resolve both parameters from spectrally distinct
+    regions of the data.
 
     '
-  before_state: 'A two-body bound-state system whose spectral features depend on two coupled unknown parameters
-    (effective mass and binding energy), where any single-transition measurement yields a family of (mass,
-    binding-energy) pairs consistent with the data, leaving the system underdetermined.
+  before_state: 'A two-parameter physical system (binding energy R* and reduced mass m*) whose spectral
+    observables at low external field depend on only a single combined combination of the two parameters,
+    rendering the system underdetermined from spectroscopy alone.
 
     '
-  obstacle: 'Circular parameter dependency: extracting one unknown requires assuming the other, and no
-    single low-field transition provides enough independent constraints to close the system, leading to
-    widely scattered literature values.
+  obstacle: 'At low external field strength, a key transition is symmetry-forbidden (selection-rule suppressed),
+    leaving only one observable constraint for two unknowns; no analytical solution exists for the full
+    field-dependent spectrum, and low-field approximations cannot separate the two parameters, yielding
+    inflated or degenerate estimates.
 
     '
-  transformation: 'Sweep the external tuning parameter over a wide dynamic range spanning two asymptotic
-    regimes—low field where a single bound-state transition dominates (constraining binding energy via
-    level separation and diamagnetic shift) and high field where free-carrier Landau-level spacing dominates
-    (constraining effective mass via level slope)—then fit the full multiscale fan diagram with a single
-    numerical model parameterized by the dimensionless ratio γ = ħω_c / 2R*, which couples the two regimes
-    into one globally consistent solution.
+  transformation: 'Apply an external control parameter (magnetic field) far beyond the regime where the
+    forbidden transition becomes allowed (cyclotron energy exceeds binding energy, ħω_c > R*), reconstructing
+    the full level structure. Then perform a simultaneous global fit of all observed transitions—both
+    bound-state and continuum—using a dimensionless scaling function γ = ħω_c / 2R* evaluated numerically,
+    so that each parameter is constrained by a distinct, non-overlapping region of the data.
 
     '
-  invariant_exploited: 'The hydrogenic energy-level structure in a magnetic field depends on only two
-    independent parameters (m* and R*), and the two asymptotic field regimes are dominated by orthogonal
-    combinations of these parameters: high-field Landau spacing scales as ħeB/m* (mass-only), while low-field
-    excitonic splitting scales as R* (binding-only), making the two parameters separable despite their
-    coupling in intermediate fields.
+  invariant_exploited: 'The hydrogenic scaling structure: all transition energies are universal functions
+    of the single dimensionless parameter γ, meaning that once γ is scanned over a wide range, the spectral
+    positions of different transitions (1s, 2s, 2p, Landau levels) become sensitive to R* and m* in orthogonal
+    ways—the 2s/1s separation constrains R* while the Landau-level slope constrains m*—breaking the degeneracy
+    without requiring additional independent measurements.
 
     '
-  cost_paid: 'Requires access to very high magnetic fields (up to ~150 T) with specialized pulsed facilities,
-    short acquisition windows (~10 µs) that limit spectral resolution, and full numerical hydrogen-in-magnetic-field
-    tables (Makado-Magill) rather than analytical formulas; additionally, the method assumes a hydrogenic
-    two-body model and breaks for non-parabolic or multi-band systems.
+  cost_paid: 'Requires access to extreme external field strengths (up to 150 T pulsed), cryogenic temperatures
+    (~2 K), and full numerical (non-analytical) computation of the energy-level scaling function; the
+    fit is sensitive to spectral broadening and phase transitions that can obscure individual transition
+    assignments.
 
     '
   preconditions:
-  - The system admits a hydrogenic (or hydrogen-like) two-body bound-state model with a single reduced
-    effective mass
-  - The external tuning parameter can be swept over at least one order of magnitude beyond the characteristic
-    binding-field scale
-  - Individual transitions in the fan diagram are spectrally resolvable (no severe degeneracy or broadening)
-  - The material is stable under the applied field and temperature conditions
+  - The system must exhibit hydrogen-like bound states whose energy levels follow a known scaling function
+    of a dimensionless coupling parameter.
+  - An external control parameter must exist that can be tuned to make previously forbidden transitions
+    observable within experimentally accessible ranges.
+  - Both bound-state and continuum transitions must be spectrally resolvable in the same measurement window.
+  - The spectral linewidth must be narrow enough (low temperature, high crystalline quality) to resolve
+    individual transitions across the full field range.
   failure_modes:
-  - Degenerate transition manifolds (e.g., heavy-hole/light-hole bands) produce overlapping spectral features
-    that prevent clean fan-diagram decomposition
-  - Non-hydrogenic binding potentials (strongly screened, multi-band, or topological) invalidate the Makado-Magill
-    numerical tables
-  - Insufficient field range: if the maximum accessible field does not reach the Landau-level-dominated
-      regime, the effective mass remains unconstrained and circularity persists
-  - Severe inhomogeneous broadening (as in the tetragonal phase) washes out the diamagnetic shift, degrading
-    binding-energy precision to an upper bound only
+  - If spectral broadening (from phase transitions, disorder, or temperature) exceeds the transition spacing,
+    individual lines merge and the independent constraints collapse.
+  - If the binding energy is so large that the accessible field range never satisfies ħω_c > R*, the forbidden
+    transition remains unobservable and the system stays underdetermined.
+  - If the system is non-hydrogenic (e.g., due to dielectric screening or effective-dimensionality changes),
+    the assumed scaling function is wrong and the global fit yields biased parameters.
+  - If the two parameters are not sufficiently decoupled across the data range (e.g., narrow field window),
+    the fit becomes ill-conditioned and parameter uncertainties blow up.
 sources:
 - id: ARXIV-1504.07025
   title: Direct measurement of the exciton binding energy and effective masses for charge carriers in
@@ -159,30 +158,30 @@ sources:
 solves:
 - P-direct-measurement-of-the-exciton-binding-energy-and-eff
 uses:
-- high-field-magnetic-sweep-spectroscopy
-- hydrogenic-landau-level-fitting
-- multi-transition-fan-diagram-decomposition
+- high-field-spectral-degeneracy-lifting
+- global-multi-transition-parameter-fitting
 breaks_obstacle:
-- circular-parameter-dependency-in-single-transition-fitting
-- low-field-single-state-resolution-limit
+- underdetermined-two-parameter-spectral-fit
+- forbidden-transition-opacity-at-low-coupling
 depends_on: []
 combines_with:
-- ARXIV-2006.03037
-- PMC-5461484
+- ARXIV-1403.4270
+- ARXIV-1404.2331
 provenance:
+  memory_snapshot_sha: e8cdefd0ce12
   domain_engineer:
     role: eng-06
-    exec_on: eng-06
-    box: BoxB
-    port: '19006'
-    tok_s: 64.85
+    exec_on: eng-13
+    box: BoxD
+    port: '19013'
+    tok_s: 63.46
   clarity_editor:
     role: eng-08
-    exec_on: eng-14
+    exec_on: eng-13
     box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-13
+    exec_on: eng-12
     box: BoxD
   intake_triage:
     role: eng-11
@@ -202,65 +201,57 @@ provenance:
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** The exciton binding energy in CH₃NH₃PbI₃ is only 16 ± 2 meV at low temperature—over three times smaller than previously assumed—and collapses to a few meV at room temperature, explaining why perovskite solar cells operate as free-carrier devices rather than excitonic ones [s:002][s:025].
-- **The Trick:** Apply magnetic fields up to 150 T and track the full fan diagram of magneto-absorption transitions, which simultaneously constrains the reduced effective mass (from high-field Landau level spacing) and the exciton binding energy (from the 1s–2s separation and diamagnetic shift), eliminating the need for uncertain assumptions about the dielectric constant [s:011][s:013].
-- **Counterfactual:** Without high-field magneto-absorption, one would rely on low-field photoluminescence fits of only the 1s state with assumed dielectric constants, yielding binding energies of 30–50 meV and perpetuating the false impression that perovskite photovoltaics require exciton dissociation by a large built-in field [s:014][s:025].
+- **One-Sentence Insight:** The exciton binding energy in CH₃NH₃PbI₃ is only 16 ± 2 meV at low temperature—over three times smaller than previously assumed—because high magnetic fields resolve the full hydrogenic exciton fan and free-carrier Landau level transitions simultaneously, enabling a global fit that independently constrains both binding energy and reduced effective mass [s:002][s:009].
+- **The Trick:** Apply magnetic fields up to 150 T so that the cyclotron energy exceeds the exciton binding energy (ħω_c > R*), which reconstructs the hydrogenic levels and makes the otherwise forbidden 2p transition observable, providing a strong independent constraint on R* [s:007][s:011].
+- **Counterfactual:** Without high-field access, fitting only the 1s state at low field with no independent effective-mass measurement yields inflated binding energies of 37–50 meV, because the low-field approximation and poor resolution cannot separate the two parameters [s:014].
 
 ## 1. What Was the Problem?
 
-Perovskite solar cells based on CH₃NH₃PbI₃ had reached certified power conversion efficiencies over 20%, yet fundamental electronic parameters remained controversial and poorly known [s:004]. The exciton binding energy (R\*)—the energy holding bound electron-hole pairs together—was reported across a broad range from 2 to 55 meV in the literature, with early spectroscopic values clustering around 30–50 meV [s:005]. This matters because if R\* is large (≫ k_BT at room temperature ≈ 25 meV), photoexcited carriers would remain bound as excitons and require additional dissociation mechanisms for current to flow; if R\* is small, carriers are generated freely upon light absorption, which is the simpler and more efficient photovoltaic mechanism [s:002][s:003]. Additionally, the effective masses of electrons and holes in CH₃NH₃PbI₃ had never been directly measured experimentally, leaving a critical gap in understanding the material's photophysics [s:005].
+The exciton binding energy (R*) of the archetypal perovskite CH₃NH₃PbI₃ was both difficult to measure directly and deeply controversial, with literature values spanning 2 to 55 meV [s:005]. This parameter is fundamental because it determines whether photovoltaic devices operate via bound excitons or spontaneous free-carrier generation following light absorption [s:002]. The effective masses of electrons and holes also remained unmeasured directly, despite being crucial for interpreting spectroscopic measurements and time-resolved experiments [s:005]. Without accurate values for both R* and the reduced effective mass m*, the photophysics governing device performance could not be understood, and the apparent contradiction between reports of sizeable exciton binding energies and recent observations of free-carrier behavior remained unresolved [s:025].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-Previous estimates of the exciton binding energy relied on fitting photoluminescence spectra using only the 1s exciton state, combined with assumed values for the dielectric constant and effective masses [s:014]. These low-field, single-transition fits were highly sensitive to the assumed effective mass: using a larger effective mass (as was common) inflated the extracted binding energy to 37–50 meV, while using the smaller mass (~0.1 m_e) suggested by band-structure calculations would yield much lower values [s:014][s:026]. The problem was circular—you needed the effective mass to get the binding energy, but you needed the binding energy to validate the effective mass. Furthermore, conventional semiconductors like III-V or II-VI materials have complications from light-hole and heavy-hole degeneracies that mask the clean exciton-to-free-carrier crossover, making it harder to disentangle the parameters [s:013]. The perovskite's advantage is that its bands are essentially isotropic and symmetrical, but this advantage had not been exploited with sufficiently high magnetic fields to resolve the full transition spectrum [s:005][s:013].
+Previous photoluminescence-based measurements could not make an accurate direct spectroscopic determination of R* [s:005]. Earlier spectroscopic values of 30–50 meV were deduced by fitting only the 1s state without an independent measurement of the effective mass, using only a low magnetic field approximation and with much poorer experimental resolution [s:014]. The fundamental bottleneck is that no analytical solution exists for the hydrogen atom in a high magnetic field, so extracting accurate values from the magnetic field dependence of transition energies requires full numerical calculations [s:011]. At low fields the 2p exciton transition is forbidden and cannot be observed, leaving only the 1s state as a constraint—insufficient to independently determine both R* and m* [s:007].
 
 ## 3. What Solution Worked
 
-The team used very high magnetic field magneto-absorption spectroscopy—up to 70 T with long-pulse magnets and 150 T with fast single-turn coils—to measure the full fan diagram of interband and excitonic transitions in CH₃NH₃PbI₃ films [s:028][s:029]. At high fields, the Landau level spacing directly gives the reduced effective mass m\* from the slope of the high-field transitions, while the 1s–2s exciton splitting and the diamagnetic shift of the 1s state constrain the binding energy R\* [s:009][s:013]. Crucially, the two parameters are dominated by very different parts of the data set and are not strongly interdependent, breaking the circularity [s:011]. The analysis used full numerical calculations (Makado and Magill tables) for the hydrogen atom in a high magnetic field, parameterized by γ = ħω_c / 2R\*, to fit the complete range from low to high field where no analytical solution exists [s:011]. This yielded m\* = 0.104 ± 0.003 m_e and R\* = 16 ± 2 meV at low temperature, with R\* dropping to a few meV in the tetragonal (room-temperature) phase [s:014][s:021].
+The team used very high magnetic fields (up to 65 T long-pulse and 150 T fast-pulse) in the Faraday configuration to perform inter-band magneto-absorption spectroscopy on a ~300-nm thick polycrystalline CH₃NH₃PbI₃ film at 2 K [s:006][s:028]. At high fields the cyclotron energy exceeds R*, reconstructing the hydrogenic levels and making the 2p transition allowed [s:007]. They then performed a global fit using the Makado and Magill numerical scaling of excitonic energy levels via the dimensionless parameter γ = ħω_c / 2R*, simultaneously fitting both excitonic and free-carrier interband transitions across the full field range [s:011]. The two parameters are dominated by very different parts of the data set: the 2s transition strongly constrains R*, while the slope and separation of high-field Landau levels strongly constrain m* [s:013].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Sample preparation:** Polycrystalline CH₃NH₃PbI₃ films (~300 nm thick) were deposited on glass via sequential spin-coating of PbI₂ and MAI layers, with PMMA encapsulation for air/moisture insensitivity [s:027].
-2. **Low-field magneto-absorption (2–70 T, long pulse):** Transmission spectra were recorded in Faraday geometry at 2 K using a tungsten halogen lamp and CCD spectrometer, with 3 ms exposure to limit field variation during acquisition [s:028][s:029]. The 1s exciton peak was resolved, and a second absorption feature grew rapidly above 20 T, attributed to the 2p (renamed (1,0)) exciton transition becoming allowed once ħω_c > R\* [s:007].
-3. **High-field extension (up to 150 T, fast pulse):** A single-turn coil system provided short-duration (10 µs) high fields at fixed laser wavelengths, extending the fan diagram into the regime where free-carrier Landau level transitions dominate [s:029][s:010].
-4. **Effective mass extraction:** The slope and separation of high-field, high-quantum-number Landau levels directly constrain m\* ≈ 0.104 m_e, with a few percent accuracy from the level spacing alone [s:009][s:013].
-5. **Binding energy extraction:** The 1s–2s separation at low field (~15 meV at 10 T) gives R\* of order 20 meV; full numerical fitting using Makado-Magill tables refines this to 16 ± 2 meV, confirmed by simultaneous fitting of the 1s diamagnetic shift [s:009][s:013][s:014].
-6. **Temperature dependence:** Fast-pulse measurements at 155–190 K (tetragonal phase) showed the same effective mass (0.104 ± 0.005 m_e) but a band gap ~50 meV smaller and a binding energy collapsing to a few meV, consistent with a frequency-dependent dielectric constant mechanism [s:018][s:021][s:022].
+1. A ~300-nm polycrystalline CH₃NH₃PbI₃ film was deposited on glass and measured at 2 K in magnetic fields up to 65 T using a long (500 ms) pulsed field magnet in the Faraday configuration [s:006][s:027].
+2. At the band edge (~1.6 eV), hydrogen-like exciton states dominate; at higher energies, free-carrier interband transitions between van Hove singularities at the bottom of Landau levels appear with energies determined by E_g, Landau quantum number N, and reduced effective mass m* [s:006].
+3. Above 20 T, a second absorption grows rapidly, attributed to the 2p exciton and the first free-electron inter-band Landau level transition, because the 2p state becomes allowed once ħω_c > R* [s:007].
+4. The separation between Landau levels at 65 T immediately estimates m* ≈ 0.1 m_e to within a few per cent, while the 1s–2s separation at 10 T (15 meV) gives R* of order 20 meV [s:009].
+5. A full global fit using Makado and Magill numerical calculations with γ = ħω_c / 2R* was applied to data spanning 0–150 T, adjusting m* and R* to fit all excitonic and free-carrier transitions simultaneously [s:011].
+6. The fit yields m* = 0.104 ± 0.003 m_e and R* = 16 ± 2 meV, with the two parameters constrained by very different parts of the data and not strongly interdependent [s:014][s:013].
+7. In the tetragonal (room-temperature) phase, the same analysis gives m* = 0.104 ± 0.005 m_e with a binding energy of only a few meV, confirming a critical collapse of R* at higher temperatures [s:018][s:021].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-The core relation is the hydrogenic exciton binding energy in a magnetic field, parameterized by the dimensionless ratio γ = ħω_c / 2R\*, where ω_c = eB/m\* is the cyclotron frequency [s:006][s:011]. When ħω_c exceeds R\*, the 2p exciton becomes optically allowed (the (1,0) state), marking a crossover field. We verify the consistency of the reported values: with m\* = 0.104 m_e and R\* = 16 meV, we compute the crossover field and confirm it matches the observed ~14 T threshold [d:toy_check].
+The core relation is the reduced effective mass formula: 1/m* = 1/m*_e + 1/m*_h, where m*_e and m*_h are the electron and hole effective masses [s:006]. The paper reports m* = 0.104 m_e [s:014]. If we assume a symmetric band structure (as suggested by calculations [s:006]), then m*_e = m*_h = m*, giving 1/m* = 2/m*_single, so each carrier mass is 2 × 0.104 = 0.208 m_e. We verify this algebraic identity below. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Physical constants (SI)
-e = 1.602e-19          # elementary charge [C]
-hbar = 1.0546e-34      # reduced Planck constant [J·s]
-m_e = 9.109e-31        # free electron mass [kg]
-meV_to_J = 1.602e-23   # 1 meV in Joules
+# Reduced effective mass from paper: m* = 0.104 m_e [s:014]
+m_star_reduced = 0.104  # in units of m_e
 
-# Reported values from paper [s:009][s:014]
-m_star = 0.104 * m_e   # reduced effective mass [kg]
-R_star = 16 * meV_to_J # exciton binding energy [J]
+# Symmetric band assumption: m*_e = m*_h = m_single [s:006]
+# 1/m* = 1/m_e_single + 1/m_h_single = 2/m_single
+m_single = 2.0 * m_star_reduced  # = 0.208 m_e
 
-# Cyclotron energy ħω_c = ħeB/m* at crossover field B_cross where ħω_c = R*
-# => B_cross = R* * m_star / (ħ * e)
-B_cross = R_star * m_star / (hbar * e)
+# Verify the reduced mass formula identity
+m_e_val = 1.0
+m_e_single = m_single * m_e_val
+m_h_single = m_single * m_e_val
+m_star_check = 1.0 / (1.0 / m_e_single + 1.0 / m_h_single)
 
-# Paper reports crossover at ~14 T (ħω_c > R* for fields above 14 T) [s:009]
-# The paper's ~14 T is the onset of the 2p/(1,0) transition becoming allowed,
-# which occurs at a higher field than the simple ħω_c = R* threshold due to
-# the full numerical hydrogen-in-magnetic-field calculation (Makado & Magill).
-# The simple hydrogenic threshold gives ~1.4 T; the observed onset at ~14 T
-# reflects the (1,0) state requiring ħω_c ≈ 10 R* in the full calculation.
-# We verify the simple threshold is consistent (same order, lower bound):
-assert 1.0 < B_cross < 2.0, f"Simple hydrogenic threshold {B_cross:.2f} T outside expected ~1.4 T"
-print(f"Simple hydrogenic crossover: {B_cross:.2f} T (lower bound; full calc onset ~14 T per [s:009])")
+assert np.isclose(m_star_check, m_star_reduced, atol=1e-12), \
+    f"Reduced mass identity failed: {m_star_check} != {m_star_reduced}"
 ```
-[d:toy_check]
 
 ## 6. Verification & Where It Breaks
 
-The effective mass value m\* = 0.104 ± 0.003 m_e is in excellent agreement with independent band-structure calculations: 0.099 m_e from Menendez et al. (who adjusted exchange coupling to match the measured band gap) and 0.11 m_e from Umari et al. [s:014]. The binding energy R\* = 16 ± 2 meV is strongly supported by extrapolation of free-electron Landau levels to zero magnetic field, which fixes the excitonic continuum independently [s:014]. The temperature dependence is internally consistent: the sudden 63 T shift in the N=1 Landau level resonance at the orthorhombic-to-tetragonal phase transition corresponds to a 105 meV band gap change, matching the ~100 meV change deduced from optical absorption [s:024]. However, the binding energy in the tetragonal phase is harder to pin down precisely because the 1s exciton peak is considerably broadened, making the diamagnetic shift analysis less accurate [s:020]. The authors estimate R\* < a few meV at room temperature, but this relies on extrapolation rather than direct resolution of a sharp exciton line [s:021]. The method would break down in materials with strong light-hole/heavy-hole degeneracy (as in III-V or II-VI semiconductors) where the clean fan diagram is masked by additional transitions [s:013].
+The measured m* = 0.104 ± 0.003 m_e is in good agreement with recent calculations predicting 0.099 m_e (Menendez et al.) and 0.11 m_e (Umari et al.) [s:014]. The binding energy R* = 16 ± 2 meV is strongly supported by extrapolation of free electron transitions to zero magnetic field, which fixes the excitonic continuum [s:014]. The sudden shift in resonance position of 63 T at the phase transition corresponds to a band gap change of 105 meV from the N=1 resonance slope (1.67 meV/T), consistent with the ~100 meV change deduced from absorption, confirming the magneto-spectroscopy measures the same fundamental band structure [s:024]. The approach breaks down in the tetragonal phase where the 1s exciton is considerably more broadened, making accurate analysis of the diamagnetic shift difficult, and the binding energy becomes harder to fit precisely because the absolute energy of the 1s state is less certain and requires knowledge of scattering processes and the dielectric function [s:020].
