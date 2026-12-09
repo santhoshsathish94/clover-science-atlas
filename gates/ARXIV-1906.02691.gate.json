@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1906.02691",
+  "md_path": "streams/ai-solved-science/solved/2019-an-introduction-to-variational-autoencoders-arxiv-1906.02691.md",
+  "md_sha256": "5b0b7c109a5b1881c88bb352f229582219323da237360555feb2609c35bafb54",
+  "source_sha256": "494c0f52ee4aa2e8fdec13edfd75ab1cfc5879f8e6511a68f1d18ac9af6bfe68",
+  "canonical_title": "An Introduction to Variational Autoencoders",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:50:05.051399+00:00"
+}
