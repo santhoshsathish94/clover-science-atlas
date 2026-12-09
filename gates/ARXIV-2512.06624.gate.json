@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2512.06624",
+  "md_path": "streams/chemistry/solved/2025-compression-driven-jamming-in-porous-cohesive-aggregates-arxiv-2512.06624.md",
+  "md_sha256": "bc62f3e157d9d0b1ad56c377f56caa81c77454735622f0518bc4d4520e0506d8",
+  "source_sha256": "4c0c2f9fb06900d7fa3e2ad714432e989acdb1cca437a2db949cf67c328190bf",
+  "canonical_title": "Compression-driven jamming in porous cohesive aggregates",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:17:20.453399+00:00"
+}
