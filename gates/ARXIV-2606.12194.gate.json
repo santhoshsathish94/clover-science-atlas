@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2606.12194",
+  "md_path": "streams/mathematics/solved/2026-beating-product-constructions-for-linear-equations-over-finite-field-arxiv-2606.12194.md",
+  "md_sha256": "e51d86a079d1edb55ff10e95b180efcc73b8ac00ee6c253825284e40289b1e43",
+  "source_sha256": "a7eff3aec0c4324136a4cbd3862a5217a9ce5309b6031409c206adc11eba972a",
+  "canonical_title": "Beating Product Constructions for Linear Equations Over Finite Fields",
+  "canonical_year": 2026,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:16:50.463910+00:00"
+}

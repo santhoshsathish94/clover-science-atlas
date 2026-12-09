@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2009.01985",
+  "md_path": "streams/mathematics/solved/2020-the-ramsey-theory-of-the-universal-homogeneous-triangle-free-graph-p-arxiv-2009.01985.md",
+  "md_sha256": "58729a26b1b44dacf3186e049fd3851a329b87b1e42e068b85f94eb95abab2e3",
+  "source_sha256": "5e76210a952da3ad14d541ec0f29a74a740dfead6d16e94912cf7fd2b8e19ee3",
+  "canonical_title": "The Ramsey theory of the universal homogeneous triangle-free graph Part II: Exact big Ramsey degrees",
+  "canonical_year": 2020,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:12:45.522654+00:00"
+}

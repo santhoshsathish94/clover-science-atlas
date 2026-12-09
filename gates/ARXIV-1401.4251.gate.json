@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1401.4251",
+  "md_path": "streams/computer-science/solved/2014-bitwise-map-algorithm-for-group-testing-based-on-holographic-transfo-arxiv-1401.4251.md",
+  "md_sha256": "5410dac3ec034399077d09f3e513c108431ddd98c5ff0c0230e02cd2334a432f",
+  "source_sha256": "6f5ae9f48d5f390efe191b59d3f20ef4c43666bdcb5e58abb8c64ccf9cb922ea",
+  "canonical_title": "Bitwise MAP Algorithm for Group Testing based on Holographic Transformation",
+  "canonical_year": 2014,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:13:44.171083+00:00"
+}

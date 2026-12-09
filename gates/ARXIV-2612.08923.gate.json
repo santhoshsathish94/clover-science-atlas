@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2612.08923",
+  "md_path": "streams/computer-science/solved/2026-spectrally-optimized-subinterval-trace-codes-arxiv-2612.08923.md",
+  "md_sha256": "801d7506c212c482442cc7013fe7783e6c4a522b3698b4aef7cbd8054d0f0676",
+  "source_sha256": "82ec467ccf9519c1eeadce50b17b69e975900898a2a9257c8bac024e23115a1d",
+  "canonical_title": "Spectrally Optimized Subinterval Trace Codes",
+  "canonical_year": 2026,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:12:33.657684+00:00"
+}

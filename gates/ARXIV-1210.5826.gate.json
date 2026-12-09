@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1210.5826",
+  "md_path": "streams/mathematics/solved/2012-new-computational-upper-bounds-for-ramsey-numbers-r-3-k-arxiv-1210.5826.md",
+  "md_sha256": "426cf181c5006b504f9352abed7ed737980356ac57ee7c93a36efc6c5fac2f99",
+  "source_sha256": "a4b519ebfdafc1ea2d9e3f62cc179d10d84016645b64ff3c748ec11b356f67ae",
+  "canonical_title": "New Computational Upper Bounds for Ramsey Numbers R(3,k)",
+  "canonical_year": 2012,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:11:39.043899+00:00"
+}

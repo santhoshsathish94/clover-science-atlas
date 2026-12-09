@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2506.22113",
+  "md_path": "streams/computer-science/solved/2025-exploring-commutative-matrix-multiplication-schemes-via-flip-graphs-arxiv-2506.22113.md",
+  "md_sha256": "f3bf2197882cc7c584aafdd3a9d620c492c499997679e3915755a389149b52cf",
+  "source_sha256": "ef5805913a2c610fa510a6041828f9cde4685297ddbd3db26a0a2895c20e287b",
+  "canonical_title": "Exploring Commutative Matrix Multiplication Schemes via Flip Graphs",
+  "canonical_year": 2025,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:16:27.407732+00:00"
+}

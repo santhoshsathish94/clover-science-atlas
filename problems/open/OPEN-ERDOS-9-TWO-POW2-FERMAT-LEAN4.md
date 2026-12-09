@@ -11,7 +11,7 @@ clover_best_verified: 1
 cycles_investigated: 104
 investigation_status: OPEN_INVESTIGATION_IN_PROGRESS
 best_witness_file: "open_problems/witnesses/OPEN-ERDOS-9-TWO-POW2-FERMAT-LEAN4_b1bc6d42ea.lean"
-updated_utc: "2026-12-09T13:11:09Z"
+updated_utc: "2026-12-09T13:16:26Z"
 ---
 
 # Erdos Open Problem #9 Sub-Theorem (Lean 4.16, 0 sorry): Crocker Double-Power-of-2 Fermat Divisor Obstruction

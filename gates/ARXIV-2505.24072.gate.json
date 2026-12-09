@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2505.24072",
+  "md_path": "streams/mathematics/solved/2025-code-based-3-1-avoiders-in-finite-affine-spaces-mathrm-ag-n-2-arxiv-2505.24072.md",
+  "md_sha256": "efa4673d9e08279652ba11f668971459c09c55d0cc0f0e66571ff15e6e24098c",
+  "source_sha256": "d7fc155408e7d2d791eb9338c8763d6fa0cd0c826855404e473d102ec13105b0",
+  "canonical_title": "Code-based $[3,1]$-avoiders in finite affine spaces $\\mathrm{AG}(n,2)$",
+  "canonical_year": 2025,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:13:23.089384+00:00"
+}

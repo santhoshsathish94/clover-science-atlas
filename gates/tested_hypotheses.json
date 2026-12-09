@@ -71,15 +71,15 @@
       "hypothesis_id": "HYP-NUISANCE-ORTHOGONALIZATION-H1",
       "exit_code": 0,
       "stdout": "H1_VERIFIED: LIGO exact cancellation=0, DML 1st-order Gateaux sensitivity=0, 2nd-order residual=m1*(g1 - m1*theta)",
-      "executed_at": "2026-12-09T07:57:04.207609+00:00"
+      "executed_at": "2026-12-09T13:16:41.732478+00:00"
     },
     {
       "id": "TEST-HYP-H2",
       "hypothesis_id": "HYP-LIFTING-VS-CONFINEMENT-H2",
       "exit_code": 0,
       "stdout": "H2_REFUTED_AS_EXPECTED: delta_dim_levelset=+1 vs delta_dim_mos2=-1 (inverse directions)",
-      "executed_at": "2026-12-09T07:57:04.207609+00:00"
+      "executed_at": "2026-12-09T13:16:41.732478+00:00"
     }
   ],
-  "updated_at": "2026-12-09T07:57:04.207609+00:00"
+  "updated_at": "2026-12-09T13:16:41.732478+00:00"
 }

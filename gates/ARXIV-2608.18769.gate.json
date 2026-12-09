@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2608.18769",
+  "md_path": "streams/mathematics/solved/2026-an-integer-programming-approach-to-compute-lower-bounds-for-ramsey-n-arxiv-2608.18769.md",
+  "md_sha256": "52b41ec177ae6c8bfb5ccb3b872ff23c14536e85248edecffc0731c5e23ae30a",
+  "source_sha256": "36619b7fb6e8fe6750ab4b699a5859c849fd05cf420399fac20b7fb422c64b58",
+  "canonical_title": "An Integer Programming Approach to Compute Lower Bounds for Ramsey Numbers Using Circulant Graphs",
+  "canonical_year": 2026,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:16:48.325265+00:00"
+}
