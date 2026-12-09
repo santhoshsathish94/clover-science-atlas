@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3746318",
+  "md_path": "streams/neuroscience/solved/2012-impact-of-in-scanner-head-motion-on-multiple-measures-of-functional-pmc-3746318.md",
+  "md_sha256": "2d79dcfcc4f67817f22a04c93dd6f535923aef295d727256cf82187c2aa535f6",
+  "source_sha256": "9f3edd01728a4b80cc704e2fc2f5de226ebc96e2578b288433c56bc586bc0514",
+  "canonical_title": "Impact of in-scanner head motion on multiple measures of functional connectivity: Relevance for studies of neurodevelopment in youth",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:18:03.512711+00:00"
+}
