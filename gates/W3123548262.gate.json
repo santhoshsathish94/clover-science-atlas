@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3123548262",
   "md_path": "streams/economics/solved/2014-natural-catastrophe-insurance-how-should-the-government-intervene-w3123548262.md",
-  "md_sha256": "201628536cb8fc7cc6a07474caa8b77cf923cc10789aef520baf498455da147e",
+  "md_sha256": "51b605e3d0d2d3d901ce441c2c67bbe720c447f483ead9cdaff6340d17f6dc1b",
   "source_sha256": "efbcdf6c60eda637507221d1266617594dff8d4f5d984360af5fc75a189c6b20",
   "canonical_title": "Natural catastrophe insurance: How should the government intervene?",
   "canonical_year": 2014,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:03:01.536100+00:00"
+  "verified_at": "2026-12-09T05:25:27.482659+00:00"
 }
