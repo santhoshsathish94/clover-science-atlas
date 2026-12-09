@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3121912031",
+  "md_path": "streams/economics/solved/2011-outreach-and-efficiency-of-microfinance-institutions-w3121912031.md",
+  "md_sha256": "151daec15d3ea91f091260b3973bc521514fe2b1d436c48680c49051869ccf06",
+  "source_sha256": "cfa7e49c26faf3cb9c4c1885b988ed337632928b94e98ff3de288f6ad6d6300a",
+  "canonical_title": "Outreach and Efficiency of Microfinance Institutions",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:37:27.512932+00:00"
+}
