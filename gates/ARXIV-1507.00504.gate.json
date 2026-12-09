@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1507.00504",
+  "md_path": "streams/ai-solved-science/solved/2016-optimal-transport-for-domain-adaptation-arxiv-1507.00504.md",
+  "md_sha256": "61c823128ea5e01a3349de980b4cb08440e22bc3783eab610d527c3738f52c6e",
+  "source_sha256": "ec0add0a70052f1b8db3983105be9a243792770af9bf137e68f0476b842630cc",
+  "canonical_title": "Optimal Transport for Domain Adaptation",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:53:22.466727+00:00"
+}
