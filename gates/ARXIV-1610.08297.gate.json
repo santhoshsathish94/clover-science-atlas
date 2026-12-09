@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1610.08297",
+  "md_path": "streams/physics/solved/2017-ultralight-scalars-as-cosmological-dark-matter-arxiv-1610.08297.md",
+  "md_sha256": "9e0c054e9661172edea2ef7ad6e3a3fe2fea73e944b9006c48bc01a15a938938",
+  "source_sha256": "6d175e94be0a6d167624286ea88569792cb160a998357c78c51c3e034e54b9e4",
+  "canonical_title": "Ultralight scalars as cosmological dark matter",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:39:02.026155+00:00"
+}
