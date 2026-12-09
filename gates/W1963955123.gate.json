@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1963955123",
+  "md_path": "streams/physics/solved/1996-eleven-dimensional-supergravity-on-a-manifold-with-boundary-w1963955123.md",
+  "md_sha256": "ffe10114b118e50595489d322797ce05f3ade7f150f44cba6d1a119807e2e47d",
+  "source_sha256": "22b95a36fad7f09962346859c9f952ebb4526e0b29f317c4d457e08813dd122c",
+  "canonical_title": "Eleven-dimensional supergravity on a manifold with boundary",
+  "canonical_year": 1996,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:30:55.662358+00:00"
+}
