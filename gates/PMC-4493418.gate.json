@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4493418",
+  "md_path": "streams/medicine/solved/2015-a-dural-lymphatic-vascular-system-that-drains-brain-interstitial-flu-pmc-4493418.md",
+  "md_sha256": "553cf1a4aa45015d647475ff2c33b094a7c3ea235c62e2366c0108e720892f92",
+  "source_sha256": "2309c652f1f8f772669147fdd31e97cb2ac4f5ab87f274a34b281e32d3333915",
+  "canonical_title": "A dural lymphatic vascular system that drains brain interstitial fluid and macromolecules",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:11:17.227310+00:00"
+}
