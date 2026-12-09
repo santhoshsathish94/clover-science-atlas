@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7467874",
+  "md_path": "streams/economics/solved/2020-covid-19-and-stock-market-volatility-an-industry-level-analysis-pmc-7467874.md",
+  "md_sha256": "f1ee6230b6033cb00220021766b71d3cb56fdc1b6879a41aba4057b7f549fc41",
+  "source_sha256": "327296eadc54ddf65a88cca2d3f4b569512b386fd1241ec7110273d296e657b2",
+  "canonical_title": "COVID-19 and stock market volatility: An industry level analysis",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:35:38.519758+00:00"
+}
