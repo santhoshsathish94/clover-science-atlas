@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6964821",
+  "md_path": "streams/biology-genetics/solved/2020-a-proteomic-atlas-of-senescence-associated-secretomes-for-aging-biom-pmc-6964821.md",
+  "md_sha256": "639fc88d36cc15b812b6f07de72382b84cac70aef2120eb24094c28c86cf9452",
+  "source_sha256": "8e61ad4b825b576c68fe0430597da45a1c394503b729631300b49c4f41d3f60f",
+  "canonical_title": "A proteomic atlas of senescence-associated secretomes for aging biomarker development",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:30:29.670307+00:00"
+}

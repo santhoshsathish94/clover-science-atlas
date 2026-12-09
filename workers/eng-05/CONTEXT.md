@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:10 UTC] `PMC-4453166` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=empirical_bayes_shrinkage)
 - [2026-12-09 03:11 UTC] `W3127987319` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:12 UTC] `PMC-3287066` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 03:16 UTC] `ARXIV-1512.02962` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-09 03:26 UTC] `ARXIV-1411.1494` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 03:29 UTC] `ARXIV-1401.1801` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:29 UTC] `ARXIV-1410.3882` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("In this review, 2D materials are broadly defined…", s:002) that surveys photonic properties and d
+- [2026-12-09 03:30 UTC] `W3186801430` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "critical overview" (s:003) reviewing green/biological synthesis methods for metallic NPs across plants, microbes,
