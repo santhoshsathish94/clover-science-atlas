@@ -1,0 +1,91 @@
+{
+  "inquiry_id": "OPEN-WORLD-MED-06",
+  "disclaimer": "Pilot methodological illustration on public CDC NHEFS smoker cohort ONLY; ZERO clinical or medical advice.",
+  "dataset_sha256": "f5ee798020dd0ec9a3de90047ec509cf9992e231e92fbbde9c9d3f8aab7491c1",
+  "crude_unadjusted": {
+    "n": 1552,
+    "deaths": 302,
+    "OR_overweight_vs_normal": 1.327,
+    "OR_overweight_95CI": [
+      1.005,
+      1.751
+    ],
+    "OR_obese_vs_normal": 1.601,
+    "OR_obese_95CI": [
+      1.107,
+      2.316
+    ]
+  },
+  "adjusted_lag_illness_age_smoke": {
+    "n": 1313,
+    "deaths": 189,
+    "OR_overweight_vs_normal": 1.135,
+    "OR_overweight_95CI": [
+      0.774,
+      1.666
+    ],
+    "OR_obese_vs_normal": 1.724,
+    "OR_obese_95CI": [
+      1.029,
+      2.89
+    ]
+  },
+  "light_smokers_subset": {
+    "n": 275,
+    "deaths": 12,
+    "OR_overweight_vs_normal": 1.155,
+    "OR_overweight_95CI": [
+      0.243,
+      5.484
+    ],
+    "OR_obese_vs_normal": 4.307,
+    "OR_obese_95CI": [
+      0.999,
+      18.565
+    ]
+  },
+  "three_age_scales": {
+    "Scale_1_Under_50": {
+      "n": 914,
+      "deaths": 46,
+      "OR_overweight_vs_normal": 0.954,
+      "OR_overweight_95CI": [
+        0.463,
+        1.967
+      ],
+      "OR_obese_vs_normal": 2.608,
+      "OR_obese_95CI": [
+        1.205,
+        5.641
+      ]
+    },
+    "Scale_2_Age_50_64": {
+      "n": 345,
+      "deaths": 106,
+      "OR_overweight_vs_normal": 1.319,
+      "OR_overweight_95CI": [
+        0.796,
+        2.185
+      ],
+      "OR_obese_vs_normal": 1.252,
+      "OR_obese_95CI": [
+        0.612,
+        2.56
+      ]
+    },
+    "Scale_3_Age_65_Plus_Uninformative_Small_N": {
+      "n": 54,
+      "deaths": 37,
+      "OR_overweight_vs_normal": 0.822,
+      "OR_overweight_95CI": [
+        0.213,
+        3.176
+      ],
+      "OR_obese_vs_normal": 2.084,
+      "OR_obese_95CI": [
+        0.195,
+        22.215
+      ]
+    }
+  }
+}

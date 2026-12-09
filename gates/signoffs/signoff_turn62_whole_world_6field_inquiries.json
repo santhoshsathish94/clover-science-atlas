@@ -1,0 +1,31 @@
+{
+  "batch_id": "turn62_whole_world_6field_inquiries",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "agent_f195ae69-b32d-4a6d-8684-41ec12a62e8d:turn_60_61_62",
+  "review_scope": "Packet/hash review across Turns 60-62 by Claude Opus 5.5; end-to-end deterministic script execution & SHA-256 data verification by Copilot Lead. Four inquiry scripts published as experimental research tools. CHEM-04 compares like-with-like on identical n=625 matched reactions (LOO-CV MAE 0.134 eV vs pooled 0.721 eV; 7.36% vs 61.92% >0.40 eV; 338 sparse-stratum <8 reactions disclosed). NET-05 JSON deterministic across re-runs. MED-06 promoted solely under OPEN-WORLD-MED-06-NHEFS-PILOT.* (no prior NHANES-PARADOX path existed on main).",
+  "approved_item_ids": [],
+  "rejected_items": {},
+  "approved_files": {
+    "problems/open_world/OPEN-WORLD-BIO-02-METABOLIC-SCALING.json": "5288791951034e5b04a555ea197da34bac5c3370b520b70b245ef78446a5ae31",
+    "problems/open_world/OPEN-WORLD-BIO-02-METABOLIC-SCALING.md": "22970e88f88408668a44965053b908d9715bad84cdc0804a61d4f85351b6926b",
+    "problems/open_world/OPEN-WORLD-CHEM-04-CATALYSIS-SCALING.json": "7aa93defcb615d96bc7a616f7be272268135a66d49f547fa518d6c0659028903",
+    "problems/open_world/OPEN-WORLD-CHEM-04-CATALYSIS-SCALING.md": "6e05b2b3bb5536396473a39358733130db1fb892702b9671dc26e1957a9c15ad",
+    "problems/open_world/OPEN-WORLD-EARTH-03-USGS-BVALUE.json": "4e2d9f30d0d5a7d54fc66f569fa4fa4405b4b0642cdd1fe272c4cc13c359e9ab",
+    "problems/open_world/OPEN-WORLD-EARTH-03-USGS-BVALUE.md": "22cf69436903bb7c8eae6037762f7cfc37cb1c2cc40a2d2f0fd872c166a6d06a",
+    "problems/open_world/OPEN-WORLD-MED-06-NHEFS-PILOT.json": "12875d88ae4b6e4806da83201c50570459a0e186b6df022d4b4e6a8dc8e5bc66",
+    "problems/open_world/OPEN-WORLD-MED-06-NHEFS-PILOT.md": "9d6d6a1f934c7eb7a1bd198d8f0c61a0e469acf360ec0404494b0f3d34bfcb4e",
+    "problems/open_world/OPEN-WORLD-NET-05-SCALEFREE-DEBATE.json": "031781426cbffa4d8ae593424049bc9f72490222010c24d8ae1e0e99fadf80e2",
+    "problems/open_world/OPEN-WORLD-NET-05-SCALEFREE-DEBATE.md": "55848db7db45a8ca8886f47701eee660ae5462780c430ea04bdfabe121522c5c",
+    "problems/open_world/OPEN-WORLD-PHYS-01-PANTHEON-H0-DRIFT.json": "9ae1ec856d85a867265c2117a387f262b8e59848b7cc0eec9e663e1c3ee5ba58",
+    "problems/open_world/OPEN-WORLD-PHYS-01-PANTHEON-H0-DRIFT.md": "b8f4595aa3448270e9551c327bfa71d009384956045bcea65cc3354c7ede5a63",
+    "problems/open_world/WHOLE_WORLD_INQUIRY_LEDGER.md": "f4efa03ea5a45510ef72e74833815b8734095c8560be34400195148a31cebda8",
+    "tools/run_tension_reader_boxc.py": "6b3c80be5971ff7d2a7ab93216a234176b5bc21cc81e5bb520933825fe4a201f",
+    "tools/world1_pantheon_h0_inquiry.py": "914a8ec94ed745d675773371d019701d9d0c7edf157c88e868954060a31e6b48",
+    "tools/world2_bio_and_world3_earth.py": "93df3ff451a60a21115e44ede50fba6e17eaf7fd8c0a61ba1da0bb77df0cfad9",
+    "tools/world4_chem_world5_net_world6_med.py": "6835280b25c1b61bbb71f51dc4a6e36384a2dff6527f218bdd46ff3861294094"
+  },
+  "lead_summary": "Verified 6 whole-world open scientific inquiries across Physics, Biology, Earth, Chemistry, Networks, and Epidemiology on SHA-256-pinned public datasets.",
+  "opus_summary": "SIGN-OFF APPROVED (Turns 60-62) with LOO-CV held-out matched-625 catalysis check, Kolokotrones/Broido-Clauset prior-art citations, and NHEFS pilot scope.",
+  "promoted_at_utc": "2026-12-09T18:34:17.485908+00:00"
+}

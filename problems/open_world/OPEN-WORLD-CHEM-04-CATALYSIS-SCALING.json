@@ -1,0 +1,71 @@
+{
+  "inquiry_id": "OPEN-WORLD-CHEM-04",
+  "sources": {
+    "catapp.db_sha256": "11bfc2a2f5563035dba885cc85b161ff88784f76caa7933907e275acc8910f8d",
+    "adsorption.db_sha256": "2ea151bbf599868fb48d615b784f8bf9c82cac94f51baf85697e1c28e025e9bf"
+  },
+  "n_total_catapp": 3269,
+  "n_dissociation_all": 963,
+  "n_excluded_sparse_strata_lt_8": 338,
+  "naive_pooled_all_963": {
+    "n_reactions": 963,
+    "slope": 0.647,
+    "intercept_eV": 0.971,
+    "r_squared": 0.6378,
+    "MAE_eV": 0.649,
+    "outliers_gt_0.4eV_frac": 0.5628
+  },
+  "naive_pooled_same_625": {
+    "n_reactions": 625,
+    "slope": 0.618,
+    "intercept_eV": 0.862,
+    "r_squared": 0.6393,
+    "MAE_eV": 0.721,
+    "outliers_gt_0.4eV_frac": 0.6192
+  },
+  "three_surface_geometry_scales": {
+    "Scale_1_Terrace_111_0001": {
+      "n_reactions": 286,
+      "slope": 0.528,
+      "intercept_eV": 0.847,
+      "r_squared": 0.4462,
+      "MAE_eV": 0.611,
+      "outliers_gt_0.4eV_frac": 0.528
+    },
+    "Scale_2_Open_100_110": {
+      "n_reactions": 88,
+      "slope": 0.672,
+      "intercept_eV": 0.622,
+      "r_squared": 0.7678,
+      "MAE_eV": 0.566,
+      "outliers_gt_0.4eV_frac": 0.4318
+    },
+    "Scale_3_Stepped_211_Defect": {
+      "n_reactions": 577,
+      "slope": 0.664,
+      "intercept_eV": 1.078,
+      "r_squared": 0.6693,
+      "MAE_eV": 0.637,
+      "outliers_gt_0.4eV_frac": 0.5546
+    }
+  },
+  "strictly_stratified_same_625": {
+    "n_reactions": 625,
+    "n_strata": 60,
+    "min_max_median_stratum_n": [
+      8,
+      14,
+      10
+    ],
+    "insample_MAE_eV": 0.105,
+    "insample_outliers_gt_0.4eV_frac": 0.032,
+    "LOO_CV_heldout_MAE_eV": 0.134,
+    "LOO_CV_heldout_outliers_gt_0.4eV_frac": 0.0736
+  },
+  "dft_functional_artifact_check_vs_gold_RPA_EXX": {
+    "n_benchmark_systems": 200,
+    "PBE_minus_RPA_EXX_MAE_eV": 0.189,
+    "RPBE_minus_RPA_EXX_MAE_eV": 0.212,
+    "RPBE_minus_LDA_cross_functional_spread_eV": 0.866
+  }
+}

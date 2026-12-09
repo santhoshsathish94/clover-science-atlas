@@ -1,0 +1,54 @@
+{
+  "inquiry_id": "OPEN-WORLD-EARTH-03",
+  "source": "USGS FDSN Event Web Service (earthquake.usgs.gov)",
+  "scales": [
+    {
+      "scale": "Scale_1_California_M3.2+",
+      "sha256": "2b8eebc1bb019846",
+      "n_events_ge_Mc": 2721,
+      "Mc": 3.5,
+      "mainshock_threshold": 6.0,
+      "n_mainshocks_raw": 7,
+      "n_mainshocks_decontaminated": 6,
+      "background_mean_b": 1.0016,
+      "pre_mainshock_raw_mean_b": 1.0086,
+      "pre_mainshock_clean_mean_b": 1.0364,
+      "raw_ROC_AUC_low_b": 0.469,
+      "raw_p_value": 0.613,
+      "decontaminated_ROC_AUC_low_b": 0.388,
+      "decontaminated_p_value": 0.8284
+    },
+    {
+      "scale": "Scale_2_JapanKuril_M4.5+",
+      "sha256": "e9db42f7c4e2af83",
+      "n_events_ge_Mc": 5453,
+      "Mc": 4.7,
+      "mainshock_threshold": 6.8,
+      "n_mainshocks_raw": 24,
+      "n_mainshocks_decontaminated": 12,
+      "background_mean_b": 1.3382,
+      "pre_mainshock_raw_mean_b": 1.2718,
+      "pre_mainshock_clean_mean_b": 1.4013,
+      "raw_ROC_AUC_low_b": 0.575,
+      "raw_p_value": 0.1067,
+      "decontaminated_ROC_AUC_low_b": 0.426,
+      "decontaminated_p_value": 0.8083
+    },
+    {
+      "scale": "Scale_3_Global_M5.0+",
+      "sha256": "4f358674d5ced498",
+      "n_events_ge_Mc": 10387,
+      "Mc": 5.2,
+      "mainshock_threshold": 7.3,
+      "n_mainshocks_raw": 67,
+      "n_mainshocks_decontaminated": 21,
+      "background_mean_b": 1.1734,
+      "pre_mainshock_raw_mean_b": 1.0922,
+      "pre_mainshock_clean_mean_b": 1.122,
+      "raw_ROC_AUC_low_b": 0.627,
+      "raw_p_value": 0.0005,
+      "decontaminated_ROC_AUC_low_b": 0.575,
+      "decontaminated_p_value": 0.1224
+    }
+  ]
+}

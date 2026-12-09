@@ -1,0 +1,65 @@
+{
+  "inquiry_id": "OPEN-WORLD-NET-05",
+  "networks": [
+    {
+      "network": "Scale1_Bio_Yeast_Interactome",
+      "domain": "biology",
+      "sha256": "a33d7236b90b6f6c",
+      "n_nodes": 21538,
+      "max_deg": 2130,
+      "k_min": 55,
+      "n_tail": 3278,
+      "alpha_mle": 2.39,
+      "vuong_Z_pl_vs_ln": -7.769,
+      "verdict": "LOGNORMAL_FAVORED"
+    },
+    {
+      "network": "Scale1_Tech_P2P_Gnutella08",
+      "domain": "technology",
+      "sha256": "cb3019062be21e55",
+      "n_nodes": 6301,
+      "max_deg": 97,
+      "k_min": 13,
+      "n_tail": 956,
+      "alpha_mle": 4.631,
+      "vuong_Z_pl_vs_ln": 9.09,
+      "verdict": "POWER_LAW_FAVORED"
+    },
+    {
+      "network": "Scale2_Collab_Physics_GrQc",
+      "domain": "science_net",
+      "sha256": "a254442cdf5d6847",
+      "n_nodes": 5241,
+      "max_deg": 81,
+      "k_min": 9,
+      "n_tail": 835,
+      "alpha_mle": 2.489,
+      "vuong_Z_pl_vs_ln": -5.462,
+      "verdict": "LOGNORMAL_FAVORED"
+    },
+    {
+      "network": "Scale2_Tech_Internet_AS2007",
+      "domain": "technology",
+      "sha256": "34ce3d63dc03bbba",
+      "n_nodes": 26475,
+      "max_deg": 2628,
+      "k_min": 5,
+      "n_tail": 2536,
+      "alpha_mle": 2.111,
+      "vuong_Z_pl_vs_ln": -0.701,
+      "verdict": "INDISTINGUISHABLE_FINITE_TAIL"
+    },
+    {
+      "network": "Scale3_Social_Email_Enron",
+      "domain": "social",
+      "sha256": "55cfead79b1f0161",
+      "n_nodes": 36692,
+      "max_deg": 1383,
+      "k_min": 11,
+      "n_tail": 5777,
+      "alpha_mle": 1.998,
+      "vuong_Z_pl_vs_ln": -8.368,
+      "verdict": "LOGNORMAL_FAVORED"
+    }
+  ]
+}

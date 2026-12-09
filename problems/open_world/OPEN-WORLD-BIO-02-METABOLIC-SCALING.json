@@ -1,0 +1,114 @@
+{
+  "inquiry_id": "OPEN-WORLD-BIO-02",
+  "dataset": "HAGR AnAge public database",
+  "dataset_sha256": "e3ddb66e32e973a79932859ba53013e8f60d957c6ec01c6eb573e3ea3018d630",
+  "pooled_all_species": {
+    "n_species": 627,
+    "mass_range_g": [
+      0.76,
+      3672000.0
+    ],
+    "free_slope": 0.7132,
+    "slope_se": 0.0134,
+    "quad_c2": 0.01109,
+    "curvature_p_value": 0.2502,
+    "delta_AIC_vs_quad": {
+      "kleiber_3_4": 4.8,
+      "surface_2_3": 9.29,
+      "free_linear": -0.67,
+      "quadratic": 0.0
+    }
+  },
+  "mammalia_all": {
+    "n_species": 422,
+    "mass_range_g": [
+      2.4,
+      3672000.0
+    ],
+    "free_slope": 0.7091,
+    "slope_se": 0.0079,
+    "quad_c2": 0.03646,
+    "curvature_p_value": 6.616e-11,
+    "delta_AIC_vs_quad": {
+      "kleiber_3_4": 65.09,
+      "surface_2_3": 67.04,
+      "free_linear": 40.99,
+      "quadratic": 0.0
+    }
+  },
+  "aves_all": {
+    "n_species": 171,
+    "mass_range_g": [
+      3.0,
+      100000.0
+    ],
+    "free_slope": 0.6549,
+    "slope_se": 0.0097,
+    "quad_c2": -0.00469,
+    "curvature_p_value": 0.616,
+    "delta_AIC_vs_quad": {
+      "kleiber_3_4": 73.88,
+      "surface_2_3": -2.24,
+      "free_linear": -1.74,
+      "quadratic": 0.0
+    }
+  },
+  "mammalia_3_mass_scales": {
+    "Scale_1_Small_lt_50g": {
+      "n_species": 119,
+      "mass_range_g": [
+        2.4,
+        49.9
+      ],
+      "free_slope": 0.5825,
+      "slope_se": 0.0619,
+      "quad_c2": -0.06292,
+      "curvature_p_value": 0.739,
+      "delta_AIC_vs_quad": {
+        "kleiber_3_4": 3.35,
+        "surface_2_3": -2.02,
+        "free_linear": -1.89,
+        "quadratic": 0.0
+      }
+    },
+    "Scale_2_Medium_50g_5kg": {
+      "n_species": 237,
+      "mass_range_g": [
+        53.0,
+        4842.2
+      ],
+      "free_slope": 0.6898,
+      "slope_se": 0.0157,
+      "quad_c2": 0.03306,
+      "curvature_p_value": 0.2911,
+      "delta_AIC_vs_quad": {
+        "kleiber_3_4": 11.6,
+        "surface_2_3": -0.68,
+        "free_linear": -0.87,
+        "quadratic": 0.0
+      }
+    },
+    "Scale_3_Large_ge_5kg": {
+      "n_species": 66,
+      "mass_range_g": [
+        5444.0,
+        3672000.0
+      ],
+      "free_slope": 0.7939,
+      "slope_se": 0.0494,
+      "quad_c2": -0.03148,
+      "curvature_p_value": 0.6052,
+      "delta_AIC_vs_quad": {
+        "kleiber_3_4": -2.91,
+        "surface_2_3": 2.78,
+        "free_linear": -1.72,
+        "quadratic": 0.0
+      }
+    }
+  },
+  "within_family_controlled_slope": {
+    "slope": 0.7236,
+    "se": 0.0152,
+    "n_species": 296
+  }
+}
