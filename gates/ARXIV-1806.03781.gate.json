@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1806.03781",
+  "md_path": "streams/engineering/solved/2018-noise-based-control-of-opinion-dynamics-arxiv-1806.03781.md",
+  "md_sha256": "112984a9b74bb1c536f33313aee4a0baed636f410a0c51a8dae7217fae6b9b3e",
+  "source_sha256": "173ce9c41335bb9565332a9cda6ee70261d52fe3f50ecd7e3c548cca9aad64da",
+  "canonical_title": "Noise-based control of opinion dynamics",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:39:41.027015+00:00"
+}
