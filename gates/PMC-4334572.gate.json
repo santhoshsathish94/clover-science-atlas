@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4334572",
+  "md_path": "streams/medicine/solved/2014-organoid-models-of-human-and-mouse-ductal-pancreatic-cancer-pmc-4334572.md",
+  "md_sha256": "b82575808ed23f18228168891de8ce55789761c07b9ca5c367d2efdeebd91e62",
+  "source_sha256": "21c0456f5806f95dba3289e440c35f7d8e65f38da584e2761ca804372aa6f28f",
+  "canonical_title": "Organoid Models of Human and Mouse Ductal Pancreatic Cancer",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:03:47.064679+00:00"
+}
