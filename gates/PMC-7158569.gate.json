@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7158569",
+  "md_path": "streams/mathematics/solved/2020-early-dynamics-of-transmission-and-control-of-covid-19-a-mathematica-pmc-7158569.md",
+  "md_sha256": "2960b84cd49b17656cecc826a58065915ebca3c1cd02763d3ff6f37e8a9f94e6",
+  "source_sha256": "4f1e095d9088d2379797053575b696ff01ef8d2bb4fb79637ac2c44bb8714897",
+  "canonical_title": "Early dynamics of transmission and control of COVID-19: a mathematical modelling study",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:30:50.665040+00:00"
+}
