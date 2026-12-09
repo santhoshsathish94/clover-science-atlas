@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2410.21845",
+  "md_path": "streams/engineering/solved/2025-precise-and-dexterous-robotic-manipulation-via-human-in-the-loop-rei-arxiv-2410.21845.md",
+  "md_sha256": "9aa972400fb167592e53bf16b71535c0f4fc032ac3ad366d6e5f9dbf96b02171",
+  "source_sha256": "28d59267864f423d0933210d15ba25a9035325d179304ce6005ec1dcdfd1efdb",
+  "canonical_title": "Precise and dexterous robotic manipulation via human-in-the-loop reinforcement learning",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:37:33.309275+00:00"
+}

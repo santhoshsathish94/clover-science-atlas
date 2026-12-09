@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:30 UTC] `W2049176600` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review ("This review is intended to serve both, experts and newcomers in the field" [s:005]) surveyi
 - [2026-12-09 02:30 UTC] `W2982936646` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a categorical review of Digital Twin technology. Span s:002 states "the methodology for producing the categorical re
 - [2026-12-09 02:31 UTC] `ARXIV-1112.3488` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:31 UTC] `W2001965107` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/survey of state-of-the-art control strategies and trends in microgrid control, authored by an IEEE task for
@@ -19,3 +18,4 @@
 - [2026-12-09 02:37 UTC] `ARXIV-1902.10265` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is explicitly a forward-looking vision and opinion piece. Span s:002 states "we present a holistic, forward-looking vision" and "w
 - [2026-12-09 02:37 UTC] `ARXIV-1912.05610` (`quarantined`): Quarantined on ['missing_section:## 1. What Was the Problem?'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:37 UTC] `ARXIV-2503.07511` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
+- [2026-12-09 02:37 UTC] `ARXIV-2410.21845` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
