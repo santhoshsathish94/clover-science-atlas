@@ -165,7 +165,11 @@ def call_role(
 ) -> tuple[str, dict[str, Any]]:
     """Execute role with live grown CONTEXT.md, picking an idle GPU in pool_candidates when available."""
     sys_prompt = load_live_role_prompt(role_eid, stream=stream)
-    candidates = pool_candidates or [role_eid]
+    # 12 + 12 Split: Loop 1 (Research-Paper Atlas) executes physically ONLY on eng-00..eng-11 (BoxA+BoxB+BoxC = 12 GPUs);
+    # role_eid keeps its dedicated CONTEXT.md & provenance, while eng-12..eng-23 are reserved 100% for Loop 2 Open-Problem Research!
+    _atlas_12 = [f"eng-{i:02d}" for i in range(12)]
+    _raw_cands = pool_candidates or [role_eid]
+    candidates = [c for c in _raw_cands if c in _atlas_12] + [c for c in _atlas_12 if c not in _raw_cands]
     exec_eid = None
     for cand in candidates:
         if not state.fleet.eng_locks[cand].locked() and state.fleet.is_healthy(cand):
@@ -1166,7 +1170,7 @@ def main() -> None:
             time.sleep(20)
 
     threads: list[threading.Thread] = []
-    for w_i in range(34):
+    for w_i in range(18):
         t = threading.Thread(target=fair_work_stealing_loop, args=(w_i,), name=f"pipe-{w_i:02d}", daemon=True)
         t.start()
         threads.append(t)
