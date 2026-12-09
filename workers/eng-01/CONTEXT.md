@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:12 UTC] `W1980911747` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is explicitly a comparative benchmark study ("a snapshot of the state of the art in affine covariant region detectors, and compare
 - [2026-12-09 03:12 UTC] `W2773314609` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports empirical findings from two large-scale surveys (202 and 724 participants) examining correlations between sense of presenc
 - [2026-12-09 03:12 UTC] `ARXIV-2506.13538` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical study that surveys 1,899 open-source MCP servers, cataloguing their health, security, and maintainability characte
 - [2026-12-09 03:12 UTC] `ARXIV-1811.06128` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("This paper surveys the recent attempts…") and a methodological perspective/tour d'horizon. Spans s:001–s:
@@ -27,3 +26,4 @@ Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity
 - [2026-12-09 03:24 UTC] `ARXIV-1803.08494` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:25 UTC] `ARXIV-1505.03540` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:28 UTC] `ARXIV-2511.07820` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:33 UTC] `ARXIV-1709.01507` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=unclassified_novel)

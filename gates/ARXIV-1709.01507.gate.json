@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1709.01507",
+  "md_path": "streams/computer-science/solved/2019-squeeze-and-excitation-networks-arxiv-1709.01507.md",
+  "md_sha256": "2754e2ac4894aa5d6b4e9712fb22656922afe10322d853df2c096378838baed8",
+  "source_sha256": "a9a84474c64586e8046ca8e62bcd60c9d2bc2e6121de60d753629d08aaf3fbfa",
+  "canonical_title": "Squeeze-and-Excitation Networks",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:33:48.449012+00:00"
+}
