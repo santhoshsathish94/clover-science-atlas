@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2720140",
+  "md_path": "streams/computer-science/solved/2008-minimization-of-region-scalable-fitting-energy-for-image-segmentatio-pmc-2720140.md",
+  "md_sha256": "9ed335c983a7e91f77a3216e9a9be14ac9325c02fa24c567ed64208155870a2c",
+  "source_sha256": "356f193d29cd5e95b3668fd28eaae6e0e4cfcc56ff2fbc8aa5496251355876e8",
+  "canonical_title": "Minimization of Region-Scalable Fitting Energy for Image Segmentation",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:01:13.949543+00:00"
+}
