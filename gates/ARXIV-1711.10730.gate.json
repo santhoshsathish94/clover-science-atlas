@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1711.10730",
+  "md_path": "streams/computer-science/solved/2018-heterogeneous-information-network-embedding-for-recommendation-arxiv-1711.10730.md",
+  "md_sha256": "1621e1f6b6c5bd184e7a5849b1ce06fcc4a0878d0eb87ca17deb36d7c9ddae04",
+  "source_sha256": "762d50f1cce092d56c63e3d116d3caf0f8f2c9b9b40ba2c052e9115af44a69f8",
+  "canonical_title": "Heterogeneous Information Network Embedding for Recommendation",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:32:38.703620+00:00"
+}
