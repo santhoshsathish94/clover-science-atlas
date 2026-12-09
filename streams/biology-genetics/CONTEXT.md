@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:09 UTC] `PMC-2852113` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 02:11 UTC] `PMC-3471149` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:11 UTC] `PMC-2749494` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:12 UTC] `PMC-6323933` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper describes the NHGRI-EBI GWAS Catalog, a curated database resource that aggregates published GWAS results, summary statistics, and
@@ -19,3 +18,4 @@
 - [2026-12-09 02:21 UTC] `PMC-5556182` (`quarantined`): Quarantined on ['blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:21 UTC] `PMC-2852113` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 02:23 UTC] `PMC-3471149` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 02:25 UTC] `PMC-3272464` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
