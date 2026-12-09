@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1308.3194",
+  "md_path": "streams/materials/solved/2013-terahertz-metamaterials-for-linear-polarization-conversion-and-anoma-arxiv-1308.3194.md",
+  "md_sha256": "23e98564d9c0fa29f4d1c53e2915f95652a767cb27b1c2122b33f86e845b61e8",
+  "source_sha256": "d3f1c6d94f5d46a8839a75fa9890860e5d8ddc717d2020d8827c114d8e0d965e",
+  "canonical_title": "Terahertz Metamaterials for Linear Polarization Conversion and Anomalous Refraction",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:38:57.714511+00:00"
+}
