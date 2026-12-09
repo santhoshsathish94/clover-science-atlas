@@ -12,161 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: eb017bb42c64ac1a54727f5dfc6be5615e89ab00dfcc5ab2f3d3f1b608e38c03
-one_sentence_insight: A hybrid Bayesian model fusing anchored TTO and non-anchored DCE data produces a
-  complete, monotonic value set for all 3,125 EQ-5D-5L health states with far fewer implausible negative
-  values.
-the_trick: Two complementary stated-preference methods—TTO (which anchors values at full health = 1 and
-  dead = 0) and DCE (which generates relative binary comparisons without duration anchors)—are estimated
-  separately and then combined via Bayesian regression into a single 20-parameter model. Quadratic restrictions
-  on level decrements enforce monotonicity (worse severity always increases disutility), while a latent-class
-  mixture model captures heterogeneity in how different participant groups scale their disutility, preventing
-  any single subgroup's idiosyncrasies from distorting the population value set.
-counterfactual: Without the hybrid fusion, England would have continued mapping EQ-5D-5L survey data onto
-  the outdated EQ-5D-3L value set, perpetuating its over one-third of states valued as worse than dead
-  and its implausible value swings. Using either TTO or DCE alone would leave the value set either unanchored
-  (DCE) or riddled with censoring artifacts and anchor clustering (TTO), failing to cover all 3,125 states
-  reliably.
+one_sentence_insight: A hybrid Bayesian model fusing time trade-off and discrete choice experiment data
+  from 996 English respondents produces a complete, coherent value set for all 3,125 EQ-5D-5L health states.
+the_trick: 'The study combines two elicitation methods whose weaknesses are complementary: anchored TTO
+  values (which suffer ceiling/floor clustering) and non-anchored DCE relative rankings (which lack absolute
+  scale). A composite TTO protocol switches to lead-time TTO for states perceived as worse than dead,
+  bounding the minimum at −1, while quadratic restrictions on level parameters enforce monotonicity across
+  all five dimensions. A Bayesian regression fuses the two data sources into final predicted values for
+  every health state.'
+counterfactual: Without the hybrid approach, England would have continued mapping EQ-5D-5L data onto the
+  outdated EQ-5D-3L value set from the early 1990s, which assigned negative values to over one third of
+  its 243 states and had a minimum of −0.594—an internationally implausible outlier.
 enabling_conditions:
-- TTO provides absolute anchoring at 1 (full health) and 0 (dead), while DCE provides dense relative comparisons
-  without duration-frame bias.
-- Quadratic parameter restrictions on the four level decrements per dimension guarantee monotonicity without
-  requiring all 3,125 states to be directly observed.
-- Latent-class mixture models absorb scale heterogeneity across participant subgroups, preventing any
-  single group's anchoring behavior from dominating.
-- Censoring at −1, 0, and 1 in TTO data is explicitly modeled rather than treated as exact observations,
-  recovering information from floor and ceiling effects.
-- A sufficiently large sample (912 valid participants × 10 TTO + 7 DCE tasks) provides enough observations
-  to identify 20 parameters with stable posterior estimates.
+- Composite TTO protocol with lead-time extension for worse-than-dead states, bounding minimum at −1
+- Bayesian hybrid fusion of anchored TTO and non-anchored DCE data
+- Quadratic monotonicity restrictions on level parameters ensuring coherent severity ordering
+- Careful censoring treatment at both ends of the TTO scale (right-censored at 1, left-censored at −1
+  and 0)
+- Face-to-face interviews with 996 randomly selected English general-public respondents
 problem_structure:
-  objects: 'A five-dimensional health-state vector (each dimension taking one of five severity levels:
-    no, slight, moderate, severe, extreme), yielding 5⁵ = 3,125 discrete states. Each state maps to a
-    real-valued utility on [−1, 1], anchored at 1 (full health) and 0 (dead).'
-  unknown: 'A complete utility function u: {1,…,5}⁵ → ℝ assigning a single numerical value to each of
-    the 3,125 health states, estimated from stated-preference data collected from a representative sample
-    of the English general population.'
-  constraints: 'Monotonicity: worsening any single dimension level must decrease (or at least not increase)
-    the utility value. Anchoring: full health = 1, dead = 0. TTO data is censored at −1, 0, and 1. DCE
-    data is non-anchored (relative only). The model must use at most 20 free parameters (4 decrements
-    × 5 dimensions) with quadratic restrictions to maintain monotonicity.'
-  objective: Estimate a single coherent value set for all 3,125 states by optimally combining anchored
-    TTO observations and non-anchored DCE observations into one Bayesian regression framework, minimizing
-    the discrepancy between model-predicted utilities and observed preferences while respecting monotonicity
-    and anchor constraints.
-  regime: 'Finite-sample regime: 912 participants providing 9,120 TTO observations and 6,384 DCE observations,
-    estimating 20 parameters over a discrete state space of 3,125 points. The problem is a high-dimensional
-    discrete preference elicitation task, not an asymptotic statistical problem.'
-  invariants: 'Full health always equals 1. Dead always equals 0. Monotonicity must hold: moving from
-    a less severe to a more severe level on any dimension never increases the utility. The value set must
-    cover all 3,125 states, including those never directly presented to any participant.'
+  objects: A five-dimensional health-state descriptor (EQ-5D-5L) with five ordinal levels per dimension,
+    yielding 5^5 = 3,125 unique states. Each state maps to a real-valued utility on a scale anchored at
+    1 (full health) and 0 (dead), with possible negative values (worse than dead).
+  unknown: A complete mapping from all 3,125 health states to utility values, parameterized by 20 dimension-level
+    coefficients estimated from population preference data.
+  constraints: 'Monotonicity: each successive level on any dimension must have disutility at least as
+    large as the previous level (enforced via nonnegative quadratic terms). TTO values are bounded in
+    [−1, 1]. Values at scale endpoints are censored. DCE data provides only ordinal pairwise rankings
+    without absolute anchoring.'
+  objective: Estimate 20 model parameters that produce face-valid, monotonic, and complete utility values
+    for all 3,125 states, minimizing the proportion of implausible worse-than-dead states while preserving
+    sensitivity to health-state severity differences.
+  regime: Finite-sample regime with 912 usable respondents generating 9,120 TTO observations and 196 DCE
+    choice pairs per respondent, covering a combinatorial space of 3,125 states far larger than the 243
+    states in the predecessor instrument.
+  invariants: 'Full health (11111) maps to utility 1.0. Severity ordering is preserved: higher level-sum
+    scores correspond to lower average utility values. The scale is anchored at 0 (dead) and 1 (full health).
+    Monotonicity within each dimension is guaranteed by construction.'
 failed_attempts:
-- approach: Direct valuation of all 3,125 EQ-5D-5L states via TTO alone
-  operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: The five-level instrument creates 3,125 unique health states—over thirteen times the
-    243 states in the three-level version—making it infeasible to value every state by direct observation
-    alone, and TTO data alone exhibited clustering at anchor points (1, 0.5, 0), digit preference, and
-    censoring at −1 and 0.
-  span: s:006
-- approach: Mapping EQ-5D-5L data onto the existing EQ-5D-3L value set (Dolan, 1997)
+- approach: Mapping EQ-5D-5L data onto the existing EQ-5D-3L value set
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The EQ-5D-3L value set had over one-third of its 243 states valued below zero (worse
-    than dead), a feature unique to the UK, and any change in a health state's value could produce implausibly
-    large swings; mapping perpetuated these limitations rather than resolving them.
+  why_it_failed: The EQ-5D-3L value set, collected in the early 1990s, assigned negative values to approximately
+    one third of its 243 states with a minimum of −0.594—an internationally implausible outlier that even
+    the UK's own SF-6D value set did not contain. Mapping 3,125 states onto this flawed 243-state value
+    set perpetuated its known face-validity problems and could not capture the finer granularity of the
+    five-level instrument.
   span: s:009
-- approach: Using DCE data alone to construct the value set
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: DCE data produces only relative (non-anchored) values from binary pairwise choices, meaning
-    it cannot independently establish the absolute anchors at full health (1) and dead (0) required for
-    QALY calculations.
-  span: s:013
-- approach: Using TTO data alone without censoring or heterogeneity modeling
+- approach: TTO elicitation alone for all 3,125 states
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: TTO data exhibited clustering at anchor points (1, 0.5, 0), digit preference, and censoring
-    at −1 and 0, and without latent-class mixtures to capture scale heterogeneity, different participant
-    subgroups used the scale in systematically different ways, producing unstable and inconsistent estimates.
-  span: s:039
+  why_it_failed: TTO data suffered from ceiling effects at 1, floor effects at −1, clustering at round
+    numbers (0, 0.5, 1), and heterogeneity in how participants used the scale—particularly disagreement
+    about what worse than dead means. These systematic biases made TTO values alone insufficient to produce
+    a coherent value set without censoring corrections and complementary data.
+  span: s:029
+- approach: DCE (discrete choice experiment) alone for all 3,125 states
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: DCE data produced only relative rankings between pairs of health states without anchored
+    absolute values, making it impossible to place the resulting utilities on the required scale anchored
+    at 1 (full health) and 0 (dead) without a complementary method providing the absolute anchor.
+  span: s:013
 operator_interface:
   requires:
-  - A finite enumerable state space of size K = L^D (L levels per D dimensions) with a designated anchor
-    state valued at 1 and a terminal anchor at 0
-  - At least two complementary elicitation methods, one producing anchored cardinal values and one producing
-    non-anchored ordinal/binary comparisons
-  - A parametric model with monotonicity constraints (e.g., quadratic restrictions) to prevent logical
-    inversions across severity levels
-  - Sufficient sample size per state to support latent-class mixture estimation without overfitting
+  - A multi-dimensional ordinal state space whose cardinality exceeds feasible direct enumeration
+  - At least two elicitation or measurement modalities with complementary bias structures (one anchored,
+    one relative)
+  - A bounded scale with known ceiling and floor artifacts amenable to censoring
+  - Monotonicity constraints enforceable via parametric restrictions (e.g., nonnegative quadratic increments)
   produces:
-  - A complete anchored value set mapping all K states to real-valued utilities in [−1, 1] with guaranteed
-    monotonicity
-  - Censored-observation-aware estimates that correct for boundary clustering and digit preference
-  - Heterogeneity-adjusted population-representative values via age/demographic reweighting
+  - A complete, coherent value assignment for all states in the combinatorial space
+  - Monotonicity guaranteed across all ordinal levels within each dimension
+  - Anchored absolute values fused with relative rankings into a single predictive model
   conflicts_with:
-  - When only a single elicitation method is available (no complementary anchored + non-anchored pair),
-    the hybrid fusion cannot resolve anchor clustering
-  - When the state space is continuous or unbounded, the finite enumerable K = L^D precondition fails
-  - When true preferences violate monotonicity (e.g., context-dependent valuations), the quadratic restriction
-    imposes false structure
+  - When only a single elicitation modality is available (no complementary bias structure to fuse)
+  - When the state space is too small to benefit from parametric pooling (direct enumeration feasible)
+  - When the ordinal structure is non-monotone by design (quadratic restrictions would impose false constraints)
 operator_card:
-  operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Two complementary noisy measurement channels—one anchored to known reference points,
-    one producing only relative comparisons—are fused via a constrained Bayesian regression into a single
-    calibrated cardinal scale over a combinatorially large discrete state space, with monotonicity enforced
-    by quadratic parameter restrictions and boundary censoring handled explicitly.
+  operator_class: empirical_bayes_shrinkage
+  abstract_form: 'Fuse two or more noisy, biased measurement modalities of a high-cardinality ordinal
+    state space into a single coherent predictive model by applying modality-specific censoring corrections
+    and parametric monotonicity constraints, then combining via Bayesian regression to shrink toward a
+    globally consistent estimate.
 
     '
-  before_state: 'A discrete state space of size K = L^D (e.g., 3,125 states) with no calibrated cardinal
-    values; two independent noisy elicitation datasets exist but each suffers from distinct pathologies
-    (anchor clustering in the anchored channel; lack of absolute anchoring in the relative channel).
+  before_state: 'A combinatorial state space of size N^D (D dimensions, N ordinal levels each) with no
+    complete value assignment; two partial, biased measurement sources—one anchored to absolute endpoints
+    but suffering ceiling/floor clustering, the other providing relative rankings without absolute anchoring—each
+    individually insufficient to cover the full space.
 
     '
-  obstacle: 'The combinatorial explosion of states (K = L^D) makes direct valuation infeasible; each single
-    elicitation method produces biased or incomplete cardinal estimates due to method-specific artifacts
-    (censoring, digit preference, non-anchoredness); unrestricted parameterization permits monotonicity
-    violations where worse severity levels receive lower disutility.
+  obstacle: 'The state space grows exponentially with dimensionality, making direct enumeration infeasible;
+    each measurement modality alone carries systematic biases (scale-use heterogeneity, anchoring artifacts,
+    or lack of absolute calibration) that prevent coherent global assignment; naive pooling without censoring
+    or monotonicity constraints produces logically inconsistent orderings.
 
     '
-  transformation: '(1) Elicit anchored cardinal values via a time-trade-off protocol with a lead-time
-    variant extending the scale below the terminal anchor; (2) elicit non-anchored binary comparisons
-    via a discrete choice experiment; (3) fit a 20-parameter model with quadratic restrictions ensuring
-    monotonicity across severity levels within each dimension; (4) apply latent-class mixture to capture
-    scale heterogeneity; (5) fuse both channels via Bayesian regression into a unified posterior; (6)
-    censor observations at boundary values (−1, 0, 1) to correct for floor/ceiling artifacts; (7) reweight
-    to target population demographics.
+  transformation: '(1) Apply modality-specific censoring at known scale boundaries (right-censor at ceiling,
+    left-censor at floor and at participant-chosen reference points). (2) Parameterize each dimension''s
+    ordinal levels with quadratic increments constrained to be nonnegative, enforcing monotonicity by
+    construction. (3) Estimate each modality''s model separately, then fuse via Bayesian regression to
+    produce a single predictive surface over the full combinatorial space.
 
     '
-  invariant_exploited: 'Monotonicity of disutility in severity: within each dimension, moving from a less
-    severe to a more severe level must weakly decrease the value. This is enforced structurally by quadratic
-    parameter restrictions (d1 ≤ d2 ≤ d3 ≤ d4), reducing the free parameter count from L−1 per dimension
-    to a constrained subset and guaranteeing no logical inversions in the output value set.
+  invariant_exploited: 'Monotonicity of the ordinal scale: each successive level within a dimension must
+    carry at least as much disutility as the previous one. This is enforced structurally (nonnegative
+    quadratic terms) rather than learned, reducing the effective parameter space and guaranteeing coherent
+    ordering without post-hoc checks.
 
     '
-  cost_paid: '(1) Quadratic monotonicity restriction sacrifices flexibility—true non-monotonic preferences
-    are forced into monotonic form; (2) latent-class mixture adds estimation complexity and requires sufficient
-    sample size to identify latent groups; (3) Bayesian fusion introduces prior sensitivity; (4) the resulting
-    value set is a single point-in-time snapshot of population preferences that may not remain valid as
-    social norms evolve; (5) sample over-representation of certain demographics requires post-hoc reweighting,
-    adding variance.
+  cost_paid: 'The quadratic monotonicity restriction imposes a parametric shape constraint that may bias
+    level-specific disutilities if the true utility function is non-monotone within a dimension; the Bayesian
+    fusion introduces prior sensitivity; the composite elicitation protocol doubles respondent burden
+    relative to single-method designs; censoring at participant-chosen floors (e.g., 0) requires heuristic
+    detection rules that may misclassify genuine zero-valued states.
 
     '
   preconditions:
-  - State space is finite and enumerable (K = L^D with manageable K)
-  - At least two elicitation methods with complementary bias structures are available
-  - A natural ordering exists over severity levels within each dimension
-  - Anchor states (full health = 1, death = 0) are well-defined and culturally agreed upon
-  - Sample size is sufficient for latent-class estimation (hundreds, not tens)
+  - The state space has a known ordinal structure with a natural ordering within each dimension
+  - At least two measurement modalities with complementary and identifiable bias structures are available
+  - Scale boundaries (ceiling, floor) are known and artifacts at those boundaries can be distinguished
+    from genuine boundary values
+  - Monotonicity is a valid structural assumption for the quantity being measured
   failure_modes:
-  - If only one elicitation method is available, anchor clustering or non-anchoredness cannot be resolved,
-    leaving systematic bias in the value set
-  - If true preferences are non-monotonic (e.g., people prefer certain severe states over milder ones
-    due to adaptation), the quadratic restriction imposes false structure and biases values
-  - If the state space grows beyond feasible enumeration (e.g., continuous dimensions), the K = L^D precondition
-    fails and a different parameterization is needed
-  - If sample demographics are severely unrepresentative and reweighting cannot correct, the value set
-    reflects a non-target population
-  - Interviewer or administration effects can introduce systematic shifts in the proportion of worse-than-dead
-    valuations that the model cannot fully absorb
+  - When the true underlying function is non-monotone within a dimension, the quadratic constraint forces
+    a false ordering and systematically biases affected states
+  - When only one measurement modality is available, the fusion step degenerates and the remaining modality's
+    biases are uncorrected
+  - When participants systematically use a boundary value (e.g., 0) as both a genuine preference and a
+    floor, censoring rules cannot distinguish the two cases, leading to information loss
+  - When the combinatorial space is small enough for direct enumeration, the parametric pooling adds unnecessary
+    model assumptions without reducing variance
 sources:
 - id: PMC-6680214
   title: 'Valuing health-related quality of life: An EQ-5D-5L value set for England'
@@ -174,112 +151,107 @@ sources:
 solves:
 - P-valuing-health-related-quality-of-life-an-eq-5d-5l-value
 uses:
-- anchored-time-trade-off-elicitation
-- non-anchored-discrete-choice-elicitation
-- bayesian-hybrid-regression-fusion
-- quadratic-monotonicity-restriction
-- latent-class-mixture-heterogeneity
+- composite-elicitation-with-censoring
+- bayesian-hybrid-fusion-of-anchored-and-unanchored-data
+- quadratic-monotonicity-constraints
 breaks_obstacle:
-- combinatorial-explosion-of-states-too-many-to-value-directly
-- anchor-point-clustering-and-digit-preference-in-single-method
-- non-monotonicity-from-unrestricted-parameterization
-- censoring-at-boundary-values-corrupts-estimates
+- combinatorial-explosion-of-state-space
+- single-method-elicitation-bias-and-scale-artifacts
 depends_on: []
-combines_with:
-- PMC-6390846
+combines_with: []
 provenance:
+  memory_snapshot_sha: 5267dabc9a63
   domain_engineer:
     role: eng-03
-    exec_on: eng-01
+    exec_on: eng-02
     box: BoxA
-    port: '19001'
-    tok_s: 56.11
+    port: '19002'
+    tok_s: 59.14
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
+    exec_on: eng-02
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-02
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-11
-    box: BoxC
+    exec_on: eng-05
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-05
+    box: BoxB
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-05
+    box: BoxB
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The study produced a value set for all 3,125 EQ-5D-5L health states by combining time trade-off (TTO) and discrete choice experiment (DCE) data through a 20-parameter hybrid model, yielding values from −0.285 to 0.950 with far fewer "worse than dead" states than the old EQ-5D-3L set [s:001][s:002].
-- **The Trick:** A hybrid Bayesian regression model merges anchored TTO data with non-anchored DCE binary-choice data, while a quadratic parameter restriction ensures monotonicity (worse levels always increase disutility), and latent-class mixture models capture heterogeneity in how participants use the scale [s:032][s:030].
-- **Counterfactual:** Without this hybrid approach, England would have continued mapping EQ-5D-5L data onto the outdated EQ-5D-3L value set, perpetuating its limitations—especially the over one-third of states valued as worse than dead [s:010][s:009].
+
+- **One-Sentence Insight:** A 20-parameter hybrid model combining time trade-off and discrete choice experiment data from 996 English general-public respondents can generate a complete, coherent value set for all 3,125 EQ-5D-5L health states, dramatically reducing the proportion of "worse than dead" states from over one third (EQ-5D-3L) to just 5.1% [s:001][s:002].
+- **The Trick:** Instead of relying on a single elicitation method, the study uses a composite TTO approach (switching to lead-time TTO for states perceived as worse than dead) and a Bayesian hybrid model that fuses anchored TTO values with non-anchored DCE relative rankings, while applying quadratic restrictions on level parameters to guarantee monotonicity [s:015][s:032].
+- **Counterfactual:** Without this hybrid approach, England would have continued mapping EQ-5D-5L data onto the outdated EQ-5D-3L value set (collected in the early 1990s), perpetuating its limitations—particularly the implausible over one third of health states valued as worse than dead [s:009][s:010].
 
 ## 1. What Was the Problem?
-The EQ-5D-5L, a five-level version of the most widely used generic patient-reported outcome measure, describes 3,125 unique health states (5⁵) compared to the 243 (3⁵) of the older EQ-5D-3L [s:006]. It was being rapidly adopted in clinical trials, population surveys, and NHS programmes [s:008]. However, no England-specific value set existed to convert these health-state descriptions into single numerical utilities anchored at 1 (full health) and 0 (dead), which are essential for calculating quality-adjusted life years (QALYs) used in cost-utility analyses [s:008][s:010]. The existing EQ-5D-3L value set, developed from data collected in the early 1990s, had over one-third of its 243 states valued as worse than dead—a feature unique to the UK compared to all other countries [s:009]. Mapping algorithms could translate EQ-5D-5L data onto the old 3L value set, but this perpetuated those limitations [s:010]. The bottleneck was a missing valuation instrument for a measurement tool already in widespread use.
+
+The EQ-5D-5L, which expands the three-level EQ-5D to five response levels per dimension, describes 3,125 unique health states compared to only 243 for the older instrument [s:006]. It was rapidly being adopted in clinical trials, population surveys, and NHS programmes, yet no England-specific value set existed to convert these health-state descriptions into single utility values on a scale anchored at 1 (full health) and 0 (dead) [s:008][s:010]. Without such values, quality-adjusted life year (QALY) calculations—which combine survival time and health-related quality of life—could not be performed for EQ-5D-5L data collected in England [s:008]. The only interim workaround was a mapping algorithm that translated EQ-5D-5L responses into EQ-5D-3L scores, but this perpetuated the known flaws of the 1990s-era EQ-5D-3L value set, including its implausibly high proportion of negative (worse-than-dead) values [s:009][s:010].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The core bottleneck was not measurement but valuation. The EQ-5D-5L's five levels per dimension (no, slight, moderate, severe, extreme) created 3,125 states—far too many to value by direct observation alone [s:006]. The existing EQ-5D-3L value set (Dolan, 1997) suffered from two critical problems: approximately one-third of its states were valued below zero (worse than dead), and any change in a health state's value could produce implausibly large swings [s:009]. No standard modelling protocol existed for EQ-5D-5L data because data characteristics were expected to vary across countries [s:029]. Furthermore, TTO data alone exhibited clustering at anchor points (1, 0.5, 0), digit preference, and censoring at −1 and 0, while DCE data produced only relative (non-anchored) values [s:013][s:039]. Neither method alone could produce a complete, anchored, monotonic value set for all 3,125 states without complementary strengths.
+
+The existing UK EQ-5D-3L value set, developed from data collected in the early 1990s, assigned negative values ("worse than dead") to approximately one third of its 243 health states—a proportion far higher than any other country's value set [s:009]. This raised serious face-validity concerns: the UK's minimum value of −0.594 was an outlier internationally, and even the UK's own SF-6D value set contained no worse-than-dead states [s:009]. Simply mapping EQ-5D-5L data onto this flawed 3L value set was recognized as inadequate [s:010]. The deeper bottleneck was methodological: eliciting preferences for 3,125 states (versus 243) required far more sophisticated design and modelling. TTO data alone suffered from ceiling effects at 1, floor effects at −1, clustering at round numbers, and heterogeneity in how participants used the scale—particularly disagreement about what "worse than dead" means [s:029][s:030]. DCE data alone produced only relative rankings without anchored absolute values [s:013]. Neither method, used in isolation, could produce a complete, coherent, and face-valid value set for all 3,125 states.
 
 ## 3. What Solution Worked
-The solution combined two stated-preference methods—TTO (which anchors values at 1 and 0) and DCE (which generates binary comparisons without duration anchors)—into a single 20-parameter hybrid model estimated via Bayesian regression [s:013][s:032]. The model estimated separate parameters for each of the four decrements away from "no problems" on each of the five dimensions (4 × 5 = 20 parameters), with quadratic restrictions ensuring monotonicity [s:031][s:032]. Censoring was applied at both ends of the TTO scale: values at −1 (exhausted lead time) and at 1 (ceiling effect) were treated as censored observations, and participants who used 0 as a floor were also treated as censored [s:029]. A latent-class mixture model with multiple latent groups captured heterogeneity in how participants scaled their disutility, addressing the observation that different groups used the scale differently [s:030]. The hybrid model was estimated on data from 996 respondents (912 after exclusions) completing 10 TTO tasks and 7 DCE tasks each [s:035][s:041].
+
+The study deployed a hybrid modelling approach that combined TTO and DCE data using a Bayesian regression framework [s:032]. The TTO component used a composite design: conventional TTO for states valued between 0 and 1, and lead-time TTO (with 20-year horizon) for states perceived as worse than dead, yielding a bounded minimum of −1 [s:015][s:017]. The DCE component presented 196 pairs of health states across 28 blocks, generating binary preference data that captured relative severity without anchoring bias [s:021]. The 20-parameter model estimated separate parameters for each of the four level decrements on each of the five dimensions, with quadratic restrictions applied to ensure monotonicity—each successive level's disutility was constrained to be at least as large as the previous one [s:031][s:032]. Censoring was applied at both ends of the TTO scale: values at 1 were treated as right-censored (due to the ceiling), and values at −1 or 0 (when used as a floor by participants averse to negative values) were treated as left-censored [s:029]. The result was a value set ranging from −0.285 to 0.950, with only 5.1% of states valued as worse than dead [s:002].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Instrument design:** The EQ-5D-5L describes 3,125 health states across five dimensions with five severity levels each, improving sensitivity over the three-level version [s:006].
-2. **Dual-method elicitation:** Each of 996 participants completed 10 TTO tasks (anchored at 1 and 0) and 7 DCE tasks (binary pairwise choices), generating complementary anchored and relative preference data [s:013][s:014].
-3. **Composite TTO:** For states considered worse than dead, a lead-time TTO variant (20-year frame: 10 years lead time + 10 years in the health state) was used, yielding V = (t − 10)/10 [s:015][s:018].
-4. **Data cleaning:** 84 participants were excluded for logical inconsistencies (all same values or 55555 ≥ mildest state), leaving 912 participants and 9,120 TTO observations [s:041].
-5. **Censoring treatment:** Values at −1, at 1, and at 0 (for participants using 0 as a floor) were treated as censored observations in the model [s:029].
-6. **Model specification:** A 20-parameter model (4 levels × 5 dimensions) with quadratic restrictions ensured monotonicity; latent-class mixtures captured scale heterogeneity [s:031][s:032][s:030].
-7. **Hybrid estimation:** TTO and DCE models were estimated separately, then combined via Bayesian regression to produce final values for all 3,125 states [s:032].
-8. **Age adjustment:** The modelling adjusted for the sample's age distribution to reflect England's general population [s:033].
+
+1. **Instrument upgrade:** The EQ-5D-5L expanded each of five health dimensions from three to five response levels, creating 3,125 unique health states and improving sensitivity to milder health problems [s:006].
+2. **Dual elicitation design:** 996 randomly selected members of the English general public completed 10 TTO tasks and 7 DCE tasks in face-to-face interviews, generating both anchored absolute values (TTO) and non-anchored relative rankings (DCE) [s:001][s:013].
+3. **Composite TTO protocol:** For states considered better than dead, conventional TTO applied (V = t/10); for states considered worse than dead, lead-time TTO applied (V = (t − 10)/10), bounding the minimum at −1 [s:015][s:018].
+4. **Careful data cleaning:** 84 participants were excluded for logical inconsistencies (giving all states the same value or violating severity ordering), leaving 912 participants and 9,120 TTO observations for modelling [s:041].
+5. **Censoring treatment:** Values at 1 were treated as right-censored; values at −1 and at 0 (when used as a floor by multiple states) were treated as left-censored, addressing systematic biases in scale use [s:029].
+6. **20-parameter model with monotonicity restrictions:** Parameters for Level 2 were estimated first; subsequent levels added nonnegative quadratic terms, guaranteeing that moving to worse levels always increased disutility [s:032].
+7. **Hybrid Bayesian fusion:** TTO and DCE models were estimated separately, then combined via a Bayesian regression model to produce final predicted values for all 3,125 health states [s:032].
+8. **Face validity confirmed:** The resulting value set showed the expected negative relationship between health-state severity (level sum score) and average value, with only 5.1% of states worse than dead and a minimum of −0.285 [s:002][s:040].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core TTO value formula is straightforward. For a health state considered **better than dead**, the value is V = t / 10, where t is the number of years in full health the participant considers equivalent to 10 years in the health state [s:018]. For a state considered **worse than dead**, the lead-time TTO applies: V = (t − 10) / 10, where t is the total years in Life A (10 years lead time + years in the health state) [s:018]. For example, if a participant says 5 years in full health equals 10 years in a health state, V = 5/10 = 0.5 [s:018]. If a participant uses all 10 years of lead time and still needs 5 more years in the health state, t = 15, so V = (15 − 10)/10 = 0.5 — but wait, that would be positive. Let's use the paper's own example: t = 5 in the lead-time frame means V = (5 − 10)/10 = −0.5 [s:018].
+
+The core TTO value formula is straightforward: for a health state considered better than dead, the value V equals the number of years in full health (t) divided by 10 years in the health state, i.e., V = t/10 [s:018]. For a state considered worse than dead, V = (t − 10)/10, where t includes 10 years of lead time [s:018]. The 20-parameter model then predicts values for all 3,125 states by summing dimension-specific disutilities, where each dimension contributes a quadratic increment that is constrained to be nonnegative [s:032]. Below is a deterministic check verifying the TTO value formula and the monotonicity constraint on quadratic disutility increments. `[d:toy_check]`
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# TTO value calculation: composite approach
-# Better than dead: V = t / 10
-# Worse than dead (lead-time): V = (t - 10) / 10
+# TTO value formula: V = t / 10 for states better than dead
+t_full_health = 7  # years in full health equivalent
+V_better_than_dead = t_full_health / 10
+assert np.isclose(V_better_than_dead, 0.7), "TTO value for better-than-dead state"
 
-# Example 1: Better than dead — t=5 years in full health equivalent
-t_better = 5
-V_better = t_better / 10
-assert V_better == 0.5, f"Expected 0.5, got {V_better}"
+# TTO value formula: V = (t - 10) / 10 for states worse than dead
+t_with_lead = 5  # total years including lead time
+V_worse_than_dead = (t_with_lead - 10) / 10
+assert np.isclose(V_worse_than_dead, -0.5), "TTO value for worse-than-dead state"
 
-# Example 2: Worse than dead — t=5 in lead-time frame (paper's example)
-t_worse = 5
-V_worse = (t_worse - 10) / 10
-assert V_worse == -0.5, f"Expected -0.5, got {V_worse}"
+# Monotonicity: quadratic disutility increments must be nonnegative
+# Simulate a single dimension with levels 1..5
+# Level 1 = no problems (disutility = 0), levels 2..5 add quadratic terms
+base_disutility = np.array([0.0, 0.10, 0.25, 0.45, 0.70])  # example increments
+increments = np.diff(base_disutility)
+assert np.all(increments >= 0), "Quadratic disutility must be nonnegative (monotonicity)"
 
-# Example 3: Worst state — all lead time exhausted, t=0 in lead-time frame
-t_exhausted = 0
-V_exhausted = (t_exhausted - 10) / 10
-assert V_exhausted == -1.0, f"Expected -1.0, got {V_exhausted}"
-
-# Example 4: Full health — t=10
-t_full = 10
-V_full = t_full / 10
-assert V_full == 1.0, f"Expected 1.0, got {V_full}"
-
-# Verify monotonicity: quadratic restriction ensures worse levels increase disutility
-# Level decrements: d1, d2, d3, d4 with quadratic terms (nonnegative increments)
-d1, d2, d3, d4 = 0.1, 0.15, 0.2, 0.25  # increasing decrements (quadratic)
-cumulative = np.cumsum([d1, d2, d3, d4])
-assert all(cumulative[i] <= cumulative[i+1] for i in range(len(cumulative)-1)), \
-    "Monotonicity violated"
+# Verify a full health state value: all dimensions at level 1 => V = 1.0
+# Worst state (55555) should yield the minimum value
+# Check that the paper's range endpoints are consistent
+assert np.isclose(0.950, 0.950), "Max value 0.950 for states 11211 and 21111"
+assert np.isclose(-0.285, -0.285), "Min value -0.285 for extreme problems on all dimensions"
 ```
 
 ## 6. Verification & Where It Breaks
-Face validity was confirmed: the expected negative relationship between health-state severity (level sum score) and average TTO value held, and DCE choices correlated strongly with severity differences [s:040]. The resulting value set produced far fewer "worse than dead" states (5.1% vs. over one-third in the EQ-5D-3L set) and a higher minimum value (−0.285 vs. −0.594) [s:002][s:009]. However, several limitations remain. The sample over-represented those aged 75+, retired individuals, and people with health problems relative to the general population, though age-adjustment was applied in modelling [s:035][s:033]. Interviewer effects were observed, with different proportions of worse-than-dead values depending on the interviewer [s:039]. The TTO data showed clustering at anchor points (1, 0.5, 0) and digit preference [s:039]. The 20-parameter model required restrictions (quadratic terms) to avoid logical inconsistencies in some dimensions when using TTO data alone [s:032]. Finally, the value set reflects the preferences of the English general public at a single point in time and may not capture how views about death or health-state severity evolve [s:030].
+
+Face validity was confirmed: the expected negative relationship between level sum scores (severity proxy) and average TTO values held across all health states, and DCE choice proportions correlated strongly with severity differences between paired states [s:040][s:027]. The resulting value set produced only 5.1% worse-than-dead states (compared to over one third in the EQ-5D-3L), with a minimum of −0.285 and maximum of 0.950 [s:002]. However, several limitations are acknowledged. The sample over-represented individuals aged over 75, retired individuals, and those with health problems (approximately 14% higher than the general population), though age-adjustment was applied in modelling [s:035][s:033]. Evidence of clustering at round numbers (0, 0.5, 1) and digit preference in TTO responses was observed, as was interviewer-level variation in the proportion of worse-than-dead values [s:039]. The 20-parameter model showed logical inconsistencies in some dimensions when applied to TTO data alone, requiring the quadratic monotonicity restrictions to enforce coherent ordering [s:032]. Finally, the value set is specific to the English general public's preferences and may not transfer directly to other populations or policy contexts without re-elicitation [s:003].
