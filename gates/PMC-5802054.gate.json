@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5802054",
+  "md_path": "streams/biology-genetics/solved/2018-scanpy-large-scale-single-cell-gene-expression-data-analysis-pmc-5802054.md",
+  "md_sha256": "5760560daf6c33c57afe0e4cb08dd1c389831a51bd9d034e321cd8a40d56f5a1",
+  "source_sha256": "a50c56d2a8b398787c72733fcd113103386935f57d1495c28d3e772b2b3ef0f1",
+  "canonical_title": "SCANPY: large-scale single-cell gene expression data analysis",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:24:24.842656+00:00"
+}
