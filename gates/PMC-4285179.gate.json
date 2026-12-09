@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4285179",
+  "md_path": "streams/mathematics/solved/2013-the-use-of-propensity-score-methods-with-survival-or-time-to-event-o-pmc-4285179.md",
+  "md_sha256": "bb5e196c940a5cafacfa774a1fb148422c6c417fa52eaa63286fde9127b59e0f",
+  "source_sha256": "61ead8aaf0d3f63941f63ce6a42cf52f6b51c99b8c394007222b4207f09ee218",
+  "canonical_title": "The use of propensity score methods with survival or time\u2010to\u2010event outcomes: reporting measures of effect similar to those used in randomized experiments",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:03:26.918171+00:00"
+}
