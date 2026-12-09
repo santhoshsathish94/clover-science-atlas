@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0804.0795",
+  "md_path": "streams/materials/solved/2008-magnetic-order-close-to-superconductivity-in-the-iron-based-layered-arxiv-0804.0795.md",
+  "md_sha256": "0040a5fb0833c2a966a2b59ab17a33c60ad02107be94b66ac0efb6af714d324a",
+  "source_sha256": "1c27be3412dfe7f4cbfeca985f2c16ef874e1132b31262d5c08d6510f6a32422",
+  "canonical_title": "Magnetic order close to superconductivity in the iron-based layered LaO1-xF x FeAs systems",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:08:07.404883+00:00"
+}
