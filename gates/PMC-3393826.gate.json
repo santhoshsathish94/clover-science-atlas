@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3393826",
+  "md_path": "streams/neuroscience/solved/2012-neural-population-dynamics-during-reaching-pmc-3393826.md",
+  "md_sha256": "82eb8fc36ab7c4e7fa56af19f9a7a98453f10e1e3d9f8582c5976d747916d2c8",
+  "source_sha256": "a319658c05a539673f2e512c10b441fb42a1104363441f716e31fe86123c6c17",
+  "canonical_title": "Neural population dynamics during reaching",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:40:02.015486+00:00"
+}
