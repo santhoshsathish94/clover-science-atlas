@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2007221293",
+  "md_path": "streams/engineering/solved/1998-the-empirical-mode-decomposition-and-the-hilbert-spectrum-for-nonlin-w2007221293.md",
+  "md_sha256": "9f5292103d04002c9a4fbdaaf0f04c3c813593c99149736f2519796469d94656",
+  "source_sha256": "4f8b1f644d97501524057277eb6c3ce1a2ee19c0de2d9bce28a82049b7685cc1",
+  "canonical_title": "The empirical mode decomposition and the Hilbert spectrum for nonlinear and non-stationary time series analysis",
+  "canonical_year": 1998,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:18:43.347371+00:00"
+}
