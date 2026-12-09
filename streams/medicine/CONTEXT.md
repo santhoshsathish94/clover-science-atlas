@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:02 UTC] `PMC-5451258` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-09 02:02 UTC] `PMC-7145624` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:02 UTC] `PMC-5240584` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale epidemiological survey reporting prevalence, comorbidity, disability, and treatment rates of DSM-5 AUD from NESA
 - [2026-12-09 02:03 UTC] `PMC-3372918` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:07 UTC] `PMC-6390846` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:07 UTC] `PMC-11350039` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 11, in <module>\nAssertionError: Expected 0.96, got 0.9387755102040817'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:11 UTC] `PMC-3770474` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
+- [2026-12-09 02:11 UTC] `PMC-3146551` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
