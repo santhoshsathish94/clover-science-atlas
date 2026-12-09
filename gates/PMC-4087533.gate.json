@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4087533",
+  "md_path": "streams/chemistry/solved/2014-membrane-proteins-bind-lipids-selectively-to-modulate-their-structur-pmc-4087533.md",
+  "md_sha256": "f2169b8463ec9e959968010e1425b12f78c6ba0b5f0996fabc4c631c9ff00c8f",
+  "source_sha256": "c65ca033bd4d6f0ab653b2768de18bbeb94ac9b729af5648f8e2e6fc6ed1a094",
+  "canonical_title": "Membrane proteins bind lipids selectively to modulate their structure and function",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:14:20.883494+00:00"
+}
