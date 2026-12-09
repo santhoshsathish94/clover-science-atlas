@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2107.03312",
+  "md_path": "streams/computer-science/solved/2021-soundstream-an-end-to-end-neural-audio-codec-arxiv-2107.03312.md",
+  "md_sha256": "dcd0e2a2127a88debf9400008dc6f2b9233e44ece1ea033ac59452f28bbeaba2",
+  "source_sha256": "a0259286ec0ee6149399bddc162e31a24fd5e52c4196b8d0de00d8f71812e2e2",
+  "canonical_title": "SoundStream: An End-to-End Neural Audio Codec",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:06:25.235520+00:00"
+}
