@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5199616",
+  "md_path": "streams/biology-genetics/solved/2016-charmm36m-an-improved-force-field-for-folded-and-intrinsically-disor-pmc-5199616.md",
+  "md_sha256": "ec13d8c76276e0b96993567e18350a2e117323bc762567fcf693f6e878dbe385",
+  "source_sha256": "5f93ff580556e2108b05aa9f57195e74c995cf01e0ad81f694f5660d190f56e3",
+  "canonical_title": "CHARMM36m: an improved force field for folded and intrinsically disordered proteins",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:30:31.153100+00:00"
+}
