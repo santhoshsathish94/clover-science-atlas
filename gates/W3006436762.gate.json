@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3006436762",
+  "md_path": "streams/ai-solved-science/solved/2020-fastai-a-layered-api-for-deep-learning-w3006436762.md",
+  "md_sha256": "431de5afa344c37b4f1dac4a6f298724a5183f0798ee9246d0afc276ec1f126a",
+  "source_sha256": "eaa25de6a744c3a8eda651a73350cac2d278fcc1f9a481eef6cb31e491b13d0d",
+  "canonical_title": "Fastai: A Layered API for Deep Learning",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:46:53.232884+00:00"
+}
