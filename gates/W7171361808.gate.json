@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W7171361808",
+  "md_path": "streams/economics/solved/2026-can-llms-replace-economic-choice-prediction-labs-the-case-of-languag-w7171361808.md",
+  "md_sha256": "2ee62e0807f2237e59c43407cf24007b11fc799ed8895b5c2d3827de913bfb2c",
+  "source_sha256": "1d86c945eb715987aa9db32a60a9df970c51d0cd413af445d82310a6a78b3143",
+  "canonical_title": "Can LLMs Replace Economic Choice Prediction Labs? The Case of Language-based Persuasion Games",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:51:34.587436+00:00"
+}
