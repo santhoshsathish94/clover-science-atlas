@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2151244793",
+  "md_path": "streams/earth-climate/solved/2016-ice-melt-sea-level-rise-and-superstorms-evidence-from-paleoclimate-d-w2151244793.md",
+  "md_sha256": "3b32174af510a475e85537617f83a4a87571808a5914e4ebeca4af5f1da37390",
+  "source_sha256": "60a186bd6303b4f5dda400b52c9b27643a0d0a5bae8790c3eb8b63431beac6d1",
+  "canonical_title": "Ice melt, sea level rise and superstorms: evidence from paleoclimate data, climate modeling, and modern observations that 2 \u00b0C global warming could be dangerous",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:25:45.740930+00:00"
+}
