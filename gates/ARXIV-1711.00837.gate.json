@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1711.00837",
+  "md_path": "streams/ai-solved-science/solved/2018-improving-imbalanced-learning-through-a-heuristic-oversampling-metho-arxiv-1711.00837.md",
+  "md_sha256": "8a3693aa983e099f38e0141685a0d3d39cb27ae61d88e8cfadb35332e27e86f6",
+  "source_sha256": "6ccd252ba5bc00dbbfab22708aa33249b8d645a2bcd22623ff0563386bfbbcc5",
+  "canonical_title": "Improving imbalanced learning through a heuristic oversampling method based on k-means and SMOTE",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:09:44.501291+00:00"
+}
