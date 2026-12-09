@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2212.06080",
+  "md_path": "streams/mathematics/solved/2023-logs-with-zeros-some-problems-and-solutions-arxiv-2212.06080.md",
+  "md_sha256": "8a77bf317508882cedf491ed5ecc349270ed2382512140fe2033dad40149b13d",
+  "source_sha256": "e6801c650cbbc4c870e61c8b4f0582df0a58beabd8e129cfa23ebf3e8d3e39ad",
+  "canonical_title": "Logs with Zeros? Some Problems and Solutions",
+  "canonical_year": 2023,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:02:44.618135+00:00"
+}

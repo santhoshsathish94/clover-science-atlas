@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:44 UTC] `W2154010459` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:44 UTC] `W2012329067` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:45 UTC] `W2092663520` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-09 02:48 UTC] `W2888532099` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity
 - [2026-12-09 02:58 UTC] `PMC-10346235` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper's core contribution is the compilation of a large-scale IoT attack dataset (CICIoT2023) containing 33 attacks across 7 categories
 - [2026-12-09 03:00 UTC] `ARXIV-1904.08128` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:02 UTC] `W3043971245` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:02 UTC] `ARXIV-2307.06435` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive survey/overview of LLM research, not a solved problem, discovery, or novel method. Span s:002 states
