@@ -1,0 +1,14 @@
+{
+  "batch_id": "turn45_strict_gate_reseal",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "Turn-45",
+  "opus_summary": "Verified [s:008] span-exact wording on ARXIV-1111.5003, re-sealed ARXIV-2212.01175.gate.json for ISSAC-2023 replicated status, and enforced strict compile_graph check inside promote_signed_off_batch.py.",
+  "lead_summary": "0 unsealed files verified via strict compile_graph.",
+  "approved_files": {
+    "streams/computer-science/solved/2011-construction-of-almost-disjunct-matrices-for-group-testing-arxiv-1111.5003.md": "ca9c25a199d78ed53fcf473c52af2f4fb5e8e259b11f383764bad4f72b7d6056",
+    "gates/ARXIV-2212.01175.gate.json": "1fef6afbb17880920731b5e7714ce1f29725dc0b474e8b278e2d1ec74f3342e7",
+    "tools/promote_signed_off_batch.py": "ba3aba94eb735ff4886c94570b425c6c70c4f167c11747507c6b8a642300574d"
+  },
+  "promoted_at_utc": "2026-12-09T13:24:44.953114+00:00"
+}

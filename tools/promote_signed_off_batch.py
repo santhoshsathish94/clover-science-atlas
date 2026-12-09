@@ -93,6 +93,8 @@ def main() -> None:
         f"Signoff-Manifest: {signoff_rel}\n"
         "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
     )
+    import compile_science_graph as CG
+    CG.compile_graph(REPO_ROOT, Path("/mnt/nvme1/atlas-graph"), strict=True)
     subprocess.check_call(["git", "-C", str(REPO_ROOT), "add"] + copied_paths)
     subprocess.check_call(["git", "-C", str(REPO_ROOT), "commit", "-m", commit_msg])
 
