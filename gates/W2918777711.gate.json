@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2918777711",
+  "md_path": "streams/ai-solved-science/solved/2019-robust-and-communication-efficient-federated-learning-from-non-i-i-d-w2918777711.md",
+  "md_sha256": "3e3445cf764efbd8165ad8a2998ddec01b1707314fb45fd79cc1e4b91e52b925",
+  "source_sha256": "9a38b3b2b45de9ec5f99fdcf8a56f90e2846123ecb73199b08bad6d7723719e3",
+  "canonical_title": "Robust and Communication-Efficient Federated Learning From Non-i.i.d. Data",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:30:06.580924+00:00"
+}
