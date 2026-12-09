@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4524551",
+  "md_path": "streams/neuroscience/solved/2015-identification-of-genetic-factors-that-modify-clinical-onset-of-hunt-pmc-4524551.md",
+  "md_sha256": "d603a549fde43d489f39d0ebb392e8c0ee9a0e0c2f68eac59a21e255f15b703d",
+  "source_sha256": "25f9229d1b0e025abb66365e4612a351f9c9e110d4c0123298ef8ce6728386c2",
+  "canonical_title": "Identification of Genetic Factors that Modify Clinical Onset of Huntington\u2019s Disease",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:46:17.834714+00:00"
+}
