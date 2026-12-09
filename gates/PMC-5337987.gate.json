@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5337987",
+  "md_path": "streams/engineering/solved/2017-conductive-porous-vanadium-nitride-graphene-composite-as-chemical-an-pmc-5337987.md",
+  "md_sha256": "8763ee44a03d30b6642e018ff749725af1041432d07c49f9c5b2e70e33dec8f4",
+  "source_sha256": "17e52b549aec9b18479ef1b748abb09bc4a1e99108322fcc4de424fedcfbd473",
+  "canonical_title": "Conductive porous vanadium nitride/graphene composite as chemical anchor of polysulfides for lithium-sulfur batteries",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:11:44.220010+00:00"
+}
