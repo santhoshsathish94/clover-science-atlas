@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5904216",
+  "md_path": "streams/computer-science/solved/2018-recurrent-neural-networks-for-multivariate-time-series-with-missing-pmc-5904216.md",
+  "md_sha256": "3d2d3bc3f597f9ed50159a21172d29339079d9e6436b0381ee685aa776117c0b",
+  "source_sha256": "5059e4f98b7eb3082ec214846ff219c0e9c2d7821a98300585d1d411cd06e1f3",
+  "canonical_title": "Recurrent Neural Networks for Multivariate Time Series with Missing Values",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:34:26.147647+00:00"
+}
