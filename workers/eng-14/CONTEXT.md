@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:25 UTC] `PMC-3770474` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:26 UTC] `PMC-4143591` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale open-label observational/clinical trial mapping the geographic extent and severity of artemisinin resistance acro
 - [2026-12-09 02:26 UTC] `PMC-3146551` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:26 UTC] `PMC-4348009` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 02:36 UTC] `PMC-10966662` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a population-based epidemiological surveillance study that estimates the national burden (incidence, recurrence, mortality) of
 - [2026-12-09 02:36 UTC] `PMC-3600618` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a cohort profile describing the design, recruitment, follow-up schedule, and resource inventory of the ALSPAC birth cohort. Spa
 - [2026-12-09 02:36 UTC] `PMC-3066051` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale pooled prospective cohort analysis (1.46 million adults, 19 studies) that estimates hazard ratios between BMI ca
+- [2026-12-09 02:37 UTC] `PMC-8238571` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an observational cohort study that quantifies viral shedding in exhaled breath samples and reports mask efficacy through random

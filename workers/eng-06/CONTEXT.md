@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:22 UTC] `ARXIV-2103.04286` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
-- [2026-12-09 02:24 UTC] `PMC-4996079` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:29 UTC] `ARXIV-1602.03602` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an overview/survey article. Span s:002 states "we provide an overview of UAV-aided wireless communications, by intro
 - [2026-12-09 02:29 UTC] `W3194620979` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is explicitly a JSAC Special Issue overview providing "a comprehensive review on the background, range of key applications and st
 - [2026-12-09 02:29 UTC] `W2020438216` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of microfluidic physics (s:001 "a review of the physics of small volumes"), surveying dimensionless numbers
@@ -27,3 +25,5 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 02:35 UTC] `ARXIV-1201.3210` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a forward-looking vision/perspective piece that outlines the concept of "very large MIMO" (hundred+ antenna arrays), discusses
 - [2026-12-09 02:36 UTC] `PMC-5905340` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:36 UTC] `W2494983366` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a UNEP White Paper review ("provides a brief discussion of the class of cementing materials known as 'alkali-activat
+- [2026-12-09 02:36 UTC] `ARXIV-2505.22311` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a tutorial/survey ("This tutorial provides a systematic introduction…", s:002) that reviews the evolution from LAMs
+- [2026-12-09 02:37 UTC] `W2115424783` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
