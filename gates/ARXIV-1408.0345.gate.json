@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1408.0345",
+  "md_path": "streams/materials/solved/2015-photooxidation-and-quantum-confinement-effects-in-exfoliated-black-p-arxiv-1408.0345.md",
+  "md_sha256": "6cd4678a16806b84c57b7572b9ca7c6fada62d172aaa1f77cb0b0f3b9d2b4aef",
+  "source_sha256": "807d524a2463322323201c786c497f06bb43ad182ea393d68c5c9f83a748209a",
+  "canonical_title": "Photooxidation and quantum confinement effects in exfoliated black phosphorus",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:23:33.511567+00:00"
+}
