@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5827972",
+  "md_path": "streams/chemistry/solved/2017-redox-based-reagents-for-chemoselective-methionine-bioconjugation-pmc-5827972.md",
+  "md_sha256": "aa617327f63b289d2d4bb15587a7042f2578e8c6c77472f8f17212ad139b02c2",
+  "source_sha256": "23ac037554d72bebbf6a08f9a6d2a75d8309c932db598fe60684983890a51ec6",
+  "canonical_title": "Redox-based reagents for chemoselective methionine bioconjugation",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:47:01.308195+00:00"
+}
