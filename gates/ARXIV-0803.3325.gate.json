@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0803.3325",
+  "md_path": "streams/materials/solved/2008-unconventional-pairing-originating-from-the-disconnected-fermi-surfa-arxiv-0803.3325.md",
+  "md_sha256": "e14d505d5413a3fbd68d5d70640823b262e9711c5f96b10806cfa1fae669b329",
+  "source_sha256": "0e80955b1ac19bca5bc819d748fe7e86356bd647edaa7b9c3c8589f3cadb4c9f",
+  "canonical_title": "Unconventional Pairing Originating from the Disconnected Fermi Surfaces of Superconducting LaFeAsO1\u2212xFx",
+  "canonical_year": 2008,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:45:32.659325+00:00"
+}
