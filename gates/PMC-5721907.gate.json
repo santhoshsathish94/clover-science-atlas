@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5721907",
+  "md_path": "streams/earth-climate/solved/2017-sdmtoolbox-2-0-the-next-generation-python-based-gis-toolkit-for-land-pmc-5721907.md",
+  "md_sha256": "5a6bdd9b06fa601b78a1a4eba0c67e1a822a7884ff2aee524692c564a4b4661f",
+  "source_sha256": "82226d9dc9e8b15aefec8fdba0ec724713fd1ab92aca63eb049f283c1fc216c3",
+  "canonical_title": "SDMtoolbox 2.0: the next generation Python-based GIS toolkit for landscape genetic, biogeographic and species distribution model analyses",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:22:42.471366+00:00"
+}
