@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:40 UTC] `PMC-7175860` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a broad descriptive survey/review of the early SARS-CoV-2 pandemic. Spans s:002–s:008 provide epidemiological statistics (case
 - [2026-12-09 02:40 UTC] `W2106963750` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:40 UTC] `W2915336810` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is an annual data compilation and reconciliation exercise: it aggregates fossil CO₂ emissions, land-use change emissions, atmosphe
 - [2026-12-09 02:40 UTC] `PMC-4644081` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a projection/assessment study, not a solved problem, discovery of a new mechanism, or a novel method. It applies existing tools
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 02:48 UTC] `W2485420366` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:49 UTC] `PMC-9368568` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of grey literature (reports, policy documents, news) examining the impacts of the Russia-Ukraine war on glo
 - [2026-12-09 02:49 UTC] `PMC-10447232` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper proposes a four-layer typology (worldviews, broad values, specific values, value indicators) for classifying nature's values. This
+- [2026-12-09 02:49 UTC] `PMC-3701261` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a synthesis/integration of plenary presentations from the 2011 International Conference of Mercury as a Global Pollu
