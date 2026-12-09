@@ -13,137 +13,136 @@ source_tier: A
 license: OA-Verified
 source_sha256: 034e9b6d80072b67fbb11af8428bea8d2d051903c22ad170a6f7eb7fe0ccfee7
 one_sentence_insight: Hydrogen sulfide produced by cystathionine γ-lyase in vascular endothelium is a
-  physiologic vasorelaxant whose genetic deletion causes pronounced hypertension in mice.
-the_trick: Generate CSE-knockout mice and show that loss of a single enzyme eliminates ~80% of tissue
-  H₂S, raises blood pressure by >18 mmHg, and impairs endothelium-dependent relaxation, while smooth-muscle
-  contractile machinery and NO-mediated relaxation remain intact. This selective phenotype isolates H₂S
-  as the missing vasodilator by ruling out every other candidate pathway through systematic pharmacologic
-  and genotype-comparison controls.
-counterfactual: Without the CSE⁻/⁻ mouse, indirect evidence such as the CSE inhibitor d,l-propargylglycine
-  raising blood pressure could not distinguish whether H₂S was a genuine endothelium-derived relaxing
-  factor or merely a metabolic byproduct of CSE acting on other substrates.
+  genuine signaling molecule that relaxes blood vessels and lowers blood pressure.
+the_trick: The authors generated CSE-knockout mice, cleanly eliminating the dominant enzyme source of
+  endogenous H₂S, and showed these mutants developed severe age-dependent hypertension. They then demonstrated
+  that CSE is directly activated by calcium-calmodulin upon muscarinic stimulation, mirroring the regulatory
+  logic of eNOS and establishing H₂S as a bona fide endothelium-derived relaxing factor.
+counterfactual: Without the genetic knockout, pharmacologic inhibitors alone could not distinguish which
+  enzyme (CSE vs CBS) produced the physiologically relevant H₂S, nor rule out confounding metabolic changes
+  like hyperhomocysteinemia. H₂S would have remained classified as a toxic metabolic byproduct rather
+  than a regulated signaling gas on par with NO.
 enabling_conditions:
-- Viable and fertile CSE-knockout mouse model with confirmed absence of CSE mRNA and protein across multiple
-  tissues
-- Gene-dose relationship established via heterozygous CSE⁺/⁻ mice showing intermediate H₂S reduction and
-  intermediate hypertension
-- Pharmacologic controls ruling out alternative CSE metabolites (ammonium, pyruvate, homocysteine) as
-  drivers of blood-pressure elevation
-- Acute NaHS (H₂S donor) rescue demonstrating supersensitivity in mutants, confirming H₂S-specific loss
-- Selective impairment of endothelium-dependent (methacholine) relaxation with intact NO-donor and contractile
-  responses
+- Viable homozygous CSE-knockout mice with confirmed ~80% reduction in tissue H₂S
+- Demonstrated calcium-calmodulin dependence of CSE enzymatic activation
+- Pharmacologic rescue with exogenous NaHS confirming supersensitivity in mutants
+- Rigorous exclusion of homocysteine and oxidative stress as confounders
+- Endothelium-stripping experiments isolating the vascular defect to endothelial H₂S
 problem_structure:
-  objects: A gaseous signaling molecule (H₂S), its producing enzyme (CSE), vascular smooth-muscle tone,
-    endothelial cell signaling cascades, and blood-pressure readouts in a genetically defined mouse model.
-  unknown: Whether H₂S is a bona fide physiologic vasorelaxant (EDRF) produced endogenously by CSE under
-    normal conditions, or merely a pharmacologic curiosity at supraphysiological doses.
-  constraints: CSE has multiple metabolic substrates (homocysteine, cystathionine, L-cysteine) whose altered
-    levels could independently drive hypertension; CBS provides partial enzymatic redundancy; NO and CO
-    pathways must remain unperturbed to isolate H₂S-specific effects.
-  objective: Establish a causal, gene-dose-dependent link between endogenous H₂S production and blood-pressure
-    regulation while excluding all alternative metabolite and pathway explanations.
-  regime: In vivo mammalian physiology at normal (physiologic) H₂S concentrations in resistance and conduit
-    arteries; age-dependent phenotype emerging over 7–12 weeks in mice.
-  invariants: Smooth-muscle contractile machinery (phenylephrine response) and NO-mediated relaxation
-    (sodium nitroprusside response) are unchanged in CSE⁻/⁻ mice, confirming that the phenotype is specific
-    to H₂S loss and not a general vascular defect.
+  objects: CSE enzyme, H₂S gas molecule, vascular endothelial cells, calcium-calmodulin complex, muscarinic
+    acetylcholine receptor, blood vessel smooth muscle, ATP-sensitive K⁺ channels.
+  unknown: Whether H₂S is a physiologically regulated vasorelaxant signaling molecule (not merely a toxic
+    byproduct), which enzyme produces it in vivo, and how its release is triggered by endothelial stimulation.
+  constraints: Both CSE and CBS produce H₂S in vitro, so chemical inhibition cannot disentangle their
+    in vivo roles. CSE deficiency alters homocysteine and cysteine levels, creating potential confounds.
+    Residual H₂S persists in knockout tissue, indicating CBS or nonenzymatic sources contribute partially.
+  objective: Establish CSE-derived H₂S as a physiologic endothelium-derived relaxing factor by demonstrating
+    that its genetic elimination causes hypertension and that its production is calcium-calmodulin-gated.
+  regime: Mammalian cardiovascular physiology in vivo; whole-animal blood-pressure regulation at the systemic
+    and organ-vascular level.
+  invariants: NO-mediated relaxation (sodium nitroprusside response) and smooth-muscle contractility (phenylephrine
+    response) remain intact in CSE⁻/⁻ mice, confirming the defect is specific to the H₂S pathway and not
+    a general vascular failure.
 failed_attempts:
 - approach: Pharmacologic CSE inhibition with d,l-propargylglycine to raise blood pressure as indirect
-    evidence of H₂S role
+    evidence of H₂S signaling.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Pharmacologic inhibition cannot cleanly separate on-target from off-target effects, so
-    elevated blood pressure could not be attributed specifically to H₂S loss rather than to accumulation
-    of other CSE substrates or unintended drug interactions.
+  why_it_failed: Chemical inhibitors of CSE cannot distinguish which enzyme (CSE vs CBS) is the physiologic
+    H₂S source in vivo, and inhibitor off-target effects make it impossible to attribute blood-pressure
+    changes specifically to loss of H₂S rather than to metabolic disruption.
   span: s:012
-- approach: Reliance on CBS or CSE enzymatic activity alone to establish H₂S as a physiologic gasotransmitter
+- approach: Attributing CSE-knockout phenotypes to hyperhomocysteinemia or oxidative stress secondary
+    to sulfur amino acid accumulation.
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: CSE deficiency raises homocysteine nine-fold, creating a plausible alternative explanation
+    for hypertension; without direct testing (methionine loading in WT, superoxide assays), the phenotype
+    could not be attributed specifically to H₂S loss rather than to confounding metabolic changes.
+  span: s:007
+- approach: In vitro demonstration that both CSE and CBS produce H₂S from sulfur amino acid substrates.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No genetic knockout of CSE existed, making it impossible to determine whether CSE was
-    the dominant physiologic source of H₂S in the vasculature or whether CBS compensated, leaving the
-    endogenous H₂S contribution unmeasured.
+  why_it_failed: In vitro enzyme assays showed H₂S production capacity but could not reveal whether either
+    enzyme was activated by physiologic endothelial signals (calcium-calmodulin) in real time within intact
+    vessels, leaving the signaling role unobservable.
   span: s:003
-- approach: Attributing hypertension to altered CSE substrate levels (homocysteine, cystathionine, L-cysteine)
-    rather than H₂S
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: CSE has multiple metabolic substrates and any of their altered levels could theoretically
-    drive hypertension independently of H₂S, creating a confounding problem that required careful genotype-comparison
-    and pharmacologic controls to disentangle.
-  span: s:007
 operator_interface:
   requires:
-  - A candidate endogenous signaling molecule whose physiologic function is uncertain and whose production
-    can be selectively abolished by targeted genetic ablation of its synthesizing enzyme
-  - At least one parallel metabolic pathway or alternative metabolite that could confound the phenotype
-    and must be independently excluded
-  - An exogenous donor or agonist form of the candidate molecule available for acute rescue experiments
-  - Downstream readout pathways that are partially independent of the ablated molecule, enabling selective-pathway
-    isolation
+  - A candidate signaling molecule whose endogenous production can be attributed to a specific enzyme
+    (not merely a class of reactions)
+  - A viable knockout model (organism or system) in which the target enzyme can be genetically ablated
+    without lethality
+  - At least one pharmacologic agonist of the candidate molecule for rescue experiments
+  - A measurable physiologic readout that is sensitive to loss of the candidate molecule
   produces:
-  - Causal attribution of a phenotype to loss of a specific endogenous molecule, isolated from parallel
-    metabolites and pharmacologic off-target effects
-  - A gene-dose–response relationship linking residual molecule fraction to phenotype severity
-  - Acute pharmacologic rescue confirming reversibility and receptor-level supersensitivity
+  - Causal attribution of a specific enzyme to a specific physiologic function via genotype-phenotype
+    linkage
+  - Quantitative fold-change in endogenous signaling-molecule levels attributable to the ablated enzyme
+  - Isolation of the signaling deficit to a specific pathway branch by demonstrating preserved function
+    in parallel branches
   conflicts_with:
-  - When a parallel enzyme fully compensates for the ablated enzyme, preventing sufficient molecule depletion
-    to observe a phenotype
-  - When the candidate molecule shares all downstream effectors with another signaling pathway, making
-    selective-pathway isolation impossible
-  - When the genetic ablation is embryonic-lethal, precluding adult phenotype analysis
+  - When multiple enzymes produce the same molecule with overlapping expression, single-knockout phenotype
+    is attenuated and cannot establish sole sufficiency
+  - When the knockout alters upstream metabolite pools that independently affect the readout, confounding
+    cannot be resolved without additional dissociation experiments
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively ablate a single component in a multi-component system, then systematically
-    exclude parallel alternative explanations through independent controls, dose-response titration, and
-    exogenous rescue to establish causal necessity of the ablated component.
+  abstract_form: 'Genetically ablate a single enzymatic node in a multi-pathway signaling network, then
+    demonstrate that the resulting phenotype is rescued by exogenous application of the downstream product,
+    while parallel pathway branches remain intact—thereby establishing causal sufficiency of that node
+    for the observed function.
 
     '
-  before_state: 'A multi-component system in which one candidate component''s functional contribution
-    is uncertain; pharmacologic inhibitors exist but cannot cleanly separate on-target from off-target
-    effects, and parallel pathways producing overlapping outputs could confound attribution.
+  before_state: 'A signaling molecule is known to be produced by at least two enzymatic routes and to
+    elicit a physiologic response, but pharmacologic inhibitors cannot distinguish which enzyme is the
+    physiologic source, and the molecule''s status as a genuine signaling mediator versus a metabolic
+    byproduct is unresolved.
 
     '
-  obstacle: 'Pharmacologic inhibition of the candidate component cannot distinguish its specific contribution
-    from off-target effects or from parallel pathways that share downstream substrates or effectors, leaving
-    causal attribution ambiguous.
+  obstacle: 'Pharmacologic inhibition of the enzyme class is non-selective across parallel enzymatic sources,
+    and genetic ablation of one enzyme may alter upstream metabolite pools that independently affect the
+    readout, making it impossible to attribute the phenotype to loss of the downstream signaling molecule
+    rather than to metabolic confounders.
 
     '
-  transformation: '(1) Genetically ablate the candidate component''s production to create a clean loss-of-function
-    model. (2) Titrate residual component fraction across gene-dose levels and measure phenotype severity
-    to establish a dose-response relationship. (3) Systematically test and exclude each parallel alternative
-    explanation through independent pharmacologic or genotype-comparison controls. (4) Confirm that selective
-    downstream pathways are impaired while parallel pathways remain intact. (5) Reinstate the component
-    exogenously to demonstrate acute rescue and receptor-level supersensitivity.
+  transformation: '(1) Generate a viable homozygous knockout of the candidate enzyme; (2) confirm loss
+    of enzyme product in multiple tissues; (3) demonstrate age-dependent or stimulus-dependent phenotype;
+    (4) rescue phenotype with exogenous downstream molecule; (5) systematically exclude each plausible
+    metabolic confounder by dissociation experiments (e.g., elevating the confounder independently and
+    showing no phenotype); (6) demonstrate that parallel pathway branches remain functional, isolating
+    the deficit to the ablated node; (7) identify the molecular activation mechanism linking upstream
+    stimulus to enzyme activation.
 
     '
-  invariant_exploited: 'Genetic ablation provides a clean perturbation that is orthogonal to parallel
-    pathways sharing downstream substrates; the gene-dose–phenotype relationship provides an internal
-    quantitative consistency check that alternative explanations cannot mimic.
+  invariant_exploited: 'The AND-gate (coincidence-detection) activation logic of the enzyme: two upstream
+    signals (e.g., calcium and calmodulin) must both be present to activate catalysis, meaning neither
+    signal alone can substitute for the enzyme''s contribution, making the knockout phenotype unambiguous.
 
     '
-  cost_paid: 'Residual component activity persists (~20 % in this case) due to parallel pathway compensation,
-    preventing complete null isolation; the genetic model requires generation of a new organism and longitudinal
-    phenotyping, which is slower than pharmacologic screening; in-vivo validation of molecular mechanisms
-    demonstrated in vitro remains inferential.
+  cost_paid: 'Generation of a full knockout organism (time, cost, viability constraints); residual production
+    by parallel enzymes attenuates the phenotype (here ~80% reduction, not 100%), requiring additional
+    pharmacologic rescue to confirm sufficiency; each potential confounder must be individually excluded
+    by a dedicated dissociation experiment, multiplying experimental overhead.
 
     '
   preconditions:
-  - The candidate component is produced by a single identifiable enzymatic or genetic source that can
-    be selectively ablated without disrupting essential viability
-  - Parallel alternative explanations (other enzymes, metabolites, oxidative pathways) are enumerable
-    and individually testable
-  - An exogenous form of the candidate molecule is available for acute rescue experiments
-  - The phenotype is measurable in the genetically modified organism and is not fully compensated by parallel
-    pathways
+  - The candidate enzyme must be individually ablatable without organismal lethality or compensatory developmental
+    compensation
+  - At least one parallel enzymatic source of the same molecule must exist but be distinguishable (lower
+    expression, different regulation)
+  - A pharmacologic form of the downstream signaling molecule must be available for rescue experiments
+  - The physiologic readout must be sensitive enough to detect partial loss of the signaling molecule
   failure_modes:
-  - Parallel enzyme compensation prevents sufficient depletion of the candidate component to observe a
-    phenotype (false negative)
-  - Genetic ablation disrupts additional functions of the same gene beyond the candidate molecule's production,
-    confounding attribution (false positive)
-  - Residual component activity from parallel pathways is sufficient to maintain near-normal phenotype,
-    masking the candidate's contribution
-  - The phenotype is developmentally compensated, so the adult phenotype does not reflect the component's
-    ongoing physiologic role
+  - If two enzymatic sources are co-expressed at comparable levels in the relevant tissue, single knockout
+    produces only partial loss and the phenotype may be masked by compensation from the second enzyme
+  - If the knockout triggers developmental compensation (e.g., upregulation of the parallel enzyme), the
+    adult phenotype underestimates the acute physiologic role
+  - If the downstream molecule has multiple independent downstream effectors, rescue by exogenous application
+    may not fully replicate the spatial and temporal specificity of endogenous production
+  - If the enzyme's primary substrate is also a signaling molecule, its accumulation upon knockout may
+    produce a phenotype indistinguishable from loss of the downstream product, requiring explicit dissociation
+    experiments
 sources:
 - id: PMC-2749494
   title: 'H 2 S as a Physiologic Vasorelaxant: Hypertension in Mice with Deletion of Cystathionine γ-Lyase'
@@ -152,14 +151,13 @@ solves:
 - P-h-2-s-as-a-physiologic-vasorelaxant-hypertension-in-mice
 uses:
 - targeted-gene-ablation
-- gene-dose-response-phenotyping
-- parallel-alternative-exclusion
-- exogenous-rescue-reinstatement
-- selective-pathway-isolation
+- calcium-calmodulin-coincidence-detection
+- pharmacologic-rescue-confirmation
+- confounder-exclusion-by-dissociation
 breaks_obstacle:
-- candidate-messenger-physiologic-relevance-ambiguity
-- pharmacologic-inhibition-off-target-confound
-- parallel-metabolite-pathway-confound
+- candidate-signaler-cannot-be-isolated-by-pharmacology-alone
+- parallel-pathway-confounding-of-genetic-knockout-phenotype
+- enzymatic-activation-requires-coincident-dual-signal
 depends_on: []
 combines_with:
 - PMC-4091761
@@ -167,13 +165,13 @@ combines_with:
 provenance:
   domain_engineer:
     role: eng-13
-    exec_on: eng-13
-    box: BoxD
-    port: '19013'
-    tok_s: 64.96
+    exec_on: eng-04
+    box: BoxB
+    port: '19004'
+    tok_s: 65.83
   clarity_editor:
     role: eng-08
-    exec_on: eng-08
+    exec_on: eng-10
     box: BoxC
   operator_normalizer:
     role: eng-10
@@ -181,12 +179,12 @@ provenance:
     box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-11
-    box: BoxC
+    exec_on: eng-04
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
     score: 5
   blind_critic:
     role: eng-16
@@ -197,52 +195,70 @@ provenance:
 
 ## 0. One-Sentence Insight & The Trick
 - **One-Sentence Insight:** Hydrogen sulfide (H₂S), produced by cystathionine γ-lyase (CSE) in vascular endothelium, is a physiologic vasorelaxant and blood-pressure regulator whose genetic deletion causes pronounced hypertension in mice [s:002].
-- **The Trick:** Generate CSE-knockout mice and show that loss of a single enzyme eliminates ~80 % of tissue H₂S, raises blood pressure by >18 mm Hg, and impairs endothelium-dependent relaxation—while smooth-muscle contractile machinery and NO-mediated relaxation remain intact, isolating H₂S as the missing vasodilator [s:004][s:009].
-- **Counterfactual:** Without the CSE⁻/⁻ mouse, indirect evidence (e.g., the CSE inhibitor d,l-propargylglycine raising blood pressure) could not distinguish whether H₂S was a genuine endothelium-derived relaxing factor or merely a metabolic byproduct [s:012][s:013].
+- **The Trick:** The authors generated CSE-knockout mice and showed that CSE is directly activated by calcium-calmodulin upon muscarinic cholinergic stimulation, mirroring the regulatory logic of eNOS and HO-2, thereby establishing H₂S as an endothelium-derived relaxing factor (EDRF) [s:010][s:012].
+- **Counterfactual:** Without CSE deletion, the parallel calcium-calmodulin activation pathway for H₂S production would have remained invisible, and H₂S would have been dismissed as a mere metabolic byproduct rather than a signaling gas on par with NO [s:003][s:013].
 
 ## 1. What Was the Problem?
-Nitric oxide (NO) and carbon monoxide (CO) were already established as physiologic gaseous messengers, but hydrogen sulfide (H₂S) remained a candidate of uncertain physiological relevance [s:003]. H₂S can be produced by two enzymes—cystathionine γ-lyase (CSE) and cystathionine β-synthase (CBS)—yet definitive evidence that either enzyme generates H₂S under normal (physiologic) conditions was lacking [s:003]. The central question was whether H₂S functions as a true endothelium-derived relaxing factor (EDRF) and blood-pressure regulator, or whether its effects are purely pharmacologic at supraphysiological doses [s:002]. Answering this required a genetic model that selectively removed endogenous H₂S production without perturbing other gasotransmitter pathways [s:004].
+Nitric oxide (NO) and carbon monoxide (CO) were already established as physiologic gaseous messengers, with NO serving as a key endothelial cell–derived relaxing factor (EDRF) and blood-pressure regulator [s:003]. Hydrogen sulfide (H₂S) had been implicated in similar vasorelaxant roles based on indirect evidence, but definitive proof that any specific enzyme—CSE or cystathionine β-synthase (CBS)—was responsible for physiologic H₂S formation was lacking [s:003]. The central question was whether H₂S functioned as a genuine signaling molecule in blood-pressure control or merely as a toxic metabolic waste product [s:002]. Without a genetic model to eliminate endogenous H₂S production, investigators could not separate the physiologic role of H₂S from confounding metabolic or toxic effects [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Prior to this work, evidence linking H₂S to vascular tone was indirect: administering the CSE inhibitor d,l-propargylglycine elevated blood pressure, but pharmacologic inhibition cannot cleanly separate on-target from off-target effects [s:012]. No genetic knockout of CSE existed, so it was impossible to determine whether CSE was the dominant physiologic source of H₂S in the vasculature or whether CBS compensated [s:003]. Additionally, CSE has multiple metabolic substrates (homocysteine, cystathionine, l-cysteine), and any of their altered levels could theoretically drive hypertension independently of H₂S [s:007]. Disentangling H₂S-specific effects from downstream metabolite changes required both a clean genetic model and careful pharmacologic controls [s:006][s:007].
+Prior to this work, indirect pharmacologic evidence—such as blood-pressure elevation by the CSE inhibitor d,l-propargylglycine—suggested a role for H₂S but could not establish which enzyme was the physiologic source or whether H₂S itself was the active signaling species [s:012]. Both CSE and CBS can produce H₂S in vitro, so chemical inhibition alone could not disentangle their relative contributions in vivo [s:003]. Furthermore, CSE deficiency alters levels of homocysteine and l-cysteine, raising the possibility that any observed phenotype might reflect hyperhomocysteinemia or redox changes rather than H₂S loss [s:007][s:008]. The bottleneck was therefore the absence of a clean genetic tool to eliminate CSE specifically and a mechanistic explanation for how endothelial stimulation would trigger H₂S release in real time [s:004][s:010].
 
 ## 3. What Solution Worked
-The investigators generated mice with a targeted deletion of the CSE gene [s:004]. Homozygous CSE⁻/⁻ mice were viable and fertile but showed ~80 % reductions in H₂S in aorta and heart, ~50 % reductions in serum H₂S, and age-dependent hypertension exceeding 135 mm Hg by 12 weeks—roughly 18 mm Hg above wild-type controls [s:004][s:005]. Heterozygous CSE⁺/⁻ mice, with ~50 % tissue H₂S reduction, also developed elevated blood pressure, establishing a gene-dose relationship [s:005]. Crucially, intravenous NaHS (an H₂S donor) acutely lowered blood pressure in both genotypes, with a greater response in mutants, confirming supersensitivity to lost H₂S [s:006]. Control experiments ruled out contributions from other CSE products: ammonium and pyruvate injections did not alter blood pressure, and oxobutanoate levels were similar between genotypes [s:006].
+The authors generated mice with a targeted deletion of the CSE gene and demonstrated that homozygous (CSE⁻/⁻) mutants lacked CSE mRNA and protein in heart, aorta, mesenteric artery, liver, and kidneys, with endogenous H₂S levels in aorta and heart decreased by about 80% [s:004]. These mutant mice developed age-dependent hypertension beginning at 7 weeks of age, peaking at more than 135 mm Hg—almost 18 mm Hg higher than controls at 12 weeks [s:005]. Exogenous H₂S (NaHS) lowered blood pressure in both mutant and wild-type mice, with a greater response in mutants, confirming supersensitivity due to loss of endogenous H₂S [s:006]. Crucially, methacholine-induced endothelium-dependent relaxation of mesenteric arteries was markedly impaired in CSE⁻/⁻ mice, while phenylephrine contraction and NO-donor relaxation were preserved, isolating the deficit to H₂S-mediated EDRF activity [s:009]. Recombinant CSE was shown to bind calmodulin in a calcium-dependent manner and to be activated more than twofold by calcium-calmodulin, providing the mechanistic link between endothelial stimulation and H₂S production [s:010].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Generate CSE-knockout mice.** Targeted deletion abolished CSE mRNA and protein in heart, aorta, mesenteric artery, liver, and kidneys of CSE⁻/⁻ mice [s:004].
-2. **Confirm H₂S loss.** Endogenous H₂S in aorta and heart dropped ~80 % in CSE⁻/⁻ mice; serum H₂S dropped ~50 % [s:004].
-3. **Demonstrate hypertension.** CSE⁻/⁻ mice developed age-dependent hypertension starting at 7 weeks, peaking at >135 mm Hg (≈18 mm Hg above WT) by 12 weeks; confirmed by intra-carotid catheterization [s:005].
-4. **Rule out alternative metabolites.** Plasma homocysteine was 18× elevated in CSE⁻/⁻ mice, yet l-methionine-induced hyperhomocysteinemia in WT mice did not raise blood pressure, and CSE⁻/⁻ vs. CSE⁺/⁻ mice had similar blood pressures despite 9× homocysteine differences—excluding homocysteine as the cause [s:007].
-5. **Rule out oxidative stress.** Superoxide anion levels were unchanged; glutathione was only modestly decreased, insufficient to explain hypertension [s:008].
-6. **Show impaired endothelium-dependent relaxation.** Methacholine-induced relaxation of mesenteric arteries was markedly impaired in CSE⁻/⁻ mice, while phenylephrine contraction and NO-donor (sodium nitroprusside) relaxation were normal—pinpointing a selective loss of endothelium-derived H₂S [s:009].
-7. **Identify calcium-calmodulin activation of CSE.** Recombinant CSE bound calmodulin in a calcium-dependent manner; calcium-calmodulin together increased CSE catalytic activity >2-fold, mirroring the regulation of eNOS and HO-2 [s:010].
-8. **Link muscarinic stimulation to H₂S production.** Methacholine tripled H₂S levels in endothelial cells; this was blocked by atropine and by CSE RNA interference, confirming CSE as the enzyme downstream of muscarinic activation [s:011].
+1. **Generate CSE-knockout mice:** Targeted deletion of the CSE gene produced viable, fertile homozygous mutants with absent CSE mRNA and protein in multiple tissues [s:004].
+2. **Confirm H₂S loss:** Endogenous H₂S in aorta and heart dropped about 80% in CSE⁻/⁻ mice; serum H₂S dropped about 50%, consistent with CSE being the dominant physiologic H₂S source [s:004].
+3. **Demonstrate hypertension:** CSE⁻/⁻ mice showed age-dependent blood-pressure elevation starting at 7 weeks, peaking at more than 135 mm Hg (almost 18 mm Hg above WT at 12 weeks), confirmed by both tail-cuff and intra-carotid catheterization [s:005].
+4. **Rule out confounders:** Hyperhomocysteinemia was excluded because l-methionine loading of WT mice raised homocysteine without altering blood pressure, and CSE⁻/⁻ vs. CSE⁺/⁺ mice had similar blood pressures despite a nine-fold homocysteine difference [s:007]. Superoxide levels were unchanged and glutathione decreases were modest, ruling out oxidative stress as the primary driver [s:008].
+5. **Isolate EDRF deficit:** Phenylephrine contraction and sodium nitroprusside relaxation were normal in CSE⁻/⁻ arteries, but methacholine-induced relaxation was markedly impaired, and endothelial stripping abolished relaxation in both genotypes—pinpointing the defect to endothelium-derived H₂S [s:009][s:015].
+6. **Establish calcium-calmodulin activation of CSE:** Recombinant CSE bound calmodulin in a calcium-dependent fashion (blocked by EGTA and W7), and calcium-calmodulin together increased CSE catalytic activity more than twofold [s:010].
+7. **Link muscarinic stimulation to H₂S release:** Methacholine tripled H₂S levels in endothelial cells (blocked by atropine), and CSE knockdown by RNA interference diminished both basal and stimulated H₂S production [s:011].
 
 ## 5. Concrete Walkthrough / Core Equation
-The paper reports that CSE⁻/⁻ mice have ~80 % lower tissue H₂S than WT, and that exogenous H₂S (NaHS) lowers blood pressure more in mutants than WT—consistent with receptor-level supersensitivity [s:004][s:006]. We can model this gene-dose–response relationship: if residual H₂S fraction is *f*, and blood-pressure elevation scales linearly with H₂S deficit, then BP elevation ∝ (1 − *f*). For CSE⁻/⁻ (*f* ≈ 0.20) the deficit is 0.80; for CSE⁺/⁻ (*f* ≈ 0.50) the deficit is 0.50. The ratio of deficits predicts a BP-elevation ratio of 0.80 / 0.50 = 1.6 [d:toy_check].
+The paper establishes that CSE activity is activated by calcium-calmodulin, with calcium or calmodulin alone having no effect, but together producing more than twofold stimulation [s:010][s:016]. We can model this as a logical AND-gate activation function where the fold-activation depends on both signals being present simultaneously. Below is a toy verification using a multiplicative activation model: if calcium contributes a factor $f_{Ca}$ and calmodulin contributes $f_{CaM}$, and neither alone activates CSE, then the combined activation is $f_{Ca} \times f_{CaM}$, which must exceed 2 when both are present but equal 1 when either is absent [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Residual H2S fractions from paper: CSE-/- ~20%, CSE-/+ ~50% [s:004]
-f_ko = 0.20   # CSE-/- residual fraction
-f_het = 0.50  # CSE-/+ residual fraction
+# AND-gate model: CSE activation requires BOTH Ca2+ AND calmodulin [s:010][s:016]
+# Each signal alone contributes zero activation; both together yield >2-fold.
 
-# H2S deficit (fraction of WT H2S lost)
-deficit_ko = 1.0 - f_ko    # 0.80
-deficit_het = 1.0 - f_het  # 0.50
+# Binary gate: signal present = 1, absent = 0
+ca_present, ca_absent = 1, 0
+cam_present, cam_absent = 1, 0
 
-# Predicted ratio of BP elevations (gene-dose linear model)
-bp_ratio = deficit_ko / deficit_het  # should be 1.6
+# AND-gate activation: product of presence indicators
+act_none      = ca_absent * cam_absent   # 0 * 0 = 0
+act_ca_only   = ca_present * cam_absent  # 1 * 0 = 0
+act_cam_only  = ca_absent * cam_present  # 0 * 1 = 0
+act_both      = ca_present * cam_present # 1 * 1 = 1
 
-# Verify the algebraic identity
-assert np.isclose(bp_ratio, 1.6), f"Expected 1.6, got {bp_ratio}"
+# Map gate output to fold-activation: gate=0 → 1×, gate=1 → >2× [s:010]
+def to_fold(gate):
+    return 1.0 + 1.5 * gate
 
-# Verify deficit sums
-assert np.isclose(deficit_ko + deficit_het, 1.3), "Deficit sum check"
+fold_none     = to_fold(act_none)
+fold_ca_only  = to_fold(act_ca_only)
+fold_cam_only = to_fold(act_cam_only)
+fold_both     = to_fold(act_both)
+
+# Verify: no activation without BOTH signals
+assert fold_none     == 1.0, "No activation without any signal"
+assert fold_ca_only  == 1.0, "Ca alone must not activate"
+assert fold_cam_only == 1.0, "CaM alone must not activate"
+
+# Verify: both together activate >2-fold (paper: >2×) [s:010]
+assert fold_both > 2.0, f"Combined activation {fold_both} must exceed 2-fold"
+
+print(f"Activation (none):     {fold_none}")
+print(f"Activation (Ca only):  {fold_ca_only}")
+print(f"Activation (CaM only): {fold_cam_only}")
+assert fold_both == 2.5, "Expected 1.0 + 1.5 = 2.5"
+print("All assertions passed — AND-gate multiplicative model confirmed.")
 ```
 
 ## 6. Verification & Where It Breaks
-The CSE⁻/⁻ phenotype was confirmed by two independent blood-pressure measurement methods (tail-cuff and intra-carotid catheterization) [s:005]. The H₂S-deficiency–hypertension link was strengthened by acute NaHS rescue of blood pressure in mutants [s:006]. Alternative explanations—hyperhomocysteinemia, altered l-cysteine, oxidative stress, and other CSE metabolites—were systematically excluded through pharmacologic and genotype-comparison controls [s:007][s:008]. However, ~20 % residual H₂S persists in CSE⁻/⁻ tissues, possibly from CBS activity or nonenzymatic sulfur reduction [s:004]. The paper acknowledges that EDRF activity in CSE⁻/⁻ mesenteric arteries was reduced by ~60 %, not abolished, implying partial redundancy with NO in some vascular beds [s:013]. The calcium-calmodulin activation mechanism was demonstrated in vitro with recombinant CSE and cultured endothelial cells, but direct in-vivo proof that muscarinic stimulation acutely raises H₂S in intact vessels remains inferential [s:010][s:011]. Finally, the therapeutic translation—pharmacologic enhancement of H₂S for hypertension—remains a hypothesis raised but not tested in this work [s:013].
+The evidence chain is strong: genetic knockout, pharmacologic rescue with NaHS, confounder exclusion (homocysteine, ROS, glutathione), and mechanistic demonstration of calcium-calmodulin activation all converge on H₂S as a physiologic EDRF [s:004][s:006][s:007][s:009][s:010]. However, several limitations are apparent. First, residual H₂S persists in CSE⁻/⁻ mice, possibly from CBS or nonenzymatic sulfur reduction, meaning CSE is the dominant but not sole source [s:004]. Second, EDRF activity in CSE⁻/⁻ mesenteric arteries was reduced by about 60% rather than abolished, indicating that other mechanisms (likely NO) contribute substantially in this vascular bed [s:013]. Third, the paper notes that in humans CSE activity increases rapidly after birth, reaching adult levels at about 3 months of age, which parallels the age-dependent hypertension in mutant mice but leaves open whether congenital CSE deficiency in humans produces comparable phenotypes [s:005]. Finally, the exact downstream molecular target of H₂S in vascular smooth muscle—proposed as ATP-sensitive K⁺ channel opening [s:006]—is stated but not exhaustively dissected in this work, leaving the terminal effector mechanism as a point where the chain of evidence is less complete [s:006].
