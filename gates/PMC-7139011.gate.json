@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7139011",
+  "md_path": "streams/mathematics/solved/2020-modified-seir-and-ai-prediction-of-the-epidemics-trend-of-covid-19-i-pmc-7139011.md",
+  "md_sha256": "96053d2378741e3b304d84104a3cb495637c84903f1f1c9ebcfdcb31b23f5c24",
+  "source_sha256": "fe62116e23e52d77bf6aad97c8f3b7595095799879e7acade62a5303263aaf30",
+  "canonical_title": "Modified SEIR and AI prediction of the epidemics trend of COVID-19 in China under public health interventions",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:56:02.896018+00:00"
+}
