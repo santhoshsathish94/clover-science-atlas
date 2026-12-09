@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:39 UTC] `ARXIV-2508.10724` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 23:43 UTC] `ARXIV-2510.25513` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-08 23:49 UTC] `ARXIV-1010.4820` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:53 UTC] `ARXIV-1103.3099` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 00:49 UTC] `ARXIV-1810.10255` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 00:51 UTC] `ARXIV-1605.03651` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 42, in <module>\n  File "/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 463, in solve\n    r = gufunc(a, b,'] — avoid u
 - [2026-12-09 00:55 UTC] `ARXIV-1803.10448` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
+- [2026-12-09 00:59 UTC] `ARXIV-1707.08477` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
