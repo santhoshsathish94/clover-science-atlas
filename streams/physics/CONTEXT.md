@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:13 UTC] `PMC-10567572` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:16 UTC] `ARXIV-0903.3178` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:17 UTC] `ARXIV-1803.01876` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:18 UTC] `PMC-5815856` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:29 UTC] `ARXIV-1011.0544` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "detailed review of a number of popular models of modified gravity" (s:007). It surveys existing theories (F(R), H
 - [2026-12-09 03:30 UTC] `W2036968656` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("This review discusses instabilities of the Fermi-liquid state…", s:001; "In this review we want to give a
 - [2026-12-09 03:30 UTC] `ARXIV-2505.09684` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=error_correction_or_channel_polarization)
+- [2026-12-09 03:32 UTC] `W4200633241` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a data-release documentation paper for SDSS DR17. It catalogs and describes the cumulative release of spectroscopic and imaging

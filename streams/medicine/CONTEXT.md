@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:19 UTC] `PMC-7615984` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive epidemiological report from the Global Burden of Disease Study, presenting age-standardized mortality
-- [2026-12-09 03:19 UTC] `PMC-3132801` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a systematic clinical cohort study (37 patients) that catalogs the spectrum of acquired resistance mechanisms to EGFR TKIs in N
 - [2026-12-09 03:19 UTC] `PMC-5520228` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale epidemiological burden estimation that applies previously established methods (explicitly stated in s:004 "Method
 - [2026-12-09 03:22 UTC] `PMC-6886121` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:22 UTC] `PMC-3632172` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The document is the ADA's annual "Standards of Medical Care in Diabetes—2012," a consensus guideline compilation that aggregates existing ev
@@ -19,3 +17,5 @@
 - [2026-12-09 03:26 UTC] `PMC-9844513` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:29 UTC] `PMC-6784839` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=amortized_neural_inference)
 - [2026-12-09 03:30 UTC] `PMC-7969169` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an "overview article" (s:002) and "review" (s:003) that summarizes current understanding of CVD in CKD. It describes
+- [2026-12-09 03:32 UTC] `PMC-3791615` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This is a large randomized clinical trial (Look AHEAD) reporting a null result: intensive lifestyle intervention for weight loss did NOT red
+- [2026-12-09 03:32 UTC] `PMC-6719291` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
