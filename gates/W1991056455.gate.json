@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1991056455",
+  "md_path": "streams/engineering/solved/2014-millimeter-wave-channel-modeling-and-cellular-capacity-evaluation-w1991056455.md",
+  "md_sha256": "92beb26efee70f1e78ff79fcdee10ad3b1f25bd81d9180c3758fd4f47f9deb42",
+  "source_sha256": "81e5daa102d207b129060eee819eda3474e20cadc9ebd6fbed6513ebecd66c8a",
+  "canonical_title": "Millimeter Wave Channel Modeling and Cellular Capacity Evaluation",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:36:35.716310+00:00"
+}
