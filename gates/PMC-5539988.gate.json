@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5539988",
+  "md_path": "streams/biology-genetics/solved/2016-inflammasome-activated-gasdermin-d-causes-pyroptosis-by-forming-memb-pmc-5539988.md",
+  "md_sha256": "14e3141e0e49161ea50d1913374f121d66e865d665e0c750ca0bb97910826f2a",
+  "source_sha256": "6f823d43e4951b41429b731f9747b4d38716f5d670d67aaa48e450084bbe479d",
+  "canonical_title": "Inflammasome-activated gasdermin D causes pyroptosis by forming membrane pores",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:28:05.459742+00:00"
+}
