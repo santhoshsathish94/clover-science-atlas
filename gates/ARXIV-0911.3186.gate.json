@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0911.3186",
+  "md_path": "streams/earth-climate/solved/2006-crystal-structure-prediction-using-ab-initio-evolutionary-techniques-arxiv-0911.3186.md",
+  "md_sha256": "9ba3979249c2462b292ac4d1918074d0c48f168175511a4996dc704bbef17d32",
+  "source_sha256": "afbfcffa78c475db73c3b3da1d531f69d3bcdf7f67ec2e2d28566cb426a3de49",
+  "canonical_title": "Crystal structure prediction using ab initio evolutionary techniques: Principles and applications",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:05:01.329875+00:00"
+}
