@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5391725",
+  "md_path": "streams/ai-solved-science/solved/2016-using-recurrent-neural-network-models-for-early-detection-of-heart-f-pmc-5391725.md",
+  "md_sha256": "3651dfd6202d67166775ff8d91724beeb6fcf63bab09d65eccc2dd2a9a547831",
+  "source_sha256": "5b2312ff9f21a2c4cb8b24ee122fbea52b5a3757be4cea560a5b20608f3a1af0",
+  "canonical_title": "Using recurrent neural network models for early detection of heart failure onset",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:47:17.609694+00:00"
+}
