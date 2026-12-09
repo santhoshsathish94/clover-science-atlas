@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1312.1435",
+  "md_path": "streams/materials/solved/2014-electrically-tunable-excitonic-light-emitting-diodes-based-on-monola-arxiv-1312.1435.md",
+  "md_sha256": "8e2b9555f1e7493ed7ea8364b455ec67e20399c6bb901f8d55e7751f9f169e17",
+  "source_sha256": "8470589f12ab25e3606cf16d9fb79190e28acf7014411db3b7523250c664ee62",
+  "canonical_title": "Electrically tunable excitonic light-emitting diodes based on monolayer WSe2 p\u2013n junctions",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:25:16.339538+00:00"
+}
