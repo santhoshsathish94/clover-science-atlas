@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-8367126",
   "md_path": "streams/biology-genetics/solved/2021-web-based-survival-analysis-tool-tailored-for-medical-research-kmplo-pmc-8367126.md",
-  "md_sha256": "c55f25dfd5ea9e59ece58e6d41b2a06d56c757dc7db105485cd62884de1bb7b1",
+  "md_sha256": "b558ae71afea379ecb713f69831608ce1bd36178607dd7c54a5a9eb6aa3f99f6",
   "source_sha256": "389aae533740187aa4cf263b2ba1f736704e5cfe7d77009a64389114b7995f3a",
   "canonical_title": "Web-Based Survival Analysis Tool Tailored for Medical Research (KMplot): Development and Implementation",
   "canonical_year": 2021,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:14:30.801680+00:00"
+  "verified_at": "2026-12-09T08:37:27.615129+00:00"
 }
