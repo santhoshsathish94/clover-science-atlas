@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:02 UTC] `ARXIV-0904.3602` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 03:07 UTC] `ARXIV-1812.09815` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-09 03:08 UTC] `ARXIV-0804.0795` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 03:08 UTC] `ARXIV-2507.05737` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-identified as a review ("In this review, we describe recent advances in metamaterials research, and discuss the
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-09 03:21 UTC] `ARXIV-1403.0565` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-09 03:22 UTC] `PMC-5116078` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-09 03:22 UTC] `ARXIV-1106.1618` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review of iron-based superconductors (FePn/Ch). Span s:002 frames it as surveying "a worldwide effor
+- [2026-12-09 03:23 UTC] `ARXIV-1906.08888` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a systematic performance and cost comparison (benchmark) of four existing ML-IAP frameworks (GAP, MTP, NNP, SNAP) on standardiz
