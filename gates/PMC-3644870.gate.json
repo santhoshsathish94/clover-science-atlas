@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3644870",
+  "md_path": "streams/earth-climate/solved/2013-groundwater-depletion-in-the-middle-east-from-grace-with-implication-pmc-3644870.md",
+  "md_sha256": "1a782bca5c402635d48de50b2e34c8b896af6e7dfde5499f4df4a11a43d97180",
+  "source_sha256": "8998a6069b6170b8d6e18e17ab837490c8f18bf26c3712cf4ad4247ae70f66de",
+  "canonical_title": "Groundwater depletion in the Middle East from GRACE with implications for transboundary water management in the Tigris\u2010Euphrates\u2010Western Iran region",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:07:16.506743+00:00"
+}
