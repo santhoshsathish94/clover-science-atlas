@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4803474",
+  "md_path": "streams/earth-climate/solved/2015-climate-induced-variations-in-global-wildfire-danger-from-1979-to-20-pmc-4803474.md",
+  "md_sha256": "a50213d3136dc46301a1fd03a5a8fd8c497fa68e26b0b8032ba8555553005c8f",
+  "source_sha256": "0d260dcc01dd2de6df52060286da94eaa1e763b78a075406696398db9279cf28",
+  "canonical_title": "Climate-induced variations in global wildfire danger from 1979 to 2013",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:14:47.564995+00:00"
+}
