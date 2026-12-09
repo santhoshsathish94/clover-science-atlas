@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0911.3184",
+  "md_path": "streams/earth-climate/solved/2004-theoretical-and-experimental-evidence-for-a-post-perovskite-phase-of-arxiv-0911.3184.md",
+  "md_sha256": "61e48cab1092e40e54daa2c25bd249eac22dacb5d996343241a853a6f0d2aa00",
+  "source_sha256": "280a250b20173f5a5c112b7bf0847dab379959d0de16f4ff05d8f9e553113d07",
+  "canonical_title": "Theoretical and experimental evidence for a post-perovskite phase of MgSiO3 in Earth's D\u2033 layer",
+  "canonical_year": 2004,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:11:07.374099+00:00"
+}
