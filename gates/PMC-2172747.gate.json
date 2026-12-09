@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2172747",
+  "md_path": "streams/neuroscience/solved/2003-amyloidogenic-processing-of-the-alzheimer-amyloid-precursor-protein-pmc-2172747.md",
+  "md_sha256": "a13a7eb906dd6a472c0e6ad21af5088c292b70621138eff123bdc6d2c594a082",
+  "source_sha256": "aa017ee544bdab1b981128e07497f019d9144e36adb39030a9147e34e7ab8952",
+  "canonical_title": "Amyloidogenic processing of the Alzheimer \u03b2-amyloid precursor protein depends on lipid rafts",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:31:14.454716+00:00"
+}
