@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1987347836",
+  "md_path": "streams/chemistry/solved/2007-reversible-photomechanical-switching-of-individual-engineered-molecu-w1987347836.md",
+  "md_sha256": "81d00a30083dcfd80b3ca732dc2b43778b58ad611fcb29e47e5442076287eb9d",
+  "source_sha256": "1b8cf426e0718bf822347f40863cb4469a5ad11e68535a2e34c10f685fd60264",
+  "canonical_title": "Reversible Photomechanical Switching of Individual Engineered Molecules at a Metallic Surface",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:21:22.208117+00:00"
+}
