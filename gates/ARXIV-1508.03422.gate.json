@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1508.03422",
+  "md_path": "streams/ai-solved-science/solved/2017-cost-sensitive-learning-of-deep-feature-representations-from-imbalan-arxiv-1508.03422.md",
+  "md_sha256": "c5f5a9e2c35fae9078560d2bd6caecc057689afdb8f18d2f92f76f55c2a1ad79",
+  "source_sha256": "6dc6d30589ba72e7817460cd61d4f93cdb44cff7458c537c469de71bf677c8a3",
+  "canonical_title": "Cost-Sensitive Learning of Deep Feature Representations From Imbalanced Data",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:52:02.288477+00:00"
+}
