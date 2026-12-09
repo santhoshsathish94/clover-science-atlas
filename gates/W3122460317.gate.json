@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3122460317",
+  "md_path": "streams/economics/solved/2005-oil-price-shocks-and-real-gdp-growth-empirical-evidence-for-some-oec-w3122460317.md",
+  "md_sha256": "a0ccc5c32b6c1e6fe69c5ee0965ad35f700bca4c16c7f1f4a66f351bc4fe589e",
+  "source_sha256": "77cce21b92585128b654bed33c0f3a938539142d5f9e5df7656cfd257ca888c4",
+  "canonical_title": "Oil price shocks and real GDP growth: empirical evidence for some OECD countries",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:00:20.847344+00:00"
+}
