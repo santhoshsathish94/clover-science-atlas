@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2715445",
+  "md_path": "streams/chemistry/solved/2009-sequential-click-reactions-for-synthesizing-and-patterning-three-dim-pmc-2715445.md",
+  "md_sha256": "0b7762a5a0afceb71f642ed1eaa3074bc1c9e9e276c81641b390db148089c6d4",
+  "source_sha256": "48fa7d2254247e82e4e300a38d47f0fedad952de602965bf8078b60192998127",
+  "canonical_title": "Sequential click reactions for synthesizing and patterning three-dimensional cell microenvironments",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:37:43.252152+00:00"
+}
