@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4242436",
+  "md_path": "streams/engineering/solved/2014-aggregation-and-morphology-control-enables-multiple-cases-of-high-ef-pmc-4242436.md",
+  "md_sha256": "cd7f2ecd0cc3494378ac42593817e50048da70ee520cb9ba57fb1bf96a50eaec",
+  "source_sha256": "bec3371ffa5882c716505c58bd1fdb7dcbf63659ae830a1e21e66effca6c75f9",
+  "canonical_title": "Aggregation and morphology control enables multiple cases of high-efficiency polymer solar cells",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:41:16.842549+00:00"
+}
