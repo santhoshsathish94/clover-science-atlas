@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1110.2563",
+  "md_path": "streams/mathematics/solved/2013-confidence-intervals-for-low-dimensional-parameters-in-high-dimensio-arxiv-1110.2563.md",
+  "md_sha256": "311e5724134a8ac53e273ea40fc3a9aa2427679c2e7b78c4588851d3f42d56c4",
+  "source_sha256": "2d945b63e8e41b77712fab814335483a2684e33bd251c73f2f517305a929e679",
+  "canonical_title": "Confidence Intervals for Low Dimensional Parameters in High Dimensional Linear Models",
+  "canonical_year": 2013,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:20:29.792791+00:00"
+}
