@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2797552",
+  "md_path": "streams/earth-climate/solved/2009-fast-unifrac-facilitating-high-throughput-phylogenetic-analyses-of-m-pmc-2797552.md",
+  "md_sha256": "930aae244583a08d5dad27588fe70771d41d3ae6b0874af734360eea084bcd4e",
+  "source_sha256": "62c2e35af9c566c29a56303ff20dbd0321d4065637420b8aa0dae7357bb69f28",
+  "canonical_title": "Fast UniFrac: facilitating high-throughput phylogenetic analyses of microbial communities including analysis of pyrosequencing and PhyloChip data",
+  "canonical_year": 2009,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:14:00.375109+00:00"
+}
