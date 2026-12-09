@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1302.6279",
+  "md_path": "streams/mathematics/solved/2013-the-triangle-free-process-and-the-ramsey-number-r-3-k-arxiv-1302.6279.md",
+  "md_sha256": "f5a62e2a699c0b5e63f9fd7ea1ff839553b2d3dc2881ce3e13af3c1c75ea5596",
+  "source_sha256": "1741b6ca20c6d22a5dc2983de2cf2f4d93685e4efec548d3d77a9dc7413e2b9b",
+  "canonical_title": "The triangle-free process and the Ramsey number $R(3,k)$",
+  "canonical_year": 2013,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:49:42.161802+00:00"
+}
