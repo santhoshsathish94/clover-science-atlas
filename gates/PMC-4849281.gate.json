@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4849281",
+  "md_path": "streams/medicine/solved/2015-epithelial-to-mesenchymal-transition-is-dispensable-for-metastasis-b-pmc-4849281.md",
+  "md_sha256": "4a5fc879ee1c3a06fe86f2bbba6502044c9abaf0e7597c18a47321d99f3f166c",
+  "source_sha256": "811253a064a421373afb44627cb97e1db748d54a95c190c9b5aadae16b8da0d2",
+  "canonical_title": "Epithelial-to-mesenchymal transition is dispensable for metastasis but induces chemoresistance in pancreatic cancer",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:42:19.887324+00:00"
+}
