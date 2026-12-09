@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4846284",
+  "md_path": "streams/medicine/solved/2015-revised-international-staging-system-for-multiple-myeloma-a-report-f-pmc-4846284.md",
+  "md_sha256": "068da8c1d83c0a36d54042bd594685093e034ebdc8d0bb9a187a0b0e7373d502",
+  "source_sha256": "0ae54d60a133e39e633174ccb6f94bd48dea81ab02c11cce93f35a7bb292d73b",
+  "canonical_title": "Revised International Staging System for Multiple Myeloma: A Report From International Myeloma Working Group",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:28:43.311904+00:00"
+}
