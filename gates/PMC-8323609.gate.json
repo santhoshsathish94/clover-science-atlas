@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8323609",
+  "md_path": "streams/ai-solved-science/solved/2018-all-models-are-wrong-but-many-are-useful-learning-a-variable-s-impor-pmc-8323609.md",
+  "md_sha256": "988669dc4b144963c34833173059b1d0082e28e84896c3bfc422c666a860fc85",
+  "source_sha256": "a9b177c0b21674cb5b1dcd205d7e1d58f0da417b4b64b0853c00e48ad9661adc",
+  "canonical_title": "All Models are Wrong, but Many are Useful: Learning a Variable's Importance by Studying an Entire Class of Prediction Models Simultaneously",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:57:34.352313+00:00"
+}
