@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:02 UTC] `PMC-3242773` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a multi-site observational compilation of high-frequency pH time-series data across 15 marine locations. It does not solve a sp
 - [2026-12-09 03:05 UTC] `PMC-3597245` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:05 UTC] `PMC-8943045` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:05 UTC] `PMC-7169883` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive survey of observed environmental changes (air quality, noise, waste, beaches) during early 2020 lockdowns. It rep
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 03:08 UTC] `PMC-6500134` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/synthesis ("we synthesize recent progress," "This review provides a synthetic synopsis," "we synthesize rec
 - [2026-12-09 03:08 UTC] `PMC-5062567` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper presents a national-scale spatial analysis (UCMR3, 2013–2015) correlating PFAS detection frequencies and concentrations with indus
 - [2026-12-09 03:11 UTC] `ARXIV-0911.3184` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:11 UTC] `W3026378761` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=unclassified_novel)
