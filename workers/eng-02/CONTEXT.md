@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:04 UTC] `PMC-11403354` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:04 UTC] `ARXIV-1211.0053` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "tutorial overview" (s:002) that surveys existing methods for extending signal processing to graph domains. It out
 - [2026-12-09 02:09 UTC] `PMC-6941312` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:09 UTC] `PMC-12851929` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper introduces HLE, a curated benchmark of 2,500 expert-level questions designed to measure LLM capabilities at the frontier of human
@@ -27,3 +26,4 @@ Span s:002 explicitly states "we provid
 - [2026-12-09 02:20 UTC] `ARXIV-1808.03314` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:20 UTC] `W1615991656` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:21 UTC] `W2180885055` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:4'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 02:22 UTC] `ARXIV-1611.08097` (`rejected_triage`): eng-11 rejected (SURVEY): The paper explicitly self-identifies as an overview/survey: s:003 states "The purpose of this paper is to overview different examples of geo
