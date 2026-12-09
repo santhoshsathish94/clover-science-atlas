@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:29 UTC] `ARXIV-1201.1563` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 27, in <module>\nAssertionError: beta at long times = 1.0541, expected ~1.0'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:30 UTC] `ARXIV-0705.1951` (`rejected_triage`): eng-11 rejected (SURVEY): The opening spans are entirely philosophical and literary framing: Montaigne on human variability, Descartes on methodological order, Leibni
 - [2026-12-09 02:02 UTC] `PMC-6998782` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an overview / retrospective of Mercury 4.0's evolution from a visualization tool into an analysis, design and prediction platfo
 - [2026-12-09 02:03 UTC] `PMC-11701690` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a periodic status update / resource report for the PRIDE database at its 20-year mark. It describes infrastructure improvement
@@ -19,3 +18,4 @@
 - [2026-12-09 02:11 UTC] `PMC-2846291` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:11 UTC] `W4205182410` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a periodic database update report (HITRAN 2004/2008). It describes incremental format changes (160-byte record, new fields for
 - [2026-12-09 02:13 UTC] `PMC-8202033` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:13 UTC] `PMC-3156815` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=dimensional_confinement)
