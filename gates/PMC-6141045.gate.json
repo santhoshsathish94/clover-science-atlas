@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6141045",
+  "md_path": "streams/economics/solved/2017-preference-for-the-workplace-investment-in-human-capital-and-gender-pmc-6141045.md",
+  "md_sha256": "5d4e040798861bda6020d261e3b93c18aea44735ff0e61cded5da28b6bcee771",
+  "source_sha256": "da870b5ecc579e29398f678a9d2d91be5b0df97ef7f170095df5dadf08581472",
+  "canonical_title": "Preference for the Workplace, Investment in Human Capital, and Gender*",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:55:31.987138+00:00"
+}
