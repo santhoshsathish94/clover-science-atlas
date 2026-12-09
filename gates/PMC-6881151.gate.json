@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6881151",
+  "md_path": "streams/ai-solved-science/solved/2019-detecting-and-quantifying-causal-associations-in-large-nonlinear-tim-pmc-6881151.md",
+  "md_sha256": "fda43231ace4e85160f4aa851cb741c3f0509cebfc075e5e6007f8a2a0c7e4cd",
+  "source_sha256": "9c4e121aca7852f1b9cd233bb8ff23f923f9569bec09ac3b408f0ea81ad45e39",
+  "canonical_title": "Detecting and quantifying causal associations in large nonlinear time series datasets",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:03:01.186470+00:00"
+}
