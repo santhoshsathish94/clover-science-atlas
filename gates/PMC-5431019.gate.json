@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5431019",
   "md_path": "streams/earth-climate/solved/2017-microplastic-transport-in-soil-by-earthworms-pmc-5431019.md",
-  "md_sha256": "2be9310f392b4e693e4860037f8992509d9e381b43e51176227c7907cd36597c",
+  "md_sha256": "acdd20cf6923a30e49b3f3d5870393c0fbb3f0d82a0ad66ebf7e5a1739c82516",
   "source_sha256": "9554ae269a4f9ef40a36f63a9e7cce99b05a303c5f5649104fd292c9f927e36f",
   "canonical_title": "Microplastic transport in soil by earthworms",
   "canonical_year": 2017,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:11:56.848103+00:00"
+  "verified_at": "2026-12-09T08:41:51.538403+00:00"
 }
