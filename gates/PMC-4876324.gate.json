@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4876324",
+  "md_path": "streams/ai-solved-science/solved/2016-deep-learning-as-a-tool-for-increased-accuracy-and-efficiency-of-his-pmc-4876324.md",
+  "md_sha256": "af1c80b1ca4ee99036cf08ef510a5581343cc777865b1049658584e610747187",
+  "source_sha256": "8eaea8a5fa6f1d7536fcea6cc611fea612d7b667e5502c4b7dcc5eb1663421e7",
+  "canonical_title": "Deep learning as a tool for increased accuracy and efficiency of histopathological diagnosis",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:43:49.931364+00:00"
+}
