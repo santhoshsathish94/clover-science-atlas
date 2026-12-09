@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:50 UTC] `PMC-5573220` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly labeled an "Invited Review" (s:001) and its stated goals are to survey multiple body systems affected by stress, dis
-- [2026-12-09 01:51 UTC] `PMC-5955206` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:51 UTC] `PMC-4694577` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:51 UTC] `PMC-2997634` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 01:51 UTC] `PMC-5552202` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +25,5 @@ Extract circuit/coding/measurement bottleneck, exact neural computation or optic
 - [2026-12-09 01:54 UTC] `PMC-2925224` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:55 UTC] `PMC-3260944` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:56 UTC] `PMC-2947358` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 01:56 UTC] `PMC-3641862` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:91.6', 'ungrounded_number_in_claim:4.4', 'ungrounded_number_in_claim:91.6'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 01:57 UTC] `PMC-3758404` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)

@@ -83,7 +83,7 @@ operator_interface:
   - Non-uniform or adaptive quantizer boundaries that destroy the Cartesian-product decomposition of the
     Krasowskii set
 operator_card:
-  operator_class: amortized_neural_inference
+  operator_class: set_valued_or_filippov_relaxation
   proposed_operator_class: discontinuous_rhs_set_valued_relaxation
   abstract_form: 'Replace a discontinuous piecewise-constant vector field with its Krasowskii set-valued
     convex-hull relaxation at boundary hyperplanes, guaranteeing existence of complete solutions and convergence

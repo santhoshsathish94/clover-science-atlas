@@ -73,7 +73,7 @@ operator_interface:
   - Off-diagonal setting without symmetry requires preliminary preparation steps to establish initial
     density lower bound
 operator_card:
-  operator_class: unclassified_novel
+  operator_class: density_increment
   proposed_operator_class: density_boosting_greedy_extraction
   abstract_form: 'A deterministic three-move algorithm (restrict, extract, boost) maintains a bipartite
     density parameter above a scale-dependent threshold by interleaving density-decreasing restriction
