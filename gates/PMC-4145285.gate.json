@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4145285",
+  "md_path": "streams/engineering/solved/2014-a-promising-new-class-of-high-temperature-alloys-eutectic-high-entro-pmc-4145285.md",
+  "md_sha256": "c8c33dea8cb941ce1f880fc1b4c6f4153484953664e8abb0b4824f7888f52864",
+  "source_sha256": "59efb084e491a3c59122dd6ee616e53ae9613b6d17d3cca8d3b74f8f1e49ec53",
+  "canonical_title": "A Promising New Class of High-Temperature Alloys: Eutectic High-Entropy Alloys",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:19:53.849854+00:00"
+}
