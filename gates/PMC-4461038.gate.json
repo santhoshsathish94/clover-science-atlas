@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4461038",
   "md_path": "streams/neuroscience/solved/2012-cortical-oscillations-and-speech-processing-emerging-computational-p-pmc-4461038.md",
-  "md_sha256": "038e5abef98e6ea46233c73a6b76f4ee761e4aa1180d3b404710ef2cf93c1593",
+  "md_sha256": "4f6abb388ce46c6bbcc1ad4070a3e2da5e45799bd8bf002a85b402aebbfcd74f",
   "source_sha256": "f45a32ce5d663f0d5032e24f9b2dd0867a2783e119b312e7241bb807fe6affa6",
   "canonical_title": "Cortical oscillations and speech processing: emerging computational principles and operations",
   "canonical_year": 2012,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:46:17.666504+00:00"
+  "verified_at": "2026-12-09T04:32:04.030305+00:00"
 }
