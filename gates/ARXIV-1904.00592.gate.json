@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1904.00592",
+  "md_path": "streams/computer-science/solved/2020-resunet-a-a-deep-learning-framework-for-semantic-segmentation-of-rem-arxiv-1904.00592.md",
+  "md_sha256": "2b94b58cc3cc98562d8ce6248bea2ac412e3797d5cfe81f135daf9d94f24344a",
+  "source_sha256": "ff183bb06f9582b2dbb27f8eab26d2a5d8a7accc3fe40c49684191c459d5a366",
+  "canonical_title": "ResUNet-a: A deep learning framework for semantic segmentation of remotely sensed data",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:44:34.799096+00:00"
+}
