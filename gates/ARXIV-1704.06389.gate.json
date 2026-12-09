@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1704.06389",
+  "md_path": "streams/materials/solved/2017-janus-monolayer-transition-metal-dichalcogenides-arxiv-1704.06389.md",
+  "md_sha256": "b9e4a4356f90931032f51d48e99d5b04743c5e39b3310ef458aeb87f188c1685",
+  "source_sha256": "7f66505dd3889a309a0190328cea96eab3082ccba98a2944c063c79fb061dcc4",
+  "canonical_title": "Janus Monolayer Transition-Metal Dichalcogenides",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:09:30.676916+00:00"
+}
