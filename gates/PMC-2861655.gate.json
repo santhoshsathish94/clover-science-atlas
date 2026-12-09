@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2861655",
+  "md_path": "streams/neuroscience/solved/2009-x-ray-structure-symmetry-and-mechanism-of-an-ampa-subtype-glutamate-pmc-2861655.md",
+  "md_sha256": "6d1a1a21b50a43a0660e40207f969a204ee72dd42d9d8b5261e27fd841303e06",
+  "source_sha256": "596dae621de34ccadfc4b2bbe557269386460574ad268d48285553f70ce9bbbd",
+  "canonical_title": "X-ray structure, symmetry and mechanism of an AMPA-subtype glutamate receptor",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:06:59.141396+00:00"
+}

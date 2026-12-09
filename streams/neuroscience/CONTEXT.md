@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:58 UTC] `W4378528024` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a Data Descriptor introducing a curated, preprocessed scalp-EEG dataset of 88 subjects (36 AD, 23 FTD, 29 CN) organized in BID
 - [2026-12-09 01:58 UTC] `PMC-5641217` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:59 UTC] `PMC-6206507` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:00 UTC] `PMC-4091761` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:04 UTC] `W2526681586` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): Craig's 1918 paper is a descriptive observational study proposing a theoretical framework (appetites and aversions as constituents of instin
 - [2026-12-09 02:05 UTC] `PMC-7405761` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale observational proteomic cohort study (>2000 brains, ~400 CSF samples) that applies existing methods (LFQ/TMT/SRM
 - [2026-12-09 02:05 UTC] `PMC-7213778` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 02:06 UTC] `PMC-2861655` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
