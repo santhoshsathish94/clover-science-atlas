@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:57 UTC] `W3148181069` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review/survey of existing decision tree algorithms (ID3, C4.5, CART, CHAID, MARS, GUIDE, CTREE, CRUI
 - [2026-12-09 02:58 UTC] `W2143451122` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:58 UTC] `PMC-10346235` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper's core contribution is the compilation of a large-scale IoT attack dataset (CICIoT2023) containing 33 attacks across 7 categories
 - [2026-12-09 03:00 UTC] `ARXIV-1904.08128` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity
 - [2026-12-09 03:09 UTC] `W2981731882` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a comprehensive survey/taxonomy of XAI, not a solved problem or novel method.
 Span s:001 identifies it as an overview ("Concept
 - [2026-12-09 03:10 UTC] `ARXIV-1908.07919` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 03:11 UTC] `ARXIV-1812.08008` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
