@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1507.01729",
+  "md_path": "streams/economics/solved/2018-measuring-the-frequency-dynamics-of-financial-connectedness-and-syst-arxiv-1507.01729.md",
+  "md_sha256": "c0174fa349f7d18697516475d912bdef4b4d424a3169385e5b1bfda8d5036c22",
+  "source_sha256": "aa5a1122eb12a3dbf8aeecbd18202324865c588e5eb144c84a9afc704bd4086d",
+  "canonical_title": "Measuring the Frequency Dynamics of Financial Connectedness and Systemic Risk*",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:18:08.998886+00:00"
+}
