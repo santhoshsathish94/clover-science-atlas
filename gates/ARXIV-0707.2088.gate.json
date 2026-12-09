@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0707.2088",
+  "md_path": "streams/physics/solved/2008-restoring-the-density-gradient-expansion-for-exchange-in-solids-and-arxiv-0707.2088.md",
+  "md_sha256": "c50ab0aa0b0f760728b5e7444cff4128e1e9e8f79484982b45fa2693b25b746e",
+  "source_sha256": "7d99f0262c2470b70a633dc95bdc3c411bdd1e570bd0a48625450d822ed0ac55",
+  "canonical_title": "Restoring the Density-Gradient Expansion for Exchange in Solids and Surfaces",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:37:06.771517+00:00"
+}

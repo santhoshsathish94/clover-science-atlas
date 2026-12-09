@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:41 UTC] `ARXIV-1205.1257` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 00:49 UTC] `ARXIV-1207.6885` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:52 UTC] `ARXIV-1207.1637` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:03 UTC] `ARXIV-1808.00299` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 83, in <module>\nAssertionError: S0 did not fully map to S1, overlap = [[ 0.82274228-3.44626034e-18j -0.24097563+2.409
@@ -19,3 +18,4 @@
 - [2026-12-09 01:34 UTC] `W3037737784` (`rejected_triage`): eng-11 rejected (SURVEY): This is a comprehensive review paper (Horodecki et al., 2007) surveying the entire field of quantum entanglement — its history, classificati
 - [2026-12-09 01:34 UTC] `W2781738013` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a forward-looking perspective/vision article that coins and defines the "NISQ" term, surveys the landscape of near-term quantum
 - [2026-12-09 01:37 UTC] `W2100507804` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 01:37 UTC] `ARXIV-0707.2088` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
