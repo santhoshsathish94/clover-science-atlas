@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1405.2041",
+  "md_path": "streams/physics/solved/2014-a-highly-consistent-framework-for-the-evolution-of-the-star-forming-arxiv-1405.2041.md",
+  "md_sha256": "cc00b6ca1d1e24683488e105e12f5365515c34c27dde69b18c1404b76d5848ff",
+  "source_sha256": "9f239b82d21b04529373102a4b58196462a25998cf98ff4695102f7e43de4fe1",
+  "canonical_title": "A HIGHLY CONSISTENT FRAMEWORK FOR THE EVOLUTION OF THE STAR-FORMING \u201cMAIN SEQUENCE\u201d FROM z \u223c 0-6",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:14:52.600107+00:00"
+}
