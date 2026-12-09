@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1505.07907",
   "md_path": "streams/economics/solved/2017-linking-economic-complexity-institutions-and-income-inequality-arxiv-1505.07907.md",
-  "md_sha256": "f9a8c9fbd9d4219a7a5cb0bd30abea7218e875d80db13105a8124c1e6aad541b",
+  "md_sha256": "c7fbcfeec7aebd84c3f5972c4463595609e5c85a8e33c5f94478ec20222ec1cf",
   "source_sha256": "6e523cdab184d569c558a4dc6d794e21dca37ebd8d43db3309c5a49f44c78e2f",
   "canonical_title": "Linking Economic Complexity, Institutions, and Income Inequality",
   "canonical_year": 2017,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:34:33.738944+00:00"
+  "verified_at": "2026-12-09T06:55:24.976273+00:00"
 }

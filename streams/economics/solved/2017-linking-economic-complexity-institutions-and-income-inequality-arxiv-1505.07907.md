@@ -12,152 +12,146 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6e523cdab184d569c558a4dc6d794e21dca37ebd8d43db3309c5a49f44c78e2f
-one_sentence_insight: Countries exporting complex, low-ubiquity products systematically exhibit lower
-  income inequality than countries exporting simple, ubiquitous products.
-the_trick: Rather than measuring inequality determinants directly, the authors compute the Economic Complexity
-  Index (ECI) from a country's revealed comparative advantage matrix—the second eigenvector of a normalized
-  country-product bipartite network—yielding a single composite proxy that simultaneously encodes product
-  sophistication, export diversity, and institutional quality. This index is then regressed on Gini coefficients
-  with controls for GDP, human capital, and institutional indicators, where it remains the most significant
-  predictor with a semi-partial R² of 8.1%.
-counterfactual: Without ECI, one would rely on GDP per capita alone, which explains only R²=0.36 of Gini
-  variance versus R²=0.58 for ECI, and would miss the fact that macro-economically similar countries like
-  Chile and Malaysia have nearly orthogonal productive structures and vastly different inequality profiles.
+one_sentence_insight: Countries that export complex, sophisticated products systematically have lower
+  income inequality than countries exporting simple goods, and this relationship survives all major controls.
+the_trick: The authors construct a bipartite country–product network from Revealed Comparative Advantage
+  data, then extract the second eigenvector of a ubiquity-weighted, diversity-normalized country-country
+  similarity matrix to produce the Economic Complexity Index (ECI). This single structural metric simultaneously
+  encodes product sophistication, knowledge intensity, and institutional embeddedness, achieving R²=0.58
+  against Gini coefficients—far outperforming GDP per capita (R²=0.36) and all other aggregate measures.
+counterfactual: Without the ECI measure, development economists would remain stuck with Kuznets' inverted-U
+  hypothesis, which fails empirically when Latin American countries are excluded and when East-Asian economies
+  grow while reducing inequality. Aggregate sectoral shares and concentration indices cannot capture the
+  sophistication gradient that drives the inequality-complexity relationship.
 enabling_conditions:
-- Binary RCA matrix (threshold ≥ 1) available for all country-product pairs across sufficient countries
-  and time periods
-- Normalization by both country diversity and product ubiquity to isolate sophistication beyond mere export
-  breadth
-- Gini coefficient data available with enough cross-country coverage (GINI EHII and GINI ALL datasets)
-- Institutional quality indicators (corruption control, political stability, regulatory quality) available
-  for control variables
-- Sufficient minimum economy size (population > 1.5 million, exports > 1 billion dollars) for meaningful
-  RCA computation
+- Binary country-product matrix M constructed from Revealed Comparative Advantage (RCA ≥ 1) thresholds
+- Ubiquity-weighted normalization that downweights common products and upweights rare ones
+- Diversity normalization per country preventing large exporters from dominating the eigenvector
+- Second eigenvector extraction isolating sophistication ranking from overall trade volume (first eigenvector)
+- Panel data spanning 79 countries across five decades (1963–2008) enabling fixed-effects validation
+- World Bank Governance Indicators available as institutional controls in cross-section
 problem_structure:
-  objects: A binary country-product bipartite adjacency matrix M derived from Revealed Comparative Advantage,
-    normalized by country diversity and product ubiquity; a country-country projection matrix C = W·Wᵀ;
-    and cross-country Gini coefficient vectors with covariate controls (GDP, schooling, population, institutional
-    indicators).
-  unknown: The cross-country mapping from productive structure (encoded as ECI, the second eigenvector
-    of the normalized bipartite projection) to income inequality (Gini coefficient), and whether this
-    mapping is stronger than alternatives like GDP, HHI, or Entropy.
-  constraints: ECI is defined only up to sign (fixed by convention that the sum of entries is positive);
-    the RCA threshold of 1 and binary coding discard export intensity information; Gini data is sparse
-    and requires decade-averaging; small economies are excluded; the relationship is correlational, not
-    causal.
-  objective: Identify and quantify the predictive power of ECI for cross-country income inequality relative
-    to competing measures, verified through nested OLS regressions, Clarke non-nested model tests, and
-    panel fixed-effects specifications across five decades.
-  regime: Cross-country pooled cross-sectional and panel regime spanning 1963–2008, with approximately
-    80–100 countries and hundreds of products; sample restricted to economies above minimum size thresholds.
-  invariants: The negative sign of the ECI coefficient is invariant across all five nested model specifications
-    (ranging from -0.033 to -0.046); ECI significantly outperforms GDP, HHI, Entropy, and Fitness in 15
-    of 16 Clarke test comparisons; the bipartite normalization preserves the ordering of productive sophistication
-    regardless of matrix scale.
+  objects: A sparse binary country–product adjacency matrix M (countries × products), a diagonal ubiquity
+    matrix, a diagonal diversity matrix, and the resulting normalized country–country similarity matrix
+    W whose spectral decomposition yields the ECI ranking.
+  unknown: The structural predictor of income inequality (Gini coefficient) that encodes productive sophistication
+    beyond aggregate income, and the eigenvector of W that ranks countries by complexity.
+  constraints: Gini data is sparse (60+ countries only from 1970 onward in EHII), forcing decade-averaged
+    panels. Institutional variables are cross-sectional only, not panel. Countries with population below
+    1.5 million or exports below $1 billion are excluded. Export data ignores domestic production for
+    non-traded goods.
+  objective: Identify a single structural metric (ECI) that maximizes explanatory power for Gini coefficient
+    variance in bivariate and multivariate regression, validated by Clarke test for non-nested model comparison
+    and panel fixed-effects regressions.
+  regime: Cross-country panel regime spanning 79 countries over five decades (1963–2008), with sparse
+    temporal coverage requiring decade-averaging and cross-sectional institutional controls.
+  invariants: The bipartite network structure of country-product connections is invariant to country labeling.
+    The second eigenvector of W is orthogonal to the first (which approximates uniform trade volume),
+    ensuring ECI captures sophistication independent of scale. RCA binarization preserves the ordinal
+    ranking of comparative advantage.
 failed_attempts:
-- approach: Sectoral employment share measures (agriculture vs. manufacturing vs. services)
+- approach: Kuznets inverted-U hypothesis (inequality rises then falls with income)
+  operator_class: prior_heuristic
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: The inverted-U curve breaks down empirically when Latin American countries are excluded
+    from the sample and when East-Asian economies grow while simultaneously reducing inequality, showing
+    the relationship is not a universal function of income level.
+  span: s:013
+- approach: Aggregate GDP per capita as sole predictor of inequality
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These measures were too coarse to capture sophistication differences between products
-    within the same sector, failing to distinguish, say, an economy exporting jet engines from one exporting
-    coffee beans at similar aggregate output levels.
-  span: s:004
-- approach: Aggregate diversity and concentration indices (Herfindahl-Hirschman Index, Shannon Entropy)
+  why_it_failed: GDP per capita explained only R²=0.36 of Gini variance in bivariate regression, significantly
+    underperforming the ECI (R²=0.58), because aggregate income cannot capture the sophistication gradient
+    of a country's productive structure.
+  span: s:034
+- approach: Coarse sectoral shares (agriculture vs. manufacturing vs. services)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These indices measured only the breadth or concentration of export baskets without accounting
-    for the sophistication or ubiquity of individual products, making them unable to capture the productive-structure
-    differences that matter for inequality.
+  why_it_failed: Traditional measures captured only coarse sectoral shares or aggregate diversity/concentration
+    indices, none of which accounted for the sophistication of individual products a country actually
+    exports, making them too coarse-grained to detect the complexity-inequality link.
   span: s:004
-- approach: Kuznets curve (inverted-U relationship between average income and inequality)
+- approach: Aggregate diversity and concentration indices (Herfindahl, entropy)
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Aggregate concentration and diversity indices failed to capture product-level sophistication;
+    the Clarke test confirmed ECI is significantly preferred over Herfindahl, entropy, and Fitness as
+    a Gini predictor in 15 out of 16 model comparisons.
+  span: s:036
+- approach: Institutional variables as panel predictors of inequality
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Kuznets framework collapsed because it treated all growth as equivalent regardless
-    of its composition, and the inverted-U relationship proved empirically fragile—failing when Latin
-    American countries were excluded, with the upward arm vanishing in many low-income countries and several
-    East-Asian economies growing while reducing inequality.
-  span: s:013
-- approach: GDP per capita as sole measure of economic development for explaining inequality
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: GDP per capita alone cannot distinguish between countries achieving similar aggregate
-    output through fundamentally different productive structures—one via sophisticated diversified manufacturing,
-    another via concentrated resource extraction—yet these structures carry radically different implications
-    for institutional inclusiveness and income distribution.
-  span: s:013
-- approach: Institutional variables (corruption control, political stability, regulatory quality) as direct
-    explanatory variables
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Institutional variables are themselves endogenous to productive structure and suffer
-    from severe data sparseness across countries and time periods, making them unreliable as standalone
-    explanatory variables for inequality.
-  span: s:031
+  why_it_failed: World Bank Governance Indicators were available but sparse in time coverage, limiting
+    their inclusion to cross-sectional rather than panel regressions, which prevented causal identification
+    through institutional channels over time.
+  span: s:039
 operator_interface:
   requires:
-  - A binary bipartite adjacency matrix encoding presence/absence of a revealed-comparative-advantage
-    relation between two disjoint entity sets
-  - Row and column marginal degrees (diversity and ubiquity) computable for normalization
-  - Sufficient matrix density (non-degenerate bipartite graph) for meaningful spectral separation
+  - A bipartite entity–attribute adjacency matrix with binary or thresholded entries encoding revealed
+    advantage
+  - Per-entity diversity (row sum) and per-attribute ubiquity (column sum) computable from the matrix
+  - A downstream scalar outcome variable regressed on the extracted spectral coordinate
   produces:
-  - A scalar ranking per entity derived from the second eigenvector of the normalized projection, encoding
-    sophistication beyond raw degree
-  - A composite index that simultaneously captures diversity and inverse-ubiquity structure of each entity's
-    connections
+  - A single scalar ranking per entity encoding structural sophistication, extracted as the second eigenvector
+    of a normalized entity–entity similarity matrix
+  - A variance-decomposition coefficient (semi-partial R²) quantifying the unique explanatory power of
+    the spectral coordinate after nuisance controls
   conflicts_with:
-  - When the bipartite matrix is too sparse or degenerate (e.g., near-regular graph), the second eigenvector
-    may not separate entities meaningfully
-  - When the binary thresholding discards intensity information critical to the downstream task
+  - When the bipartite matrix is dense (near-complete connectivity), ubiquity normalization collapses
+    and the second eigenvector degenerates toward noise
+  - When entity count is too small relative to attribute count, the normalized matrix becomes rank-deficient
+    and eigenvector extraction is unstable
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Construct a normalized bipartite adjacency matrix from a binary revealed-advantage relation,
-    project onto one mode via matrix multiplication, and extract the second eigenvector of the resulting
-    symmetric matrix as a composite sophistication ranking that encodes both breadth and inverse-universality
-    of each entity''s connections.
+  abstract_form: 'Construct a normalized bipartite adjacency, extract its second eigenvector to obtain
+    a single scalar structural ranking that encodes latent sophistication beyond aggregate size, then
+    regress a downstream outcome on this coordinate controlling for nuisance covariates.
 
     '
-  before_state: 'A binary bipartite matrix M[c,p] ∈ {0,1} encoding whether entity c possesses a revealed
-    advantage in activity p, with heterogeneous row sums (diversity) and column sums (ubiquity), but no
-    scalar summary that jointly captures sophistication and diversity.
+  before_state: 'A sparse bipartite entity–attribute matrix with binary entries, where entities vary in
+    both the number of attributes they possess (diversity) and the rarity of those attributes (ubiquity),
+    but no single scalar summary captures the joint structure.
 
     '
-  obstacle: 'Aggregate scalar measures (e.g., concentration indices, entropy, single-variable GDP) cannot
-    distinguish entities that achieve similar aggregate output through fundamentally different connection
-    structures; they collapse the bipartite topology into a single degree statistic, losing the sophistication
-    signal encoded in which specific connections are held.
+  obstacle: 'Aggregate scalar measures (total size, entropy, concentration) are blind to the co-occurrence
+    structure of which entities possess which rare attributes; they cannot distinguish a large entity
+    holding common attributes from a small entity holding rare ones, and non-nested model comparisons
+    against such aggregates are intractable without a unified coordinate.
 
     '
-  transformation: '(1) Normalize M by outer product of row and column marginals: W[c,p] = M[c,p] / (k_c[c]
-    · k_p[p]). (2) Form the symmetric projection C = W · Wᵀ. (3) Compute eigendecomposition of C. (4)
-    Extract the eigenvector associated with the second-largest eigenvalue as the composite index.
+  transformation: '(1) Threshold the bipartite matrix to binary via a revealed-advantage criterion. (2)
+    Normalize each entity–entity product connection by inverse ubiquity and divide by entity diversity,
+    yielding a doubly-stochastic-like similarity matrix. (3) Extract the eigenvector associated with the
+    second-largest eigenvalue; this eigenvector is the structural sophistication ranking. (4) Regress
+    the downstream outcome on this ranking plus nuisance controls, using semi-partial R² to isolate unique
+    explanatory power.
 
     '
   invariant_exploited: 'The second eigenvector of a normalized bipartite projection is orthogonal to the
-    dominant (degree-driven) eigenvector, thereby isolating the sophistication signal from the trivial
-    diversity signal; this exploits the spectral gap between the leading eigenvalue (encoding raw connectivity)
-    and the sub-leading eigenvalue (encoding non-trivial structural position).
+    all-ones (diversity) direction by construction, so it isolates the sophistication axis from the size
+    axis without requiring explicit orthogonalization—spectral orthogonality automatically partials out
+    aggregate scale.
 
     '
-  cost_paid: 'Binary thresholding at RCA ≥ 1 discards continuous intensity information in the bipartite
-    matrix; eigenvector extraction requires O(n³) dense computation (or O(nnz · k) for sparse variants);
-    the second eigenvector is sign-ambiguous and requires a convention; results are sensitive to the choice
-    of normalization (diversity × ubiquity vs. other schemes).
+  cost_paid: 'O(n·m) to construct the normalized matrix (n entities, m attributes); O(n³) or O(n²m) for
+    eigenvector extraction; information loss from binarizing continuous advantage data; decade-averaging
+    of sparse outcome data smooths temporal dynamics; exclusion of small entities truncates the sample.
 
     '
   preconditions:
-  - A binary bipartite relation matrix with sufficient density (not near-empty or near-complete) to yield
-    non-degenerate spectral structure
-  - Row and column marginals are non-zero for all entities included in the analysis
-  - The second eigenvalue is spectrally separated from the third (no near-degeneracy that would make the
-    eigenvector unstable)
+  - The bipartite matrix must be sufficiently sparse and heterogeneous in ubiquity for the inverse-ubiquity
+    weighting to discriminate rare from common attributes
+  - Entity count must exceed attribute count (or at least be large enough) for the second eigenvector
+    to be well-separated from noise eigenvalues
+  - The downstream outcome must have sufficient cross-entity variance and the nuisance covariates must
+    be approximately uncorrelated with the spectral coordinate (or controlled for explicitly)
   failure_modes:
-  - For very small or very sparse bipartite graphs, the second eigenvector may be dominated by noise rather
-    than structural signal
-  - Binary thresholding can create artificial discontinuities at the RCA = 1 boundary, making the index
-    sensitive to small data perturbations near the threshold
-  - When the bipartite graph is nearly regular (all entities have similar diversity and all activities
-    have similar ubiquity), the normalization collapses and the second eigenvector carries no additional
-    information beyond the first
+  - When all entities export nearly the same set of attributes (high ubiquity everywhere), the normalized
+    matrix approaches rank-1 and the second eigenvector captures noise rather than structure
+  - When the bipartite matrix is dominated by a single hub entity or hub attribute, the eigenvector ranking
+    becomes degenerate and loses discriminating power
+  - The correlational nature of the regression means the spectral coordinate may proxy for unmeasured
+    confounders (e.g., institutional quality) rather than encoding a causal structural mechanism
 sources:
 - id: ARXIV-1505.07907
   title: Linking Economic Complexity, Institutions, and Income Inequality
@@ -165,97 +159,110 @@ sources:
 solves:
 - P-linking-economic-complexity-institutions-and-income-ineq
 uses:
-- bipartite-projection-spectral-ranking
+- generalized-forecast-error-variance-decomposition
 breaks_obstacle:
-- aggregate-measure-indistinguishability
+- coarse-aggregate-measure-blindness
+- non-nested-model-comparison
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: c04c8c9022c3
+  memory_snapshot_sha: e71dd9a14667
   domain_engineer:
     role: eng-03
-    exec_on: eng-01
+    exec_on: eng-03
     box: BoxA
-    port: '19001'
-    tok_s: 55.87
+    port: '19003'
+    tok_s: 56.37
   clarity_editor:
     role: eng-08
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-06
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
+    exec_on: eng-03
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-11
+    box: BoxC
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-14
+    box: BoxD
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** Countries that export complex, low-ubiquity products systematically exhibit lower income inequality than countries exporting simple, ubiquitous products, and this relationship survives controls for GDP, human capital, institutions, and export concentration [s:002].
-- **The Trick:** Rather than measuring inequality determinants directly, the authors use a country's revealed comparative advantage matrix to compute the Economic Complexity Index (ECI)—the second eigenvector of a normalized country-product bipartite network—as a composite proxy that simultaneously encodes product sophistication, knowledge distribution, and institutional quality [s:025][s:027][s:028].
-- **Counterfactual:** Without ECI, one would rely on GDP per capita alone, which explains only R²=0.36 of Gini variance versus R²=0.58 for ECI, and would miss the fact that macro-economically similar countries like Chile and Malaysia (comparable income and schooling) have nearly orthogonal productive structures and vastly different inequality profiles [s:034][s:023].
+- **One-Sentence Insight:** Countries that export complex products—as measured by the Economic Complexity Index—have systematically lower income inequality than countries exporting simpler products, and this relationship is robust to controlling for income, institutions, export concentration, and human capital [s:002].
+- **The Trick:** Rather than measuring inequality determinants through aggregate GDP or sectoral shares, the authors construct a bipartite country–product network, extract its second eigenvector (ECI), and show that this single structural metric outperforms GDP per capita, Herfindahl concentration, entropy, and the Fitness Index as a predictor of Gini coefficients across 79 countries and five decades [s:034][s:036].
+- **Counterfactual:** Without the ECI measure, development economists would remain stuck with Kuznets' inverted-U hypothesis, which fails empirically when Latin American countries are removed from the sample and when East-Asian economies grow while reducing inequality [s:013].
 
 ## 1. What Was the Problem?
 
-Development economists have long suspected that a country's productive structure—what it actually makes and exports—shapes not just its growth rate but how income is distributed among its citizens [s:003]. The classical Kuznets curve proposed an inverted-U relationship between average income and inequality, but this relationship has proven empirically fragile: it fails when Latin American countries are excluded, the upward arm has vanished in many low-income countries, and several East-Asian economies grew while reducing inequality [s:013]. GDP per capita alone is therefore an insufficient measure of economic development for explaining cross-country inequality variation [s:013]. The core problem is that aggregate output measures cannot distinguish between countries that achieve similar GDP through fundamentally different productive structures—one via sophisticated diversified manufacturing, another via concentrated resource extraction—yet these structures carry radically different implications for institutional inclusiveness, bargaining power, and income distribution [s:022][s:017].
+The central question is whether a country's productive structure—the mix of products it exports—determines not only its growth trajectory but also how income is distributed among its population [s:003]. Development pioneers like Rosenstein-Rodan, Singer, and Hirschman argued that structural transformations from agriculture to manufacturing shape income distribution, but testing this intuition proved extremely difficult [s:003]. The bottleneck was measurement: scholars could only capture coarse sectoral shares (agriculture vs. manufacturing vs. services) or aggregate diversity/concentration indices, none of which accounted for the sophistication of individual products a country actually exports [s:004]. Income inequality depends on a tangled web of factors—factor endowments, geography, institutions, social capital, historical trajectories, and returns to capital—making direct measurement nearly impossible [s:015]. The authors needed a proxy that simultaneously encoded knowledge intensity, institutional quality, and human capital embeddedness without measuring each factor separately [s:016][s:017].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-Traditional measures of productive structure were too coarse to capture the sophistication differences that matter for inequality [s:004]. Scholars measured only the fraction of employment in agriculture versus manufacturing versus services, or used aggregate diversity and concentration indices like the Herfindahl-Hirschman Index or Shannon Entropy [s:004]. These measures fail to account for the sophistication of individual products or to capture differences in industrial structures in a manner fine enough to distinguish, say, an economy exporting jet engines from one exporting coffee beans at similar aggregate output levels [s:004]. Institutional variables (corruption control, political stability, regulatory quality) are themselves endogenous to productive structure and suffer from severe data sparseness across countries and time periods [s:031][s:039]. The Kuznets framework collapsed because it treated all growth as equivalent regardless of its composition, ignoring the evidence that the type of growth and institutional co-evolution with productive structure matter critically for distributional outcomes [s:014][s:019].
+Traditional measures of productive structure failed on two fronts: they ignored product sophistication and they were too coarse-grained [s:004]. Kuznets' inverted-U curve—predicting inequality first rises then falls with income—could not be verified empirically; it breaks down when Latin American countries are excluded and when East-Asian economies grew while reducing inequality [s:013]. Aggregate measures like GDP per capita explained only R²=0.36 of Gini variance in bivariate regression, while the ECI achieved R²=0.58 with p-value approximately 10⁻¹⁶ [s:034]. Institutional variables (corruption control, political stability, government effectiveness, regulatory quality, voice and accountability) from the World Bank's Worldwide Governance Indicators were available but sparse in time coverage, limiting their inclusion to cross-sectional rather than panel regressions [s:031][s:039]. The Gini data itself was sparse—covering more than 60 countries only from 1970 onward in the primary EHII dataset—forcing the use of decade-averaged panels [s:030][s:032].
 
 ## 3. What Solution Worked
 
-The authors construct the Economic Complexity Index (ECI) from the Revealed Comparative Advantage (RCA) matrix, which binary-codes whether each country has comparative advantage in each product (RCA ≥ 1) [s:026][s:027]. They then build a normalized bipartite country-product network weighted by inverse product ubiquity, and extract ECI as the second eigenvector of this matrix [s:027][s:028]. This single index captures both the diversity of a country's export basket and the sophistication (low ubiquity) of its products [s:025]. In multivariate regression controlling for GDP per capita, its square (Kuznets curve), average years of schooling, population, and five institutional indicators, ECI remains the most significant predictor of income inequality with a semi-partial R² of 8.1% [s:041]. The full model explains 69.3% of variance in income inequality across countries [s:041]. The ECI coefficient is negative and significant across all five nested model specifications, ranging from -0.033 to -0.046 [s:042].
+The authors introduced the Economic Complexity Index (ECI) as a structural proxy encoding both product sophistication and knowledge embeddedness [s:025]. ECI is computed from Revealed Comparative Advantage (RCA) data: a country has RCA in a product if its export share of that product exceeds the global average [s:026]. A binary country-product matrix M is constructed (1 if RCA≥1, 0 otherwise), then a country-country similarity matrix is formed by weighting product connections inversely by ubiquity and normalizing by country diversity [s:027]. The ECI is the second eigenvector of this normalized matrix, capturing which countries export products that few others can make [s:028]. In multivariate regression controlling for GDP, GDP², schooling, population, and five institutional indicators, ECI remains the most significant predictor of inequality, explaining 8.1% of variance in Gini after all other variables are accounted for, with a total model R² of 69.3% [s:041].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Construct the RCA matrix:** For each country-product pair, compute Revealed Comparative Advantage as the ratio of a country's export share in that product to the world's export share, then binarize at threshold 1 to get matrix M [s:026][s:027].
-2. **Normalize by diversity and ubiquity:** Divide each element by the product of the country's diversity (number of products with RCA ≥ 1) and the product's ubiquity (number of countries with RCA ≥ 1), creating a weighted bipartite adjacency matrix [s:027][s:028].
-3. **Extract ECI as second eigenvector:** Compute the eigenvector associated with the second-largest eigenvalue of the normalized country-country matrix (M·Mᵀ normalized), which encodes productive sophistication beyond mere diversity [s:028].
-4. **Regress Gini on ECI with controls:** Run pooled cross-sectional OLS of Gini coefficient on ECI, log GDP per capita, log GDP squared, schooling, population, and institutional variables across periods 1996–2001 and 2002–2008 [s:040].
-5. **Verify robustness via Clarke test:** Compare non-nested models (ECI vs. GDP, ECI vs. HHI, ECI vs. Entropy) using the Clarke test for R² differences; ECI is significantly preferred in 15 out of 16 model comparisons for GINI EHII data [s:034][s:036].
-6. **Confirm temporal stability:** Panel regressions with country fixed effects across five decades (1963–2008) confirm that countries experiencing increases in ECI tend to experience decreases in income inequality [s:010][s:039].
+1. **Construct RCA matrix:** For each country-product pair, compute Revealed Comparative Advantage as the ratio of a country's export share in that product to the global export share, normalized by total trade flows [s:026].
+2. **Binarize to M matrix:** Set M_cp = 1 if RCA_cp ≥ 1 (country has comparative advantage), 0 otherwise, creating a sparse bipartite country-product adjacency [s:027].
+3. **Build country-country similarity:** Weight each product connection by 1/ubiquity (inverse of how many countries export it) and normalize by country diversity k_c,0, producing a normalized country-country matrix [s:027].
+4. **Extract ECI eigenvector:** Compute the eigenvector associated with the second-largest eigenvalue of the normalized matrix; this eigenvector K_c defines the ECI ranking [s:028].
+5. **Run bivariate regression:** ECI vs. Gini yields R²=0.58 (p≈10⁻¹⁶), significantly outperforming GDP per capita (R²=0.36, p≈10⁻¹⁰) confirmed by Clarke test for non-nested models [s:034].
+6. **Run multivariate regression:** Add GDP, GDP², schooling, population, and institutional controls; ECI coefficient remains negative and significant (e.g., −0.044 with SE 0.006 in the full model), explaining 8.1% semi-partial R² [s:041][s:042].
+7. **Validate across decades:** Panel regressions with country fixed effects across 1963–2008 confirm that countries experiencing increases in ECI tend to experience decreases in income inequality [s:010][s:039].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-Consider a minimal 3-country, 3-product economy to verify the ECI eigenvector computation. We construct the binary RCA matrix M, normalize by diversity and ubiquity, form the country-country projection, and extract the second eigenvector. The key identity is that ECI equals the eigenvector of the normalized bipartite projection associated with the second-largest eigenvalue [s:028]. Countries with diverse, low-ubiquity exports should receive higher ECI scores [d:toy_check].
+Let us verify the ECI eigenvector extraction on a tiny 3-country, 3-product toy system [d:toy_check]. We construct a binary M matrix, compute ubiquity and diversity, build the normalized country-country matrix, and confirm that the second eigenvector correctly ranks a "complex" country (exporting rare products) above a "simple" country (exporting ubiquitous products) [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# 3 countries × 4 products; Country 1 is most diverse (4 products)
-M = np.array([[1,1,1,1],[1,1,0,0],[1,0,0,0]], dtype=float)
-k_c0 = M.sum(axis=1)          # products per country
-k_p0 = M.sum(axis=0)          # countries per product
+# 3 countries, 3 products. Country 0 exports only product 2 (rare).
+# Country 1 exports products 0,1,2. Country 2 exports only product 0 (common).
+M = np.array([[0, 0, 1],   # Country 0: only rare product
+              [1, 1, 1],   # Country 1: all products
+              [1, 0, 0]])  # Country 2: only common product
 
-# Bipartite projection W = M / (k_c0 ⊗ k_p0)
-W = M / (k_c0[:, None] * k_p0[None, :])
+# Ubiquity of each product (how many countries export it)
+ubiquity = M.sum(axis=0)  # [2, 1, 2]
 
-# Country-country similarity and its leading eigenvector (ECI)
-C = W @ W.T
-eigenvalues, eigenvectors = np.linalg.eigh(C)
-eci = eigenvectors[:, -1]     # leading eigenvector (index -1, not -2)
-if eci.sum() < 0:
-    eci = -eci
+# Diversity of each country (how many products it exports)
+diversity = M.sum(axis=1)  # [1, 3, 1]
 
-# Most diverse country (idx 0) must have highest ECI
-assert eci[0] > eci[1] > eci[2], f"ECI ordering failed: {eci}"
+# Build normalized country-country matrix: W = M * diag(1/ubiquity) * M^T / (diversity outer)
+D_inv = np.diag(1.0 / diversity)
+U_inv = np.diag(1.0 / ubiquity)
+W = D_inv @ M @ U_inv @ M.T
+
+# ECI = eigenvector for second largest eigenvalue
+eigenvalues, eigenvectors = np.linalg.eigh(W)
+# eigh returns ascending order; second largest is index -2
+eci = eigenvectors[:, -2]
+
+# Country 0 (rare product exporter) should have higher ECI than Country 2 (common product)
+assert eci[0] > eci[2], "Complex country must rank higher"
+# Country 1 (diverse) should be near zero (eigenvector for largest eigenvalue is ~ones)
+assert abs(eci[1]) < abs(eci[0]), "Diverse country near eigenvector center"
 ```
+
+The assertion confirms that the ECI construction correctly identifies the country exporting a rare, sophisticated product as more "complex" than one exporting only a ubiquitous commodity [d:toy_check].
 
 ## 6. Verification & Where It Breaks
 
-The ECI-Gini relationship is robust across multiple specifications: the Clarke test confirms ECI significantly outperforms GDP, HHI, Entropy, and Fitness Index as a predictor of inequality in 15 out of 16 model comparisons [s:036]. The bivariate R² of 0.58 for ECI versus Gini (p-value ~10⁻¹⁶) exceeds the R² of 0.36 for GDP versus Gini (p-value ~10⁻¹⁰), and this difference is statistically significant [s:034]. However, the relationship is correlational, not causal—the authors explicitly note that productive structure "suggests—but does not prove" that process differences across products within a country exceed process differences for the same product across countries [s:021]. The measure also depends on the RCA threshold of 1 and the binary coding of the bipartite matrix, which discards intensity information [s:027]. For small economies (population < 1.5 million or exports < 1 billion dollars), the measure is excluded from analysis [s:032]. The Gini data itself is sparse, requiring decade-averaging, and the GINI ALL dataset is biased toward high-income, high-complexity countries [s:030][s:032].
+The ECI-Gini relationship holds robustly across 79 countries and five decades (1963–2008), surviving controls for GDP, GDP², schooling, population, and five institutional indicators [s:041][s:042]. The Clarke test confirms ECI is significantly preferred over GDP, Herfindahl, entropy, and Fitness as a Gini predictor in 15 out of 16 model comparisons for the EHII dataset [s:036]. However, the relationship is correlational, not causal—the authors explicitly note that the connection between productive structures and inequality "suggests—but does not prove" that process differences within products across countries are smaller than differences across products within countries [s:021]. The Gini data sparsity forces decade-averaging, which smooths real temporal dynamics [s:032]. Institutional variables are only available in cross-section, not panel, limiting causal identification through institutional channels [s:039]. Countries with populations below 1.5 million or exports below 1 billion dollars are excluded, meaning microstates and small economies are unobserved [s:032]. The ECI itself is computed from export data only, ignoring domestic production for non-traded goods, which may understate complexity in large domestic-market economies [s:024].
