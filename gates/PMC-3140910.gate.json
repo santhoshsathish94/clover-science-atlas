@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3140910",
+  "md_path": "streams/biology-genetics/solved/2011-nlrp6-inflammasome-regulates-colonic-microbial-ecology-and-risk-for-pmc-3140910.md",
+  "md_sha256": "490b2bb370d1ace131505f953258a072492691962170fc99da75f0ec53a4fc8b",
+  "source_sha256": "b929565e413c1b17fe314fb7a5b1878d7e86eefc46ae199bfc60f3cecda955aa",
+  "canonical_title": "NLRP6 Inflammasome Regulates Colonic Microbial Ecology and Risk for Colitis",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:28:13.180232+00:00"
+}
