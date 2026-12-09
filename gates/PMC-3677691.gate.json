@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3677691",
+  "md_path": "streams/materials/solved/2013-compact-high-quality-cdse-cds-core-shell-nanocrystals-with-narrow-em-pmc-3677691.md",
+  "md_sha256": "9af3bcdba25f09b105fed6b32f1846352b36e02d8d3f04277cf369bd7e9f26f1",
+  "source_sha256": "cef9d4016736ffc8e6fcd9375102c0043272d7b10215ce1e5afe8401dbb62cc5",
+  "canonical_title": "Compact high-quality CdSe\u2013CdS core\u2013shell nanocrystals with narrow emission linewidths and suppressed blinking",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:44:08.206760+00:00"
+}
