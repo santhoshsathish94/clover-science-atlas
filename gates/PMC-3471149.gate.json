@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3471149",
   "md_path": "streams/biology-genetics/solved/2011-abiraterone-and-increased-survival-in-metastatic-prostate-cancer-pmc-3471149.md",
-  "md_sha256": "31401a2b1628b660f185c7f676da1d4767bc5ceedf10cbe153f068caecd18152",
+  "md_sha256": "e48df5eb6e812e489f8555a3d7495389e93234fd97a4a3d67631f2049d7ddb65",
   "source_sha256": "a0fc2d59675545e045de6b71d80f184ff92601fe061da2e821aeacbfb4611c76",
   "canonical_title": "Abiraterone and Increased Survival in Metastatic Prostate Cancer",
   "canonical_year": 2011,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:11:11.175912+00:00"
+  "verified_at": "2026-12-09T02:23:26.075578+00:00"
 }
