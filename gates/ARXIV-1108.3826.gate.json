@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1108.3826",
+  "md_path": "streams/materials/solved/2011-hot-carrier-assisted-intrinsic-photoresponse-in-graphene-arxiv-1108.3826.md",
+  "md_sha256": "9cf1b9eb11193dd746e70f2c5950e0731f1d1c7cbd01804dbb0b5049a7f37006",
+  "source_sha256": "bfcc4c5d93bceab1192b35f913dce95838480b38f15045efec895d80923ce05a",
+  "canonical_title": "Hot Carrier\u2013Assisted Intrinsic Photoresponse in Graphene",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:56:32.034564+00:00"
+}
