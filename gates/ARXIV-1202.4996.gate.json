@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1202.4996",
+  "md_path": "streams/physics/solved/2012-optical-nano-imaging-of-gate-tunable-graphene-plasmons-arxiv-1202.4996.md",
+  "md_sha256": "9218ff66150438ff069607703b9e0177f69cbb524263c36321b59109a07e3a47",
+  "source_sha256": "405b888557d5f7b2ffa51b11a15559303f7f9af9421f1881252e9873b0bb50f6",
+  "canonical_title": "Optical nano-imaging of gate-tunable graphene plasmons",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:04:59.166569+00:00"
+}
