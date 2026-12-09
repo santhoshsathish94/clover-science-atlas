@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5972549",
+  "md_path": "streams/medicine/solved/2018-nivolumab-plus-ipilimumab-versus-sunitinib-in-advanced-renal-cell-ca-pmc-5972549.md",
+  "md_sha256": "7934ecad0c36ad712bca5be4c21ee3de5b1fc18aa9558f057ebe2117c5cc0a0a",
+  "source_sha256": "3a6c24b4ac9d704866e1b261531072abfd8b5edbce42405fa2c4da4379ec5fe6",
+  "canonical_title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:02:32.786088+00:00"
+}
