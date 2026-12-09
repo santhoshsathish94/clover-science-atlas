@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7423299",
+  "md_path": "streams/ai-solved-science/solved/2019-deep-learning-can-predict-microsatellite-instability-directly-from-h-pmc-7423299.md",
+  "md_sha256": "e95989f06f963169048190fa168c19ae63edac8670f12130e8e11da822dbe39f",
+  "source_sha256": "2eaed7d5c23e27eedd91e3bb871aab286afa3949ba8c8666f255105f816fb9cb",
+  "canonical_title": "Deep learning can predict microsatellite instability directly from histology in gastrointestinal cancer",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:37:38.137357+00:00"
+}
