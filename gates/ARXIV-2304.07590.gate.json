@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2304.07590",
+  "md_path": "streams/computer-science/solved/2024-self-collaboration-code-generation-via-chatgpt-arxiv-2304.07590.md",
+  "md_sha256": "a2fe85c9231269b975e66329cdad846ca4465fbb4d0c0397344dc88744991236",
+  "source_sha256": "ae9d96837349134dc0e09613598ec5b8debd40db9407dbaf0b0e85c2c4897757",
+  "canonical_title": "Self-Collaboration Code Generation via ChatGPT",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:07:26.131741+00:00"
+}
