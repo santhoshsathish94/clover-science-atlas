@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2052902050",
+  "md_path": "streams/economics/solved/2005-do-rural-banks-matter-evidence-from-the-indian-social-banking-experi-w2052902050.md",
+  "md_sha256": "bf99ad719e52439dce799f2b9939f679fab622db5f0b24e787b84712ef298853",
+  "source_sha256": "d5a44522a6d7015562a41ac25759798ea0d0551ad66cab0687e8dae6afc5eac9",
+  "canonical_title": "Do Rural Banks Matter? Evidence from the Indian Social Banking Experiment",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:01:06.649121+00:00"
+}
