@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5102158",
+  "md_path": "streams/chemistry/solved/2016-synthetic-applications-of-proton-coupled-electron-transfer-pmc-5102158.md",
+  "md_sha256": "4ae9a1e37a17de9f1896822185fccc52d7f5bef944fd68556364fc049723564d",
+  "source_sha256": "a561bd37747d82040cea6899db037cc94589c52c6f57a5172d34c7b1b3e9e779",
+  "canonical_title": "Synthetic Applications of Proton-Coupled Electron Transfer",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:47:10.553032+00:00"
+}
