@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2567415",
+  "md_path": "streams/mathematics/solved/2008-pivotal-evaluation-of-the-accuracy-of-a-biomarker-used-for-classific-pmc-2567415.md",
+  "md_sha256": "780ce9afcc604055b2e0437c3ba5270b5c0ce1ce20327d0b5320a0f694aa6ed9",
+  "source_sha256": "ae8da389a546faa2561fef19b86c77b9df8b44a273b8835483bac5560a8c4110",
+  "canonical_title": "Pivotal Evaluation of the Accuracy of a Biomarker Used for Classification or Prediction: Standards for Study Design",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:03:56.864516+00:00"
+}
