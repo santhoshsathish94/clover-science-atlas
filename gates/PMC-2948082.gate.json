@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2948082",
+  "md_path": "streams/biology-genetics/solved/2010-clinical-efficacy-of-a-raf-inhibitor-needs-broad-target-blockade-in-pmc-2948082.md",
+  "md_sha256": "620f62fa87e91de804e9583cc151c5a754a5c013ef1d8330afc5df4fabcfe265",
+  "source_sha256": "379f4194aa649fc593adf7c582d5716dccc1bdcd3440360a320051b1c4e9c516",
+  "canonical_title": "Clinical efficacy of a RAF inhibitor needs broad target blockade in BRAF-mutant melanoma",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:47:17.746171+00:00"
+}
