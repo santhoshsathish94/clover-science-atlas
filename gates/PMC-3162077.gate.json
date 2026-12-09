@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3162077",
+  "md_path": "streams/neuroscience/solved/2011-adult-hippocampal-neurogenesis-buffers-stress-responses-and-depressi-pmc-3162077.md",
+  "md_sha256": "50462bf0e5f0285067d64d0ad54da5abdc5a05efe1866694ee88dc5fa93b26bc",
+  "source_sha256": "81589a969824b0ba056b6ea3ca25e1659533a701193faee91251d54147ca903e",
+  "canonical_title": "Adult hippocampal neurogenesis buffers stress responses and depressive behaviour",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:45:33.511106+00:00"
+}
