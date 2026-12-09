@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2206.03866",
+  "md_path": "streams/mathematics/solved/2023-jump-1-0-recent-improvements-to-a-modeling-language-for-mathematical-arxiv-2206.03866.md",
+  "md_sha256": "3f224a46d44c0ad109fe37e2b88225e46ffbcc4bd14d8e4804a67b7fcafdb916",
+  "source_sha256": "293620d60cf5d0f734fa9c303437af3b539aeff9984182d9d90e2511517c7641",
+  "canonical_title": "JuMP 1.0: recent improvements to a modeling language for mathematical optimization",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:59:56.184354+00:00"
+}
