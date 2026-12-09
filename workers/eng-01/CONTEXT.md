@@ -12,18 +12,10 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 ## Your Specific Role & Quality Bar
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
+## Permanent Verified Engineering Rules (Curated by Lead & Opus 5.5)
+- Every paragraph and bullet (>=45 chars) MUST end with `[s:NNN]` (or `[d:toy_check]` in Section 5).
+- Quote empirical benchmark numbers verbatim from `[s:NNN]`; never insert external textbook lore absent from the spans.
+- In Section 5 `# [d:toy_check]`, write ONE ~12-line deterministic `sympy` or fixed-array `numpy` algebraic identity check (NEVER unseeded `np.random` or multi-regime ODE simulations).
+
 ## Live Empirical Growth Log
-- [2026-12-09 01:35 UTC] `ARXIV-1812.04948` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 02:08 UTC] `ARXIV-2308.04079` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
-- [2026-12-09 02:11 UTC] `ARXIV-0912.3599` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
-- [2026-12-09 02:15 UTC] `ARXIV-0810.3286` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
-- [2026-12-09 02:20 UTC] `ARXIV-0912.3599` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
-- [2026-12-09 02:21 UTC] `ARXIV-1404.7584` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 10, in <module>\nAssertionError: Circulant diagonalization failed'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 02:23 UTC] `ARXIV-2508.08241` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:25 UTC] `ARXIV-0810.3286` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
-- [2026-12-09 02:25 UTC] `PMC-6420413` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:26 UTC] `ARXIV-1708.02002` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
-- [2026-12-09 02:27 UTC] `PMC-4051631` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
-- [2026-12-09 02:32 UTC] `ARXIV-2203.07814` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=evolutionary_or_program_search)
-- [2026-12-09 02:33 UTC] `PMC-13668717` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.524', 'ungrounded_number_in_claim:0.641', 'untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 02:34 UTC] `PMC-5904216` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 03:39 UTC] `ARXIV-1411.1607` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)

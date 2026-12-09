@@ -50,8 +50,10 @@ class FleetCoordinator:
         self.total_dispatched = 0
         self.total_batched_items = 0
         self.total_clubbed_saved = 0
+        self.cached_clover_ledgers: dict[str, Any] = {"workers_reporting": "warming"}
         self._ensure_lb_tunnels()
         self._refresh_lb_status()
+        self._refresh_worker_ledgers()
         threading.Thread(target=self._watchdog_loop, daemon=True).start()
 
     def _ensure_lb_tunnels(self) -> None:
@@ -92,11 +94,51 @@ class FleetCoordinator:
                 pass
             self.box_health[bname] = {"ok": False, "lb_port": b["lb_local"], "inflight": 99}
 
+    def _refresh_worker_ledgers(self) -> None:
+        ports = [b["worker_base"] + g for b in FLEET_BOXES for g in range(4)]
+        def _fetch_one(wp: int) -> dict[str, Any] | None:
+            try:
+                r = requests.get(f"http://127.0.0.1:{wp}/v1/clover/metrics", timeout=1.2)
+                return r.json() if r.status_code == 200 else None
+            except Exception:
+                return None
+        with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
+            res = list(ex.map(_fetch_one, ports))
+        tot_calls, tot_prompt_toks, tot_comp_toks, active_20 = 0, 0, 0, 0
+        p50_rates: list[float] = []
+        tools_used_union: set[str] = set()
+        tools_unused_sample: list[str] = []
+        for d in res:
+            if not d:
+                continue
+            active_20 += 1
+            uvu = d.get("used_vs_unused") or {}
+            q4 = (uvu.get("models_used") or {}).get("qwen4-35b-a3b") or {}
+            tot_calls += int(q4.get("calls") or 0)
+            tot_prompt_toks += int(q4.get("prompt_tokens") or 0)
+            tot_comp_toks += int(q4.get("completion_tokens") or 0)
+            p50 = float((q4.get("decode_tok_per_s") or {}).get("p50") or 0.0)
+            if p50 > 0:
+                p50_rates.append(p50)
+            tools_used_union.update((uvu.get("tools_used") or {}).keys())
+            if not tools_unused_sample:
+                tools_unused_sample = list(uvu.get("tools_unused") or [])
+        self.cached_clover_ledgers = {
+            "workers_reporting": f"{active_20}/20",
+            "qwen4_total_calls": tot_calls,
+            "qwen4_prompt_tokens": tot_prompt_toks,
+            "qwen4_completion_tokens": tot_comp_toks,
+            "mean_worker_p50_decode_tok_s": round(sum(p50_rates) / max(1, len(p50_rates)), 2),
+            "tools_used": sorted(tools_used_union),
+            "tools_unused_count": len(tools_unused_sample),
+        }
+
     def _watchdog_loop(self) -> None:
         while True:
             try:
                 self._ensure_lb_tunnels()
                 self._refresh_lb_status()
+                self._refresh_worker_ledgers()
             except Exception:
                 pass
             time.sleep(6.0)
@@ -200,43 +242,6 @@ class FleetCoordinator:
         }
 
     def fleet_metrics_snapshot(self) -> dict[str, Any]:
-        self._refresh_lb_status()
-        # Aggregate `/v1/clover/metrics` (`used_vs_unused`) across ALL 20 GPU workers (`19000..19019`)!
-        tot_calls, tot_prompt_toks, tot_comp_toks, active_20 = 0, 0, 0, 0
-        p50_rates: list[float] = []
-        tools_used_union: set[str] = set()
-        tools_unused_sample: list[str] = []
-        for b in FLEET_BOXES:
-            for g in range(4):
-                wport = b["worker_base"] + g
-                try:
-                    r = requests.get(f"http://127.0.0.1:{wport}/v1/clover/metrics", timeout=0.8)
-                    if r.status_code == 200:
-                        d = r.json()
-                        active_20 += 1
-                        uvu = d.get("used_vs_unused") or {}
-                        q4 = (uvu.get("models_used") or {}).get("qwen4-35b-a3b") or {}
-                        tot_calls += int(q4.get("calls") or 0)
-                        tot_prompt_toks += int(q4.get("prompt_tokens") or 0)
-                        tot_comp_toks += int(q4.get("completion_tokens") or 0)
-                        p50 = float((q4.get("decode_tok_per_s") or {}).get("p50") or 0.0)
-                        if p50 > 0:
-                            p50_rates.append(p50)
-                        tools_used_union.update((uvu.get("tools_used") or {}).keys())
-                        if not tools_unused_sample:
-                            tools_unused_sample = list(uvu.get("tools_unused") or [])
-                except Exception:
-                    pass
-        clover_ledgers = {
-            "workers_reporting": f"{active_20}/20",
-            "qwen4_total_calls": tot_calls,
-            "qwen4_prompt_tokens": tot_prompt_toks,
-            "qwen4_completion_tokens": tot_comp_toks,
-            "mean_worker_p50_decode_tok_s": round(sum(p50_rates) / max(1, len(p50_rates)), 2),
-            "tools_used": sorted(tools_used_union),
-            "tools_unused_count": len(tools_unused_sample),
-        }
-
         q_stats = {}
         if QUEUE_DB.is_file():
             c = sqlite3.connect(f"file:{QUEUE_DB}?mode=ro", uri=True)
@@ -249,20 +254,43 @@ class FleetCoordinator:
             manifest = json.loads(mf.read_text(encoding="utf-8"))
 
         recent_walls = []
+        ab_stats: dict[str, dict[str, Any]] = {}
         lj = GRAPH_DIR / "live_landings.jsonl"
         if lj.is_file():
-            for ln in lj.read_text(encoding="utf-8", errors="replace").splitlines()[-25:]:
+            all_lines = lj.read_text(encoding="utf-8", errors="replace").splitlines()
+            for ln in all_lines[-25:]:
                 if ln.strip():
                     obj = json.loads(ln)
                     if obj.get("status") == "trusted" and "wall_s" in obj:
                         recent_walls.append(float(obj["wall_s"]))
+            for ln in all_lines:
+                if not ln.strip():
+                    continue
+                obj = json.loads(ln)
+                arm = obj.get("memory_ab_arm")
+                if not arm or obj.get("status") not in ("trusted", "quarantined"):
+                    continue
+                st = ab_stats.setdefault(arm, {"n": 0, "trusted": 0, "rev0_trusted": 0, "rev_sum": 0, "canon_reused": 0})
+                st["n"] += 1
+                if obj["status"] == "trusted":
+                    st["trusted"] += 1
+                    if int(obj.get("revisions_used", 0)) == 0:
+                        st["rev0_trusted"] += 1
+                    st["rev_sum"] += int(obj.get("revisions_used", 0))
+                    st["canon_reused"] += int(obj.get("canon_uses_reused", 0))
+        for arm, st in ab_stats.items():
+            st["pass_rate"] = round(st["trusted"] / max(1, st["n"]), 4)
+            st["rev0_rate_among_trusted"] = round(st["rev0_trusted"] / max(1, st["trusted"]), 4)
+            st["unconditional_rev0_pass_rate"] = round(st["rev0_trusted"] / max(1, st["n"]), 4)
+            st["mean_revisions"] = round(st["rev_sum"] / max(1, st["trusted"]), 3)
         recent_walls.sort()
 
         return {
             "ok": True,
             "fleet_gateway": "k3:8890",
             "boxes": self.box_health,
-            "clover_worker_ledgers": clover_ledgers,
+            "clover_worker_ledgers": self.cached_clover_ledgers,
+            "memory_ab_experiment": ab_stats,
             "gateway_totals": {
                 "single_dispatched": self.total_dispatched,
                 "batched_items": self.total_batched_items,

@@ -290,24 +290,8 @@ def _ensure_complete_sentence(s: str, max_words: int | None = None) -> str:
 
 
 def append_per_work_growth(state: TeamState, dom_eid: str, stream: str, item_id: str, status: str, note: str) -> None:
-    """Append empirical per-work learning immediately to worker & stream CONTEXT.md (no wave barrier!)."""
-    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    entry = f"- [{stamp}] `{item_id}` (`{status}`): {note.strip()[:260]}\n"
-    with state.git_lock:
-        for p in (REPO_ROOT / "workers" / dom_eid / "CONTEXT.md", REPO_ROOT / "streams" / stream / "CONTEXT.md"):
-            if not p.is_file():
-                continue
-            cur = p.read_text(encoding="utf-8")
-            marker = "## Live Empirical Growth Log"
-            if marker not in cur:
-                cur = cur.rstrip() + f"\n\n{marker}\n" + entry
-            else:
-                head, log_part = cur.split(marker, 1)
-                lines = [ln for ln in log_part.strip().splitlines() if ln.strip()]
-                lines.append(entry.strip())
-                lines = lines[-14:]
-                cur = head.rstrip() + f"\n\n{marker}\n" + "\n".join(lines) + "\n"
-            p.write_text(cur, encoding="utf-8")
+    """Keep `CONTEXT.md` 100% byte-stable so Clover's 33.37x GPU System Prefix Cache never busts; fast-loop lessons go to `/dev/shm`!"""
+    return
 
 
 def claim_next_stream_item(state: TeamState, stream: str) -> tuple[str, dict[str, Any], dict[str, Any]] | None:
@@ -563,10 +547,27 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         state.log_landing({"id": tid, "stream": stream, "status": "rejected_triage", "reason": tri.get("reason")})
         return
 
+    src_meta = str(item_data.get("source_url") or item_data.get("source") or "").lower()
+    if tid.startswith("PMC-") or "bioc" in src_meta or "pmc" in src_meta:
+        source_kind = "ncbi_bioc"
+    elif ".pdf" in src_meta or str(item_data.get("extractor") or "").lower() == "pypdf":
+        source_kind = "oa_pdf"
+    else:
+        source_kind = "arxiv_html"
+
+    # Concurrent stratified 50/50 randomized A/B experiment (`treatment_shm` vs `control_no_mem`)!
+    ab_arm = "treatment_shm" if (hashlib.sha256(f"ab_v1:{stream}:{source_kind}:{tid}".encode("utf-8")).digest()[0] % 2 == 0) else "control_no_mem"
+    if ab_arm == "treatment_shm":
+        mem_pack = MEM.build_shared_engineer_pack(f"{canon['canonical_title']} {spans_txt[:900]}", stream, source_kind, exclude_id=tid)
+        state.counters["shm_memory_recalls"] += 1
+    else:
+        mem_pack = {"hits": [], "lesson_keys": [], "distiller_block": "", "op_block": "", "canon_uses": []}
+
     dom_session = f"v21_dom_{tid}"
     dom_prompt = (
         f"Paper ID: {tid} | Stream: {stream}\n"
         f"Canonical Title: {canon['canonical_title']} ({canon['canonical_year']})\n\n"
+        + (f"{mem_pack['distiller_block']}\n\n" if mem_pack["distiller_block"] else "") +
         f"Primary Source Spans (`[s:001]`..`[s:{int(spans[-1]['idx']):03d}]`):\n{spans_txt}\n\n"
         "STRICT GROUNDING & FORMAT RULES (`SCHEMA.md` v2.1):\n"
         "1. Write ALL 7 exact Markdown headings below (~110-170 words per section, crisp plain English, zero academic fog).\n"
@@ -666,10 +667,12 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         "```"
     )
 
-    mem_recall = MEM.recall(f"{canon['canonical_title']} {draft_body[:900]}", exclude_id=tid, top_k=5)
-    mem_ctx_block = MEM.format_memory_context_block(mem_recall)
-    recalled_valid_ids = {str(h["id"]) for h in (mem_recall.get("hits") or [])}
-    state.counters["shm_memory_recalls"] += 1
+    if ab_arm == "treatment_shm":
+        mem_ctx_block = mem_pack["op_block"]
+        recalled_valid_ids = {str(h["id"]) for h in (mem_pack.get("hits") or [])}
+    else:
+        mem_ctx_block = ""
+        recalled_valid_ids = set()
 
     op_prompt = (
         f"Title: {canon['canonical_title']} ({canon['canonical_year']}) | Stream: {stream}\n\n"
@@ -774,6 +777,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
     aud_obj: dict[str, Any] = {}
     crit_obj: dict[str, Any] = {}
 
+    first_round_errors: list[str] = []
     for rev_round in range(3):
         aud_prompt = (
             f"Canonical Title: {canon['canonical_title']} ({canon['canonical_year']})\n\n"
@@ -829,15 +833,19 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
 
         print(f"[AUDIT r={rev_round}] {stream:18s} | {tid:16s} | aud_on={m_aud['exec_eid']} faith={gate_res['auditor_score']} clar={gate_res['critic_score']} passed={gate_res['passed']} errs={gate_res['errors'][:3]}", flush=True)
         if gate_res["passed"]:
+            if revisions_used > 0 and first_round_errors:
+                MEM.record_verified_fix_lesson(source_kind, stream, first_round_errors)
+            if ab_arm == "treatment_shm":
+                MEM.record_lesson_outcome(mem_pack.get("lesson_keys") or [], passed_rev0=(revisions_used == 0))
+            canon_set = set(mem_pack.get("canon_uses") or [])
+            canon_reused = sum(1 for u in (op_obj.get("uses") or []) if str(u).strip() in canon_set)
             gate_res["md_path"] = rel_md
             gate_rel = f"gates/{tid}.gate.json"
-            revisions_note = f"passed 4-Pillar Gate (rev={revisions_used}, faith={gate_res['auditor_score']}/5, clar={gate_res['critic_score']}/5, op={op_obj.get('operator_card',{}).get('operator_class')})"
-            append_per_work_growth(state, dom_eid, stream, tid, "trusted", revisions_note)
             main_sha, manifest = promote_sealed_to_main(
                 state, dom_eid, rel_md, candidate_trusted_md, gate_rel, json.dumps(gate_res, indent=2) + "\n",
                 f"feat({stream}): promote 4-pillar trusted {tid} ({canon['canonical_title'][:54]})\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
             )
-            print(f"[PROMOTED ✅] {stream:18s} | {tid:16s} | main@{main_sha[:8]} | trusted_files={manifest['trusted_distilled_files']} | nodes={manifest['total_graph_nodes']}", flush=True)
+            print(f"[PROMOTED ✅] {stream:18s} | {tid:16s} | arm={ab_arm[:9]} | main@{main_sha[:8]} | trusted_files={manifest['trusted_distilled_files']} | nodes={manifest['total_graph_nodes']}", flush=True)
             with state.db_lock:
                 conn = sqlite3.connect(str(QUEUE_DB))
                 conn.execute("UPDATE tasks SET status='trusted' WHERE id=?", (tid,))
@@ -854,6 +862,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
                 "revisions_used": revisions_used, "auditor_score": gate_res["auditor_score"],
                 "critic_score": gate_res["critic_score"], "sympy_checks_passed": gate_res["sympy_checks_passed"],
                 "operator_class": op_obj.get("operator_card", {}).get("operator_class"),
+                "memory_ab_arm": ab_arm, "source_kind": source_kind, "canon_uses_reused": canon_reused,
                 "wall_s": round(time.perf_counter() - t0, 1),
                 "graph_nodes": manifest["total_graph_nodes"],
             })
@@ -861,6 +870,8 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
                 state.stop_event.set()
             return
 
+        if rev_round == 0:
+            first_round_errors = list(gate_res.get("errors") or [])
         if rev_round == 2:
             break
 
@@ -918,9 +929,12 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         conn.close()
     state.counters["quarantined_gate"] += 1
     append_per_work_growth(state, dom_eid, stream, tid, "quarantined", f"Quarantined on {gate_res.get('errors',[])[:3]} — avoid ungrounded glosses/untagged lines!")
+    if ab_arm == "treatment_shm":
+        MEM.record_lesson_outcome(mem_pack.get("lesson_keys") or [], passed_rev0=False)
     state.log_landing({
         "id": tid, "stream": stream, "title": canon["canonical_title"], "status": "quarantined",
         "dom_eid": dom_eid, "revisions_used": revisions_used, "errors": gate_res.get("errors", []),
+        "memory_ab_arm": ab_arm, "source_kind": source_kind,
         "wall_s": round(time.perf_counter() - t0, 1),
     })
 

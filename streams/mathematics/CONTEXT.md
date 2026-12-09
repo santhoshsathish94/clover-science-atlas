@@ -5,17 +5,7 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:15 UTC] `ARXIV-1510.04342` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 02:15 UTC] `W2577537660` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=change_of_representation)
-- [2026-12-09 02:16 UTC] `ARXIV-1710.02926` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
-- [2026-12-09 02:18 UTC] `PMC-3068975` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:18 UTC] `W2130848020` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 13, in <module>\nAssertionError: Shoelace area should be 2.5, got 5.0'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 02:18 UTC] `ARXIV-2209.11062` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=dimensional_lifting)
-- [2026-12-09 02:18 UTC] `ARXIV-0911.1393` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:20 UTC] `W2097673562` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:22 UTC] `W2061356302` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
-- [2026-12-09 02:23 UTC] `W2139416652` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
-- [2026-12-09 02:26 UTC] `W2126692863` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:28 UTC] `ARXIV-1510.04342` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 02:30 UTC] `W2577537660` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
-- [2026-12-09 02:34 UTC] `ARXIV-2201.01234` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:37 UTC] `W2327218125` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 17, in <module>\n  File "/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/__init__.py", line 769, in __getattr__\n    raise AttributeE'] — avoid u
+- [2026-12-09 03:37 UTC] `ARXIV-2609.00735` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
+- [2026-12-09 03:37 UTC] `W2165860687` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:38 UTC] `ARXIV-2405.16026` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)

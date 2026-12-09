@@ -12,18 +12,7 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 ## Your Specific Role & Quality Bar
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
-## Live Empirical Growth Log
-- [2026-12-09 02:13 UTC] `PMC-6617248` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a systematic census of the AD drug development pipeline as of a single date (February 12, 2019), cataloguing 132 agents across
-- [2026-12-09 02:13 UTC] `PMC-10468393` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:15 UTC] `PMC-3115696` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:16 UTC] `PMC-6533084` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:18 UTC] `PMC-4380172` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 02:18 UTC] `PMC-11446842` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 02:23 UTC] `PMC-5336143` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
-- [2026-12-09 02:24 UTC] `PMC-10468393` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:25 UTC] `PMC-4409554` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=feedback_or_homeostatic_control)
-- [2026-12-09 02:26 UTC] `PMC-3115696` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
-- [2026-12-09 02:29 UTC] `PMC-3758404` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
-- [2026-12-09 02:30 UTC] `PMC-2172943` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 02:32 UTC] `PMC-5641217` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 02:34 UTC] `PMC-6206507` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+## Permanent Verified Engineering Rules (Curated by Lead & Opus 5.5)
+- Every paragraph and bullet (>=45 chars) MUST end with `[s:NNN]` (or `[d:toy_check]` in Section 5).
+- Quote empirical benchmark numbers verbatim from `[s:NNN]`; never insert external textbook lore absent from the spans.
+- In Section 5 `# [d:toy_check]`, write ONE ~12-line deterministic `sympy` or fixed-array `numpy` algebraic identity check (NEVER unseeded `np.random` or multi-regime ODE simulations).

@@ -12,18 +12,10 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 ## Your Specific Role & Quality Bar
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
+## Permanent Verified Engineering Rules (Curated by Lead & Opus 5.5)
+- Every paragraph and bullet (>=45 chars) MUST end with `[s:NNN]` (or `[d:toy_check]` in Section 5).
+- Quote empirical benchmark numbers verbatim from `[s:NNN]`; never insert external textbook lore absent from the spans.
+- In Section 5 `# [d:toy_check]`, write ONE ~12-line deterministic `sympy` or fixed-array `numpy` algebraic identity check (NEVER unseeded `np.random` or multi-regime ODE simulations).
+
 ## Live Empirical Growth Log
-- [2026-12-09 02:14 UTC] `ARXIV-1407.3493` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("we provide a detailed review on the development of optical atomic clocks"). Spans s:001–s:008 sur
-- [2026-12-09 02:15 UTC] `PMC-11864966` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
-- [2026-12-09 02:15 UTC] `ARXIV-0812.1496` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a Review article covering the phenomenon, theory, experimental methods, and applications of Feshbach resonances in u
-- [2026-12-09 02:16 UTC] `PMC-10266970` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
-- [2026-12-09 02:18 UTC] `PMC-6315036` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
-- [2026-12-09 02:18 UTC] `PMC-3429598` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 02:18 UTC] `W2037246595` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 02:23 UTC] `ARXIV-1605.08829` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
-- [2026-12-09 02:25 UTC] `PMC-11864966` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
-- [2026-12-09 02:26 UTC] `PMC-7219083` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=amortized_neural_inference)
-- [2026-12-09 02:28 UTC] `ARXIV-1007.2241` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
-- [2026-12-09 02:29 UTC] `W2148539882` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
-- [2026-12-09 02:31 UTC] `W2110999179` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:34 UTC] `W2258584306` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 03:37 UTC] `ARXIV-0811.2606` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)

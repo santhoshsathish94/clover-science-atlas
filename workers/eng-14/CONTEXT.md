@@ -12,18 +12,11 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 ## Your Specific Role & Quality Bar
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
+## Permanent Verified Engineering Rules (Curated by Lead & Opus 5.5)
+- Every paragraph and bullet (>=45 chars) MUST end with `[s:NNN]` (or `[d:toy_check]` in Section 5).
+- Quote empirical benchmark numbers verbatim from `[s:NNN]`; never insert external textbook lore absent from the spans.
+- In Section 5 `# [d:toy_check]`, write ONE ~12-line deterministic `sympy` or fixed-array `numpy` algebraic identity check (NEVER unseeded `np.random` or multi-regime ODE simulations).
+
 ## Live Empirical Growth Log
-- [2026-12-09 02:18 UTC] `PMC-4416404` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
-- [2026-12-09 02:20 UTC] `PMC-6010183` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:20 UTC] `PMC-8106971` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:21 UTC] `PMC-8951218` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a clinical practice guideline (ESHRE 2022) that synthesizes existing evidence into 109 recommendations on diagnosis and manage
-- [2026-12-09 02:25 UTC] `PMC-2856322` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large multi-center case-control association study that reports odds ratios and mutation frequencies of GBA mutations in Parki
-- [2026-12-09 02:25 UTC] `PMC-3770474` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 02:26 UTC] `PMC-4143591` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale open-label observational/clinical trial mapping the geographic extent and severity of artemisinin resistance acro
-- [2026-12-09 02:26 UTC] `PMC-3146551` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 02:26 UTC] `PMC-4348009` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 02:28 UTC] `PMC-2859951` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
-- [2026-12-09 02:29 UTC] `PMC-5881572` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 02:30 UTC] `PMC-5515236` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:31 UTC] `PMC-5436627` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a large-scale descriptive epidemiological report that compiles burden-of-disease estimates (YLLs, YLDs, DALYs, HALE) for the U
-- [2026-12-09 02:33 UTC] `PMC-3772525` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 03:37 UTC] `PMC-4692656` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
+- [2026-12-09 03:37 UTC] `PMC-3910500` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale multi-dimensional characterization of 543 GBM tumors, reporting somatic mutation landscapes, copy-number alterati

@@ -12,18 +12,10 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 ## Your Specific Role & Quality Bar
 Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, experimental verification tier, and `[s:NNN]` anchors.
 
+## Permanent Verified Engineering Rules (Curated by Lead & Opus 5.5)
+- Every paragraph and bullet (>=45 chars) MUST end with `[s:NNN]` (or `[d:toy_check]` in Section 5).
+- Quote empirical benchmark numbers verbatim from `[s:NNN]`; never insert external textbook lore absent from the spans.
+- In Section 5 `# [d:toy_check]`, write ONE ~12-line deterministic `sympy` or fixed-array `numpy` algebraic identity check (NEVER unseeded `np.random` or multi-regime ODE simulations).
+
 ## Live Empirical Growth Log
-- [2026-12-09 02:15 UTC] `PMC-1434783` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a first-in-human dose-escalation safety/tolerability study of a curcuminoid formulation. It reports toxicity grading, serum det
-- [2026-12-09 02:16 UTC] `PMC-4344395` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
-- [2026-12-09 02:17 UTC] `PMC-10468394` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=amortized_neural_inference)
-- [2026-12-09 02:21 UTC] `PMC-5556182` (`quarantined`): Quarantined on ['blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 02:21 UTC] `PMC-2852113` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
-- [2026-12-09 02:23 UTC] `PMC-3471149` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 02:25 UTC] `PMC-3272464` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:25 UTC] `PMC-3733119` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:28 UTC] `PMC-3408070` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:28 UTC] `PMC-2749494` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 02:29 UTC] `PMC-6943051` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:30 UTC] `PMC-4910866` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive cohort study: it analyses whole-genome sequences of 560 breast cancers to catalogue somatic mutations
-- [2026-12-09 02:31 UTC] `PMC-4532895` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
-- [2026-12-09 02:35 UTC] `ARXIV-1505.02710` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:36 UTC] `W2097040991` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.39', 'ungrounded_number_in_claim:2.564', 'ungrounded_number_in_claim:2.7'] — avoid ungrounded glosses/untagged lines!
