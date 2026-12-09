@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0809.2690",
+  "md_path": "streams/materials/solved/2009-liquid-phase-production-of-graphene-by-exfoliation-of-graphite-in-su-arxiv-0809.2690.md",
+  "md_sha256": "c0e75554b6a3c08283d7e3c6b2a7a5018892461ff2acec38f0c425cfd973afda",
+  "source_sha256": "67363372f2b10ae4ae7ce1938014e35d34b0bb231f48336711ca10784c4b9f46",
+  "canonical_title": "Liquid Phase Production of Graphene by Exfoliation of Graphite in Surfactant/Water Solutions",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:39:05.289854+00:00"
+}
