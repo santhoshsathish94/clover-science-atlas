@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10937649",
+  "md_path": "streams/ai-solved-science/solved/2024-evaluation-metrics-and-statistical-tests-for-machine-learning-pmc-10937649.md",
+  "md_sha256": "ab383e42af9190bfa4bff0b4dd9ae5462b35bf093a3d75b1b499b19b3a7b24cd",
+  "source_sha256": "eb2458f2e8f79bfa7aaf088d2ab086e24d846057c68def913647716ea77d7138",
+  "canonical_title": "Evaluation metrics and statistical tests for machine learning",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:35:22.718853+00:00"
+}
