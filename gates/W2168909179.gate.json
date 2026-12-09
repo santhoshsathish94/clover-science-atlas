@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2168909179",
+  "md_path": "streams/biology-genetics/solved/2001-initial-sequencing-and-analysis-of-the-human-genome-w2168909179.md",
+  "md_sha256": "e7a96575788893b21dd347d96290b059320df3fa9fcddbf35eeadda8ed2e736f",
+  "source_sha256": "73520d6a90c2d7550ea672ade04f2a9dbfd4c8b5a5d2fb42b6673a13042fdafc",
+  "canonical_title": "Initial sequencing and analysis of the human genome",
+  "canonical_year": 2001,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:36:55.857005+00:00"
+}
