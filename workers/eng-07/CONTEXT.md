@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:53 UTC] `PMC-8092386` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper combines existing global datasets (historical human population reconstructions, land-use maps, biodiversity records) to produce a
 - [2026-12-09 02:54 UTC] `W2883478268` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:57 UTC] `PMC-6329973` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 03:00 UTC] `PMC-4878690` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 03:06 UTC] `PMC-3627314` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper presents TRY, a global data-infrastructure initiative that aggregates existing plant trait data from 93 contributed databases into
 - [2026-12-09 03:07 UTC] `W2112148277` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is explicitly a synthesis and global assessment that compiles and reviews existing evidence across biomes on nitrogen deposition e
 - [2026-12-09 03:07 UTC] `W7163539672` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale observational/descriptive study that uses satellite remote sensing to document a reversal in global mangrove exte
+- [2026-12-09 03:07 UTC] `W2170874734` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of previous studies on the economics of salt-induced land degradation, presenting "selected case studies" a

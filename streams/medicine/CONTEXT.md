@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:54 UTC] `PMC-4117366` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper revises and refines standardized clinical course descriptors (phenotypes) for multiple sclerosis. It does not present a solved pro
 - [2026-12-09 02:54 UTC] `PMC-11095490` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is an annual statistical report compiling prevalence, mortality, caregiving, workforce, and cost data for Alzheimer's disease in t
 - [2026-12-09 02:56 UTC] `PMC-7539326` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:59 UTC] `PMC-2820389` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:07 UTC] `PMC-9021021` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=empirical_bayes_shrinkage)
 - [2026-12-09 03:07 UTC] `PMC-7478957` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a secondary analysis of existing GBD 2017 data, producing descriptive epidemiological estimates (incidence, prevalence, deaths
 - [2026-12-09 03:07 UTC] `PMC-2804874` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=causal_identification_or_iv)
+- [2026-12-09 03:07 UTC] `PMC-7140977` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a perspective/commentary piece, not a report of a solved problem, novel method, or empirical discovery. Span s:002 frames the c
