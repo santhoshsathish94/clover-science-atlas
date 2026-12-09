@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7164555",
   "md_path": "streams/computer-science/solved/2020-quantifying-sars-cov-2-transmission-suggests-epidemic-control-with-d-pmc-7164555.md",
-  "md_sha256": "32a4dad1c0118e1dfac4cb3d5c314b8386b7bb80873efec250ddd06ba9c18018",
+  "md_sha256": "ec2def0c98516cfc1b67097340eebc510c02251f03a3bcd80dd1a2d1593afa89",
   "source_sha256": "0925d676cf1ae8959c2fc762ea4987562667ad568e900dd5e5476350065910d4",
   "canonical_title": "Quantifying SARS-CoV-2 transmission suggests epidemic control with digital contact tracing",
   "canonical_year": 2020,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:36:32.465238+00:00"
+  "verified_at": "2026-12-09T04:05:40.397103+00:00"
 }
