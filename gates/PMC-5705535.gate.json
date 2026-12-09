@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5705535",
+  "md_path": "streams/earth-climate/solved/2017-the-comptox-chemistry-dashboard-a-community-data-resource-for-enviro-pmc-5705535.md",
+  "md_sha256": "108c6d2fa39647785d275f946c1e944016e1c54a39734f0775087b394e506a83",
+  "source_sha256": "1a1f7590b33e1f1843d731b7caabf2ea8ce92d3e7bb44880e1d17264487e4a13",
+  "canonical_title": "The CompTox Chemistry Dashboard: a community data resource for environmental chemistry",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 7,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:48:24.188658+00:00"
+}
