@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2929375",
+  "md_path": "streams/chemistry/solved/2010-rhodium-catalyzed-oxidative-cycloaddition-of-benzamides-and-alkynes-pmc-2929375.md",
+  "md_sha256": "3174d76204033d8e0b83f1c2750687285798d7392d50a12404c0a062e2974bed",
+  "source_sha256": "86af5d4315c9ce0c0d8829d32dd47b98ab0966ef2782ec5d7b3c3bc5e208891b",
+  "canonical_title": "Rhodium-Catalyzed Oxidative Cycloaddition of Benzamides and Alkynes via C\u2212H/N\u2212H Activation",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:55:13.331907+00:00"
+}
