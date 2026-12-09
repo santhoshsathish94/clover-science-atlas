@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1520687481",
+  "md_path": "streams/physics/solved/2003-how-to-detect-fluctuating-stripes-in-the-high-temperature-supercondu-w1520687481.md",
+  "md_sha256": "e714a20669901f48cda663848eb1080a4d5457ed1d7a9a5ba4807ac2fd2b5aea",
+  "source_sha256": "e9229e6f935f51390307a6922ff7c3fc68c79d9879fa15db597f6aa46431afb2",
+  "canonical_title": "How to detect fluctuating stripes in the high-temperature superconductors",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:43:41.142739+00:00"
+}
