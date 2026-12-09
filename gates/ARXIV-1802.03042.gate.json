@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1802.03042",
+  "md_path": "streams/economics/solved/2019-deep-hedging-arxiv-1802.03042.md",
+  "md_sha256": "cf2d74cdca82916a51323054d7246676d0f05768731728d609074a13f9896bd1",
+  "source_sha256": "463a2908d54986d815eccbafafb5ab6119ba022428870b439039301a58df0492",
+  "canonical_title": "Deep hedging",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:34:38.905976+00:00"
+}
