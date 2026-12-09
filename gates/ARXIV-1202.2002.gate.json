@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1202.2002",
+  "md_path": "streams/economics/solved/2012-selecting-and-estimating-regular-vine-copulae-and-application-to-fin-arxiv-1202.2002.md",
+  "md_sha256": "951b4bb4c8b877d4b351051366c5f8716aa02a0bf58f36c0efdf6286466ffc5b",
+  "source_sha256": "154e0f68bf1f98f7d5325ced76c654fce572992cc7f462f8bf2e897ad61de1de",
+  "canonical_title": "Selecting and estimating regular vine copulae and application to financial returns",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:28:36.512510+00:00"
+}
