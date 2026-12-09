@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6774252",
+  "md_path": "streams/biology-genetics/solved/2019-genome-wide-cell-free-dna-fragmentation-in-patients-with-cancer-pmc-6774252.md",
+  "md_sha256": "a1dcf3feb6fcca8f36d42102c77bb830531fe775ac87df862ebb33e81e220a87",
+  "source_sha256": "d307f2fe10c36d8503964de4049d9959cc84c2469332ab6a513bea226852def1",
+  "canonical_title": "Genome-wide cell-free DNA fragmentation in patients with cancer",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:03:15.668311+00:00"
+}
