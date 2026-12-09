@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7614055",
+  "md_path": "streams/medicine/solved/2022-empagliflozin-in-patients-with-chronic-kidney-disease-pmc-7614055.md",
+  "md_sha256": "6f91d1ad9b955838473d814c50bb48f56f590fa2dd467a05219f66aea588ca01",
+  "source_sha256": "c8c42e3c379385373facfebd651460f4d2394800e747ab6e112a4a673940f8fd",
+  "canonical_title": "Empagliflozin in Patients with Chronic Kidney Disease",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:33:17.239451+00:00"
+}
