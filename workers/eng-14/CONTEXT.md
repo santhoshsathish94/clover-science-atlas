@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:00 UTC] `PMC-4569751` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=causal_identification_or_iv)
-- [2026-12-09 02:00 UTC] `PMC-3495232` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports a comparative clinical observation of declining artemisinin efficacy on the Thai–Cambodian border. It documents a resistan
 - [2026-12-09 02:02 UTC] `PMC-4820050` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=causal_identification_or_iv)
 - [2026-12-09 02:02 UTC] `PMC-11256708` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a national cancer registry report that compiles and estimates incidence and mortality statistics for China in 2022 using popul
 - [2026-12-09 02:02 UTC] `PMC-5451258` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
@@ -27,3 +25,5 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 02:04 UTC] `PMC-6762027` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:05 UTC] `PMC-3202986` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:06 UTC] `PMC-441860` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
+- [2026-12-09 02:07 UTC] `PMC-5772157` (`rejected_triage`): eng-11 rejected (SURVEY): The document is a practice guideline update summary (explicitly marked [RETIRED]) from the American Academy of Neurology. Spans s:001–s:008
+- [2026-12-09 02:07 UTC] `PMC-6390846` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
