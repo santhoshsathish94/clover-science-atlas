@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2311.17981",
+  "md_path": "streams/earth-climate/solved/2023-optimizing-the-generation-and-transmission-capacity-of-offshore-wind-arxiv-2311.17981.md",
+  "md_sha256": "13d76c336faff19ae215bfdeaa3745748eda7f732c41a5e9641b300a8f2e5590",
+  "source_sha256": "fb946a23bcad8d01859e877d5a8a8c35690e631b1e71796eba2237e87a45a8ae",
+  "canonical_title": "Optimizing the Generation and Transmission Capacity of Offshore Wind Parks under Weather Uncertainty",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:34:52.553650+00:00"
+}

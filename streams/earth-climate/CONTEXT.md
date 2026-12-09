@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:27 UTC] `ARXIV-2502.17104` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 20, in <module>\nAssertionError: Integral 34999.99988571674 != -V -35000.0'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 00:29 UTC] `ARXIV-2006.02160` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=fixed_point_or_contraction)
 - [2026-12-09 00:37 UTC] `ARXIV-2006.02581` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 30, in <module>\nAssertionError: Median probability should map to Z≈0, got 1.1774101235221501'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:38 UTC] `ARXIV-2012.04996` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
 - [2026-12-09 00:45 UTC] `ARXIV-1809.06467` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
@@ -19,3 +17,5 @@
 - [2026-12-09 01:19 UTC] `ARXIV-0906.1931` (`rejected_triage`): eng-11 rejected (SURVEY): The paper explicitly describes itself as "a review of two such models of earthquake dynamics" (s:003). It surveys existing empirical laws (G
 - [2026-12-09 01:26 UTC] `ARXIV-1004.2180` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.15'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:33 UTC] `ARXIV-1007.1861` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:2.7', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 32, in <module>\nAssertionError: Decomposition error: residual=-2.000000003999667e-09'] — avoid ungrounded glosses/untagg
+- [2026-12-09 01:34 UTC] `W2130509491` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper updates a previously published global estimate ($33T → $125–145T/yr) by applying the same 1997 methodology with newer unit values
+- [2026-12-09 01:34 UTC] `ARXIV-2311.17981` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
