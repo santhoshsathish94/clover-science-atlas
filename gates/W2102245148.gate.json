@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2102245148",
+  "md_path": "streams/physics/solved/1995-supersymmetry-and-quantum-mechanics-w2102245148.md",
+  "md_sha256": "4aabc95c69b78196ce88c2d512130280ca9e7bdd6c26283d8da7d8b64380185a",
+  "source_sha256": "4293bfe97c3274a7619254c4ce2c54e4296ac972e6dd2d42d29dae32cdb2463a",
+  "canonical_title": "Supersymmetry and quantum mechanics",
+  "canonical_year": 1995,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:44:25.697071+00:00"
+}
