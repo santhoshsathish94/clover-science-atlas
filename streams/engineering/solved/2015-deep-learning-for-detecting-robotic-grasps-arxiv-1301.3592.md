@@ -12,137 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 738cb871b90f7dad53e354be6f44591b3084652b1b476fa1512487ea464c8460
-one_sentence_insight: A two-stage cascaded deep network — a small fast scorer for exhaustive pruning followed
-  by a larger re-ranker — combined with multimodal group regularization on RGB-D inputs, solves robotic
-  grasp detection from a single.
-the_trick: 'Instead of designing one monolithic detector, train two networks of different sizes: the first
-  uses fewer features to cheaply prune unlikely candidate grasps across the full rectangle search space,
-  and the second uses richer features only on the top few survivors, making exhaustive detection computationally
-  feasible. A multimodal group regularization penalty on the learned weights lets each feature automatically
-  select which input modalities (depth, color, normals) to attend to, without hard-coding the split.'
-counterfactual: Without the cascade, a single large network must score every candidate rectangle exhaustively,
-  which is prohibitively slow for real-time robotic grasping. Without multimodal group regularization,
-  the network either ignores modality structure or forces rigid per-modality feature splits, degrading
-  grasp quality.
+one_sentence_insight: A two-stage cascade of differently-sized deep networks with multimodal group regularization
+  enables fast, accurate robotic grasp detection from raw RGB-D images.
+the_trick: Train two auto-encoded deep networks of different widths end-to-end from raw RGB-D patches
+  so the smaller network naturally avoids overfitting during exhaustive search while the larger one achieves
+  higher accuracy during re-ranking. Add a structured group-regularization penalty on first-layer weights
+  that encourages each learned feature to specialize on a subset of input modalities (e.g., color-only
+  or depth-only) without hard-coding which modalities each feature must use.
+counterfactual: Without the cascade, exhaustive search over all candidate oriented rectangles with a single
+  large network is computationally prohibitive for real-time robotic control loops. Without multimodal
+  regularization, simply concatenating color and depth channels ignores the fact that different features
+  may be informative for different modalities, degrading feature quality.
 enabling_conditions:
-- Candidate grasps are representable as oriented rectangles in the image plane (five-dimensional parameterization),
-  making exhaustive search tractable with a cascade.
-- RGB-D input provides complementary depth and color channels whose distinct statistical structure can
-  be exploited by group-sparse regularization.
-- A sparse auto-encoder pre-training procedure provides good weight initialization for the deep network
-  before supervised fine-tuning.
-- The top-K candidates from the fast stage retain enough true positives that the slower re-ranker can
-  select the best grasp without missing viable options.
+- RGB-D sensor providing aligned color, depth, and surface-normal channels per pixel
+- Grasp parameterized as an oriented rectangle (5-DOF) in the image plane
+- Sparse auto-encoder pre-training to initialize hidden-layer weights before supervised fine-tuning
+- Sufficient labeled grasp rectangles to train both network stages end-to-end
 problem_structure:
-  objects: Oriented rectangles in the image plane, each parameterized by upper-left corner (x, y), width,
-    height, and gripper orientation angle — a five-dimensional grasp hypothesis space over a single RGB-D
-    image.
-  unknown: A scoring function mapping each candidate rectangle's extracted features to a probability of
-    successful grasp, learned end-to-end from raw RGB-D pixel data without hand-engineered features.
-  constraints: The search space is combinatorially large (all positions, sizes, and angles in the image).
-    Only a single partial, noisy RGB-D view is available. Real-time closed-loop robotic control imposes
-    strict latency bounds. Most grasps are viable only for a narrow subset of gripper angles, making orientation
-    a hard constraint rather than a free parameter.
-  objective: Maximize the probability of a successful physical grasp while keeping total detection latency
-    low enough for real-time robotic execution — a speed-accuracy tradeoff resolved by the two-stage cascade.
-  regime: Single-view, single-object tabletop grasping with moderate clutter; the regime where a 5-D rectangle
-    parameterization is sufficient and RGB-D depth provides reliable surface geometry.
-  invariants: The gripper approach direction is determined by the minimum-depth point in the central third
-    of the rectangle, and the gripper rotation is determined by the rectangle orientation — these geometric
-    mappings are fixed and invariant across all candidate grasps.
+  objects: Oriented rectangles in the image plane parameterized by (X, Y, width, height, orientation),
+    each associated with a raw RGB-D patch containing color, depth, and surface-normal features extracted
+    from a single sensor view.
+  unknown: A scoring function mapping each candidate oriented rectangle to a grasp-quality probability,
+    and the identity of the single highest-quality grasp rectangle for a given scene.
+  constraints: Real-time closed-loop operation with a robotic controller imposes strict latency bounds;
+    the rectangle representation assumes planar top-down grasping; no full 3D object model is available;
+    sensor data is noisy and partial.
+  objective: Maximize grasp success rate while minimizing computational cost of exhaustive candidate evaluation,
+    achieved by cascading a fast low-capacity scorer with a slow high-capacity re-ranker.
+  regime: Single-view RGB-D perception with thousands of candidate rectangles per frame, requiring sub-second
+    inference on embedded robot hardware.
+  invariants: Each candidate grasp is fully described by five geometric parameters; the sigmoid activation
+    symmetry σ(−a) = 1 − σ(a) holds throughout the network; the forward-pass composition h¹ = σ(W¹x),
+    h² = σ(W²h¹) is deterministic given fixed weights.
 failed_attempts:
-- approach: Hand-designed feature engineering for grasp detection
+- approach: Hand-engineered input features for learning-based grasp detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hand-designed features are cumbersome and time-consuming to engineer, especially when
-    incorporating new input modalities like RGB-D cameras, and they fail to capture the full complexity
-    of valid grasp regions across diverse objects.
+  why_it_failed: Prior learning-based grasp detection methods required significant manual design of input
+    features, which was cumbersome and time-consuming, especially when incorporating new input modalities
+    such as RGB-D cameras, limiting generalization across diverse scenes.
   span: s:004
-- approach: Learning-based grasp detection with manual feature engineering
+- approach: Separate low-level features per modality or naive concatenation of modalities
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Learning-based approaches improved over pure hand-coding but still required significant
-    manual feature engineering, limiting their ability to generalize across novel objects and modalities
-    without expert redesign.
-  span: s:021
-- approach: Naive multimodal fusion (concatenation or fully separate per-modality features)
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Existing deep learning methods for RGB-D inputs either concatenated modalities and ignored
-    their distinct structure, or trained completely separate low-level features per modality — neither
-    approach allows individual features to naturally select useful subsets of modalities, leading to either
-    information loss or over-constrained feature splits.
-  span: s:008
-- approach: Single large network for exhaustive grasp scoring
+  why_it_failed: Existing multimodal deep learning approaches either learned completely separate low-level
+    features for each modality or simply concatenated them, with no middle ground allowing individual
+    features to use only a subset of modalities, thereby losing the ability to specialize features on
+    the most informative channels.
+  span: s:027
+- approach: Exhaustive search over all oriented rectangles with a single large recognition network
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Exhaustive search over all candidate rectangles with a single large network is computationally
-    expensive for real-time use, and prior cascaded approaches required manually designing two separate
-    feature sets — one fast-but-rough and one slow-but-accurate — reintroducing the hand-engineering bottleneck.
+  why_it_failed: A naive exhaustive search over all possible oriented rectangles with a single large network
+    is computationally too expensive for real-time robotic grasping, making closed-loop control infeasible.
   span: s:037
+- approach: Two-step cascaded approach with manually designed separate feature sets
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Previous two-step cascaded approaches required manually designing two separate feature
+    sets, where the first-stage features had to be both quick to compute and robust enough to produce
+    good candidates—a difficult manual engineering task that limited scalability.
+  span: s:038
 operator_interface:
   requires:
-  - A large candidate space parameterized by a low-dimensional geometric descriptor (e.g., position +
-    size + orientation)
-  - A cheap-to-evaluate proxy scorer that can exhaustively prune the candidate space
-  - A richer but slower scorer that can re-rank a small surviving subset
-  - Multimodal input channels with partially complementary information
+  - A high-dimensional candidate space parameterized by a small number of continuous variables (e.g.,
+    position, extent, orientation) that admits exhaustive enumeration at low cost
+  - Multiple heterogeneous input modalities available per candidate, where different modalities are informative
+    for different sub-regions of the candidate space
+  - A ground-truth labeling function that can score individual candidates (binary or ranked)
   produces:
-  - A ranked list of high-scoring candidates from an exhaustive search, at a fraction of single-large-network
-    cost
-  - Learned per-feature modality attention weights without hard-coded modality assignments
+  - A single top-ranked candidate from an exhaustive search, with a confidence score, at a computational
+    cost sub-linear in the total candidate count
+  - Per-modality feature specialization masks learned implicitly via group-regularization penalties on
+    first-layer weights
   conflicts_with:
-  - Tasks where the candidate space is too small for cascade pruning to amortize overhead
-  - Tasks requiring a single monolithic scoring function with no two-stage decomposition
-  - Modality pairs so dissimilar that shared low-level feature extraction is meaningless
+  - Candidate space too large for even the cheap first-stage exhaustive scan (e.g., continuous 6-DOF grasp
+    poses without discretization)
+  - Modalities are so correlated that group-regularization collapses to uniform weighting, negating specialization
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace a single monolithic scorer over a large candidate space with a two-stage cascade
-    — a cheap low-capacity scorer for exhaustive pruning followed by an expensive high-capacity scorer
-    for re-ranking a small surviving subset — reducing total compute from O(N·C_large) to O(N·C_small
-    + k·C_large) where k ≪ N.
+  abstract_form: 'A two-stage cascade of learned evaluators of increasing capacity—first a low-capacity
+    network that exhaustively scores a large candidate set to prune, then a high-capacity network that
+    re-ranks survivors—combined with a group-sparsity penalty on first-layer weights that encourages each
+    learned feature to specialize on a subset of input modalities without hard architectural constraints.
 
     '
-  before_state: 'A large candidate space (parameterized by a low-dimensional descriptor) must be exhaustively
-    scored by a single high-capacity model, making real-time or closed-loop evaluation computationally
-    intractable.
+  before_state: 'A large discrete candidate space (all oriented rectangles in an image) must be scored
+    by a single monolithic evaluator, or by a cascade whose per-stage features are hand-engineered; input
+    modalities are either fully concatenated or fully separated, with no mechanism for per-feature modality
+    specialization.
 
     '
-  obstacle: 'Exhaustive scoring of all candidates with a single high-capacity model is prohibitively expensive;
-    reducing model capacity uniformly to gain speed degrades accuracy below the task threshold.
+  obstacle: 'A single high-capacity evaluator applied exhaustively over the candidate space is computationally
+    prohibitive for real-time use; a hand-designed low-capacity first stage requires domain expertise
+    to construct features that are both fast and discriminative; naive modality concatenation forces all
+    features to use all modalities equally, ignoring that different features are informative for different
+    modalities.
 
     '
-  transformation: 'Decompose the scoring function into two cascaded stages: (1) a low-capacity network
-    with fewer features exhaustively scores all N candidates and retains only the top-k; (2) a high-capacity
-    network with richer features re-scores only those k survivors. Additionally, apply a group-structured
-    regularization penalty on the weight matrix so that each learned feature automatically selects a subset
-    of input modalities without hard-coded modality assignments.
+  transformation: '(1) Decompose the scoring task into two cascaded learned evaluators of different widths
+    (fewer hidden units in stage 1, more in stage 2), both trained end-to-end from raw multi-modal inputs
+    via sparse auto-encoder pre-training followed by supervised fine-tuning. (2) Add a group-regularization
+    penalty on first-layer weight vectors so that each feature''s weight vector is encouraged to have
+    non-zero entries concentrated on a subset of input modalities, inducing soft modality specialization
+    without architectural constraints.
 
     '
-  invariant_exploited: 'The score distribution over candidates is highly skewed — most candidates are
-    clearly invalid and can be cheaply rejected by a low-capacity model, while only a small fraction near
-    the decision boundary require high-capacity discrimination. This skewness makes the cascade''s pruning
-    step lossless in expectation.
+  invariant_exploited: 'The monotone relationship between network capacity (number of hidden units) and
+    both accuracy and computational cost: a smaller network is strictly cheaper per evaluation and less
+    prone to overfitting on noisy low-signal candidates, while a larger network achieves higher accuracy
+    on the small surviving set. The group-regularization penalty exploits the fact that informative features
+    for a given candidate sub-region tend to depend on a coherent subset of modalities, so an L1-type
+    group penalty on weight blocks recovers a sparse modality-usage pattern.
 
     '
-  cost_paid: 'Two models must be trained and maintained instead of one; the cascade introduces a hyperparameter
-    (k, the number of candidates passed to stage 2) that trades recall against speed; the group regularization
-    adds a structured penalty term that requires careful tuning of its strength to avoid over-sparsification.
+  cost_paid: 'Two forward passes per surviving candidate (one through each stage) instead of one; the
+    first stage still requires exhaustive evaluation over all candidates, so the speedup is bounded by
+    the ratio of candidate counts pruned; the group-regularization hyperparameter (lambda) must be tuned,
+    and overly strong penalties can collapse useful cross-modal features.
 
     '
   preconditions:
-  - Candidate space is large enough that exhaustive scoring with a single high-capacity model is a bottleneck
-  - A meaningful ordering of candidates exists so that a cheap scorer can reliably prune the bottom fraction
-  - Input has multiple modalities with partially complementary but not entirely disjoint information
-  - A training set with ground-truth labels for candidate validity is available
+  - Candidate space is discretizable and exhaustively enumerable by a low-capacity network within the
+    latency budget
+  - Input consists of multiple heterogeneous modalities (not a single homogeneous channel)
+  - A labeled dataset of scored candidates exists for supervised fine-tuning after auto-encoder pre-training
   failure_modes:
-  - If the cheap scorer's false-negative rate on valid candidates is high, the cascade loses true positives
-    before the expensive stage can recover them
-  - If the candidate space is small or nearly uniform in score, the cascade overhead outweighs any speedup
-  - If modalities are so dissimilar that shared low-level features are meaningless, the group regularization
-    cannot find useful modality subsets and degrades to either full concatenation or full separation
-  - The rectangle-based (or low-dimensional geometric) candidate parameterization may not capture higher-dimensional
-    or combinatorial action spaces
+  - If the candidate space is too large even for the cheap first-stage exhaustive scan (e.g., continuous
+    high-dimensional pose space without discretization), the cascade advantage vanishes
+  - If modalities are highly redundant or correlated, group-regularization cannot distinguish useful specialization
+    and degenerates to uniform weighting
+  - If the first-stage network is too inaccurate (high false-negative rate), true candidates are pruned
+    before the second stage can recover them, creating an irrecoverable recall bottleneck
+  - The rectangle-based candidate representation assumes a fixed geometric parameterization; if the true
+    solution lies outside this parameterization (e.g., multi-finger or non-planar contacts), the cascade
+    cannot represent it regardless of network capacity
 sources:
 - id: ARXIV-1301.3592
   title: Deep learning for detecting robotic grasps
@@ -150,78 +154,75 @@ sources:
 solves:
 - P-deep-learning-for-detecting-robotic-grasps
 uses:
-- cascaded_two_stage_scoring
-- multimodal_group_regularization
-- unsupervised_pretraining_with_supervised_finetuning
+- successive-convex-approximation
 breaks_obstacle:
-- exhaustive_search_intractability
-- hand_engineered_feature_bottleneck
-- multimodal_feature_fusion_rigidity
+- hand_engineered_multimodal_feature_extraction
+- exhaustive_search_computational_intractability
 depends_on: []
-combines_with:
-- ARXIV-1805.11711
+combines_with: []
 provenance:
+  memory_snapshot_sha: 4e540d7b6378
   domain_engineer:
     role: eng-06
-    exec_on: eng-01
-    box: BoxA
-    port: '19001'
-    tok_s: 57.12
+    exec_on: eng-15
+    box: BoxD
+    port: '19015'
+    tok_s: 61.88
   clarity_editor:
     role: eng-08
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-13
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-14
+    box: BoxD
   intake_triage:
     role: eng-11
     exec_on: eng-17
     box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-19
+    exec_on: eng-16
     box: BoxE
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** A two-stage cascaded deep network — a small fast network for exhaustive first-pass scoring followed by a larger accurate network for re-ranking — combined with multimodal group regularization on RGB-D inputs, solves robotic grasp detection from a single depth-color image without hand-engineered features [s:002][s:009].
-- **The Trick:** Instead of designing one monolithic detector, train two networks of different sizes: the first uses fewer features to cheaply prune unlikely candidate grasps across the full rectangle search space, and the second uses richer features only on the top few survivors, making exhaustive detection computationally feasible [s:009][s:037].
-- **Counterfactual:** Without the cascade, a single large network must score every candidate rectangle exhaustively, which is prohibitively slow for real-time robotic grasping; without multimodal group regularization, the network either ignores modality structure or forces rigid per-modality feature splits, degrading grasp quality [s:008][s:037].
+- **One-Sentence Insight:** Robotic grasp detection from a single RGB-D image can be solved by cascading two deep networks of different sizes—a fast, low-feature first stage that prunes unlikely candidate grasps and a slower, high-feature second stage that re-ranks only the top survivors—while a multimodal group-regularization penalty on the first-layer weights lets each learned feature specialize on a subset of the input modalities without hard-coding which ones [s:002][s:009].
+- **The Trick:** Instead of hand-designing features for each stage, train two auto-encoded deep networks of different widths end-to-end from raw RGB-D patches, so the smaller network naturally avoids overfitting and the larger one achieves higher accuracy, and add a structured regularization term that encourages each first-layer weight to use only a subset of modalities (e.g., color vs. depth) rather than forcing all-or-nothing modality usage [s:008][s:009].
+- **Counterfactual:** Without the cascaded architecture, exhaustive near-exhaustive search over all oriented rectangles with a single large network would be computationally prohibitive for real-time robotic grasping; without multimodal regularization, simply concatenating color and depth channels would ignore the fact that different features may be useful for different modalities [s:037][s:027].
 
 ## 1. What Was the Problem?
 
-Robotic grasping requires deciding where and how to place a gripper on an object seen from a single noisy, partial RGB-D camera view [s:004]. The system must search over a huge space of candidate grasps — each parameterized by position, size, and orientation in the image plane — and identify the one with the highest probability of a successful grasp [s:002][s:033]. This is fundamentally a detection problem, not a recognition problem: unlike object detection where all valid bounding boxes are similar, multiple valid grasps may exist for one object in different regions, and orientation matters critically because most grasps are only viable for a narrow subset of gripper angles [s:025]. The system must run fast enough for closed-loop robotic control, imposing stringent computational requirements [s:004].
+The task is to detect robotic grasps from a single RGB-D view of a scene containing objects, where the robot has no full 3D model of the objects and must infer the best gripper placement from noisy, partial sensor data [s:002][s:004]. Each candidate grasp is represented as an oriented rectangle in the image plane, parameterized by five dimensions: X and Y coordinates of the upper-left corner, width, height, and orientation, creating a huge search space that must be evaluated quickly for closed-loop robotic control [s:033][s:004]. The system must not only recognize whether a rectangle is a valid grasp but also detect and rank the optimal grasp for a given object, which differs significantly from standard object detection where all valid bounding boxes are similar [s:006][s:025]. Stringent requirements on both performance and computational speed arise because the perception system operates in closed loop with a controller [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-Previous grasp detection methods relied on hand-designed features, which is cumbersome and time-consuming, especially when incorporating new input modalities like RGB-D cameras [s:004]. Learning-based approaches improved over pure hand-coding but still required significant manual feature engineering [s:021]. On the multimodal data front, existing deep learning methods for RGB-D inputs fell into two camps: either concatenating modalities and ignoring their distinct structure, or training completely separate low-level features per modality — neither approach allows individual features to naturally select useful subsets of modalities [s:008][s:027]. Additionally, exhaustive search over all candidate rectangles with a single large network is computationally expensive for real-time use, and prior cascaded approaches required manually designing two separate feature sets, one fast-but-rough and one slow-but-accurate [s:037][s:038].
+Prior learning-based grasp detection methods still required significant hand-engineering of input features, which is cumbersome and time-consuming, especially when incorporating new input modalities such as RGB-D cameras [s:004][s:021]. Existing multimodal deep learning approaches fell into two camps: either learning completely separate low-level features for each modality or simply concatenating the modalities, with no middle ground that allows individual features to use only a subset of modalities [s:027][s:008]. A naive exhaustive search over all possible oriented rectangles with a single large recognition network is computationally too expensive for real-time robotic grasping [s:037]. Previous two-step cascaded approaches existed but required manually designing two separate feature sets, where the first-stage features had to be both quick to compute and robust enough to produce good candidates—a difficult manual engineering task [s:038].
 
 ## 3. What Solution Worked
 
-The solution has three pillars. First, a deep learning pipeline replaces hand-engineered features entirely: a deep network with two sigmoidal hidden layers and a logistic classifier learns to score candidate grasp rectangles directly from raw RGB-D features [s:039]. Second, a two-stage cascaded detection system uses a small network with fewer features for fast exhaustive scoring, then a larger network with more features to re-rank only the top candidates, achieving both speed and accuracy [s:009][s:037]. Third, a multimodal group regularization penalty is added to the weight-learning objective, encouraging each learned feature to use only a subset of input modalities without hard-coding which ones, yielding more robust RGB-D features [s:008][s:028]. The system was validated on two robots — Baxter (84% success) and PR2 (89% success) — on a highly varied set of objects [s:011].
+The solution is a two-stage cascaded deep learning system combined with multimodal group regularization on the network weights [s:002][s:010]. The first stage uses a smaller deep network with fewer features to exhaustively search potential grasp rectangles, producing a small set of top-ranked candidates; the second stage uses a larger deep network with more features to re-rank these candidates and select the single best grasp [s:009][s:031]. Both networks are trained via unsupervised sparse auto-encoder pre-training followed by supervised fine-tuning, where the SAE initializes hidden-layer weights to avoid overfitting [s:041][s:040]. The multimodal group regularization penalty is added to the objective function during learning, encouraging each first-layer feature to use only a subset of input modalities without imposing hard constraints on network structure [s:008][s:028]. The system was implemented on both a Baxter and a PR2 robot, achieving success rates of 84% and 89%, respectively, for executing grasps on a highly varied set of objects [s:011].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Grasp representation:** Each candidate grasp is an oriented rectangle in the image plane, parameterized by upper-left corner (x, y), width, height, and orientation — a five-dimensional search space [s:033].
-2. **Feature extraction:** For each rectangle, raw features are extracted from the RGB-D image region inside the rectangle, aligned to the gripper plates, including color, depth, and surface normal channels [s:026][s:032].
-3. **Unsupervised pre-training:** A sparse auto-encoder (SAE) initializes hidden-layer weights layer-by-layer — first to reconstruct input features, then to reconstruct first-layer hidden activations — with sparsity penalty `g(h)` and regularization `f(W)` [s:041].
-4. **Supervised fine-tuning:** Classifier weights and hidden-layer weights are jointly fine-tuned by maximizing log-likelihood with regularization penalties [s:042].
-5. **Multimodal group regularization:** A structured penalty on weights encourages each feature to attend to a subset of modalities (e.g., depth only, or color+depth), discovered automatically rather than hard-coded [s:008][s:028].
-6. **Two-stage cascade:** The small network scores all candidate rectangles exhaustively; the top-ranked candidates are re-scored by the larger network, which has more features and is more accurate but slower [s:037][s:038].
-7. **Grasp execution:** The best rectangle is translated to a gripper pose using the minimum-depth point in the central third of the rectangle for the approach vector, and the rectangle orientation for gripper rotation [s:034].
+1. The robot obtains an RGB-D image from a Kinect sensor, and the system extracts raw features corresponding to color, depth, and surface normals from each candidate oriented rectangle region in the image [s:026][s:033].
+2. A small deep network with two sigmoidal hidden layers ($K_1$ and $K_2$ units) and a logistic classifier scores each candidate rectangle, providing a fast first-pass ranking that prunes unlikely grasps [s:039][s:009].
+3. The top-ranked rectangles from the first stage are fed into a larger deep network with more hidden units and features, which re-ranks the candidates to produce a single best grasp [s:009][s:031].
+4. During training, sparse auto-encoder pre-training initializes the hidden-layer weights $W^{[1]}$ and $W^{[2]}$ by reconstructing inputs layer-by-layer, with a sparsity penalty $g(h)$ weighted by $\lambda$ and a regularization function $f(W)$ weighted by $\beta$ [s:041].
+5. In the supervised phase, classifier weights $W^{[3]}$ are learned and hidden-layer weights are fine-tuned by maximizing log-likelihood with regularization penalties [s:042].
+6. The multimodal group regularization penalty on first-layer weights encourages each feature to specialize on a subset of modalities (e.g., color-only or depth-only), improving feature quality without constraining network architecture [s:008][s:028].
+7. To execute the detected grasp, the system finds the minimum-depth point in the central third of the rectangle, computes the averaged surface normal for the approach vector, and shifts 10 cm back to compute a pre-grasp position [s:034].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-The core scoring function is a deep network with two hidden layers and a logistic output. For a candidate rectangle with features `x`, the probability of being a valid grasp is `P(ŷ=1|x; Θ) = σ(W[3] · σ(W[2] · σ(W[1] · x)))` [s:039]. Let us verify the sigmoid composition on a tiny example with fixed weights. `[d:toy_check]`
+Consider the sigmoid activation function used in each hidden unit of the deep network, defined as $\sigma(a) = 1/(1 + \exp(-a))$ [s:039]. We verify a key algebraic identity: for any input $a$, the sigmoid satisfies $\sigma(-a) = 1 - \sigma(a)$, which means the activation is symmetric about the point $(0, 0.5)$. This identity underpins the logistic classifier's probability interpretation at the top layer [s:039]. We also verify that composing two sigmoid layers with fixed weights produces a valid intermediate representation, confirming the forward-pass formula $h^{[1]} = \sigma(W^{[1]} x)$, $h^{[2]} = \sigma(W^{[2]} h^{[1]})$ [s:039].
 
 ```python
 # [d:toy_check]
@@ -230,31 +231,21 @@ import numpy as np
 def sigmoid(a):
     return 1.0 / (1.0 + np.exp(-a))
 
-# Tiny 2-layer network: input dim=3, hidden1=2, hidden2=2, output=1
-W1 = np.array([[0.5, -0.3, 0.2],
-               [0.1,  0.4, -0.6]])   # shape (2, 3)
-W2 = np.array([[0.7, -0.2],
-               [-0.4, 0.6]])          # shape (2, 2)
-W3 = np.array([[0.5, -0.3]])          # shape (1, 2)
+# Identity: sigmoid(-a) == 1 - sigmoid(a)
+a = np.array([-3.0, -1.0, 0.0, 1.0, 3.0])
+assert np.allclose(sigmoid(-a), 1.0 - sigmoid(a)), "sigmoid symmetry failed"
 
-x = np.array([1.0, 0.5, -0.5])        # toy input features
-
-h1 = sigmoid(W1 @ x)                   # first hidden layer
-h2 = sigmoid(W2 @ h1)                  # second hidden layer
-logit = W3 @ h2                        # classifier logit, shape (1,)
-prob = sigmoid(logit[0])               # scalar P(graspable)
-
-# Verify sigmoid identity: sigmoid(a) + sigmoid(-a) == 1
-a = float(logit[0])
-assert abs(sigmoid(a) + sigmoid(-a) - 1.0) < 1e-12, "sigmoid identity failed"
-
-# Verify forward pass is deterministic and in [0,1]
-assert 0.0 < prob < 1.0, "probability out of range"
-print(f"P(graspable) = {prob:.6f}")
+# Forward pass through two hidden layers with fixed small weights
+x = np.array([0.5, -0.2])
+W1 = np.array([[0.3, -0.1], [0.2, 0.4]])   # 2x2: maps 2D input to 2 hidden units
+W2 = np.array([[0.5, 0.1], [-0.3, 0.6]])   # 2x2: maps 2 hidden units to 2 hidden units
+h1 = sigmoid(W1 @ x)
+h2 = sigmoid(W2 @ h1)
+assert h1.shape == (2,) and h2.shape == (2,), "shape mismatch"
+assert np.all((h1 > 0) & (h1 < 1)), "h1 not in (0,1)"
+assert np.all((h2 > 0) & (h2 < 1)), "h2 not in (0,1)"
 ```
-
-The assertion checks the fundamental sigmoid identity `σ(a) + σ(−a) = 1`, which underpins every layer's activation in the network [s:039]. `[d:toy_check]`
 
 ## 6. Verification & Where It Breaks
 
-The method was validated on a challenging RGB-D robotic grasping dataset, showing improved recognition and detection performance over prior state-of-the-art for rectangle-based grasp detection [s:010]. Real-robot experiments on Baxter and PR2 achieved 84% and 89% success rates respectively on a highly varied set of objects [s:011]. The two-stage cascade matched single-stage accuracy while significantly reducing computational time [s:010]. However, the approach is limited to rectangle-based grasp representations, which may not capture complex multi-finger or non-parallel-jaw grasps [s:033]. The system assumes a single RGB-D view, so occluded or heavily cluttered scenes where the object is not fully visible could degrade detection [s:016]. The multimodal group regularization, while effective for RGB-D, has not been validated on fundamentally dissimilar modality pairs (e.g., text + image) where separate low-level features may be more appropriate [s:027].
+The system was validated on a challenging RGBD robotic grasping dataset, where it improved both recognition and detection performance for rectangle-based grasp data compared to prior state-of-the-art methods [s:010][s:011]. The two-stage cascaded approach not only matched the performance of a single-stage system but improved results while significantly reducing computational time needed for detection [s:010]. Real-world execution on two different robotic platforms—Baxter and PR2—achieved success rates of 84% and 89%, respectively, on a highly varied set of objects [s:011]. The approach breaks down when the object is not visible in the RGB-D view or when the scene is so cluttered that the rectangle representation cannot capture the gripper-object geometry [s:016][s:004]. The rectangle-based grasp representation assumes planar, top-down grasping and may not generalize to grasps requiring force closure or non-planar contact configurations [s:014][s:015]. Physics-based approaches that require full 3D models could potentially be combined with this method in a multi-pass system for more complex scenarios [s:015].
