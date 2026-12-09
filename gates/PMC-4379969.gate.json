@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4379969",
+  "md_path": "streams/chemistry/solved/2015-a-case-study-of-the-mechanism-of-alcohol-mediated-morita-baylis-hill-pmc-4379969.md",
+  "md_sha256": "b098ebd7c1a4bcfaf13688fdce24ab3207d9152190430eaebb7f16bd8ebcda63",
+  "source_sha256": "a06f3234209a9e9690cf7b944cd148dc92a4fdb7eeebdc2ab02024a4d42c3172",
+  "canonical_title": "A Case Study of the Mechanism of Alcohol-Mediated Morita Baylis\u2013Hillman Reactions. The Importance of Experimental Observations",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:10:03.560860+00:00"
+}
