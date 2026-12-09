@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract exact mathematical problem, why prior proof methods hit a wall, the key proof/construction trick, a tiny numeric/toy walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:20 UTC] `ARXIV-2103.01497` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 01:23 UTC] `ARXIV-2104.04850` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
 - [2026-12-09 01:25 UTC] `ARXIV-2107.01311` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:30 UTC] `ARXIV-1907.05603` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
@@ -27,3 +26,4 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 - [2026-12-09 01:42 UTC] `ARXIV-2503.13323` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-09 01:45 UTC] `ARXIV-2303.09521` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 01:53 UTC] `ARXIV-2409.02159` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_lifting)
+- [2026-12-09 01:56 UTC] `PMC-3881361` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
