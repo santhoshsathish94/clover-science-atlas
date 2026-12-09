@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1502.06922",
+  "md_path": "streams/ai-solved-science/solved/2016-deep-sentence-embedding-using-long-short-term-memory-networks-analys-arxiv-1502.06922.md",
+  "md_sha256": "4325e83ba3ce44b71dd8ee1b66de8b20fe83e81099a44f6e835d75d8bfbaf76d",
+  "source_sha256": "ec14fce0d8dae722193408c3785253c3e716e04791c7844ca3973b12bccc1f9b",
+  "canonical_title": "Deep Sentence Embedding Using Long Short-Term Memory Networks: Analysis and Application to Information Retrieval",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:10:41.651596+00:00"
+}
