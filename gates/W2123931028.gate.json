@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2123931028",
+  "md_path": "streams/economics/solved/2014-a-macroeconomic-model-with-a-financial-sector-w2123931028.md",
+  "md_sha256": "7bd033dbed04b8814ca51a6dc182a64c42ba7dcf99c6a2cebfbc37edaa011f97",
+  "source_sha256": "36ed0079aae8699e15535a9befb20cbc0aea84fb88bebc626729f432748f3c17",
+  "canonical_title": "A Macroeconomic Model with a Financial Sector",
+  "canonical_year": 2014,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:39:27.172219+00:00"
+}
