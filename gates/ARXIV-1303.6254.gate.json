@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1303.6254",
+  "md_path": "streams/physics/solved/2013-total-top-quark-pair-production-cross-section-at-hadron-colliders-th-arxiv-1303.6254.md",
+  "md_sha256": "68204496b45f483a8f4bd992ac3817adb28c60ad950ca0d32015d67198a00f48",
+  "source_sha256": "e41b3a78e746d342887d01eaa2e05c77e47a51d6dc87f47cad6319e53f581a92",
+  "canonical_title": "Total Top-Quark Pair-Production Cross Section at Hadron Colliders Through O (\u03b1 S 4)",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:04:38.145251+00:00"
+}
