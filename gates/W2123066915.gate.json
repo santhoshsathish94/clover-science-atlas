@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2123066915",
+  "md_path": "streams/ai-solved-science/solved/2009-adaptive-particle-swarm-optimization-w2123066915.md",
+  "md_sha256": "5895bd92e6962c7b33eef2dfd6444ab431a554fe50211d8c937086947c1dc69f",
+  "source_sha256": "5945acbf0ac6b7ae4210ccb2668a0ea80c7e51be8018e7375c01adca9143ff0a",
+  "canonical_title": "Adaptive Particle Swarm Optimization",
+  "canonical_year": 2009,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:13:10.561383+00:00"
+}
