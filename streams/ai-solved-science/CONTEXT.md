@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:52 UTC] `ARXIV-1606.03490` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a critical survey and position piece that taxonomizes the diverse and often discordant motivations for model interpretability a
 - [2026-12-09 01:52 UTC] `ARXIV-1503.04069` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale empirical comparison of eight existing LSTM variants against the vanilla LSTM across three benchmark tasks, using
 - [2026-12-09 01:52 UTC] `W1662133657` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("This paper surveys the use of VSMs for semantic processing of text" [s:001]; "our goal in writing this pa
 - [2026-12-09 01:54 UTC] `ARXIV-2109.01134` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:04 UTC] `PMC-4890616` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:04 UTC] `PMC-11403354` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:04 UTC] `ARXIV-1211.0053` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "tutorial overview" (s:002) that surveys existing methods for extending signal processing to graph domains. It out
+- [2026-12-09 02:09 UTC] `PMC-6941312` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
