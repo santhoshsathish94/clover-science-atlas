@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4033041",
+  "md_path": "streams/earth-climate/solved/2014-deciphering-microbial-interactions-and-detecting-keystone-species-wi-pmc-4033041.md",
+  "md_sha256": "9c7514241a3ab256621a3315dc004fd63c8e1787049ef194049f5292699fb60a",
+  "source_sha256": "4305c126943003fbf2a3bfca1f65c1d154300d49a340a70e0e9f4bc5e04e9ad2",
+  "canonical_title": "Deciphering microbial interactions and detecting keystone species with co-occurrence networks",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:03:33.551889+00:00"
+}
