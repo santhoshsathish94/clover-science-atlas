@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6452667",
+  "md_path": "streams/earth-climate/solved/2019-singlet-oxygen-mediated-iron-based-fenton-like-catalysis-under-nanoc-pmc-6452667.md",
+  "md_sha256": "8b5cd32b6268e27c5ce6b67a30453f19ec8b5b6934b9f1576273b7e5308e4a21",
+  "source_sha256": "c99a0e0f43eb77735473ebe89443aa95680c681c1432012ed38b698ff4121f88",
+  "canonical_title": "Singlet oxygen mediated iron-based Fenton-like catalysis under nanoconfinement",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:05:20.855886+00:00"
+}
