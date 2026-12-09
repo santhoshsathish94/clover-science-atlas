@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3466397",
+  "md_path": "streams/computer-science/solved/2012-3d-slicer-as-an-image-computing-platform-for-the-quantitative-imagin-pmc-3466397.md",
+  "md_sha256": "586ea79400eb609a83dbf7f618ac6ad7b86a914a6790ce76cfe5ec2e5c85edbb",
+  "source_sha256": "c39fa1773b4315fbf689c1ba39290493cce9a7d1d56ea5a3c681b265511a1246",
+  "canonical_title": "3D Slicer as an image computing platform for the Quantitative Imaging Network",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:46:00.951149+00:00"
+}
