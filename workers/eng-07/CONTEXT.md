@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:17 UTC] `W2906683991` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "holistic assessment" (s:002) of existing decarbonisation options for international shipping — evaluating fuels (L
 - [2026-12-09 03:17 UTC] `W3120122943` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly labelled a "REVIEW ARTICLE" (s:001) that synthesises existing evidence linking climate variability modes (ENSO, IOD,
 - [2026-12-09 03:17 UTC] `PMC-5451287` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:18 UTC] `W2807145521` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a historical and conceptual review of the term "sustainable development," tracing its evolution from 18th-century economic thou
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 03:30 UTC] `PMC-2199288` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports population-level urinary concentration measurements of BPA and tOP from NHANES 2003–2004, presenting demographic prevalenc
 - [2026-12-09 03:31 UTC] `PMC-10866695` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a synthesis/review that "synthesize[s] evidence from paleorecords, observational data and modelling studies" (s:004)
 - [2026-12-09 03:32 UTC] `PMC-7142681` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is an observational/ecological study correlating meteorological variables (temperature, DTR, humidity) with daily SARS-CoV-2 deat
+- [2026-12-09 03:32 UTC] `W2063623478` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
