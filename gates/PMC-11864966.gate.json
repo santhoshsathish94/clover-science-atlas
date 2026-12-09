@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-11864966",
   "md_path": "streams/physics/solved/2024-quantum-error-correction-below-the-surface-code-threshold-pmc-11864966.md",
-  "md_sha256": "275b3c682f9b6fa0648cfbfc236da389d833551a6df605acd70d1c6692eb2ce8",
+  "md_sha256": "5432d2855b7ecc85a1a54e23b895a8a4c7291496dc13c10b005a8eb310922fdf",
   "source_sha256": "fcb959aa3237197c7790221e0793f35d5c658bb8c33346ba488be04d907feeb4",
   "canonical_title": "Quantum error correction below the surface code threshold",
   "canonical_year": 2024,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:15:47.841238+00:00"
+  "verified_at": "2026-12-09T02:25:29.493898+00:00"
 }
