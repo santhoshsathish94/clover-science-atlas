@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5993800",
+  "md_path": "streams/materials/solved/2018-engineering-triangular-carbon-quantum-dots-with-unprecedented-narrow-pmc-5993800.md",
+  "md_sha256": "97738e2a70953c1f8f9cb0a5189e7da6050ddf7563930dcbc4bffb0650998af8",
+  "source_sha256": "b2881ec8068463a6fc0a1e435566a2699cdcf8d0dcde0fb304ef71af924cecc1",
+  "canonical_title": "Engineering triangular carbon quantum dots with unprecedented narrow bandwidth emission for multicolored LEDs",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:20:09.437040+00:00"
+}
