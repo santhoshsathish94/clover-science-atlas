@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:38 UTC] `ARXIV-1204.4046` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:39 UTC] `PMC-3163565` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
 - [2026-12-08 22:48 UTC] `PMC-3571712` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 57, in <module>\nAssertionError: Expected (\'ATG\', \'CCA\', \'TTT\', \'GAA\'), got (\'ATG\', \'CCA\', \'GGG\')'] — av
 - [2026-12-08 22:51 UTC] `ARXIV-1004.5048` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:36 UTC] `W2168909179` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:39 UTC] `PMC-7931819` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:40 UTC] `ARXIV-1111.2998` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
+- [2026-12-09 01:41 UTC] `PMC-5554542` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a retrospective historical account of NIH Image and ImageJ over 25 years. Spans s:001–s:008 describe origins, motivations, and
