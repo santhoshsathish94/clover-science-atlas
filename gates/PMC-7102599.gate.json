@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7102599",
+  "md_path": "streams/medicine/solved/2020-structure-function-and-antigenicity-of-the-sars-cov-2-spike-glycopro-pmc-7102599.md",
+  "md_sha256": "ae94a12231f03bf196107f91b16afafa8e1215d5b3bfe2f0aadccdac8a2c23cf",
+  "source_sha256": "1476475ffaa113fa365b56f580731c75ce2a8dbb4b8f8e5080e6ee00686898ef",
+  "canonical_title": "Structure, Function, and Antigenicity of the SARS-CoV-2 Spike Glycoprotein",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:08:14.248079+00:00"
+}
