@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2609.37056",
+  "md_path": "streams/computer-science/solved/2026-evolving-towards-better-codes-llm-guided-search-for-high-distance-bi-arxiv-2609.37056.md",
+  "md_sha256": "fb4d8428ca8b52784732faff4b4e2ded37d99d05b5f929281f2898bb58d1c19a",
+  "source_sha256": "b153f8de17ee9db8a346ccbf95637222aca128b08ce2ce38653161dc7ff58ce6",
+  "canonical_title": "Evolving Towards Better Codes: LLM-Guided Search for High-Distance Binary Linear Codes",
+  "canonical_year": 2026,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:53:31.102390+00:00"
+}
