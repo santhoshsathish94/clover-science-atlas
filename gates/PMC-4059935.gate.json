@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4059935",
+  "md_path": "streams/engineering/solved/2014-printing-three-dimensional-tissue-analogues-with-decellularized-extr-pmc-4059935.md",
+  "md_sha256": "2967612ff0a9eb0a6ed4939a7c389d032187d9f4d5caee7153d48f4a9b7fbf2c",
+  "source_sha256": "19083867a9cfaa9619844d2a66fbcfdb15b3cd1150ab1b08b9a6d858d48a1942",
+  "canonical_title": "Printing three-dimensional tissue analogues with decellularized extracellular matrix bioink",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:45:54.138279+00:00"
+}
