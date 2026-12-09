@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4506234",
+  "md_path": "streams/medicine/solved/2015-structural-and-functional-features-of-central-nervous-system-lymphat-pmc-4506234.md",
+  "md_sha256": "86ceab004e28b9b5448f65dfeb21f9d19bae2fce76894d8bc34aff6de77bf6d2",
+  "source_sha256": "150e3a8c1d4b1d900fe3072bebf5d3eec32fa857741fafb9c67059498fb5e377",
+  "canonical_title": "Structural and functional features of central nervous system lymphatic vessels",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:47:32.586694+00:00"
+}
