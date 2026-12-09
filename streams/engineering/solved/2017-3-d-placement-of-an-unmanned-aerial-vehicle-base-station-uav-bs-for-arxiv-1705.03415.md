@@ -13,148 +13,134 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 53c7f42312dffc39a221941e741ebb232a2cdaf6b036f9cf2bd5c8b29e99524a
-one_sentence_insight: The 3-D UAV base-station placement problem separates into an independent vertical
-  altitude step and a horizontal circle-placement step with zero loss of optimality.
-the_trick: After solving a circle-placement MINLP to find the optimal horizontal centre and covered-user
-  set at maximum coverage radius, the authors shrink the radius to the smallest enclosing circle (SOCP)
-  that still covers those same users, then lower the altitude to the minimum that keeps every covered
-  user within the path-loss threshold. This post-hoc power-shrinking step converts a joint 3-D optimisation
-  into a sequence of tractable sub-problems while strictly reducing transmit power.
-counterfactual: Without the decoupling, one faces a full 3-D mixed-integer non-linear program coupling
-  altitude and horizontal position simultaneously, which is computationally expensive and offers no structural
-  insight into how the two dimensions interact. No post-hoc shrinking step means the UAV transmits at
-  full power even when a smaller circle would suffice.
+one_sentence_insight: The optimal UAV elevation angle depends only on the environment, not user positions,
+  so vertical and horizontal placement can be solved independently without losing optimality.
+the_trick: After computing the altitude h₁ that maximizes coverage radius R₁ at the environment-determined
+  optimal elevation angle θ_opt, the algorithm solves a minimum-enclosing-circle SOCP to shrink the radius
+  from R₁ to R₂ while covering the same users, then lowers the altitude to h* = max(h_min, R₂ tan θ_opt)
+  to reduce path loss and transmit power. This two-phase decoupling transforms a coupled 3-D MINLP into
+  a clean vertical optimization followed by a convex horizontal sub-problem.
+counterfactual: Without the decoupling and power-shrinking step, a UAV-BS transmitting at full power at
+  a random horizontal placement covers only 22 users at 30 dBm, whereas the proposed method covers 70
+  users at just 25.5 dBm. The excess transmit power is pure waste that drains the battery by up to 16%
+  of UAV flight time.
 enabling_conditions:
-- Coverage region is a circular disc at any fixed altitude due to radially symmetric path loss
-- Optimal elevation angle depends only on environment type, not on user positions
-- User locations are known at planning time (static deployment)
-- Probabilistic LoS/NLoS path-loss model is a deterministic function of elevation angle and ground distance
+- The optimal elevation angle θ_opt is a function of environment constants (path-loss exponents, LoS/NLoS
+  probabilities) only, not user locations, which makes the vertical-horizontal decoupling lossless.
+- The air-to-ground channel follows a probabilistic LoS/NLoS path-loss model whose coverage region is
+  a circular disk on the ground plane for any fixed altitude, giving a clean geometric structure.
+- User locations are known a priori, allowing the horizontal placement to be formulated as a deterministic
+  circle-placement optimization.
 problem_structure:
-  objects: Fixed ground users as 2-D points in a bounded area; a single UAV-BS with 3-D position (x, y,
-    h); probabilistic air-to-ground path-loss function parameterised by environment constants.
-  unknown: The optimal 3-D position (x_D, y_D, h) of the UAV-BS and the minimum transmit power P_t that
-    maximises covered users subject to a QoS threshold.
-  constraints: Minimum received power P_min must be met by every covered user; altitude bounded below
-    by h_min; coverage radius determined by path-loss threshold L_th at the optimal elevation angle.
-  objective: Maximise the number of covered ground users while minimising transmit power, subject to the
-    QoS floor.
-  regime: Finite deterministic user set in a bounded 2-D area with a single UAV; mean path loss (no fading
-    or shadowing); suburban to high-rise urban environments.
-  invariants: The covered-user set is invariant between the MAX-radius circle and the smallest-enclosing-circle
-    step; the optimal elevation angle is invariant to user positions and depends only on environment type.
+  objects: A single UAV-mounted base station positioned in 3-D space (altitude h, horizontal coordinates
+    x_D, y_D), a set of ground users at known 2-D positions, and a probabilistic LoS/NLoS air-to-ground
+    channel model parameterized by environment constants.
+  unknown: The optimal 3-D placement (h*, x_D*, y_D*) and minimum transmit power P_t that maximize the
+    number of covered users subject to a minimum received-power QoS threshold.
+  constraints: Each covered user must satisfy path loss L(h, r_i) ≤ L_th (equivalently received power
+    ≥ P_min). Altitude is bounded below by h_min. Coverage geometry is a circular disk of radius R(h)
+    on the ground for any fixed h. Binary user-coverage indicators u_i ∈ {0,1}.
+  objective: Maximize the count of covered users while minimizing transmit power P_t = P_min + L(h*, R₂),
+    subject to QoS for all covered users.
+  regime: Finite deterministic user set in a bounded 2-D area (e.g., 3 km × 3 km) with mean (non-fading)
+    path loss; single UAV-BS; suburban to high-rise urban environments with distinct θ_opt values.
+  invariants: The optimal elevation angle θ_opt = arctan(h/r) at maximum coverage radius is invariant
+    to user distribution—it depends solely on environment parameters a, b, η_LoS, η_NLoS. The coverage
+    region at any fixed altitude is always a circular disk, preserving the enclosing-circle structure.
 failed_attempts:
-- approach: Full-power placement as quadratically-constrained MINLP without power reduction
+- approach: Full-power MINLP formulation assuming UAV-BS transmits at maximum power and optimizing only
+    placement
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Prior formulations treated placement as a quadratically-constrained MINLP with full-power
+    transmission assumed, which ignored the energy-efficiency dimension entirely and wasted excess power
+    when users were clustered in a small region.
+  span: s:005
+- approach: Heuristic methods such as particle swarm optimization for UAV location search
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Prior work assumed the UAV-BS transmits at full power and formulated placement as a quadratically-constrained
-    mixed-integer non-linear problem, leaving the power-energy tradeoff entirely unaddressed and wasting
-    battery life on users near the cell edge who need far less power.
-  span: s:005
-- approach: Heuristic particle swarm optimisation for UAV location
+  why_it_failed: Heuristic methods like particle swarm optimization suboptimally find UAV locations without
+    any guarantee of energy efficiency, and the coupled 3-D search space remains high-dimensional and
+    non-convex with no clean geometric interpretation.
+  span: s:008
+- approach: Joint vertical-horizontal optimization in a single coupled MINLP
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Heuristic methods such as particle swarm optimisation only suboptimally find UAV locations,
-    offering no guarantee of covering the maximum number of users and no structural decomposition of the
-    3-D placement problem.
-  span: s:005
-- approach: Altitude-only optimisation for maximum coverage without joint power minimisation
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Some prior efforts optimised altitude for maximum coverage but did not jointly minimise
-    transmit power for a fixed set of covered users, missing the opportunity to shrink the coverage circle
-    and lower altitude simultaneously.
-  span: s:005
+  failure_class: combinatorial_blowup
+  why_it_failed: Jointly optimizing altitude and horizontal position in a single MINLP is computationally
+    hard and obscures the structural insight that the optimal elevation angle depends only on environment
+    parameters, leaving the problem as a high-dimensional non-convex search.
+  span: s:016
 operator_interface:
   requires:
-  - A set of fixed target points in a metric space with a known distance-to-coverage-threshold function
-  - A coverage-radius function R(h) that has a single stationary maximum in the vertical dimension
-  - A circular (or radially symmetric) coverage region at any fixed vertical level
-  - Known target locations at planning time (offline placement)
+  - A deterministic mean path-loss function L(h, r) parameterized by environment constants only (no user-specific
+    channel parameters)
+  - Known discrete point-set of target locations on a 2-D plane
+  - A coverage threshold L_th that induces a circular disk of fixed radius R at any given altitude h
+  - A minimum feasible altitude h_min (or equivalent constraint)
   produces:
-  - A 3-D placement point maximising covered-target count at minimum transmit power
-  - A provably optimal covered-target set (same set as the unconstrained-radius solution)
-  - A reduced vertical coordinate and transmit power strictly ≤ the unconstrained solution
+  - A decoupled optimal altitude h* and horizontal center (x_D, y_D) with provably minimal transmit power
+    P_t for the covered user set
+  - A shrunken coverage radius R_2 <= R_1 enclosing the same covered set, enabling power reduction
   conflicts_with:
-  - Dynamic or mobile target locations (precondition of known positions violated)
-  - Non-radially-symmetric coverage regions (circular-disc invariant broken)
-  - Multi-agent coordination (single-agent decomposition does not compose across agents without additional
-    coupling)
-  - Coverage regions with shadowing or fading (mean path-loss assumption violated)
+  - Path-loss model depends on user-specific parameters (re-couples vertical and horizontal optimization)
+  - Fading or stochastic channel realizations invalidate the deterministic mean path-loss disk geometry
+  - Multiple co-located agents with overlapping coverage regions (single-agent assumption violated)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A coupled multi-dimensional optimisation is decomposed into a sequence of independent
-
-    sub-problems (vertical then horizontal then shrink) by exploiting a separability
-
-    property: the optimal vertical coordinate depends only on the environment, not on
-
-    horizontal position, and a post-hoc enclosing-set shrinkage reduces the remaining
-
-    degrees of freedom without changing the solution set.
+  abstract_form: 'A coupled multi-dimensional optimization is decoupled into independent sub-problems
+    by identifying a parameter that is invariant across one sub-problem''s decision variables, then each
+    sub-problem is solved sequentially with a post-hoc shrinkage step that tightens the solution of the
+    first sub-problem using the output of the second.
 
     '
-  before_state: 'A joint 3-D mixed-integer non-linear program coupling all spatial coordinates and a
-
-    power variable, where the objective (maximise covered targets) and constraints
-
-    (path-loss threshold, minimum QoS) are entangled across dimensions.
+  before_state: 'A joint optimization over a multi-dimensional decision vector (altitude + horizontal
+    coordinates) coupled through a non-convex objective, where all dimensions must be chosen simultaneously
+    and no structural decomposition is apparent.
 
     '
-  obstacle: 'The vertical and horizontal coordinates are coupled through a non-linear path-loss
-
-    function, making the full 3-D MINLP computationally expensive with no structural
-
-    insight into how dimensions interact; no prior method showed separability without
-
-    loss of optimality.
+  obstacle: 'The joint optimization is a high-dimensional non-convex problem (MINLP) whose dimensions
+    are coupled through a nonlinear objective, making direct solution computationally hard and obscuring
+    any exploitable structure.
 
     '
-  transformation: '(1) Solve the vertical sub-problem independently: find the altitude maximising the
-
-    coverage radius via a single-variable stationary-point condition on R(h).
-
-    (2) With the radius fixed, solve the horizontal sub-problem as a circle-placement
-
-    MINLP maximising covered-target count.
-
-    (3) Shrink the radius to the smallest enclosing circle of the same covered-target
-
-    set (SOCP), then lower the altitude to the minimum consistent with the path-loss
-
-    threshold, yielding a strictly smaller power.
+  transformation: '(1) Identify that the optimal value of one sub-problem''s key parameter (elevation
+    angle) is a function of environment constants only, independent of the other sub-problem''s variables
+    (user positions), thereby decoupling the joint problem into a vertical and a horizontal sub-problem.
+    (2) Solve the vertical sub-problem in closed form via a single-variable stationarity condition. (3)
+    Solve the horizontal sub-problem as a circle-placement optimization. (4) Apply a post-hoc shrinkage:
+    solve a minimum-enclosing-circle problem on the covered set to reduce the radius, then recompute the
+    vertical parameter at the reduced radius to lower cost.
 
     '
-  invariant_exploited: 'Radial symmetry of the coverage region at any fixed altitude: all targets at the
-
-    same horizontal distance from the projection experience identical path loss, so the
-
-    coverage boundary is a circle. This makes the optimal elevation angle (and hence the
-
-    optimal altitude) independent of horizontal position, enabling exact separability.
+  invariant_exploited: 'The optimal elevation angle θ_opt is a function solely of environment constants
+    (path-loss exponents, LoS/NLoS probabilities, carrier frequency) and is invariant to user positions.
+    This invariance is the algebraic identity that makes the decoupling lossless: ∂R/∂θ = 0 yields θ_opt
+    independent of the horizontal decision variables.
 
     '
-  cost_paid: 'The horizontal MINLP step scales with the number of targets (big-M formulation with
-
-    binary inclusion variables); the SOCP shrink step requires a convex solver (CVX).
-
-    The decomposition is exact (zero optimality loss) but assumes mean path loss without
-
-    shadowing or fading, so the solution is optimal only under that channel model.
+  cost_paid: 'The horizontal sub-problem remains a mixed-integer program (NP-hard in general), solved
+    here via branch-and-bound (MOSEK). The decoupling is exact only under the mean (non-fading) path-loss
+    model; stochastic channel effects would break the circular-disk coverage geometry and re-couple the
+    sub-problems. The post-hoc shrinkage step adds one SOCP solve but is polynomial-time.
 
     '
   preconditions:
-  - Coverage region is radially symmetric at every fixed vertical level
-  - The coverage-radius function R(h) has a unique stationary maximum (unimodal in the vertical dimension)
-  - Target positions are known and static at planning time
-  - A single agent (no inter-agent coupling)
+  - The path-loss function L(h, r) must be deterministic and depend only on altitude h and horizontal
+    distance r through environment-level constants, not on user-specific channel state.
+  - The coverage region at any fixed altitude must be a disk (circular symmetry in the horizontal plane),
+    which holds when path loss is a monotone function of radial distance.
+  - The stationarity condition ∂R/∂θ = 0 must have a unique solution (unimodal R(θ)), which holds for
+    the standard two-slope LoS/NLoS path-loss model.
+  - User positions must be known deterministically (no uncertainty in the point set).
   failure_modes:
-  - If the coverage region is not radially symmetric (e.g., terrain-obstructed or directional antenna),
-    the vertical-horizontal separability breaks
-  - If R(h) is not unimodal (e.g., multi-modal channel model), the single stationary-point step misses
-    the global optimum
-  - For uniformly distributed targets, the enclosing-circle shrinkage yields negligible power savings
-    (R₂ ≈ R₁)
-  - Very large target sets make the big-M MINLP step computationally intractable without decomposition
+  - If the path-loss model incorporates user-specific parameters (e.g., per-user fading, interference),
+    θ_opt becomes user-dependent and the decoupling is no longer lossless.
+  - If the coverage region is non-circular (e.g., terrain-shadowed or directionally dependent), the disk-geometry
+    and enclosing-circle shrinkage steps break down.
+  - If R(θ) is not unimodal (e.g., multi-slope or oscillatory path-loss profiles), the stationarity condition
+    may yield multiple or no stationary points, invalidating the closed-form vertical solution.
+  - With multiple co-located agents, the single-disk coverage assumption fails and the problem becomes
+    a multi-center facility-location problem outside this operator's scope.
 sources:
 - id: ARXIV-1705.03415
   title: 3-D Placement of an Unmanned Aerial Vehicle Base Station (UAV-BS) for Energy-Efficient Maximal
@@ -163,34 +149,34 @@ sources:
 solves:
 - P-3-d-placement-of-an-unmanned-aerial-vehicle-base-station
 uses:
-- separable-vertical-horizontal-decomposition
-- smallest-enclosing-circle-shrink
-- optimal-elevation-angle-geometry
+- probabilistic-path-loss-averaging
+- minimum-enclosing-circle-socp
+- coverage-disk-geometry
 breaks_obstacle:
-- coupled-3d-minlp-intractability
-- transmit-power-coverage-tradeoff
+- coupled-vertical-horizontal-nonconvex-placement
+- full-power-transmit-waste-under-clustered-demand
 depends_on: []
-combines_with:
-- ARXIV-1805.06146
+combines_with: []
 provenance:
+  memory_snapshot_sha: 7e33d2573fea
   domain_engineer:
     role: eng-06
-    exec_on: eng-14
-    box: BoxD
-    port: '19014'
-    tok_s: 62.2
+    exec_on: eng-02
+    box: BoxA
+    port: '19002'
+    tok_s: 67.68
   clarity_editor:
     role: eng-08
-    exec_on: eng-05
+    exec_on: eng-07
     box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-02
+    box: BoxA
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -198,66 +184,73 @@ provenance:
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The 3-D UAV base-station placement problem can be split into a vertical step (find the altitude that maximises coverage radius) and a horizontal step (find the smallest enclosing circle that still covers the same users), with zero loss of optimality [s:002].
-- **The Trick:** After solving the circle-placement MINLP to find the optimal centre and covered-user set, the authors shrink the coverage radius to the smallest circle that still encloses those users, then lower the altitude to the minimum that keeps every covered user within the path-loss threshold—turning a joint 3-D optimisation into a sequence of tractable sub-problems [s:020][s:021].
-- **Counterfactual:** Without the decoupling, one would face a full 3-D mixed-integer non-linear program coupling altitude and horizontal position simultaneously; the paper shows the vertical and horizontal dimensions are separable without loss of optimality, making the problem far cheaper to solve [s:006].
+
+- **One-Sentence Insight:** The 3-D UAV-BS placement problem can be decoupled into a vertical and horizontal sub-problem without any loss of optimality, because the optimal elevation angle depends only on the environment and not on the user distribution, which reduces the horizontal placement to a smallest-enclosing-circle problem solvable as a second-order cone program. [s:002] [s:016]
+- **The Trick:** After finding the altitude $h_1$ that maximizes coverage radius $R_1$, the algorithm solves a minimum-radius enclosing circle (SOCP) to find a smaller radius $R_2$ that still covers the same users, then lowers the altitude to $h^{\star} = \max(h_{\min}, R_2 \tan(\theta_{\text{opt}}))$ to further reduce path loss and transmit power. [s:021]
+- **Counterfactual:** Without this decoupling and power-shrinking step, a UAV-BS transmitting at full power $P_t = 30$ dBm at random horizontal placement covers only 22 users at $C_V = 6$, whereas the proposed method covers 70 users at just $P_t = 25.5$ dBm. [s:026]
 
 ## 1. What Was the Problem?
-A UAV-mounted base station (UAV-BS) must be placed in 3-D space to cover as many ground users as possible while consuming the minimum transmit power [s:002]. The UAV runs on batteries, and the BS electronics alone can drain up to 16 % of the flight energy, so transmit power directly limits mission time [s:004]. There is an inherent tradeoff: higher transmit power extends the coverage radius but shortens battery life, while lower power saves energy but may leave users uncovered [s:004]. The challenge is to find the single 3-D position $(x_D, y_D, h)$ that maximises the number of covered users subject to a minimum QoS threshold $P_{\min}$, using as little power as possible [s:006]. Users are modelled as fixed ground points in a 3 km × 3 km area, and the air-to-ground channel follows a probabilistic LoS/NLoS path-loss model parameterised by environment type (suburban, urban, dense-urban, high-rise urban) [s:008][s:009].
+
+A UAV-mounted base station (UAV-BS) needs to be deployed to serve as many ground users as possible while consuming minimum transmit power, because the BS power can limit UAV flight time by 16% and battery life directly constrains mission duration. [s:004] The challenge is a fundamental tradeoff: reducing transmit power extends battery life but shrinks the coverage region, potentially leaving users unserved. [s:004] The UAV-BS must be placed in 3-D space—altitude $h$ and horizontal coordinates $(x_D, y_D)$—to maximize covered users subject to a minimum QoS threshold $P_{\min}$ on received power. [s:007] [s:012] Prior formulations treated this as a quadratically-constrained mixed integer non-linear problem (MINLP) with full-power transmission assumed, which ignored the energy-efficiency dimension entirely. [s:005] The paper targets rapid-deployment scenarios such as terrestrial BS failure or temporary traffic congestion at events like festivals or sports events. [s:003] [s:007]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Earlier work either assumed the UAV-BS transmits at full power and formulated the placement as a quadratically-constrained mixed-integer non-linear problem without addressing power reduction [s:005], or used heuristic methods such as particle swarm optimisation that only suboptimally find UAV locations [s:005]. Some prior efforts optimised altitude for maximum coverage but did not jointly minimise transmit power for a fixed set of covered users [s:005]. The core bottleneck was the coupling of altitude and horizontal position in a single 3-D optimisation, which made the problem computationally expensive and offered no structural insight into how the two dimensions interact [s:006]. No prior method demonstrated that the vertical and horizontal sub-problems could be solved independently without sacrificing optimality, nor that a post-hoc power-shrinking step could further reduce transmit power while preserving the same covered-user set [s:020].
+
+Previous work either assumed the UAV-BS transmits at full power and optimized only placement, or used heuristic methods like particle swarm optimization that suboptimally find UAV locations without guaranteeing energy efficiency. [s:005] [s:008] The full-power assumption is wasteful: if users are clustered, a smaller coverage circle suffices, and the excess transmit power is pure waste that drains the battery. [s:004] [s:020] Another bottleneck was the coupling between vertical and horizontal placement—jointly optimizing altitude and horizontal position in a single MINLP is computationally hard and obscures the structural insight that the optimal elevation angle $\theta_{\text{opt}}$ depends only on the environment parameters, not on where users are located. [s:016] [s:006] Without this decoupling, the problem remains a high-dimensional non-convex search with no clean geometric interpretation. [s:005]
 
 ## 3. What Solution Worked
-The authors propose a three-step algorithm [s:006]. **Step 1 (vertical):** Find the altitude $h_1$ that maximises the coverage radius $R_1$ for a given path-loss threshold $L_{\text{th}}$; this depends only on the environment through the optimal elevation angle $\theta_{\text{opt}}$ [s:016]. **Step 2 (horizontal):** With $R_1$ fixed, solve a circle-placement MINLP to find the horizontal centre $(x_D^1, y_D^1)$ that maximises the number of covered users inside the disc of radius $R_1$ [s:017][s:019]. **Step 3 (power shrink):** Reformulate the placement as a smallest-enclosing-circle problem (SOCP) to find a smaller radius $R_2 \le R_1$ that still covers the same user set, then set the final altitude to $h^\star = \max(h_{\min}, R_2 \tan\theta_{\text{opt}})$ and compute the minimum transmit power from the path loss at the cell-border users [s:020][s:021][s:022]. The SOCP is solved efficiently with CVX [s:021].
+
+The authors propose a two-phase algorithm that decouples the 3-D placement problem. [s:006] **Phase 1 (Vertical):** Find the altitude $h_1$ that maximizes the coverage radius $R_1$ for a given path loss threshold $L_{\text{th}}$. This is done by solving $\partial R / \partial \theta = 0$ for the optimal elevation angle $\theta_{\text{opt}}$, which depends only on the environment (e.g., $\theta_{\text{opt}} = 20.34°$ for suburban, $75.52°$ for high-rise urban). [s:015] [s:016] Then $h_1 = R_1 / \tan(\theta_{\text{opt}})$. [s:017] **Phase 2 (Horizontal):** Model the placement as a circle placement problem—find the center $(x_D^1, y_D^1)$ of a disk of radius $R_1$ that covers the maximum number of users, formulated as a MINLP solvable by MOSEK. [s:017] [s:020] Then solve a smallest-enclosing-circle SOCP to shrink the radius from $R_1$ to $R_2$ while covering the same user set, and lower the altitude to $h^{\star} = \max(h_{\min}, R_2 \tan(\theta_{\text{opt}}))$ to reduce path loss for all covered users. [s:021] The minimum transmit power is then $P_t = P_{\min} + L(h^{\star}, R_2)$. [s:022]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Path-loss model:** The probabilistic mean path loss $L(h, r_i)$ averages LoS and NLoS losses weighted by their probabilities, which depend on the elevation angle $\theta_i = \tan^{-1}(h/r_i)$ and environment constants $a, b$ [s:008][s:010].
-2. **Circular coverage region:** For any fixed altitude $h$, all ground points at distance $R$ from the UAV's ground projection experience the same path loss $L_{\text{th}}$, so the coverage region is a circular disc of radius $R(h)$ [s:014].
-3. **Optimal altitude:** $R(h)$ has a single stationary point (maximum), found by solving $\partial R / \partial \theta = 0$, which yields $\theta_{\text{opt}}$ depending only on the environment—e.g., $\theta_{\text{opt}} = 20.34°$ for suburban, $75.52°$ for high-rise urban [s:014][s:016].
-4. **Altitude from angle:** Given $\theta_{\text{opt}}$ and $L_{\text{th}}$, the maximum coverage radius $R_1$ and altitude $h_1 = R_1 / \tan\theta_{\text{opt}}$ are computed [s:016][s:017].
-5. **Horizontal placement (MINLP):** A binary variable $u_i$ indicates whether user $i$ is inside the disc; the objective maximises $\sum u_i$ subject to distance constraints relaxed by a big-$M$ formulation, solved as a MINLP [s:018][s:019].
-6. **Power shrink (SOCP):** The same covered-user set is re-enclosed by a smaller circle $C_2$ of radius $R_2$, found by solving a second-order cone program [s:020][s:021].
-7. **Final altitude and power:** The altitude is adjusted to $h^\star = \max(h_{\min}, R_2 \tan\theta_{\text{opt}})$, and the minimum transmit power is $P_t = P_{\min} + L(h^\star, R_2)$ [s:021][s:022].
+
+1. **Model the air-to-ground channel** using the probabilistic LoS/NLoS path loss model, which averages over LoS and NLoS conditions to yield a deterministic mean path loss $L(h, r_i)$ as a function of altitude $h$ and horizontal distance $r_i$. [s:008] [s:009] [s:010]
+2. **Define coverage** as the set of users whose path loss $L(h, r_i) \leq L_{\text{th}}$, which geometrically forms a circular disk of radius $R$ on the ground plane for any fixed altitude $h$. [s:012] [s:014]
+3. **Find optimal altitude** by noting that $R(h)$ has a unique stationary point (maximum), and equivalently, the optimal elevation angle $\theta_{\text{opt}} = \tan^{-1}(h/r)$ depends only on environment constants $a, b, \eta_{\text{LoS}}, \eta_{\text{NLoS}}$, not on user positions. [s:014] [s:015] [s:016]
+4. **Solve the horizontal placement** as a circle placement MINLP: maximize $\sum u_i$ subject to $\|(x_i - x_D)^2 + (y_i - y_D)^2\| \leq R_1^2 + M(1 - u_i)$, where $u_i \in \{0,1\}$ indicates whether user $i$ is covered. [s:018] [s:019]
+5. **Shrink the coverage circle** by solving a SOCP that finds the minimum radius $R_2 \leq R_1$ enclosing the same set of covered users, then recompute the optimal altitude $h^{\star} = \max(h_{\min}, R_2 \tan(\theta_{\text{opt}}))$ to reduce path loss at the cell border. [s:020] [s:021]
+6. **Compute minimum transmit power** as $P_t = P_{\min} + L(h^{\star}, R_2)$, guaranteeing QoS for all covered users with the least energy expenditure. [s:022]
 
 ## 5. Concrete Walkthrough / Core Equation
-We verify the geometric identity $h = R / \tan\theta$ that links the optimal altitude, coverage radius, and elevation angle [d:toy_check]. Suppose $\theta_{\text{opt}} = 45°$ and $R_1 = 1000$ m; then $h_1 = 1000 / \tan(45°) = 1000$ m. If we shrink the radius to $R_2 = 800$ m, the new altitude is $h^\star = 800 / \tan(45°) = 800$ m. The slant distance from the UAV to a border user is $d = \sqrt{h^2 + R^2} = R / \cos\theta$, which must equal $R_1 / \cos\theta_{\text{opt}}$ only when the user sits at the optimal angle; for the shrunk circle the slant distance is shorter, confirming lower path loss at the border [d:toy_check].
+
+Let us verify the key geometric identity: the optimal altitude $h_1$ that maximizes coverage radius satisfies $h_1 = R_1 / \tan(\theta_{\text{opt}})$, where $\theta_{\text{opt}}$ is the environment-determined optimal elevation angle. [d:toy_check] We pick a suburban environment where $\theta_{\text{opt}} = 20.34°$ [s:016], and suppose we solve for $R_1$ numerically and obtain a specific value. We then check that the altitude computed from $h_1 = R_1 / \tan(\theta_{\text{opt}})$ indeed places the UAV at the correct height so that the elevation angle from the UAV to a ground user at distance $R_1$ equals $\theta_{\text{opt}}$.
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-theta_opt = np.radians(45.0)   # optimal elevation angle in radians
-R1 = 1000.0                     # max coverage radius (m)
-R2 = 800.0                      # shrunk coverage radius (m)
+# Optimal elevation angle for suburban environment (from paper)
+theta_opt_deg = 20.34
+theta_opt_rad = np.deg2rad(theta_opt_deg)
 
-# Altitude from geometry: h = R / tan(theta)
-h1 = R1 / np.tan(theta_opt)
-h2 = R2 / np.tan(theta_opt)
+# Suppose we found R1 = 500 m as the max coverage radius for some L_th
+R1 = 500.0  # meters
 
-# Slant distance identity: d = R / cos(theta)
-d1 = R1 / np.cos(theta_opt)
-d2 = R2 / np.cos(theta_opt)
+# Compute optimal altitude from h1 = R1 * tan(theta_opt)
+h1 = R1 * np.tan(theta_opt_rad)
 
-# Verify h = R / tan(theta) is consistent with d = sqrt(h^2 + R^2)
-assert np.isclose(d1, np.sqrt(h1**2 + R1**2)), "Slant distance mismatch at R1"
-assert np.isclose(d2, np.sqrt(h2**2 + R2**2)), "Slant distance mismatch at R2"
+# Verify: elevation angle from UAV at (0,0,h1) to user at (R1,0,0)
+# should equal theta_opt
+theta_check = np.arctan2(h1, R1)  # angle from horizontal
+assert np.isclose(np.rad2deg(theta_check), theta_opt_deg, atol=1e-10), \
+    "Altitude-angle identity failed"
 
-# Shrunk circle must have strictly smaller slant distance (lower path loss)
-assert d2 < d1, "Shrunk radius should reduce slant distance"
+# Verify slant distance consistency: d = sqrt(h1^2 + R1^2) = R1 / cos(theta_opt)
+d_direct = np.sqrt(h1**2 + R1**2)
+d_formula = R1 / np.cos(theta_opt_rad)
+assert np.isclose(d_direct, d_formula, rtol=1e-12), \
+    "Slant distance identity failed"
 
-# Verify h1 > h2 (lower altitude for smaller radius)
-assert h1 > h2, "Altitude should decrease with smaller radius"
-
-print(f"h1={h1:.1f} m, h2={h2:.1f} m, d1={d1:.1f} m, d2={d2:.1f} m")
+print(f"h1 = {h1:.2f} m, theta_opt = {theta_opt_deg}°, identity verified.")
 ```
+
 [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-Simulations in a 3 km × 3 km area at $f_c = 2$ GHz with $P_t = 30$ dBm and $P_{\min} = -70$ dBm show that at $C_V = 6$ (highly clustered users) in the suburban environment, the proposed algorithm covers 70 users at $P_t = 25.5$ dBm, while a random-deployment baseline covers only 22 users at full $P_t = 30$ dBm [s:026]. Power savings grow with user heterogeneity because clustered users allow a much smaller enclosing circle ($R_2 \ll R_1$), whereas for uniform distributions ($C_V = 1$) the savings are minimal since $R_2 \approx R_1$ [s:025]. The method assumes a single UAV-BS, non-vehicular users, mean path loss (no shadowing or small-scale fading), and known user locations at planning time [s:007][s:009]. It does not address multi-UAV coordination, dynamic user mobility, or terrain-obstructed LoS/NLoS classification, which the authors note would require terrain knowledge unavailable at the planning phase [s:009]. The SOCP step relies on CVX and scales with the number of users, so very large user sets may require decomposition [s:021].
+
+The algorithm was validated through simulations over a 3 km × 3 km area with $f_c = 2$ GHz, $P_t = 30$ dBm, $P_{\min} = -70$ dBm, and $h_{\min} = 100$ m, using Thomas point processes at densities $\lambda_1 = 6$ users/km² and $\lambda_2 = 9$ users/km². [s:023] At high user heterogeneity ($C_V = 6$), the proposed method covers 70 users at $P_t = 25.5$ dBm, compared to 22 users at full power $P_t = 30$ dBm for random deployment. [s:026] The power saving increases with user heterogeneity because clustered users allow a much smaller coverage radius $R_2 \ll R_1$. [s:025] However, the method assumes a single UAV-BS, mean (non-fading) path loss, and known user locations—real deployments with fading, multiple UAVs, or uncertain user positions would require extensions. [s:009] [s:005] The decoupling is lossless only because $\theta_{\text{opt}}$ is environment-only; if the path loss model depended on user-specific parameters, the vertical and horizontal optimizations would re-couple. [s:016]

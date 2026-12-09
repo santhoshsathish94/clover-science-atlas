@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1705.03415",
   "md_path": "streams/engineering/solved/2017-3-d-placement-of-an-unmanned-aerial-vehicle-base-station-uav-bs-for-arxiv-1705.03415.md",
-  "md_sha256": "ecc46f1a10f6d52bafb1fbad1e1128bc2d871332c64d57bca36fb885564a3326",
+  "md_sha256": "162ecb4f689626aa75a245be91701896cbabfe01cd45fbf7824b65f819187c40",
   "source_sha256": "53c7f42312dffc39a221941e741ebb232a2cdaf6b036f9cf2bd5c8b29e99524a",
   "canonical_title": "3-D Placement of an Unmanned Aerial Vehicle Base Station (UAV-BS) for Energy-Efficient Maximal Coverage",
   "canonical_year": 2017,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:23:10.650869+00:00"
+  "verified_at": "2026-12-09T06:29:01.503804+00:00"
 }
