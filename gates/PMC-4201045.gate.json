@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4201045",
   "md_path": "streams/chemistry/solved/2013-metabolic-imaging-of-patients-with-prostate-cancer-using-hyperpolari-pmc-4201045.md",
-  "md_sha256": "65fa801d77f96614e183f3c9afa33cf890d3b63128e0581a6b72f3df0708fe52",
+  "md_sha256": "5365be3f9d8480ea535b50baf8fdd2f68c5ab7d6100b6de44841026cdc3a6b38",
   "source_sha256": "f143277ea2ca27e403bdce332d84dcc7e365ff80dff11b0d7ecc91242324b7e1",
   "canonical_title": "Metabolic Imaging of Patients with Prostate Cancer Using Hyperpolarized [1- 13 C]Pyruvate",
   "canonical_year": 2013,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:37:03.931786+00:00"
+  "verified_at": "2026-12-09T04:06:08.518793+00:00"
 }
