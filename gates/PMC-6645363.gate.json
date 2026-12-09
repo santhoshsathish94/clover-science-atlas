@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6645363",
+  "md_path": "streams/neuroscience/solved/2018-mechanisms-underlying-microbial-mediated-changes-in-social-behavior-pmc-6645363.md",
+  "md_sha256": "4c28baa3ae095a9a5eb6fcfa5dad37c62752d0e1a1d6a2537e41ec0701db24c3",
+  "source_sha256": "aadc6185a4625ef6f44b32f076d2e4c9914325971844df83abcea2f281218cc8",
+  "canonical_title": "Mechanisms Underlying Microbial-Mediated Changes in Social Behavior in Mouse Models of Autism Spectrum Disorder",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:25:32.361876+00:00"
+}
