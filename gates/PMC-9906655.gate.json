@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9906655",
+  "md_path": "streams/medicine/solved/2009-early-physical-and-occupational-therapy-in-mechanically-ventilated-c-pmc-9906655.md",
+  "md_sha256": "d441760bb327b07a7f2238d7797ae9b8a3a79220e4ca6b74f6ec4d2cdf715af6",
+  "source_sha256": "9f5f27635d43e14bdde32a0b3fc162b34ac110b117c2a9f953f252259498c02d",
+  "canonical_title": "Early physical and occupational therapy in mechanically ventilated, critically ill patients: a randomised controlled trial",
+  "canonical_year": 2009,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:52:10.944821+00:00"
+}
