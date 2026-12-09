@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1103.2177",
+  "md_path": "streams/engineering/solved/2012-modeling-and-analysis-of-k-tier-downlink-heterogeneous-cellular-netw-arxiv-1103.2177.md",
+  "md_sha256": "19fc53718a499a44954f05c99bad84dc01ada774730cfb7e70d1787c5d555941",
+  "source_sha256": "eb7c148805c6743ffdea73ee63570a3dbaa251fedacd9c756f965373e7852753",
+  "canonical_title": "Modeling and Analysis of K-Tier Downlink Heterogeneous Cellular Networks",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:23:07.395624+00:00"
+}
