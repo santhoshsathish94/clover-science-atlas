@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2322662251",
+  "md_path": "streams/materials/solved/2012-stable-single-layer-mx-2-transition-metal-oxides-and-dichalcogenides-w2322662251.md",
+  "md_sha256": "e58fa929074058e53ee02a8986a535d86297230c5209f0a0f0ec6a6d74d94bde",
+  "source_sha256": "19bfde71322e25e6814c5f4069d200605f7bdd2af0c5190eb4159d558dae5736",
+  "canonical_title": "Stable, Single-Layer MX 2 Transition-Metal Oxides and Dichalcogenides in a Honeycomb-Like Structure",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:13:24.762383+00:00"
+}
