@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:02 UTC] `W1963988846` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("We review recent developments…", s:001) covering a broad landscape of topics — Hubbard models, disordered
 - [2026-12-09 03:02 UTC] `PMC-4041542` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a clinical perspective/review that summarizes QUANTEC dose/volume/outcome data and discusses limitations of existing NTCP model
 - [2026-12-09 03:06 UTC] `W2154815292` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
 - [2026-12-09 03:06 UTC] `ARXIV-1801.09636` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("This paper reviews recent progress in the field of spin-orbitronics, focusing on theoretical models, mate
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 03:19 UTC] `ARXIV-1507.01603` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:19 UTC] `ARXIV-2507.06286` (`rejected_triage`): eng-11 rejected (SURVEY): The document is explicitly a review paper ("We introduce and review a new complexity measure…", s:002; "In this review we give a unified per
 - [2026-12-09 03:20 UTC] `ARXIV-1007.0016` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 03:21 UTC] `W1994671833` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
