@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2534240011",
+  "md_path": "streams/physics/solved/2016-reynolds-averaged-turbulence-modelling-using-deep-neural-networks-wi-w2534240011.md",
+  "md_sha256": "b7334bf1abbca74514272a9df6b2f128bcaf9e2a0fe47e1d49b0e5e5bc94b731",
+  "source_sha256": "92cb57e8d6032bea896c38d67ea499be2c527a9e0c104df27ddecb83e9d46c95",
+  "canonical_title": "Reynolds averaged turbulence modelling using deep neural networks with embedded invariance",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:29:28.671059+00:00"
+}
