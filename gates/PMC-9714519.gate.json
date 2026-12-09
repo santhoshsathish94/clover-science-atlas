@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9714519",
+  "md_path": "streams/ai-solved-science/solved/2019-speech-synthesis-from-neural-decoding-of-spoken-sentences-pmc-9714519.md",
+  "md_sha256": "492dbba2d0472ed7b0416304994f7b478f67ece9d60a12a26e217c0ae2e0b854",
+  "source_sha256": "dd4707a34a56c5993cd0b25853a91810dc1747b558c43c14f49055fa017e836a",
+  "canonical_title": "Speech synthesis from neural decoding of spoken sentences",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:56:12.794742+00:00"
+}
