@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2112938220",
   "md_path": "streams/economics/solved/2012-disentangling-the-channels-of-the-2007-09-recession-w2112938220.md",
-  "md_sha256": "2c963ab1ca1b1305db33beb7dcbb4f8d2d9e11eedd88ae7eab54921d5df90820",
+  "md_sha256": "3caba5cdf481421659970d199c26dcbb5845acbdf73d79af7e40011aa4400262",
   "source_sha256": "8c7dd27cf3ec41902905d5b8858ab1ae42e7ca22f5ea8a3750e13ae6f83aaee0",
   "canonical_title": "Disentangling the Channels of the 2007\u201309 Recession",
   "canonical_year": 2012,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:15:34.941409+00:00"
+  "verified_at": "2026-12-09T08:38:01.437481+00:00"
 }
