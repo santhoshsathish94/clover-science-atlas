@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1011.3875",
+  "md_path": "streams/materials/solved/2011-oxidation-resistance-of-graphene-coated-cu-and-cu-ni-alloy-arxiv-1011.3875.md",
+  "md_sha256": "099bb09006d9ea2f81c463a20313389f97f0c5fd554b894456aef9049a070f11",
+  "source_sha256": "a500c51804690c1228f4f6bf77ef8b316a0412d43f404c1b5dcc47d2e2ddbb8d",
+  "canonical_title": "Oxidation Resistance of Graphene-Coated Cu and Cu/Ni Alloy",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:06:33.453117+00:00"
+}
