@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5131798",
+  "md_path": "streams/biology-genetics/solved/2016-a-dietary-fiber-deprived-gut-microbiota-degrades-the-colonic-mucus-b-pmc-5131798.md",
+  "md_sha256": "0054e32a024110511ec4343f51c2d79988eb0ee9898c987803d41386cf1c66ef",
+  "source_sha256": "6f84e33e603b038bcbe92349a89d72c9a4cd05d1eaf893cfc0fc8bb2898a1529",
+  "canonical_title": "A Dietary Fiber-Deprived Gut Microbiota Degrades the Colonic Mucus Barrier and Enhances Pathogen Susceptibility",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:03:14.796389+00:00"
+}
