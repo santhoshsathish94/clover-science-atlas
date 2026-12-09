@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1208.4498",
+  "md_path": "streams/physics/solved/2012-parsec-stellar-tracks-and-isochrones-with-the-padova-and-trieste-ste-arxiv-1208.4498.md",
+  "md_sha256": "73efd30c94dca25fafd282e76db4e575e42e2f408246ac2ceeb32ae5d27d1616",
+  "source_sha256": "f7efc9677fafd8f7a73943e3a91ee5e74a96c091ed1acfde26a8d46f9b91b768",
+  "canonical_title": "parsec: stellar tracks and isochrones with the PAdova and TRieste Stellar Evolution Code",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:12:17.670332+00:00"
+}
