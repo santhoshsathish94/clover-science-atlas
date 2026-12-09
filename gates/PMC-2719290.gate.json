@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2719290",
+  "md_path": "streams/biology-genetics/solved/2007-genomewide-association-analysis-of-coronary-artery-disease-pmc-2719290.md",
+  "md_sha256": "5dbb2cf22c3ddb548d04b7582c33a4f93ce72fdbcc330cbf3a154a147fff4243",
+  "source_sha256": "84c14c7e18efd06a7a58c014945d2ec9db259233b720df94407c9f264dc93642",
+  "canonical_title": "Genomewide Association Analysis of Coronary Artery Disease",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:50:11.516032+00:00"
+}
