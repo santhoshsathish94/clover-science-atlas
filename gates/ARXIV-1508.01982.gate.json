@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1508.01982",
+  "md_path": "streams/mathematics/solved/2017-jump-a-modeling-language-for-mathematical-optimization-arxiv-1508.01982.md",
+  "md_sha256": "ab1749b8807e0a5d187e3cc707498418cda4c0fe9b5f4c5821a1f3f374e85438",
+  "source_sha256": "e52c05b66630f42566c1fc91450ae45fef92dcac33103b3235bd5e41515ff9dd",
+  "canonical_title": "JuMP: A Modeling Language for Mathematical Optimization",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:37:20.902433+00:00"
+}
