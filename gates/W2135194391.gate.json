@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2135194391",
+  "md_path": "streams/mathematics/solved/2003-an-introduction-to-mcmc-for-machine-learning-w2135194391.md",
+  "md_sha256": "39971bc8228e5eb1694179a8f4bf6ed9b73e51bc2ea79fe03cf375f25adb4507",
+  "source_sha256": "f5599db58fec300b688eb7c4e11b70830f27e284e3698b8cd8cb4135bc5fc729",
+  "canonical_title": "An Introduction to MCMC for Machine Learning",
+  "canonical_year": 2003,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:25:20.491881+00:00"
+}
