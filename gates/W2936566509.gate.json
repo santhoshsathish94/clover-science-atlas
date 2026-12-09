@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2936566509",
+  "md_path": "streams/earth-climate/solved/2019-atmospheric-transport-and-deposition-of-microplastics-in-a-remote-mo-w2936566509.md",
+  "md_sha256": "63c1be7bf02720004aecd063516ebf9cb698a638dae741b437bb17313183d272",
+  "source_sha256": "54b5a668fde89f4d6f944caa65bb06f21592bfd9f946e155bac50d6f34a9488a",
+  "canonical_title": "Atmospheric transport and deposition of microplastics in a remote mountain catchment",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:54:36.841055+00:00"
+}
