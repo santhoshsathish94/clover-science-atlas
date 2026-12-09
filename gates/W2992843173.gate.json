@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2992843173",
+  "md_path": "streams/chemistry/solved/2019-data-driven-design-of-metal-organic-frameworks-for-wet-flue-gas-co2-w2992843173.md",
+  "md_sha256": "263e4e062accb16eedab49e3b12b146e73b72a37f2376f1cf8d2df37e7c3f15b",
+  "source_sha256": "8554858cc0e8a0b656c76354496ca3c5c04ff6820a961f5f8adb3e271b63e0ea",
+  "canonical_title": "Data-driven design of metal\u2013organic frameworks for wet flue gas CO2 capture",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:21:41.253422+00:00"
+}
