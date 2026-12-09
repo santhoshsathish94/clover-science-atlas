@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4864363",
+  "md_path": "streams/medicine/solved/2015-metabolic-competition-in-the-tumor-microenvironment-is-a-driver-of-c-pmc-4864363.md",
+  "md_sha256": "b5ba45e7698f79e0c92eec5bf9fd00185bcabe276c68f5618a56692da5d07882",
+  "source_sha256": "d8a2e20c2b1b4252aa237a037564121ff69410ec2129532a7da945b6a13b2e82",
+  "canonical_title": "Metabolic Competition in the Tumor Microenvironment Is a Driver of Cancer Progression",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:54:48.596008+00:00"
+}
