@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6949130",
+  "md_path": "streams/chemistry/solved/2019-dia-nn-neural-networks-and-interference-correction-enable-deep-prote-pmc-6949130.md",
+  "md_sha256": "d4976728fc7b811c34863af22b3c20e51ea3189d4435730cbbd635615789014f",
+  "source_sha256": "41cf38757f15ebec11c67b03df4f9fdd3ad7026240f07c885139d64cd4e8d322",
+  "canonical_title": "DIA-NN: neural networks and interference correction enable deep proteome coverage in high throughput",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:39:49.460178+00:00"
+}
