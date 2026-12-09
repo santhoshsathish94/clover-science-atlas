@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2601.16337",
   "md_path": "streams/mathematics/solved/2026-chemotactic-feedback-controls-patterning-in-hybrid-tumor-stroma-mode-arxiv-2601.16337.md",
-  "md_sha256": "924e67c6b1d96336c0d4a71d7d615f2deec4b6914a0507cb19c2e04f5481a295",
+  "md_sha256": "ddd5cafd29e0c142128d6050fe3f666a2e0cda3b81e923d0005ab74a5393e316",
   "source_sha256": "2deb875cae2c3c0c3417fca30fcf4c489ea8a77eb596ffdee0a68a07f1f8dc4f",
   "canonical_title": "Chemotactic Feedback Controls Patterning in Hybrid Tumor\u2013Stroma Model",
   "canonical_year": 2026,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T11:43:50.245816+00:00"
+  "verified_at": "2026-12-09T11:56:15.520807+00:00"
 }

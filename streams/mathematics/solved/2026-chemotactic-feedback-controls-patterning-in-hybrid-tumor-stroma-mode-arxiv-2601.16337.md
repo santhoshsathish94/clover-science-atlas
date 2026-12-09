@@ -100,75 +100,76 @@ failed_attempts:
   span: s:012
 operator_interface:
   requires:
-  - A coupled system with at least one linearly decoupled, exponentially decaying forcing component
-  - A fast-relaxing subsystem with a uniform spectral gap (eigenvalue bounded away from zero)
-  - A well-posed base system (forward-invariant nonnegative cone, global-in-time solutions) admitting
-    a homogeneous equilibrium
+  - A coupled system with at least one linearly decoupled, exponentially decaying forcing component (washout
+    condition)
+  - A conserved-pool fast-switching subsystem with uniform spectral gap bounded below independently of
+    slow-variable state
+  - Well-posedness (forward invariance of nonneg cone + global-in-time classical solutions) established
+    before pattern analysis
   produces:
-  - A rigorous autonomous washout-limit reference system with proven no-Turing baseline
-  - A directionality classification (open-loop vs. closed-loop) with explicit thresholds separating homogeneity,
-    finite-band patterning, and aggregation
+  - A rigorous autonomous washout-limit baseline with proven no-Turing stability
+  - A directionality classification (open-loop vs. closed-loop) with explicit thresholds separating stable
+    homogeneity, finite-band patterning, and aggregation
   conflicts_with:
-  - Sustained or repeated forcing that prevents exponential washout (no clean autonomous limit exists)
-  - Feedback strength sufficient to overwhelm diffusive smoothing (continuum description becomes ill-posed
-    without regularization)
+  - Sustained or repeated forcing that prevents exponential washout (no clean autonomous reference state)
+  - Feedback strength exceeding diffusive smoothing threshold (ill-posedness / aggregation regime)
+  - Fast-switching subsystem whose spectral gap degenerates to zero in the washout limit
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'In a damped coupled system with a fast-relaxing subsystem and an exponentially decaying
-    exogenous forcing, the directionality of feedback coupling (unidirectional vs. bidirectional) determines
-    whether spatial perturbations relax to homogeneity or self-organize into persistent finite-wavelength
-    structure, with explicit thresholds governed by the effective mobility reshaped by closed-loop feedback.
+  abstract_form: 'In a damped coupled system with a decaying exogenous forcing and a fast-relaxing conserved-pool
+    subsystem, the directionality of feedback coupling (unidirectional vs. bidirectional) determines whether
+    spatial perturbations relax to homogeneity or self-organize into persistent finite-wavelength structure,
+    with explicit thresholds governed by the effective mobility reshaped by closed-loop feedback.
 
     '
-  before_state: 'A spatially homogeneous equilibrium of a coupled reaction–diffusion system with multiple
-    interacting components, where some components relax on fast timescales (spectral gap bounded below),
-    an exogenous perturbation decays exponentially, and the coupling topology between components is unspecified.
+  before_state: 'A multi-component reaction–diffusion–ODE system on a bounded domain with Neumann boundaries,
+    where a linearly decoupled forcing component decays exponentially, a conserved-pool subsystem relaxes
+    rapidly with uniform spectral gap, and slow variables are coupled to both through state-dependent
+    rates.
 
     '
-  obstacle: 'Without a clean washout reduction, the nonautonomous system driven by a decaying perturbation
-    has no rigorous autonomous reference state, making it impossible to distinguish genuine self-organization
-    from transient tracking of the decaying input; moreover, unidirectional (open-loop) coupling provably
-    cannot amplify spatial perturbations from homogeneity under damping, so any observed pattern must
-    arise from a different coupling topology.
+  obstacle: 'Without a rigorous washout reduction, the nonautonomous system with decaying forcing has
+    no clean autonomous reference state, making it impossible to distinguish genuine self-organization
+    from transient forcing artifacts; moreover, unidirectional (open-loop) coupling provably cannot destabilize
+    a damped homogeneous state via diffusion-driven instability, leaving a structural impossibility for
+    pattern formation under that topology.
 
     '
   transformation: '(1) Exploit linear decoupling of the forcing component to prove exponential washout,
-    reducing to an autonomous limit. (2) Prove the washout-limit linearization admits no diffusion-driven
-    instability (no-Turing baseline). (3) Classify chemotactic or feedback extensions by directionality:
-    open-loop sensing yields at most transient focusing, while closed-loop feedback reshapes the effective
-    transport operator and produces explicit thresholds separating stable homogeneity, finite-band patterning,
-    and aggregation.
+    reducing to an autonomous limit with all forcing-mediated couplings vanishing. (2) Prove no-Turing
+    baseline in the washout limit via linearization about the homogeneous equilibrium. (3) Classify chemotactic/feedback
+    extensions by coupling directionality: open-loop sensing yields at most transient focusing, while
+    closed-loop feedback reshapes the effective mobility operator M, producing explicit thresholds between
+    stable homogeneity, finite-band selection, and aggregation/ill-posedness.
 
     '
-  invariant_exploited: 'The exponential decay of the linearly decoupled forcing component (‖I(t)‖_∞ ≤
-    e^{-γt}‖I₀‖_∞) provides a rigorous autonomous limit; the fast subsystem''s uniform spectral gap (eigenvalue
-    ≥ min{θ,β} > 0) ensures timescale separation without degeneracy; the conservation law in the fast
-    subsystem guarantees a well-defined quasi-steady manifold.
+  invariant_exploited: 'Two invariants: (a) the conserved-pool identity (column-sum-zero structure of
+    the fast-switching matrix) guarantees a zero eigenvalue and a uniform spectral gap bounded below by
+    min of transition rates, ensuring the fast subsystem never degenerates; (b) the exponential decay
+    bound on the linearly decoupled forcing component provides a rigorous Lyapunov-type washout estimate
+    that collapses the nonautonomous system to an autonomous one.
 
     '
-  cost_paid: 'The washout reduction discards all transient drug-driven dynamics, so any pattern that exists
-    only during the forcing window is invisible to the post-washout analysis; closed-loop feedback that
-    reshapes effective mobility can push the system into an ill-posed regime (aggregation/blow-up) requiring
-    biologically motivated regularization (volume filling, flux saturation) beyond the continuum description.
+  cost_paid: 'The washout reduction discards all transient forcing-driven dynamics, so any pattern that
+    exists only during the forcing window is invisible to the post-washout analysis; the closed-loop classification
+    requires the effective mobility M to remain uniformly parabolic, and exceeding the threshold enters
+    an ill-posed regime requiring additional regularization (e.g., volume filling or flux saturation)
+    not provided by the base framework.
 
     '
   preconditions:
-  - At least one component of the coupled system is linearly decoupled and subject to exponential decay
-    (washout).
-  - A fast-relaxing subsystem exists with a spectral gap uniformly bounded below, independent of slow-variable
-    parameters.
-  - The base (washout-limit) system is globally well-posed with a homogeneous equilibrium whose linearization
-    is Turing-stable.
-  - Feedback coupling, if present, must preserve parabolicity of the effective mobility operator for well-posedness.
+  - At least one component evolves by a linear, decoupled PDE with exponential decay (washout condition)
+  - The fast-switching subsystem satisfies a conservation law with spectral gap uniformly bounded below
+    independent of slow-variable state
+  - Global well-posedness (forward invariance + a priori bounds) is established before any pattern-formation
+    claim
+  - Homogeneous Neumann boundary conditions on a bounded domain
   failure_modes:
-  - If the exogenous forcing is sustained or periodically replenished, exponential washout fails and no
-    autonomous reference state exists.
-  - If closed-loop feedback is too strong, the effective mobility loses parabolicity and the continuum
-    model becomes ill-posed (predicting aggregation rather than smooth patterns).
-  - If the fast subsystem's spectral gap degenerates (e.g., switching rates both approach zero), timescale
-    separation breaks down and the quasi-steady reduction is invalid.
-  - If the base system already admits a Turing instability before washout, the no-Turing baseline is violated
-    and the directionality–damping dichotomy does not apply.
+  - Sustained or repeated forcing prevents exponential washout, eliminating the autonomous reference state
+  - Closed-loop feedback strength exceeds the diffusive-smoothing threshold, driving the system into an
+    aggregation/ill-posed regime
+  - Fast-switching spectral gap degenerates to zero in the washout limit, invalidating the adiabatic elimination
+  - Fully motile dynamics of the fast subsystem (nonzero diffusion) violate the slow-fast separation assumption
 sources:
 - id: ARXIV-2601.16337
   title: Chemotactic Feedback Controls Patterning in Hybrid Tumor–Stroma Model
@@ -177,37 +178,37 @@ solves:
 - P-chemotactic-feedback-controls-patterning-in-hybrid-tumor
 uses:
 - exponential-decay-washout-reduction
-- fast-subsystem-spectral-gap-separation
-- directionality-damping-pattern-dichotomy
+- fast-switching-adiabatic-elimination
+- directionality-damping-dichotomy
 breaks_obstacle:
-- decoupled-microenvironment-obscures-pattern-formation
-- open-loop-no-turing-instability
+- decoupled-microenvironment-pattern-blindness
+- open-loop-no-turing-impossibility
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: 94136c4badd8
+  memory_snapshot_sha: 578b5a1f06ca
   domain_engineer:
     role: eng-00
-    exec_on: eng-02
+    exec_on: eng-00
     box: BoxA
-    port: '19002'
-    tok_s: 61.5
+    port: '19000'
+    tok_s: 61.28
   clarity_editor:
     role: eng-08
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-07
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-01
+    exec_on: eng-00
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-00
+    exec_on: eng-01
     box: BoxA
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-11
+    box: BoxC
     score: 5
   blind_critic:
     role: eng-16
