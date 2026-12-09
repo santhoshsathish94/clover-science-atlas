@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2068824512",
+  "md_path": "streams/materials/solved/2006-chiral-tunnelling-and-the-klein-paradox-in-graphene-w2068824512.md",
+  "md_sha256": "3ac82227936407c03d7c1a477293c40ce2b9e95aeb95a8a4750779739278381b",
+  "source_sha256": "43defd9e082d2ca281f3446002f20bea11008a37d5052b5fb101c58d44f9cb07",
+  "canonical_title": "Chiral tunnelling and the Klein paradox in graphene",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:52:19.140581+00:00"
+}
