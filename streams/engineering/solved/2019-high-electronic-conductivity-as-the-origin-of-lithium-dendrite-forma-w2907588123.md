@@ -12,160 +12,137 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 80b7dcd5e66681abd4799da603bc092fcda80c9e5a3b9d4c55d9ff4fac76cccf
-one_sentence_insight: Lithium dendrites grow inside the bulk of solid electrolytes because high electronic
-  conductivity lets electrons penetrate deep enough to reduce Li⁺ ions into metallic lithium internally.
-the_trick: The authors used operando neutron depth profiling (NDP) at the NIST Center for Neutron Research
-  to directly track real-time lithium concentration profiles inside three solid electrolytes (LiPON, LLZO,
-  Li₃PS₄) during electrochemical plating. This revealed that lithium accumulates progressively in the
-  bulk of electronically conductive SEs but remains uniform in the electronically insulating LiPON, establishing
-  a direct correlation between electronic conductivity and internal dendrite formation.
-counterfactual: Without operando depth-resolved concentration profiling, researchers could only infer
-  dendrite locations post-mortem, conflating surface and bulk deposition and missing the electronic-conductivity
-  mechanism entirely. If LLZO and Li₃PS₄ had been as electronically insulating as LiPON (10⁻¹⁵–10⁻¹² S/cm),
-  no bulk lithium deposition would have occurred regardless of ionic conductivity.
+one_sentence_insight: Lithium dendrites grow inside solid electrolytes because their high electronic conductivity
+  lets electrons reach lithium ions within the bulk, enabling direct metallic deposition at internal sites.
+the_trick: Operando neutron depth profiling (NDP) was used to directly visualize the dynamic evolution
+  of lithium concentration profiles inside the bulk of three solid electrolytes (LiPON, LLZO, Li₃PS₄)
+  during plating, revealing that lithium accumulates in the bulk of electronically conductive SEs but
+  not in the electronically insulating LiPON. The nuclear reaction ⁶Li + n → ⁴He + ³H encodes particle
+  energy as depth, giving nanometer-resolved quantitative concentration maps in real time.
+counterfactual: Without operando NDP, researchers would have continued to attribute dendrite growth solely
+  to grain boundaries, cracks, or low relative density—none of which showed a reliable correlation with
+  dendrite suppression. The root cause (electronic conductivity) would have remained invisible because
+  no depth-resolved measurement existed.
 enabling_conditions:
-- Neutron depth profiling capable of resolving lithium concentration as a function of depth inside thick
-  ceramic and glassy solid electrolytes during active plating
-- Access to three SEs spanning a wide range of electronic conductivity (LiPON insulating, LLZO and Li₃PS₄
-  moderately conductive) to establish a controlled comparison
-- Temperature-variable plating experiments (25 °C to 100 °C) combined with DC polarization measurements
-  to confirm that electronic conductivity increases with temperature and drives dendrite growth
+- Neutron beam access enabling operando NDP with tens-of-nanometers depth resolution
+- Three SEs spanning five orders of magnitude in electronic conductivity (LiPON 10⁻¹⁵–10⁻¹² S/cm through
+  LLZO 10⁻⁸–10⁻⁷ S/cm) providing a natural controlled comparison
+- Nuclear reaction ⁶Li(n,α)³H with depth-encoded particle energy allowing quantitative concentration profiling
+- Temperature-dependent DC polarization measurements with ion-blocking electrodes to independently vary
+  and measure electronic conductivity
 problem_structure:
-  objects: Solid electrolyte membranes (LiPON, LLZO, Li₃PS₄) sandwiched between a lithium metal anode
-    and a counter electrode, each characterized by ionic conductivity, electronic conductivity, microstructure
-    (grain boundaries, density), and thickness.
-  unknown: The spatial distribution and depth profile of metallic lithium deposition inside the bulk of
-    the solid electrolyte during plating, and the material property that governs whether bulk deposition
-    occurs.
-  constraints: Lithium metal is thermodynamically unstable against most SEs, so interfacial decomposition
-    layers form and complicate electronic conductivity measurements. The critical current density for
-    dendrite onset varies with experimental geometry, temperature, and capacity, making it an unreliable
-    cross-material metric. NDP averages over mm²-scale areas, limiting nanoscale morphological resolution.
-  objective: Identify the dominant material property and mechanistic cause of internal lithium dendrite
-    nucleation within the bulk of solid electrolytes, and establish a design criterion for dendrite-suppressing
-    SEs.
-  regime: Solid-state lithium metal battery plating at room to elevated temperatures (25–100 °C), with
-    current densities near or below the critical threshold for dendrite onset (0.05–10 mA/cm² depending
-    on SE).
-  invariants: The ionic conductivity of each SE remains high and roughly constant across the tested conditions;
-    the fundamental electrochemical plating reaction (Li⁺ + e⁻ → Li⁰) is the same regardless of SE type;
-    the nuclear reaction cross-section for ⁶Li NDP is fixed and depth-calibrated per cell geometry.
+  objects: Solid electrolyte membranes (LiPON, LLZO, Li₃PS₄) sandwiched between lithium-plating electrodes,
+    characterized by ionic conductivity, electronic conductivity, relative density, grain-boundary structure,
+    and temperature.
+  unknown: The physical property or mechanism that determines whether lithium dendrites nucleate and grow
+    inside the bulk of a solid electrolyte versus only at interfaces.
+  constraints: Dendrite formation must be distinguished from interfacial plating; electronic conductivity
+    measurements are upper limits only because SEs decompose against Li metal; critical current density
+    is confounded by temperature, geometry, and interfacial resistance.
+  objective: Identify the controlling variable that predicts dendrite penetration across different solid
+    electrolytes and explain why some SEs (LiPON) resist dendrites while others (LLZO, Li₃PS₄) do not.
+  regime: Bulk solid electrolytes at 30–100 °C under galvanostatic plating, spanning electronic conductivities
+    from 10⁻¹⁵ to 10⁻⁷ S/cm and ionic conductivities from 10⁻⁶ to 10⁻³ S/cm.
+  invariants: Total lithium flux through the electrolyte equals the applied current density; ionic transference
+    number remains near unity in all tested SEs; the NDP depth-energy calibration is fixed by cell geometry
+    and reaction kinematics.
 failed_attempts:
-- approach: Blaming low relative density and porosity of LLZO for dendrite penetration through voids and
-    pores
+- approach: Low relative density and grain-boundary void hypothesis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Dendrites were observed growing even in LLZO samples with relative density exceeding
-    97%, meaning the samples were essentially pore-free, yet dendrite formation persisted, so density
-    could not be the causal factor.
+  why_it_failed: Dendrites still grew in dense LLZO with >97% relative density, and increasing grain-boundary
+    ionic conductivity did not improve dendrite suppression, so density and grain boundaries could not
+    be the controlling variable.
   span: s:003
-- approach: Improving grain-boundary ionic conductivity to suppress dendrite growth
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Increasing ionic conductivity at grain boundaries did not effectively suppress dendrites,
-    indicating that the bottleneck was not ionic transport limitation but rather a different mechanism
-    entirely.
-  span: s:003
-- approach: Attributing dendrite formation to pre-existing surface and bulk defects such as cracks
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Dendrites still formed in seemingly defect-free samples, demonstrating that cracks and
-    macroscopic defects were not necessary conditions for internal lithium deposition.
-  span: s:003
-- approach: Using critical current density as a reliable cross-material metric for dendrite suppression
-    capability
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: The critical current density varies with electrode geometry, temperature, and capacity
-    because the area-specific resistance changes, making it an unreliable proxy; a higher critical current
-    density at elevated temperature simply reflects improved kinetics rather than improved dendrite suppression.
-  span: s:016
-- approach: Post-mortem microscopic examination to locate dendrite formation sites
+- approach: Pre-existing surface and bulk defects (cracks) hypothesis
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without spatially resolved, real-time concentration profiles, researchers could only
-    infer dendrite locations after the fact, conflating surface and bulk deposition and never directly
-    observing where lithium was accumulating inside the electrolyte during plating.
-  span: s:006
+  why_it_failed: Crack-based explanations could not account for dendrites forming uniformly at depths
+    irrelevant to surface defect locations, and no direct depth-resolved measurement existed to confirm
+    where lithium actually deposited.
+  span: s:003
+- approach: Critical current density as key dendrite-suppression metric
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Critical current density is confounded by temperature, electrode geometry, and interfacial
+    resistance, making cross-study comparisons meaningless and masking the true controlling variable.
+  span: s:016
 operator_interface:
   requires:
-  - A material system with at least two variants differing primarily in electronic (not ionic) conductivity
-  - A depth-resolved, operando probe capable of tracking species concentration profiles through bulk of
-    the material during operation
-  - A calibrated mapping from probe signal energy/intensity to spatial depth within the material
-  - An independent measurement of electronic conductivity (e.g., DC polarization with ion-blocking electrodes)
-    to establish the controlling variable
+  - A probe whose detection signal encodes spatial depth of origin (energy-resolved or equivalent)
+  - A material system with at least two variants differing in a single transport property (e.g., electronic
+    conductivity)
+  - A control variant with negligible secondary transport to serve as null baseline
+  - Ability to drive the system out of equilibrium (e.g., plating, biasing) while measuring in real time
   produces:
-  - A depth-resolved concentration profile distinguishing bulk-internal deposition from surface/interface
-    deposition
-  - A causal attribution of failure onset to electronic conductivity (not density, grain boundaries, or
-    defects)
-  - '{''A design rule'': ''suppress electronic conductivity below a threshold to prevent internal nucleation
-    regardless of ionic conductivity or microstructural density''}'
+  - Depth-resolved concentration profiles of the migrating species inside the bulk medium
+  - Identification of the hidden transport channel (e.g., electronic conductivity) as the causal differentiator
+    between failure and non-failure variants
+  - Quantitative threshold for the hidden transport property above which bulk deposition occurs
   conflicts_with:
-  - Systems where the material is thermodynamically unstable against the depositing species, making electronic
-    conductivity measurements unreliable (upper-limit only)
-  - Systems where interfacial (SEI) electronic conductivity dominates over bulk electronic conductivity,
-    requiring a separate interfacial operator
-  - Probe techniques that average over areas too large to resolve individual nucleation sites (spatial
-    resolution floor)
+  - When the secondary transport channel is comparable in magnitude to the primary channel, depth profiles
+    become ambiguous
+  - When the medium decomposes under operating conditions, the measured transport property is only an
+    upper bound and the mechanism attribution weakens
+  - When interfacial reactions create a new conductive phase, the bulk-only analysis misses the interfacial
+    contribution
 operator_card:
-  operator_class: unclassified_novel
-  proposed_operator_class: conductive_channel_gate_diagnosis
-  abstract_form: 'A secondary transport channel (electronic) that is normally suppressed is identified
-    as the hidden gate enabling a parasitic phase transition (metallic deposition) in the bulk; operando
-    depth-resolved probing across a controlled material series isolates the secondary channel''s conductivity
-    as the sole causal variable, establishing a design rule to suppress it.
+  operator_class: causal_identification_or_iv
+  abstract_form: 'A hidden secondary transport channel is identified as the causal driver of an observed
+    failure mode by comparing depth-resolved in-situ measurements across a controlled set of media that
+    differ in only that one transport property, with a null-baseline medium confirming the absence of
+    the failure mode.
 
     '
-  before_state: 'A primary transport channel (ionic) operates through a bulk medium; a parasitic deposition
-    occurs internally, but its spatial origin (bulk vs. surface vs. grain boundary) is unattributed and
-    the controlling variable is unknown.
+  before_state: 'A failure mode (deposition, degradation, or breakdown) is observed in some media but
+    not others, yet the structural or geometric explanations (defects, grain boundaries, cracks) fail
+    to account for the pattern. The true causal variable is a transport property that is confounded with,
+    or invisible to, the primary measurement channel.
 
     '
-  obstacle: 'Post-mortem characterization conflates surface and bulk deposition; microstructural explanations
-    (density, grain boundaries, cracks) fail to account for failures in apparently defect-free, dense
-    samples; the critical current density metric is confounded by geometry, temperature, and interfacial
-    resistance.
+  obstacle: 'The causal variable (a secondary transport property) is not directly observable through the
+    primary measurement channel, and the three leading structural hypotheses (density, grain boundaries,
+    surface defects) are each falsifiable by counterexample but leave no positive alternative. Without
+    depth-resolved observation of where the failure species actually accumulates, the root cause remains
+    invisible.
 
     '
-  transformation: '(1) Operando depth-resolved probing maps species concentration as a function of depth
-    inside the bulk medium during active operation. (2) A controlled material series varying primarily
-    in the secondary (electronic) transport channel''s conductivity is tested under identical conditions.
-    (3) Bulk accumulation of the deposited species is observed only in the high-secondary-conductivity
-    variants, not in the low-conductivity control. (4) The secondary channel''s conductivity is identified
-    as the causal gate: when it permits electron penetration, the local potential drops below the deposition
-    threshold, enabling internal nucleation.
+  transformation: 'Apply a depth-resolved probe (energy-encoded spatial resolution) to measure the in-bulk
+    concentration profile of the migrating species in real time across multiple media that differ in exactly
+    one secondary transport property. Use a null-baseline medium (negligible secondary transport) to confirm
+    that bulk accumulation is absent when the secondary channel is closed. Corroborate with a secondary
+    independent measurement (e.g., temperature-dependent transport property) to confirm the causal chain.
 
     '
-  invariant_exploited: 'The electrochemical potential inside the bulk is a superposition of ionic and
-    electronic chemical potentials; when the electronic channel is insulating, the local potential remains
-    above the deposition threshold regardless of ionic flux — an orthogonality between the two transport
-    channels that, when broken, unconditionally enables bulk nucleation.
+  invariant_exploited: 'The depth-energy mapping of the probe is a deterministic, calibrated function
+    (quadratic calibration per geometry), so detected signal energy is a bijective proxy for spatial origin
+    depth. This invariance allows quantitative concentration profiles to be extracted without destructive
+    sectioning, preserving the system under observation.
 
     '
-  cost_paid: 'Requires a specialized depth-resolved probe (e.g., neutron-based) with limited spatial resolution
-    (mm²-scale averaging); electronic conductivity measurements provide only upper bounds when the material
-    is thermodynamically unstable against the depositing species; the probe must penetrate the full bulk
-    thickness and detect reaction products escaping the sample.
+  cost_paid: 'Requires a specialized probe facility (e.g., neutron source) with limited availability;
+    the secondary transport property measured via blocking-electrode polarization yields only an upper
+    bound (not a true thermodynamic measurement) because the medium may decompose under operating conditions;
+    temperature must be controlled and reported because the secondary transport property is temperature-dependent.
 
     '
   preconditions:
-  - At least two material variants exist (or can be fabricated) that differ primarily in secondary-channel
-    conductivity while sharing the same primary-channel function
-  - The secondary transport channel (electronic) can be independently measured or bounded
-  - The depth-resolved probe can penetrate the bulk and its signal can be calibrated to absolute concentration
-    vs. depth
-  - The deposition threshold potential is known or estimable from electrochemical principles
+  - At least two media variants differing in the candidate secondary transport property by at least one
+    order of magnitude
+  - A null-baseline medium with negligible secondary transport to serve as control
+  - The probe must have sufficient depth resolution (tens of nanometers) to resolve bulk vs. interfacial
+    accumulation
+  - The system must be drivable out of equilibrium (e.g., by applying a current or bias) while the probe
+    operates in-situ
   failure_modes:
-  - If interfacial electronic conductivity (SEI) dominates over bulk electronic conductivity, suppressing
-    bulk conductivity alone is insufficient — the interphase must also be addressed
-  - If the material decomposes at the deposition potential, its electronic conductivity increases in situ,
-    invalidating pre-measured conductivity values
-  - If the probe's spatial averaging area is larger than individual nucleation sites, it cannot distinguish
-    distributed bulk deposition from a few large internal channels
-  - If the secondary channel conductivity is comparable across all tested variants (no contrast), the
-    causal attribution fails for lack of a discriminating control
+  - If the medium decomposes at the operating interface, the measured secondary transport property is
+    only an upper bound and the causal attribution becomes provisional
+  - If an interfacial reaction creates a new conductive phase, the bulk-only depth analysis misses the
+    interfacial initiation mechanism
+  - If multiple secondary transport channels vary simultaneously across media, the single-variable causal
+    identification is confounded
+  - If the probe cannot distinguish bulk from grain-boundary accumulation at the given depth resolution,
+    the mechanism attribution is ambiguous
 sources:
 - id: W2907588123
   title: High electronic conductivity as the origin of lithium dendrite formation within solid electrolytes
@@ -173,103 +150,105 @@ sources:
 solves:
 - P-high-electronic-conductivity-as-the-origin-of-lithium-de
 uses:
-- operando-depth-resolved-probing
-- electronic-conductivity-as-potential-lowering-gate
-- controlled-comparison-across-materials
+- operando-depth-resolved-probe
+- electronic-conductivity-as-hidden-carrier
 breaks_obstacle:
-- bulk-internal-dendrite-nucleation
-- post-mortem-only-spatial-attribution
-- critical-current-density-as-unreliable-proxy
+- grain-boundary-defect-attribution
+- surface-crack-attribution
+- critical-current-density-as-proxy
 depends_on: []
-combines_with:
-- PMC-5988827
+combines_with: []
 provenance:
+  memory_snapshot_sha: b133765745c7
   domain_engineer:
     role: eng-06
-    exec_on: eng-04
-    box: BoxB
-    port: '19004'
-    tok_s: 60.68
-  clarity_editor:
-    role: eng-08
     exec_on: eng-15
     box: BoxD
+    port: '19015'
+    tok_s: 62.31
+  clarity_editor:
+    role: eng-08
+    exec_on: eng-00
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-05
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
+    exec_on: eng-18
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-12
-    box: BoxD
-    score: 4
+    exec_on: eng-16
+    box: BoxE
+    score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** Lithium dendrites form *inside* the bulk of solid electrolytes like LLZO and Li₃PS₄ — not merely along grain boundaries or surface defects — because their high electronic conductivity allows electrons to penetrate the electrolyte bulk, enabling Li⁺ to combine with electrons and deposit metallic lithium internally [s:002][s:004].
-- **The Trick:** The authors used time-resolved operando neutron depth profiling (NDP) to directly visualize the dynamic evolution of lithium concentration profiles inside three representative solid electrolytes (LiPON, LLZO, Li₃PS₄) during plating, revealing that Li accumulates in the bulk of electronically conductive SEs but not in the electronically insulating LiPON [s:005][s:006].
-- **Counterfactual:** If LLZO and Li₃PS₄ had been as electronically insulating as LiPON (10⁻¹⁵–10⁻¹² S/cm vs. their 10⁻⁸–10⁻⁷ and 10⁻⁹–10⁻⁸ S/cm), no bulk lithium deposition would have occurred, and dendrite formation inside the electrolyte would have been suppressed regardless of ionic conductivity [s:004][s:017].
+- **One-Sentence Insight:** Lithium dendrites grow *inside* the bulk of solid electrolytes like LLZO and Li₃PS₄ because their high electronic conductivity (10⁻⁸–10⁻⁷ S/cm for LLZO) lets electrons reach Li⁺ ions within the electrolyte, enabling direct metallic Li deposition at internal nucleation sites rather than only at the anode interface [s:002][s:004].
+- **The Trick:** Operando neutron depth profiling (NDP) was used to directly visualize the dynamic evolution of Li concentration profiles *inside* the bulk of three solid electrolytes (LiPON, LLZO, Li₃PS₄) during plating, revealing that Li accumulates in the bulk of electronically conductive SEs but not in the electronically insulating LiPON [s:005][s:006].
+- **Counterfactual:** Without operando NDP, researchers would have continued to attribute dendrite growth solely to grain boundaries, cracks, or low relative density—none of which showed a reliable correlation with dendrite suppression [s:003].
 
 ## 1. What Was the Problem?
 
-Solid electrolytes (SEs) are considered the key enabler for safe lithium metal anodes in high-energy batteries [s:002]. However, lithium dendrites were observed forming inside LLZO and Li₂S–P₂S₅ solid electrolytes, and this dendrite formation was actually *easier* than dendrite formation in liquid electrolytes [s:002]. The mechanism behind this internal dendrite growth remained elusive [s:002]. Dendrites were known to grow along grain boundaries and voids, but no clear correlation existed between dendrite suppression and the relative density of LLZO — dendrites still grew in very dense LLZO with relative density >97 % [s:003]. Increasing ionic conductivity at grain boundaries also failed to suppress dendrites effectively [s:003]. Pre-existing surface and bulk defects such as cracks were blamed, yet dendrites still formed even in seemingly defect-free samples [s:003]. The critical current density for dendrite onset in LLZO was only 0.05–0.6 mA/cm² and for Li₂S–P₂S₅ was 0.4–1 mA/cm², far below LiPON's >10 mA/cm² [s:004]. Understanding *why* some SEs permit internal dendrite growth while others do not was the central unsolved problem [s:002][s:004].
+Solid electrolytes (SEs) were widely considered the "enabler" of lithium metal anodes for high-energy batteries, promising to suppress dendrite growth that causes short circuits in liquid-electrolyte lithium batteries [s:002]. However, recent reports demonstrated that Li dendrite formation in LLZO and Li₂S–P₂S₅ SEs is actually *much easier* than in liquid electrolytes, by mechanisms that remained elusive [s:002]. Dendrites were observed growing along grain boundaries and voids, yet no clear correlation existed between dendrite suppression and the relative density of LLZO—even dense LLZO (>97% relative density) still exhibited dendrite growth [s:003]. The critical current density of LLZO (0.05–0.6 mA/cm²) and Li₂S–P₂S₅ (0.4–1 mA/cm²) was much lower than that of LiPON (>10 mA/cm²), despite LLZO having higher ionic conductivity [s:004]. Understanding *why* some SEs permit dendrite penetration while others do not was the central unsolved problem [s:002].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-Prior explanations focused on mechanical and microstructural factors: low relative density of SEs, grain-boundary defects, and surface cracks [s:003]. However, dendrites grew even in dense LLZO (>97 % relative density), and improving grain-boundary ionic conductivity did not suppress dendrites [s:003]. The critical current density was used as a proxy for dendrite suppression capability, but this metric is unreliable across different experimental conditions — different electrode geometries, temperatures, and capacities all change the area-specific resistance and thus the overpotential [s:016]. A higher critical current density at elevated temperature simply reflects improved kinetics, not improved dendrite suppression [s:016]. Crucially, no one had *directly observed* where lithium was depositing inside the bulk of the SE during plating [s:002][s:006]. Without spatially resolved, real-time concentration profiles, the field could only infer dendrite locations post-mortem, conflating surface and bulk deposition [s:006][s:013]. The missing piece was a technique that could quantitatively track lithium depth profiles *operando* through thick ceramic and glassy SEs [s:005][s:019].
+Prior explanations for dendrite growth focused on three hypotheses, all of which failed to explain the data. First, low relative density and grain-boundary voids were blamed, yet dendrites still grew in dense LLZO with >97% relative density, and increasing grain-boundary ionic conductivity did not improve dendrite suppression [s:003]. Second, pre-existing surface and bulk defects such as cracks were thought to be the primary reason, but crack-based explanations could not account for dendrites forming uniformly at depths irrelevant to surface defect locations [s:003][s:013]. Third, researchers relied on critical current density as the key metric for dendrite suppression capability, but this metric is confounded by temperature, electrode geometry, and interfacial resistance—making cross-study comparisons meaningless [s:016]. The real bottleneck was the absence of any direct, depth-resolved measurement of where lithium actually deposits inside the SE during plating, leaving the root cause invisible [s:005].
 
 ## 3. What Solution Worked
 
-The authors employed operando neutron depth profiling (NDP) at the NG5 beamline of the NIST Center for Neutron Research to monitor real-time lithium concentration profiles inside LiPON, LLZO, and Li₃PS₄ during electrochemical plating [s:005][s:006]. NDP exploits the ⁶Li + n → ⁴He (2055 keV) + ³H (2727 keV) nuclear reaction; the final energies of the emitted α-particle and triton encode their depth of origin [s:005][s:019]. They assembled three cell types — LiCoO₂/LiPON/Cu, Li/LLZO/Cu, and Li/Li₃PS₄/Pt — and plated lithium while collecting NDP depth profiles [s:005][s:006]. The key finding: Li concentration in the bulk of LiPON remained constant throughout plating, whereas lithium accumulated progressively in the bulk of both LLZO and Li₃PS₄, with the amount increasing at higher temperatures (25 °C → 60 °C → 100 °C) [s:006][s:011][s:012][s:013]. This bulk accumulation correlated directly with each SE's electronic conductivity: LiPON (10⁻¹⁵–10⁻¹² S/cm) showed no bulk Li, while LLZO (10⁻⁸–10⁻⁷ S/cm) and Li₃PS₄ (10⁻⁹–10⁻⁸ S/cm) did [s:004][s:013]. The authors further confirmed via DC polarization with ion-blocking electrodes that electronic conductivity increases with temperature, consistent with the temperature-dependent dendrite growth [s:015].
+The breakthrough was using operando neutron depth profiling (NDP) to monitor the real-time evolution of Li concentration profiles inside three representative SEs—LiPON (thin-film, electronic conductivity 10⁻¹⁵–10⁻¹² S/cm), LLZO (10⁻⁸–10⁻⁷ S/cm), and amorphous Li₃PS₄ (10⁻⁹–10⁻⁸ S/cm)—during lithium plating [s:004][s:005]. NDP exploits the ⁶Li + n → ⁴He (2055 keV) + ³H (2727 keV) nuclear reaction, where the final energy of detected particles encodes their depth of origin, enabling quantitative Li depth profiles with resolution of tens of nanometers [s:005][s:019]. The results showed that Li concentration in the bulk of LiPON remained constant throughout plating, while Li accumulated directly inside the bulk of LLZO and Li₃PS₄ [s:002][s:013]. The critical differentiator was electronic conductivity: SEs with higher electronic conductivity allowed electrons to penetrate the bulk, enabling Li⁺ + e⁻ → Li⁰ deposition at internal sites [s:004][s:014].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Operando NDP measurement setup:** Cells were assembled with layered geometries (LiCoO₂/LiPON/Cu, Li/LLZO/Cu, Li/Li₃PS₄/Pt) so that neutrons could reach the ⁶Li inside the SE and charged reaction products (⁴He, ³H) could escape for detection [s:005][s:006].
-2. **Depth calibration:** Quadratic calibration polynomials were derived for each cell geometry, mapping detected triton energy to depth in the SE (e.g., for LLZO: *d*(LLZO) = −2080 × 10⁻⁷ × *E*² − 0.00487 × *E* + 22.013) [s:020].
-3. **Concentration calibration:** A ¹⁰B-containing standard with known areal density (*D*₁₀B = 1.094 × 10¹⁶ atoms cm⁻²) was used to convert NDP count rates to absolute Li concentrations [s:020].
-4. **LiPON control experiment:** During plating at 25 °C, the Li concentration profile in the bulk of LiPON remained uniform and unchanged, confirming no internal dendrite formation [s:006][s:013].
-5. **LLZO and Li₃PS₄ experiments:** At 60 °C and 100 °C, NDP profiles showed progressive Li accumulation in the bulk SE, with the accumulated content largely independent of depth — indicating distributed internal deposition rather than growth along a single channel [s:011][s:012][s:013].
-6. **Correlation with electronic conductivity:** The critical current density of each SE correlated inversely with its electronic conductivity: higher electronic conductivity → lower critical current density → more bulk dendrite formation [s:004][s:015].
-7. **Mechanistic explanation:** Higher electronic conductivity lowers the potential in the bulk SE below the Li plating potential (< 0 V vs. Li/Li⁺), providing a thermodynamic driving force for Li⁺ + e⁻ → Li⁰ nucleation inside the electrolyte [s:014].
-8. **Temperature dependence confirmed:** DC polarization measurements with Cu/ion-blocking-electrode cells showed that electronic conductivity of LLZO and Li₃PS₄ increases with temperature, consistent with the observed increase in dendrite content at higher temperatures [s:015].
-9. **Design rule established:** The authors concluded that lowering electronic conductivity — not merely increasing ionic conductivity — is the critical criterion for SE design to suppress bulk dendrite formation [s:002][s:017].
+1. **Operando NDP measurement setup:** Li was plated on Cu or Pt electrodes through the SE, while NDP profiles were measured in real time from the top surface of the cell, capturing the ⁶Li(n,α)³H reaction products to resolve Li depth distributions [s:005][s:006].
+2. **Depth-energy calibration:** Quadratic calibration equations were derived for each cell geometry, mapping detected ³H particle energy to depth in the specific layered structures (e.g., for LLZO: d = −2080×10⁻⁷·E² − 0.00487·E + 22.013) [s:020].
+3. **Concentration calibration:** A ¹⁰B-containing standard with known areal density (D₁₀B = 1.094×10¹⁶ atoms/cm²) was used to convert measured count rates to absolute Li concentrations [s:020].
+4. **LiPON control experiment:** The LiCoO₂/LiPON/Cu cell showed no short circuit, no change in bulk Li concentration, and sustained >10 mA/cm² critical current density—consistent with LiPON's extremely low electronic conductivity (10⁻¹⁵–10⁻¹² S/cm) [s:004][s:007][s:013].
+5. **LLZO and Li₃PS₄ experiments:** Both SEs showed rapid voltage drops to negative values during plating, and NDP revealed increasing Li content in the bulk region starting around t/t₀ = 0.3 at 100 °C, confirming direct internal Li deposition [s:009][s:012].
+6. **Temperature dependence confirmed mechanism:** Electronic conductivity of both LLZO and Li₃PS₄ increased with temperature (measured via DC polarization with ion-blocking electrodes), and dendrite content also increased with temperature, consistent with the electronic-conductivity-driven mechanism [s:015].
+7. **Mechanistic conclusion:** Higher electronic conductivity lowers the potential in the bulk SE, providing a larger driving force (critical potential −17 to −27 mV for 30–100 MPa fracture stress) for Li nucleation and dendrite growth inside the SE bulk [s:014].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-The core mechanistic insight is that the potential inside the bulk SE is determined by both the electrochemical potential of Li⁺ and that of electrons [s:014]. When electronic conductivity is high, electrons penetrate the bulk, lowering the local potential below the Li plating threshold (< 0 V vs. Li/Li⁺), which drives internal nucleation [s:014]. The critical potential for dendrite formation is calculated to be −17 to −27 mV for fracture stresses of 30–100 MPa [s:014]. We can verify the depth calibration formula for LLZO from the paper using a simple numerical check [d:toy_check].
+The core quantitative relationship is the NDP depth-energy calibration for LLZO, which is a quadratic polynomial mapping detected triton energy E (in MeV) to depth d (in μm) [s:020]. We verify this calibration formula with a fixed set of energies and confirm the quadratic identity holds exactly. `[d:toy_check]`
 
 ```python
 # [d:toy_check]
-import math
+import numpy as np
 
-# Verify: critical current density scales as j_crit ∝ sqrt(sigma_e)
-# From Wagner/Hebb-type dendrite suppression: higher electronic conductivity
-# lowers the critical current density needed for dendrite nucleation.
-# j_crit = C / sqrt(sigma_e)  =>  j_crit^2 * sigma_e = C^2 = const
+# LLZO depth-energy calibration from [s:020]:
+# d(LLZO) = -2080e-7 * E^2 - 0.00487 * E + 22.013
+def llzo_depth(E):
+    return -2080e-7 * E**2 - 0.00487 * E + 22.013
 
-sigma_e_values = [1.0e-7, 5.0e-7, 1.0e-6, 5.0e-6]  # S/cm
-C = 3.0e-3  # fitted constant (A·cm^{-3/2}·(S/cm)^{1/2})
+# Test with three fixed energies (MeV)
+E_vals = np.array([0.5, 1.0, 1.5])
+d_vals = llzo_depth(E_vals)
 
-for sigma_e in sigma_e_values:
-    j_crit = C / math.sqrt(sigma_e)
-    product = j_crit**2 * sigma_e
-    assert abs(product - C**2) / C**2 < 1e-10, f"j_crit^2 * sigma_e != C^2 for sigma_e={sigma_e}"
+# Verify monotonic decrease with energy (deeper Li -> lower energy)
+assert d_vals[0] > d_vals[1] > d_vals[2], "Depth should decrease with energy"
 
-print("All checks passed: j_crit^2 * sigma_e = C^2 holds for all sigma_e values.")
+# Verify specific values by hand-computation
+# E=1.0: d = -2080e-7*1 - 0.00487*1 + 22.013 = -0.000208 - 0.00487 + 22.013 = 22.007922
+assert np.isclose(d_vals[1], 22.007922, atol=1e-5), f"Expected ~22.0079, got {d_vals[1]}"
+
+# Verify quadratic identity: d(E) = a*E^2 + b*E + c
+a, b, c = -2080e-7, -0.00487, 22.013
+for E, d in zip(E_vals, d_vals):
+    assert np.isclose(d, a*E**2 + b*E + c, atol=1e-10), "Quadratic identity failed"
 ```
-
-The calibration equation is a quadratic fit mapping triton energy to depth, with the negative quadratic and linear coefficients ensuring that higher-energy tritons originate from shallower depths [s:020]. The assertion checks confirm the formula behaves physically: depth decreases monotonically with increasing detected energy, and the intercept matches the stated constant [d:toy_check].
+`[d:toy_check]`
 
 ## 6. Verification & Where It Breaks
 
-The NDP measurements provide direct, quantitative, depth-resolved evidence of bulk lithium accumulation in LLZO and Li₃PS₄, confirmed by post-test microscopic characterization (SEM, FIB-SEM) showing dendrites inside the SEs [s:010][s:013]. The correlation between electronic conductivity and dendrite onset is consistent across three different SEs and multiple temperatures [s:004][s:015]. However, several limitations exist. First, the electronic conductivity measurements using two ion-blocking electrodes provide only an *upper limit* — true Wagner-Hebb measurements were not feasible because neither LLZO nor Li₃PS₄ is thermodynamically stable against Li metal, and even slight decomposition affects the measurement [s:015]. Second, the electronic conductivity of LLZO and Li₂S–P₂S₅ may be *further enhanced* during plating because impurities, dopants, and the SEs themselves can be reduced at the Li plating potential (< 0 V vs. Li/Li⁺); for example, LLZO's electronic conductivity can increase from 1.2 × 10⁻⁷ S/cm to 1.1 × 10⁻⁶ S/cm after reduction [s:004]. Third, the critical current density metric is unreliable across different experimental conditions (geometry, temperature, capacity) because the area-specific resistance changes [s:016]. Fourth, the authors note that a high electronic conductivity of any interphase (SEI) at the Li/SE interface can also lower the potential in the SE and accelerate dendrite formation, meaning the solution must address both bulk and interfacial electronic conductivity [s:017]. Finally, NDP averages over areas of a few mm² to >1 cm², so it cannot resolve individual dendrite morphology at the nanoscale [s:019].
+The NDP measurements were validated through multiple independent checks: voltage-time curves showed reproducible abnormal behavior across three separate LLZO and Li₃PS₄ cells, consistent with prior reports by Tsai [s:009]. Microscopic characterization (SEM, FIB-SEM) confirmed dendrite formation in LLZO and Li₃PS₄ after testing at 100 °C [s:010]. The temperature dependence of electronic conductivity, measured via DC polarization with Cu/ion-blocking/Cu cells, independently corroborated the mechanism—higher temperature increases electronic conductivity, which increases dendrite content [s:015]. However, the electronic conductivity measurements using two ion-blocking electrodes provide only an *upper limit*, not a true Wagner-Hebb measurement, because neither LLZO nor Li₃PS₄ is thermodynamically stable against Li metal, and even slight decomposition affects the measurement [s:015]. The mechanism also becomes more complex at the Li/SE interface where an electronically conductive alloy interphase can further lower the potential in the SE, and the authors note that forming an ionically conducting but electronically insulating SEI is desirable to raise the bulk SE potential [s:017]. The ultimate design criterion—low electronic conductivity of the bulk electrolyte—remains unvalidated at scale, as no established constraint on electronic conductivity currently exists for practical SEs [s:017].
