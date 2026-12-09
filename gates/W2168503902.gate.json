@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2168503902",
+  "md_path": "streams/economics/solved/2011-weak-and-strong-cross-section-dependence-and-estimation-of-large-pan-w2168503902.md",
+  "md_sha256": "002d3070c045a3f4f857dbdd523749f5776470f10e2e9a0462cc32ee7966d84e",
+  "source_sha256": "99a15aa99ce8ea3db586e9d0a07271cb36d5785557efcf99b3b56945432f5cf1",
+  "canonical_title": "Weak and strong cross\u2010section dependence and estimation of large panels",
+  "canonical_year": 2011,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:03:40.958346+00:00"
+}
