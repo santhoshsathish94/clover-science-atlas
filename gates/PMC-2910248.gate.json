@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2910248",
+  "md_path": "streams/biology-genetics/solved/2009-histone-modifications-at-human-enhancers-reflect-global-cell-type-sp-pmc-2910248.md",
+  "md_sha256": "137ce23c2d4c1df006d7039910426b9a5f8a7291232f0802d8a7a61e2ba37500",
+  "source_sha256": "05abb00b3931b064bbd9daa09eb933b8eb35d779309ec2192a6871b81e1fae74",
+  "canonical_title": "Histone modifications at human enhancers reflect global cell-type-specific gene expression",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:12:52.838083+00:00"
+}
