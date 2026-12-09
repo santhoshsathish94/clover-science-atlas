@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11697207",
+  "md_path": "streams/engineering/solved/2025-electronic-structure-formed-by-y2o3-doping-in-lithium-position-assis-pmc-11697207.md",
+  "md_sha256": "ddb44406907c4048fab1073da9bafe59fb5a616317c049137176a0806cd124c3",
+  "source_sha256": "7f51f425334af89e829b6cdf52f4d69a94177c784aeea1420b459b7f48d88aac",
+  "canonical_title": "Electronic structure formed by Y2O3-doping in lithium position assists improvement of charging-voltage for high-nickel cathodes",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:54:26.650471+00:00"
+}
