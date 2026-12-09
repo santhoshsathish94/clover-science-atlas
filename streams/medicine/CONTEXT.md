@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:12 UTC] `PMC-3322371` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-09 03:16 UTC] `PMC-7116650` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:17 UTC] `PMC-4374744` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:19 UTC] `PMC-9392466` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 03:23 UTC] `PMC-5323261` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a prospective descriptive cohort study characterizing the clinical spectrum of ZIKV infection in pregnant women and adverse fe
 - [2026-12-09 03:24 UTC] `PMC-5820739` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.905', 'ungrounded_number_in_claim:0.916', 'ungrounded_number_in_claim:0.03'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:24 UTC] `PMC-5829835` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a population-level epidemiological surveillance report. It uses existing administrative databases (HCUP-NEDS, HCUP-NIS, NVSS)
+- [2026-12-09 03:25 UTC] `PMC-4208619` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4208619",
+  "md_path": "streams/medicine/solved/2011-everolimus-for-advanced-pancreatic-neuroendocrine-tumors-pmc-4208619.md",
+  "md_sha256": "227e345fce4748dda237833a0e8a9f2141841a11d61cbf546e4eb7383ae52dd8",
+  "source_sha256": "ea6838f9e88d0d7972ff103270f753e9d10b552cc3024c177138edc26183127b",
+  "canonical_title": "Everolimus for Advanced Pancreatic Neuroendocrine Tumors",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:25:16.432065+00:00"
+}
