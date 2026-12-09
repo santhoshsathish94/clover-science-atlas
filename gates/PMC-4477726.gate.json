@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4477726",
+  "md_path": "streams/physics/solved/2015-parton-distributions-in-the-lhc-era-mmht-2014-pdfs-pmc-4477726.md",
+  "md_sha256": "d1be0435e8f1fdb48825fb7db8b160b6e54484dd3dd8fe38e8e8afd5410126c1",
+  "source_sha256": "609d5e62d08948f6542cf70e5444a1eca6a1d3f04bfbc251713a7acc87021574",
+  "canonical_title": "Parton distributions in the LHC era: MMHT 2014 PDFs",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:13:02.939107+00:00"
+}
