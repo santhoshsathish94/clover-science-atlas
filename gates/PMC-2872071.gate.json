@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2872071",
+  "md_path": "streams/neuroscience/solved/2009-coordinate-based-activation-likelihood-estimation-meta-analysis-of-n-pmc-2872071.md",
+  "md_sha256": "7a6e19b2e168b46413187f75658ffc67fce32c4a6b820a2fe5e5fc4bc26f4649",
+  "source_sha256": "51aae4c431c294159bf6282567d84ee77e2fe511621a8bfce3d656e9c2daaf60",
+  "canonical_title": "Coordinate\u2010based activation likelihood estimation meta\u2010analysis of neuroimaging data: A random\u2010effects approach based on empirical estimates of spatial uncertainty",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:58:51.678060+00:00"
+}
