@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2166751342",
+  "md_path": "streams/mathematics/solved/2005-sundials-suite-of-nonlinear-and-differential-algebraic-equation-solv-w2166751342.md",
+  "md_sha256": "80036772efdffcaf5e0d78e55eba24651b03f0e4387943b80a46eb25cc102263",
+  "source_sha256": "5a3b5ec3e2cdc662decd1e087dc4d49a899f12bbcbc9ec0629fe1afa73038409",
+  "canonical_title": "SUNDIALS: Suite of nonlinear and differential/algebraic equation solvers",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:20:20.060046+00:00"
+}
