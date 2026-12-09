@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2133207356",
+  "md_path": "streams/economics/solved/2005-the-effect-of-financial-development-on-convergence-theory-and-eviden-w2133207356.md",
+  "md_sha256": "19c51600fc76800c69f5cf55e36cc26c54e2dcfa179f65eed20a8860a5fc5ae4",
+  "source_sha256": "39afe46e256f94b5d817519af32431b9361438802518533d9a73d869ad2dc4a5",
+  "canonical_title": "The Effect of Financial Development on Convergence: Theory and Evidence",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:20:44.518239+00:00"
+}
