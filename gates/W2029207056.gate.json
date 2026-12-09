@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2029207056",
+  "md_path": "streams/earth-climate/solved/1993-a-method-of-linking-multivariate-community-structure-to-environmenta-w2029207056.md",
+  "md_sha256": "5bd3ebdb6b910f95854b9f8ed18c56cf2515fb07bfe2a1e08c5ef41dcebb4358",
+  "source_sha256": "5a171493d32692d36fceaae49dbb749916290dc6522ef894582406bfa6b4a038",
+  "canonical_title": "A method of linking multivariate community structure to environmental variables",
+  "canonical_year": 1993,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:26:35.037170+00:00"
+}
