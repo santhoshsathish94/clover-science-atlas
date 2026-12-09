@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7228100",
+  "md_path": "streams/mathematics/solved/2020-a-quantile-based-g-computation-approach-to-addressing-the-effects-of-pmc-7228100.md",
+  "md_sha256": "2629a36b72b691abc35418055d3072aeabf82cfad3da53d93afa122a19f146d3",
+  "source_sha256": "7994ffd4d1e0ae8394a71751c4001db636c82d684a6e44be5f278cbd0466f82d",
+  "canonical_title": "A Quantile-Based g-Computation Approach to Addressing the Effects of Exposure Mixtures",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:31:04.138570+00:00"
+}
