@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2108.11462",
+  "md_path": "streams/mathematics/solved/2026-stable-minimal-hypersurfaces-in-mathbf-r-5-arxiv-2108.11462.md",
+  "md_sha256": "3ac164ce091d76b0be74c8772490e24be45db72868fcafec098f5e40427f3ce0",
+  "source_sha256": "a687a9e4b20c3358382d5d4add92f46c6438ab7acd7046827e41ea7dc9e41ac2",
+  "canonical_title": "Stable minimal hypersurfaces in $\\mathbf{R}^5$",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T05:26:25.824670+00:00"
+}
