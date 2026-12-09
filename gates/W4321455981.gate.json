@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4321455981",
+  "md_path": "streams/ai-solved-science/solved/2023-out-of-one-many-using-language-models-to-simulate-human-samples-w4321455981.md",
+  "md_sha256": "c48b351206a0fb1269564b4e868ae800d234741a0c2e8bef23d815741845604d",
+  "source_sha256": "041c2e17543cb8a695cf7dbb3ff2c7b7bbe92dfb6eebb6617fc4233e0cbb52db",
+  "canonical_title": "Out of One, Many: Using Language Models to Simulate Human Samples",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:50:46.351768+00:00"
+}
