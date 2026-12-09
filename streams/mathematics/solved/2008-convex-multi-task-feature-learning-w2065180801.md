@@ -12,129 +12,111 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2789f5ee4cc77db23bbeedf916780ff28659edd064e39b78e62d5e9cbf3addcc
-one_sentence_insight: A non-convex feature-counting penalty can be exactly rewritten as a convex trace-based
-  optimization with a provably convergent alternating algorithm.
-the_trick: Introduce an auxiliary positive-semidefinite matrix D and factorize the weight matrix as W
-  = UA, then apply a variational identity (Lemma 1) that replaces the non-convex (2,1)-norm penalty with
-  a smooth trace-based penalty involving D's pseudoinverse, subject to a range constraint. This yields
-  a convex problem in (W, D) whose D-update has a closed-form solution, enabling a simple alternating
-  minimization with convergence guarantees.
-counterfactual: Without the convex reformulation, one faces a non-convex, non-smooth objective in the
-  factorized variables with no convergence guarantee for iterative algorithms. The alternating scheme
-  would lack any theoretical foundation, and standard gradient-based methods cannot handle the non-differentiability
-  of the (2,1)-norm.
+one_sentence_insight: A non-convex row-sparsity penalty on a task-coefficient matrix is provably equivalent
+  to a smooth convex problem via an auxiliary positive-semidefinite matrix, enabling a simple alternating
+  algorithm with convergence guarantees.
+the_trick: Introduce an auxiliary positive-semidefinite matrix D and rewrite the nonsmooth (2,1)-norm
+  penalty as a smooth quadratic form ⟨w, D⁺w⟩ summed over tasks, subject to a trace bound and range constraint.
+  The equivalence is established through a Cauchy–Schwarz minimizer identity (Lemma 1) showing that min
+  over λ of Σ bᵢ²/λᵢ equals ‖b‖₁², which converts the original non-convex problem into a jointly convex
+  one in (W, D) solvable by alternating minimization.
+counterfactual: Without the D-matrix reformulation, one must optimize the nonsmooth non-convex (2,1)-norm
+  penalty directly, with no guarantee of reaching a global optimum and no tractable algorithmic pathway.
+  The row-sparsity structure that encourages shared features across tasks remains theoretically desirable
+  but practically unreachable.
 enabling_conditions:
-- Tasks share a low-dimensional feature subspace in the input space (or its kernel embedding)
-- The (2,1)-norm penalty admits an exact variational representation via Lemma 1 (Cauchy-Schwarz tightness)
-- The auxiliary matrix D is constrained to the positive-semidefinite cone with trace(D) <= 1, making the
-  reformulated problem convex
-- An epsilon-perturbation of D ensures strict positive definiteness for theoretical convergence of the
-  alternating algorithm
+- Tasks share a small set of features representable as rows of a coefficient matrix
+- The auxiliary matrix D is constrained to the positive-semidefinite cone with trace ≤ 1
+- A perturbation parameter ε > 0 is maintained to keep ranges of W and D equal during iteration
+- The loss function L is convex in its first argument (e.g., squared or hinge loss)
 problem_structure:
-  objects: A d×T matrix of task-specific weight vectors A (columns a_t ∈ R^d), a d×N projection matrix
-    U defining a shared N-dimensional feature subspace, an auxiliary d×d positive-semidefinite matrix
-    D with trace(D) ≤ 1, and the factorized weight matrix W = UA.
-  unknown: The optimal weight matrix W (equivalently the factorized pair U, A) that minimizes empirical
-    loss plus a group-sparsity penalty promoting shared low-dimensional features across all T tasks.
-  constraints: The factorization A = U^T A must hold (self-consistency of the projection). The matrix
-    D must be positive-semidefinite with trace(D) ≤ 1 and range(W) ⊆ range(D). The (2,1)-norm penalty
-    enforces row-sparsity in the coefficient matrix.
-  objective: Minimize the sum of per-task empirical losses plus γ times the (2,1)-norm of the coefficient
-    matrix, which counts the number of shared features used across all tasks.
-  regime: Finite-dimensional setting with d input features, T tasks, and N shared features (N ≤ d). The
-    method operates in the regime where only a small subset of input directions are relevant to all tasks
-    jointly.
-  invariants: The trace constraint trace(D) ≤ 1 is preserved by the closed-form D-update. The range constraint
-    range(W) ⊆ range(D) is maintained throughout alternating minimization. The objective values are non-increasing
-    and bounded below across iterations.
+  objects: A coefficient matrix A ∈ ℝ^{d×T} whose columns are task-specific weight vectors, a shared feature
+    space ℝ^d, and an auxiliary positive-semidefinite matrix D ∈ 𝕊^d_+ encoding feature-importance weights.
+  unknown: The task-specific weight vectors w_t ∈ ℝ^d for each of T tasks, and implicitly the number and
+    identity of shared features (nonzero rows of A).
+  constraints: trace(D) ≤ 1, D is positive semi-definite, W lies in the range of D, and each task's data
+    provides m input-output pairs (x_{ti}, y_{ti}).
+  objective: Minimize the sum of per-task convex losses plus a γ-weighted (2,1)-norm penalty on the coefficient
+    matrix, promoting row-sparsity so that only a few features are active across all tasks.
+  regime: Finite-dimensional setting with d features, T tasks, and m samples per task; the method operates
+    in the regime where d may be large relative to m per task but the true number of shared features is
+    small.
+  invariants: The equivalence between the non-convex (2,1)-norm objective and the convex (W, D) formulation
+    is exact — every solution of one maps to a solution of the other via W = UA and D = U Diag(‖aᵢ‖₂/‖A‖₂₁)
+    Uᵀ.
 failed_attempts:
-- approach: Direct optimization of the non-convex (2,1)-norm penalty in factorized variables (A, U)
+- approach: Direct optimization of the nonsmooth non-convex (2,1)-norm regularizer
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The (2,1)-norm is non-convex and non-smooth as a function of the factorized variables,
-    making direct optimization intractable with no convergence guarantee to a global optimum.
+  why_it_failed: The (2,1)-norm penalty is both non-convex and nonsmooth, making direct optimization extremely
+    difficult with no guarantee of finding a global optimum, as standard gradient-based or subgradient
+    methods cannot handle the combined lack of convexity and differentiability.
   span: s:006
-- approach: L1-style penalties for variable selection (setting U = I)
+- approach: Hierarchical Bayes or mean-shrinkage multi-task regularization
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Constraining U to the identity yields a convex problem but can only select from the original
-    d coordinates, unable to discover new feature combinations or a shared low-dimensional subspace.
-  span: s:021
-- approach: Prior multi-task methods assuming a fixed feature set
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Existing methods either assumed a fixed feature set or used penalties that select individual
-    variables rather than learning a shared low-dimensional feature subspace across tasks.
-  span: s:006
+  why_it_failed: Prior multi-task learning methods either shrank task parameters toward a common mean
+    or used regularization schemes that did not provide a principled convex reformulation of the row-sparsity
+    penalty, so they could not simultaneously learn which features are shared across tasks.
+  span: s:020
 operator_interface:
   requires:
-  - A factorized parameterization W = U A where U projects to a shared low-dimensional subspace and A
-    holds task-specific coefficients
-  - A convex empirical loss function L per task (e.g., squared loss, logistic loss) that is differentiable
-    or subdifferentiable in W
-  - A positive regularization parameter gamma controlling the sparsity–fit trade-off
-  - A positive-semidefinite auxiliary matrix D of dimension d x d with trace(D) <= 1
+  - A coefficient matrix whose rows correspond to shared features and columns to tasks
+  - A convex or differentiable loss function per task
+  - A positive-semidefinite auxiliary matrix D with trace constraint
   produces:
-  - A convex optimization problem in (W, D) whose global optimum is provably equivalent to the original
-    non-convex (2,1)-norm problem
-  - A closed-form update rule for D given W, enabling a convergent alternating algorithm
-  - A learned low-dimensional feature subspace (range of D) shared across all tasks
+  - A smooth convex surrogate whose global optimum equals the non-convex row-sparse optimum
+  - A row-sparse coefficient matrix identifying shared features across tasks
+  - An alternating minimization algorithm with proven convergence
   conflicts_with:
-  - Tasks that share no common feature structure (multi-task learning provides no benefit)
-  - Problems requiring exact diagonal D (variable-selection variant loses the ability to discover new
-    feature combinations)
-  - Extremely high-dimensional inputs where the d x d matrix D becomes computationally prohibitive
+  - Tasks that share no common feature structure (row-sparsity assumption vacuous)
+  - Nonlinear feature interactions not captured by the chosen kernel representation
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A non-convex group-sparsity penalty on factorized variables is exactly reformulated
-    as a convex problem in lifted variables via a variational identity, enabling a convergent alternating
-    minimization algorithm with closed-form subproblem updates.
+  abstract_form: 'A nonsmooth non-convex row-sparsity penalty on a matrix is exactly reformulated as a
+    smooth convex optimization problem via an auxiliary positive-semidefinite matrix and a Cauchy–Schwarz
+    variational identity, enabling alternating minimization with proven global convergence.
 
     '
-  before_state: 'A factorized parameterization W = U A with a non-convex, non-smooth (2,1)-norm penalty
-    ||A||_{2,1} that promotes row-sparsity across tasks, making direct optimization intractable due to
-    non-convexity and non-smoothness in the factorized variables.
+  before_state: 'A coefficient matrix A ∈ R^{d×T} penalized by its (2,1)-norm (ℓ1 of row ℓ2-norms), which
+    promotes row sparsity but is simultaneously non-convex and nonsmooth, blocking direct optimization.
 
     '
-  obstacle: 'The (2,1)-norm penalty is non-convex and non-smooth as a function of the factorized variables
-    (A, U), preventing the use of standard convex optimization or gradient-based methods, and offering
-    no convergence guarantee to a global optimum.
+  obstacle: 'The (2,1)-norm penalty couples all task columns through row-wise ℓ2-norms, creating a nonsmooth
+    non-convex landscape with no tractable pathway to a global optimum.
 
     '
-  transformation: 'Introduce an auxiliary positive-semidefinite matrix D with trace(D) <= 1 and range
-    constraint range(W) subset range(D). Apply a variational identity (min over lambda of sum b_i^2/lambda_i
-    = ||b||_1) to replace the non-convex penalty with a smooth trace-based penalty sum_t <w_t, D^+ w_t>.
-    Eliminate the range constraint via a supremum representation, yielding a fully convex objective in
-    (W, D) solvable by alternating minimization with closed-form D-update D = (W W^T + eps I)^{1/2} /
-    trace((W W^T + eps I)^{1/2}).
+  transformation: 'Introduce auxiliary D ∈ S^d_+ with trace(D) ≤ 1 and range constraint; rewrite the penalty
+    as Σ_t ⟨w_t, D^+ w_t⟩, which is jointly convex in (W, D). Prove equivalence via Lemma 1: min_{λ_i>0,
+    Σλ_i≤1} Σ b_i²/λ_i = ‖b‖₁², with minimizer λ̂_i = |b_i|/‖b‖₁ (Cauchy–Schwarz). Solve by alternating:
+    supervised W-step (T independent regularized problems) and unsupervised D-step (D = (WW^⊤ + εI)^{1/2}
+    / trace).
 
     '
-  invariant_exploited: 'The Cauchy–Schwarz tightness identity: for any nonzero vector b, min_{lambda_i
-    > 0, sum lambda_i <= 1} sum_i b_i^2 / lambda_i = ||b||_1, with minimizer lambda_hat_i = |b_i| / ||b||_1.
-    This exact variational identity converts a non-convex penalty into a convex one by dualizing over
-    the auxiliary variable D.
+  invariant_exploited: 'The Cauchy–Schwarz inequality applied to the variational form Σ b_i²/λ_i subject
+    to Σ λ_i ≤ 1 yields a closed-form minimizer λ̂_i = |b_i|/‖b‖₁, establishing that the squared ℓ1-norm
+    equals the minimum of a smooth convex family—converting a nonsmooth penalty into a smooth one without
+    loss.
 
     '
-  cost_paid: 'Introduction of a d x d auxiliary PSD matrix D (O(d^2) memory and O(d^3) for the matrix
-    square root in the D-update). An epsilon-perturbation is needed for theoretical convergence guarantees,
-    though in practice the unperturbed algorithm also converges. The kernel extension limits the subspace
-    dimension to delta <= mT.
+  cost_paid: 'One auxiliary d×d PSD matrix D (O(d²) memory); alternating minimization requires two sub-steps
+    per iteration; a perturbation ε > 0 is needed for convergence guarantees; kernel extension inflates
+    variables to δ × T where δ ≤ mT.
 
     '
   preconditions:
-  - The parameterization must be factorizable as W = U A with U in R^{d x N} and A in R^{N x T}
-  - The empirical loss per task must be convex in W
-  - The tasks must share a common low-dimensional feature subspace for the method to provide benefit over
-    independent learning
-  - The dimension d must be small enough that the d x d matrix D is computationally tractable
+  - Coefficient matrix has row structure corresponding to shared features across tasks
+  - Row-sparsity (ℓ1-of-ℓ2-norms) is the correct sparsity model for the problem
+  - Loss function per task is convex in the task-specific weight vector
+  - Auxiliary matrix D is constrained to trace ≤ 1 and W in range(D)
   failure_modes:
-  - If tasks are unrelated and share no common features, the multi-task learning provides no benefit over
-    independent learning
-  - Constraining D to be diagonal (variable-selection variant) loses the ability to discover new feature
-    combinations, reducing to standard group-sparsity selection
-  - Without the epsilon-perturbation, convergence is observed empirically but lacks a formal theoretical
-    guarantee
-  - For very high-dimensional inputs, the O(d^2) memory and O(d^3) computation for D becomes prohibitive
+  - If tasks are unrelated and share no features, the row-sparsity assumption is vacuous and the method
+    degenerates to independent learning
+  - If the true feature structure requires nonlinear combinations outside the chosen kernel, the linear/kernel
+    representation cannot capture it
+  - Without ε > 0 perturbation, convergence of the alternating algorithm is not theoretically guaranteed
+  - Constraining D to be diagonal (variable selection) loses the ability to learn linear combinations
+    of features, degrading performance
 sources:
 - id: W2065180801
   title: Convex multi-task feature learning
@@ -142,113 +124,115 @@ sources:
 solves:
 - P-convex-multi-task-feature-learning
 uses:
-- variational-identity-for-l1-norm
-- auxiliary-psd-matrix-lifting
-- alternating-minimization-with-convergence-guarantee
+- cauchy_schwarz_variational_minimizer
 breaks_obstacle:
-- nonconvex-nonsmooth-group-sparsity-regularization
+- nonsmooth_nonconvex_row_sparsity_penalty
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: e36aaa2e84c8
+  memory_snapshot_sha: 821552eccc54
   domain_engineer:
     role: eng-00
     exec_on: eng-02
     box: BoxA
     port: '19002'
-    tok_s: 60.98
+    tok_s: 60.75
   clarity_editor:
     role: eng-08
-    exec_on: eng-04
-    box: BoxB
+    exec_on: eng-00
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-02
+    exec_on: eng-00
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-02
-    box: BoxA
-  faithfulness_auditor:
-    role: eng-18
     exec_on: eng-17
     box: BoxE
+  faithfulness_auditor:
+    role: eng-18
+    exec_on: eng-00
+    box: BoxA
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
-    score: 4
+    exec_on: eng-00
+    box: BoxA
+    score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** A non-convex regularizer that counts shared features across tasks can be exactly reformulated as a convex optimization problem solvable by a simple alternating algorithm [s:001].
-- **The Trick:** Introduce an auxiliary positive-semidefinite matrix $D$ and a factorization $W = UA$, then apply a variational identity (Lemma 1) to replace the non-convex $(2,1)$-norm penalty with a smooth trace-based penalty $\sum_t \langle w_t, D^{+} w_t \rangle$ subject to a range constraint, which admits a closed-form update for $D$ [s:006][s:007].
-- **Counterfactual:** Without the convex reformulation, one would be stuck optimizing a non-convex, non-smooth objective with no convergence guarantee; the alternating algorithm provably converges to an optimal solution only because of the equivalence established in Theorem 1 [s:003][s:011].
+- **One-Sentence Insight:** A novel non-convex regularizer based on the $(2,1)$-norm of the task-coefficient matrix controls the number of features shared across tasks, and this non-convex problem is provably equivalent to a convex optimization problem solvable by an iterative alternating algorithm [s:001][s:005].
+- **The Trick:** The key construction introduces an auxiliary matrix $D \in \mathbb{S}^d_+$ and rewrites the $(2,1)$-norm penalty $\|A\|_{2,1}$ as $\sum_{t=1}^{T}\langle w_t, D^{+}w_t\rangle$ subject to a trace bound and range constraint, transforming a non-convex nonsmooth problem into a smooth convex one via Lemma 1's Cauchy–Schwarz minimizer $\hat{\lambda}_i = |b_i|/\|b\|_1$ [s:006][s:007].
+- **Counterfactual:** Without the $D$-matrix reformulation, one would be stuck optimizing a nonsmooth non-convex $(2,1)$-norm penalty directly, with no guarantee of reaching a global optimum; the convex reformulation enables a simple alternating algorithm with proven convergence [s:006][s:011].
 
 ## 1. What Was the Problem?
 
-The goal is to learn $T$ supervised tasks that share a small set of features, where each task function is $f_t(x) = \sum_{i=1}^N a_i^t h_i(x)$ with shared features $h_i$ and task-specific coefficients $a_i^t$ [s:004]. The challenge is to simultaneously learn which features are common across tasks and what the task-specific weight vectors should be, without knowing the shared features in advance [s:002]. In applications like computer vision or consumer preference modeling, many input variables exist but only a few are relevant to all tasks jointly [s:002]. The hypothesis is that the $d$-dimensional input can be projected onto a lower-dimensional subspace spanned by the shared features, captured by a matrix $U \in \mathbb{R}^{d \times N}$, so that $A = U^\top A$ recovers the task coefficients [s:004]. The original formulation seeks to minimize empirical loss plus a penalty $\|A\|_{2,1}$ that promotes row-sparsity in the $d \times T$ coefficient matrix, ensuring only a few features are selected across all tasks [s:005].
+The problem is learning sparse representations shared across multiple related supervised learning tasks, where each task $t \in \mathcal{N}_T$ has a function $f_t : \mathbb{R}^d \to \mathbb{R}$ and a dataset of $m$ input/output examples $(x_{ti}, y_{ti}) \in \mathbb{R}^d \times \mathbb{R}$ [s:004]. The hypothesis is that all tasks share a small set of features, so each function can be written as $f_t(x) = \sum_{i=1}^{N} a_{it} h_i(x)$, where $h_i$ are the shared features and $a_{it}$ are task-specific regression parameters [s:004]. The goal is to simultaneously learn the features $h_i$, the parameters $a_{it}$, and the number of features $N$ from data [s:004]. This arises in domains like computer vision (shared object-detection features across different objects) and consumer preference modeling (shared product features across different people) [s:002].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-The natural penalty $\|A\|_{2,1}$ — the sum of $\ell_2$-norms of rows — is non-convex and non-smooth as a function of the factorized variables $(A, U)$, making direct optimization intractable [s:006]. Prior multi-task methods either assumed a fixed feature set or used $\ell_1$-style penalties that select individual variables rather than learning a shared low-dimensional feature subspace [s:006]. Without a convex reformulation, there is no guarantee that iterative algorithms converge to a global optimum, and the non-smoothness of the $(2,1)$-norm prevents the use of standard gradient-based methods [s:006]. The variable selection variant (setting $U = I$) yields a convex problem but cannot discover new feature combinations — it only picks from the original $d$ coordinates [s:006][s:021].
+The natural regularizer for encouraging shared sparse features is the $(2,1)$-norm $\|A\|_{2,1}$, which computes the $\ell_2$-norms of each row of the coefficient matrix $A$ and then takes the $\ell_1$-norm of the resulting vector, thereby favoring a small number of nonzero rows [s:005]. However, this regularizer is both non-convex and nonsmooth, making direct optimization extremely difficult with no guarantee of finding a global optimum [s:006]. Prior multi-task learning methods either shrank task parameters toward a mean (like hierarchical Bayes) or used different regularization schemes, but none provided a principled convex reformulation of the $(2,1)$-norm sparsity penalty that simultaneously learns which features are shared [s:020]. The bottleneck was the lack of a tractable optimization pathway for the non-convex $(2,1)$-norm objective while preserving its row-sparsity-inducing property [s:006].
 
 ## 3. What Solution Worked
 
-The key result (Theorem 1) shows that the non-convex problem (4) is equivalent to a convex problem (7) in variables $(W, D)$ where $W = UA$ and $D$ is a $d \times d$ positive-semidefinite matrix with $\text{trace}(D) \leq 1$ and $\text{range}(W) \subseteq \text{range}(D)$ [s:006][s:007]. The convex objective is $R(W,D) = \sum_t \sum_i L(y_i^t, \langle w_t, x_i^t \rangle) + \gamma \sum_t \langle w_t, D^{+} w_t \rangle$, where $D^{+}$ is the pseudoinverse [s:006]. A small perturbation $\varepsilon > 0$ replaces $D^{+}$ with $(D + \varepsilon I)^{-1}$ to ensure strict positive definiteness, enabling a clean alternating minimization algorithm (Algorithm 1): update each $w_t$ given $D$, then update $D = (WW^\top + \varepsilon I)^{1/2} / \text{trace}((WW^\top + \varepsilon I)^{1/2})$ [s:010][s:011]. The algorithm converges to the minimizer of $R_\varepsilon$ for every $\varepsilon > 0$ (Theorem 2), and in practice converges even without perturbation [s:010][s:011].
+The solution introduces an auxiliary positive-semidefinite matrix $D$ and defines a new objective $R(W, D) = \sum_{t=1}^{T}\sum_{i=1}^{m} L(y_{ti}, \langle w_t, x_{ti}\rangle) + \gamma \sum_{t=1}^{T}\langle w_t, D^{+}w_t\rangle$, subject to $\text{trace}(D) \leq 1$ and a range constraint [s:006]. The central result (Theorem 1) proves that the original non-convex problem (4) is equivalent to this convex problem (7), with the correspondence $W = UA$ and $D = U \, \text{Diag}(\|a_i\|_2 / \|A\|_{2,1}) \, U^\top$ [s:007]. The equivalence is established via Lemma 1, which shows that $\min_{\lambda_i > 0, \sum \lambda_i \leq 1} \sum b_i^2/\lambda_i = \|b\|_1^2$ with minimizer $\hat{\lambda}_i = |b_i|/\|b\|_1$ [s:007]. An alternating minimization algorithm (Algorithm 1) then solves the convex problem by iteratively updating $W$ (supervised step) and $D$ (unsupervised step), with proven convergence to an optimal solution [s:011].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Formulate the non-convex problem:** Minimize empirical loss plus $\gamma \|A\|_{2,1}$ over factorized $A = U^\top A$, where $U \in \mathbb{R}^{d \times N}$ projects inputs to a shared subspace [s:004][s:006].
-2. **Introduce auxiliary matrix $D$:** Define $R(W,D)$ with penalty $\sum_t \langle w_t, D^{+} w_t \rangle$, constrained by $\text{trace}(D) \leq 1$ and $\text{range}(W) \subseteq \text{range}(D)$ [s:006].
-3. **Prove equivalence via Lemma 1:** For any nonzero vector $b$, $\min_{\lambda_i > 0, \sum \lambda_i \leq 1} \sum_i b_i^2 / \lambda_i = \|b\|_1$, with minimizer $\hat{\lambda}_i = |b_i| / \|b\|_1$ — this is the Cauchy–Schwarz tightness condition [s:007].
-4. **Substitute into Theorem 1:** Setting $W = UA$ and $D = U \text{Diag}(\|a_i\|_2 / \|A\|_{2,1}) U^\top$ makes $R(W,D) = E(A,U)$, proving the infima coincide [s:007].
-5. **Eliminate range constraint (Corollary):** Show $\langle w, D^{+} w \rangle = \sup \{ w^\top v + \text{trace}(ED) : 4E + vv^\top \preceq 0 \}$, yielding a smooth convex penalty without the range restriction [s:009].
-6. **Alternate minimization with $\varepsilon$-perturbation:** Update $w_t$ by solving a regularized single-task problem with penalty $\gamma \langle w, D^{-1} w \rangle$, then set $D = (WW^\top + \varepsilon I)^{1/2} / \text{trace}(\cdot)$ [s:010][s:011].
-7. **Convergence guarantee:** The objective values are non-increasing and bounded below, so iterates converge; Theorem 2 confirms convergence to the minimizer of $R_\varepsilon$ [s:011].
+1. **Define the $(2,1)$-norm penalty:** Compute $\|a_i\|_2$ for each row $i$ of the coefficient matrix $A$, then take the $\ell_1$-norm of the vector $(\|a_1\|_2, \ldots, \|a_d\|_2)$, which favors a small number of nonzero rows and thus shared features across tasks [s:005].
+2. **Introduce auxiliary matrix $D$:** Define $R(W, D)$ with penalty $\gamma \sum_t \langle w_t, D^{+} w_t \rangle$, constrained by $\text{trace}(D) \leq 1$ and $W$ in the range of $D$, transforming the nonsmooth problem into a smooth convex one [s:006].
+3. **Prove equivalence via Lemma 1:** Show that for any $b \in \mathbb{R}^d$ with $b_i \neq 0$, $\min_{\lambda_i > 0, \sum \lambda_i \leq 1} \sum b_i^2/\lambda_i = \|b\|_1^2$, with minimizer $\hat{\lambda}_i = |b_i|/\|b\|_1$, using the Cauchy–Schwarz inequality [s:007].
+4. **Establish Theorem 1:** Construct $W = UA$ and $D = U \, \text{Diag}(\|a_i\|_2/\|A\|_{2,1}) \, U^\top$ to show $\|A\|_{2,1}^2 = \sum_t \langle w_t, D^{+} w_t \rangle$, proving the non-convex problem (4) equals the convex problem (7) [s:007].
+5. **Prove convexity of the penalty:** Express $f(w, D) = \sup\{w^\top v + \text{trace}(ED) : 4E + vv^\top \in \mathbb{S}^-_d\}$ as a supremum of convex functions, establishing that $\langle w, D^{+}w \rangle$ is jointly convex in $(w, D)$ [s:009].
+6. **Design Algorithm 1:** Alternate between a supervised step (solve $T$ independent regularized problems for each $w_t$ given $D$) and an unsupervised step (update $D = (WW^\top + \varepsilon I)^{1/2} / \text{trace}(WW^\top + \varepsilon I)^{1/2}$), with proven convergence for every $\varepsilon > 0$ [s:011].
+7. **Extend to nonlinear kernels:** Use a representer theorem (Theorem 4) to show optimal solutions lie in the span of training features, reducing the problem to $\delta \times T$ variables where $\delta \leq mT$, solved via Algorithm 2 with kernel trick [s:013][s:014].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-We verify Lemma 1's identity: for a fixed vector $b \in \mathbb{R}^d$, the minimum of $\sum_i b_i^2 / \lambda_i$ over $\lambda_i > 0$ with $\sum_i \lambda_i \leq 1$ equals $\|b\|_1$, attained at $\hat{\lambda}_i = |b_i| / \|b\|_1$ [d:toy_check].
+We verify the key identity from Lemma 1: for a vector $b \in \mathbb{R}^d$, the minimum of $\sum_i b_i^2 / \lambda_i$ over $\lambda_i > 0$ with $\sum_i \lambda_i \leq 1$ equals $\|b\|_1^2$, achieved at $\hat{\lambda}_i = |b_i| / \|b\|_1$ [d:toy_check]. This is the algebraic engine behind Theorem 1's equivalence proof [s:007].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Fixed test vector for Lemma 1 verification
+# Fixed test vector b
 b = np.array([3.0, -4.0, 0.0, 2.0])
+
+# Compute ||b||_1 and ||b||_1^2
 b_abs = np.abs(b)
-norm_b1 = np.sum(b_abs)  # ||b||_1 = 9.0
+b_norm1 = b_abs.sum()  # = 9.0
+b_norm1_sq = b_norm1 ** 2  # = 81.0
 
-# Optimal λ from Lemma 1: λ̂_i = |b_i| / ||b||₁ (only for b_i ≠ 0)
+# Compute the minimizer lambda_i = |b_i| / ||b||_1
+# Only consider nonzero entries (Lemma 1 requires b_i != 0)
 mask = b_abs > 0
-lam_hat = b_abs[mask] / norm_b1  # [3/9, 4/9, 2/9] = [1/3, 4/9, 2/9]
+lam_hat = b_abs[mask] / b_norm1  # normalized weights
 
-# Verify constraint: Σ λ̂_i = 1
-assert np.isclose(np.sum(lam_hat), 1.0, rtol=1e-12), "Constraint violated"
+# Verify sum of lambda_i equals 1
+assert np.isclose(lam_hat.sum(), 1.0), "Sum of lambdas must be 1"
 
-# Compute objective at optimal λ: Σ b_i² / λ̂_i
-# Note: b_i² / (|b_i| / ||b||₁) = |b_i| * ||b||₁, so sum = ||b||₁ * Σ|b_i| = ||b||₁²
-obj_at_opt = np.sum(b[mask]**2 / lam_hat)
+# Compute sum of b_i^2 / lambda_i at the minimizer
+b_nonzero_sq = b[mask] ** 2
+objective_at_min = (b_nonzero_sq / lam_hat).sum()
 
-# Verify it equals ||b||₁² = 81.0 (not ||b||₁)
-assert np.isclose(obj_at_opt, norm_b1**2, rtol=1e-12), \
-    f"Lemma 1 failed: {obj_at_opt} != {norm_b1**2}"
+# This should equal ||b||_1^2
+assert np.isclose(objective_at_min, b_norm1_sq), \
+    f"Expected {b_norm1_sq}, got {objective_at_min}"
 
-# Verify it's a minimum: perturb λ and check objective increases
-lam_pert = lam_hat.copy()
-lam_pert[0] *= 1.1  # increase first λ by 10%
-lam_pert = lam_pert / np.sum(lam_pert)  # renormalize to satisfy constraint
-obj_pert = np.sum(b[mask]**2 / lam_pert)
-assert obj_pert >= norm_b1**2 - 1e-12, "Not a minimum!"
+# Verify it's indeed the minimum by perturbing one lambda
+lam_perturbed = lam_hat.copy()
+lam_perturbed[0] *= 1.1  # increase first lambda
+lam_perturbed /= lam_perturbed.sum()  # renormalize
+objective_perturbed = (b_nonzero_sq / lam_perturbed).sum()
+assert objective_perturbed > b_norm1_sq, "Perturbation should increase objective"
 ```
 
-The assertion confirms that plugging $\hat{\lambda}_i = |b_i| / \|b\|_1$ into $\sum b_i^2 / \lambda_i$ yields exactly $\|b\|_1$, and any perturbation that maintains the constraint yields a larger value [d:toy_check].
+The assertion confirms that at $\hat{\lambda}_i = |b_i|/\|b\|_1$, the objective $\sum b_i^2/\lambda_i$ achieves exactly $\|b\|_1^2 = 81.0$, and any perturbation increases it, verifying the minimizer identity from Lemma 1 [d:toy_check][s:007].
 
 ## 6. Verification & Where It Breaks
 
-**Empirical verification:** On synthetic data with known ground-truth features, the algorithm recovers the correct feature subspace — the Frobenius norm of the difference between learned and true $D$ matrices decreases as more tasks are learned jointly [s:017]. On the conjoint analysis dataset (180 tasks, 20 computers), MTL-FEAT with a Gaussian kernel achieves RMSE of 1.85, outperforming independent learning (3.88) and matching hierarchical Bayes (1.90) [s:020]. On school data, MTL-FEAT with linear kernel explains 26.7 ± 2.0% variance, beating independent learning (23.8 ± 2.1%) [s:022].
+**Empirical verification:** On synthetic data with known ground-truth features, the algorithm correctly recovers the shared feature structure — the learned matrix $A$ shows large entries only in the rows corresponding to true features [s:017][s:019]. On the conjoint analysis experiment (180 tasks, 20 computer attributes), MTL-FEAT with a Gaussian kernel achieved RMSE of 1.85, outperforming Independent (3.88) and matching Hierarchical Bayes (1.90) [s:020]. On school data, MTL-FEAT with a linear kernel achieved explained variance of 26.7 ± 2.0%, beating Independent (23.8 ± 2.1%) and variable selection (24.8 ± 2.0%) [s:022].
 
-**Where it breaks:** The variable selection variant (constraining $D$ to be diagonal) underperforms feature learning — on the conjoint data it yields RMSE 2.01 vs. 1.85 for the full method [s:020][s:021]. The method assumes tasks share features in a linear (or kernel) subspace; if tasks are unrelated, multi-task learning provides no benefit [s:003]. The $\varepsilon$-perturbation is needed for theoretical convergence but in practice the unperturbed algorithm also converges, though without a formal guarantee [s:010]. The kernel extension (Algorithm 2) requires computing an orthogonal basis from training data, limiting scalability to $\delta \leq mT$ dimensions [s:014][s:015].
+**Where it breaks:** The variable selection variant (constraining $D$ to be diagonal) led to inferior performance compared to full feature learning, suggesting that learning linear combinations of features (rather than selecting individual variables) is critical [s:021]. The method assumes tasks share a small set of features in a linear (or kernel) representation; if tasks are unrelated or share nonlinear structure not captured by the kernel, the $(2,1)$-norm sparsity assumption fails [s:003]. The convergence guarantee requires the perturbation parameter $\varepsilon > 0$; without it, theoretical convergence is not guaranteed because the ranges of $W$ and $D$ remain equal throughout [s:010].

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2065180801",
   "md_path": "streams/mathematics/solved/2008-convex-multi-task-feature-learning-w2065180801.md",
-  "md_sha256": "b1fe26d82ea51f466000aa401885980679dce5d9e7d18fee2a5dea68e6cb9f07",
+  "md_sha256": "6d5bbc205adb4837ceac4e815df39767a8acb460711f1f3024069464f8c1e12d",
   "source_sha256": "2789f5ee4cc77db23bbeedf916780ff28659edd064e39b78e62d5e9cbf3addcc",
   "canonical_title": "Convex multi-task feature learning",
   "canonical_year": 2008,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:36:38.104742+00:00"
+  "verified_at": "2026-12-09T06:58:37.313098+00:00"
 }
