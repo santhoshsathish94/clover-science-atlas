@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1909.03272",
+  "md_path": "streams/engineering/solved/2019-intelligent-reflecting-surface-enhanced-ofdm-channel-estimation-and-arxiv-1909.03272.md",
+  "md_sha256": "be8b218a3960dafc7b05ebedddf256af87551c40aefab032897e254fca059bee",
+  "source_sha256": "324132fd8120a0c0c3c29d4e3505fff92fe5098db963e038e4ad2f17f0dcc364",
+  "canonical_title": "Intelligent Reflecting Surface-Enhanced OFDM: Channel Estimation and Reflection Optimization",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:02:35.988435+00:00"
+}
