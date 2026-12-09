@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2113926057",
+  "md_path": "streams/ai-solved-science/solved/2005-mcmc-based-particle-filtering-for-tracking-a-variable-number-of-inte-w2113926057.md",
+  "md_sha256": "ed4bfa6b6ae148e8c987bb633bdac3459ceefbad7cd2a446d8e1106f0954cbbc",
+  "source_sha256": "4398eafd61405cf180ca8c0a5836683516aa54d665f03fbe8e1b965520d08688",
+  "canonical_title": "MCMC-based particle filtering for tracking a variable number of interacting targets",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:19:28.616354+00:00"
+}
