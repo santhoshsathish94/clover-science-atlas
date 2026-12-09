@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-4159666",
   "md_path": "streams/chemistry/solved/2014-accurate-proteome-wide-label-free-quantification-by-delayed-normaliz-pmc-4159666.md",
-  "md_sha256": "9c25a8b494fcebed2f8752e77f98f7422e9bbce2b8f1b8851f3312dcaa08a0c8",
+  "md_sha256": "96261c2eec8d7349708ff54dba1f88a4391b5289810a85e02404d8a94be4d587",
   "source_sha256": "4d180eaa082e725ed85a544b981ac7376f80bfc647927fa3ef36a560aad73d3e",
   "canonical_title": "Accurate Proteome-wide Label-free Quantification by Delayed Normalization and Maximal Peptide Ratio Extraction, Termed MaxLFQ",
   "canonical_year": 2014,
-  "epistemic_status": "replicated",
+  "epistemic_status": "benchmark",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:09:51.203756+00:00"
+  "verified_at": "2026-12-09T06:05:01.006250+00:00"
 }
