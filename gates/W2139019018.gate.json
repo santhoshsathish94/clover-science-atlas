@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2139019018",
+  "md_path": "streams/earth-climate/solved/2015-international-geomagnetic-reference-field-the-12th-generation-w2139019018.md",
+  "md_sha256": "d17da3def5fb2c9cb94d02c5c87a1881c10a2c6edd7c53a6da5aa1234ac15158",
+  "source_sha256": "dd52edbe34864ef3701c1eea02ac49a06e220c243780111fac7fb49fdf52d303",
+  "canonical_title": "International Geomagnetic Reference Field: the 12th generation",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:55:39.693420+00:00"
+}
