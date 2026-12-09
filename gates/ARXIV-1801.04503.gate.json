@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1801.04503",
+  "md_path": "streams/computer-science/solved/2019-multivariate-lstm-fcns-for-time-series-classification-arxiv-1801.04503.md",
+  "md_sha256": "cf545874a35cdc2885adf8520786ec269294d2452d2f4992e63c1e5309a2e19a",
+  "source_sha256": "5a073950f85eaf9d81f8e0f022455c5af6bb675c0f291c3abbac25c0a5d98d6b",
+  "canonical_title": "Multivariate LSTM-FCNs for time series classification",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:49:17.206576+00:00"
+}
