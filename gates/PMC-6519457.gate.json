@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6519457",
+  "md_path": "streams/biology-genetics/solved/2019-protocol-update-for-large-scale-genome-and-gene-function-analysis-wi-pmc-6519457.md",
+  "md_sha256": "d7f7d539c7a53c5217b491a2c2321377f218edb28b5aa96329927ac9348b4e48",
+  "source_sha256": "6f8fcad627a047baa94f000107d8fca4fd92ea14bfc9bddba89060d17088c2f9",
+  "canonical_title": "Protocol Update for large-scale genome and gene function analysis with the PANTHER classification system (v.14.0)",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:40:17.532939+00:00"
+}
