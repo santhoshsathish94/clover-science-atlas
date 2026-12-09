@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13436765",
+  "md_path": "streams/physics/solved/2026-igraph-1-0-enables-fast-and-robust-network-analysis-across-programmi-pmc-13436765.md",
+  "md_sha256": "976a07a616b8040e6fde6bd008013d24fd2c0b28a550e543ec300b0852ffbac0",
+  "source_sha256": "7613786d590fac4af98468cfdcb986310abf8654c4da8ffbf08d6a851967c324",
+  "canonical_title": "igraph 1.0 enables fast and robust network analysis across programming languages",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 2,
+  "errors": [],
+  "verified_at": "2026-12-09T09:38:00.671220+00:00"
+}
