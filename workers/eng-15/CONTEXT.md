@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:59 UTC] `PMC-6206507` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:00 UTC] `PMC-4091761` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:00 UTC] `PMC-4782964` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:00 UTC] `PMC-3769938` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
@@ -27,3 +26,4 @@ Extract circuit/coding/measurement bottleneck, exact neural computation or optic
 - [2026-12-09 02:05 UTC] `PMC-7213778` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:06 UTC] `PMC-2861655` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:07 UTC] `PMC-10172144` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 15, in <module>\nAssertionError: Superposition identity failed: 1.1353352832366128 vs 1.6065306597126334'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 02:08 UTC] `PMC-5505565` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
