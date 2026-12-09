@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1307.5928",
+  "md_path": "streams/mathematics/solved/2013-understanding-predictive-information-criteria-for-bayesian-models-arxiv-1307.5928.md",
+  "md_sha256": "e419371d90621c338079b2a50f38666a0a4fbdb65ac2b0e902fe965567a29728",
+  "source_sha256": "68c6c6f242e2af7874ae7d8196c8acb0892e4a36dcbd86cb92a2cb03060f80a4",
+  "canonical_title": "Understanding predictive information criteria for Bayesian models",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:25:13.627349+00:00"
+}
