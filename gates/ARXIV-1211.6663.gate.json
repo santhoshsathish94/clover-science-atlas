@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1211.6663",
+  "md_path": "streams/computer-science/solved/2012-bat-algorithm-a-novel-approach-for-global-engineering-optimization-arxiv-1211.6663.md",
+  "md_sha256": "a7ce0e8e1f3c732e97c49b5946d049e98cfc9e9e5220278c37ceaf143394b196",
+  "source_sha256": "5dca50616509d85b32d7659f813aac54777833b3fc9448ee9bc392340d825815",
+  "canonical_title": "Bat algorithm: a novel approach for global engineering optimization",
+  "canonical_year": 2012,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:44:07.623398+00:00"
+}
