@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4781395",
+  "md_path": "streams/economics/solved/2015-methods-for-the-estimation-of-the-national-institute-for-health-and-pmc-4781395.md",
+  "md_sha256": "3f51b83a014e0d821fc1c2738f198ae389f2850a0056588e52e8744e8374e0d3",
+  "source_sha256": "2da63ce0094ce4e48e89f0e7d1ea0ae1db49b104ce0c18d80b0ebb075d483f88",
+  "canonical_title": "Methods for the estimation of the National Institute for Health and Care Excellence cost-effectiveness threshold",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:48:19.467801+00:00"
+}
