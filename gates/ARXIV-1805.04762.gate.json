@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1805.04762",
+  "md_path": "streams/chemistry/solved/2018-motion-of-a-brownian-molecule-in-the-presence-of-reactive-boundaries-arxiv-1805.04762.md",
+  "md_sha256": "ff758107b0a7daf00e55d29c3416ba87f8f5091b6b1f43e05f96123331ecb5bd",
+  "source_sha256": "c3f074c0f66247ec55916d8379cffd247aa9c6bdb7cf4e2714e1f87a8bfcde15",
+  "canonical_title": "Motion of a Brownian molecule in the presence of reactive boundaries",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:41:21.725557+00:00"
+}
