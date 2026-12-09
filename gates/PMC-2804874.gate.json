@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-2804874",
   "md_path": "streams/medicine/solved/2009-a-multicenter-randomized-trial-of-treatment-for-mild-gestational-dia-pmc-2804874.md",
-  "md_sha256": "d6c54b4ea45114203eca5a0c5494c114e4eea203f924a9de9ddbb116bbb5d1cc",
+  "md_sha256": "15641ab46d3fe41dcdcc834860007ea4bd5c78823915068602a83bd0be06b4fa",
   "source_sha256": "f2401ebc2924656828acc662370a2ecd1feb468fb767b98bdfadc473887249ca",
   "canonical_title": "A Multicenter, Randomized Trial of Treatment for Mild Gestational Diabetes",
   "canonical_year": 2009,
-  "epistemic_status": "replicated",
+  "epistemic_status": "trial_evidence",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:07:48.549211+00:00"
+  "verified_at": "2026-12-09T05:42:54.615514+00:00"
 }
