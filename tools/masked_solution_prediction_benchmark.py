@@ -184,9 +184,9 @@ def run_benchmark(max_items: int = 30) -> dict[str, Any]:
         o_wi = _parse_json_obj(wi_outs[idx])
         gt = it["gt_op"]
         n1 = str(o_no.get("top1_operator") or "")
-        n3 = [str(x) for x in (o_no.get("top3_operators") or [n1])]
+        n3 = ([n1] + [str(x) for x in (o_no.get("top3_operators") or []) if str(x) != n1])[:3]
         w1 = str(o_wi.get("top1_operator") or "")
-        w3 = [str(x) for x in (o_wi.get("top3_operators") or [w1])]
+        w3 = ([w1] + [str(x) for x in (o_wi.get("top3_operators") or []) if str(x) != w1])[:3]
         no_t1 += int(n1 == gt)
         no_t3 += int(gt in n3[:3])
         wi_t1 += int(w1 == gt)
@@ -213,6 +213,7 @@ def run_benchmark(max_items: int = 30) -> dict[str, Any]:
     bdir.mkdir(parents=True, exist_ok=True)
     md_out = [
         "# Post-Cutoff (`2025–2026`) Masked-Solution Prediction Benchmark (`v1`)\n",
+        "- **Methodological Caveat (v1):** `problem_structure` was read from the record's domain-light problem slots (with title, authors, `the_trick`, and `operator_card` masked); `v2` will extract `problem_structure` strictly from pre-method introduction spans only.",
         "- **Purpose:** Evaluates predictive utility (not retrospective explanation) on **post-cutoff `2025–2026` breakthroughs** with title, authors, solution, and operator card completely masked.",
         "- **Input Shown:** Only `problem_structure` (`objects`, `unknown`, `constraints`, `objective`, `regime`) + `failed_attempts`.",
         "- **Arms Compared (Paired Within-Problem, `T = 0`):** `no_atlas` (zero retrieval) vs `with_atlas` (top-5 structurally analogous *other* solved problems retrieved from PostgreSQL `problem_structures` `GIN(fts_struct)`, excluding target).\n",
