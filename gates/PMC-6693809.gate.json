@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6693809",
+  "md_path": "streams/mathematics/solved/2019-accounting-for-missing-data-in-statistical-analyses-multiple-imputat-pmc-6693809.md",
+  "md_sha256": "a5e9e11abfcac444bd27bd0097e41e44ad3351067e5df238b27c83168fb45775",
+  "source_sha256": "eb259b403e833317575545786603ed400387cac1cda92d883bc06ce47749e6b0",
+  "canonical_title": "Accounting for missing data in statistical analyses: multiple imputation is not always the answer",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:10:36.984150+00:00"
+}
