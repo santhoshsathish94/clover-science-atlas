@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2107.06829",
+  "md_path": "streams/computer-science/solved/2022-fast-lio2-fast-direct-lidar-inertial-odometry-arxiv-2107.06829.md",
+  "md_sha256": "791710a820df6e1d559bb69e9a0f5b2e811223412af9d7ab69087d13d5badd5a",
+  "source_sha256": "dcbd65d39d105940ce1a0a4633916c38d19757566b5eddb473960e149a9229dd",
+  "canonical_title": "FAST-LIO2: Fast Direct LiDAR-Inertial Odometry",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:53:31.555919+00:00"
+}
