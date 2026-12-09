@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3056408",
+  "md_path": "streams/neuroscience/solved/2010-pericytes-control-key-neurovascular-functions-and-neuronal-phenotype-pmc-3056408.md",
+  "md_sha256": "bc6661815cd65288cac3e0f413e2ecde07b1dd9f60b4f34a1350be9d4aca3274",
+  "source_sha256": "88ceec731d2f8f7c439736ddfa2527507a706037ceb9c404af9e47360f546bcb",
+  "canonical_title": "Pericytes Control Key Neurovascular Functions and Neuronal Phenotype in the Adult Brain and during Brain Aging",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:33:26.785221+00:00"
+}
