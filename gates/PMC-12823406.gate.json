@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-12823406",
   "md_path": "streams/ai-solved-science/solved/2026-ai-enabled-virtual-spatial-proteomics-from-histopathology-for-interp-pmc-12823406.md",
-  "md_sha256": "547a88f74a33d5019b2c2cba4d3c49ea7c2a8984c3bc0aa4728a3819bd0433ec",
+  "md_sha256": "022a0cf4bdf9b5ab977fdb34e76db6635b43363e8b38d8e27c6035d616281455",
   "source_sha256": "fa9732aff8e406bbba0909f3f98a3335bc1ef5d5cce69c68510f0dc315badfd6",
   "canonical_title": "AI-enabled virtual spatial proteomics from histopathology for interpretable biomarker discovery in lung cancer",
   "canonical_year": 2026,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T10:19:45.220693+00:00"
+  "verified_at": "2026-12-09T10:20:09.819535+00:00"
 }

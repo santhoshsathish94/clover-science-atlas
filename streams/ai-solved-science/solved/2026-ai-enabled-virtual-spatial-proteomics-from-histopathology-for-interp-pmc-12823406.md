@@ -191,26 +191,26 @@ provenance:
   memory_snapshot_sha: 7894d72fef62
   domain_engineer:
     role: eng-02
-    exec_on: eng-02
-    box: BoxA
-    port: '19002'
-    tok_s: 65.1
+    exec_on: eng-14
+    box: BoxD
+    port: '19014'
+    tok_s: 63.44
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-13
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-13
+    box: BoxD
   intake_triage:
     role: eng-11
     exec_on: eng-14
     box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
