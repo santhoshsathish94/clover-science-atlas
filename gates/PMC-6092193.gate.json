@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6092193",
+  "md_path": "streams/biology-genetics/solved/2018-coactivator-condensation-at-super-enhancers-links-phase-separation-a-pmc-6092193.md",
+  "md_sha256": "916d96d9bfee11124eda07aa902033ab94d7522e9e985e687032f7106fe20171",
+  "source_sha256": "01b91b39fbd9fe658b8633df585efc75af6c5bba9989fbba96123e9238baff05",
+  "canonical_title": "Coactivator condensation at super-enhancers links phase separation and gene control",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:55:52.937766+00:00"
+}
