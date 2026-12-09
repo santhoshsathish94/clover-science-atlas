@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:09 UTC] `ARXIV-2207.05944` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 23:14 UTC] `ARXIV-2209.03460` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-08 23:22 UTC] `ARXIV-2302.02554` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-08 23:23 UTC] `ARXIV-2301.04917` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:2', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 31, in <module>\nAssertionError: Expected s=-2 for honeycomb, got 11.001451377465898'] — avoid ungrounded glosses/unta
@@ -19,3 +18,4 @@
 - [2026-12-09 00:12 UTC] `ARXIV-1105.5827` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
 - [2026-12-09 00:17 UTC] `ARXIV-1107.3902` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 00:24 UTC] `ARXIV-1112.0640` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 00:30 UTC] `ARXIV-1206.4896` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
