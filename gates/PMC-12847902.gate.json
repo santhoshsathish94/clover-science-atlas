@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12847902",
+  "md_path": "streams/medicine/solved/2026-the-glymphatic-system-clears-amyloid-beta-and-tau-from-brain-to-plas-pmc-12847902.md",
+  "md_sha256": "fe3bfb0d65a4e306d5c92130af070517a31fc250acbc6cb8c4465c8b8c090832",
+  "source_sha256": "9d3baf3ee629847d73f215072af5c63944c9f2749225099ae38034316341b498",
+  "canonical_title": "The glymphatic system clears amyloid beta and tau from brain to plasma in humans",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:52:50.179356+00:00"
+}
