@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2799520",
+  "md_path": "streams/earth-climate/solved/2010-validation-of-the-its2-region-as-a-novel-dna-barcode-for-identifying-pmc-2799520.md",
+  "md_sha256": "3bd736d737d1307c388fda8516d07969fb5e5fdc81b655af9e5532be719fc7f6",
+  "source_sha256": "1d69a682d05ffe3fb0f67becaec2ac619bb12e0e54469a0d3dc1b846374d263f",
+  "canonical_title": "Validation of the ITS2 Region as a Novel DNA Barcode for Identifying Medicinal Plant Species",
+  "canonical_year": 2010,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:39:03.156850+00:00"
+}
