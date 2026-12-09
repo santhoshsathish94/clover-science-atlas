@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5928078",
+  "md_path": "streams/engineering/solved/2018-highly-nitrogen-doped-carbon-nanofibers-with-superior-rate-capabilit-pmc-5928078.md",
+  "md_sha256": "ee6ad39de609aaa7245cbc70300c9276d63c3a6d8e3a2ea34e430a4c04b830aa",
+  "source_sha256": "c18e3dce908e0622b6bd82cb912670f93ee1859504279560922ab425dcca78bc",
+  "canonical_title": "Highly nitrogen doped carbon nanofibers with superior rate capability and cyclability for potassium ion batteries",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:54:13.904797+00:00"
+}
