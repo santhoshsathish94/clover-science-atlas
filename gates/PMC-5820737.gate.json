@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5820737",
   "md_path": "streams/ai-solved-science/solved/2017-diagnostic-assessment-of-deep-learning-algorithms-for-detection-of-l-pmc-5820737.md",
-  "md_sha256": "596d80def44ed4b7774120d05946ff5f0dc0dbf57c1d260e5070270ecb7312fb",
+  "md_sha256": "819bcf9d231ba7d46a4a46be48cffc062a1abcd8ab518928a92cfbeec45d308c",
   "source_sha256": "8c1c26689f01780409f0b291dce9f6d17ef08968346b778d3974ca3857a29ecd",
   "canonical_title": "Diagnostic Assessment of Deep Learning Algorithms for Detection of Lymph Node Metastases in Women With Breast Cancer",
   "canonical_year": 2017,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:50:58.316631+00:00"
+  "verified_at": "2026-12-09T04:35:45.596787+00:00"
 }

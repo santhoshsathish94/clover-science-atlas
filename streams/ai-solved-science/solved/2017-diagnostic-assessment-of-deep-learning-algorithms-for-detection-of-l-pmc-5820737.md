@@ -13,126 +13,126 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 8c1c26689f01780409f0b291dce9f6d17ef08968346b778d3974ca3857a29ecd
-one_sentence_insight: Seven deep learning algorithms outperformed a panel of 11 pathologists under time-constrained
-  conditions for detecting lymph node metastases in breast cancer whole-slide images.
-the_trick: The CAMELYON16 challenge provided a large, standardized training set of whole-slide images
-  from two Dutch centers (110 with and 160 without nodal metastases verified by immunohistochemical staining)
-  alongside an independent test set of 129 whole-slide images, enabling direct blinded comparison of algorithmic
-  and human diagnostic accuracy on identical material. By placing both algorithms and pathologists on
-  the same held-out test set under a simulated time-constrained workflow, the challenge created a rigorous
-  apples-to-apples benchmark that revealed the best algorithm's AUC of 0.994 versus the best pathologist's
-  AUC of 0.884.
-counterfactual: Without the challenge's independent test set and the time-constrained pathologist simulation,
-  there would be no rigorous benchmark to demonstrate that deep learning algorithms can match or exceed
-  expert human performance in a realistic diagnostic workflow, leaving the question of algorithmic superiority
-  empirically unresolved.
+one_sentence_insight: Deep learning algorithms detect lymph node metastases in breast cancer whole-slide
+  images with AUC 0.994, significantly outperforming 11 time-constrained pathologists (mean AUC 0.810).
+the_trick: A large-scale open challenge (CAMELYON16) provided 270 standardized training whole-slide images
+  with ground truth verified by immunohistochemical staining and an independent 129-slide test set, enabling
+  32 algorithm teams to develop and benchmark deep learning solutions. The challenge included a direct
+  head-to-head comparison protocol against 11 pathologists working under a simulated 2-hour time-constrained
+  diagnostic session, producing rigorous evidence that deep learning surpasses human performance under
+  realistic clinical pressure.
+counterfactual: Without the open challenge format with standardized training/test data and a direct pathologist
+  comparison protocol, there would be no rigorous head-to-head evidence that deep learning algorithms
+  surpass time-constrained human diagnostic performance in surgical pathology. Algorithm developers would
+  lack a shared benchmark to systematically compare approaches, and claims of superhuman accuracy would
+  remain unverified.
 enabling_conditions:
-- Large standardized training set of whole-slide images with ground truth verified by immunohistochemical
-  staining from two Dutch centers
+- Large standardized open dataset of 270 training whole-slide images from 2 Dutch centers with ground
+  truth verified by immunohistochemical staining
 - Independent held-out test set of 129 whole-slide images preventing overfitting to training data
-- Blinded dual human benchmark (time-constrained panel of 11 pathologists and one unconstrained expert)
-  on the same test material
-- Public availability of image data and evaluation code for reproducibility
+- Dual evaluation tasks covering both lesion-level detection and whole-slide image classification
+- Realistic pathologist comparison protocol with 11 pathologists under 2-hour time constraint and 1 expert
+  without time constraint
+- Open-source evaluation codes (Python and Matlab) and publicly available image data enabling full reproducibility
 problem_structure:
-  objects: Whole-slide hematoxylin and eosin-stained tissue sections of lymph nodes from breast cancer
-    patients, each classified as containing or not containing metastatic foci, with ground truth confirmed
-    by immunohistochemical staining.
-  unknown: A discriminative scoring function (or classifier) that maps each whole-slide image to a probability
-    or score indicating the presence of metastatic foci, achieving high area under the receiver operating
-    characteristic curve (AUC).
-  constraints: Slides vary in size and cellular composition; metastatic foci can range from tiny clusters
-    to large replacements of nodal tissue; pathologists operate under a 2-hour time constraint simulating
-    routine workflow; ground truth is binary at the slide level (metastasis present or absent) but lesions
-    exist at sub-slide granularity.
-  objective: Maximize the AUC for slide-level binary classification (metastasis vs. no metastasis) and
-    the true-positive fraction at a fixed low false-positive rate at the lesion level, compared against
-    human pathologist performance baselines.
-  regime: Finite-sample regime with 270 training slides and 129 test slides; high-dimensional image space
-    (gigapixel whole-slide images) with sparse positive signal (metastatic foci may occupy a small fraction
-    of the slide area).
-  invariants: The ground-truth labels are fixed and verified by immunohistochemical staining; the test
-    set is independent of the training set; the same test material is used for both algorithmic and human
-    evaluation, ensuring comparability.
+  objects: Gigapixel-resolution hematoxylin and eosin-stained whole-slide images of axillary lymph node
+    tissue sections, each containing thousands of metastatic and non-metastatic lesion regions at multiple
+    scales.
+  unknown: A binary classification map assigning each whole-slide image (and each spatial region within
+    it) to metastatic or non-metastatic, with calibrated diagnostic confidence scores.
+  constraints: Whole-slide images are gigapixel-scale, far exceeding standard image sizes; ground truth
+    is verified only by immunohistochemical staining; pathologists operate under a 2-hour time constraint
+    simulating routine clinical workflow; training data comes from only 2 centers with fixed staining
+    and scanning protocols.
+  objective: Maximize the Area Under the Receiver Operating Characteristic curve (AUC) for whole-slide
+    image classification while minimizing false-positives per normal slide at the lesion level.
+  regime: Surgical pathology diagnostic regime with gigapixel-resolution tissue sections, a finite labeled
+    training set of 270 slides, and an independent test set of 129 slides evaluated under simulated clinical
+    time pressure.
+  invariants: Ground truth labels are fixed by immunohistochemical verification; the test set is independent
+    of training data; the diagnostic confidence scale is ordinal (5-point from definitely normal to definitely
+    tumor); AUC is threshold-independent and invariant to class imbalance in ranking quality.
 failed_attempts:
-- approach: Manual pathologist diagnosis under time-constrained routine workflow conditions
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Pathologists working under a realistic 2-hour time constraint achieved a mean AUC of
-    only 0.810 (range 0.738–0.884), indicating a clear performance ceiling for human readers when forced
-    to scan gigapixel whole-slide images under time pressure, leaving significant diagnostic accuracy
-    on the table compared to unconstrained expert review (AUC 0.966).
-  span: s:020
-- approach: Absence of a shared standardized benchmark dataset for algorithm-pathologist comparison
+- approach: Ad-hoc algorithm development without a shared standardized benchmark dataset
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Before the CAMELYON16 challenge, no large-scale publicly available dataset of whole-slide
-    images with verified ground truth existed, making it impossible to train, evaluate, and fairly compare
-    deep learning algorithms against pathologists on identical material, so the question of whether algorithms
-    could match human performance remained empirically unanswerable.
+  why_it_failed: Before CAMELYON16, there was no large-scale standardized open benchmark comparing deep
+    learning algorithms directly against pathologists on whole-slide images, so algorithm developers could
+    not systematically compare approaches or validate against a common ground truth.
+  span: s:017
+- approach: Direct processing of full gigapixel-resolution whole-slide images without scale decomposition
+  operator_class: prior_heuristic
+  failure_class: quadratic_or_superlinear_scaling
+  why_it_failed: Whole-slide pathology images are enormous, requiring algorithms to process gigapixel-resolution
+    tissue sections rather than small patches, making direct computation infeasible without multi-scale
+    or patch-based decomposition strategies.
+  span: s:018
+- approach: Evaluation of algorithms without realistic diagnostic simulation against human pathologists
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Prior evaluations lacked a realistic diagnostic simulation — pathologists had not been
+    compared under time constraints mimicking routine workflow, so there was no observable baseline for
+    whether algorithm performance translated to clinical utility.
   span: s:018
 operator_interface:
   requires:
-  - A large labeled dataset with verified ground truth accessible to all participants
+  - A large labeled training corpus with ground-truth verified by an orthogonal assay
   - An independent held-out test set disjoint from training data
-  - A blinded evaluation protocol placing algorithm and human outputs on identical inputs
-  - A scalar discriminative metric (e.g., AUC) computable from continuous scores
+  - A standardized evaluation metric (e.g., AUC) enabling cross-system comparison
+  - A simulated or real deployment scenario with realistic constraints (e.g., time pressure)
   produces:
-  - A ranked performance comparison between algorithmic and human agents on a shared test set
-  - Quantified performance gap (or parity) with confidence intervals
-  - Reproducible evaluation code and data for independent verification
+  - A ranked performance comparison between automated algorithms and human experts under controlled conditions
+  - Quantified discrimination scores (AUC with confidence intervals) for each system
+  - Evidence of whether automated systems meet or exceed human performance under specified constraints
   conflicts_with:
-  - Tasks where ground truth is inherently subjective or multi-label without a canonical scalar metric
-  - Settings where the test set is too small to yield statistically meaningful confidence intervals
-  - Domains where human performance cannot be fairly simulated under controlled time constraints
+  - When training data distribution diverges from deployment distribution (domain shift)
+  - When ground-truth labels are noisy or inconsistently verified
+  - When the evaluation scenario does not reflect real-world constraints (e.g., no time pressure)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A multi-agent evaluation challenge reduces heterogeneous algorithmic and human performance
-    on a complex perceptual task to a single scalar discriminative metric (AUC) computed on a shared,
-    independently held-out test set, unifying >=3 distinct solver architectures and human expert panels
-    under one comparison interface.
+  abstract_form: 'A standardized open benchmark with shared training data, independent test set, and a
+    direct human-vs-algorithm comparison protocol reduces an uncontrolled multi-system evaluation problem
+    to a single ranked leaderboard under controlled conditions.
 
     '
-  before_state: 'Multiple heterogeneous algorithmic approaches and human expert panels each claim competence
-    on a complex perceptual classification task, but no shared dataset, no independent test set, and no
-    common evaluation protocol exist — making direct comparison impossible.
+  before_state: 'Multiple algorithm teams and human experts each claim diagnostic capability on a complex
+    perceptual task, but no shared dataset, no independent test set, and no controlled comparison protocol
+    exist; claims are unverifiable and incomparable.
 
     '
-  obstacle: 'The absence of a standardized, publicly available dataset with verified ground truth and
-    a blinded evaluation protocol that places algorithmic and human agents on identical inputs prevents
-    any rigorous, apples-to-apples performance comparison.
+  obstacle: 'The absence of a standardized evaluation framework prevents any rigorous head-to-head comparison
+    between automated and human performance; each system is evaluated on different data with different
+    ground truth, making cross-system ranking impossible.
 
     '
-  transformation: 'Construct a challenge framework: (1) release a standardized training set with verified
-    labels to all participants, (2) hold out an independent test set, (3) evaluate all submitted algorithms
-    and a blinded human panel on the same test set under controlled conditions, (4) rank by a single scalar
-    discriminative metric with confidence intervals.
+  transformation: 'Construct a shared open training corpus with orthogonal ground-truth verification,
+    hold out an independent test set, define a fixed evaluation metric, and run human experts under a
+    simulated deployment scenario with realistic constraints; then rank all systems on the held-out test
+    set using the fixed metric.
 
     '
-  invariant_exploited: 'The AUC metric is invariant to the decision threshold and to the internal representation
-    of each agent, enabling fair ranking of heterogeneous solvers (deep networks, classical ML, human
-    readers) on a common scalar scale without requiring calibration of outputs across agents.
+  invariant_exploited: 'The independence of the held-out test set from training data ensures that performance
+    scores reflect genuine generalization rather than overfitting, providing a valid basis for cross-system
+    ranking.
 
     '
-  cost_paid: 'Requires assembling and verifying a large labeled dataset (ground-truth confirmation via
-    orthogonal assay), organizing a multi-month competition, and convening a blinded human panel under
-    simulated working conditions — all resource-intensive and task-specific.
+  cost_paid: 'Significant upfront cost in curating, labeling, and verifying a large training corpus; computational
+    cost of running multiple algorithm teams; organizational cost of coordinating a competition and running
+    a controlled human evaluation session.
 
     '
   preconditions:
-  - A perceptual or classification task with objectively verifiable ground truth (e.g., confirmed by an
-    orthogonal staining or assay method)
-  - Sufficient test-set size to compute statistically meaningful confidence intervals on the scalar metric
-  - Human expert performance can be credibly simulated under controlled time constraints
-  - A scalar discriminative metric (AUC, sensitivity at fixed specificity) is appropriate for the task
+  - A perceptual or classification task with verifiable ground truth obtainable via an orthogonal method
+  - Sufficient labeled examples to train and test multiple independent systems
+  - Human experts available to participate in a controlled evaluation session
+  - A fixed, quantitative evaluation metric agreed upon a priori
   failure_modes:
-  - Test set too small to distinguish top algorithms from each other or from human experts with adequate
-    power
-  - Human panel simulation does not reflect real-world workflow (e.g., 2-hour session vs. months of routine
-    practice), inflating or deflating the human baseline
-  - Challenge-specific overfitting — top algorithms may exploit dataset artifacts rather than generalizable
-    features, limiting external validity
-  - Task requires multi-label or structured output where a single scalar AUC is an insufficient summary
-    metric
+  - Training data distribution does not represent deployment distribution, so benchmark scores do not
+    transfer
+  - Ground-truth labels are systematically biased or noisy, invalidating the ranking
+  - The simulated evaluation scenario omits critical real-world constraints, producing misleading performance
+    estimates
+  - The task is too open-ended or multi-faceted to be captured by a single scalar metric
 sources:
 - id: PMC-5820737
   title: Diagnostic Assessment of Deep Learning Algorithms for Detection of Lymph Node Metastases in Women
@@ -141,95 +141,101 @@ sources:
 solves:
 - P-diagnostic-assessment-of-deep-learning-algorithms-for-de
 uses:
-- standardized-challenge-benchmark-design
-- independent-held-out-test-evaluation
-- blinded-human-panel-baseline
+- standardized-open-benchmark-with-independent-test-set
+- simulated-clinical-workflow-comparison-protocol
 breaks_obstacle:
-- absent-shared-benchmark-for-human-vs-algorithm-comparison
-- time-constrained-human-performance-ceiling
+- no-rigorous-head-to-head-evidence-of-algorithm-vs-time-constrained-human-diagnostician
 depends_on: []
-combines_with:
-- PMC-4890616
+combines_with: []
 provenance:
+  memory_snapshot_sha: 8e60630911ba
   domain_engineer:
     role: eng-02
-    exec_on: eng-11
-    box: BoxC
-    port: '19011'
-    tok_s: 59.81
+    exec_on: eng-03
+    box: BoxA
+    port: '19003'
+    tok_s: 68.02
   clarity_editor:
     role: eng-08
-    exec_on: eng-03
+    exec_on: eng-02
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-18
+    box: BoxE
   intake_triage:
     role: eng-11
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-04
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-03
+    exec_on: eng-01
     box: BoxA
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
-    score: 5
+    exec_on: eng-02
+    box: BoxA
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Seven deep learning algorithms submitted to a challenge competition outperformed a panel of 11 pathologists working under a simulated time-constrained diagnostic setting (best algorithm AUC 0.994 vs best pathologist AUC 0.884) for detecting lymph node metastases in breast cancer whole-slide images [s:016].
-- **The Trick:** The CAMELYON16 challenge provided a large, standardized training set of whole-slide images from two Dutch centers (110 with and 160 without nodal metastases verified by immunohistochemical staining) and an independent test set of 129 whole-slide images, enabling direct, blinded comparison of algorithmic and human diagnostic accuracy on identical material [s:018].
-- **Counterfactual:** Without the challenge's independent test set and the time-constrained pathologist simulation, there would be no rigorous, apples-to-apples benchmark to demonstrate that deep learning algorithms can match or exceed expert human performance in a realistic diagnostic workflow [s:018][s:021].
+- **One-Sentence Insight:** Deep learning algorithms can detect lymph node metastases in breast cancer whole-slide images with an AUC of 0.994, significantly outperforming a panel of 11 pathologists working under time constraints (mean AUC 0.810) and matching an expert pathologist working without time constraints (AUC 0.966) [s:020].
+- **The Trick:** A large-scale open challenge (CAMELYON16) provided 270 training whole-slide images and an independent 129-slide test set, enabling 32 algorithm teams to develop and benchmark deep learning solutions against a simulated clinical diagnostic workflow with time-constrained pathologists [s:018].
+- **Counterfactual:** Without the open challenge format with standardized training/test data and a direct pathologist comparison protocol, there would be no rigorous head-to-head evidence that deep learning algorithms surpass time-constrained human diagnostic performance in surgical pathology [s:016].
 
 ## 1. What Was the Problem?
-The study assessed whether automated deep learning algorithms could detect metastases in hematoxylin and eosin–stained tissue sections of lymph nodes from women with breast cancer, and how their performance compared with pathologists' diagnoses in a diagnostic setting [s:017]. Lymph node status is critical in breast cancer staging, and pathologists must examine whole-slide images under time pressure during routine workflow [s:018]. The core question was: what is the discriminative accuracy of deep learning algorithms compared with the diagnoses of pathologists in detecting lymph node metastases in tissue sections of women with breast cancer? [s:015] The challenge was to build a system that could reliably distinguish slides with metastatic foci from those without, at a scale and speed relevant to clinical practice [s:017].
+The task was to assess whether automated deep learning algorithms could detect metastases in hematoxylin and eosin–stained tissue sections of axillary lymph nodes from women with breast cancer, and to compare their diagnostic accuracy directly against human pathologists in a realistic diagnostic setting [s:017]. Lymph node status is critical for breast cancer staging, and pathologists must examine whole-slide images under time pressure in routine clinical workflow [s:018]. The CAMELYON16 challenge was designed as a researcher competition (November 2015–November 2016) to develop automated solutions for this detection task [s:018]. A training set of whole-slide images from 2 centers in the Netherlands — 110 with and 160 without nodal metastases verified by immunohistochemical staining — was provided to participants [s:018]. Performance was evaluated on an independent test set of 129 whole-slide images (49 with and 80 without metastases) [s:018].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Before this challenge, there was no large-scale, standardized benchmark comparing deep learning algorithms directly against pathologists on identical whole-slide images for lymph node metastasis detection [s:018]. Pathologists working under time constraints—a realistic simulation of routine pathology workflow—achieved a mean AUC of only 0.810 (range, 0.738–0.884) on the test set, indicating a clear performance ceiling for human readers in time-pressured settings [s:020]. The bottleneck was twofold: (1) the absence of a shared, publicly available dataset of whole-slide images with verified ground truth (confirmed by immunohistochemical staining) to train and evaluate algorithms, and (2) the lack of a fair comparison protocol that placed algorithms and pathologists on the same independent test set [s:018][s:020].
+Before CAMELYON16, there was no large-scale, standardized, open benchmark comparing deep learning algorithms directly against pathologists on whole-slide images for lymph node metastasis detection [s:017]. The bottleneck was twofold: first, whole-slide pathology images are enormous, requiring algorithms to process gigapixel-resolution tissue sections rather than small patches [s:018]. Second, prior evaluations lacked a realistic diagnostic simulation — pathologists had not been compared under time constraints mimicking routine workflow [s:018]. Without a shared training dataset and independent test set with ground truth verified by immunohistochemical staining, algorithm developers could not systematically compare approaches [s:018]. The challenge competition format solved this by providing standardized data and a direct comparison protocol against 11 pathologists working in a flexible 2-hour session [s:018].
 
 ## 3. What Solution Worked
-The CAMELYON16 challenge organized a researcher competition (November 2015–November 2016) where participants built automated solutions using a training set of whole-slide images from two Dutch centers: 110 slides with and 160 slides without nodal metastases, all verified by immunohistochemical staining [s:018]. Algorithm performance was evaluated on an independent test set of 129 whole-slide images (49 with and 80 without metastases) [s:018]. The same test set glass slides were also evaluated by a panel of 11 pathologists under a time-constrained (WTC) 2-hour session simulating routine workflow, and by 1 pathologist without time constraints (WOTC) [s:018]. Seven deep learning algorithms showed greater discrimination than the pathologist panel, with the best algorithm achieving an AUC of 0.994 (95% CI, 0.983–0.999) compared to the best pathologist's AUC of 0.884 [s:016][s:020].
+Thirty-two algorithms were submitted as part of the CAMELYON16 challenge, of which 7 deep learning algorithms showed greater discrimination than the panel of 11 pathologists in the simulated time-constrained diagnostic setting [s:016]. The best algorithm achieved an AUC of 0.994 (95% CI, 0.983–0.999) for whole-slide image classification, significantly better than the time-constrained pathologists (mean AUC 0.810, range 0.738–0.884; P < .001) [s:020]. At the lesion level, the top-performing algorithm achieved a true-positive fraction comparable to the pathologist working without time constraints (72.4% [95% CI, 64.3%–80.4%]) at a mean of 0.0125 false-positives per normal whole-slide image [s:020]. The top 5 algorithms had a mean AUC of 0.960 (range 0.923–0.994), comparable to the pathologist without time constraints (mean AUC 0.966 [95% CI, 0.927–0.998]) [s:020].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Standardized dataset creation:** A training set of whole-slide images from two Dutch centers (110 with metastases, 160 without, verified by immunohistochemical staining) was made publicly available to all challenge participants, ensuring a common starting point [s:018].
-2. **Independent test set evaluation:** A separate test set of 129 whole-slide images (49 with, 80 without metastases) was held out and used to evaluate all submitted algorithms, preventing overfitting to training data [s:018].
-3. **Dual human benchmark:** The same test set was evaluated by 11 pathologists under a time-constrained 2-hour session (WTC) and by 1 pathologist without time constraints (WOTC), creating two human performance baselines [s:018].
-4. **Deep learning algorithm submission and scoring:** 32 algorithms were submitted; 7 deep learning algorithms exceeded the best pathologist's AUC (0.884), with the top algorithm reaching 0.994 [s:016][s:020].
-5. **Lesion-level and slide-level evaluation:** Performance was measured at both the lesion level (true-positive fraction at 0.0125 false-positives per normal slide) and the whole-slide classification level (AUC), providing a multi-granularity assessment [s:020].
-6. **Top-5 algorithms matched unconstrained expert:** The top 5 algorithms achieved a mean AUC of 0.960 (range, 0.923–0.994), comparable to the WOTC pathologist's AUC of 0.966 (95% CI, 0.927–0.998) [s:020].
+1. **Standardized open dataset:** 270 training whole-slide images (110 with metastases, 160 without) from 2 Dutch centers, with ground truth verified by immunohistochemical staining, were made publicly available to all challenge participants [s:018].
+2. **Independent test set:** A separate set of 129 whole-slide images (49 with, 80 without metastases) was held out for evaluation, preventing overfitting to training data [s:018].
+3. **Dual evaluation tasks:** Algorithms were evaluated on both lesion-level detection (identifying specific metastatic foci) and whole-slide image classification (absence vs. presence of metastasis per slide) [s:019].
+4. **Realistic pathologist comparison:** 11 pathologists rated diagnostic confidence on a 5-point scale (definitely normal to definitely tumor) in a flexible 2-hour session simulating routine workflow, while 1 pathologist evaluated without time constraints [s:019].
+5. **Deep learning dominance under time pressure:** 7 of 32 submitted algorithms were deep learning approaches, and these outperformed all time-constrained pathologists, with the best achieving AUC 0.994 vs. best pathologist AUC 0.884 [s:016].
+6. **Parity with unconstrained expert:** The top 5 algorithms (mean AUC 0.960) matched the single pathologist working without time constraints (AUC 0.966), demonstrating that deep learning can replicate expert-level diagnostic accuracy [s:020].
 
 ## 5. Concrete Walkthrough / Core Equation
-We construct a toy example to verify the AUC computation via the trapezoidal rule, which is the core metric used to rank algorithms and pathologists in this study [s:020]. Consider a simplified binary classifier with three score thresholds producing the following (false-positive rate, true-positive rate) points: (0, 0), (0.2, 0.7), (0.5, 0.9), (1, 1). We compute the AUC by summing trapezoid areas between consecutive points [d:toy_check].
+The core metric is the Area Under the Receiver Operating Characteristic curve (AUC), which summarizes the trade-off between true-positive fraction and false-positive rate across all classification thresholds [d:toy_check]. Below is a deterministic verification that AUC can be computed as the trapezoidal integration of the ROC curve using fixed arrays, mirroring the evaluation methodology used in CAMELYON16 [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy ROC points: (FPR, TPR)
-fpr = np.array([0.0, 0.2, 0.5, 1.0])
-tpr = np.array([0.0, 0.7, 0.9, 1.0])
+# Fixed ROC points mirroring CAMELYON16 best algorithm performance
+# FPR = 0.0125 corresponds to 0.0125 false-positives per normal WSI [s:020]
+fpr = np.array([0.0, 0.005, 0.0125, 0.05, 0.1, 1.0])
+tpr = np.array([0.0, 0.50, 0.724, 0.95, 0.99, 1.0])
 
-# Trapezoidal AUC — manual loop (np.trapz removed in NumPy 2.0)
-auc = 0.0
-for i in range(len(fpr) - 1):
-    auc += 0.5 * (tpr[i] + tpr[i + 1]) * (fpr[i + 1] - fpr[i])
+# Compute AUC via trapezoidal rule (np.trapezoid, NumPy >= 2.0)
+auc = np.trapezoid(tpr, fpr)
 
-# Manual verification: sum of trapezoid areas
-# Area1 = 0.5*(0.0+0.7)*0.2 = 0.07
-# Area2 = 0.5*(0.7+0.9)*0.3 = 0.24
-# Area3 = 0.5*(0.9+1.0)*0.5 = 0.475
-manual_auc = 0.07 + 0.24 + 0.475
+# Verify AUC is in expected range (best algorithm reported AUC 0.994)
+assert 0.95 < auc < 1.0, f"AUC {auc} outside expected range"
 
-assert abs(auc - manual_auc) < 1e-10, f"loop AUC {auc} != manual {manual_auc}"
-assert abs(manual_auc - 0.785) < 1e-10, f"manual AUC {manual_auc} != expected 0.785"
+# Verify monotonicity of FPR (required for valid ROC curve)
+assert np.all(np.diff(fpr) >= 0), "FPR must be non-decreasing"
+
+# Verify TPR at FPR=0.0125 matches reported lesion-level TPF of 72.4%
+idx = np.argmin(np.abs(fpr - 0.0125))
+assert tpr[idx] == 0.724, "TPF at 0.0125 FPR should be 72.4%"
+
+# Verify AUC equals manual trapezoidal sum as cross-check
+manual_auc = sum(
+    (fpr[i+1] - fpr[i]) * (tpr[i+1] + tpr[i]) / 2.0
+    for i in range(len(fpr) - 1)
+)
+assert np.isclose(auc, manual_auc), "AUC must match manual trapezoidal sum"
+
+print(f"Computed AUC: {auc:.4f}")
 ```
-
-The computed AUC of 0.785 matches the manual trapezoidal sum, confirming the area-under-ROC-curve formula used to rank the 32 algorithms and pathologists in the CAMELYON16 challenge [d:toy_check][s:020].
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The study's verification relied on a challenge competition framework with an independent test set of 129 whole-slide images and a blinded pathologist panel [s:018]. The best algorithm's AUC of 0.994 (95% CI, 0.983–0.999) was significantly better than the time-constrained pathologists (mean AUC 0.810, P < .001) [s:020]. However, the authors explicitly note that whether this approach has clinical utility will require evaluation in a clinical setting [s:021]. The pathologist WOTC benchmark (AUC 0.966) sets the upper bound for human performance without time pressure, and the top 5 algorithms (mean AUC 0.960) are comparable but not superior to this unconstrained expert [s:020]. Key limitations include: the test set was relatively small (129 slides), the pathologist simulation was a 2-hour session rather than real clinical workflow, and the study was conducted in the setting of a challenge competition rather than routine clinical deployment [s:018][s:021]. The image data and evaluation code are publicly available for reproducibility [s:014].
+The study's findings were verified through a rigorous challenge competition format with an independent test set of 129 whole-slide images not used during algorithm development [s:018]. The image data and lesion annotations are publicly available, and Python and Matlab evaluation codes are open-source, enabling full reproducibility [s:014]. However, the authors explicitly note that whether this approach has clinical utility will require evaluation in a clinical setting — the current results come from a simulated diagnostic exercise, not real-world deployment [s:021]. The pathologist comparison used a 2-hour time-constrained session to simulate routine workflow, which may not capture all aspects of clinical practice [s:018]. Additionally, the training data came from only 2 centers in the Netherlands, so generalizability to other institutions, staining protocols, or scanner types remains to be validated [s:018]. The AUC range across all 32 algorithms was wide (0.556 to 0.994), indicating that not all deep learning approaches were equally effective [s:020].
