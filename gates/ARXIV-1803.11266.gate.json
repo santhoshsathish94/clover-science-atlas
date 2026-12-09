@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1803.11266",
+  "md_path": "streams/economics/solved/2019-hyperparameter-tuning-and-performance-assessment-of-statistical-and-arxiv-1803.11266.md",
+  "md_sha256": "e312376ddc0d4e0e30aa2e705213b4edd033f15ec92c707dc6f4cad8367a9fdd",
+  "source_sha256": "8ac98cf9c0e025678330c2d99e61076ad3a665141f6334d6beed7531391bea14",
+  "canonical_title": "Hyperparameter tuning and performance assessment of statistical and machine-learning algorithms using spatial data",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:32:25.443444+00:00"
+}
