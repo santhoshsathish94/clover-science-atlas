@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4634220",
+  "md_path": "streams/materials/solved/2015-liquid-exfoliation-of-solvent-stabilized-few-layer-black-phosphorus-pmc-4634220.md",
+  "md_sha256": "c8fd419161db807dc6eb4ee4dd4a31cef724277ff018bb0d1023722f16743b52",
+  "source_sha256": "092fb47a30393f5f033f4e268301f7808bd8ac78ce486a22f988a559446bbae6",
+  "canonical_title": "Liquid exfoliation of solvent-stabilized few-layer black phosphorus for applications beyond electronics",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:55:51.614092+00:00"
+}
