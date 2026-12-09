@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1988080928",
+  "md_path": "streams/materials/solved/2014-conductive-two-dimensional-titanium-carbide-clay-with-high-volumetri-w1988080928.md",
+  "md_sha256": "288a488926deae3c73f1da40d2ca42cc2508bb494f9364506245d5f93071e250",
+  "source_sha256": "306971a107aed01960c1e797bd67b21b12e9e73756df7dc9947cf461e4132008",
+  "canonical_title": "Conductive two-dimensional titanium carbide \u2018clay\u2019 with high volumetric capacitance",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:07:47.684178+00:00"
+}
