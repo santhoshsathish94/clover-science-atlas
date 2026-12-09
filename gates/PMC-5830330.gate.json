@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5830330",
+  "md_path": "streams/mathematics/solved/2018-adaptive-designs-in-clinical-trials-why-use-them-and-how-to-run-and-pmc-5830330.md",
+  "md_sha256": "0ea3025708bfa2240031c9ddd7651d647e96975f0bd320213599335a2c2be1f7",
+  "source_sha256": "d30b730e2834de5bf80a952a0fc13d3162019099166a1aefb84f2a1d3347d8e1",
+  "canonical_title": "Adaptive designs in clinical trials: why use them, and how to run and report them",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:53:12.644402+00:00"
+}
