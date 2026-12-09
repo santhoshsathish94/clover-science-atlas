@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2119882629",
+  "md_path": "streams/materials/solved/2007-energy-band-gap-engineering-of-graphene-nanoribbons-w2119882629.md",
+  "md_sha256": "5faee8d2070209d67796ea1f6b365f2c0a9a5d7d67d34ee96d4008df6b33df6b",
+  "source_sha256": "d9df0084f5ccc8814e1943f3fa0f86c789a3a8a797d1b5f304b5f36ea2974a8b",
+  "canonical_title": "Energy Band-Gap Engineering of Graphene Nanoribbons",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:26:52.083484+00:00"
+}

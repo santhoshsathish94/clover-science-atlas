@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:02 UTC] `PMC-11922738` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:03 UTC] `PMC-10700131` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:04 UTC] `ARXIV-1601.07577` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("In this review, we cover the state-of-the-art of optical modulators based on two-dimensional laye
 - [2026-12-09 02:04 UTC] `PMC-2755254` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-09 02:22 UTC] `PMC-5988827` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:22 UTC] `PMC-3338005` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.30'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:26 UTC] `ARXIV-0912.5485` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 02:26 UTC] `W2119882629` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=dimensional_confinement)
