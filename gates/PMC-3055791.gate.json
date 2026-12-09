@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3055791",
+  "md_path": "streams/mathematics/solved/2010-mean-square-displacement-analysis-of-single-particle-trajectories-wi-pmc-3055791.md",
+  "md_sha256": "148a212d258b66f5cff14340ebfa2bbe8161b25b521a8e2e1a803ccada4939f5",
+  "source_sha256": "d65978b4f5ca7ee3c13e06e0bafefe1fb482038cc5a4bad4ec1d3fdbddf1656e",
+  "canonical_title": "Mean square displacement analysis of single-particle trajectories with localization error: Brownian motion in an isotropic medium",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:04:28.483878+00:00"
+}
