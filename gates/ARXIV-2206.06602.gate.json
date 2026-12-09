@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2206.06602",
+  "md_path": "streams/ai-solved-science/solved/2023-deep-isolation-forest-for-anomaly-detection-arxiv-2206.06602.md",
+  "md_sha256": "d49939a5c70f198e81584bc2a1710fa2aaa02b4ada8874dba4e06fbceb21ca46",
+  "source_sha256": "9dec9a7ea4626212305df297dece71f4c29ff5a93945a648b87e4f7d2294e46e",
+  "canonical_title": "Deep Isolation Forest for Anomaly Detection",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:28:23.668058+00:00"
+}
