@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7524720",
+  "md_path": "streams/earth-climate/solved/2020-soil-moisture-dominates-dryness-stress-on-ecosystem-production-globa-pmc-7524720.md",
+  "md_sha256": "5e94198c11005572be7c4927c57de4fdc2098d789ab85835cc8aa4287369bb54",
+  "source_sha256": "675414ec71b9e84b723c743c02485fd2ebd56a8adecf4b26f2d669059ff4b387",
+  "canonical_title": "Soil moisture dominates dryness stress on ecosystem production globally",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:07:43.114849+00:00"
+}
