@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1207.6053",
+  "md_path": "streams/computer-science/solved/2013-compressed-sensing-off-the-grid-arxiv-1207.6053.md",
+  "md_sha256": "b692068df086f765125230300280744893cc0a9e8b2b2d837150d7bbb9e12ffc",
+  "source_sha256": "8af842b299f041848eeb3bae2a52fb90d33ca82bb8e508ac58164258fc3a2fdc",
+  "canonical_title": "Compressed Sensing Off the Grid",
+  "canonical_year": 2013,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:35:41.582580+00:00"
+}
