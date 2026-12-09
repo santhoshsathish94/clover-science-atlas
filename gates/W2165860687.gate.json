@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2165860687",
+  "md_path": "streams/mathematics/solved/1997-the-intrinsic-normal-cone-w2165860687.md",
+  "md_sha256": "61286ea922274d3b461fd46484193d033284b769f808d4e4fba509c5a9361bb0",
+  "source_sha256": "7132266b98aaab686b51d5a1b044ebeef40192345345f1844d50ad274e3d1085",
+  "canonical_title": "The intrinsic normal cone",
+  "canonical_year": 1997,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:37:46.161355+00:00"
+}
