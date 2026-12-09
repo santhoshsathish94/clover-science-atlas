@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4380172",
+  "md_path": "streams/neuroscience/solved/2014-piezo2-is-the-major-transducer-of-mechanical-forces-for-touch-sensat-pmc-4380172.md",
+  "md_sha256": "37ea83b6a1c35b50599f7f34046752f68fdbedebda13a4c6a9d5fd666d127cc4",
+  "source_sha256": "ddf13be8f7f85fd7cccfb221d67d9eba0b47e6276fcf1121690f54a455f4ca43",
+  "canonical_title": "Piezo2 is the major transducer of mechanical forces for touch sensation in mice",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:18:23.546168+00:00"
+}
