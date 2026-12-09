@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3686852",
+  "md_path": "streams/materials/solved/2013-mesoporous-silica-nanoparticle-nanocarriers-biofunctionality-and-bio-pmc-3686852.md",
+  "md_sha256": "93c8803f481027419b227f7d1be54a7f788740b98b809b7c7b73fe3ec55b4f2c",
+  "source_sha256": "6c6b7f795686ef9df752bd8152114bd788a6e774b52d207999ad2bc8eb73026f",
+  "canonical_title": "Mesoporous Silica Nanoparticle Nanocarriers: Biofunctionality and Biocompatibility",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:34:44.380628+00:00"
+}
