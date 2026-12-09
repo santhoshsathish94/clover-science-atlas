@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4984254",
+  "md_path": "streams/medicine/solved/2016-clonal-neoantigens-elicit-t-cell-immunoreactivity-and-sensitivity-to-pmc-4984254.md",
+  "md_sha256": "5cb71cfcb06f3938f49ee8b3c9c573b1bd91ca9e39fc5a1ebfef198cd992dc7b",
+  "source_sha256": "0b4a1e82201960e1e91e2b6fbc308c1cc8a9df3c590a0c98978e33d6c4963801",
+  "canonical_title": "Clonal neoantigens elicit T cell immunoreactivity and sensitivity to immune checkpoint blockade",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:37:58.739822+00:00"
+}
