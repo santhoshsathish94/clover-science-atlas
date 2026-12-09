@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0809.2932",
+  "md_path": "streams/mathematics/solved/2010-stability-selection-arxiv-0809.2932.md",
+  "md_sha256": "07ecf908a7a19984075f594f90c645d912c4eba0073129ba0d4e5cd20f7d9b96",
+  "source_sha256": "7aff8205ef3f229b12d64c022af589c9f9eb33ef9612ae03f606eb2b710b0152",
+  "canonical_title": "Stability Selection",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:07:28.376697+00:00"
+}
