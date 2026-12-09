@@ -7,135 +7,151 @@ year: 2023
 streams:
 - neuroscience
 solved_by: Human
-epistemic_status: benchmark
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 2f28392e21cc77f64f9f38d23b54eaba3689047f2a6e98634ba8717c28d1d3b1
-one_sentence_insight: Single-neuron recordings from ventral premotor cortex decoded through a recurrent
-  network and large-vocabulary language model achieve 62 words per minute speech communication.
-the_trick: The breakthrough is recording spiking activity at single-electrode resolution from area 6v,
-  where speech articulator representations are intermixed within a tiny 3.2 × 3.2 mm² cortical patch,
-  then feeding these features into a five-layer gated recurrent unit that emits phoneme probabilities
-  every 80 ms. A 125,000-word trigram language model combines with the phoneme stream to infer the most
-  probable sentence, bridging the gap between neural decoding and natural language.
-counterfactual: Without single-neuron resolution or if recordings came from area 44 (Broca's area) instead
-  of area 6v, decoding collapses to below 12% classification accuracy—essentially chance—because area
-  44 contains no usable information about orofacial movements, phonemes, or words.
+one_sentence_insight: Recording single-neuron spiking from ventral premotor cortex and decoding through
+  a recurrent network plus a large-vocabulary language model enables 62 words per minute communication.
+the_trick: 'The breakthrough couples three innovations: high-resolution single-unit recordings from area
+  6v where speech articulators are spatially intermixed at the single-electrode level, a five-layer gated
+  recurrent-unit RNN that emits phoneme probabilities at each 80 ms time step, and day-specific input
+  layers plus rolling feature adaptation to handle neural non-stationarity across days. Together these
+  convert noisy, drifting single-neuron spike trains into accurate phoneme sequences that a 125,000-word
+  trigram language model can resolve into fluent sentences.'
+counterfactual: Without single-neuron resolution recordings from area 6v, the system lacks the rich, separable
+  neural signal needed for high-accuracy phoneme decoding; recordings from Broca's area (area 44) yielded
+  below 12% classification accuracy, confirming that electrode placement and resolution are non-negotiable
+  bottlenecks. Without day-specific input layers and rolling feature adaptation, decoding performance
+  degrades as neural features drift over time.
 enabling_conditions:
-- Single-neuron spiking resolution from intracortical microelectrode arrays
-- Recording location in area 6v where articulators are intermixed at single-electrode level
-- Five-layer GRU architecture emitting phoneme probabilities at 80 ms resolution
-- 125,000-word trigram language model for sentence-level inference
-- Day-specific input layers and rolling feature adaptation for neural non-stationarities
+- Intracortical microelectrode arrays implanted in ventral premotor cortex (area 6v) where articulator
+  tuning is spatially intermixed at single-electrode level
+- Five-layer gated recurrent-unit RNN with CTC training emitting phoneme probabilities at 80 ms resolution
+- Day-specific input layers and rolling feature adaptation to counteract neural non-stationarity
+- Large-vocabulary (125,000-word) trigram language model implemented in Kaldi for sentence-level decoding
+- Daily calibration data collection (260–480 sentences per day) to retrain decoder
 problem_structure:
-  objects: Time-binned neural features (threshold crossing rates and spike band power) from 118 electrodes
-    in a 3.2 × 3.2 mm² cortical patch, producing multivariate time series at 80 ms resolution.
-  unknown: Mapping from neural population activity to phoneme probability sequences, then to word sequences
-    from a 125,000-word vocabulary.
-  constraints: Neural non-stationarities across and within recording days; single participant (T12) with
-    bulbar-onset ALS; 140 min/day data collection and training budget; 260–480 sentences per day for calibration.
-  objective: Minimize word error rate while maximizing words per minute, targeting natural conversation
-    speed (160 wpm) with usable accuracy for large-vocabulary communication.
-  regime: Single-subject, multi-day longitudinal regime with 10,850 accumulated training sentences by
-    final day; log-linear scaling regime where doubling electrode count reduces WER by factor 0.57.
-  invariants: Articulatory structure preserved in area 6v neural representations (correlation 0.61 with
-    electromagnetic articulography); both 6v arrays contribute independently to decoding; phoneme error
-    rates stable across vocalized and silent speech modes.
+  objects: Time-binned, smoothed neural features (multiunit threshold crossings and spike band power)
+    extracted from intracortical microelectrode arrays in ventral premotor cortex, forming a multichannel
+    time series at 80 ms resolution.
+  unknown: A mapping from high-dimensional, non-stationary neural spike-train time series to phoneme probability
+    sequences, and then to the most probable word sequence from a large vocabulary.
+  constraints: Neural features drift across days and within days (non-stationarity); the participant has
+    ALS with limited orofacial movement; vocabulary spans up to 125,000 words; each day yields only 260–480
+    training sentences; electrode count is finite and fixed per implant.
+  objective: Minimize word error rate (WER) while maximizing words per minute (WPM) for unconstrained
+    sentence decoding from attempted speech neural signals.
+  regime: Single-subject, multi-day longitudinal regime with finite electrode counts (tens to low hundreds),
+    moderate daily training data, and a log-linear scaling relationship between electrode count and WER
+    (doubling electrodes cuts WER by factor ~0.57).
+  invariants: 'Articulatory structure of the neural code is preserved: saliency vectors from the RNN show
+    consonant and vowel representations mirror articulatory structure (correlation 0.61 with electromagnetic
+    articulography), confirming a stable articulatory code persists even years after paralysis.'
 failed_attempts:
-- approach: Recording from area 44 (Broca's area), the traditionally assumed speech production region
+- approach: Speech BCI targeting Broca's area (area 44) for decoding attempted speech
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Area 44 showed classification accuracy below 12% for orofacial movements, phonemes, and
-    words, essentially at chance level, meaning the region contained no usable neural signal for speech
-    decoding despite its historical association with speech production.
+  why_it_failed: Area 44, despite being traditionally implicated in high-order speech production, contained
+    little to no information about orofacial movements, phonemes, or words, yielding below 12% classification
+    accuracy, meaning prior systems targeting this region were recording from a region largely devoid
+    of speech production signals.
   span: s:006
-- approach: Lower-resolution neural recordings that could not capture fine-grained articulator representations
+- approach: Early speech BCIs without day-specific decoder adaptation or rolling feature adaptation
+  operator_class: prior_heuristic
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: Neural activity changes gradually over time, and without day-specific input layers and
+    rolling feature adaptation, decoding performance degrades as neural features drift, preventing sustained
+    high-accuracy communication across days.
+  span: s:011
+- approach: Prior BCI systems based on hand movement activity for typing communication
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier demonstrations used insufficient spatial resolution to capture the intermixed
-    single-electrode-level representations of speech articulators in premotor cortex, leaving prior systems
-    with word error rates 2.7 times higher and speeds far below 62 words per minute.
+  why_it_failed: Hand-movement-based BCIs enabled typing speeds of only 8–18 words per minute, far below
+    the 160 words per minute of natural conversation, and the best prior speech BCI achieved a word error
+    rate 2.7 times higher than the 9.1% demonstrated in this study, insufficient for unconstrained large-vocabulary
+    communication.
   span: s:002
 operator_interface:
   requires:
-  - Single-unit-resolution neural spike recordings from a cortical region where target articulators are
-    intermixed at the single-electrode level
-  - Temporally binned spike features (threshold-crossing rates and spike-band power) at ~80 ms resolution
-  - A large-vocabulary text corpus sufficient to train a trigram (or higher-order) language model
-  - Daily recalibration data (hundreds of labeled utterances) to fit day-specific input layers
+  - High-resolution single-unit or multiunit neural feature time series from a brain region where articulatory
+    representations are spatially intermixed at the single-electrode level
+  - Sufficient daily calibration data (≥140 min) to train day-specific input layers and rolling feature
+    adaptation
+  - A large-vocabulary n-gram or neural language model over the target output space
   produces:
-  - Phoneme probability sequences at 80 ms temporal resolution via a recurrent decoder
-  - Word-level text decoded by combining phoneme posteriors with a large-vocabulary language model
-  - A log-linear scaling law predicting WER reduction per doubling of electrode count (factor ~0.57)
+  - Phoneme probability sequences at fine temporal resolution (80 ms steps) from raw neural feature time
+    series
+  - Sentence-level decoded text at ≥60 words/min with word error rate <25% on a 125K-word vocabulary
+  - Log-linear scaling law predicting WER reduction per doubling of electrode count
   conflicts_with:
-  - Cortical regions where target articulators are not intermixed at single-electrode resolution (e.g.,
-    region with <12% classification accuracy)
-  - Scenarios where within-day neural drift exceeds the adaptation window of rolling feature recalibration
-  - Vocabulary sizes or noise levels where the trigram language model cannot sufficiently constrain the
-    phoneme decoder output
+  - Brain regions lacking articulatory or phonemic information at single-electrode resolution (e.g., area
+    44 yielded <12% accuracy)
+  - Scenarios where neural drift outpaces the decoder's rolling adaptation window
+  - Vocabulary sizes in the intermediate regime (~1K–50K words) where accuracy gains saturate before full-vocabulary
+    performance is reached
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A high-resolution sensor array placed at a functionally identified locus reduces a high-cardinality
-    sequential decoding problem (large-vocabulary text from noisy non-stationary signals) into a two-stage
-    pipeline—recurrent sequence transduction followed by language-model-constrained inference—whose error
-    rate obeys a log-linear scaling law in sensor density.
+  abstract_form: 'A noisy, non-stationary high-dimensional signal stream from a spatially intermixed sensor
+    array is reduced to a unified decoding pipeline by (1) selecting a sensor placement where the target
+    signal is separable at single-channel resolution, (2) mapping the signal through a recurrent sequence-to-probability
+    decoder with day-specific input layers that absorb non-stationarity, and (3) composing the decoder
+    output with a large-vocabulary statistical language model to produce a final symbolic output, thereby
+    reducing a complex open-vocabulary inference problem to a cascade of a learned probabilistic transducer
+    and a preexisting n-gram solver.
 
     '
-  before_state: 'A noisy, non-stationary multichannel signal from a cortical region that may or may not
-    contain fine-grained representations of the target variable, with no known mapping from signal space
-    to a large output vocabulary at usable speed or accuracy.
+  before_state: 'A high-dimensional, noisy, temporally drifting neural feature matrix from implanted sensor
+    arrays in a brain region, with no reliable mapping from feature trajectories to symbolic output; the
+    target output space is a large natural-language vocabulary (≥125K words).
 
     '
-  obstacle: '(1) The cortical region assumed to encode the target may contain negligible information about
-    it (below-chance classification), making any decoder infeasible regardless of architecture. (2) Even
-    at the correct locus, insufficient spatial resolution cannot separate intermixed fine-grained representations.
-    (3) Neural signal statistics drift across days and within days, invalidating static decoders. (4)
-    Output vocabulary cardinality (10^5+) makes direct end-to-end decoding statistically intractable without
-    a compositional intermediate.
+  obstacle: 'Two coupled obstructions: (a) the sensor placement may be in a region where the target signal
+    is absent or below single-channel resolution (area 44 showed <12% classification accuracy), making
+    any decoder inoperable regardless of architecture; (b) even with correct placement, the signal distribution
+    drifts across days, causing a fixed decoder to degrade, and the output vocabulary is too large for
+    direct classification without a compositional language model.
 
     '
-  transformation: 'Three-step reduction: (a) Functional parcellation identifies the correct recording
-    locus by testing classification accuracy across candidate regions and selecting the one exceeding
-    a decision threshold; (b) a recurrent neural network maps temporally binned spike features to a low-cardinality
-    intermediate representation (phoneme posteriors at 80 ms steps), reducing the effective output space
-    from 10^5 words to ~40 phoneme tokens per step; (c) a large-vocabulary n-gram language model constrains
-    the intermediate sequence to the most probable high-cardinality output, completing the reduction from
-    neural signals to text. Day-specific input layers and rolling feature adaptation absorb non-stationarity.
+  transformation: 'Three-step reduction: (1) anatomical screening selects the sensor region where single-electrode
+    tuning to the target signal category is intermixed and separable; (2) a five-layer gated recurrent
+    unit maps binned, smoothed neural features to phoneme-level probability sequences at 80 ms resolution,
+    with day-specific input layers and rolling feature adaptation absorbing non-stationarity; (3) a 125K-word
+    trigram language model composes with the phoneme posteriors to decode the most probable sentence,
+    reducing open-vocabulary inference to a cascade of a learned transducer and a preexisting n-gram solver.
 
     '
-  invariant_exploited: 'Log-linear scaling of decoding error with sensor count: doubling the number of
-    recording electrodes reduces word error rate by a constant factor (~0.57), implying that the information
-    carried by independent electrodes accumulates multiplicatively in error space rather than additively.
-    This invariant allows extrapolation of performance to larger arrays without re-deriving the decoder.
+  invariant_exploited: 'The articulatory code is preserved in the sensor region''s population activity
+    even years after motor paralysis [s:021][s:023], providing a stable latent structure that the recurrent
+    decoder can learn; additionally, word error rate scales log-linearly with electrode count (WER(N)
+    = WER₀ × 0.57^(log₂(N/N₀))) [s:026], meaning each doubling of sensors yields a constant multiplicative
+    error reduction—a power-law invariant enabling principled hardware scaling.
 
     '
-  cost_paid: '(1) Daily recalibration of 260–480 labeled utterances (~140 min/day) to fit day-specific
-    input layers. (2) Surgical implantation of intracortical microelectrode arrays. (3) Within-day drift
-    still degrades performance—proximal test set evaluation halves the error rate, indicating the rolling
-    adaptation window is insufficient to fully cancel non-stationarity. (4) The two-stage pipeline introduces
-    a compounding error path: phoneme-level errors (PER ~20%) propagate into word-level errors, and the
-    trigram model cannot correct phoneme errors that are too severe.
+  cost_paid: '(1) 140 minutes of daily calibration data collection and RNN retraining per day [s:011][s:029];
+    (2) invasive intracortical implantation requiring neurosurgical procedure; (3) a single participant
+    (n=1) with residual orofacial movement, limiting generalizability to more profound paralysis [s:029];
+    (4) 23.8% word error rate on the full 125K-word vocabulary, still above the 4–5% threshold for everyday
+    use [s:030].
 
     '
   preconditions:
-  - The target variable must be represented at single-unit resolution in a spatially compact cortical
-    locus (intermixed articulator representations within a few mm²)
-  - Candidate recording regions must be testable with enough labeled data to compute classification accuracy
-    and reject uninformative regions
-  - The output vocabulary must admit a compositional decomposition (e.g., words into phonemes) so that
-    a low-cardinality intermediate representation exists
-  - Neural non-stationarity must be slow enough relative to the adaptation window that rolling recalibration
-    can track it
+  - Sensor array must be placed in a brain region where the target signal is spatially intermixed at single-electrode
+    resolution (verified by above-chance classification accuracy)
+  - Participant must retain some residual motor or articulatory capacity to evoke decodable neural patterns
+  - Daily calibration data (≥140 min of task-evoked recordings) must be available to train day-specific
+    decoder layers
+  - A large-vocabulary statistical language model over the target output space must be available for composition
+    with the decoder
   failure_modes:
-  - If all candidate recording loci are uninformative (below-chance accuracy), the locus-selection step
-    fails and no decoder can succeed
-  - If within-day drift exceeds the rolling adaptation window, the decoder degrades faster than it can
-    recalibrate, and the proximal-vs-distal error gap widens
-  - If the intermediate representation (phonemes) is too coarse for the target vocabulary (e.g., homophone-heavy
-    languages), the language model cannot disambiguate and word error rate plateaus
-  - The log-linear scaling law may not hold beyond the tested electrode range if inter-electrode correlations
-    increase with density, violating the independence assumption
+  - Sensor placement in a region lacking target-signal information (e.g., <12% accuracy region) renders
+    the decoder inoperable regardless of architecture or training duration
+  - Neural drift exceeding the rolling adaptation window causes within-session performance degradation,
+    evidenced by the gap between standard and temporally proximal test sets [s:018][s:014]
+  - Intermediate vocabulary sizes (~1K–50K words) saturate accuracy gains, making partial-vocabulary strategies
+    non-viable [s:025]
+  - Generalization to participants with more profound orofacial weakness remains unverified [s:029]
 sources:
 - id: PMC-10468393
   title: A high-performance speech neuroprosthesis
@@ -143,112 +159,97 @@ sources:
 solves:
 - P-a-high-performance-speech-neuroprosthesis
 uses:
-- high-density-single-unit-recording
-- recurrent-sequence-to-phoneme-decoder
-- large-vocabulary-trigram-language-model
-- log-linear-electrode-count-scaling
-- daily-input-layer-and-rolling-adaptation
+- recurrent-sequence-to-probability-decoder
+- large-vocabulary-ngram-language-model
+- day-specific-input-layer-adaptation
+- rolling-feature-adaptation
+- log-linear-electrode-scaling
 breaks_obstacle:
-- wrong-cortical-region-for-articulatory-decoding
-- insufficient-spatial-resolution-for-fine-grained-articulators
-- large-vocabulary-decoding-inaccuracy
-- neural-non-stationarity-across-and-within-days
+- low-signal-resolution-at-wrong-anatomical-site
+- neural-non-stationarity-across-days
+- insufficient-decoding-accuracy-for-large-vocabulary
 depends_on: []
 combines_with:
 - PMC-5955206
 provenance:
   domain_engineer:
     role: eng-15
-    exec_on: eng-04
-    box: BoxB
-    port: '19004'
-    tok_s: 58.58
+    exec_on: eng-15
+    box: BoxD
+    port: '19015'
+    tok_s: 58.12
   clarity_editor:
     role: eng-08
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-02
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-02
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-19
+    exec_on: eng-17
     box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-14
-    box: BoxD
+    exec_on: eng-17
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-19
+    exec_on: eng-17
     box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Recording single-neuron spiking activity from intracortical microelectrode arrays in ventral premotor cortex (area 6v) and decoding it through a recurrent neural network combined with a large-vocabulary language model enables a person with ALS to communicate at 62 words per minute with a 9.1% word error rate on a 50-word vocabulary and 23.8% on a 125,000-word vocabulary [s:002][s:015].
-- **The Trick:** The key enabler is high-resolution single-neuron recordings from area 6v—where speech articulators are intermixed at the single-electrode level within a tiny 3.2 × 3.2 mm² patch—fed into a five-layer gated recurrent-unit network that emits phoneme probabilities at each 80 ms time step, then combined with a trigram language model to infer the most probable sentence [s:007][s:009][s:010].
-- **Counterfactual:** Without single-neuron resolution, or if recordings came from area 44 (Broca's area) instead of area 6v, decoding would fail: area 44 showed classification accuracy below 12% for orofacial movements, phonemes, and words, essentially at chance level [s:006][s:040].
+- **One-Sentence Insight:** Recording spiking activity from intracortical microelectrode arrays in ventral premotor cortex (area 6v) and decoding it through a recurrent neural network combined with a large-vocabulary language model enables a person with ALS to communicate at 62 words per minute with a 9.1% word error rate on a 50-word vocabulary and 23.8% on a 125,000-word vocabulary [s:002][s:015].
+- **The Trick:** The breakthrough relies on three coupled innovations: (1) high-resolution single-unit recordings from area 6v where speech articulators are spatially intermixed at the single-electrode level, (2) a five-layer gated recurrent-unit RNN that emits phoneme probabilities at each 80 ms time step, and (3) day-specific input layers plus rolling feature adaptation to handle neural non-stationarity across days [s:009][s:011][s:007].
+- **Counterfactual:** Without single-neuron resolution recordings, the system would lack the rich, separable neural signal needed for high-accuracy phoneme decoding; area 44 (Broca's area) recordings yielded below 12% classification accuracy, confirming that electrode placement and resolution are non-negotiable bottlenecks [s:006][s:008].
 
 ## 1. What Was the Problem?
-People with neurological disorders such as ALS or brainstem stroke can lose the ability to speak intelligibly while retaining some limited orofacial movement and ability to vocalize [s:005][s:028]. Speech brain–computer interfaces aim to decode neural activity evoked by attempted speech into text, restoring communication for paralyzed individuals [s:002][s:028]. Prior speech BCIs had not achieved accuracies high enough for unconstrained sentence communication from a large vocabulary, and their decoding speeds were far below natural conversation (160 words per minute) [s:002]. The specific challenge was that existing systems could not decode from a large vocabulary (e.g., 125,000 words) at usable accuracy or speed, leaving people with paralysis reliant on slower alternative technologies like eye tracking [s:028]. The study participant (T12) had bulbar-onset ALS, retained limited orofacial movement and ability to vocalize, but could not produce intelligible speech [s:005].
+People with neurological disorders such as brainstem stroke or ALS frequently face severe speech and motor impairment, and in some cases complete loss of the ability to speak (locked-in syndrome) [s:028]. Speech brain–computer interfaces have the potential to restore rapid communication by decoding neural activity evoked by attempted speech into text or sound, but early demonstrations had not achieved accuracies sufficiently high for communication of unconstrained sentences from a large vocabulary [s:002]. The participant (T12) has bulbar-onset ALS and retains some limited orofacial movement and an ability to vocalize, but is unable to produce intelligible speech [s:005]. Prior BCI systems based on hand movement activity enabled typing speeds of between eight and 18 words per minute in people with paralysis, far below the speed of natural conversation (160 words per minute) [s:028][s:002]. The challenge was to decode attempted speech at a speed and accuracy that could meaningfully restore communication for someone who cannot speak [s:002][s:028].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The bottleneck was twofold: insufficient neural signal resolution and suboptimal recording locations [s:002]. Earlier demonstrations used lower-resolution recordings that could not capture the fine-grained neural representations of speech articulators [s:002]. Critically, area 44 (part of Broca's area)—long implicated in high-order speech production—contained little to no information about orofacial movements, phonemes, or words, with classification accuracy below 12% [s:006][s:040]. This meant that recording from the traditionally assumed speech region was unproductive [s:006]. Additionally, prior speech BCIs achieved word error rates 2.7 times higher than what this system achieved on a 50-word vocabulary, and operated at speeds far below 62 words per minute [s:002][s:015]. The combination of recording from the wrong cortical region and using insufficient spatial resolution left previous systems unable to decode large-vocabulary speech at communication-useful speeds [s:028].
+The core bottleneck was insufficient neural signal resolution and poor handling of neural non-stationarity across days [s:002][s:011]. Previous speech BCIs had not achieved accuracies high enough for large-vocabulary decoding, and the best prior system achieved a word error rate 2.7 times higher than what this study demonstrated [s:002][s:015]. A critical anatomical finding was that area 44 (part of Broca's area), despite being traditionally implicated in high-order speech production, contained little to no information about orofacial movements, phonemes, or words—classification accuracy was below 12% [s:006]. This meant that prior systems targeting Broca's area were recording from a region largely devoid of speech production signals [s:006][s:008]. Additionally, neural activity changes gradually over time, requiring decoder adaptation; without day-specific input layers and rolling feature adaptation, decoding performance degrades as neural features drift [s:011][s:027].
 
 ## 3. What Solution Worked
-The solution combined three elements: (1) recording from the correct brain region at single-neuron resolution, (2) a purpose-built RNN decoder, and (3) a large-vocabulary language model [s:009][s:010]. Four microelectrode arrays were implanted—two in area 6v (ventral premotor cortex) and two in area 44—using Human Connectome Project multimodal cortical parcellation to guide placement [s:005]. Area 6v showed strong tuning to all tested movement categories: 92% accuracy for 33 orofacial movements, 62% for 39 phonemes, and 94% for 50 words using a naive Bayes classifier on 1 second of neural population activity [s:006]. The RNN decoder was a five-layer gated recurrent-unit architecture trained in TensorFlow 2, converting time-binned neural features (threshold crossings and spike band power) into phoneme probability sequences at 80 ms resolution [s:009]. These phoneme probabilities were then combined with a custom 125,000-word trigram language model (implemented in Kaldi) to decode the most probable sentence [s:009]. Day-specific input layers and rolling feature adaptation handled neural non-stationarities across and within recording days [s:011].
+The solution combined three elements: (1) intracortical microelectrode arrays implanted in ventral premotor cortex (area 6v), where single-electrode tuning to speech articulators (jaw, larynx, lips, tongue) was spatially intermixed within a 3.2 × 3.2 mm² region, providing rich and separable neural signals [s:007][s:008]; (2) a five-layer gated recurrent-unit RNN trained in TensorFlow 2 that converts time-binned, smoothed neural features (multiunit threshold crossings and spike band power) into phoneme probability sequences at 80 ms resolution [s:009]; and (3) a custom 125,000-word trigram language model implemented in Kaldi that combines phoneme probabilities with English language statistics to infer the most probable sentence [s:009]. The RNN used unique input layers for each day to account for across-day changes and rolling feature adaptation for within-day changes [s:011]. Training data consisted of 260–480 sentences per day, accumulating to 10,850 total sentences by the final day [s:011].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Implant targeting:** Arrays were placed in area 6v (ventral premotor cortex) and area 44 using HCP-based cortical parcellation. Area 6v was identified as part of a language-related resting-state network, while area 44 was not [s:005][s:034].
-2. **Neural signal acquisition:** Spiking activity was detected using a −4.5 RMS threshold on band-pass filtered signals (250–5000 Hz). In area 6v, 118 electrodes showed spiking activity above 2 Hz threshold crossing rate [s:032].
-3. **Region selection:** Area 44 showed below 12% classification accuracy for all movement categories, so all further analyses used area 6v recordings only [s:006][s:008].
-4. **Feature extraction:** Neural activity was temporally binned and smoothed on each electrode, producing threshold crossing rates and spike band power features [s:009].
-5. **RNN decoding:** A five-layer GRU network converted the feature time series into phoneme probabilities (plus silence and blank tokens for CTC training) at each 80 ms step [s:009][s:010].
-6. **Language model integration:** Phoneme probabilities were combined with a 125,000-word trigram model (Kaldi) to infer the most probable word sequence [s:009].
-7. **Non-stationarity handling:** Unique input layers per day accounted for across-day neural changes; rolling feature adaptation handled within-day drift [s:011].
-8. **Training protocol:** 260–480 sentences per day were collected for training, accumulating to 10,850 total sentences by the final day, with 140 min/day average data collection and training time [s:011].
-9. **Performance achieved:** 9.1% word error rate (50-word vocabulary, vocalized), 23.8% (125,000-word vocabulary, vocalized), at 62 words per minute—3.4× faster than the previous record [s:015].
-10. **Offline ceiling:** An improved language model reduced word error rate to 17.4%, and proximal test set evaluation further reduced it to 11.8%, indicating substantial room for improvement [s:018].
+1. **Electrode implantation in area 6v:** Four microelectrode arrays were implanted—two in ventral premotor cortex (area 6v) and two in area 44—using Human Connectome Project multimodal cortical parcellation to guide placement [s:005]. Area 6v showed strong tuning to all tested movement categories, while area 44 showed below 12% classification accuracy, so all further analyses used area 6v only [s:006][s:008].
+2. **Neural feature extraction:** Multiunit threshold crossings and spike band power were extracted from each electrode, temporally binned, and smoothed [s:009]. Spiking events were detected using a −4.5 RMS threshold on band-pass filtered (250–5000 Hz) signals, with electrodes showing at least 2 Hz mean threshold crossing rate considered to have spiking activity [s:032].
+3. **RNN phoneme decoding:** A five-layer gated recurrent-unit RNN converts the neural feature time series into phoneme probabilities at each 80 ms time step, including a silence token and a blank token for connectionist temporal classification training [s:009]. Day-specific input layers and rolling feature adaptation handle neural drift [s:011].
+4. **Language model integration:** Phoneme probabilities are combined with a large-vocabulary trigram language model (125,000 words, implemented in Kaldi) to decode the most probable sentence [s:009].
+5. **Real-time evaluation:** T12 achieved 9.1% word error rate on a 50-word vocabulary and 23.8% on a 125,000-word vocabulary at 62 words per minute [s:015]. Phoneme error rates before language model application were 19.7% for vocal speech, indicating the RNN itself produces meaningful phoneme sequences [s:016].
+6. **Articulatory preservation confirmed:** Saliency vectors extracted from the RNN showed that the neural representation of consonants and vowels mirrors articulatory structure (correlation with electromagnetic articulography data was 0.61), confirming that a detailed articulatory code is preserved even years after paralysis [s:021][s:023].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core computational identity in this system is the log-linear relationship between electrode count and word error rate. The paper reports that doubling the electrode count cuts word error rate by nearly half, with a fitted factor of 0.57 per doubling [s:026][s:024]. This means: if you have $N$ electrodes yielding error rate $E$, then $2N$ electrodes yield approximately $E \times 0.57$. We can verify this log-linear scaling identity with a concrete toy example [d:toy_check].
-
-Suppose 100 electrodes yield a word error rate of 30%. Then 200 electrodes should yield approximately 30% × 0.57 = 17.1%, and 400 electrodes should yield approximately 17.1% × 0.57 ≈ 9.75%. The general formula is: $E(N) = E_0 \times 0.57^{\log_2(N/N_0)}$ [d:toy_check].
+The log-linear relationship between electrode count and word error rate is a key design insight: doubling the electrode count cuts word error rate by a factor of approximately 0.57 [s:026][s:024]. We can verify this log-linear scaling identity with a concrete toy example [d:toy_check]. Suppose we observe that doubling electrodes reduces WER by factor 0.57. If we start with N₀ = 10 electrodes and WER₀ = 40%, then after doubling to 20 electrodes, WER should be 40% × 0.57 = 22.8%. After doubling again to 40 electrodes, WER should be 22.8% × 0.57 ≈ 12.996%. This follows from the identity: WER(N) = WER₀ × 0.57^(log₂(N/N₀)) [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Log-linear scaling: doubling electrodes cuts WER by factor 0.57
-E0 = 0.30       # baseline WER at N0 electrodes
-N0 = 100        # baseline electrode count
-factor = 0.57   # per-doubling reduction factor (from paper)
+# Log-linear scaling: WER(N) = WER0 * factor^(log2(N/N0))
+factor = 0.57  # per doubling, as reported in [s:026]
+N0, WER0 = 10, 40.0  # baseline electrodes and WER (%)
 
-# Predict WER at 200 electrodes (one doubling)
-N1 = 200
-E1 = E0 * factor**np.log2(N1 / N0)
-assert np.isclose(E1, 0.30 * 0.57, rtol=1e-10), f"Expected 0.171, got {E1}"
+def wer_at(N):
+    return WER0 * factor ** np.log2(N / N0)
 
-# Predict WER at 400 electrodes (two doublings)
-N2 = 400
-E2 = E0 * factor**np.log2(N2 / N0)
-assert np.isclose(E2, 0.30 * 0.57**2, rtol=1e-10), f"Expected {0.30*0.57**2}, got {E2}"
-
-# Verify the identity: E(2N) / E(N) == factor for any N
-for N in [50, 100, 200, 400, 800]:
-    E_N = E0 * factor**np.log2(N / N0)
-    E_2N = E0 * factor**np.log2(2*N / N0)
-    assert np.isclose(E_2N / E_N, factor, rtol=1e-10)
-
-print("Log-linear scaling identity verified: doubling electrodes -> WER * 0.57")
+# Verify: doubling from 10 to 20 should give WER0 * 0.57
+assert np.isclose(wer_at(20), WER0 * 0.57), "Doubling failed"
+# Verify: doubling from 20 to 40 should give WER0 * 0.57^2
+assert np.isclose(wer_at(40), WER0 * 0.57**2), "Second doubling failed"
+# Verify: log-linearity means log(WER) is linear in log2(N)
+log_wer_10 = np.log(wer_at(10))
+log_wer_20 = np.log(wer_at(20))
+log_wer_40 = np.log(wer_at(40))
+slope1 = (log_wer_20 - log_wer_10) / np.log2(20/10)
+slope2 = (log_wer_40 - log_wer_20) / np.log2(40/20)
+assert np.isclose(slope1, slope2), "Log-linearity violated"
 ```
 
-This identity holds because the paper reports a log-linear fit with least squares showing that doubling electrode count cuts word error rate by a factor of 0.57 [s:026]. The relationship implies that denser or more extensive arrays will continue to improve accuracy, though the extent of this trend remains to be seen [s:026].
-
 ## 6. Verification & Where It Breaks
-**Verification:** The system was validated over 5 days of vocalized speech and 3 days of silent speech, with word error rates consistently high across both modes (9.1% vs. 11.2% for 50-word vocabulary; 23.8% vs. 24.7% for 125,000-word vocabulary) [s:015]. Phoneme error rates (19.7% vocal, 20.9% silent) were computed before language model application, showing the RNN decoder itself produces sensible phoneme sequences [s:016]. The neural representation of phonemes in area 6v was verified to mirror articulatory structure: correlation with electromagnetic articulography data from able-bodied speakers was 0.61, far above chance [s:021]. Both 6v arrays contributed to decoding—removing the dorsal array increased word error rate from 21% to 32% in offline analyses [s:017].
-
-**Where it breaks:** The 24% word error rate on large vocabulary is probably not yet sufficiently low for everyday use compared to 4–5% for state-of-the-art speech-to-text systems [s:030]. The system requires substantial daily recalibration (260–480 sentences per day, 140 min/day) [s:011]. Neural non-stationarities within a day degrade performance—using a proximal test set reduced error from 23.8% to 11.8%, indicating within-day drift is a significant factor [s:018]. Generalizability to people with more profound orofacial weakness remains an open question, and intracortical array longevity has not yet been demonstrated for widespread clinical adoption [s:029]. The system has only been confirmed in a single participant (T12) [s:029].
+The system was validated over 5 days of vocalized speech and 3 days of silent speech (mouthing without vocalization), with consistent performance across both modes [s:015]. Offline analyses showed that an improved language model could decrease word error rates from 23.8% to 17.4%, and testing on temporally proximal sentences further decreased word error rates to 11.8%, indicating substantial room for improvement [s:018]. However, a 24% word error rate is probably not yet sufficiently low for everyday use compared with 4–5% for state-of-the-art speech-to-text systems [s:030]. Key limitations include: (1) the need for 140 minutes of daily data collection and RNN training, which must be reduced for clinical viability [s:011][s:029]; (2) intracortical microelectrode array technology still requires further demonstrations of longevity and efficacy [s:029]; (3) results must be confirmed in additional participants, and generalizability to people with more profound orofacial weakness remains an open question [s:029]; and (4) within-day neural non-stationarities degrade performance, as shown by the gap between standard and proximal test set evaluation [s:018][s:014]. The system breaks down when neural drift outpaces the decoder's ability to adapt, and vocabulary size beyond ~1,000 words saturates accuracy gains, suggesting intermediate vocabulary strategies are not viable [s:025].

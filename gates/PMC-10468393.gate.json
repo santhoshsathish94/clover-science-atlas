@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-10468393",
   "md_path": "streams/neuroscience/solved/2023-a-high-performance-speech-neuroprosthesis-pmc-10468393.md",
-  "md_sha256": "4cf873020aa8b6be0c9bb58223b4221443ec2ea91705d2cc3134a973c41bffc5",
+  "md_sha256": "ed64a55c36184ca1bb044253b44862411a2e805002dfdda8726f935964281582",
   "source_sha256": "2f28392e21cc77f64f9f38d23b54eaba3689047f2a6e98634ba8717c28d1d3b1",
   "canonical_title": "A high-performance speech neuroprosthesis",
   "canonical_year": 2023,
-  "epistemic_status": "benchmark",
+  "epistemic_status": "replicated",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:13:50.803504+00:00"
+  "verified_at": "2026-12-09T02:24:07.661549+00:00"
 }
