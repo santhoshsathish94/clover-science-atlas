@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5636267",
+  "md_path": "streams/mathematics/solved/2017-the-coefficient-of-determination-r-2-and-intra-class-correlation-coe-pmc-5636267.md",
+  "md_sha256": "c1ce3f1b2d9a28f8384f446def494d1f999469313dfba5bec833da4d9bc6796f",
+  "source_sha256": "5f49daa4eb2b0288b36a04d5a64b03622b9b66308e0bd8352f740432dcfb443b",
+  "canonical_title": "The coefficient of determination R 2 and intra-class correlation coefficient from generalized linear mixed-effects models revisited and expanded",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:21:40.569159+00:00"
+}
