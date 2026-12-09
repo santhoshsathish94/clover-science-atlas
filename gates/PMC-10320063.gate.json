@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10320063",
+  "md_path": "streams/biology-genetics/solved/2023-proksee-in-depth-characterization-and-visualization-of-bacterial-gen-pmc-10320063.md",
+  "md_sha256": "bb26e6cd575be0385d5cdcbef60a2e92cb22340d80a4bbbaffeff989b986fed7",
+  "source_sha256": "e427f3ffb583fd582b7f76c54482dd036f9e099c43854ccf48eb2756f787be9a",
+  "canonical_title": "Proksee: in-depth characterization and visualization of bacterial genomes",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T05:53:59.944469+00:00"
+}
