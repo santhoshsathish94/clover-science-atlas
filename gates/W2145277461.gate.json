@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2145277461",
+  "md_path": "streams/economics/solved/2004-are-choice-experiments-incentive-compatible-a-test-with-quality-diff-w2145277461.md",
+  "md_sha256": "2ffd1b59721b881584ce09c40a8e77d4916c0529a62981ffd0e3c2861f97d818",
+  "source_sha256": "b59f2dbacabfafc3013a654c43db4951086b0ee93e0611f23b63d09b3a5b82e2",
+  "canonical_title": "Are Choice Experiments Incentive Compatible? A Test with Quality Differentiated Beef Steaks",
+  "canonical_year": 2004,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:05:51.641707+00:00"
+}
