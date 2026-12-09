@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4303439025",
+  "md_path": "streams/physics/solved/2022-casa-the-common-astronomy-software-applications-for-radio-astronomy-w4303439025.md",
+  "md_sha256": "f2d0692696eb69e42ce605fd350bc7d3f199200ac2dd1c81decbde521cbae295",
+  "source_sha256": "6cb23dc7b63409f534794167a044b5ed6ce4c439c485bca25f2d578444a7dbcb",
+  "canonical_title": "CASA, the Common Astronomy Software Applications for Radio Astronomy",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:20:51.963374+00:00"
+}
