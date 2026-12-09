@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6063354",
+  "md_path": "streams/physics/solved/2018-moving-magnetoencephalography-towards-real-world-applications-with-a-pmc-6063354.md",
+  "md_sha256": "9f1b953eb986fceab57c25f0eb20ad0e7610a4791b179f15d3bf7fe828888478",
+  "source_sha256": "0b396e17b8df2f3f627a79ef9531454a693ad0900fb2e4370dc6a04cb9c161f2",
+  "canonical_title": "Moving magnetoencephalography towards real-world applications with a wearable system",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:31:14.928565+00:00"
+}
