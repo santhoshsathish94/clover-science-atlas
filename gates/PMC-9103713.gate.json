@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9103713",
+  "md_path": "streams/medicine/solved/2008-stromal-gene-signatures-in-large-b-cell-lymphomas-pmc-9103713.md",
+  "md_sha256": "91a0115cb39c00650295261801328d48e9f4cb6f9688b5a6009b06ba182c00e8",
+  "source_sha256": "5d5546eb2a29a743ddf8410db052d61bea8f19109750dc7812339c62449f0e5e",
+  "canonical_title": "Stromal Gene Signatures in Large-B-Cell Lymphomas",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:58:57.077904+00:00"
+}
