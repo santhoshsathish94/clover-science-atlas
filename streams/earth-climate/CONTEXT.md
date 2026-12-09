@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:40 UTC] `W2015053255` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 01:40 UTC] `W2002570697` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:41 UTC] `W2140131090` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a global assessment / overview that compiles published accounts of drought- and heat-induced tree mortality. Span s:
 - [2026-12-09 01:41 UTC] `W2193503481` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:43 UTC] `ARXIV-2505.21357` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +17,5 @@
 - [2026-12-09 01:51 UTC] `PMC-4367969` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 01:52 UTC] `PMC-7588019` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:52 UTC] `PMC-6016768` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper assembles a comprehensive census of global biomass estimates across all kingdoms of life (~550 Gt C), synthesizing hundreds of exi
+- [2026-12-09 01:53 UTC] `PMC-6335433` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper compiles a global permafrost temperature dataset from GTN-P boreholes and reports observed warming rates across zones (continuous,
+- [2026-12-09 01:53 UTC] `PMC-5517107` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale data compilation and material-flow accounting exercise, not a solved problem, discovered mechanism, or novel meth
