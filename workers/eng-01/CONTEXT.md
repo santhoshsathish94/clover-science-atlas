@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:53 UTC] `W2119298903` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:56 UTC] `W3119399459` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:57 UTC] `PMC-7778930` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a periodic database update report describing new data sources added, web interface redesigns, and new page types introduced to
 - [2026-12-09 02:57 UTC] `W3148181069` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review/survey of existing decision tree algorithms (ID3, C4.5, CART, CHAID, MARS, GUIDE, CTREE, CRUI
@@ -27,3 +26,5 @@ Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity
 - [2026-12-09 03:06 UTC] `ARXIV-1411.4038` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:08 UTC] `ARXIV-1407.5225` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a review/perspective piece. Span s:001 explicitly frames the work as "we discuss the characteristics… we review current efforts
 - [2026-12-09 03:08 UTC] `ARXIV-1203.1005` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
+- [2026-12-09 03:09 UTC] `W2981731882` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a comprehensive survey/taxonomy of XAI, not a solved problem or novel method.
+Span s:001 identifies it as an overview ("Concept

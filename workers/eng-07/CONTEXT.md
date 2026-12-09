@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:02 UTC] `PMC-9269371` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a pilot single-centre observational prospective study that applies an already-established technique (Raman Microspectroscopy, e
 - [2026-12-09 03:02 UTC] `PMC-9407216` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a perspective/agenda-setting article that proposes a research agenda ("Climate Endgame") for studying catastrophic climate chan
 - [2026-12-09 03:02 UTC] `PMC-3242773` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a multi-site observational compilation of high-frequency pH time-series data across 15 marine locations. It does not solve a sp
 - [2026-12-09 03:05 UTC] `PMC-3597245` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 03:08 UTC] `W2087153461` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a mission and science investigation overview for MSL/Curiosity. It describes the rover's payload, landing-site selection ration
 - [2026-12-09 03:08 UTC] `W3197735684` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a large-scale systematic review (169 studies) synthesising existing evidence on the relationship between Indigenous/local comm
 - [2026-12-09 03:08 UTC] `PMC-6500134` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/synthesis ("we synthesize recent progress," "This review provides a synthetic synopsis," "we synthesize rec
+- [2026-12-09 03:08 UTC] `PMC-5062567` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper presents a national-scale spatial analysis (UCMR3, 2013–2015) correlating PFAS detection frequencies and concentrations with indus

@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:01 UTC] `W2120225005` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review and classification article. The abstract (s:003) states the authors "describe a variety of platforms, as we
-- [2026-12-09 03:01 UTC] `ARXIV-1604.02517` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-09 03:01 UTC] `W2887614386` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an "Invited Review" (s:002) that summarizes existing cathode materials (manganese oxides, vanadium compounds, Prussi
 - [2026-12-09 03:01 UTC] `ARXIV-0802.3922` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
 - [2026-12-09 03:01 UTC] `ARXIV-1904.11686` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a forward-looking vision and roadmap article, not a solved problem or concrete mechanism. Spans s:002–s:008 describe aspiration
@@ -19,3 +17,5 @@
 - [2026-12-09 03:07 UTC] `W4220831070` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "Comprehensive Review" (title, s:001) conducting a Systematic Literature Review (SLR) of digital twin technology (
 - [2026-12-09 03:07 UTC] `ARXIV-1112.3810` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 03:07 UTC] `PMC-4022647` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 03:08 UTC] `W2963121727` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper explicitly self-identifies as "a vision paper, which puts forth the emerging paradigm of smart radio environments empowered by rec
+- [2026-12-09 03:08 UTC] `W2117359246` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 16, in <module>\nValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (siz'] — avoid un
