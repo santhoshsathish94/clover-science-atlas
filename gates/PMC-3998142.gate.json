@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3998142",
+  "md_path": "streams/biology-genetics/solved/2014-interproscan-5-genome-scale-protein-function-classification-pmc-3998142.md",
+  "md_sha256": "4c14d846726c3f1637816a9cfcd65727ae41daea99415e8f56f7aac8d2869434",
+  "source_sha256": "5c7601746d233eb98a088110e9bed3d1c157b223f901dede5df5a47828bce16c",
+  "canonical_title": "InterProScan 5: genome-scale protein function classification",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:43:30.223675+00:00"
+}
