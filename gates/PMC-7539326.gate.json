@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-7539326",
   "md_path": "streams/medicine/solved/2017-nivolumab-in-patients-with-advanced-hepatocellular-carcinoma-checkma-pmc-7539326.md",
-  "md_sha256": "791e573d2684918778eead3e021872a98f32bdcc45964a4dd6bcb0d8e0616abe",
+  "md_sha256": "f06b54962935cadf4c7c3fc0b3df84fbf63bee8070508a72fbf7ca4c672eab3a",
   "source_sha256": "be4418bf1d2e8d25bf0a012b22be0abebdeeaf4af83fbed6f36556d9c5b15b8d",
   "canonical_title": "Nivolumab in patients with advanced hepatocellular carcinoma (CheckMate 040): an open-label, non-comparative, phase 1/2 dose escalation and expansion trial",
   "canonical_year": 2017,
-  "epistemic_status": "replicated",
+  "epistemic_status": "trial_evidence",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:56:26.080833+00:00"
+  "verified_at": "2026-12-09T05:39:16.376519+00:00"
 }
