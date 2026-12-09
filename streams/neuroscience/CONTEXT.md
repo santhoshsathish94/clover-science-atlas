@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:21 UTC] `PMC-3701683` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:21 UTC] `PMC-5940111` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:24 UTC] `PMC-7779012` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:30 UTC] `PMC-3919509` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 57, in <module>\nAssertionError: Naive should flag Gene B, got [2]'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 01:40 UTC] `W1922715780` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 01:40 UTC] `W2124940469` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:41 UTC] `W2093353037` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
+- [2026-12-09 01:42 UTC] `ARXIV-1904.12591` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
