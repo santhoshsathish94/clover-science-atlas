@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13083239",
+  "md_path": "streams/ai-solved-science/solved/2026-language-models-transmit-behavioural-traits-through-hidden-signals-i-pmc-13083239.md",
+  "md_sha256": "124f53b95f3f22742262d97a364a5b99b2ab9a9b6a9b246b9247ec48a77666b4",
+  "source_sha256": "a212965ea58033d5f977e272fb5d894b39b3ac29f5a1f55bf9c5fee33f959167",
+  "canonical_title": "Language models transmit behavioural traits through hidden signals in data",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:38:56.946085+00:00"
+}
