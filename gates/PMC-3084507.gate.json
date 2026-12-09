@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3084507",
+  "md_path": "streams/medicine/solved/2011-diagnostic-criteria-for-multiple-sclerosis-2010-revisions-to-the-mcd-pmc-3084507.md",
+  "md_sha256": "74d1703b6a8d8a1072a1ed6a6d778a300519b1a2ef2f0537f7b18073dd2638d0",
+  "source_sha256": "a9feb9fc3f91f5c02ad597cb41c5bc8dd08e690d7182334ccc848796f552cb27",
+  "canonical_title": "Diagnostic criteria for multiple sclerosis: 2010 Revisions to the McDonald criteria",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:47:22.399275+00:00"
+}
