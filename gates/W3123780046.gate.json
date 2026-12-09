@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3123780046",
+  "md_path": "streams/economics/solved/2017-macroprudential-policy-countercyclical-bank-capital-buffers-and-cred-w3123780046.md",
+  "md_sha256": "a0dad6595f27e6f88cc9c95731f91e95d4aebdc803e9c7457faa7368137f4ec7",
+  "source_sha256": "d5b911068a4bab2e1ef7c85207b3ef707d912303fcb182373d9f68cc09493128",
+  "canonical_title": "Macroprudential Policy, Countercyclical Bank Capital Buffers, and Credit Supply: Evidence from the Spanish Dynamic Provisioning Experiments",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:00:29.395322+00:00"
+}
