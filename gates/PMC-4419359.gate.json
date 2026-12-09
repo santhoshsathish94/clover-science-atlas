@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4419359",
+  "md_path": "streams/medicine/solved/2015-standard-dose-versus-high-dose-conformal-radiotherapy-with-concurren-pmc-4419359.md",
+  "md_sha256": "9b9f765d2edc945a0f7cf6891f1bac990c5a6695db29eaaebee162b07e09c88f",
+  "source_sha256": "04bf712bb113ed913bef9aff4521878c5f6827dbde8f89d606605867a160e26e",
+  "canonical_title": "Standard-dose versus high-dose conformal radiotherapy with concurrent and consolidation carboplatin plus paclitaxel with or without cetuximab for patients with stage IIIA or IIIB non-small-cell lung cancer (RTOG 0617): a randomised, two-by-two factorial phase 3 study",
+  "canonical_year": 2015,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:50:24.059888+00:00"
+}
