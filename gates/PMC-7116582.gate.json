@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7116582",
+  "md_path": "streams/medicine/solved/2006-probabilistic-diffusion-tractography-with-multiple-fibre-orientation-pmc-7116582.md",
+  "md_sha256": "a2739f4e69357f8c3f2691827e838de4510674b44d23eb3edea5d0911ce65e33",
+  "source_sha256": "a90427e779cacb254a0c3236487996df294605b4333ee6d567694959754a9ae2",
+  "canonical_title": "Probabilistic diffusion tractography with multiple fibre orientations: What can we gain?",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:58:33.431782+00:00"
+}
