@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5262197",
+  "md_path": "streams/neuroscience/solved/2009-phasic-firing-in-dopaminergic-neurons-is-sufficient-for-behavioral-c-pmc-5262197.md",
+  "md_sha256": "6aeae5e1dbf6b794583df9c32f8d27f7f0331b8d3705b6581f32cd4ba96dc625",
+  "source_sha256": "5f18e3c531920f6b7f0ff8b1e25b6fa53f64ece60e6cd4f9f96bd03c27944aec",
+  "canonical_title": "Phasic Firing in Dopaminergic Neurons Is Sufficient for Behavioral Conditioning",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:33:19.925734+00:00"
+}
