@@ -13,9 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:37 UTC] `ARXIV-2006.02581` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 30, in <module>\nAssertionError: Median probability should map to Z≈0, got 1.1774101235221501'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 00:38 UTC] `ARXIV-2012.04996` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
-- [2026-12-09 00:45 UTC] `ARXIV-1809.06467` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-09 00:49 UTC] `ARXIV-1901.05333` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 00:52 UTC] `ARXIV-1902.01307` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical observational study that computes long-term trends and variances of sea-level atmospheric pressure across nine wor
 - [2026-12-09 00:59 UTC] `ARXIV-1810.05932` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +24,6 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 01:33 UTC] `ARXIV-1007.1861` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:2.7', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 32, in <module>\nAssertionError: Decomposition error: residual=-2.000000003999667e-09'] — avoid ungrounded glosses/untagg
 - [2026-12-09 01:34 UTC] `W2130509491` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper updates a previously published global estimate ($33T → $125–145T/yr) by applying the same 1997 methodology with newer unit values
 - [2026-12-09 01:34 UTC] `ARXIV-2311.17981` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
+- [2026-12-09 01:37 UTC] `W2116507044` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review ("This review begins with an update…", s:002) that surveys the global SOA budget, formation m
+- [2026-12-09 01:38 UTC] `W2096471541` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a comprehensive reference-data compilation: it summarizes and selects the best currently available photospheric and CI chondrit
+- [2026-12-09 01:39 UTC] `W1991308688` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)

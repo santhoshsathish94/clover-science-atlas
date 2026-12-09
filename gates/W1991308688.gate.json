@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1991308688",
+  "md_path": "streams/earth-climate/solved/2011-the-representative-concentration-pathways-an-overview-w1991308688.md",
+  "md_sha256": "9d709cd7b34e6b3c3791a6f85e47eca82adf36731718329d07f7f9331032c553",
+  "source_sha256": "ebcb7eab4177cb51ca7dde83830a60b360b58a861fdf26aab4cbc2d301ac469d",
+  "canonical_title": "The representative concentration pathways: an overview",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:39:14.206355+00:00"
+}
