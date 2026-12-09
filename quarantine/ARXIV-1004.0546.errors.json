@@ -1,0 +1,27 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1004.0546",
+  "md_path": "/tmp/gate_ARXIV-1004.0546_tliju6nv/2010-atomically-thin-mos2-a-new-direct-gap-semiconductor-arxiv-1004.0546.md",
+  "md_sha256": "44d673322c909de930a84cfbf0cc30441c7fd2f7e97bbf909e2af91d60558028",
+  "source_sha256": "450fc87f148d90e25dcb733b826690567e839cbeb5522f534aaee910d404c70a",
+  "canonical_title": "Atomically thin MoS2: A new direct-gap semiconductor",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "ungrounded_number_in_claim:0.61",
+    "ungrounded_number_in_claim:0.61",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 19, in <module>\nAssertionError: Crossover failed: ind=1.900, dir=1.900",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 19, in <module>\nAssertionError: Crossover failed: ind=1.900, dir=1.900"
+  ],
+  "verified_at": "2026-12-08T22:24:40.170777+00:00"
+}

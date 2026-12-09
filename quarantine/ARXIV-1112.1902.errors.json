@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1112.1902",
+  "md_path": "/tmp/gate_ARXIV-1112.1902_vbj6y_b5/2011-can-a-cylindrical-geometry-describe-diffusion-in-a-nanometric-porous-arxiv-1112.1902.md",
+  "md_sha256": "c9898b1cac384ac03214b795ae34ece069a869253047e1f25540a63f94bb2661",
+  "source_sha256": "5861cbe58d9a1b4a3331fae4bb28e82b9cb734a690754485223b4de2979082a5",
+  "canonical_title": "Can a cylindrical geometry describe diffusion in a nanometric porous media?",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T00:55:06.276653+00:00"
+}

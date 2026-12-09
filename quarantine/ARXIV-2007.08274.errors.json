@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2007.08274",
+  "md_path": "/tmp/gate_ARXIV-2007.08274_nya7ymte/2020-asymptotic-enumeration-and-limit-laws-for-multisets-the-subexponenti-arxiv-2007.08274.md",
+  "md_sha256": "484582fbf5db71cdada0065181eed5a19d3584fb155e181ecf18290cad327cd7",
+  "source_sha256": "d57ac03f1c324124b190949ac90c0ffb60cc7f1dd2d1c4a6c0afcee24c5ea230",
+  "canonical_title": "Asymptotic Enumeration and Limit Laws for Multisets: the Subexponential Case",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T00:29:17.435756+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5893591",
+  "md_path": "/tmp/gate_PMC-5893591_4we83rra/2018-longer-and-more-frequent-marine-heatwaves-over-the-past-century-pmc-5893591.md",
+  "md_sha256": "00e50bb30694ecebe7d0b141f4493dbe8a2e900776c5811e03a4e8e1ee4bfd12",
+  "source_sha256": "a2553f7f05d1dab06d48ffef89be9f1ac1ea2853780e02a31a77b014913a6743",
+  "canonical_title": "Longer and more frequent marine heatwaves over the past century",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:0.34",
+    "ungrounded_number_in_claim:0.17"
+  ],
+  "verified_at": "2026-12-09T01:57:01.350625+00:00"
+}

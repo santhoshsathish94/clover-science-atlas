@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1306.6215",
+  "md_path": "/tmp/gate_ARXIV-1306.6215_7766mwav/2013-a-thermal-plume-model-for-the-martian-convective-boundary-layer-arxiv-1306.6215.md",
+  "md_sha256": "bfafc867a58a8e17ab5f8ec55e0d5b9283642cc5588957cf0d0bb63c7e6158e2",
+  "source_sha256": "d1c8919f3fada9cfc49730ee39f8ed182acf837ef8b589274bab18a6bbbd8975",
+  "canonical_title": "A Thermal Plume Model for the Martian Convective Boundary Layer",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 42, in <module>\nAssertionError: Downdraft should carry negative potential temperature flux"
+  ],
+  "verified_at": "2026-12-09T00:15:52.943988+00:00"
+}

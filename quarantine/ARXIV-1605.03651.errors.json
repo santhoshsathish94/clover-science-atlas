@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1605.03651",
+  "md_path": "/tmp/gate_ARXIV-1605.03651_n7y1op1f/2016-minimum-rank-dynamic-output-consensus-design-for-heterogeneous-nonli-arxiv-1605.03651.md",
+  "md_sha256": "ac04ab9a4b5f02843ae08eb89a2f2cea898da2a6ba728fef7f242885fa5733ba",
+  "source_sha256": "d6439662388dee58556fb7f01e7d11aa570eceb1a50cb9022f5cd142d4d9c520",
+  "canonical_title": "Minimum-Rank Dynamic Output Consensus Design for Heterogeneous Nonlinear Multi-Agent Systems",
+  "canonical_year": 2016,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 42, in <module>\n  File \"/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 463, in solve\n    r = gufunc(a, b,"
+  ],
+  "verified_at": "2026-12-09T00:51:22.402757+00:00"
+}

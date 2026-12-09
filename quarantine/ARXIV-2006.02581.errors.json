@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.02581",
+  "md_path": "/tmp/gate_ARXIV-2006.02581_b0x1uo73/2020-prediction-of-short-and-long-term-droughts-using-artificial-neural-n-arxiv-2006.02581.md",
+  "md_sha256": "f928a4ede57d4d8a7fea675fbae85107ad1f2a9a22321505c153983d9f531e2b",
+  "source_sha256": "99c89a3465e132703dc4cd1352efc9b19b456c0d7fd263f5bcbae2eaa9f4de80",
+  "canonical_title": "Prediction of short and long-term droughts using artificial neural networks and hydro-meteorological variables",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\nAssertionError: Median probability should map to Z\u22480, got 1.1774101235221501"
+  ],
+  "verified_at": "2026-12-09T00:37:32.283199+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1506.05309",
+  "md_path": "/tmp/gate_ARXIV-1506.05309_s_yi_uia/2015-non-equilibrium-interfacial-tension-during-relaxation-arxiv-1506.05309.md",
+  "md_sha256": "b908d200a7d6b5e643630a60dd82a36421fe32539f91b7d1c02c295ec6b2e9d1",
+  "source_sha256": "833bc1f4225cb78d277cb00496e7b068fa94370646f85bcfa6e41e7a59777375",
+  "canonical_title": "Non-equilibrium interfacial tension during relaxation",
+  "canonical_year": 2015,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 45, in <module>\nAssertionError: Prefactor mismatch: fitted C=-0.03915407613195926, theoretical C=-0.08885765876316735"
+  ],
+  "verified_at": "2026-12-08T23:30:15.857531+00:00"
+}

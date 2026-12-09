@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.04428",
+  "md_path": "/tmp/gate_ARXIV-2006.04428_0qpxrwue/2020-envy-free-relaxations-for-goods-chores-and-mixed-items-arxiv-2006.04428.md",
+  "md_sha256": "0322386554b1671d5be7b3afe435998893a964cb345f3a97799e4cf89a96fffc",
+  "source_sha256": "6e9590e62a07d38eba57426b1ad8477a9f70b458e71b2cebd3a6848127553f31",
+  "canonical_title": "Envy-free Relaxations for Goods, Chores, and Mixed Items",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:2"
+  ],
+  "verified_at": "2026-12-08T23:01:39.504551+00:00"
+}

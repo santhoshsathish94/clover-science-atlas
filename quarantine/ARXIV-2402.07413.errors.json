@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2402.07413",
+  "md_path": "/tmp/gate_ARXIV-2402.07413_iz55_gri/2024-spectral-transform-for-the-ising-model-arxiv-2402.07413.md",
+  "md_sha256": "6f97ae5ba6189faef640f5523323fd1e7f267cef23995aec6b03dc0e7e7afe59",
+  "source_sha256": "fa8d57de1a441d574bbee7fa22fb60146329a3ba287b1bd3e85a5bf7eb4bcb3f",
+  "canonical_title": "Spectral transform for the Ising model",
+  "canonical_year": 2024,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\nAssertionError: KW duality failed: 12.419643205294609"
+  ],
+  "verified_at": "2026-12-08T22:47:01.230652+00:00"
+}

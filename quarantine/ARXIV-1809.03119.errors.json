@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1809.03119",
+  "md_path": "/tmp/gate_ARXIV-1809.03119_y8vw4_p8/2018-memristive-lstm-network-hardware-architecture-for-time-series-predic-arxiv-1809.03119.md",
+  "md_sha256": "49e6191a53e3f68e0b358b6f57083142a6bef02714967ddf69cfb3ddf684c367",
+  "source_sha256": "471a2ff4129c402f5419afd83903b323cecc9ade4e0de1b9b1711aa9b32610ae",
+  "canonical_title": "Memristive LSTM network hardware architecture for time-series predictive modeling problem",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T22:42:34.726171+00:00"
+}

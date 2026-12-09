@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2305.13670",
+  "md_path": "/tmp/gate_ARXIV-2305.13670_dugzdksl/2023-built-in-electric-field-and-strain-tunable-valley-related-multiple-t-arxiv-2305.13670.md",
+  "md_sha256": "969b27c792e7c867b9d47d24fc5c95db9f17b44fe330c3c3663d1a19a09e697f",
+  "source_sha256": "81ac10995016c10e020d7b3ca0c42ef2e1668248d58475e6ce6879756012f80a",
+  "canonical_title": "Built-in electric field and strain tunable valley-related multiple topological phase transitions in VSiXN$_4$ (X= C, Si, Ge, Sn, Pb) monolayers",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\nAssertionError: K gap closes at eps=0"
+  ],
+  "verified_at": "2026-12-08T23:33:39.632433+00:00"
+}

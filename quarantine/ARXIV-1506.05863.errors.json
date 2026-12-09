@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1506.05863",
+  "md_path": "/tmp/gate_ARXIV-1506.05863_fxrskivs/2015-towards-the-azimuthal-characteristics-of-ionospheric-and-seismic-eff-arxiv-1506.05863.md",
+  "md_sha256": "045a280236446c9cd2aa4f027aa0f3c35ddaf4e533715c9f22593e0dd937c5c3",
+  "source_sha256": "9aec9456927028116ba7df3ebad8b4fe73f3ab904328495084ebf2069e614c07",
+  "canonical_title": "Towards the azimuthal characteristics of ionospheric and seismic effects of \"Chelyabinsk\" meteorite fall according to the data from coherent radar, GPS and seismic networks",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 43, in <module>\nAssertionError: No pressure peak found (max = 0.0)"
+  ],
+  "verified_at": "2026-12-08T22:47:56.540493+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2012.08206",
+  "md_path": "/tmp/gate_ARXIV-2012.08206_pr9wgrbr/2020-efficient-clustering-from-distributions-over-topics-arxiv-2012.08206.md",
+  "md_sha256": "2733f13b5a5e06ae3c1456140f8250a07634b54e89af694dd2e3c7b7874c38a7",
+  "source_sha256": "3ba4e14c0b215e2e36aa3765bdb03217357fc49dddc36422c5150e73cfe558e3",
+  "canonical_title": "Efficient Clustering from Distributions over Topics",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\nAssertionError: CRDC Doc A: (0, 1, 2, 3)"
+  ],
+  "verified_at": "2026-12-08T22:27:47.201368+00:00"
+}

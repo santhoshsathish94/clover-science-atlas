@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0910.3267",
+  "md_path": "/tmp/gate_ARXIV-0910.3267_6os_l8z1/2009-intrinsic-anisotropy-of-thermal-conductance-in-graphene-nanoribbons-arxiv-0910.3267.md",
+  "md_sha256": "da9709c25c21300924af1db438cd3264a6f1bd18d2a20d3e20c0a52ab39d6c62",
+  "source_sha256": "c669e52869e6f5decbb0d3997931d74d54f277dea3c6cfdb633c5e0615c558bd",
+  "canonical_title": "Intrinsic anisotropy of thermal conductance in graphene nanoribbons",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:0.20"
+  ],
+  "verified_at": "2026-12-08T22:31:07.804484+00:00"
+}

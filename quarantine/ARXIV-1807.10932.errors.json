@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.10932",
+  "md_path": "/tmp/gate_ARXIV-1807.10932_a2fidxwc/2018-simple-model-for-second-order-topological-insulators-and-loop-nodal-arxiv-1807.10932.md",
+  "md_sha256": "2e83c61447fd384a89601ba7558afed0d07c9d09e31f2d8244844a5bcce069c8",
+  "source_sha256": "88ab103dcd085f153b610618eb0aa1dede77d6c9dbff4c2fde2947c223893fcf",
+  "canonical_title": "Simple model for second-order topological insulators and loop-nodal semimetals in Transition Metal Dichalcogenides XTe$_2$ (X=Mo,W)",
+  "canonical_year": 2018,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 47, in <module>\nAssertionError: Mismatch: numerical=[-1.31763503 -0.88143031  0.88143031  1.31763503], analytical=[-1.26176922 -0.95969781  0"
+  ],
+  "verified_at": "2026-12-08T22:26:22.074740+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2612.02800",
+  "md_path": "/tmp/gate_ARXIV-2612.02800_dkrafi3u/2026-first-in-last-out-fair-drafts-along-a-line-and-in-the-long-run-arxiv-2612.02800.md",
+  "md_sha256": "774c843bfccb804d5c95a70504abfbbdf42efeb16a213a68fee9b3416c366042",
+  "source_sha256": "5052aa17e50886e8fc28fe44e6e368e023c3393e0ef9ceb0dc1fd994e1f5b684",
+  "canonical_title": "First in, last out: fair drafts along a line and in the long run",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-08T22:48:39.664861+00:00"
+}

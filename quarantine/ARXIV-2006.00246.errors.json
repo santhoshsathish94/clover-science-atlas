@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.00246",
+  "md_path": "/tmp/gate_ARXIV-2006.00246_u4je89tr/2020-pair-correlation-function-of-charge-stabilized-colloidal-systems-und-arxiv-2006.00246.md",
+  "md_sha256": "906fbf47bfe4e1043da648c27bd04eb287a12151a2cadf826b4cb5017f73d891",
+  "source_sha256": "aa747f37b7d45b70f955589f1008684add56f1a79f9afcfe4a1c5696669d9365",
+  "canonical_title": "Pair correlation function of charge-stabilized colloidal systems under sheared conditions",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 29, in <module>\n  File \"<string>\", line 23, in g0_out\n  File \"/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/__init__.py\", line 76"
+  ],
+  "verified_at": "2026-12-08T22:48:51.277424+00:00"
+}

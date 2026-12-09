@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2007.08147",
+  "md_path": "/tmp/gate_ARXIV-2007.08147_0szhfsue/2020-ultimate-periodicity-problem-for-linear-numeration-systems-arxiv-2007.08147.md",
+  "md_sha256": "464bf2f576a35327b8b5c6d1c4a0a9aebac190bfe91c0b3e1aa81b01b02ec3f4",
+  "source_sha256": "44c40d51873c01b4d11b645dbe739c144ad71716d3cadda639085c30fdf6e993",
+  "canonical_title": "Ultimate periodicity problem for linear numeration systems",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 48, in <module>\nAssertionError: z=5: reconstruction failed, got 177 != 50821862"
+  ],
+  "verified_at": "2026-12-08T22:53:02.574135+00:00"
+}

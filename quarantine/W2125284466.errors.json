@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "W2125284466",
+  "md_path": "/tmp/gate_W2125284466_uzvabxcj/2005-two-dimensional-gas-of-massless-dirac-fermions-in-graphene-w2125284466.md",
+  "md_sha256": "74dc57e733959de52edc5bf31372826ac422cc06a7eff33233de1570624fd033",
+  "source_sha256": "09fd632f12353e9731c4ef00ebbadeae09f88617542d8f2f1de233267f968d7a",
+  "canonical_title": "Two-dimensional gas of massless Dirac fermions in graphene",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:3"
+  ],
+  "verified_at": "2026-12-08T22:44:18.457039+00:00"
+}

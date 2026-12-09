@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1505.00662",
+  "md_path": "/tmp/gate_ARXIV-1505.00662_1ti2cums/2015-optimal-learning-via-the-fourier-transform-for-sums-of-independent-i-arxiv-1505.00662.md",
+  "md_sha256": "d70c47c93181a99ba3f812cb82d6aaf55fac87bbf8ddd2cf03ca6c09f39a7480",
+  "source_sha256": "da5957ce56f8e9b10b05c916a68522b8fa92b6d201f12b4dd983664a6cccd58c",
+  "canonical_title": "Optimal Learning via the Fourier Transform for Sums of Independent Integer Random Variables",
+  "canonical_year": 2015,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 18, in <module>\nValueError: operands could not be broadcast together with shapes (4,) (6,)"
+  ],
+  "verified_at": "2026-12-08T22:57:25.477485+00:00"
+}

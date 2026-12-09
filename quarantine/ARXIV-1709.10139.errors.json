@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1709.10139",
+  "md_path": "/tmp/gate_ARXIV-1709.10139_ti5tg1kg/2017-bridge-functional-for-the-molecular-density-functional-theory-with-c-arxiv-1709.10139.md",
+  "md_sha256": "d9115971032f93cbb5c3ec1ec3dcb18082dc5871e1962d8093f83a572854965f",
+  "source_sha256": "b5f67d2ef3cf4619415dc71002b77d63070595b613de0f20d56b77e94d449c2f",
+  "canonical_title": "Bridge functional for the molecular density functional theory with consistent pressure and surface tension and its importance for solvation in water",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 28, in <module>\nAssertionError: Coexistence violated: F_gas = 0.002106126"
+  ],
+  "verified_at": "2026-12-08T22:52:03.680965+00:00"
+}

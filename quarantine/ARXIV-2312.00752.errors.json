@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2312.00752",
+  "md_path": "/tmp/gate_ARXIV-2312.00752_2v296uco/2023-mamba-linear-time-sequence-modeling-with-selective-state-spaces-arxiv-2312.00752.md",
+  "md_sha256": "a92cf2af5563aec44351a473744a917346fbdd5fc272eef4afbbe768c5696228",
+  "source_sha256": "c0504eb56dd5f115845a1aa1745772ab892d16c46ddd0593447a29252c2fc698",
+  "canonical_title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T22:07:40.946091+00:00"
+}

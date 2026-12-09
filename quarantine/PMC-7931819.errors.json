@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7931819",
+  "md_path": "/tmp/gate_PMC-7931819_t1o7nm46/2021-twelve-years-of-samtools-and-bcftools-pmc-7931819.md",
+  "md_sha256": "7230bff3b95e764555661ac96608900ccdc4b673f0a6bbceab58923924a507dd",
+  "source_sha256": "4cb9e243d6b867ad4067b1ddde94706c0dc00d0ac4ea2464770655d1c0fd440c",
+  "canonical_title": "Twelve years of SAMtools and BCFtools",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 40, in <module>\nAssertionError: Expected 0/0 but got genotype index 1"
+  ],
+  "verified_at": "2026-12-08T22:08:02.062072+00:00"
+}

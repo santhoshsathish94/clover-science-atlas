@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2109.07643",
+  "md_path": "/tmp/gate_ARXIV-2109.07643_kk9rgpdl/2021-convex-optimization-of-the-basic-reproduction-number-arxiv-2109.07643.md",
+  "md_sha256": "862dc6c8deeebd13ad25448b4a8990ff346ed54d48e4d31602174723d4a982f8",
+  "source_sha256": "78c4344c83c787eb123c524611cc9912e68b3279d95c4c1a6577ae0c9c30a9a5",
+  "canonical_title": "Convex Optimization of the Basic Reproduction Number",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T22:35:50.720047+00:00"
+}

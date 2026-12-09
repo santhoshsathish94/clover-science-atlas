@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2212.13555",
+  "md_path": "/tmp/gate_ARXIV-2212.13555_xsrpi6le/2022-systematic-study-of-schmidt-type-partitions-via-weighted-words-arxiv-2212.13555.md",
+  "md_sha256": "9d7c2f54944a27181766ce945e1b219f85d0015f31a3112756182878c26f3957",
+  "source_sha256": "52cc7e3f73e1b378407a22b397202ffd65729e963dd8702cc4c8b2838252a1aa",
+  "canonical_title": "Systematic study of Schmidt-type partitions via weighted words",
+  "canonical_year": 2022,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 15, in <module>\nAssertionError: Expected S-weight 2, got 1"
+  ],
+  "verified_at": "2026-12-08T23:17:31.065452+00:00"
+}

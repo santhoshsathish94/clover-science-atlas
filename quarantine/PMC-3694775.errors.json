@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3694775",
+  "md_path": "/tmp/gate_PMC-3694775_9qbe6a7l/2012-transcriptional-architecture-and-chromatin-landscape-of-the-core-cir-pmc-3694775.md",
+  "md_sha256": "ca2eced4ccf4a87d42bd066e418c214be4f03f47528edceabcefe9b04efb501d",
+  "source_sha256": "f95baffc8382631c4afd1564af74f0d10effa9a8a3d4feda97282f886e0c3b50",
+  "canonical_title": "Transcriptional Architecture and Chromatin Landscape of the Core Circadian Clock in Mammals",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:18.0"
+  ],
+  "verified_at": "2026-12-09T01:54:40.151216+00:00"
+}

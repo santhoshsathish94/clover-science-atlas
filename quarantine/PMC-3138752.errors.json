@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3138752",
+  "md_path": "/tmp/gate_PMC-3138752_1uxdug54/2011-revigo-summarizes-and-visualizes-long-lists-of-gene-ontology-terms-pmc-3138752.md",
+  "md_sha256": "0fab2bbeaca1d949773664ae3e055312a241ae5529707e592fbb235fdc5301f3",
+  "source_sha256": "f4171702aa1058905b45c6308e9dfc1e0bd51aed1e3a62f6d585fdbadf27057e",
+  "canonical_title": "REVIGO Summarizes and Visualizes Long Lists of Gene Ontology Terms",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 44, in <module>\nKeyError: 2"
+  ],
+  "verified_at": "2026-12-08T22:39:55.697113+00:00"
+}

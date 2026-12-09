@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0809.2844",
+  "md_path": "/tmp/gate_ARXIV-0809.2844_eiqne876/2008-interplay-of-local-hydrogen-bonding-and-long-ranged-dipolar-forces-i-arxiv-0809.2844.md",
+  "md_sha256": "ea8fdbaa92d94b192dd779edb2900d74db14e776d74b3a90c4d8537518deea1c",
+  "source_sha256": "aed90d39f11fef7e1260655cfb64346923dd97bbd78cd1a11f59f5a98d4b82d8",
+  "canonical_title": "Interplay of local hydrogen-bonding and long-ranged dipolar forces in simulations of confined water",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 57, in <module>\nAssertionError: Poisson equation residual too large: 0.41425533142681187"
+  ],
+  "verified_at": "2026-12-08T23:17:42.620618+00:00"
+}

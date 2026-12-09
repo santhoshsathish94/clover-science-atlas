@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2010.06600",
+  "md_path": "/tmp/gate_ARXIV-2010.06600_q6h83ost/2020-stacking-engineered-ferroelectricity-in-bilayer-boron-nitride-arxiv-2010.06600.md",
+  "md_sha256": "40f890e506bb18e1134408e09402e34ff24f2cf4f78a78575eb8913c3a853ec4",
+  "source_sha256": "e67de45d8f42f1ea7b5a496122384ffbde7e387e7a13ba6c032ab8bc1875fa96",
+  "canonical_title": "Stacking-engineered ferroelectricity in bilayer boron nitride",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-09T01:13:52.594278+00:00"
+}

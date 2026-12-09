@@ -1,0 +1,26 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0804.0206",
+  "md_path": "/tmp/gate_ARXIV-0804.0206_7r1edu65/2008-a-proposal-of-testing-imaginary-time-in-a-total-reflection-arxiv-0804.0206.md",
+  "md_sha256": "08e8e099a9dac76288b67781bfd050c27f409314ef576ea4c192080e94903347",
+  "source_sha256": "050b952f1d23995434dc1c6fb250f754af76caf20ba8eb8693cb6efebd80ea16",
+  "canonical_title": "A Proposal of Testing Imaginary Time in a Total Reflection",
+  "canonical_year": 2008,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 3,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true",
+    "clarity_below_4:3",
+    "blind_reconstruction_mismatch"
+  ],
+  "verified_at": "2026-12-08T22:42:04.954554+00:00"
+}

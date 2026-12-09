@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2011.08671",
+  "md_path": "/tmp/gate_ARXIV-2011.08671_dkli1te3/2020-long-term-pipeline-failure-prediction-using-nonparametric-survival-a-arxiv-2011.08671.md",
+  "md_sha256": "f4ae818ba6d87a5c4f042ee0dec5c5831b90245ca8786c547450f4507dca16d7",
+  "source_sha256": "b1301fee1b95fb5e711d97d09f13c06a4943665992bbd0799ed6fcbbe6b15703",
+  "canonical_title": "Long-Term Pipeline Failure Prediction Using Nonparametric Survival Analysis",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:2"
+  ],
+  "verified_at": "2026-12-09T00:40:10.598024+00:00"
+}

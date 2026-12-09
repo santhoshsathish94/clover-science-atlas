@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "W2159929956",
+  "md_path": "/tmp/gate_W2159929956_6l58a28j/2008-mapping-the-structural-core-of-human-cerebral-cortex-w2159929956.md",
+  "md_sha256": "29abc5b9ed83241b7e913baf74250e590691b9b34a036a59b842bf90fe504743",
+  "source_sha256": "f658c3c487e82557d598446d919bf1ca1ad46cf13468b195f56ba488d0ff4bd1",
+  "canonical_title": "Mapping the Structural Core of Human Cerebral Cortex",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T01:44:08.429447+00:00"
+}

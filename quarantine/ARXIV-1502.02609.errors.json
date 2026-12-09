@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1502.02609",
+  "md_path": "/tmp/gate_ARXIV-1502.02609_f7vh8up8/2015-efficient-model-based-reinforcement-learning-for-approximate-online-arxiv-1502.02609.md",
+  "md_sha256": "1497d44adb66dcf59c50b64a5096e8127a22f9acdc410ff55af7b841637c7a29",
+  "source_sha256": "d12159b0679f79a7ad64908fb38f41794eb4b04392dee10753daccce23c7d58a",
+  "canonical_title": "Efficient model-based reinforcement learning for approximate online optimal",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 46, in <module>\nValueError: matmul: Input operand 0 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?)"
+  ],
+  "verified_at": "2026-12-09T00:02:04.511826+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1805.08900",
+  "md_path": "/tmp/gate_ARXIV-1805.08900_8_frskr2/2018-a-new-bound-on-erd-s-distinct-distances-problem-in-the-plane-over-pr-arxiv-1805.08900.md",
+  "md_sha256": "054740514d9bedf146c29aa9958c0fb0f801417c3ddc6fd1fa9c6e2082638391",
+  "source_sha256": "f0b5d94c3c252715e80b2e9877961cb1a8450d8f2418e8ee04f9439e05d16dba",
+  "canonical_title": "A new bound on Erd\u0151s distinct distances problem in the plane over prime fields",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "blind_reconstruction_mismatch"
+  ],
+  "verified_at": "2026-12-08T22:27:29.608828+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1809.05682",
+  "md_path": "/tmp/gate_ARXIV-1809.05682_fa8gey5v/2018-probing-the-link-between-residual-entropy-and-viscosity-of-molecular-arxiv-1809.05682.md",
+  "md_sha256": "f0d9f257df3cab3662d5e1da85aef86df3b2f5ba6e1834b2cf8a0177aafa31b9",
+  "source_sha256": "dfcf1726f8ad2c6de7121d1d0f3092a6635081703a9a7f237e40567908ab03f0",
+  "canonical_title": "Probing the link between residual entropy and viscosity of molecular fluids and model potentials",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T22:51:24.683830+00:00"
+}

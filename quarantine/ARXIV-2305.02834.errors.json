@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2305.02834",
+  "md_path": "/tmp/gate_ARXIV-2305.02834_i6g9h_wu/2023-strategic-flip-flopping-in-political-competition-arxiv-2305.02834.md",
+  "md_sha256": "09e9a4e365ce5cac63f730a72a9c25509281adc60a636c9ecd2d27fd88ced6ad",
+  "source_sha256": "6b7a057c835d36e9c8c2b7bec8793ef6edcb436c71748c031f9fddf362379c0c",
+  "canonical_title": "Strategic flip-flopping in political competition",
+  "canonical_year": 2023,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 39, in <module>\nAssertionError: Boundary formula from s:033 not found among roots"
+  ],
+  "verified_at": "2026-12-08T22:57:45.511197+00:00"
+}

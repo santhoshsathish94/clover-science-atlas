@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1904.12591",
+  "md_path": "/tmp/gate_ARXIV-1904.12591_fb1km8kc/2019-winner-take-all-computation-in-spiking-neural-networks-arxiv-1904.12591.md",
+  "md_sha256": "cc4292590339b159b451b2434cd7ce296e5c3e9ec0bdaed92aebb4907c56a72b",
+  "source_sha256": "3b47235b9e3d5275fa5b69c29dd7bf779120a754b65b4863e8d3c9f80e1d9c37",
+  "canonical_title": "Winner-Take-All Computation in Spiking Neural Networks",
+  "canonical_year": 2019,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 34, in <module>\nAssertionError: final state has more than one firing output"
+  ],
+  "verified_at": "2026-12-08T21:43:06.492222+00:00"
+}

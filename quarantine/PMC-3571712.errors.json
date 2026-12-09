@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3571712",
+  "md_path": "/tmp/gate_PMC-3571712_xstl2f_5/2011-full-length-transcriptome-assembly-from-rna-seq-data-without-a-refer-pmc-3571712.md",
+  "md_sha256": "b1261f4811533a0af121ef42c2ae35611ce7f15f26b21609cd523d393e5d6336",
+  "source_sha256": "ff94d1f09ef54999f24211429f6a66f6ecd616b53a0fcefe757a07ad19f36354",
+  "canonical_title": "Full-length transcriptome assembly from RNA-Seq data without a reference genome",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T01:45:24.102579+00:00"
+}

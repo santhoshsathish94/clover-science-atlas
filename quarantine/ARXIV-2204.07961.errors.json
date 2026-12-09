@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2204.07961",
+  "md_path": "/tmp/gate_ARXIV-2204.07961_0zu2gdki/2022-higher-order-log-concavity-of-the-overpartition-function-and-its-con-arxiv-2204.07961.md",
+  "md_sha256": "d6634959a11e92405f620106f2992481665efc84b44bccd1b113e92d873a9d00",
+  "source_sha256": "68d7a579c46805fbc00b01091f792fcbc6f02442b7f1eac69685937a3fb2b68a",
+  "canonical_title": "Higher order log-concavity of the overpartition function and its consequences",
+  "canonical_year": 2022,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:2.1"
+  ],
+  "verified_at": "2026-12-08T23:30:45.743376+00:00"
+}

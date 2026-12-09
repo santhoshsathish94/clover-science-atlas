@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.05676",
+  "md_path": "/tmp/gate_ARXIV-1807.05676_q9ad6gd9/2018-on-the-warming-of-the-southern-hemisphere-since-1955-and-recent-slow-arxiv-1807.05676.md",
+  "md_sha256": "8763a232db705378971ee7946d53b09bc285c80d06f28c9afdadd0dfcf1fd2cd",
+  "source_sha256": "c4449b6643f738804892d2fad1ed9eaf2ceead629ee2792c587df11f730703c1",
+  "canonical_title": "On the Warming of the Southern Hemisphere since 1955 and Recent Slowing-Down: Role of Sea Ice, Sun Spot and El Nino Variability",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-08T22:43:41.390764+00:00"
+}

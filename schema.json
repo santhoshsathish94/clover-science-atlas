@@ -6,7 +6,8 @@
     "clinical_consensus",
     "benchmark",
     "theoretical",
-    "retracted"
+    "retracted",
+    "claimed_preprint"
   ],
   "distillation_statuses": [
     "staged",
@@ -18,7 +19,8 @@
     "DESCRIPTIVE_COHORT",
     "NAMING_CONVENTION",
     "BENCHMARK_COMPILATION",
-    "OPINION_OR_PERSPECTIVE"
+    "OPINION_OR_PERSPECTIVE",
+    "UNVERIFIED_EXTRAORDINARY_CLAIM"
   ],
   "operator_classes": [
     "spectral_or_eigen_relaxation",
@@ -47,7 +49,9 @@
     "targeted_molecular_or_genetic_perturbation",
     "residual_or_identity_reparameterization",
     "problem_reduction_or_unified_interface",
-    "unclassified_novel"
+    "unclassified_novel",
+    "density_increment",
+    "set_valued_or_filippov_relaxation"
   ],
   "failure_classes": [
     "combinatorial_blowup",

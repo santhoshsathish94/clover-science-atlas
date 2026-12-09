@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2208.14033",
+  "md_path": "/tmp/gate_ARXIV-2208.14033_5_6xog_a/2022-structural-and-electrostatic-properties-between-ph-responsive-polyel-arxiv-2208.14033.md",
+  "md_sha256": "c94652b772d0035b9b99d0f5867a43182e072b799ff35618f757866363becea4",
+  "source_sha256": "89636d7da786eff5e3ad7d6bca0cfb0ecc34a54d1996655ffcd7518487fc324c",
+  "canonical_title": "Structural and electrostatic properties between pH-responsive polyelectrolyte brushes studied by augmented strong stretching theory",
+  "canonical_year": 2022,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-08T21:51:09.456967+00:00"
+}

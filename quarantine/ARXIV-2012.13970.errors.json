@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2012.13970",
+  "md_path": "/tmp/gate_ARXIV-2012.13970_xabhm_fn/2020-two-dimensional-cold-electron-transport-for-steep-slope-transistors-arxiv-2012.13970.md",
+  "md_sha256": "4010de912151efdea91ad8b4cd9bb617884b870b3d7e9dd3a87d3c11a6ed238d",
+  "source_sha256": "95a23bf9aa039dec0d36d20ac05c37f539378aec45ddb2b240ee35ec27f4f81e",
+  "canonical_title": "Two-dimensional Cold Electron Transport for Steep-slope Transistors",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 28, in <module>\nAssertionError: Cooling effect must reduce effective temperature"
+  ],
+  "verified_at": "2026-12-08T21:43:03.736580+00:00"
+}

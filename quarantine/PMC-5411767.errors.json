@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5411767",
+  "md_path": "/tmp/gate_PMC-5411767_5cpk43qj/2017-canu-scalable-and-accurate-long-read-assembly-via-adaptive-k-mer-wei-pmc-5411767.md",
+  "md_sha256": "6ca440c4fe1de69d8a243b78e7401baf424b1070b58abd1c14686580442424a5",
+  "source_sha256": "e2db7a85717630a5b20b11438111dc8675817b66ae4ca40264af87e13ce33e8b",
+  "canonical_title": "Canu: scalable and accurate long-read assembly via adaptive k -mer weighting and repeat separation",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T01:59:11.846524+00:00"
+}

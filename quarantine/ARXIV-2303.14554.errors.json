@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2303.14554",
+  "md_path": "/tmp/gate_ARXIV-2303.14554_crr_zl2x/2023-deep-kernel-methods-learn-better-from-cards-to-process-optimization-arxiv-2303.14554.md",
+  "md_sha256": "5db418ad92a523109368b3a4949b32b599492ca262dab26d4a474869aad01765",
+  "source_sha256": "42b9f72516e6a659236809705480631dcde6d3e79b5b99a0c2d9dd6fa1af3279",
+  "canonical_title": "Deep Kernel Methods Learn Better: From Cards to Process Optimization",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "untagged_explanation_paragraphs:1",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 34, in <module>\nValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (siz"
+  ],
+  "verified_at": "2026-12-08T22:45:39.619684+00:00"
+}

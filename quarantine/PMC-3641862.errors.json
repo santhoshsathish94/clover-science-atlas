@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3641862",
+  "md_path": "/tmp/gate_PMC-3641862_jfvucnks/2012-high-performance-neuroprosthetic-control-by-an-individual-with-tetra-pmc-3641862.md",
+  "md_sha256": "aa91fee6abd2e3ebd8e9974c048649a8806918730e1aed408531b24db7ddfa96",
+  "source_sha256": "6e59c7bde457b11593c0e1c9d7b3222fd9e195aa98b5f1e4ec9a5536c308f3a7",
+  "canonical_title": "High-performance neuroprosthetic control by an individual with tetraplegia",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": false
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:91.6",
+    "ungrounded_number_in_claim:4.4",
+    "ungrounded_number_in_claim:91.6",
+    "ungrounded_number_in_claim:4.4",
+    "ungrounded_number_in_claim:5.7",
+    "untagged_explanation_paragraphs:4"
+  ],
+  "verified_at": "2026-12-09T01:56:42.143830+00:00"
+}

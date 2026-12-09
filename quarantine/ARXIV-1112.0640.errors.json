@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1112.0640",
+  "md_path": "/tmp/gate_ARXIV-1112.0640_vr3ntm_3/2011-influence-of-intrinsic-electronic-properties-on-light-transmission-t-arxiv-1112.0640.md",
+  "md_sha256": "c1f87461401bdfae188cc2df4f7b7ce523fd9bd38ad22732847c2f1b76cf47ed",
+  "source_sha256": "4068ecffaab28b2469819ea20ba586d0b47469ac60c1186bc8930b369d2c3970",
+  "canonical_title": "Influence of Intrinsic Electronic Properties on Light Transmission through Subwavelength Holes on Gold and MgB2 Thin Films",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-09T00:24:27.404269+00:00"
+}

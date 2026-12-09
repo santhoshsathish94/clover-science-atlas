@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2705234",
+  "md_path": "/tmp/gate_PMC-2705234_uv99wl1l/2009-fast-and-accurate-short-read-alignment-with-burrows-wheeler-transfor-pmc-2705234.md",
+  "md_sha256": "b7e7e772c9286871eccc7d8ccee87978802e184f326cc6b9ebd37456b855265d",
+  "source_sha256": "4c25e2436e0a2e323184f00ffdb75e2b25aedf6a6ea2fa4642a008480118efff",
+  "canonical_title": "Fast and accurate short read alignment with Burrows\u2013Wheeler transform",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:1569108"
+  ],
+  "verified_at": "2026-12-08T22:58:09.527093+00:00"
+}

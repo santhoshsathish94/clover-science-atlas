@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.1",
+  "id": "W2187636587",
+  "md_path": "/tmp/gate_W2187636587_0us04ojr/1882-ueber-die-ber-hrung-fester-elastischer-k-rper-w2187636587.md",
+  "md_sha256": "25b279e02e44d1a9f173a80f9483bc8c4a809a9b6346898015750680128fc670",
+  "source_sha256": "f5b8648c7395e17728137cdb6f4c6afd68f66ec968a14125b705fa5a2e304298",
+  "canonical_title": "Ueber die Ber\u00fchrung fester elastischer K\u00f6rper.",
+  "canonical_year": 1882,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "ungrounded_number_in_claim:2.67",
+    "ungrounded_number_in_claim:0.0669",
+    "ungrounded_number_in_claim:0.0020",
+    "ungrounded_number_in_claim:0.000024",
+    "ungrounded_number_in_claim:29.1",
+    "ungrounded_number_in_claim:2.67",
+    "ungrounded_number_in_claim:0.0669",
+    "ungrounded_number_in_claim:4.3",
+    "ungrounded_number_in_claim:0.00038",
+    "weak_lexical_grounding:14",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/__init__.py\", line 769, in __getattr__\n    raise AttributeE"
+  ],
+  "verified_at": "2026-12-08T23:14:23.444042+00:00"
+}

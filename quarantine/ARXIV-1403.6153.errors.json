@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1403.6153",
+  "md_path": "/tmp/gate_ARXIV-1403.6153_4kbsylxv/2014-theory-of-dipolaron-solutions-arxiv-1403.6153.md",
+  "md_sha256": "b88fb13d7922f8d66f398137d7fc692836b1f99da8e77b5fc771c18abe135802",
+  "source_sha256": "709ed0960fd25688e8203de5ceaed0bb780ddfefe0039573fcf74cca8eda49a9",
+  "canonical_title": "Theory of dipolaron solutions",
+  "canonical_year": 2014,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T01:01:01.776523+00:00"
+}

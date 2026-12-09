@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "W1910657905",
+  "md_path": "/tmp/gate_W1910657905_jm9wawkx/2017-segnet-a-deep-convolutional-encoder-decoder-architecture-for-image-s-w1910657905.md",
+  "md_sha256": "8ab9926f999207bb4cfcab405056c701cc2f53367147efc075e78b28096a0fc2",
+  "source_sha256": "7e455cfcce5e58b6907ec217db2bcfafaadabaaa2899553f750676b3bcc45e2f",
+  "canonical_title": "SegNet: A Deep Convolutional Encoder-Decoder Architecture for Image Segmentation",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\nAssertionError: Expected 1, got 3"
+  ],
+  "verified_at": "2026-12-08T22:49:41.257399+00:00"
+}

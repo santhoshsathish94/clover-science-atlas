@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2202.09176",
+  "md_path": "/tmp/gate_ARXIV-2202.09176_uewchfh_/2022-discrete-poisson-hardcore-1d-model-and-reinfections-arxiv-2202.09176.md",
+  "md_sha256": "2ca4a6860accc765a7013d6fcebc9500e662689980ce7b82a637f57ec591de66",
+  "source_sha256": "36eaca3a588a2eeb5fbaf5bcc3bf5e8f7bde3f01f111d4c3c2e9d26e4e0f9fa3",
+  "canonical_title": "Discrete Poisson hardcore 1D model and reinfections",
+  "canonical_year": 2022,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 20, in <module>\nAssertionError: Mismatch: 0.625 vs 1.0"
+  ],
+  "verified_at": "2026-12-08T23:35:43.039886+00:00"
+}

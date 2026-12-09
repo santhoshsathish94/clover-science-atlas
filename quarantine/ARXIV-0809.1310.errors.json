@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0809.1310",
+  "md_path": "/tmp/gate_ARXIV-0809.1310_jkmsrly4/2008-well-posedness-of-the-transport-equation-by-stochastic-perturbation-arxiv-0809.1310.md",
+  "md_sha256": "4096169bef1130fe798fb45589cadecc1b9258f9945f8e28fc51b0a96a6d96fe",
+  "source_sha256": "aca86687b05d7e4b2c89bb392ba9ba21ebfe412083c9329c45b82f81b6e7fc2f",
+  "canonical_title": "Well-posedness of the transport equation by stochastic perturbation",
+  "canonical_year": 2008,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 26, in <module>\nAssertionError: Fokker-Planck residual is not zero: (-t - x**2*(t + 1) + x**2 - 1)*exp(-x**2/(2*(t + 1)))/(t + 1)**(5/2)"
+  ],
+  "verified_at": "2026-12-08T22:46:52.623992+00:00"
+}

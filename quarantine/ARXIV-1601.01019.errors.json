@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1601.01019",
+  "md_path": "/tmp/gate_ARXIV-1601.01019_tw27z8bd/2016-convex-computation-of-the-reachable-set-for-hybrid-systems-with-para-arxiv-1601.01019.md",
+  "md_sha256": "fff69d499591f204702c5f8cf6c544acff996b0ab3a03503c4eb03d27238eec9",
+  "source_sha256": "3f30f03aff15246379f0a7308c6d634b971b50295eda0161ed8c940267a0b61e",
+  "canonical_title": "Convex Computation of the Reachable Set for Hybrid Systems with Parametric Uncertainty",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 33, in <module>\nAssertionError: Liouville check failed: got 0.08103958401886238, expected 0.328631718426397"
+  ],
+  "verified_at": "2026-12-09T01:32:57.149151+00:00"
+}

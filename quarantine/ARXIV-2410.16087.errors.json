@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2410.16087",
+  "md_path": "/tmp/gate_ARXIV-2410.16087_ridybfk0/2024-an-analytical-model-of-tornado-generation-arxiv-2410.16087.md",
+  "md_sha256": "e24c8515de94abc706136821683df7f8c4a0efe7f033653458181f9b93307d2b",
+  "source_sha256": "f262f1911aea530eadc05f0a205ba3b730853f540689498ff1cbce5623682b05",
+  "canonical_title": "An analytical model of tornado generation",
+  "canonical_year": 2024,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<string>\", line 10, in bessel_J1\n  File \"/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/__init__.py\", line"
+  ],
+  "verified_at": "2026-12-09T00:24:23.692156+00:00"
+}

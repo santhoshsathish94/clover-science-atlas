@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1910.03193",
+  "md_path": "/tmp/gate_ARXIV-1910.03193_tqj1ybi_/2021-learning-nonlinear-operators-via-deeponet-based-on-the-universal-app-arxiv-1910.03193.md",
+  "md_sha256": "d2fe2a4e1159e594d460a23a0efa93e64ad2c9038de18d27a6b4cb929a22d406",
+  "source_sha256": "2e1bf51d89756d1e2cf5f45b82cd12da31b2a0a7e0a99533f1ea7e606e8196a9",
+  "canonical_title": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T01:44:33.137897+00:00"
+}

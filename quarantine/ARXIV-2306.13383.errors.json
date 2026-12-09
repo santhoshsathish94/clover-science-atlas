@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2306.13383",
+  "md_path": "/tmp/gate_ARXIV-2306.13383_dunliijt/2023-fair-integer-programming-under-dichotomous-and-cardinal-preferences-arxiv-2306.13383.md",
+  "md_sha256": "71a011de69f2f6395c9c0299c0837869c0657eb9c12265a244610e0db79a4b0d",
+  "source_sha256": "82b6f6430bbbdf176e79105c6e06c452607471ba40897263643dc242bf1f2af8",
+  "canonical_title": "Fair integer programming under dichotomous and cardinal preferences",
+  "canonical_year": 2023,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\nAssertionError: Leximin dist failed: [0.83333333 0.66666667 0.33333333 0.33333333]"
+  ],
+  "verified_at": "2026-12-08T23:42:18.231484+00:00"
+}

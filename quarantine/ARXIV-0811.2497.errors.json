@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0811.2497",
+  "md_path": "/tmp/gate_ARXIV-0811.2497_a21i_pmj/2008-computing-voting-power-in-easy-weighted-voting-games-arxiv-0811.2497.md",
+  "md_sha256": "7349ef3b549823d040bba0e70574fc21ef0cc0856e184c8e0caa1258c4e80f3d",
+  "source_sha256": "1c649433fa37fdf6d103ca62dee57a7beba0c480456c2bde6847b8555eee65ed",
+  "canonical_title": "Computing voting power in easy weighted voting games",
+  "canonical_year": 2008,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\nAssertionError: Got swings [4, 4, 2, 2]"
+  ],
+  "verified_at": "2026-12-08T23:13:08.490812+00:00"
+}

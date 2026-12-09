@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1911.11664",
+  "md_path": "/tmp/gate_ARXIV-1911.11664_zm415r0d/2019-smart-grid-state-estimation-with-pmus-time-synchronization-errors-arxiv-1911.11664.md",
+  "md_sha256": "4e052146134193259446e526af64cacb5124f422074f478e6f84c67ee9509d69",
+  "source_sha256": "928e09dbf4a69259d042b735ab73daa4d9f26ab57cc21919dda930bd75df334c",
+  "canonical_title": "Smart Grid State Estimation with PMUs Time Synchronization Errors",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 52, in <module>\nAssertionError: Two-bus H should be full rank (4), got rank 3"
+  ],
+  "verified_at": "2026-12-08T22:56:21.068123+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0708.2677",
+  "md_path": "/tmp/gate_ARXIV-0708.2677_ws0khxoz/2007-structure-of-hard-hypersphere-fluids-in-odd-dimensions-arxiv-0708.2677.md",
+  "md_sha256": "23df4738a1f2bda7b3a599a02c6ede14536edf088c04185177a3d97d5815622a",
+  "source_sha256": "81436b73eab341375cce24d6ff63db667e50542f3a719fb26734327057afa4a2",
+  "canonical_title": "Structure of hard-hypersphere fluids in odd dimensions",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-09T00:02:45.731194+00:00"
+}

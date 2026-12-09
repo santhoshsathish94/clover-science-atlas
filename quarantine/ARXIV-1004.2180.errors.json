@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1004.2180",
+  "md_path": "/tmp/gate_ARXIV-1004.2180_efr6zkkl/2010-dynamics-of-soap-bubble-bursting-and-its-implications-to-volcano-aco-arxiv-1004.2180.md",
+  "md_sha256": "4deb9e397d4ab70dac0963eec087b81d8b61d9b992a24f004bcc688f8720d42f",
+  "source_sha256": "f14aa66827544d3e7f7a334ebdd0359e07f9b84a5598dc8294d9189e6436bcbf",
+  "canonical_title": "Dynamics of soap bubble bursting and its implications to volcano acoustics",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:0.15"
+  ],
+  "verified_at": "2026-12-09T01:26:33.589080+00:00"
+}

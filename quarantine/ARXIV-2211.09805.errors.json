@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2211.09805",
+  "md_path": "/tmp/gate_ARXIV-2211.09805_11m6us64/2022-programmable-photonic-system-for-quantum-simulation-in-arbitrary-top-arxiv-2211.09805.md",
+  "md_sha256": "8e625628d67104fb7fec06eb496e8d75b950c059055fcf536f679f230db0b70f",
+  "source_sha256": "7b2a89afa086326cc07b02d7deddad142df8a48ac5b5bfeb633d9930f7285fe0",
+  "canonical_title": "Programmable photonic system for quantum simulation in arbitrary topologies",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 58, in <module>\nAssertionError: Trotter error too large: 0.00015909703697757053"
+  ],
+  "verified_at": "2026-12-08T23:24:29.391658+00:00"
+}

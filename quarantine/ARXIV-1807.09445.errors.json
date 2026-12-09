@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.09445",
+  "md_path": "/tmp/gate_ARXIV-1807.09445_pwpf2twi/2018-on-a-gateway-between-continuous-and-discrete-bessel-and-laguerre-pro-arxiv-1807.09445.md",
+  "md_sha256": "36e0fffb60d91491e93d605ba6ae63a5a10bac6118b82552b28c4b6c0d20118e",
+  "source_sha256": "a9426a52351944379445fb5dee3970bea53b89598b66b6bac9aff4c76c35e014",
+  "canonical_title": "On a gateway between continuous and discrete Bessel and Laguerre processes",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\nAssertionError: Intertwining failed: difference = x**10*(121*beta - 100*x + 1210)*exp(-x)/3628800"
+  ],
+  "verified_at": "2026-12-09T00:39:07.321376+00:00"
+}

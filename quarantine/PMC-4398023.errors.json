@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4398023",
+  "md_path": "/tmp/gate_PMC-4398023_71vowb4b/2012-estimating-glomerular-filtration-rate-from-serum-creatinine-and-cyst-pmc-4398023.md",
+  "md_sha256": "e6df0d15e3a8761362754797dfe3ef5cf8f78fd914b95caed07c5e0ae9f52178",
+  "source_sha256": "64233128dec5e9543e5e758b4a11bedb7b206e4f8936be38a5192fc782664d24",
+  "canonical_title": "Estimating Glomerular Filtration Rate from Serum Creatinine and Cystatin C",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T01:57:23.600112+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1804.06486",
+  "md_path": "/tmp/gate_ARXIV-1804.06486_cxxk_pp5/2018-on-coprime-percolation-the-visibility-graphon-and-the-local-limit-of-arxiv-1804.06486.md",
+  "md_sha256": "6071a358fbf6ff227bdee80cec63fbe4d35925639da56064ed73239c52255de8",
+  "source_sha256": "4b3cfc6f9957092e5b49b37e86788b1d713f084d2640876537c85d13e5fb015c",
+  "canonical_title": "On coprime percolation, the visibility graphon, and the local limit of the GCD profile",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"/opt/clover-atlas/venv/lib/python3.12/site-packages/sympy/core/singleton.py\", line 143, in __getattr__\n    raise Attri"
+  ],
+  "verified_at": "2026-12-08T22:16:54.065369+00:00"
+}

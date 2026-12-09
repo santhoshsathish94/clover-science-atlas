@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1109.3151",
+  "md_path": "/tmp/gate_ARXIV-1109.3151_lnk83ojl/2011-regulation-volatility-and-efficiency-in-continuous-time-markets-arxiv-1109.3151.md",
+  "md_sha256": "cd65a0cefe61695a9ea53f0cd1e0449f6c1c0c3e2ac10baee88476184cb7cd2b",
+  "source_sha256": "43bcd7305b587df78d086022ea1aec5a927593feecc9a631ccf1752843aadfa6",
+  "canonical_title": "Regulation, Volatility and Efficiency in Continuous-Time Markets",
+  "canonical_year": 2011,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T00:29:58.064498+00:00"
+}

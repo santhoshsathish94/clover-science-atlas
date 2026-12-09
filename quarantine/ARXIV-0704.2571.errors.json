@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0704.2571",
+  "md_path": "/tmp/gate_ARXIV-0704.2571_p7zohh20/2007-extraction-of-freshwater-and-energy-from-atmosphere-arxiv-0704.2571.md",
+  "md_sha256": "703d5f5a6b6d0558f1653bccf57fbb33564cb81b88f68eb5f06e7abfbb6a24f9",
+  "source_sha256": "d32c4688ee44df263e9cf50d0a59a28ecec65a898f314a859e223899f5cb92ac",
+  "canonical_title": "Extraction of Freshwater and Energy from Atmosphere",
+  "canonical_year": 2007,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 3,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "clarity_below_4:3",
+    "blind_reconstruction_mismatch"
+  ],
+  "verified_at": "2026-12-08T23:24:06.939416+00:00"
+}

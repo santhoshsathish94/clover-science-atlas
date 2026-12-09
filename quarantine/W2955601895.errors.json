@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "W2955601895",
+  "md_path": "/tmp/gate_W2955601895_o2cn8cku/2012-the-model-of-emissions-of-gases-and-aerosols-from-nature-version-2-1-w2955601895.md",
+  "md_sha256": "b6dcedc1d4610fc0ace32f1c003248b1549393727919bf6b2e866f7f70416be2",
+  "source_sha256": "2dc9215955544a8b01882b62d71cef159bfea9ad3d17316226543f4bda4673c9",
+  "canonical_title": "The Model of Emissions of Gases and Aerosols from Nature version 2.1 (MEGAN2.1): an extended and updated framework for modeling biogenic emissions",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T01:45:06.449669+00:00"
+}

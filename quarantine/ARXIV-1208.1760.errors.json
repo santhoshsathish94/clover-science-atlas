@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1208.1760",
+  "md_path": "/tmp/gate_ARXIV-1208.1760__zx5kjfx/2012-indication-of-insensitivity-of-planetary-weathering-behavior-and-hab-arxiv-1208.1760.md",
+  "md_sha256": "719f61a0c4f9055de80e86ca8a95b5d4d7b8225812ff5cbd1453b8a9df4e15ed",
+  "source_sha256": "e95eed6ad5b7faa0583b00acba9dbfb4b840647c2daef14e24924cd02c59e605",
+  "canonical_title": "Indication of insensitivity of planetary weathering behavior and habitable zone to surface land fraction",
+  "canonical_year": 2012,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 43, in <module>\nAssertionError: Equilibrium T should be ~0, got 0.4715884843565469"
+  ],
+  "verified_at": "2026-12-08T23:09:18.431684+00:00"
+}

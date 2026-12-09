@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1606.05922",
+  "md_path": "/tmp/gate_ARXIV-1606.05922_0xl6it3u/2016-quantum-capacitance-modifies-interionic-interactions-in-semiconducti-arxiv-1606.05922.md",
+  "md_sha256": "8c8cac6e6480184f45d0e6f7bab0be5154ec0fd50f65baa5684a511d419e9e0c",
+  "source_sha256": "8600e8005f913d3e315c81e94e0fc1ccc42fe17b7692bd7513a2b06dfe525aa4",
+  "canonical_title": "Quantum Capacitance Modifies Interionic Interactions in Semiconducting Nanopores",
+  "canonical_year": 2016,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 20, in <module>\nAssertionError: Metal limit should give exp(-K)"
+  ],
+  "verified_at": "2026-12-08T23:34:00.465959+00:00"
+}

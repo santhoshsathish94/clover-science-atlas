@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1201.1563",
+  "md_path": "/tmp/gate_ARXIV-1201.1563_0o1bdygy/2012-transport-properties-of-room-temperature-ionic-liquids-from-classica-arxiv-1201.1563.md",
+  "md_sha256": "a30b4389bae150a1742ad1725750773187a147df002554405d264a904acaf922",
+  "source_sha256": "f542c4eb2e20efad356e70e7168797829c1a46ab83a9b06b36fc213f4adab3a3",
+  "canonical_title": "Transport properties of room temperature ionic liquids from classical molecular dynamics",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\nAssertionError: beta at long times = 1.0541, expected ~1.0"
+  ],
+  "verified_at": "2026-12-09T01:29:09.205804+00:00"
+}

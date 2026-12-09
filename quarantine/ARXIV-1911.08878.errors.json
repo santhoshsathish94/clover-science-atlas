@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1911.08878",
+  "md_path": "/tmp/gate_ARXIV-1911.08878_r09zzvu6/2019-revised-mass-radius-relationships-for-water-rich-rocky-planets-more-arxiv-1911.08878.md",
+  "md_sha256": "fa6e6a88aad77c373f759111efb7df5a89053ce8c6ded03b10a785ce781f47b3",
+  "source_sha256": "9445bc8e3ba1a1f914c5c931bd3da4236690c58c28d8a5c4b99e26d8c66e0053",
+  "canonical_title": "Revised mass-radius relationships for water-rich rocky planets more irradiated than the runaway greenhouse limit",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 47, in <module>\nAssertionError: Bulk density must be lower than pure rock: rho_planet=5803.4, rho_core=5513.3"
+  ],
+  "verified_at": "2026-12-08T22:18:21.636200+00:00"
+}

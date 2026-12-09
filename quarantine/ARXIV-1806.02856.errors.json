@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1806.02856",
+  "md_path": "/tmp/gate_ARXIV-1806.02856_zsv5kuj2/2018-disorder-and-dephasing-as-control-knobs-for-light-transport-in-optic-arxiv-1806.02856.md",
+  "md_sha256": "0cf28fe916e5f9905516278c8987ffe60b4e2fc94f2c2b8f14a06c8ae9893039",
+  "source_sha256": "85fe8ef0e698b43773b2e33c185567f58f473409f254cafdaab28c5bfa4a6b46",
+  "canonical_title": "Disorder and dephasing as control knobs for light transport in optical fiber cavity networks",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 55, in <module>\nAssertionError: Destructive regime: disorder should assist transport. Got T_disordered=0.693767, T_clean=1.137778"
+  ],
+  "verified_at": "2026-12-09T01:06:08.908737+00:00"
+}

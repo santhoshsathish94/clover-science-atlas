@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1802.09214",
+  "md_path": "/tmp/gate_ARXIV-1802.09214_n5cjjmoq/2018-an-asymptotic-series-for-an-integral-arxiv-1802.09214.md",
+  "md_sha256": "06817f965d3e01f03372a74f9a931f384f8c42559a0400a6caf41ee77979bf85",
+  "source_sha256": "1d9e83dc1c0133927d7f7788e0ec720cacfea114db842303f5617e40f33cbad1",
+  "canonical_title": "An Asymptotic Series for an Integral",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 21, in <module>\nAssertionError: (np.float64(0.8116126200701154), np.float64(1.1380711874576983))"
+  ],
+  "verified_at": "2026-12-08T22:29:14.170032+00:00"
+}

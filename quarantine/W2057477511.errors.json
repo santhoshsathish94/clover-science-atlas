@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "W2057477511",
+  "md_path": "/tmp/gate_W2057477511_jjnwgd07/2007-canonical-sampling-through-velocity-rescaling-w2057477511.md",
+  "md_sha256": "e79970a55434ad7ac43122293a962cbd5c1d2f7cdfda17ab6b828936fad20844",
+  "source_sha256": "2e95e71d7fcbfb68b91c8d26d144b53ce0a0ba2c274f1a49a6add1a2a6d4524e",
+  "canonical_title": "Canonical sampling through velocity rescaling",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 67, in <module>\nAssertionError: Var K=48.4663 deviates from theoretical 50.0000"
+  ],
+  "verified_at": "2026-12-08T21:29:33.082966+00:00"
+}

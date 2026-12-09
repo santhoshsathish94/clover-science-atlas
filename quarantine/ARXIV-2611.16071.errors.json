@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2611.16071",
+  "md_path": "/tmp/gate_ARXIV-2611.16071_2mhl8gs9/2026-mapping-the-high-field-response-of-superconducting-nanowire-single-p-arxiv-2611.16071.md",
+  "md_sha256": "535bbf578f09ceb983eab055d9212c92fe3ed0731d80707403e80f2a9f2f2832",
+  "source_sha256": "0e551fedb5994011e40b80991373518e5aa932708cd100e141c03cfec01a6803",
+  "canonical_title": "Mapping the High-Field Response of Superconducting Nanowire Single-Photon Detectors",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T21:50:41.497028+00:00"
+}

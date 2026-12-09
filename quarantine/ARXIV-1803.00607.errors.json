@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1803.00607",
+  "md_path": "/tmp/gate_ARXIV-1803.00607_yjcfzp99/2018-optimization-based-algorithm-for-evolutionarily-stable-strategies-ag-arxiv-1803.00607.md",
+  "md_sha256": "f988f01312210c4325f254aa5d8d88d7993c5e181e1cf3344b2cd08b3e87ddcc",
+  "source_sha256": "5d84438c8572ac536d92a1941f37a976681a9dc7ae866664a372712f11edc631",
+  "canonical_title": "Optimization-Based Algorithm for Evolutionarily Stable Strategies against Pure Mutations",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 36, in <module>\nAssertionError"
+  ],
+  "verified_at": "2026-12-08T23:20:06.814907+00:00"
+}

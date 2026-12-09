@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1810.01076",
+  "md_path": "/tmp/gate_ARXIV-1810.01076_d32dwfg4/2018-necessary-and-sufficient-conditions-for-flat-bands-in-m-dimensional-arxiv-1810.01076.md",
+  "md_sha256": "26940563894207ade1610222686c0bba3b6698e24bd00ba608e89b7ccf339d08",
+  "source_sha256": "ac4b0cfcc9ad764943ec30cdb87a79ef8d5456df962887c8e7662b0d08dd6b1a",
+  "canonical_title": "Necessary and sufficient conditions for flat bands in $M$-dimensional $N$-band lattices with complex-valued nearest-neighbour hopping",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T22:13:51.480597+00:00"
+}

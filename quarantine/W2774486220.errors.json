@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "W2774486220",
+  "md_path": "/tmp/gate_W2774486220_j7s_0rwg/2017-lmertest-package-tests-in-linear-mixed-effects-models-w2774486220.md",
+  "md_sha256": "bff109b1cee69f209de04305d6b2511ac46ac2997c9e04e1d69168d493a390ee",
+  "source_sha256": "7ce9e6916ce22db74003994324243d239ff61b86af027dccf3bdfffffd9f684f",
+  "canonical_title": "lmerTest Package: Tests in Linear Mixed Effects Models",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 63, in <module>\nAssertionError: Satterthwaite df should equal exact df in balanced case"
+  ],
+  "verified_at": "2026-12-08T21:30:41.966824+00:00"
+}

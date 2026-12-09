@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2303.12933",
+  "md_path": "/tmp/gate_ARXIV-2303.12933_w4aw3plf/2023-quantum-efficiency-of-single-dibenzoterrylene-molecules-in-para-dich-arxiv-2303.12933.md",
+  "md_sha256": "dab5504f0a78ee8539d83b0513dcc3218a9316f593e9c18f275e8674f78dff38",
+  "source_sha256": "837dd423794439bffb8fc1c7ee83a079270608f6e78559b7e212bc73db576235",
+  "canonical_title": "Quantum Efficiency of Single Dibenzoterrylene Molecules in para-Dichlorobenzene at Cryogenic Temperatures",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:2"
+  ],
+  "verified_at": "2026-12-08T23:09:59.256467+00:00"
+}

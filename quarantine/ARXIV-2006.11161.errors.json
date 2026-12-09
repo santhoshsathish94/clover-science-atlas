@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.11161",
+  "md_path": "/tmp/gate_ARXIV-2006.11161_oxqw451f/2020-iseebetter-spatio-temporal-video-super-resolution-using-recurrent-ge-arxiv-2006.11161.md",
+  "md_sha256": "aedf08d0aab76c178637d64236901a6cf03fdd3391b478f4f6b7d4d2faaa4c47",
+  "source_sha256": "855bab8e20464534224ae02d231587879d5eda4dd101e45514144e094784c7b4",
+  "canonical_title": "iSeeBetter: Spatio-temporal video super-resolution using recurrent generative back-projection networks",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 40, in <module>\nAssertionError: Back-projection should reduce MSE: refined=4.25, naive=4.25"
+  ],
+  "verified_at": "2026-12-09T00:33:30.361131+00:00"
+}

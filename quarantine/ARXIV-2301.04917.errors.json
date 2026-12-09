@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2301.04917",
+  "md_path": "/tmp/gate_ARXIV-2301.04917_oonni1tq/2023-amplitude-expansion-of-the-phase-field-crystal-model-for-complex-cry-arxiv-2301.04917.md",
+  "md_sha256": "42f7d36bd7aeacea0d98f83c9c3553b025dc97bbcca1f102ed662f662cf353a5",
+  "source_sha256": "a57d0db819f03b85a0252d82178b75a8d0fb06e71d11714c8d0ee35ab5e7a23a",
+  "canonical_title": "Amplitude expansion of the phase-field crystal model for complex crystal structures",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "untagged_explanation_paragraphs:2",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\nAssertionError: Expected s=-2 for honeycomb, got 11.001451377465898"
+  ],
+  "verified_at": "2026-12-08T23:23:00.592807+00:00"
+}

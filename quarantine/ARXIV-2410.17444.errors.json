@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2410.17444",
+  "md_path": "/tmp/gate_ARXIV-2410.17444_c2wk4ott/2024-gains-from-trade-in-bilateral-trade-with-a-broker-arxiv-2410.17444.md",
+  "md_sha256": "423bebcaa7c330ad3d3950f7f4062286ad5ea6ea81c84a1deff1a567dc83fea7",
+  "source_sha256": "b0a7145337ce6f7309559dd366f36d3731db5ec635f90e63d6ebeab3bbcb9be8",
+  "canonical_title": "Gains-from-Trade in Bilateral Trade with a Broker",
+  "canonical_year": 2024,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 28, in <module>\nAssertionError"
+  ],
+  "verified_at": "2026-12-09T00:20:12.340595+00:00"
+}

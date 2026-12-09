@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2102.00568",
+  "md_path": "/tmp/gate_ARXIV-2102.00568_p_zfu23h/2021-an-algorithm-to-warm-start-perturbed-wasp-constrained-dynamic-progra-arxiv-2102.00568.md",
+  "md_sha256": "0f9abdd26b76854bc6b1fecb25a888d8a6b3ee20e3ffdf6918618876f0103c33",
+  "source_sha256": "e5fdee4106012449724cdb5f4843921d8d8fa8c9f281111279ce0b921cd8df17",
+  "canonical_title": "An Algorithm to Warm Start Perturbed (WASP) Constrained Dynamic Programs",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 48, in <module>\nAssertionError: dz mismatch: [-0.12  0.3 ] vs [ 2.96217949 -8.56153846]"
+  ],
+  "verified_at": "2026-12-08T23:05:01.407361+00:00"
+}

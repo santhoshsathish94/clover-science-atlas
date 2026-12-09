@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2205.03196",
+  "md_path": "/tmp/gate_ARXIV-2205.03196_kf9h8ekt/2022-federated-channel-learning-for-intelligent-reflecting-surfaces-with-arxiv-2205.03196.md",
+  "md_sha256": "dfd728cd62a2b697549d40e080a2cbb105dd865aedac1ccdd3cf8201f7955382",
+  "source_sha256": "80ed20b352e9a2d3e472abd1eb3ade81d5ef145906124f5ae1a233403ad8c0ac",
+  "canonical_title": "Federated Channel Learning for Intelligent Reflecting Surfaces With Fewer Pilot Signals",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 25, in <module>\nValueError: operands could not be broadcast together with shapes (4,) (4,2)"
+  ],
+  "verified_at": "2026-12-09T00:20:24.090642+00:00"
+}

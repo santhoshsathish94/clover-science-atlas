@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1105.3136",
+  "md_path": "/tmp/gate_ARXIV-1105.3136_pepmp9po/2011-magnetic-imaging-of-shipwrecks-arxiv-1105.3136.md",
+  "md_sha256": "741953ffe9ff659663f97ba8aca0918e58ae777161570ad0bd7882fb880fc3e9",
+  "source_sha256": "af142ae264480f5d24cca3b6b600c4d78de320b66ef34b49813ab03724d6fa2c",
+  "canonical_title": "Magnetic imaging of shipwrecks",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\nAssertionError: Anomaly northward must be negative"
+  ],
+  "verified_at": "2026-12-08T22:54:48.210000+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1104.3296",
+  "md_path": "/tmp/gate_ARXIV-1104.3296_r10ax2_n/2011-quantum-versus-classical-phase-locking-transition-in-a-driven-chirpe-arxiv-1104.3296.md",
+  "md_sha256": "d3c47b2985fb147382165bf421ac8f9c278db34d0ba7b37122bd3135d33cd7e3",
+  "source_sha256": "a99f69a7f347dbee9ced6e0fdfac4dc8974765ccb18fa217ba9b2e26e63ff48a",
+  "canonical_title": "Quantum versus classical phase-locking transition in a driven-chirped oscillator",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-09T00:26:25.969136+00:00"
+}

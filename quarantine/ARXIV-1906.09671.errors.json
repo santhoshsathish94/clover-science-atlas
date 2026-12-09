@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1906.09671",
+  "md_path": "/tmp/gate_ARXIV-1906.09671_w7mgl33w/2019-single-crossing-implementation-arxiv-1906.09671.md",
+  "md_sha256": "b9220329b2c17fe1f93582d75ec0ae818643fa6beceb774f07dbc123c29bb4e4",
+  "source_sha256": "e0aabc0bed6b70052d3c2d1fc5e39994aa91e26f8c31d4e2550c5e642abcd9ee",
+  "canonical_title": "Single-crossing Implementation",
+  "canonical_year": 2019,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T23:15:17.422399+00:00"
+}

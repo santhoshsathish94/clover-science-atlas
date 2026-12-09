@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "W32403112",
+  "md_path": "/tmp/gate_W32403112_wqa1s7on/1992-q-learning-w32403112.md",
+  "md_sha256": "63f292cdd738b3f3d5606b7bd9f2bbe0100a312d40da3417ab515f39e5ce2b15",
+  "source_sha256": "67a48f3bc2618f473cc5882a78add935f45d95b7099158527ccbc8cda0995cc9",
+  "canonical_title": "Q-learning",
+  "canonical_year": 1992,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 26, in <module>\nAssertionError: Q did not converge: [[0.60024101 0.90222712]\n [0.         0.        ]]"
+  ],
+  "verified_at": "2026-12-08T22:55:09.884875+00:00"
+}

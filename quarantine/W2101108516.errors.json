@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "W2101108516",
+  "md_path": "/tmp/gate_W2101108516_nxt1ufsi/2007-updated-world-map-of-the-k-ppen-geiger-climate-classification-w2101108516.md",
+  "md_sha256": "1c1b8602870f561c99f38d7749c73fc8f18ba442ac8eedefa1320cea5f8bf296",
+  "source_sha256": "6e2df370079b8da30f7fb1ec69151b56af1059940e93df84ddb0770aca051abe",
+  "canonical_title": "Updated world map of the K\u00f6ppen-Geiger climate classification",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:2"
+  ],
+  "verified_at": "2026-12-09T01:47:20.006717+00:00"
+}

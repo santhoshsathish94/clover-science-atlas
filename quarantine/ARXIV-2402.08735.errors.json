@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2402.08735",
+  "md_path": "/tmp/gate_ARXIV-2402.08735_tac4c_f1/2024-magneto-optical-hall-response-in-generic-weyl-semimetals-arxiv-2402.08735.md",
+  "md_sha256": "1b0b6b3208c6ddd31fc6922edcde89a055f5e774478bcb38f82b50e85100df8b",
+  "source_sha256": "b5946a7e573d5f6edcf300eedab43ed15961ee69ed14f3265ac026e8335fbe09",
+  "canonical_title": "Magneto-optical Hall response in generic Weyl semimetals",
+  "canonical_year": 2024,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\nAssertionError: KK check failed! numerical=[ 0.29574993 -5.0424434  -2.31272748  0.47393459 -1.0638137 ], analytical=[-0.8   "
+  ],
+  "verified_at": "2026-12-08T22:39:52.345203+00:00"
+}

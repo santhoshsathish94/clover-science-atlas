@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "W2116334496",
+  "md_path": "/tmp/gate_W2116334496_me8r0kc_/2013-millimeter-wave-mobile-communications-for-5g-cellular-it-will-work-w2116334496.md",
+  "md_sha256": "7bccca7748112d23f251514b9d8132ebd946b91be3ffefc74d0b91fef50df54f",
+  "source_sha256": "18d512ea6bf7da502cf3767307f9f7c7e92958dfa2a9a04118cc731d12668372",
+  "canonical_title": "Millimeter Wave Mobile Communications for 5G Cellular: It Will Work!",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 26, in <module>\nAssertionError: Expected ~200 m, got 4.0 m"
+  ],
+  "verified_at": "2026-12-08T23:05:50.231498+00:00"
+}

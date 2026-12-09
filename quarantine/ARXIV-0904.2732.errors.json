@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0904.2732",
+  "md_path": "/tmp/gate_ARXIV-0904.2732_nvfizk59/2009-efficient-spectroscopy-of-single-embedded-emitters-using-optical-fib-arxiv-0904.2732.md",
+  "md_sha256": "dc35dbbf889fc4eda3b9bf9818d6d052e1640b96419973bbbf67de26171e34cc",
+  "source_sha256": "eb9172ea4d6346bca34908a267e20c2aa48899208129939f5ba0991d2ef844e2",
+  "canonical_title": "Efficient spectroscopy of single embedded emitters using optical fiber taper waveguides",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T22:39:20.176696+00:00"
+}

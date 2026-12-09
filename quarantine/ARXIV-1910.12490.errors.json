@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1910.12490",
+  "md_path": "/tmp/gate_ARXIV-1910.12490_zhew25t6/2019-same-cluster-querying-for-overlapping-clusters-arxiv-1910.12490.md",
+  "md_sha256": "99e6a2707bbfd52080b47d4c211f5bdb4b701b55ab06845ae6aa27ed9b0bebc3",
+  "source_sha256": "5197060144c437ce4b2a8cfe0aad2bffd52c04d7db05aa283ddea861af106990",
+  "canonical_title": "Same-Cluster Querying for Overlapping Clusters",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-08T22:30:49.794405+00:00"
+}

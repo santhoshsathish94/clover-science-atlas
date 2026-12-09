@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2611.36280",
+  "md_path": "/tmp/gate_ARXIV-2611.36280_h9fcfuht/2026-distributed-acoustic-sensing-links-millisecond-lightning-pulse-charg-arxiv-2611.36280.md",
+  "md_sha256": "83be3ca5f0fd6ed5254274713b231b3b7678de902cbd83faedab6fb66495be0a",
+  "source_sha256": "b81fb675036ffefdcc803253cccfd6d5ba194477d88db813d6c73eef89da47df",
+  "canonical_title": "Distributed Acoustic Sensing Links Millisecond Lightning-Pulse Charge Transfer to Thunder-Induced Ground Motion",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\nAssertionError: Pooled slope 1.1887 should be biased away from true 1.19"
+  ],
+  "verified_at": "2026-12-08T22:26:55.854392+00:00"
+}

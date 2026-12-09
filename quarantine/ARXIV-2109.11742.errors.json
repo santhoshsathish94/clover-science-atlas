@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2109.11742",
+  "md_path": "/tmp/gate_ARXIV-2109.11742_egkcvhbo/2021-anomalous-loss-reduction-below-two-level-system-saturation-in-alumin-arxiv-2109.11742.md",
+  "md_sha256": "75d7d5d49927a68bb95d02731644d494037d0b0f01e470625ebd4087f65de4d8",
+  "source_sha256": "839bdb4278dd3ed6ecafee3ffcc3d3b154e750b93e9ad8131237c755d45f133e",
+  "canonical_title": "Anomalous Loss Reduction Below Two-Level System Saturation in Aluminum Superconducting Resonators",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 49, in <module>\nAssertionError: TLS 2 detuning must exceed Gamma2_low so it enters the Lorentzian tail at low T"
+  ],
+  "verified_at": "2026-12-08T23:00:21.154802+00:00"
+}

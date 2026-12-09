@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4852309",
+  "md_path": "/tmp/gate_PMC-4852309_b9w4y344/2016-natural-speech-reveals-the-semantic-maps-that-tile-human-cerebral-co-pmc-4852309.md",
+  "md_sha256": "814e17cec977e612472ceb5b461f82a1015dd28cfb383494e9fb7a84fcd3c191",
+  "source_sha256": "a2d459dab9c25ec73fb981038880abbed22bc30656d6acb1a4e189472b913398",
+  "canonical_title": "Natural speech reveals the semantic maps that tile human cerebral cortex",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:1.5"
+  ],
+  "verified_at": "2026-12-09T01:54:43.628319+00:00"
+}

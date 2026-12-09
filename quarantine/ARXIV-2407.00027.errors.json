@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2407.00027",
+  "md_path": "/tmp/gate_ARXIV-2407.00027_yay4wn5i/2024-a-mathematical-model-for-droplet-separation-by-surface-tension-using-arxiv-2407.00027.md",
+  "md_sha256": "791145277b94a26eaf300340b87f1476d81678c0117bd784af1bcb4b2103d355",
+  "source_sha256": "54629fe56664a97c343817491b9c6ddb8ca23c4360228b2b70d92b34a89342cf",
+  "canonical_title": "A mathematical model for droplet separation by surface tension using contact cantilevers -- applications to {\\it{in situ}} diagnosis and treatment",
+  "canonical_year": 2024,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-08T23:25:07.804747+00:00"
+}

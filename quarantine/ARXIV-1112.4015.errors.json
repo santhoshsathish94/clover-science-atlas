@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1112.4015",
+  "md_path": "/tmp/gate_ARXIV-1112.4015_ee1l3v1u/2011-feynman-graph-integrals-and-almost-modular-forms-arxiv-1112.4015.md",
+  "md_sha256": "6598062f4579d3df64622e2aebd77ebd87e6751da559a74fe8aec0a105613e8d",
+  "source_sha256": "e000bd59cbb19c6c04843dd003ff05fd685a16b2ecc54cb85d3296a5feeeac7e",
+  "canonical_title": "Feynman Graph Integrals and Almost Modular Forms",
+  "canonical_year": 2011,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 33, in <module>\nAssertionError: E_2(tau) should have nonzero imaginary part for generic tau"
+  ],
+  "verified_at": "2026-12-08T23:55:03.969323+00:00"
+}

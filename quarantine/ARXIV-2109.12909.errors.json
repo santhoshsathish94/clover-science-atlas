@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2109.12909",
+  "md_path": "/tmp/gate_ARXIV-2109.12909_l0yx7rfm/2021-compressive-visual-representations-arxiv-2109.12909.md",
+  "md_sha256": "e7a4cce01620e892ca5a2c0471acdde8d47b09f763a5ac569f1e42bf58df6430",
+  "source_sha256": "e23705fd0cd1fb3806d506f6e69df27a5d2064d203fcbbf493eaca6b722f91a0",
+  "canonical_title": "Compressive Visual Representations",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:1.3"
+  ],
+  "verified_at": "2026-12-09T01:19:33.885558+00:00"
+}

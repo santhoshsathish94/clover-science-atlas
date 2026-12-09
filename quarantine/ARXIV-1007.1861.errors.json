@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1007.1861",
+  "md_path": "/tmp/gate_ARXIV-1007.1861_zngp029u/2010-a-laser-gyroscope-system-to-detect-the-gravito-magnetic-effect-on-ea-arxiv-1007.1861.md",
+  "md_sha256": "22ea50dc1d81f6fbb8c170ae241c03edd33f2d3ca6550b5be2c2e803c174372d",
+  "source_sha256": "165b5cd9922a7cb726d501c85a460526d706ac9629e2bc290e521d31d5399164",
+  "canonical_title": "A laser gyroscope system to detect the Gravito-Magnetic effect on Earth",
+  "canonical_year": 2010,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "ungrounded_number_in_claim:2.7",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 32, in <module>\nAssertionError: Decomposition error: residual=-2.000000003999667e-09"
+  ],
+  "verified_at": "2026-12-09T01:33:02.826544+00:00"
+}

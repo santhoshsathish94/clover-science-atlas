@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1910.14081",
+  "md_path": "/tmp/gate_ARXIV-1910.14081_dw1q4u6n/2019-duality-and-stability-in-complex-multiagent-state-dependent-network-arxiv-1910.14081.md",
+  "md_sha256": "dce96a7bdc76adf3424cc4ac066cd945573130d983ad11befa47a1eab4d24387",
+  "source_sha256": "f869100b980a500980ac350bf429e6206684d0356403d939f859485a6dda2ea2",
+  "canonical_title": "Duality and Stability in Complex Multiagent State-Dependent Network Dynamics",
+  "canonical_year": 2019,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:2"
+  ],
+  "verified_at": "2026-12-08T22:44:27.590195+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "W1565746575",
+  "md_path": "/tmp/gate_W1565746575_1s81vdcr/2006-statistical-comparisons-of-classifiers-over-multiple-data-sets-w1565746575.md",
+  "md_sha256": "23ea10319ef17f548658713c9366ec2d04b57cff0a9847560b4a142cab92bc36",
+  "source_sha256": "77aea4d8a004987f8be4c2a7e55e64a6b481e581dc99d817bf8d92c312e43120",
+  "canonical_title": "Statistical Comparisons of Classifiers over Multiple Data Sets",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 9,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true",
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-08T22:51:06.772626+00:00"
+}

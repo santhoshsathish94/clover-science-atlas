@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2502.17104",
+  "md_path": "/tmp/gate_ARXIV-2502.17104_o6xnxq1q/2025-west-antarctic-meltwater-can-prevent-an-amoc-collapse-arxiv-2502.17104.md",
+  "md_sha256": "b5e5fed7cbdee61feb45700b973cda28d03bdc9e0e4383f88045dccfc13a56c1",
+  "source_sha256": "08ea2439e6bcd9ab02fad765f8e96eeb0b739902410c5abb3b0ae1ae2110c148",
+  "canonical_title": "West Antarctic Meltwater can Prevent an AMOC Collapse",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 20, in <module>\nAssertionError: Integral 34999.99988571674 != -V -35000.0"
+  ],
+  "verified_at": "2026-12-09T00:27:39.967540+00:00"
+}

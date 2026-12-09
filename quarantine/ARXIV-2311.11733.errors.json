@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2311.11733",
+  "md_path": "/tmp/gate_ARXIV-2311.11733_17ut1z_7/2023-linearity-property-of-unique-colourings-in-random-graphs-arxiv-2311.11733.md",
+  "md_sha256": "49dbf7ccf78c47a838de3842bee3a312a4f298427fcb53ba2d4cc151abea1f10",
+  "source_sha256": "0a117e29f776ca8b25bc16de6757a23ff1755f2ba6b8a2986b3316b06527d84f",
+  "canonical_title": "Linearity Property of Unique Colourings in Random Graphs",
+  "canonical_year": 2023,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:2.1"
+  ],
+  "verified_at": "2026-12-08T22:45:25.864995+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2602.16071",
+  "md_path": "/tmp/gate_ARXIV-2602.16071_gfhgds_g/2026-a-theory-of-network-games-part-1-utility-representations-arxiv-2602.16071.md",
+  "md_sha256": "e258a6fbb536346323b3f03956a99ae48cce418f51cfe359d5740d0f297ee6a6",
+  "source_sha256": "9f70be08de3d643f78417be53d655879c642a29a53f7e5001089d8404ef38ca6",
+  "canonical_title": "A Theory of Network Games Part 1: Utility Representations",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 18, in <module>\nAssertionError: CRS aggregate violated"
+  ],
+  "verified_at": "2026-12-08T22:42:24.572454+00:00"
+}

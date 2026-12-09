@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.08802",
+  "md_path": "/tmp/gate_ARXIV-1807.08802_vkrvnpx3/2018-landau-diamagnetism-of-the-free-electron-gas-as-a-fermi-surface-effe-arxiv-1807.08802.md",
+  "md_sha256": "b35aa3efeea9d73dbcd78ca81cf750eba7dcd07dff45c485acd37ac4e9cd265e",
+  "source_sha256": "003207785af475ef608e34f31c925ab2777caf9bc1dc0546256861789e8eceec",
+  "canonical_title": "Landau diamagnetism of the free electron gas as a Fermi surface effect",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\nAssertionError: Susceptibility mismatch! Got: -V*e**2*k_F/(6*pi**2*c**2*m), Expected: -V*e**2*k_F/(12*pi**2*c**2*m)"
+  ],
+  "verified_at": "2026-12-08T22:15:19.530268+00:00"
+}

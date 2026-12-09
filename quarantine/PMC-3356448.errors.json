@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3356448",
+  "md_path": "/tmp/gate_PMC-3356448_hz0xw0bp/2012-topological-domains-in-mammalian-genomes-identified-by-analysis-of-c-pmc-3356448.md",
+  "md_sha256": "291740a236471fb83df60653cbf91d6cfd42723dd1f5502ad5686137d32705f0",
+  "source_sha256": "0a1d0ed1a859a1e21d5f1c9597bbd2b193cf05c540cc57a83ededbad4e768cab",
+  "canonical_title": "Topological domains in mammalian genomes identified by analysis of chromatin interactions",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T22:34:08.389175+00:00"
+}

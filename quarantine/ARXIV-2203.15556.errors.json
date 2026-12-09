@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2203.15556",
+  "md_path": "/tmp/gate_ARXIV-2203.15556_xm9yiqjb/2022-training-compute-optimal-large-language-models-arxiv-2203.15556.md",
+  "md_sha256": "82bdf7f2efcd35fbcb42979acc14b115833c251ce6e7afc6cd1f22efedc97503",
+  "source_sha256": "af9a6ed6eb964f627c57f3710e35f69f8cf569516107a7d0b6b135d5d0da3c15",
+  "canonical_title": "Training Compute-Optimal Large Language Models",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:0.55"
+  ],
+  "verified_at": "2026-12-08T22:11:03.109202+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "W2058046601",
+  "md_path": "/tmp/gate_W2058046601_4ix_4afg/1921-the-dynamics-of-capillary-flow-w2058046601.md",
+  "md_sha256": "45185e2f25b8fc9e97b8fe3ecc89933e8019d00d4c8417b871c05257b24b933d",
+  "source_sha256": "1d7237e3d0de50d9e3ee521bd7da926a2b17499c0cd2170eef743f01b5d7a977",
+  "canonical_title": "The Dynamics of Capillary Flow",
+  "canonical_year": 1921,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "untagged_explanation_paragraphs:1",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 26, in <module>\nAssertionError: Mismatch: numeric=4089.9876, analytic=20.2235"
+  ],
+  "verified_at": "2026-12-08T23:11:05.373884+00:00"
+}

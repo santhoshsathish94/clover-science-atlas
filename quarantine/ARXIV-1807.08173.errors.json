@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.08173",
+  "md_path": "/tmp/gate_ARXIV-1807.08173_f547yxrw/2018-modeling-taxi-drivers-behaviour-for-the-next-destination-prediction-arxiv-1807.08173.md",
+  "md_sha256": "c6d82b20ac63fe60d1ee4107c1ec6de4fdf6333b146c5b7fdda752c779327b70",
+  "source_sha256": "08128aea56d6ae82c5215a198fa464f1f36c846968f8615b86ad37efab191f1b",
+  "canonical_title": "Modeling Taxi Drivers' Behaviour for the Next Destination Prediction",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T23:00:36.287893+00:00"
+}

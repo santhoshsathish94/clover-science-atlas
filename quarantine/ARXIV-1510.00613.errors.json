@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1510.00613",
+  "md_path": "/tmp/gate_ARXIV-1510.00613_63yb3ftc/2015-contact-angle-saturation-in-electrowetting-injection-of-ions-into-th-arxiv-1510.00613.md",
+  "md_sha256": "4dc3a5b179ffb8d42d4a9e8fa10d6cdefe35466c2a92aa56c984e76cef7f18aa",
+  "source_sha256": "a5c1eed254c3fccdc21ce23121ed78c463ae1701c22d4bbe744fb3adb9ce9807",
+  "canonical_title": "Contact angle saturation in electrowetting: Injection of ions into the surrounding media",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 23, in <module>\nAssertionError: cos_diff should decrease at small u"
+  ],
+  "verified_at": "2026-12-08T23:59:13.538681+00:00"
+}

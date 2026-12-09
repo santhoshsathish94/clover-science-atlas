@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1509.01898",
+  "md_path": "/tmp/gate_ARXIV-1509.01898_4l53dzw3/2015-a-possible-implementation-of-a-direct-coupling-coherent-quantum-obse-arxiv-1509.01898.md",
+  "md_sha256": "3d7b2dc03eb32f0c609150ad9adc6d0a3a284cafca520f30f042014f75dcfd00",
+  "source_sha256": "517989e5fe15e02acdde6da6490b4593d1c282c5a1922d5a4699a568dd484f5b",
+  "canonical_title": "A Possible Implementation of a Direct Coupling Coherent Quantum Observer",
+  "canonical_year": 2015,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 42, in <module>\nAssertionError: R_c second row not zero"
+  ],
+  "verified_at": "2026-12-09T01:25:24.230785+00:00"
+}

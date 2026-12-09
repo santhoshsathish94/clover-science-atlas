@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1910.12125",
+  "md_path": "/tmp/gate_ARXIV-1910.12125_82w3uf7_/2019-deep-learning-for-subgrid-scale-turbulence-modeling-in-large-eddy-si-arxiv-1910.12125.md",
+  "md_sha256": "801025eecad7a1930ff94e20e10616c00956721974e15352b5f40d09c1462a59",
+  "source_sha256": "7d477fc55004f099e92a6c9aacbcde3f0531aa12f10ff0890bc87b7fc007dff3",
+  "canonical_title": "Deep learning for subgrid-scale turbulence modeling in large-eddy simulations of the atmospheric boundary layer",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 20, in <module>\nAssertionError: Smagorinsky correlation should be ~0.2, got 0.9961494125800295"
+  ],
+  "verified_at": "2026-12-09T01:09:11.304274+00:00"
+}

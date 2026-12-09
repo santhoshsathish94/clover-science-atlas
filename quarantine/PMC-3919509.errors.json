@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3919509",
+  "md_path": "/tmp/gate_PMC-3919509_a1xyvwce/2013-mutational-heterogeneity-in-cancer-and-the-search-for-new-cancer-ass-pmc-3919509.md",
+  "md_sha256": "c9521a9dd27e01ff4af263ba4b996a42a074e39f12e3ddc7e39a7494ab2f496c",
+  "source_sha256": "b316c7d523524738f5934f708efc0cc3ad5a1f674d535da1f95277a6c9de80a9",
+  "canonical_title": "Mutational heterogeneity in cancer and the search for new cancer-associated genes",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 57, in <module>\nAssertionError: Naive should flag Gene B, got [2]"
+  ],
+  "verified_at": "2026-12-08T22:30:49.145667+00:00"
+}

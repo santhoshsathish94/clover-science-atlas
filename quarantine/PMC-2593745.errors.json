@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2593745",
+  "md_path": "/tmp/gate_PMC-2593745_0loddsl7/2008-alternative-isoform-regulation-in-human-tissue-transcriptomes-pmc-2593745.md",
+  "md_sha256": "16168ba927b039f3e84a5d6c016862509bc9782afbaf1890a83a45a95444b1f7",
+  "source_sha256": "14226aafc6475fc633fafbb883851fbac518e5d5382abd7f2645a5eba022fd71",
+  "canonical_title": "Alternative isoform regulation in human tissue transcriptomes",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T22:34:43.895895+00:00"
+}

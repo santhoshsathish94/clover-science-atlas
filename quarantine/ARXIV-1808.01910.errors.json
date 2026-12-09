@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1808.01910",
+  "md_path": "/tmp/gate_ARXIV-1808.01910_2vyo2a2l/2018-discrete-element-model-for-the-interaction-between-ocean-waves-and-s-arxiv-1808.01910.md",
+  "md_sha256": "8fe0780901f99f6506b5a3fa75369dfb4770bd4b1887b634da8e5e191e146d11",
+  "source_sha256": "1de7a3f5a89a68ad32ac88c0f5c8ee3d418c4bc3b7af9f3d3f44095af50ce2d6",
+  "canonical_title": "Discrete-element model for the interaction between ocean waves and sea ice",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T22:40:07.381059+00:00"
+}

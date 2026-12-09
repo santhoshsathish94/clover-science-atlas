@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2504.21060",
+  "md_path": "/tmp/gate_ARXIV-2504.21060_pzlzw9su/2025-construct-to-commitment-the-effect-of-narratives-on-economic-growth-arxiv-2504.21060.md",
+  "md_sha256": "08d944866563e5892000b7b8efda7d9f197cdcc9f6790a9dfea6401bb709a0d0",
+  "source_sha256": "ce9ba3e6087ec38f70969cc309d48fb90163b23decff3cf608e207155905a38c",
+  "canonical_title": "Construct to Commitment: The Effect of Narratives on Economic Growth",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 3,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "clarity_below_4:3",
+    "blind_reconstruction_mismatch"
+  ],
+  "verified_at": "2026-12-08T22:10:36.558803+00:00"
+}

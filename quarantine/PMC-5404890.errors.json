@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5404890",
+  "md_path": "/tmp/gate_PMC-5404890_vh66hkhx/2017-neurotoxic-reactive-astrocytes-are-induced-by-activated-microglia-pmc-5404890.md",
+  "md_sha256": "637e72954415a244325151740b695a6b80ad7e376a5366c8a30e8e8eac49826a",
+  "source_sha256": "3b36ceeca41af28b7b08460932f201c7262158e1f094e4b65ec485e796e68a34",
+  "canonical_title": "Neurotoxic reactive astrocytes are induced by activated microglia",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T01:46:46.673363+00:00"
+}

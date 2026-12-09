@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1808.00299",
+  "md_path": "/tmp/gate_ARXIV-1808.00299_95as3ies/2018-nonadiabatic-holonomic-quantum-computation-on-coupled-transmons-with-arxiv-1808.00299.md",
+  "md_sha256": "6af85e12c95766d9e935b1e1399ce9d7b26dcc8ce6a30af2eb55c1a5ae6013f5",
+  "source_sha256": "2506bcbbef309cb0e76adcba67713c14fa19fe844841eef5a4ca45a04d1b4079",
+  "canonical_title": "Nonadiabatic holonomic quantum computation on coupled transmons with ancillaries",
+  "canonical_year": 2018,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "untagged_explanation_paragraphs:1",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 83, in <module>\nAssertionError: S0 did not fully map to S1, overlap = [[ 0.82274228-3.44626034e-18j -0.24097563+2.40975633e-01j]\n [-0.2409756"
+  ],
+  "verified_at": "2026-12-09T01:03:47.431943+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2005.12974",
+  "md_path": "/tmp/gate_ARXIV-2005.12974_h0mvldk0/2020-opportunistic-multi-aspect-fairness-through-personalized-re-ranking-arxiv-2005.12974.md",
+  "md_sha256": "52bed1ebe7986a624a9d12e545d068b5295e868b90e8b346ada5453c6dd2c850",
+  "source_sha256": "5f3aa6c5e35f28c2cf2391193117ff0788d522e711b3f7fa4774b26aeee51405",
+  "canonical_title": "Opportunistic Multi-aspect Fairness through Personalized Re-ranking",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T22:09:45.378129+00:00"
+}

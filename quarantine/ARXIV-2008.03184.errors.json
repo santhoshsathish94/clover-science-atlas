@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2008.03184",
+  "md_path": "/tmp/gate_ARXIV-2008.03184_mxnrj5d2/2020-nonequilibrium-master-kinetic-equation-modelling-of-colloidal-gelati-arxiv-2008.03184.md",
+  "md_sha256": "5c7320b516d00cb620801625a4c9e1501990f47997ebfa561b18d8b049caf093",
+  "source_sha256": "af808962ef85baa296403999c2ce60ad1750d9918f420fa0e2b5cd5b4aba2f0d",
+  "canonical_title": "Nonequilibrium master kinetic equation modelling of colloidal gelation",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 58, in <module>\nAssertionError: Small-k residual too large at K=1000: 0.5938749057833101"
+  ],
+  "verified_at": "2026-12-09T00:40:10.931352+00:00"
+}

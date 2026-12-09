@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1812.04258",
+  "md_path": "/tmp/gate_ARXIV-1812.04258_gm37mbhn/2018-development-of-bed-forms-due-to-waves-blocked-by-a-counter-current-arxiv-1812.04258.md",
+  "md_sha256": "5bb1a8e0d3206c79d20d62a1b88df549677f60edb0031ccde7cb8c9709698d18",
+  "source_sha256": "849865ccbd9966e9bdfce3092b85d5cfde1b72e711cedc70aa360f84e0fc0b99",
+  "canonical_title": "Development of bed forms due to waves blocked by a counter current",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 63, in <module>\nAssertionError: No sign change found. c_ga range: [0.2507, 0.2507]"
+  ],
+  "verified_at": "2026-12-08T23:59:34.294643+00:00"
+}

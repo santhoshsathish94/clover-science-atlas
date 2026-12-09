@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2208.05841",
+  "md_path": "/tmp/gate_ARXIV-2208.05841_5mk9lcg1/2022-optical-non-reciprocity-in-coupled-resonators-inspired-by-photosynth-arxiv-2208.05841.md",
+  "md_sha256": "fec147d05802d3651a64300f42d1bfa412fd871a3f1b1c206551e6d5890763fd",
+  "source_sha256": "b261473ca8c4e6c42a9353377da2a817ced79e5b17289ea47e30c11700f3f205",
+  "canonical_title": "Optical Non-Reciprocity in Coupled Resonators Inspired by Photosynthetic Energy Transfer",
+  "canonical_year": 2022,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 63, in <module>\nAssertionError: Ratio mismatch: 8.5017385876752 vs 0.36787944117144233"
+  ],
+  "verified_at": "2026-12-08T23:30:11.103382+00:00"
+}

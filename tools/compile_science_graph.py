@@ -25,18 +25,25 @@ OUT_DIR = Path("/mnt/nvme1/atlas-graph")
 
 
 
-INTERFACE_STOPWORDS = {
-    "data", "model", "models", "state", "states", "input", "inputs", "output", "outputs",
-    "system", "systems", "problem", "problems", "method", "methods", "function", "functions",
-    "value", "values", "vector", "vectors", "space", "parameter", "parameters", "set", "sets",
-    "representation", "representations", "structure", "structured", "bounded", "continuous",
-    "discrete", "linear", "nonlinear", "general", "arbitrary", "known", "given", "target",
-    "single", "multiple", "local", "global", "finite", "available", "defined", "valid",
+POSITIVE_INTERFACE_VOCAB = {
+    "gradient", "gradients", "differentiable", "hessian", "jacobian", "adjoint", "backpropagation",
+    "eigenvalue", "eigenvalues", "eigenvector", "spectrum", "spectral", "laplacian", "fourier", "wavelet",
+    "orthogonal", "orthogonality", "invariant", "invariance", "equivariant", "equivariance", "symmetry",
+    "posterior", "likelihood", "bayesian", "shrinkage", "variance", "covariance", "gaussian", "poisson",
+    "entropy", "kl_divergence", "mutual_information", "markov", "martingale", "concentration", "subgaussian",
+    "convex", "duality", "lagrangian", "simplex", "polytope", "semidefinite", "sparse", "sparsity", "low_rank",
+    "viscosity", "monotone", "contraction", "lyapunov", "hamiltonian", "symplectic", "conserved", "conservation",
+    "elliptic", "parabolic", "hyperbolic", "sobolev", "regularity", "variational", "geodesic", "manifold",
+    "phase", "coherence", "interferometric", "polarization", "confinement", "dispersion", "bandgap", "phonon",
+    "exciton", "plasmon", "cavity", "optomechanical", "quantum", "entanglement", "unitary", "lindblad",
+    "phylogenetic", "sequence", "alignment", "motif", "transcript", "expression", "chromatin", "epigenetic",
+    "conformational", "folding", "docking", "affinity", "receptor", "synaptic", "spiking", "firing", "cortical",
+    "incentive", "auction", "equilibrium", "nash", "pareto", "regret", "bandit", "policy", "bellman",
 }
 
 def _iface_tech_tokens(items: list[Any]) -> set[str]:
-    blob = " ".join(str(x) for x in (items or [])).lower()
-    return {w for w in re.findall(r"[a-z]{5,}", blob) if w not in INTERFACE_STOPWORDS}
+    blob = " ".join(str(x) for x in (items or [])).lower().replace("-", "_")
+    return {w for w in re.findall(r"[a-z_]{4,}", blob) if w in POSITIVE_INTERFACE_VOCAB}
 
 def _norm_slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")[:80]

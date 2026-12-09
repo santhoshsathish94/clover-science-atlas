@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1203.2447",
+  "md_path": "/tmp/gate_ARXIV-1203.2447_clclvuvy/2012-geometrical-enhancement-of-the-electric-field-application-of-fractio-arxiv-1203.2447.md",
+  "md_sha256": "bcd5b0ab784bf5fa1dc12bdac5c85dac263f619cccebf74e0ba296794be52f8b",
+  "source_sha256": "25f580539e126e4c265cdd1e4c0be69c4a9a5c88be94ed43dda7656cce083e00",
+  "canonical_title": "Geometrical enhancement of the electric field: Application of fractional calculus in nanoplasmonics",
+  "canonical_year": 2012,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 36, in <module>\nAssertionError: Asymptotic magnitude check failed: ratio=5108.710477080146"
+  ],
+  "verified_at": "2026-12-09T00:33:22.230704+00:00"
+}

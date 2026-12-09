@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2203.02869",
+  "md_path": "/tmp/gate_ARXIV-2203.02869_5hahrndl/2022-scaled-indium-oxide-transistors-fabricated-using-atomic-layer-deposi-arxiv-2203.02869.md",
+  "md_sha256": "14ef00122e0e55f734eb3111fa871e34e3b75ed592e1309aa087752c0273e5ea",
+  "source_sha256": "f04aaf3a7d155e03727302d1633d9de70100327f84a48fa1b195695928d6dcf0",
+  "canonical_title": "Scaled indium oxide transistors fabricated using atomic layer deposition",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-08T23:37:48.974501+00:00"
+}

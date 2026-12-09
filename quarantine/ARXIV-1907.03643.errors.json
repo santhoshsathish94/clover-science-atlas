@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1907.03643",
+  "md_path": "/tmp/gate_ARXIV-1907.03643_d8fp_vc5/2019-a-mathematical-analysis-of-an-election-system-proposed-by-gottlob-fr-arxiv-1907.03643.md",
+  "md_sha256": "d46d853eda855b8cbb4ad5116d946d8f87c9da130e9d68daf6dece8990ad997d",
+  "source_sha256": "7556db641170e6d891643242488f995116de4b910483e11cc971ecb89eb99244",
+  "canonical_title": "A Mathematical Analysis of an Election System Proposed by Gottlob Frege",
+  "canonical_year": 2019,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:3578999101010"
+  ],
+  "verified_at": "2026-12-09T00:45:20.455343+00:00"
+}

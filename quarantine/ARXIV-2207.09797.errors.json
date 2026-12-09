@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2207.09797",
+  "md_path": "/tmp/gate_ARXIV-2207.09797_zrtnt7hh/2022-exact-matching-correct-parity-and-fpt-parameterized-by-independence-arxiv-2207.09797.md",
+  "md_sha256": "5dcff3b044af1c16dafae3f8b13c92dd91abe2187b65a37e006560d06daae598",
+  "source_sha256": "0ae130e938530061d56de18520ae9f9478b709ea187ac07bb8b8dfcc9a0369b1",
+  "canonical_title": "Exact Matching: Correct Parity and FPT Parameterized by Independence Number",
+  "canonical_year": 2022,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 28, in <module>\nAssertionError: Expected weight -2, got 2"
+  ],
+  "verified_at": "2026-12-08T23:34:47.845027+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2012.02095",
+  "md_path": "/tmp/gate_ARXIV-2012.02095_sid9x3hg/2020-the-pre-exponential-voltage-exponent-as-a-sensitive-test-parameter-f-arxiv-2012.02095.md",
+  "md_sha256": "a1ee69845bc5f85937cd2f34870778b28d6a23f84864f98fb52e4921009e8e7a",
+  "source_sha256": "4f7866e022f55895bb1fac226c0985e980323c7a41566bae2a11b9a9fa26f38d",
+  "canonical_title": "The pre-exponential voltage-exponent as a sensitive test parameter for field emission theories",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 18, in <module>\nAssertionError: All current densities must be positive"
+  ],
+  "verified_at": "2026-12-09T00:57:11.095680+00:00"
+}

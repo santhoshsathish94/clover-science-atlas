@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0907.1182",
+  "md_path": "/tmp/gate_ARXIV-0907.1182_lg9i5j36/2010-catastrophic-cascade-of-failures-in-interdependent-networks-arxiv-0907.1182.md",
+  "md_sha256": "d2b15ce050dcd369d1c183d6f66384771346961b8c20c27dc3fd8e2dedaa34a3",
+  "source_sha256": "9d01ed107c9d40f6934bf1508a2545ece0af9661df25069c60097a5f95115d06",
+  "canonical_title": "Catastrophic cascade of failures in interdependent networks",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError: p_c check failed: 1.9542815037158603"
+  ],
+  "verified_at": "2026-12-09T01:44:52.059382+00:00"
+}

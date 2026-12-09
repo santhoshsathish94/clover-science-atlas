@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1207.6885",
+  "md_path": "/tmp/gate_ARXIV-1207.6885_3u97i3se/2012-parametric-oscillation-of-a-moving-mirror-driven-by-radiation-pressu-arxiv-1207.6885.md",
+  "md_sha256": "491ddd948cc85e6807418ccd167e7a1deb25f4c8e18aaa7951311aa6e48c421e",
+  "source_sha256": "46b2cc37405e8ea6769b30c64bdd9f53d66a485ff01f54d8ad9d3741a4f8ba7a",
+  "canonical_title": "Parametric Oscillation of a Moving Mirror Driven by Radiation Pressure in a Superconducting Fabry-Perot Resonating System",
+  "canonical_year": 2012,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-09T00:49:32.569012+00:00"
+}

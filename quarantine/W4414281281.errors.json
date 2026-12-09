@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "W4414281281",
+  "md_path": "/tmp/gate_W4414281281_fz99pm3o/2025-deepseek-r1-incentivizes-reasoning-in-llms-through-reinforcement-lea-w4414281281.md",
+  "md_sha256": "54d2da07e2a59a235877876a535c002f36406501f5d2c8684df3096b3bd8eb6c",
+  "source_sha256": "ee0a8781ece9f103357f3d7d6ad1563ec97b10e6caa9b9b78980f7121671c56c",
+  "canonical_title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "ungrounded_number_in_claim:0.2"
+  ],
+  "verified_at": "2026-12-08T21:38:07.617968+00:00"
+}

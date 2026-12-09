@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1108.2586",
+  "md_path": "/tmp/gate_ARXIV-1108.2586_lx4yyd6n/2011-quantum-entanglement-and-teleportation-in-pulsed-cavity-optomechanic-arxiv-1108.2586.md",
+  "md_sha256": "f817d5b28eabda75fb038b0d7c7a6bb28c5039fb72bd137c7877045ef1b3c4d4",
+  "source_sha256": "d200420eb3a387482b3adf71d12e9537bfe4d798a695dc2ae024a594950080ab",
+  "canonical_title": "Quantum entanglement and teleportation in pulsed cavity-optomechanics",
+  "canonical_year": 2011,
+  "epistemic_status": "theoretical",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 19, in <module>\nAssertionError: Approximation should converge for large n0=100"
+  ],
+  "verified_at": "2026-12-09T00:36:03.566139+00:00"
+}

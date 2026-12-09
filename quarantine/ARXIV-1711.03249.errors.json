@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1711.03249",
+  "md_path": "/tmp/gate_ARXIV-1711.03249_c31upytc/2017-harnessing-the-kelvin-helmholtz-instability-feedback-stabilization-o-arxiv-1711.03249.md",
+  "md_sha256": "0f5b61c1f9d35189c276470dada4c2fc0b47627d3c49561fbede0ac887a91db2",
+  "source_sha256": "8791e53e4d03a301cef73ac3a6415020eddc31ec59a8cfbd1a6adee280017e76",
+  "canonical_title": "Harnessing the Kelvin-Helmholtz Instability: Feedback Stabilization of an Inviscid Vortex Sheet",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 38, in <module>\nAssertionError: Expected rank 4, got 2"
+  ],
+  "verified_at": "2026-12-08T23:15:08.530407+00:00"
+}

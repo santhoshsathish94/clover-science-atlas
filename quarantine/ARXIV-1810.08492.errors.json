@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1810.08492",
+  "md_path": "/tmp/gate_ARXIV-1810.08492_4obsv1k9/2018-a-framework-for-robot-programming-in-cobotic-environments-first-user-arxiv-1810.08492.md",
+  "md_sha256": "43240879ce612e7b34ea3e36c4cb818a857a3813bb4aaa322ef4857f42e11249",
+  "source_sha256": "b6a65f6b521e8981a38f4c19e529d73c4d360e929e5cce633a4b83e74915eefd",
+  "canonical_title": "A Framework for Robot Programming in Cobotic Environments: First user experiments",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 57, in <module>\nAssertionError: Generalized operator should succeed when zone A is empty"
+  ],
+  "verified_at": "2026-12-09T00:18:47.641139+00:00"
+}

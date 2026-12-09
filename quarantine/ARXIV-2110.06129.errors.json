@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2110.06129",
+  "md_path": "/tmp/gate_ARXIV-2110.06129_vvy61qzk/2021-backward-touchard-congruence-arxiv-2110.06129.md",
+  "md_sha256": "0da0511460e443a04316d026e2eec54897f358bd2a0a5f183688df205d1e8f18",
+  "source_sha256": "4f6d7a7c2c397d9ab64c4512717878cf913c636e28424143df42e9827c985c92",
+  "canonical_title": "Backward Touchard congruence",
+  "canonical_year": 2021,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-09T00:14:59.802669+00:00"
+}

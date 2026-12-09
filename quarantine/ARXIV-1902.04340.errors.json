@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1902.04340",
+  "md_path": "/tmp/gate_ARXIV-1902.04340_w6gmajio/2019-gaussian-mean-field-regularizes-by-limiting-learned-information-arxiv-1902.04340.md",
+  "md_sha256": "53b8883ffef511ec414bdcc2181da47ce01965626a5a9db033eed548bd95b33a",
+  "source_sha256": "18465ef5176251e34d82cace7609b648b90a17b581729b2212a07f6e13a26e84",
+  "canonical_title": "Gaussian Mean Field Regularizes by Limiting Learned Information",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-08T22:59:08.120935+00:00"
+}

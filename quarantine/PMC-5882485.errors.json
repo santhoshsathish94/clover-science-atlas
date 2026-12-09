@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5882485",
+  "md_path": "/tmp/gate_PMC-5882485_ofzcc2qz/2017-axicabtagene-ciloleucel-car-t-cell-therapy-in-refractory-large-b-cel-pmc-5882485.md",
+  "md_sha256": "a7d75092940c76e9e5efd692c7feba4ff3a500abdf671b5ee4f55b773af91499",
+  "source_sha256": "edfd4473a4c807ba9153a067bfe5bfe39d4da90a93d88a029a5623e95cfd7fa1",
+  "canonical_title": "Axicabtagene Ciloleucel CAR T-Cell Therapy in Refractory Large B-Cell Lymphoma",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 19, in <module>\nAssertionError: Bound 0.8954418749468914 outside expected range"
+  ],
+  "verified_at": "2026-12-09T01:58:51.344852+00:00"
+}

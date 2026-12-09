@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1704.02719",
+  "md_path": "/tmp/gate_ARXIV-1704.02719_ljl05i93/2017-mechanism-of-mean-flow-generation-in-rotating-turbulence-through-inh-arxiv-1704.02719.md",
+  "md_sha256": "8c5f69a3ed54a7221a35930b96f36d4a5bd17e6169e962fe210e7ff6b8d6bc67",
+  "source_sha256": "e2898f1f3f263ee8e34b8cd89ae2414aab0c6fc7045ddb4554a1df6638de5f2c",
+  "canonical_title": "Mechanism of mean flow generation in rotating turbulence through inhomogeneous helicity",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "untagged_explanation_paragraphs:1"
+  ],
+  "verified_at": "2026-12-08T22:42:38.089976+00:00"
+}

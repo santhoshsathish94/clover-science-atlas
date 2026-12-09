@@ -228,6 +228,10 @@ def verify_four_pillars(
     else:
         if canon.get("is_retracted"):
             p1_errs.append("paper_is_retracted")
+        # Extraordinary-Claim Guard (Opus Turn-12): unrefereed preprints claiming P=NP / NP-complete poly-time / Millennium proofs require peer-reviewed DOI!
+        if re.search(r"\bpolynomial[- ]time\b.*\b(?:3-color|3-sat|np-complete|traveling salesman)|\bpolynomial\s+3-colorability\b|\bp\s*=\s*np\b|\bproof of the riemann hypothesis\b|\bproof of (?:the )?collatz\b", str(canon.get("canonical_title") or ""), re.IGNORECASE):
+            if not (canon.get("doi") and "arxiv" not in str(canon.get("doi")).lower()):
+                p1_errs.append("unrefereed_extraordinary_claim_requires_peer_reviewed_verification")
         tsim = title_similarity(str(meta.get("title") or ""), str(canon.get("canonical_title") or ""))
         if tsim < 0.90:
             p1_errs.append(f"title_mismatch_vs_canonical:{tsim:.2f}<0.90 ('{meta.get('title')}' vs '{canon.get('canonical_title')}')")

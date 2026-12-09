@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1909.08568",
+  "md_path": "/tmp/gate_ARXIV-1909.08568_71vp24g8/2019-from-farey-fractions-to-the-klein-quartic-and-beyond-arxiv-1909.08568.md",
+  "md_sha256": "083ed6161b290730d726d9786195f3fcc3388c8ff088ea5112bd6a8d7f448d69",
+  "source_sha256": "ea9ed8ecda1dad0648d183c4d9602601a85431395f594469ebae29a7ff26ddee",
+  "canonical_title": "From Farey fractions to the Klein quartic and beyond",
+  "canonical_year": 2019,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-09T00:57:11.093005+00:00"
+}

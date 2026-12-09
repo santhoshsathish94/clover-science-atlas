@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "W2073832139",
+  "md_path": "/tmp/gate_W2073832139_8ws6uuvu/1998-observational-evidence-from-supernovae-for-an-accelerating-universe-w2073832139.md",
+  "md_sha256": "8da47cef9933e5aef8854dc9ee0ea0b520a5c7fefdb1aa46d392ab317680a70f",
+  "source_sha256": "53ec3f2eccbd41c21936ab62e72f8b11d64e17f24ef5a7ea878ff5c3b0bfbf56",
+  "canonical_title": "Observational Evidence from Supernovae for an Accelerating Universe and a Cosmological Constant",
+  "canonical_year": 1998,
+  "epistemic_status": "replicated",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\nAssertionError: Excess -0.4626 is not positive; sign contradicts [s:003]"
+  ],
+  "verified_at": "2026-12-08T23:02:12.180720+00:00"
+}

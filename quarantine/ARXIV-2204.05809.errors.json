@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2204.05809",
+  "md_path": "/tmp/gate_ARXIV-2204.05809__pusxarc/2022-1-extendability-of-independent-sets-arxiv-2204.05809.md",
+  "md_sha256": "6c295279e6158d64cb4022d8e0c19f17c431bb584c5c771a2171de16ccaaa1ed",
+  "source_sha256": "65699c3977f68e339b80c0ee650f77a2eaa85744c305e423af90319d6bbde8cb",
+  "canonical_title": "1-Extendability of independent sets",
+  "canonical_year": 2022,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": false,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 0,
+  "errors": [
+    "ungrounded_number_in_claim:12345",
+    "derived_python_check_failed:Traceback (most recent call last):\n  File \"<string>\", line 46, in <module>\nAssertionError: K3 is 1-extendable"
+  ],
+  "verified_at": "2026-12-09T00:34:09.357964+00:00"
+}

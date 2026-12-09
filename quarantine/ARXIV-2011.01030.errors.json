@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2011.01030",
+  "md_path": "/tmp/gate_ARXIV-2011.01030_51pskpej/2020-a-probabilistic-way-to-discover-the-rainbow-arxiv-2011.01030.md",
+  "md_sha256": "8ea03c8f7bb8e48fad3c363ca5e1c344faa12430cfcdfede54bf7c339dfa50ea",
+  "source_sha256": "88f90d6655c42cc1cbcbfdac6f393ef59ff56c4381c4c7d5f80183f842a5c0dd",
+  "canonical_title": "A probabilistic way to discover the rainbow",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": false,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": false
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [
+    "change_of_representation_requires_dimension_preserving_and_bijective_true"
+  ],
+  "verified_at": "2026-12-09T00:33:38.551333+00:00"
+}
