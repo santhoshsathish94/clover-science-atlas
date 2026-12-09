@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3416931",
+  "md_path": "streams/neuroscience/solved/2012-deconstruction-of-a-neural-circuit-for-hunger-pmc-3416931.md",
+  "md_sha256": "0537fab5d57e6007f7292b3519d2830721da368f8ddf34a43bddcbe28a4dae60",
+  "source_sha256": "7244a1dbd5c95d337348d296e9a0a8df7f97e076ab852beac73b5588ed56d5da",
+  "canonical_title": "Deconstruction of a neural circuit for hunger",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:51:21.818952+00:00"
+}
