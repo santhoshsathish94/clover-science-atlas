@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4169118",
+  "md_path": "streams/neuroscience/solved/2014-neural-networks-of-the-mouse-neocortex-pmc-4169118.md",
+  "md_sha256": "d9cb83c0c571f7c03787dfd99fc735ded34752486eb11c03323585d9ee79fbc6",
+  "source_sha256": "19421888b13a7fd8ae619fd4f745bcaf5a8dd90574f123647b62e99a387c3490",
+  "canonical_title": "Neural Networks of the Mouse Neocortex",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:30:53.306429+00:00"
+}
