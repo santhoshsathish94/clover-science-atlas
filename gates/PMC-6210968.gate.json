@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6210968",
+  "md_path": "streams/computer-science/solved/2018-second-sparsely-embedded-convolutional-detection-pmc-6210968.md",
+  "md_sha256": "f60d35fbebb5a73c0d0cb2fb823b021a04ff99f6787bb745f0c15d0a3e02adf7",
+  "source_sha256": "7659664daa66d736c0c4a52374b5a9ad5a0ebf31b50da0808a2477c6828150c0",
+  "canonical_title": "SECOND: Sparsely Embedded Convolutional Detection",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:17:50.602390+00:00"
+}
