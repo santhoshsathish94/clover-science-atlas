@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2076156211",
+  "md_path": "streams/neuroscience/solved/2015-electronic-dura-mater-for-long-term-multimodal-neural-interfaces-w2076156211.md",
+  "md_sha256": "7b98bb2c2d736ebfffef4f70a1067b1454bf2325fe217480c28979e125e8c36f",
+  "source_sha256": "37aaa3c2967936cdd92dc409f28ed76934581efc6c632ad7fe9106ad23bef313",
+  "canonical_title": "Electronic dura mater for long-term multimodal neural interfaces",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:59:18.651675+00:00"
+}
