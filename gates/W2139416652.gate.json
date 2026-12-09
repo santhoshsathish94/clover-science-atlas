@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2139416652",
+  "md_path": "streams/mathematics/solved/2008-coding-for-errors-and-erasures-in-random-network-coding-w2139416652.md",
+  "md_sha256": "a8855da86f88e54ddbca29156bb92cf90df5586800c2dff251bb2b1d60d9d10a",
+  "source_sha256": "739d8379e860612b3d43ccafbe0c721a7b61790239f4224e8ea6b22d6e3d623c",
+  "canonical_title": "Coding for Errors and Erasures in Random Network Coding",
+  "canonical_year": 2008,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:10:56.387907+00:00"
+}
