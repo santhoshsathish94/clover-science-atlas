@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1806.11292",
+  "md_path": "streams/chemistry/solved/2018-linear-response-functions-of-an-electrolyte-solution-in-a-uniform-fl-arxiv-1806.11292.md",
+  "md_sha256": "ac5e3a5ddb3c608dc1d065e97f9757108962e70ad08a6f66795553391a3d20cd",
+  "source_sha256": "7ac052e407589a21286c19f54f3127b105d71344cc63680c4b4b888f5cd7cf2e",
+  "canonical_title": "Linear response functions of an electrolyte solution in a uniform flow",
+  "canonical_year": 2018,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:24:55.655579+00:00"
+}
