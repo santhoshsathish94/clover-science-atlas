@@ -13,143 +13,139 @@ source_tier: A
 license: cc-by
 source_sha256: 63c23999256221aef3f6aa0a1036602bb3ce5a00105582abfe7c1e366dbf46f9
 one_sentence_insight: Most of the apparent superiority of neural word embeddings over count-based models
-  comes from a handful of tunable system design choices, not from the algorithms themselves.
-the_trick: Make every hyperparameter explicit and applicable to all four representation methods (PPMI,
-  SVD, SGNS, GloVe), then systematically tune each one across methods and transfer winning configurations—most
-  notably adapting word2vec's negative-sampling smoothing into a novel smoothed PMI variant for count-based
-  models. This reveals that changing a single hyperparameter often yields greater gains than switching
-  algorithms entirely.
-counterfactual: Without systematic hyperparameter control, one would wrongly conclude that SGNS is globally
-  superior to PPMI or SVD, when in fact most performance differences are local or insignificant once all
-  methods are tuned fairly. The literature would remain full of spurious algorithmic superiority claims
-  driven by confounded defaults.
+  comes from hyperparameter tuning and system design choices, not from the algorithms themselves.
+the_trick: Systematically enumerate and tune eight key hyperparameters (context window, dynamic windows,
+  subsampling, negative samples, context distribution smoothing, context vectors, eigenvalue weighting,
+  normalization) across all four representation methods, then transfer winning settings between methods.
+  The key novel mechanism is context distribution smoothing (cds), which partially corrects PMI's bias
+  toward rare-word co-occurrences by dampening the inflationary effect of a single co-occurrence with
+  a very low-probability context word.
+counterfactual: Without systematic hyperparameter control, one would wrongly attribute performance differences
+  to algorithmic superiority (e.g., SGNS beating PPMI), when in fact most gaps vanish or reverse once
+  all methods are equally tuned. A single hyperparameter change (like SVD eigenvalue weighting) can yield
+  larger gains than switching to a different algorithm entirely.
 enabling_conditions:
-- A shared hyperparameter space (context window, subsampling, negative samples, smoothing, context vectors,
-  eigenvalue scaling) applicable to all four methods
-- Controlled experimental protocol where all methods share the same setting for one variable at a time
-- Availability of multiple evaluation tasks (WordSim-353, SimLex, MEN, Rare Words, analogy tasks) to detect
-  local vs. global advantages
-- Transfer of smoothing mechanisms between method families (word2vec negative sampling distribution adapted
-  to count-based PMI)
+- A shared evaluation suite of 10+ tasks (WordSim-353, SimLex, MSR, MEN, Rare Words, etc.) enabling fair
+  cross-method comparison
+- A sufficiently large open corpus to train all methods under identical conditions
+- The ability to isolate each hyperparameter's effect by varying one knob at a time across methods
+- Access to both count-based (PPMI, SVD) and neural (SGNS, GloVe) methods in a unified experimental framework
 problem_structure:
-  objects: Four word-representation methods (PPMI, SVD, SGNS, GloVe), each mapping words to dense vectors;
-    eight hyperparameters (win, dyn, sub, del, neg, cds, w+c, eig) that configure each method; a corpus
-    of text used to build co-occurrence statistics.
-  unknown: The true causal contribution of each hyperparameter and algorithmic choice to downstream task
-    performance (word similarity, analogy detection), and whether any method has a global advantage once
-    all knobs are tuned.
-  constraints: Each method has its own native hyperparameters that were historically tuned in isolation;
-    PMI suffers from a bias toward rare-word co-occurrences; SVD eigenvalue scaling (eig) dramatically
-    affects results; memory constraints limit count-based methods at large corpus scale.
-  objective: Identify which design choices actually drive performance differences, determine whether algorithmic
-    superiority is global or local, and transfer beneficial configurations across method families to maximize
-    Spearman correlation on similarity and analogy tasks.
-  regime: Finite-corpus regime with vocabulary sizes up to ~620,000 words; evaluation on standard semantic
-    similarity benchmarks (WordSim-353, SimLex, MEN, Rare Words) and analogy tasks (MSR, Google).
-  invariants: The total set of tunable hyperparameters is method-independent once properly defined; cosine
-    similarity of concatenated word+context vectors decomposes into second-order and first-order terms
-    regardless of method; the co-occurrence matrix is the shared foundational object from which all four
-    methods derive their representations.
+  objects: Four word-representation methods (PPMI, SVD, SGNS, GloVe), each mapping words to dense vectors
+    via a co-occurrence matrix or neural training. Eight hyperparameters per method controlling context
+    window, subsampling, negative sampling, smoothing, eigenvalue weighting, and normalization.
+  unknown: Whether performance differences between methods are attributable to algorithmic structure or
+    to hyperparameter configuration, and which specific hyperparameter settings maximize each method's
+    performance.
+  constraints: Each method has a different natural default hyperparameter regime (e.g., SGNS prefers large
+    windows and many negatives; PPMI prefers small windows). PMI has a structural bias toward rare-word
+    co-occurrences. Count-based methods face memory scaling limits on large corpora.
+  objective: Maximize word-similarity and analogy-task performance across all methods by finding optimal
+    hyperparameter configurations, then determine whether any method retains a global advantage after
+    equal tuning.
+  regime: Medium-scale corpora (tens of thousands to hundreds of thousands of vocabulary words) with standard
+    evaluation benchmarks; the paper also probes a larger 620K-word corpus where count-based methods become
+    memory-constrained.
+  invariants: The co-occurrence statistics of the training corpus are fixed; the evaluation tasks and
+    their gold-standard similarity/analogy judgments are fixed; the total number of tunable hyperparameters
+    per method is fixed at eight.
 failed_attempts:
-- approach: Evaluating SVD with eig=1 (retaining full eigenvalue magnitudes)
-  operator_class: prior_heuristic
-  failure_class: ill_conditioning
-  why_it_failed: Retaining eigenvalue magnitudes in SVD caused drops exceeding 15 absolute points on similarity
-    tasks, because the eigenvalue scaling distorted the relative importance of dimensions, making the
-    representation ill-conditioned for downstream cosine similarity comparisons.
-  span: s:012
-- approach: Comparing methods under their own default, unreported hyperparameter settings
+- approach: Evaluating SGNS, PPMI, SVD, and GloVe each with their own default 'vanilla' hyperparameters
+    without systematic tuning
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Each method was evaluated under its own default hyperparameters that had never been systematically
-    compared, making it impossible to distinguish whether performance gains came from the algorithm itself
-    or from incidental implementation details like context window size or subsampling strategy.
-  span: s:002
-- approach: Using raw PMI without addressing its bias toward rare-word co-occurrences
+  why_it_failed: Each method was compared using its own default hyperparameters (e.g., SGNS with win=10,
+    neg=15, sub=dirty vs. PPMI with win=2, no subsampling), making it impossible to determine whether
+    performance differences came from the algorithm or from the configuration. This confounded algorithmic
+    comparison with hyperparameter comparison.
+  span: s:007
+- approach: Using raw PMI (or PPMI) with small context windows for distributional word representations
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: PMI's well-known Achilles' heel—its bias toward co-occurrences of rare words—was never
-    properly addressed because nobody had transferred word2vec's smoothing of the negative sampling distribution
-    to count-based methods, leaving a systematic distortion in the similarity measure.
+  failure_class: ill_conditioning
+  why_it_failed: 'PMI has a well-known bias toward infrequent events: a rare context word that co-occurs
+    with a target word even once yields a high PMI score because the context probability in the denominator
+    is very small, causing the top distributional features to be extremely rare words that do not appear
+    in representations of semantically similar words.'
   span: s:003
-- approach: Applying count-based methods to a larger corpus (620,000 words)
+- approach: Using SVD with eigenvalue weighting eig=1 (no reweighting of singular values)
   operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Traditional count-based methods proved technically challenging at larger corpus scale
-    due to memory constraints, limiting fair comparison to only SGNS and GloVe at that scale and preventing
-    verification of whether tuning gains generalize.
-  span: s:010
+  failure_class: ill_conditioning
+  why_it_failed: Prior work (Baroni et al. 2014) reported SVD's inferior results partly because of the
+    suboptimal eigenvalue setting eig=1, which caused performance drops of over 15 absolute points on
+    some tasks compared to eig=0 or eig=0.5.
+  span: s:012
+- approach: Attributing SGNS superiority to its neural algorithm rather than to hyperparameter advantages
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Without controlling hyperparameters, the community concluded SGNS was globally superior
+    to count-based methods, when in fact most performance differences were local or insignificant once
+    all methods were tuned equally, and changing a single hyperparameter often yielded a greater improvement
+    than switching algorithms.
+  span: s:001
 operator_interface:
   requires:
-  - A set of >=2 competing representation methods that share a common input corpus and evaluation task
-    suite
-  - A tunable hyperparameter space that can be uniformly defined across all methods (window size, subsampling,
-    smoothing, dimensionality scaling, etc.)
-  - Sufficient corpus size to estimate co-occurrence statistics or train predictive models without degenerate
-    sparsity
+  - A set of >=2 competing representation-learning methods sharing a common evaluation task suite
+  - A tunable hyperparameter space with at least one knob per method that differs from defaults
+  - A co-occurrence or similarity matrix (or equivalent) whose entries are biased by frequency or scale
   produces:
-  - A fair-comparison matrix of method × hyperparameter performance scores with isolated per-factor contributions
-  - A smoothed variant of any co-occurrence-based association measure, obtained by transferring a negative-sampling
-    distribution correction from a predictive method to a count-based method
-  - A decomposition identity showing that concatenating auxiliary vectors to primary vectors adds first-order
-    cross-terms to the similarity function
+  - A set of per-method tuned configurations whose performance differences are isolated to algorithmic
+    structure rather than hyperparameter artifacts
+  - A smoothed association measure with reduced rare-event inflation, transferable across methods
   conflicts_with:
-  - When the input representation is already a single fixed method with no tunable hyperparameters (no
-    comparison surface exists)
-  - When corpus size is too small for stable co-occurrence estimation, causing smoothing to amplify noise
-    rather than suppress rare-word bias
+  - Methods whose performance is dominated by a single hyperparameter with no smooth landscape (discrete
+    cliff)
+  - Tasks where the evaluation metric itself is sensitive to the smoothing parameter, creating circular
+    tuning
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: controlled_ablation_with_cross_method_transfer
-  abstract_form: 'Systematically enumerate and control all hyperparameters across multiple competing representation
-    methods, isolate each factor''s marginal contribution via one-at-a-time sweeps, and transfer the winning
-    configuration of any single factor from one method to another—most notably importing a distribution-smoothing
-    correction from a predictive model into a count-based association measure.
+  proposed_operator_class: controlled_hyperparameter_disentanglement
+  abstract_form: 'Systematically enumerate and tune a shared hyperparameter space across multiple competing
+    methods, transfer winning settings between methods, and introduce a smoothing correction on a biased
+    association measure—revealing that most apparent method superiority is an artifact of asymmetric default
+    configurations rather than algorithmic structure.
 
     '
-  before_state: 'Multiple representation methods (count-based, spectral, predictive) are each evaluated
-    under their own default, uncontrolled hyperparameter settings, making it impossible to distinguish
-    genuine algorithmic superiority from incidental configuration advantages.
+  before_state: 'Multiple competing methods for the same representation task, each evaluated with its
+    own default hyperparameters, producing performance rankings that conflate algorithmic quality with
+    configuration quality. A biased association measure (e.g., one that inflates scores for rare co-occurrences)
+    feeds into downstream representations.
 
     '
-  obstacle: 'Confounded method comparison: each method''s reported performance is entangled with its own
-    unreported and untuned hyperparameters, so the apparent dominance of any method may be an artifact
-    of a single favorable setting (e.g., eigenvalue scaling, window size) rather than a fundamental algorithmic
-    property.
+  obstacle: 'Asymmetric default hyperparameters across methods create confounded comparisons: a method''s
+    apparent advantage may vanish or reverse under equal tuning. Additionally, a known bias in the association
+    measure (rare-event inflation) persists uncorrected because no smoothing mechanism was applied.
 
     '
-  transformation: '(1) Define a shared hyperparameter space applicable to all methods. (2) Sweep each
-    hyperparameter one-at-a-time across all methods under identical conditions. (3) Transfer the best-performing
-    configuration of each factor between methods—specifically, adapt a predictive model''s negative-sampling
-    distribution smoothing into a count-based association measure, and add auxiliary context vectors whose
-    concatenation introduces first-order cross-terms into the second-order similarity function.
+  transformation: '(1) Enumerate all tunable knobs across all methods into a unified hyperparameter space.
+    (2) Grid-search or sweep each knob per method on a held-out task. (3) Transfer winning settings across
+    methods where applicable. (4) Introduce a smoothing correction to the biased association measure that
+    down-weights rare-event co-occurrences. (5) Re-evaluate all methods under matched tuning to isolate
+    residual algorithmic differences.
 
     '
-  invariant_exploited: 'The algebraic identity that cosine similarity of concatenated vectors decomposes
-    into second-order terms (w·w, c·c) plus first-order cross-terms (w·c, c·w) divided by normalization
-    factors—showing that adding auxiliary vectors is equivalent to enriching the similarity function with
-    additional interaction orders, bridging seemingly distinct methods.
+  invariant_exploited: 'The algebraic decomposition of a biased association score into a frequency-dependent
+    inflation term and a signal term; smoothing partially cancels the inflation term while preserving
+    the signal ordering. Additionally, the additive decomposition of combined-vector cosine similarity
+    into first-order and second-order terms [s:006] allows context vectors to be appended without destroying
+    the existing similarity structure.
 
     '
-  cost_paid: 'A combinatorial explosion of experiments (4 methods × 8 hyperparameters × multiple values
-    each) requiring substantial compute; memory constraints of count-based methods at large corpus scale
-    prevent full cross-method comparison beyond a certain size; the smoothing correction introduces a
-    bias-variance tradeoff that may over-smooth in very sparse regimes.
+  cost_paid: 'Computational cost of multi-method hyperparameter sweeps (roughly K methods × H hyperparameter
+    grids). Smoothing introduces a bias-variance trade-off: over-smoothing erases genuine rare-word signal.
+    Memory cost of storing full co-occurrence matrices for count-based methods at scale.
 
     '
   preconditions:
-  - At least two representation methods must share a common input corpus and evaluation metric to enable
-    controlled comparison
-  - Each method must expose or admit the full set of hyperparameters being swept (window, subsampling,
-    smoothing, dimensionality scaling, etc.)
-  - The corpus must be large enough that co-occurrence statistics are non-degenerate for count-based methods
+  - At least two methods must share a common evaluation task suite for controlled comparison
+  - The hyperparameter space must be enumerable and each knob must have a bounded search range
+  - The biased association measure must have a known or estimable frequency-dependent inflation component
   failure_modes:
-  - When applied at very large corpus scale, count-based methods become memory-infeasible, truncating
-    the comparison to only predictive methods
-  - When a method's advantage is genuinely algorithmic (e.g., capturing negative correlations filtered
-    out by count-based truncation), hyperparameter tuning cannot close the gap
-  - When the hyperparameter space is so large that one-at-a-time sweeps miss interaction effects between
-    factors
+  - On very large corpora, count-based methods become infeasible due to memory, limiting the comparison
+    to only methods that scale [s:010]
+  - For tasks requiring negative correlations (e.g., syntactic analogy), smoothing may erase genuine signal
+    that count-based methods cannot recover even after tuning [s:011]
+  - If the hyperparameter landscape is non-smooth or has strong interactions, grid search becomes combinatorially
+    expensive and may miss optima
 sources:
 - id: W1615991656
   title: Improving Distributional Similarity with Lessons Learned from Word Embeddings
@@ -157,103 +153,108 @@ sources:
 solves:
 - P-improving-distributional-similarity-with-lessons-learned
 uses:
-- controlled-hyperparameter-sweep
-- cross-method-configuration-transfer
-- negative-sampling-smoothing
+- systematic-hyperparameter-grid-search
+- cross-method-hyperparameter-transfer
+- context-distribution-smoothing
+- dynamic-context-window-adaptation
+- frequency-based-subsampling
 breaks_obstacle:
-- confounded-method-comparison
-- rare-word-cooccurrence-bias
+- confounded-method-comparison-via-asymmetric-defaults
+- rare-event-association-score-inflation
+- spectral-eigenvalue-weighting-performance-collapse
 depends_on: []
-combines_with:
-- ARXIV-1808.06511
+combines_with: []
 provenance:
   domain_engineer:
     role: eng-02
-    exec_on: eng-12
-    box: BoxD
-    port: '19012'
-    tok_s: 62.37
+    exec_on: eng-04
+    box: BoxB
+    port: '19004'
+    tok_s: 65.76
   clarity_editor:
     role: eng-08
-    exec_on: eng-08
-    box: BoxC
+    exec_on: eng-01
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-07
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-17
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-17
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-04
-    box: BoxB
+    exec_on: eng-17
+    box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Much of the apparent superiority of neural word embeddings over count-based models is actually due to a handful of system design choices and hyperparameter optimizations—context window size, subsampling, negative sampling, context distribution smoothing, and adding context vectors—rather than the embedding algorithms themselves, and these same tricks can be transferred back to traditional methods to yield comparable gains [s:002].
-- **The Trick:** Make every hyperparameter explicit, tune them systematically across all four representation methods (PPMI, SVD, SGNS, GloVe), and transfer the winning configurations between methods—most notably, adapting word2vec's smoothing of the negative sampling distribution into a novel smoothed variant of the PMI association measure for count-based models [s:002].
-- **Counterfactual:** Without this systematic hyperparameter control, one would wrongly conclude that SGNS is globally superior to PPMI or SVD, when in fact most performance differences are local or insignificant once all methods are tuned fairly [s:001].
+- **One-Sentence Insight:** Much of the apparent superiority of neural word embeddings over count-based models is actually due to a handful of system design choices and hyperparameter optimizations—such as context window size, subsampling, negative sampling, and context distribution smoothing—rather than the embedding algorithms themselves, and these gains transfer across methods [s:001][s:002].
+- **The Trick:** Make every hyperparameter explicit, tune them systematically across all four representation methods (PPMI, SVD, SGNS, GloVe), and transfer the winning settings between methods; in particular, introduce a smoothed variant of PMI (context distribution smoothing) that partially addresses PMI's bias toward rare-word co-occurrences [s:002][s:003].
+- **Counterfactual:** Without this systematic hyperparameter control, one would wrongly conclude that SGNS is globally superior to count-based methods, when in fact most performance differences are local or insignificant once all methods are tuned equally [s:001][s:008].
 
 ## 1. What Was the Problem?
-
-Recent trends suggested that neural network-inspired word embedding models (like SGNS and GloVe) outperformed traditional count-based distributional models (like PPMI and SVD) on word similarity and analogy detection tasks [s:001]. The core problem was that this apparent superiority was confounded: different methods were being evaluated with different, often unreported, system design choices and hyperparameter settings [s:002]. Nobody knew whether the gains came from the fundamental algorithmic differences or from incidental implementation details like context window size, subsampling strategies, or negative sampling rates [s:001]. This made it impossible to understand what actually mattered for distributional similarity, leaving practitioners without clear guidance on which method to choose or how to configure it [s:002].
+Recent trends suggested that neural-network-inspired word embedding models (like SGNS/word2vec) outperform traditional count-based distributional models on word similarity and analogy detection tasks [s:001]. The question was whether this advantage was inherent to the neural algorithms or was an artifact of uncontrolled system design choices and hyperparameters [s:001]. Prior comparisons between methods like PPMI, SVD, SGNS, and GloVe were conducted with each method using its own default hyperparameters, making it impossible to isolate whether performance differences came from the algorithm or from the configuration [s:007][s:008]. The problem was to disentangle algorithmic superiority from hyperparameter tuning, and to determine whether the gains attributed to neural methods could be replicated in simpler count-based approaches [s:002].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-Prior comparisons between methods were unfair because each method was evaluated under its own default hyperparameters, which had never been systematically compared or controlled [s:002]. For example, SVD's inferior results in earlier studies were partly due to using `eig = 1` (keeping eigenvalues) instead of `eig = 0` or `eig = 0.5`, a single setting that caused drops of over 15 absolute points [s:012]. PMI's well-known "Achilles' heel"—its bias towards co-occurrences of rare words—was never properly addressed because nobody had transferred word2vec's smoothing of the negative sampling distribution to count-based methods [s:003]. Additionally, implementation details like "dirty" subsampling (removing tokens before creating context windows, effectively enlarging windows) and deleting rare words were never isolated or compared across methods [s:005]. The result was a literature full of spurious algorithmic superiority claims.
+The core bottleneck was that each method had been evaluated with its own "vanilla" hyperparameter defaults, and nobody had systematically explored the full hyperparameter space across methods [s:007][s:008]. For example, SGNS used large context windows (win=10), subsampling, and many negative samples (neg=15), while PPMI used small windows (win=2) and no subsampling—differences that could easily account for performance gaps [s:008]. A well-known shortcoming of PMI, which persisted in PPMI, was its bias toward infrequent events: a rare context that co-occurred with a target word even once would yield a high PMI score because the context probability in the denominator was very small, causing the top distributional features to be extremely rare words that did not appear in representations of semantically similar words [s:003]. Prior work like Baroni et al. (2014) reported SVD's inferior results partly because of a suboptimal eigenvalue setting (eig=1), which caused drops of over 15 absolute points [s:012].
 
 ## 3. What Solution Worked
-
-The authors conducted a comprehensive controlled experiment across four representation methods (PPMI, SVD, SGNS, GloVe) and eight hyperparameters: context window size (`win`), dynamic windows (`dyn`), subsampling (`sub`), rare word deletion (`del`), negative samples (`neg`), context distribution smoothing (`cds`), adding context vectors (`w+c`), and eigenvalue scaling (`eig`) [s:007]. They introduced a novel smoothed variant of PMI that adapts word2vec's negative sampling smoothing to count-based methods, increasing performance by over 3 points per task on average [s:002]. They also showed that adding context vectors to word vectors effectively adds first-order similarity terms to the second-order similarity function, bridging a key gap between methods [s:006]. When all methods were tuned with the same hyperparameter space, performance differences became mostly local or insignificant [s:001].
+The solution was a comprehensive, controlled hyperparameter exploration across all four methods—PPMI, SVD, SGNS, and GloVe—using eight hyperparameters: context window size (win), dynamic windows (dyn), subsampling (sub), negative samples (neg), context distribution smoothing (cds), context vectors (w+c), eigenvalue weighting (eig), and normalization (nrm) [s:007]. When all methods were tuned, hyperparameter adjustments significantly improved performance in every task, and in many cases changing a single hyperparameter yielded a greater increase than switching to a better algorithm or training on a larger corpus [s:002]. The key novel contribution was context distribution smoothing (cds), a smoothed variant of PMI that partially addresses PMI's bias toward rare-word co-occurrences, increasing performance by over 3 points per task on average [s:002]. Other transferred settings included dynamic context windows, subsampling, and adding context vectors to SGNS and GloVe [s:007][s:013].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. **Identify and enumerate all hyperparameters** that differ across methods—context window, subsampling, negative sampling, smoothing, context vectors, eigenvalue scaling—and make them explicit knobs applicable to every method [s:007].
-2. **Control for each hyperparameter** by running experiments where all methods share the same setting for one variable at a time, isolating each factor's true contribution [s:012].
-3. **Transfer the smoothed negative sampling distribution** from SGNS to PPMI as a novel smoothed PMI variant, partially addressing PMI's bias towards rare-word co-occurrences [s:002].
-4. **Add context vectors** to word vectors, which mathematically introduces first-order similarity terms (w·c) alongside second-order terms (w·w, c·c), enriching the similarity function [s:006].
-5. **Set `eig = 0` or `eig = 0.5`** for SVD instead of `eig = 1`, avoiding the massive performance drop caused by retaining eigenvalue magnitudes [s:012].
-6. **Use dynamic context windows** (`dyn = with`) and tune subsampling rates, which significantly improve performance across tasks [s:013].
-7. **Observe convergence:** once all methods are tuned, no single approach has a global advantage, and changing a single hyperparameter often yields greater gains than switching algorithms [s:002].
+1. **Identify the hyperparameter space:** Enumerate eight key hyperparameters (win, dyn, sub, neg, cds, w+c, eig, nrm) that differ across methods and could confound comparisons [s:007].
+2. **Control and transfer:** Apply each hyperparameter setting to all applicable methods, isolating the effect of each knob—for instance, SGNS always prefers numerous negative samples (neg > 1), while PPMI and SVD prefer shorter context windows (win=2) [s:012][s:013].
+3. **Introduce context distribution smoothing (cds):** Smooth the PMI association measure to reduce its bias toward rare-word co-occurrences, where a single co-occurrence of a rare context inflates the PMI score because the context probability in the denominator is very small [s:002][s:003].
+4. **Transfer dynamic windows and subsampling:** Dynamic context windows (dyn=with) and subsampling of frequent words (sub=dirty) are transferred from SGNS to count-based methods, broadening effective context coverage [s:005][s:013].
+5. **Add context vectors to SGNS/GloVe:** Including context vectors (w+c=w+c) adds first-order similarity terms (w_x·c_y + c_x·w_y) to the second-order similarity function, capturing direct word-context co-occurrence signals [s:006].
+6. **Fix SVD eigenvalue weighting:** Setting eig=0 or 0.5 instead of eig=1 dramatically improves SVD, recovering performance drops of over 15 absolute points [s:012].
+7. **Result:** After tuning, performance differences between methods become mostly local or insignificant, with no global advantage to any single approach [s:001][s:008].
 
 ## 5. Concrete Walkthrough / Core Equation
+The paper derives how adding context vectors to SGNS changes the cosine similarity between two words x and y. Starting from word vectors v_x = w_x + c_x and v_y = w_y + c_y (where w are word vectors and c are context vectors, both normalized), the cosine similarity expands into four terms: two second-order similarity terms (w_x·w_y and c_x·c_y) that capture distributional replaceability, and two first-order similarity terms (w_x·c_y and c_x·w_y) that capture direct word-context co-occurrence [s:006]. The final expression after normalization is:
 
-The paper derives that adding context vectors to word vectors decomposes cosine similarity into second-order terms (w_x·w_y, c_x·c_y) and first-order cross-terms (w_x·c_y, c_x·w_y) [s:006]. Let's verify this algebraic identity with a tiny example. [d:toy_check]
+$$\cos(x,y) = \frac{w_x \cdot w_y + c_x \cdot c_y + w_x \cdot c_y + c_x \cdot w_y}{2\sqrt{w_x \cdot c_x + 1}\;\sqrt{w_y \cdot c_y + 1}}$$
 
-Consider two words x and y, each with a word vector and a context vector in 2D. The cosine similarity of the concatenated vectors (w+c) should equal the formula derived in Equation (4) of the paper. [d:toy_check]
+[d:toy_check] Let's verify this identity with small fixed vectors. We set w_x, c_x, w_y, c_y as 2D vectors, normalize them, and check that the cosine of the combined vectors equals the expanded formula.
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-wx = np.array([1.0, 0.0, 0.0])
-wy = np.array([0.0, 1.0, 0.0])
-cx = np.array([0.0, 0.0, 1.0])
-cy = np.array([0.0, 0.0, 1.0])
+# Fixed toy vectors (2D)
+w_x = np.array([1.0, 0.5])
+c_x = np.array([0.3, 0.8])
+w_y = np.array([0.9, 0.6])
+c_y = np.array([0.4, 0.7])
 
-w = np.concatenate([wx, cx])
-y = np.concatenate([wy, cy])
+# Normalize word and context vectors (as done after training per [s:006])
+w_x = w_x / np.linalg.norm(w_x)
+c_x = c_x / np.linalg.norm(c_x)
+w_y = w_y / np.linalg.norm(w_y)
+c_y = c_y / np.linalg.norm(c_y)
 
-cos_direct = np.dot(w, y) / (np.linalg.norm(w) * np.linalg.norm(y))
+# Combined vectors
+v_x = w_x + c_x
+v_y = w_y + c_y
 
-numerator = np.dot(wx, wy) + np.dot(cx, cy) + np.dot(wx, cy) + np.dot(cx, wy)
-denominator = np.sqrt(2 + 2 * np.dot(wx, cx)) * np.sqrt(2 + 2 * np.dot(wy, cy))
-cos_formula = numerator / denominator
+# Direct cosine of combined vectors
+cos_direct = np.dot(v_x, v_y) / (np.linalg.norm(v_x) * np.linalg.norm(v_y))
 
-assert np.isclose(cos_direct, cos_formula, atol=1e-10), \
-    f"Mismatch: {cos_direct} vs {cos_formula}"
+# Expanded formula from Eq (4) in [s:006]
+numerator = np.dot(w_x, w_y) + np.dot(c_x, c_y) + np.dot(w_x, c_y) + np.dot(c_x, w_y)
+denom = 2.0 * np.sqrt(np.dot(w_x, c_x) + 1.0) * np.sqrt(np.dot(w_y, c_y) + 1.0)
+cos_expanded = numerator / denom
+
+assert np.allclose(cos_direct, cos_expanded, atol=1e-12), f"Mismatch: {cos_direct} vs {cos_expanded}"
 ```
 
-This confirms that the cosine similarity of concatenated word+context vectors decomposes exactly into the sum of second-order and first-order similarity terms divided by the normalization factors, as derived in the paper [s:006]. [d:toy_check]
-
 ## 6. Verification & Where It Breaks
-
-The paper validates its findings across 10 evaluation tasks including WordSim-353, Similarity Relatedness, MEN, M. Turk, Rare Words, and SimLex, reporting Spearman correlations for each method under vanilla and tuned settings [s:008]. In the vanilla scenario, SVD leads on WordSim Similarity (.776) while SGNS leads on SimLex Add (.578) [s:008]. After tuning, SGNS with `win=10` reaches .794 on WordSim Similarity and .694/.710 on Rare Words [s:009]. However, the advantage is not universal: on analogy tasks, SGNS still outperforms PPMI by a large margin on MSR, which the authors conjecture relates to SGNS capturing syntactic relations through negative correlations filtered by PPMI [s:011]. The approach breaks down at scale—applying traditional count-based methods to a larger corpus (620,000 words) proved technically challenging due to memory constraints, limiting comparison to only SGNS and GloVe at that scale [s:010]. Additionally, GloVe's performance degrades significantly on several tasks even after tuning, and the `eig=1` setting for SVD causes drops exceeding 15 absolute points, showing that some configuration choices remain critical regardless of tuning [s:012].
+The paper validates its claims across 10 evaluation tasks including WordSim-353 (Similarity and Relatedness), Bruni et al., Radinsky et al., Luong et al., Hill et al., Google MSR, MEN, M. Turk, Rare Words, and SimLex [s:008]. In the vanilla (untuned) scenario, SGNS leads on some tasks while SVD leads on others, with no single method dominating globally [s:008]. After hyperparameter tuning, performance differences shrink further, confirming that most gains come from configuration rather than algorithm [s:001][s:013]. However, the approach has limits: on larger corpora (620K words), count-based methods become technically challenging due to memory constraints, and only SGNS and GloVe are tested at scale [s:010]. On analogy tasks, SGNS retains a clear advantage over PPMI on the MSR dataset, which captures syntactic relations—suggesting that SGNS's ability to capture negative correlations (filtered out by PPMI) provides a genuine algorithmic edge for certain task types [s:011]. The eig=0 vs eig=1 setting for SVD remains critical, with drops exceeding 15 points when using the wrong setting [s:012].

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1615991656",
   "md_path": "streams/ai-solved-science/solved/2015-improving-distributional-similarity-with-lessons-learned-from-word-e-w1615991656.md",
-  "md_sha256": "84661cfde848961c1f0ab9c2a8bf85eb0d2f55490b3c4dfea3cf1551c7a05506",
+  "md_sha256": "5280ff113f4e13ebf65fa66d673e79fb061d1455bd113b77f8b3e3bf9c010fc6",
   "source_sha256": "63c23999256221aef3f6aa0a1036602bb3ce5a00105582abfe7c1e366dbf46f9",
   "canonical_title": "Improving Distributional Similarity with Lessons Learned from Word Embeddings",
   "canonical_year": 2015,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:15:32.838681+00:00"
+  "verified_at": "2026-12-09T02:20:49.597124+00:00"
 }
