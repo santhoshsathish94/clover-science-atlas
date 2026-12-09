@@ -12,144 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 108f556bcb331f39d0f0a2eebb948da9ada8f1e589d81582c23fc85e1af654e7
-one_sentence_insight: OpenMM 8 embeds arbitrary PyTorch machine learning potentials directly into a production
-  MD engine via TorchForce, while optimized CUDA kernels in NNPOps deliver a 5.7× speedup that makes hybrid
-  ML/MM simulations practical.
-the_trick: 'A three-layer software stack separates concerns cleanly: OpenMM-Torch provides a generic TorchForce
-  class that wraps any PyTorch model and computes forces by automatic backpropagation, OpenMM-ML offers
-  a high-level convenience layer for pretrained potentials with automatic hybrid ML/MM setup, and NNPOps
-  supplies hand-tuned CUDA kernels for the three bottleneck operations (symmetry functions, neighbor lists,
-  PME electrostatics). The hybrid ML/MM strategy then confines the expensive MLP to a small ligand region
-  (53 atoms) while the remaining 134,046 atoms use a fast classical force field, so accuracy gains come
-  at only a 2.7× cost increase over fully classical simulation.'
-counterfactual: Without the NNPOps CUDA optimizations, ANI-2x ensemble simulations would run at only 9.8
-  ns/day instead of 56 ns/day, making even small-ligand ML/MM simulations prohibitively slow for real-world
-  drug-discovery timelines. Without the layered TorchForce/OpenMM-ML abstraction, each new MLP architecture
-  would require bespoke integration code, preventing the plug-and-play usability that drives adoption.
+one_sentence_insight: OpenMM 8 embeds arbitrary PyTorch machine learning potentials into molecular dynamics
+  via TorchForce and accelerates them with optimized CUDA kernels, achieving a 5.7× speedup that makes
+  hybrid ML/MM simulations practical.
+the_trick: 'A layered architecture separates concerns: OpenMM-Torch provides a generic TorchForce class
+  that wraps any PyTorch model and computes forces via automatic backpropagation, while OpenMM-ML offers
+  a high-level interface for pretrained potentials. The NNPOps module then replaces bottleneck PyTorch
+  operations—symmetry functions, neighbor lists, PME electrostatics—with hand-tuned CUDA kernels, yielding
+  a 5.7× speedup over standard TorchANI.'
+counterfactual: Without the CUDA-optimized NNPOps kernels and the layered TorchForce/OpenMM-ML architecture,
+  MLPs would remain orders of magnitude slower than classical force fields, making production-scale ML/MM
+  simulations of macromolecules entirely impractical. Researchers would continue building custom, unoptimized
+  pipelines with no standardized interface for embedding PyTorch models into mainstream MD workflows.
 enabling_conditions:
-- PyTorch's automatic differentiation provides forces from energy gradients without manual derivation
-- TorchScript compilation enables GPU-accelerated inference of arbitrary user-supplied models
-- CUDA kernel optimization for symmetry functions, neighbor lists, and PME electrostatics reduces MLP
-  overhead by 5.7×
-- Hybrid ML/MM mechanical embedding confines expensive MLP evaluation to a small atom subset
-- Pretrained ANI-1ccx and ANI-2x potentials are available for immediate use without custom training
+- PyTorch adopted as the standard ML framework with TorchScript compilation support for model portability
+- CUDA-optimized kernels (NNPOps) for bottleneck operations including symmetry functions, neighbor lists,
+  and PME electrostatics
+- Layered software architecture separating generic model integration (OpenMM-Torch) from pretrained potential
+  convenience (OpenMM-ML)
+- Hybrid ML/MM mechanical embedding that restricts expensive MLP evaluation to a small subsystem while
+  the rest uses a classical force field
+- Large training datasets (e.g., SPICE) covering sufficient elements and charge states to train general-purpose
+  pretrained potentials
 problem_structure:
-  objects: Atomic configurations (positions, velocities, element types) of a solvated macromolecular system
-    containing a small quantum-critical region (e.g., a 53-atom ligand) embedded in a large classical
-    environment (e.g., 134,046 atoms).
-  unknown: The potential energy surface and resulting forces for the quantum-critical region, approximated
-    by a machine learning potential trained on quantum chemistry data, while the remainder is described
-    by a classical force field.
-  constraints: The MLP must produce forces consistent with energy gradients (conservative forces), must
-    handle periodic boundary conditions, and must interface with existing MD integrators. Pretrained potentials
-    are limited to four-to-seven elements and cannot handle charged molecules. Mechanical embedding (not
-    electrostatic) couples the ML and MM regions.
-  objective: Minimize wall-clock simulation cost per nanosecond of trajectory while maintaining force
-    accuracy approaching quantum chemistry level for the critical region, subject to the constraint that
-    the full system remains physically sensible at the ML/MM boundary.
-  regime: Large solvated biomolecular systems (10⁴–10⁵ atoms) at physiological conditions, where the quantum-critical
-    region is a small subset (10¹–10² atoms) and the simulation must run for microseconds or longer.
-  invariants: Total energy conservation under NVE dynamics, momentum conservation, and consistency of
-    the hybrid energy decomposition (E_total = E_ML + E_MM + E_embedding) across the ML/MM boundary.
+  objects: Atomic configurations (positions, elements, charges) of molecular systems ranging from small
+    molecules to macromolecular assemblies (>134,000 atoms), parameterized by PyTorch neural network models
+    or classical force-field terms.
+  unknown: The potential energy surface and resulting forces on each atom as a function of nuclear positions,
+    at quantum-chemistry-level accuracy but at near-classical computational cost.
+  constraints: 'MLPs must be compilable to TorchScript; pretrained potentials are limited to specific
+    element sets (ANI-2x: 7 elements, ANI-1ccx: 4 elements) and cannot handle charged molecules; hybrid
+    ML/MM uses mechanical embedding only, not electrostatic embedding.'
+  objective: Minimize the wall-clock cost per nanosecond of simulated trajectory while maintaining force
+    accuracy (RMSE in meV/Å) comparable to the quantum chemistry method used for training data.
+  regime: Production-scale molecular dynamics with systems of 50–135,000+ atoms at 2–4 fs timesteps, where
+    MLP cost must be amortized against classical force-field cost for the surrounding environment.
+  invariants: Total system topology (atom identities, bonds) remains fixed during simulation; mechanical
+    embedding boundary between ML and MM regions is user-specified and held constant; energy conservation
+    is maintained by the underlying MD integrator regardless of force source.
 failed_attempts:
-- approach: Direct use of unoptimized TorchANI for ANI-2x inference in a production MD engine
-  operator_class: prior_heuristic
-  failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The standard TorchANI implementation achieved only 9.8 ns/day for a 53-atom ligand in
-    a 134,099-atom system, making MLP-based simulations orders of magnitude slower than classical force
-    fields and impractical for macromolecular systems.
-  span: s:040
-- approach: Using pretrained MLPs alone (without hybrid ML/MM) for full macromolecular systems
+- approach: Custom researcher-built MLP simulation pipelines without integration into mainstream MD packages
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MLPs remain orders of magnitude slower than classical force fields, making them impractical
-    for simulating macromolecules or other large systems on their own; even 53 atoms with ANI-2x cost
-    more than 134,046 atoms with Amber14.
+  why_it_failed: MLPs remained orders of magnitude slower than classical force fields, and custom pipelines
+    lacked the performance optimizations—GPU acceleration, efficient integrators, enhanced sampling—that
+    packages like OpenMM already provided, making them impractical for macromolecular or production-scale
+    simulations.
   span: s:007
-- approach: Relying on existing pretrained potentials (ANI-1ccx, ANI-2x) for general drug-like molecules
+- approach: Direct use of PyTorch models in MD without a standardized embedding interface
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ANI-2x supports only seven elements and ANI-1ccx only four, and neither can handle charged
-    molecules, leaving most biologically relevant drug-like systems outside their coverage.
+  why_it_failed: No major MD package provided a native way to embed PyTorch models into simulations, so
+    model developers could not easily test architectures in realistic settings and end users could not
+    easily adopt pretrained potentials, despite PyTorch being the standard ML framework in the community.
+  span: s:010
+- approach: Pretrained MLPs like ANI-1ccx and ANI-2x used as general-purpose potentials
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: ANI-2x supports only seven elements and ANI-1ccx only four, and neither supports charged
+    molecules, severely restricting their applicability to real chemical systems that commonly involve
+    more elements and charged species.
   span: s:014
-- approach: Absence of a standard integration pathway for diverse MLP architectures into production MD
-    engines
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: MLP architectures are diverse and rapidly evolving, yet there was no standard, flexible
-    way to plug them into a widely used MD engine, forcing custom integration for each new model.
-  span: s:006
 operator_interface:
   requires:
-  - A trained neural network model that maps a discrete set of indexed entities to a scalar energy (or
-    equivalent) function
-  - A partitioning of the system into a high-cost region (neural model) and a low-cost region (analytic
-    model) with a well-defined boundary
-  - Optimized low-level kernels for the bottleneck operations of the neural model on the target hardware
+  - A trained neural network model mapping local structural descriptors to scalar potential energy
+  - A partition of the system into a high-accuracy (ML) subsystem and a low-accuracy (classical) environment
+  - GPU hardware with CUDA-capable kernels for the neural inference bottleneck operations
   produces:
-  - A unified simulation engine where both high-cost and low-cost models are invoked through a single
-    interface with automatic force computation
-  - A throughput within a small constant factor of the low-cost baseline, despite the high-cost model
-    being orders of magnitude more expensive per entity
+  - Hybrid MD trajectories where the high-accuracy subsystem evolves under a learned potential while the
+    environment evolves under a fast approximate potential, at a total cost within a small constant factor
+    of the fully approximate simulation
+  - A standardized interface allowing arbitrary neural architectures to be swapped in without modifying
+    the simulation engine
   conflicts_with:
-  - Systems where the high-cost region cannot be spatially localized (e.g., long-range correlated interactions
-    spanning the entire domain)
-  - Neural models whose element or entity-type coverage does not span the full system composition
+  - Systems where the high-accuracy subsystem is too large relative to the environment, causing the constant-factor
+    overhead to dominate total wall-clock time
+  - Scenarios requiring electrostatic embedding between ML and classical regions (mechanical embedding
+    only)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a large system into a small high-fidelity region and a large low-fidelity
-    region, embed a learned surrogate model into the high-fidelity region via a unified computational
-    interface, and accelerate bottleneck operations with hardware-optimized kernels to achieve near-baseline
-    throughput.
+  abstract_form: 'Partition a large computational domain into a high-fidelity subsystem and a low-fidelity
+    environment, evaluate the expensive model only on the small subsystem while the cheap model handles
+    the remainder, and couple both through a shared interface to achieve near-fidelity accuracy at near-cheap
+    cost.
 
     '
-  before_state: 'A large system of N entities where accurate modeling of a small subset (k << N) requires
-    an expensive learned function, but no practical integration pathway exists between the learned function
-    and the fast analytic model governing the remaining N−k entities.
+  before_state: 'A large system whose full high-fidelity simulation is computationally intractable, and
+    a small subsystem requiring higher accuracy than the available fast model can provide.
 
     '
-  obstacle: 'The learned function is orders of magnitude slower per entity than the analytic model, and
-    no standard interface exists to compose the two into a single simulation loop; naive integration makes
-    even small high-fidelity regions prohibitively slow.
+  obstacle: 'The high-fidelity model is orders of magnitude slower than the low-fidelity model, making
+    full-domain high-fidelity simulation infeasible; additionally, no standardized interface exists to
+    embed the high-fidelity model into the simulation workflow alongside the low-fidelity model.
 
     '
-  transformation: '(1) Partition the system into high-cost (k entities) and low-cost (N−k entities) regions
-    with mechanical embedding at the boundary. (2) Embed the learned model into the high-cost region via
-    an automatic-differentiation interface that computes forces from a scalar energy function. (3) Fuse
-    bottleneck operations of the learned model into hardware-optimized kernels. (4) Optionally reduce
-    ensemble size to trade accuracy for throughput.
+  transformation: '(1) Partition the domain into a small high-accuracy region and a large low-accuracy
+    region. (2) Embed an arbitrary learned model into the simulation engine via a unified force-computation
+    interface (automatic differentiation for forces from a scalar energy model). (3) Apply optimized GPU
+    kernels to the bottleneck operations of the learned model (symmetry functions, neighbor lists, electrostatics)
+    to reduce its per-step cost. (4) Couple the two regions through mechanical embedding, handling boundary
+    interactions automatically.
 
     '
-  invariant_exploited: 'Spatial locality of interactions: the expensive learned model is needed only for
-    a small fraction of entities, and the cost of the low-cost model scales linearly with entity count,
-    so the total wall-clock time is dominated by the high-cost region''s per-entity cost times k, not
-    N.
+  invariant_exploited: 'Spatial locality of interactions: the high-fidelity model''s accuracy is needed
+    only where the physics is most sensitive (e.g., a reactive site), while the remainder of the system
+    is adequately described by the low-fidelity model, so the total error is dominated by the low-fidelity
+    region''s error, not the partition boundary.
 
     '
-  cost_paid: '(1) Accuracy loss from mechanical (rather than electrostatic) embedding at the region boundary.
-    (2) Accuracy loss from ensemble reduction (single model vs. full ensemble). (3) Residual throughput
-    penalty of ~2.7× relative to fully analytic simulation. (4) Element/type coverage limited to the training
-    distribution of the learned model.
+  cost_paid: 'A constant-factor slowdown (≈2.7× at matched integration step size) relative to a fully
+    low-fidelity simulation, proportional to the ratio of the high-fidelity model''s per-step cost to
+    the low-fidelity model''s per-step cost on the high-accuracy subsystem; additionally, the learned
+    model must be trained on domain-specific data, and the mechanical embedding (without electrostatic
+    embedding) introduces a systematic accuracy gap at the region boundary.
 
     '
   preconditions:
-  - The expensive learned model must be differentiable end-to-end so that forces can be obtained by automatic
-    backpropagation of a scalar energy.
-  - The system must admit a clean spatial partition into high-cost and low-cost regions with a well-defined
-    boundary.
-  - Hardware-optimized kernels must exist for the dominant bottleneck operations of the learned model
-    on the target hardware.
-  - The learned model's training distribution must cover the entity types present in the high-cost region.
+  - A trained neural network model exists for the high-accuracy subsystem, covering the relevant chemical
+    elements and charge states
+  - The high-accuracy subsystem is small enough relative to the full system that its per-step cost, even
+    after GPU optimization, remains a small constant factor of the total simulation cost
+  - The low-fidelity model provides a reasonable description of the environment far from the high-accuracy
+    subsystem
+  - The neural model is compilable to a portable intermediate representation (e.g., TorchScript) for deployment
+    in the simulation engine
   failure_modes:
-  - If the high-cost region is not spatially localizable (e.g., long-range electronic correlations), the
-    partition strategy fails and the entire system must use the expensive model, making simulation intractable.
-  - If the learned model's entity-type coverage is narrower than the system's composition, the hybrid
-    setup cannot be constructed without imputation or substitution heuristics.
-  - Mechanical embedding at the region boundary introduces systematic errors in electrostatic-dominated
-    regimes; electrostatic embedding would require the learned model to also predict partial charges,
-    which may not be available.
-  - Ensemble reduction below a critical model count degrades accuracy beyond acceptable tolerance for
-    the target observable.
+  - If the high-accuracy subsystem is too large, the constant-factor overhead grows and the simulation
+    becomes slower than a full high-fidelity run, negating the benefit
+  - If the learned model's training distribution does not cover the conformational or chemical space explored
+    during simulation, forces become inaccurate and the trajectory diverges
+  - Mechanical embedding at the region boundary lacks electrostatic polarization transfer, introducing
+    systematic errors when charge redistribution across the boundary is significant
+  - The learned model may not support all elements or charge states present in the subsystem, requiring
+    retraining or substitution
 sources:
 - id: PMC-10846090
   title: 'OpenMM 8: Molecular Dynamics Simulation with Machine Learning Potentials'
@@ -157,99 +152,117 @@ sources:
 solves:
 - P-openmm-8-molecular-dynamics-simulation-with-machine-lear
 uses:
-- amortized-neural-inference
-- divide-and-conquer-multiscale-partitioning
-- cuda-kernel-fusion-for-bottleneck-ops
+- amortized-neural-force-evaluation
+- multiscale-mechanical-embedding
 breaks_obstacle:
-- ml-potential-integration-barrier
-- ml-inference-throughput-bottleneck
-- hybrid-accuracy-cost-tradeoff
+- ml-potential-speed-gap-vs-classical-force-fields
+- absence-of-unified-ml-potential-simulation-interface
 depends_on: []
-combines_with:
-- W2120145199
-- ARXIV-2410.12771
+combines_with: []
 provenance:
+  memory_snapshot_sha: df71392bc604
   domain_engineer:
     role: eng-05
-    exec_on: eng-06
+    exec_on: eng-05
     box: BoxB
-    port: '19006'
-    tok_s: 60.0
+    port: '19005'
+    tok_s: 65.31
   clarity_editor:
     role: eng-08
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-14
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-13
+    box: BoxD
   intake_triage:
     role: eng-11
     exec_on: eng-16
     box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-11
-    box: BoxC
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-12
+    box: BoxD
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** OpenMM 8 makes machine learning potentials as easy to use as conventional force fields in production molecular dynamics by embedding arbitrary PyTorch models directly into the simulation engine via the `TorchForce` class, while optimized CUDA kernels in `NNPOps` deliver a 5.7× speedup over the standard TorchANI implementation [s:010][s:028].
-- **The Trick:** The key trick is a layered software stack — `OpenMM-Torch` for arbitrary PyTorch model embedding and `OpenMM-ML` for pretrained-potential convenience — combined with hybrid ML/MM simulations where only a small region (e.g., a 53-atom ligand) uses the expensive MLP while the remaining 134,046 atoms use a fast classical force field, making accuracy gains practical at only a modest cost increase [s:009][s:012][s:013][s:029].
-- **Counterfactual:** Without the NNPOps CUDA optimizations, ANI-2x ensemble simulations would run at only 9.8 ns/day instead of 56 ns/day, making even small-ligand ML/MM simulations prohibitively slow for real-world use [s:040][s:028].
+
+- **One-Sentence Insight:** OpenMM 8 makes machine learning potentials (MLPs) as easy to use as conventional force fields by embedding arbitrary PyTorch models directly into molecular dynamics simulations via the `TorchForce` class, while optimized CUDA kernels in the NNPOps module deliver a 5.7× speedup over the standard TorchANI implementation [s:010][s:028].
+- **The Trick:** The key trick is a layered architecture — `OpenMM-Torch` for arbitrary PyTorch model integration and `OpenMM-ML` for pretrained potentials — combined with hybrid ML/MM simulations where only a small subsystem (e.g., a 53-atom ligand) uses the MLP while the rest (134,046 atoms) runs with a classical force field, keeping the total cost overhead to only 2.7× a fully classical run at the same step size [s:013][s:028][s:029].
+- **Counterfactual:** Without these optimizations, simulating a protein-ligand system at quantum-chemistry-level accuracy would remain orders of magnitude slower than classical force fields, making production-scale ML/MM simulations of macromolecules entirely impractical [s:007][s:029].
 
 ## 1. What Was the Problem?
-Molecular simulation faces a persistent accuracy–cost tradeoff: classical force fields are fast but less accurate, while high-level quantum chemistry (QC) methods are accurate but orders of magnitude too slow for anything beyond tiny systems [s:003][s:005]. Machine learning potentials (MLPs) promise an intermediate — approaching QC accuracy at a cost between QC and classical force fields — but integrating them into production simulation toolkits has been difficult [s:005]. Existing MLP architectures are diverse and rapidly evolving, yet there is no standard, flexible way to plug them into a widely used MD engine [s:006]. Furthermore, MLPs remain orders of magnitude slower than classical force fields, making them impractical for macromolecular systems without a hybrid strategy [s:007]. OpenMM 8 was built to solve all of these integration, performance, and usability barriers simultaneously [s:004][s:009].
+
+Molecular simulation faces a persistent accuracy-cost tradeoff: classical force fields are fast but less accurate, while high-level quantum chemistry (QC) methods are accurate but prohibitively slow for large systems [s:003]. Machine learning potentials (MLPs) offer a promising middle ground — they can approach the accuracy of the QC method used to generate training data while being orders of magnitude faster [s:005]. However, despite an explosion of new MLP architectures in recent years, there was no widely used, production-ready simulation package that made it straightforward to embed MLPs into molecular dynamics workflows [s:006][s:008].
+
+The bottleneck was twofold. First, researchers developing new MLPs lacked a flexible, high-performance environment to test their models in realistic simulation contexts [s:009]. Second, end users who wanted to benefit from MLP accuracy had no simple interface to select and run pretrained potentials — setting up an ML or ML/MM simulation was no easier than using a conventional force field [s:009]. Additionally, MLPs remained orders of magnitude slower than classical force fields, making them impractical for simulating macromolecules or other large systems without significant speed optimizations [s:007][s:016].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The core bottleneck was not the absence of accurate MLPs but the absence of a practical integration pathway into production MD engines [s:004]. MLPs are still orders of magnitude slower than most force fields, which makes them impractical for simulating macromolecules or other large systems on their own [s:007]. Even when hybrid ML/MM approaches are used, raw MLP inference is slow: the standard TorchANI implementation of ANI-2x achieved only 9.8 ns/day for a 53-atom ligand in a 134,099-atom solvated protein system [s:040]. Without optimized CUDA kernels for bottleneck operations — such as computing atom-centered symmetry functions, building neighbor lists, and computing electrostatic interactions with Particle Mesh Ewald — the overhead of MLP evaluation dominates wall-clock time [s:016]. Additionally, pretrained general-purpose MLPs were scarce and limited in element coverage (ANI-2x supports only seven elements; ANI-1ccx only four) and could not handle charged molecules [s:014].
+
+The core bottleneck was that MLPs, while far faster than quantum chemistry, were still orders of magnitude slower than classical force fields [s:007]. This made them impractical for simulating macromolecules or large systems at production scale [s:007]. Existing MLP implementations were not integrated into mainstream simulation packages, so researchers had to build custom pipelines that lacked the performance optimizations — such as GPU acceleration, efficient integrators, and enhanced sampling — that packages like OpenMM already provided for classical force fields [s:008].
+
+A second bottleneck was the lack of a standardized interface. PyTorch had become the standard ML framework in the simulation community, with nearly all recent MLP models implemented in it, but no major MD package provided a native way to embed PyTorch models into simulations [s:010]. Without such an interface, model developers could not easily test their architectures in realistic simulation settings, and end users could not easily adopt pretrained potentials [s:009][s:010]. Furthermore, pretrained MLPs like ANI-1ccx and ANI-2x were limited in scope — ANI-2x supports only seven elements and does not support charged molecules — restricting their applicability [s:014].
 
 ## 3. What Solution Worked
-OpenMM 8 introduced a three-layer solution: (1) the `OpenMM-Torch` module with the `TorchForce` class, which lets arbitrary PyTorch models compute forces and energies inside a running simulation, with forces obtained automatically via backpropagation [s:010][s:011]; (2) the `OpenMM-ML` module, which provides a high-level interface for running simulations with pretrained potentials (ANI-1ccx, ANI-2x) as easily as conventional force fields, including automatic setup of hybrid ML/MM systems with mechanical embedding [s:012][s:013]; and (3) the `NNPOps` module with optimized CUDA kernels for bottleneck MLP operations, yielding a 5.7× speedup over TorchANI [s:016][s:028]. Together these allow a user to simulate a 53-atom ligand with ANI-2x (single model, NNPOps) at 105 ns/day — only 2.7× slower than a fully classical simulation at the same 2 fs step size [s:028][s:040].
+
+OpenMM 8 introduced a layered software architecture to solve this problem. At the lowest level, the `OpenMM-Torch` module provides the `TorchForce` class, which allows arbitrary PyTorch models to be embedded in a simulation and used to compute forces and energies via automatic backpropagation [s:010][s:011]. At the next level, the `OpenMM-ML` module provides a high-level interface for running simulations with pretrained potentials like ANI-1ccx and ANI-2x, making MLPs as simple to use as conventional force fields [s:012]. For hybrid simulations, users specify which atoms to model with ML and which with a classical force field, and all mechanical embedding details are handled automatically [s:013].
+
+To address the speed bottleneck, the NNPOps module was created with optimized CUDA kernels and custom PyTorch operations for bottleneck operations in important MLPs, including computing atom-centered symmetry functions, building neighbor lists, and computing electrostatic interactions with Particle Mesh Ewald [s:016]. These optimizations yielded a 5.7× speedup over the standard TorchANI implementation [s:028]. Additionally, the SPICE dataset was created — a large collection of molecular forces and energies at the ωB97M-D3BJ/def2-TZVPPD level of theory covering 15 elements, both charged and neutral molecules — to facilitate development of new pretrained MLPs [s:015].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **PyTorch embedding via `TorchForce`:** Users supply any PyTorch model that takes atomic positions and returns potential energy; forces are computed by automatic backpropagation, and the model is compiled to TorchScript for GPU execution [s:010][s:011].
-2. **Pretrained-potential convenience layer:** `OpenMM-ML` wraps pretrained MLPs (ANI-1ccx, ANI-2x) so that given a `Topology` object, a full simulation is set up with a few lines of code, making MLPs as simple to use as conventional force fields [s:012].
-3. **Hybrid ML/MM setup:** Users specify which atoms to model with ML and which with a classical force field; mechanical embedding between the two regions is handled automatically [s:013].
-4. **CUDA kernel optimization (`NNPOps`):** Optimized kernels for atom-centered symmetry functions, neighbor lists, and PME electrostatics accelerate ANI-2x by 5.7× over TorchANI (9.8 → 56 ns/day for the ensemble) [s:016][s:028][s:040].
-5. **Single-model ensemble reduction:** Using one of eight ANI-2x models instead of the full ensemble adds another 1.9× speedup (56 → 105 ns/day), trading a small accuracy loss for speed [s:025][s:028][s:040].
-6. **Demonstration on GFP chromophore:** An equivariant transformer (TorchMD-NET) trained on AIMD/AI-PIMD data achieved a test-set force RMSE of 45.7 meV/Å and reproduced RDFs and dihedral distributions within AIMD error bars, at a 1517× speedup over DFT force evaluation [s:032][s:035].
+
+1. **PyTorch integration via `TorchForce`:** Users provide a PyTorch model that takes atomic positions as input and computes potential energy; forces are automatically calculated through backpropagation, and the model must be compilable to TorchScript [s:011]. This leverages PyTorch's ubiquity in the ML community so existing models can easily interface with OpenMM [s:010].
+
+2. **Pretrained potential interface via `OpenMM-ML`:** Given a `Topology` object describing atoms and bonds, the module prepares a simulation with a pretrained MLP (e.g., ANI-2x) with minimal user effort, making MLPs as simple to use as conventional force fields [s:012].
+
+3. **Hybrid ML/MM simulations:** Users provide a full force-field version of the system and a list of atoms to model with ML; mechanical embedding between the two regions is handled automatically, enabling large accuracy improvements at modest cost [s:013].
+
+4. **NNPOps CUDA acceleration:** Optimized CUDA kernels for bottleneck operations (symmetry functions, neighbor lists, PME electrostatics) achieve a 5.7× speedup over TorchANI, and using a single model from the ANI-2x eight-model ensemble provides an additional 1.9× speedup [s:016][s:025][s:028].
+
+5. **Combined speedup makes ML/MM practical:** With NNPOps and single-model ANI-2x, simulating a 53-atom ligand with ML costs only 2.7× a fully classical simulation at the same 2 fs step size, while the remaining 134,046 atoms run with Amber14 [s:028][s:029].
+
+6. **GFP chromophore demonstration:** An equivariant transformer MLP trained on AIMD data for the anionic GFP chromophore in water (528 atoms) achieved a test-set force RMSE of 45.7 meV/Å and reproduced RDFs and dihedral distributions within AIMD error bars, with a 1517× speedup over AIMD force evaluation [s:032][s:035].
 
 ## 5. Concrete Walkthrough / Core Equation
-The paper reports that NNPOps is faster than TorchANI by a factor of 5.7, and that using a single model instead of the full eight-model ensemble improves speed by another factor of 1.9 [s:028]. We can verify the combined speedup factor and the resulting ratio to classical simulation using the exact benchmark numbers from Table 3 [d:toy_check].
+
+We verify the combined speedup ratio reported in the paper: modeling a 53-atom ligand with ANI-2x (single model, NNPOps) at 105 ns/day versus a fully classical OpenFF 2.0.0 simulation at 2 fs step size running at 281 ns/day, yielding a slowdown factor of 2.7× [s:040][s:028]. We also verify the NNPOps speedup factor of 5.7× over TorchANI [s:028][s:040]. `[d:toy_check]`
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Exact benchmark numbers from Table 3 [s:040]
-speed_torchani_ensemble = 9.8    # ns/day
-speed_nnpops_ensemble   = 56     # ns/day
-speed_nnpops_single     = 105    # ns/day
-speed_openff_2fs        = 281    # ns/day
+# Benchmark speeds from Table 3 (ns/day) [s:040]
+speed_torchani_ensemble = 9.8
+speed_nnpops_ensemble = 56.0
+speed_nnpops_single = 105.0
+speed_openff_2fs = 281.0
+speed_openff_4fs = 531.0
 
-# Verify NNPOps speedup factor over TorchANI (paper says 5.7)
-speedup_nnpops = speed_nnpops_ensemble / speed_torchani_ensemble
-assert abs(speedup_nnpops - 5.7) < 0.1, f"NNPOps speedup: {speedup_nnpops:.1f}"
+# NNPOps speedup over TorchANI (ensemble)
+nnpops_speedup = speed_nnpops_ensemble / speed_torchani_ensemble
+assert np.isclose(nnpops_speedup, 5.7, atol=0.1), f"NNPOps speedup: {nnpops_speedup:.1f}x"
 
-# Verify single-model speedup factor (paper says 1.9)
-speedup_single = speed_nnpops_single / speed_nnpops_ensemble
-assert abs(speedup_single - 1.9) < 0.1, f"Single-model speedup: {speedup_single:.1f}"
+# Single-model speedup over ensemble with NNPOps
+single_speedup = speed_nnpops_single / speed_nnpops_ensemble
+assert np.isclose(single_speedup, 1.9, atol=0.1), f"Single-model speedup: {single_speedup:.1f}x"
 
-# Verify combined ratio to classical at 2 fs (paper says 2.7x slower)
-ratio_to_classical = speed_openff_2fs / speed_nnpops_single
-assert abs(ratio_to_classical - 2.7) < 0.1, f"Ratio to classical: {ratio_to_classical:.1f}"
+# ML/MM slowdown vs classical at same step size (2 fs)
+ml_slowdown = speed_openff_2fs / speed_nnpops_single
+assert np.isclose(ml_slowdown, 2.7, atol=0.1), f"ML/MM slowdown: {ml_slowdown:.1f}x"
 
-print("All benchmark ratios verified.")
+# ML/MM slowdown vs classical at 4 fs step size
+ml_slowdown_4fs = speed_openff_4fs / speed_nnpops_single
+assert np.isclose(ml_slowdown_4fs, 5.1, atol=0.1), f"ML/MM slowdown (4fs): {ml_slowdown_4fs:.1f}x"
 ```
 
-The combined effect: ANI-2x single-model with NNPOps runs at 105 ns/day, only 2.7× slower than OpenFF at 281 ns/day, making ML/MM simulations of protein–ligand systems practical [s:028][s:040].
-
 ## 6. Verification & Where It Breaks
-The GFP chromophore demonstration validates the MLP against AIMD: oxygen–oxygen radial distribution functions and dihedral angle distributions (ɸI, ɸP) agree within ±1 standard deviation across 10 independent AIMD trajectories [s:035]. The equivariant transformer achieved a test-set force RMSE of 45.7 meV/Å [s:032]. However, the current pretrained potentials (ANI-1ccx, ANI-2x) are limited to a small set of elements (four to seven) and do not support charged molecules [s:014]. The hybrid ML/MM approach currently uses mechanical embedding rather than electrostatic embedding, which is less accurate; electrostatic embedding would require ML models that predict atomic partial charges in addition to energy [s:037]. The benchmarks were run at only 2 fs time steps without bond constraints on the ligand; using larger time steps with constraints could further improve speed but requires careful validation of constrained bond lengths on MLP results [s:026][s:028]. Finally, MLPs remain orders of magnitude slower than classical force fields — simulating just 53 atoms with ANI-2x costs more than simulating the other 134,046 atoms with Amber14 [s:029].
+
+The MLP accuracy was verified on the GFP chromophore system: the equivariant transformer model achieved a test-set force RMSE of 45.7 meV/Å, and both oxygen-oxygen radial distribution functions and dihedral angle distributions (ɸI and ɸP) were in good agreement with AIMD trajectories within ±1 standard deviation across 10 AIMD trajectories [s:032][s:035]. The MLP force evaluation on a single Nvidia RTX 4080 GPU took 8.7 ms compared to 13.2 seconds for AIMD on two AMD EPYC 7763 processors (128 cores total), a speedup of 1517× [s:035].
+
+However, the current pretrained MLPs have significant limitations. ANI-2x supports only seven elements and ANI-1ccx only four, and neither supports charged molecules [s:014]. The hybrid ML/MM approach currently uses mechanical embedding rather than electrostatic embedding, which is less accurate; electrostatic embedding would require ML models that can predict atomic partial charges in addition to energy [s:037]. MLPs remain orders of magnitude slower than classical force fields — simulating just 53 atoms with ANI-2x is more expensive than simulating the other 134,046 atoms with Amber14 [s:029]. The field of MLPs is described as immature, with few pretrained general-purpose potentials available, meaning users must often train their own special-purpose potentials [s:036].

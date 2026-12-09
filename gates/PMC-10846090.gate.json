@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-10846090",
   "md_path": "streams/materials/solved/2023-openmm-8-molecular-dynamics-simulation-with-machine-learning-potenti-pmc-10846090.md",
-  "md_sha256": "0f49f5cfa5d1df8aff2d3c6cb7d749a27d3e4660f78cc90e03b337345c4a6001",
+  "md_sha256": "af69f087a6f066ceddca3fe748c5a114a4147f04148fc5cdc55bf49a98ea797c",
   "source_sha256": "108f556bcb331f39d0f0a2eebb948da9ada8f1e589d81582c23fc85e1af654e7",
   "canonical_title": "OpenMM 8: Molecular Dynamics Simulation with Machine Learning Potentials",
   "canonical_year": 2023,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:52:33.147514+00:00"
+  "verified_at": "2026-12-09T05:24:52.312166+00:00"
 }
