@@ -181,34 +181,34 @@ depends_on: []
 combines_with:
 - PMC-2682493
 provenance:
-  memory_snapshot_sha: 024a4f79d814
+  memory_snapshot_sha: 65fce3bf8c02
   domain_engineer:
     role: eng-13
     exec_on: eng-07
     box: BoxB
     port: '19007'
-    tok_s: 62.09
+    tok_s: 63.07
   clarity_editor:
     role: eng-08
-    exec_on: eng-07
+    exec_on: eng-05
     box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-07
+    exec_on: eng-05
     box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-07
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-05
+    box: BoxB
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-05
+    box: BoxB
     score: 4
 ---
 

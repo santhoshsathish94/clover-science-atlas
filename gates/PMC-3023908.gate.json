@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3023908",
   "md_path": "streams/biology-genetics/solved/2010-genome-wide-association-study-of-107-phenotypes-in-arabidopsis-thali-pmc-3023908.md",
-  "md_sha256": "08ff3773d22dfebba655771e691822a2121c1262bf3ce3dc313879130710113a",
+  "md_sha256": "cc18905b61043ef7bfa7ba439bec4b30f68dc044f571c274af3ed50080dcb5aa",
   "source_sha256": "1181fc00d6cc95914d04a427e688b20439e5151b2f3ad40481408d64c6ccc3f5",
   "canonical_title": "Genome-wide association study of 107 phenotypes in Arabidopsis thaliana inbred lines",
   "canonical_year": 2010,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T12:10:02.442993+00:00"
+  "verified_at": "2026-12-09T12:10:36.316753+00:00"
 }
