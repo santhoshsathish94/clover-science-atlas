@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2109.03201",
+  "md_path": "streams/computer-science/solved/2023-nnformer-volumetric-medical-image-segmentation-via-a-3d-transformer-arxiv-2109.03201.md",
+  "md_sha256": "6b6602a1aa8c35e1ae57c23df4138e614739972260b2def92dfabea6aa4c10be",
+  "source_sha256": "1fe62df437822a03f90795e561b375ce13eaf3afc7f144150bed44d7a9da076d",
+  "canonical_title": "nnFormer: Volumetric Medical Image Segmentation via a 3D Transformer",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:33:08.774518+00:00"
+}
