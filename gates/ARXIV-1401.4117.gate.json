@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1401.4117",
+  "md_path": "streams/materials/solved/2014-black-phosphorus-field-effect-transistors-arxiv-1401.4117.md",
+  "md_sha256": "53f21f7cd4018c832e7c1fa12b1c11618d347f7f883d4d8229cf711dd603c691",
+  "source_sha256": "c2597e20e8a57947f4c6dba898f93d8e395c24c4de969b5f0aeec67f3a847b13",
+  "canonical_title": "Black phosphorus field-effect transistors",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:41:32.308125+00:00"
+}
