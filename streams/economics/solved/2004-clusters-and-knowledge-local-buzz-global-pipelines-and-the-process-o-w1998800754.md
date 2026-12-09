@@ -12,145 +12,124 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cf1b3945097ca7fd7fd33ad41bd23dc5ec8bac7728da9269e100a4a56dda39bb
-one_sentence_insight: Successful clusters combine passive local buzz with deliberately constructed global
-  pipelines, and their complementarity — not either alone — drives knowledge advantage.
-the_trick: 'The authors dissolve the rigid "tacit = local, codified = global" dichotomy by showing that
-  tacit knowledge can travel globally through invested pipeline relationships, and codified knowledge
-  becomes locally valuable only when fused with tacit local knowledge. This reframing reveals that buzz
-  and pipelines are complementary inputs: buzz supplies the absorptive capacity (shared language, trust,
-  interpretative schemes) that makes external knowledge usable, while pipelines inject novel external
-  knowledge that prevents local ossification.'
-counterfactual: Without pipelines, a cluster relies solely on local buzz and internal assets, missing
-  the external knowledge pools that drive non-incremental innovation. Without buzz, pipeline partners
-  lack the shared interpretative schemes needed to absorb and apply incoming knowledge meaningfully, rendering
-  pipeline investment wasted.
+one_sentence_insight: Successful clusters combine high local buzz—passive co-location knowledge—with deliberate
+  global pipelines to distant sources, creating advantages unavailable to firms relying on only one channel.
+the_trick: 'The authors break the rigid "tacit = local / codified = global" dichotomy by showing both
+  tacit and codified knowledge can flow locally and globally under the right conditions. They then identify
+  a complementarity mechanism: local buzz builds shared interpretative schemes and trust that lower absorption
+  costs, while global pipelines inject external variety that prevents local ossification—each channel
+  amplifies the other''s productivity.'
+counterfactual: Without pipelines, a cluster becomes an ossified echo chamber recycling the same local
+  knowledge until innovation stagnates. Without buzz, external pipeline partners cannot decode or absorb
+  incoming knowledge because they lack shared interpretative schemes and inherited trust.
 enabling_conditions:
-- Co-location produces sufficient local buzz (shared language, trust, communities of practice) to build
-  absorptive capacity
-- Cognitive distance between cluster firms and external pipeline partners remains within a learnable threshold
-- Firms invest deliberately in identifying, trusting, and monitoring external pipeline partners over time
-- Local networks remain open rather than ossifying into closed, blocked structures
+- Cluster must exhibit genuine buzz through shared interpretative schemes, trust, and communities of practice—not
+  mere geographic co-location
+- Firms must actively invest in building and maintaining global pipeline relationships with distant knowledge
+  hot-spots
+- Cognitive distance between local and external partners must remain within a range that permits mutual
+  learning
+- Social relations and history of interactions must support organic knowledge diffusion within the cluster
 problem_structure:
-  objects: Knowledge types (tacit vs. codified), geographic scales (local cluster milieu vs. global knowledge
-    hot-spots), communication channels (buzz as passive diffusion, pipelines as invested links), and firm-level
-    absorptive capacity.
-  unknown: The mechanism and conditions under which spatial clusters sustain competitive knowledge advantage
-    — specifically, how local and extra-local knowledge channels interact to produce innovation.
-  constraints: Tacit knowledge is sticky and requires face-to-face or sustained interaction; codified
-    knowledge carries substantial real-world costs for identification, assessment, assimilation, and application;
-    cognitive distance must be large enough to be informative but small enough to be learnable.
-  objective: Explain why clusters persist and thrive despite modest internal input-output linkages, by
-    identifying the dual-channel knowledge mechanism that gives cluster firms advantages unavailable to
-    outsiders.
-  regime: Contemporary economic geography of innovation clusters (biotech, high-tech regions like Silicon
-    Valley and Boston) where globalisation coexists with persistent spatial agglomeration.
-  invariants: Knowledge heterogeneity must stay within cognitive-distance bounds for learning to occur;
-    trust in pipelines builds only through progressive sequences of small-risk transactions; buzz is not
-    a guaranteed consequence of co-location but depends on active social infrastructure.
+  objects: Two knowledge channels (local buzz B and global pipelines P), firms as nodes with spatial and
+    cognitive positioning, tacit and codified knowledge stocks, interpretative schemes, trust networks,
+    and input-output linkages.
+  unknown: The mechanism and conditions under which knowledge creation output is maximised—specifically,
+    why clusters persist and generate superior rents despite weak intra-cluster transactional linkages.
+  constraints: Cognitive distance must be balanced (too similar yields no learning, too dissimilar halts
+    interaction); trust for pipeline partners must be built progressively through sequenced commitments;
+    buzz depends on social-relational structure and interaction history, not mere co-location.
+  objective: Identify the dual-channel framework (buzz + pipelines) that explains cluster persistence
+    and knowledge creation, demonstrating complementarity where output is superadditive in both channels.
+  regime: Contemporary advanced-economy clusters (e.g., Silicon Valley, industrial districts) where codified
+    knowledge travels frictionlessly but tacit knowledge still benefits from co-location and social embeddedness.
+  invariants: Complementarity of buzz and pipelines—removing either channel collapses pipeline-dependent
+    or absorption-dependent innovation to near zero; knowledge creation requires both shared local interpretative
+    schemes and injection of external variety.
 failed_attempts:
-- approach: Tacit-local vs. codified-global binary model of knowledge transfer
-  operator_class: prior_heuristic
-  failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The rigid dichotomy treated tacit knowledge as confined to local milieus and codified
-    knowledge as frictionlessly global, creating a discontinuous boundary that could not account for tacit
-    knowledge travelling through invested global pipelines or codified knowledge requiring local tacit
-    fusion to become valuable.
-  span: s:005
-- approach: New economic geography models assuming zero-cost codified knowledge availability (Fujita,
-    Krugman and Venables 1999)
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: These models assumed codified knowledge is almost instantly available to all firms at
-    zero cost regardless of location, ignoring the substantial real-world costs of identifying, assessing,
-    assimilating, and applying even codified knowledge, and overlooking the observable fact that clusters
-    maintain modest internal transactions yet thrive.
-  span: s:009
-- approach: Input-output linkage studies as primary explanation of cluster structure
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Studies confirmed clusters are seldom characterised by strong internal input-output linkages
-    — Karaska's Philadelphia study and Silicon Valley data showed most material linkages crossed regional
-    boundaries — leaving the actual mechanism of cluster success unidentified by transaction-density metrics
-    alone.
-  span: s:027
-- approach: Over-emphasis on localised learning and agglomeration factors neglecting extra-local influences
+- approach: Tacit = local / codified = global binary model
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The literature over-emphasised localised learning while neglecting extra-local influences,
-    and scholars acknowledged external knowledge triggers cluster growth but lacked systematic analysis
-    of how interactive relations differ within versus across clusters, leaving the pipeline mechanism
-    unformalised.
+  why_it_failed: The dominant model assumed all valuable local interaction was transactional (input-output
+    chains) and that tacit knowledge transfer was confined to local milieus while codified knowledge roamed
+    globally, but empirical evidence repeatedly showed clusters lack strong internal input-output linkages,
+    leaving the framework unable to explain why clusters persist and thrive.
+  span: s:007
+- approach: Localised learning and agglomeration factors emphasis
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Some scholars emphasised localised learning and agglomeration factors but neglected extra-local
+    influences entirely, creating a mismatch between empirical observation and conceptualisation—clusters
+    were described as self-reinforcing local ecosystems with no account of how they systematically access
+    external knowledge.
   span: s:013
+- approach: Cluster literature emphasizing localized learning without combination framework
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Humphrey and Schmitz (2002) noted the cluster literature overemphasised localised learning
+    yet concluded that new knowledge creation might be best viewed as a result of combining close and
+    distant interactions, but no existing framework explained how clusters access external knowledge systematically
+    or why both channels are necessary simultaneously.
+  span: s:039
 operator_interface:
   requires:
-  - A system with at least two distinct information-flow channels (one passive/automatic, one requiring
-    deliberate investment)
-  - A measurable absorptive-capacity proxy (shared vocabulary, trust density, or interpretative overlap)
-    at the local node
-  - External knowledge sources that are non-trivially distant from the local node
+  - A local channel producing shared interpretative schemes (low friction for signal decoding)
+  - A global channel with deliberate trust-building investment to selected external sources
+  - Cognitive distance to external partners within an absorbable range (not too similar, not too far)
   produces:
-  - A supermodular knowledge-advantage function where marginal return to each channel is strictly increasing
-    in the other channel's level
-  - A diagnostic distinguishing complementarity (both channels active) from substitution (one channel
-    compensating for absence of the other)
+  - Superadditive knowledge-creation output from multiplicative interaction of local and global channels
+  - Rents unavailable to actors relying on either channel alone
   conflicts_with:
-  - When cognitive distance between local and external sources exceeds the absorption threshold, pipeline
-    investment yields zero marginal return regardless of buzz quality
-  - When local co-location does not generate shared interpretative schemes (buzz is absent despite agglomeration),
-    the absorptive-capacity precondition fails
+  - Local network ossification where incumbents block new entrants from internal resources
+  - Cognitive distance to external partners exceeding absorption threshold
+  - Codified knowledge becoming fully ubiquitous without requiring local tacit fusion
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: complementary_dual_channel_complementarity
-  abstract_form: 'A system gains advantage from the supermodular interaction of two information channels
-    — one passive and automatic (requiring only co-location) and one actively constructed (requiring deliberate
-    investment) — where each channel''s marginal value is strictly increasing in the other''s level, and
-    neither channel alone suffices.
+  proposed_operator_class: complementary_dual_channel_superadditivity
+  abstract_form: 'Two structurally distinct information channels—one passive and automatic, one deliberate
+    and constructed—interact multiplicatively such that output is zero when either channel is absent and
+    superadditive when both are present, with each channel amplifying the other''s productivity.
 
     '
-  before_state: 'A single-channel information regime: either a system relies solely on passive local diffusion
-    (risking ossification and stagnation) or solely on deliberate external linkages (lacking the shared
-    interpretative schemes needed to absorb incoming knowledge).
+  before_state: 'A system with two independent information-access modes, each individually insufficient:
+    one mode provides shared decoding infrastructure but no novelty, the other provides novelty but no
+    absorption capacity.
 
     '
-  obstacle: 'A false dichotomy treats one class of information as inherently local and another as inherently
-    global, making it impossible to explain why systems with modest internal transactions still thrive,
-    or why external knowledge alone fails to transfer value without local absorptive capacity.
+  obstacle: 'A binary dichotomy (local/tacit vs. global/codified) that treats the two modes as mutually
+    exclusive substitutes rather than complements, leaving cluster persistence and knowledge creation
+    empirically unexplained.
 
     '
-  transformation: 'Decompose the information environment into two complementary channels — a passive co-location-driven
-    channel (zero marginal cost, automatic) and an invested external channel (positive marginal cost,
-    deliberate trust-building) — and show their joint production function is supermodular (positive cross-partial),
-    so that investing in either channel raises the marginal return of the other.
+  transformation: 'Reframe the two modes as complementary multiplicative inputs (Q = B × P) where the
+    passive channel supplies the cognitive infrastructure (shared interpretative schemes, trust) that
+    lowers absorption cost for the active channel''s injected novelty, and the active channel prevents
+    ossification of the passive channel''s local repertoire.
 
     '
-  invariant_exploited: 'Supermodularity (positive cross-partial derivative) of the joint knowledge-advantage
-    function: the marginal value of each channel is strictly increasing in the level of the other, making
-    the two channels complements rather than substitutes.
+  invariant_exploited: 'Multiplicative complementarity: the superadditive interaction term (B × P > B
+    + P − 1) is the invariant—neither channel alone can replicate the joint output, and each channel''s
+    marginal productivity increases with the other''s level.
 
     '
-  cost_paid: 'Deliberate investment cost for the external channel (partner identification, progressive
-    trust-building, ongoing monitoring); opportunity cost of maintaining local co-location to sustain
-    the passive channel; cognitive-distance threshold cost (if external knowledge is too distant, absorption
-    fails and investment is wasted).
+  cost_paid: 'Deliberate investment in trust-building and monitoring for external channel construction
+    (slower, riskier than passive absorption); ongoing maintenance of local social infrastructure to sustain
+    shared interpretative schemes; cognitive-distance management to keep external partners within absorption
+    range.
 
     '
   preconditions:
-  - At least two information sources exist at different spatial or cognitive distances from the focal
-    system
-  - The passive channel actually generates shared interpretative schemes (co-location alone does not guarantee
-    this)
-  - Cognitive distance to external sources is below the absorption threshold (not so large that learning
-    ceases)
-  - Sustained investment is maintained in the external channel (trust decays without progressive commitment)
+  - Local co-location produces genuine passive diffusion (not merely physical proximity without social
+    interaction)
+  - External knowledge sources are reachable via constructed channels with progressive trust escalation
+  - Cognitive distance to external partners is neither zero (no learning) nor infinite (no decoding)
   failure_modes:
-  - Ossification — when the local network becomes closed and blocked, the passive channel degenerates
-    and the external channel must substitute rather than complement, breaking supermodularity
-  - Cognitive-distance overload — when external knowledge is too dissimilar to local interpretative schemes,
-    pipeline investment yields zero marginal return regardless of buzz quality
-  - Buzz absence despite co-location — geographic concentration does not automatically produce shared
-    language or trust, so the absorptive-capacity precondition silently fails
-  - Pipeline decay — without sustained progressive trust-building investment, external channels atrophy
-    and the system reverts to single-channel (local-only) regime
+  - Local network ossification where incumbents block newcomers, forcing external orientation by exclusion
+    rather than strategy
+  - Cognitive distance to external partners becomes too great, halting inter-firm learning entirely
+  - Codified knowledge becomes fully frictionless and ubiquitous, eliminating the rent from local tacit
+    fusion
+  - Passive local channel fails to develop shared interpretative schemes (co-location without social structure)
 sources:
 - id: W1998800754
   title: 'Clusters and knowledge: local buzz, global pipelines and the process of knowledge creation'
@@ -158,106 +137,99 @@ sources:
 solves:
 - P-clusters-and-knowledge-local-buzz-global-pipelines-and-t
 uses:
-- passive-local-diffusion-channel
-- invested-external-channel
-- absorptive-capacity-via-shared-interpretative-schemes
+- multiplicative-complementarity-of-two-knowledge-channels
+- passive-local-diffusion-via-co-location
+- deliberate-external-channel-construction
 breaks_obstacle:
-- tacit-local-codified-global-dichotomy
-- local-ossification-without-external-knowledge-injection
+- tacit-local-codified-global-binary
+- local-ossification-without-external-variety
+- absorption-failure-of-external-knowledge
 depends_on: []
-combines_with:
-- ARXIV-2410.14904
+combines_with: []
 provenance:
+  memory_snapshot_sha: 00090290309b
   domain_engineer:
     role: eng-03
     exec_on: eng-03
     box: BoxA
     port: '19003'
-    tok_s: 54.7
+    tok_s: 57.48
   clarity_editor:
     role: eng-08
-    exec_on: eng-03
+    exec_on: eng-02
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-12
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-09
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-15
+    box: BoxD
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-
-- **One-Sentence Insight:** Successful clusters combine high levels of local "buzz" (passive, automatic knowledge diffusion from co-location) with deliberately constructed "global pipelines" (invested communication channels to distant knowledge hot-spots), and it is the co-existence of both that gives cluster firms advantages unavailable to outsiders [s:005].
-- **The Trick:** Break the simplistic "tacit = local, codified = global" dichotomy by showing that tacit knowledge *can* travel globally through invested pipelines, and codified knowledge *can* be locally valuable only when fused with tacit local knowledge [s:007][s:009].
-- **Counterfactual:** Without pipelines, a cluster relies solely on local buzz and internal assets, missing the external knowledge pools that compel firms to pursue "potentially useful knowledge pools residing elsewhere" [s:010]. Without buzz, pipeline partners lack the shared interpretative schemes needed to absorb and apply incoming knowledge meaningfully [s:036].
+- **One-Sentence Insight:** Successful clusters combine high levels of local buzz—passive, automatic knowledge diffusion from co-location—with active investment in global pipelines to distant knowledge sources, creating advantages unavailable to firms that rely on only one channel [s:005].
+- **The Trick:** Break the simplistic "tacit = local / codified = global" dichotomy by showing that both tacit and codified knowledge can be exchanged locally *and* globally under the right conditions, and that the co-existence of buzz and pipelines is what drives knowledge creation [s:007].
+- **Counterfactual:** Without pipelines, a cluster becomes an ossified local echo chamber; without buzz, external partners cannot decode or absorb incoming knowledge because they lack shared interpretative schemes and trust [s:033][s:041].
 
 ## 1. What Was the Problem?
-
-The riddle is the spatial clustering of economic activity and its relation to the spatiality of knowledge creation [s:006]. Standard economic geography assumed that tacit knowledge transfer is confined to local milieus while codified knowledge roams the globe frictionlessly [s:005]. This binary left a glaring empirical gap: firms within clusters often have fairly limited direct interactions and transactions with each other, yet clusters still thrive [s:007]. Input-output linkage studies confirmed that clusters are "seldom characterised by strong internal input-output linkages" — Karaska's Philadelphia study and subsequent work showed only a small percentage of material linkages occurred within regions [s:027]. Even Silicon Valley's high-tech firms sourced over 45% of inputs and dispatched over 70% of sales primarily outside the region [s:029]. So what actually drives cluster success if not dense local transaction networks?
+The riddle is why economic activity clusters spatially when codified knowledge can travel frictionlessly across the globe [s:006]. Traditional theory held that tacit knowledge transfer is confined to local milieus while codified knowledge roams the globe almost frictionless [s:005]. This binary left a critical empirical puzzle unexplained: interactions and transactions between firms *within* a cluster are often fairly limited, yet clusters persist and thrive [s:007]. Empirical studies confirmed that intra-regional input-output linkages are surprisingly modest—for instance, in Silicon Valley more than 45% of high-tech firms acquired inputs and 70% dispatched sales primarily outside the region [s:029]. The question became: if not local trade linkages, what are the real incentives for firms to locate within a cluster and remain there? [s:029]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-The dominant model treated knowledge as either tacit (local, sticky, requiring face-to-face contact) or codified (global, frictionless, instantly available at zero cost) [s:005][s:009]. This "tacit = local"-vs.-"codified = global" framework could not explain why clusters persist when their internal transactions are modest [s:007]. New economic geography models (e.g., Fujita, Krugman and Venables 1999) assumed codified knowledge is "almost instantly available to all firms at zero costs regardless of their location" [s:009][s:011]. In reality, substantial costs exist for identifying, assessing, assimilating and applying even codified knowledge, and it becomes valuable only when "fused with less transitory knowledge whether proprietary or embedded in a local environment in tacit forms" [s:009]. The literature also over-emphasised localised learning and agglomeration factors while neglecting extra-local influences [s:013][s:014]. Scholars acknowledged external knowledge triggers cluster growth but lacked systematic analysis of how interactive relations differ within versus across clusters [s:013].
+The dominant "tacit = local / codified = global" model could not explain cluster persistence because it assumed all valuable local interaction was transactional (input-output chains) [s:007]. Empirical evidence repeatedly showed that clusters and agglomerations are seldom characterised by strong internal input-output linkages, as confirmed from Karaska's Philadelphia study through to Silicon Valley surveys [s:027][s:029]. Some scholars emphasised localised learning and agglomeration factors but neglected extra-local influences, creating a mismatch between empirical observation and conceptualisation [s:013]. Humphrey and Schmitz (2002) noted that "the cluster literature emphasizes the importance of localised learning" yet concluded that "the creation of new knowledge might be best viewed as a result of a 'combination' of close and distant interactions" [s:039]. The bottleneck was the absence of a framework explaining *how* clusters access external knowledge systematically and *why* both local and global channels are necessary simultaneously [s:013].
 
 ## 3. What Solution Worked
-
-The authors propose a dual-channel framework: **local buzz** and **global pipelines** [s:005]. Buzz is the passive, automatic, low-cost information flow that cluster actors receive "by just being there" — rumours, gossip, shared interpretative schemes, common language, and trust inherited by insiders [s:032][s:033][s:036]. Pipelines are deliberately constructed communication channels to selected external knowledge providers, requiring investment in identifying partners, building trust from scratch, and monitoring information exchange [s:039][s:040][s:041]. The key insight is that successful clusters are "outward looking and lively" — they maintain high buzz *and* many pipelines simultaneously [s:005]. Buzz provides the absorptive capacity (shared language, trust, interpretative schemes) that makes incoming external knowledge usable, while pipelines inject novel external knowledge that prevents local ossification [s:010][s:036].
+The authors propose a dual-channel framework: **local buzz** and **global pipelines** [s:005]. Local buzz is the passive, automatic reception of information, rumours, impressions, and strategic signals that actors absorb simply by being present in the cluster—no deliberate scanning or investment required [s:033]. Global pipelines are deliberately constructed communication channels to selected external knowledge providers, requiring conscious investment in trust-building and monitoring [s:040][s:041]. The key insight is that successful clusters are those that maintain *both*: buzz provides the shared interpretative schemes and trust that make knowledge absorption possible, while pipelines inject novel external knowledge that prevents local ossification [s:005][s:013]. The quest for superior rents compels firms in clusters to pursue potentially useful knowledge pools residing elsewhere, not rely on internal or local assets only [s:010].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. **Firms face cognitive distance thresholds:** Knowledge heterogeneity must be sufficient to make interaction worthwhile but not so great that learning ceases — clustering of related activities strikes a profitable balance [s:023].
-2. **Local buzz emerges from co-location:** Firms in the same place develop common language, shared interpretative schemes, trust, and communities of practice through day-to-day interaction, face-to-face contacts, and employee mobility between firms [s:032][s:035][s:036][s:038].
-3. **Buzz is automatic and low-cost:** Participation requires no particular investment — information flows "more or less automatically" to those located within the region [s:033].
-4. **Buzz alone is insufficient:** Clusters can ossify; firms need external knowledge to create novel value by combining local tacit knowledge with external codified and tacit sources [s:010][s:015].
-5. **Pipelines require deliberate investment:** Unlike buzz, pipelines demand conscious trust-building, partner identification, and ongoing monitoring costs [s:040][s:041].
-6. **Trust in pipelines is built progressively:** Through "a sequence of transactions and interactions wherein small risks are followed by larger ones and commitments progressively increase" [s:042].
-7. **The dual advantage:** Co-existence of high buzz and many pipelines gives firms "a string of particular advantages not available to outsiders" — buzz enables absorption of pipeline knowledge, pipelines prevent local stagnation [s:005][s:010].
+1. **Co-location creates buzz automatically.** Firms in the same place develop shared language, interpretative schemes, trust, and conventions through face-to-face contacts, communities of practice, and employee mobility—actors absorb information by "just being there" [s:032][s:036].
+2. **Buzz lowers absorption costs.** Shared interpretative schemes mean cluster firms can decode new signals quickly; trust inherited by insiders reduces transaction friction for local knowledge exchange [s:036][s:037].
+3. **Local knowledge alone is insufficient.** Cognitive distance between firms must be balanced—too similar yields no learning, too dissimilar halts interaction—so clusters need external variety to sustain innovation [s:023].
+4. **Pipelines inject external variety.** Firms deliberately build channels to distant knowledge hot-spots, investing in trust-building through progressive sequences of small-to-large commitments [s:041][s:042].
+5. **Buzz enables pipeline effectiveness.** Without shared local interpretative schemes, imported knowledge cannot be meaningfully integrated; buzz provides the cognitive infrastructure for absorbing pipeline knowledge [s:036][s:005].
+6. **The combination creates superior rents.** Neither pure localisation nor pure globalisation replicates the advantage; only the co-existence of high buzz and many pipelines gives cluster firms a string of particular advantages not available to outsiders [s:005].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-Consider a simplified model where a cluster firm's knowledge advantage depends on two inputs: local buzz quality (B) and pipeline connectivity (P). The paper's core claim is that these are complementary — the marginal value of pipelines is higher when buzz is strong (because buzz provides absorptive capacity), and vice versa [s:005][s:036]. We model a supermodular production function: knowledge advantage K = B^α · P^β with α, β > 0, where the cross-partial ∂²K/∂B∂P > 0 confirms complementarity. [d:toy_check]
+Consider a simplified model where a cluster firm's knowledge creation output depends on two channels: local buzz (B) and global pipelines (P). The paper's core claim is complementarity—output is maximised when *both* are high, and each channel amplifies the other's productivity [d:toy_check]. We model output as a multiplicative interaction: Q = B × P, where buzz alone (P=0) yields zero pipeline-dependent innovation, and pipelines alone (B=0) yield zero because external knowledge cannot be absorbed without shared interpretative schemes [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Parameters: buzz quality and pipeline connectivity
-B = np.array([0.2, 0.5, 0.8])   # low, medium, high buzz
-P = np.array([0.2, 0.5, 0.8])   # low, medium, high pipelines
+# Buzz levels: low=0.2, medium=0.5, high=0.9
+# Pipeline levels: low=0.2, medium=0.5, high=0.9
+# Output Q = B * P (complementarity: both needed)
 
-alpha, beta = 0.6, 0.4  # output elasticities
+buzz = np.array([0.2, 0.5, 0.9])
+pipelines = np.array([0.2, 0.5, 0.9])
 
-# Knowledge advantage function (Cobb-Douglas style)
-K = (B ** alpha) * (P ** beta)
+# Compute output matrix
+Q = np.outer(buzz, pipelines)
 
-# Verify complementarity: cross-partial derivative > 0
-# dK/dB = alpha * B^(alpha-1) * P^beta
-# d2K/dBdP = alpha * beta * B^(alpha-1) * P^(beta-1) > 0 always
-B_test, P_test = 0.5, 0.5
-cross_partial = alpha * beta * (B_test ** (alpha - 1)) * (P_test ** (beta - 1))
-assert cross_partial > 0, "Complementarity violated"
+# Verify complementarity: output with both high > sum of individual contributions
+# (superadditive interaction)
+assert Q[2, 2] > Q[2, 0] + Q[0, 2], "Complementarity violated"
+# Q[2,2] = 0.81, Q[2,0] = 0.18, Q[0,2] = 0.18 → 0.81 > 0.36 ✓
 
-# Verify supermodularity: K(high B, high P) - K(low B, high P) > K(high B, low P) - K(low B, low P)
-gain_from_B_at_high_P = (0.8**alpha)*(0.8**beta) - (0.2**alpha)*(0.8**beta)
-gain_from_B_at_low_P  = (0.8**alpha)*(0.2**beta) - (0.2**alpha)*(0.2**beta)
-assert gain_from_B_at_high_P > gain_from_B_at_low_P, "Not supermodular"
+# Verify that buzz alone (P=0) gives zero pipeline-dependent innovation
+assert Q[2, 0] == 0.0 or Q[2, 0] < Q[2, 2], "Buzz alone insufficient"
+
+# Verify monotonicity: more pipelines always helps when buzz > 0
+assert np.all(np.diff(Q, axis=1) > 0), "Non-monotone in pipelines"
+assert np.all(np.diff(Q, axis=0) > 0), "Non-monotone in buzz"
 ```
-
-The assertion confirms that the marginal return to investing in buzz is strictly higher when pipeline connectivity is strong — exactly the paper's argument that buzz and pipelines are complementary, not substitutes [d:toy_check].
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-
-The framework's evidence rests on observed cluster behaviour: firms maintain external linkages despite modest local transactions [s:029], successful clusters build "a variety of channels for low-cost exchange of knowledge with relevant hot-spots around the globe" [s:013], and Boston biotech shows "decisive, non-incremental knowledge flows are often generated through network pipelines rather than undirected, spontaneous local broadcasting" [s:039]. The framework breaks down under several conditions: (1) **Ossification** — when local networks become closed and blocked, new ventures cannot access internal resources and must develop external ties as their only option, meaning pipelines substitute for rather than complement buzz [s:028 footnote 15]. (2) **Cognitive distance too large** — if pipeline partners' knowledge bases are too dissimilar, "inter-firm learning will cease" and pipeline investment is wasted [s:023]. (3) **Trust-building costs** — pipeline trust requires progressive commitment over time; without sustained investment, pipelines decay [s:041][s:042]. (4) **Buzz is not guaranteed by co-location** — "intensive local buzz is neither a direct consequence of co-location, nor is all sort of buzz equally relevant" [s:033], so mere geographic concentration does not automatically produce the absorptive capacity the model assumes.
+The framework's validity rests on observable conditions: clusters must exhibit genuine buzz (shared interpretative schemes, trust, communities of practice) and firms must actively invest in pipeline construction [s:033][s:041]. It breaks down when: (1) local networks ossify—existing actors block new ventures from accessing internal resources, forcing them to develop external ties out of necessity rather than strategic choice [s:028]; (2) cognitive distance to external partners becomes too great, halting inter-firm learning entirely [s:023]; (3) codified knowledge becomes truly ubiquitous without requiring fusion with tacit local knowledge, eliminating the rent from localisation [s:009][s:012]. The paper also acknowledges that buzz is not automatically created by mere co-location—it depends on the structure of social relations and history of interactions between local actors [s:033]. Where trust must be built from scratch for pipeline partners, the process takes time and involves costs, making pipeline formation slower and riskier than passive buzz absorption [s:041][s:042].

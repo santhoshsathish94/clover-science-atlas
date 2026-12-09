@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1998800754",
   "md_path": "streams/economics/solved/2004-clusters-and-knowledge-local-buzz-global-pipelines-and-the-process-o-w1998800754.md",
-  "md_sha256": "4dd641fa408d7d8027c1154b5a08e4857462cf76bdfdbf30342cd4fca9d976d7",
+  "md_sha256": "1583e7c15bb190a13c1d44b22b8f0b3322ef6444a8cc50b6bb8aeb5c18dc9cea",
   "source_sha256": "cf1b3945097ca7fd7fd33ad41bd23dc5ec8bac7728da9269e100a4a56dda39bb",
   "canonical_title": "Clusters and knowledge: local buzz, global pipelines and the process of knowledge creation",
   "canonical_year": 2004,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:50:02.373809+00:00"
+  "verified_at": "2026-12-09T04:31:15.508881+00:00"
 }
