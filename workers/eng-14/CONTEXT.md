@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:47 UTC] `PMC-4043401` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This document is a clinical practice guideline (consensus recommendations) produced by a multidisciplinary expert panel, not a solved proble
 - [2026-12-09 02:47 UTC] `PMC-6340744` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:48 UTC] `PMC-10735173` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This document is a clinical practice guidance/guideline that synthesizes existing evidence into actionable statements for NAFLD assessment a
 - [2026-12-09 02:48 UTC] `PMC-3046611` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a clinician-facing summary of the IOM's 2011 Dietary Reference Intake (DRI) report for calcium and vitamin D. It does not pres
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 03:03 UTC] `PMC-2928471` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:03 UTC] `PMC-6361521` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a national epidemiological trend analysis reporting obesity prevalence estimates across NHANES survey periods (1988–2014). It
 - [2026-12-09 03:04 UTC] `PMC-5532074` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a meta-analytic synthesis that estimates effect sizes (OR, d) for gender differences in depression across nations and the lifes
+- [2026-12-09 03:04 UTC] `PMC-2944770` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports null results from a randomized controlled trial (PLCO) on prostate-cancer screening mortality. It does not introduce a new

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2253894436",
+  "md_path": "streams/economics/solved/2018-monetary-policy-according-to-hank-w2253894436.md",
+  "md_sha256": "3f14d08d50bfed3e08bbd9bda9fd55c5ed0dc2ccb8dccae466a05d55657160c5",
+  "source_sha256": "5420ede1ab11fb5096228d7a8dad14525c2ed2a1ea0847508ac9184951467562",
+  "canonical_title": "Monetary Policy According to HANK",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:04:26.416375+00:00"
+}
