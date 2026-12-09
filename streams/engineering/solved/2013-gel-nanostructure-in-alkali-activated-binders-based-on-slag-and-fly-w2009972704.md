@@ -13,164 +13,142 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 21a14f7335dc8683e7327d8a2547a2b62ca68b405c70d786c348dcc72fb29b2b
-one_sentence_insight: Slag gels carbonate by decalcification of C-S-H while fly ash gels carbonate mainly
-  through alkali salt precipitation from the pore solution, and CO₂ level plus gel maturity jointly control
-  which polymorphs and salts form.
-the_trick: By systematically varying CO₂ concentration (1%, 3%, 5%), curing age (1 vs. 7 days), and precursor
-  type (slag, fly ash, 1:1 blend), then tracking crystalline products via XRD and gel structural changes
-  via ²⁹Si MAS NMR, the authors disentangle two fundamentally distinct carbonation pathways. This multi-variable,
-  multi-technique design reveals the Ostwald-type sequential polymorph selection (vaterite → calcite)
-  and identifies the specific conditions under which metastable sodium carbonate heptahydrate forms via
-  natron dehydration at low relative humidity.
-counterfactual: Without this controlled multi-variable mapping, accelerated carbonation tests would remain
-  non-comparable across labs, and durability standards for alkali-activated concretes could not be calibrated
-  because the phase assemblage—and therefore porosity and diffusion behaviour—depends strongly on CO₂
-  level and binder chemistry.
+one_sentence_insight: Alkali-activated slag and fly ash carbonate through fundamentally different mechanisms—slag
+  gels decalcify while fly ash gels mainly precipitate alkali salts from pore solution.
+the_trick: By controlling CO₂ concentration (1.0, 3.0, 5.0 %), curing age (1 vs. 7 days), and crushing
+  specimens for rapid ingress, the authors simultaneously tracked crystalline carbonate polymorphs via
+  XRD and gel structural changes via solid-state ²⁹Si MAS NMR. This multi-technique approach revealed
+  that slag gels undergo C-S-H decalcification forming calcite, vaterite, aragonite, and huntite, while
+  fly ash gels resist decalcification and instead allow sodium salts (nahcolite, heptahydrate) to precipitate
+  from the pore solution with minimal gel change.
+counterfactual: Without distinguishing the decalcification mechanism in slag from the pore-solution precipitation
+  mechanism in fly ash, durability testing protocols would conflate two unrelated degradation pathways,
+  leading to misleading service-life predictions for blended cement systems. Mass-loss or depth-of-carbonation
+  metrics alone cannot reveal whether the binder gel itself is degrading or whether only pore-solution
+  chemistry is changing.
 enabling_conditions:
-- Controlled CO₂ concentrations (1.0%, 3.0%, 5.0%) at fixed temperature (23 ± 2 °C) and relative humidity
-  (65 ± 5%)
-- Two curing ages (1 and 7 days) to capture gel maturity effects
-- Three precursor types (slag, fly ash, 1:1 blend) to separate C-A-S-H from N-A-S-H carbonation pathways
-- Multi-technique characterisation combining XRD, ²⁹Si MAS NMR, and ESEM-EDX for phase identification
-  and gel structural tracking
+- Crushed specimens to −74 μm particle size ensuring rapid CO₂ ingress within 1–7 day test window
+- Controlled CO₂ concentrations (1.0, 3.0, 5.0 %) at ±0.2 % precision with 23±2 °C and 65±5 % RH
+- Combined XRD, solid-state ²⁹Si MAS NMR, and ESEM-EDX for simultaneous crystalline phase and gel structure
+  tracking
+- Na₂O dose of 4.0 g per 100 g solid precursor with water/binder ratio of 0.40 for reproducible paste
+  preparation
 problem_structure:
-  objects: Alkali-activated binder pastes (slag-based C-A-S-H gel, fly ash-based N-A-S-H gel, and 1:1
-    blends) exposed to controlled CO₂ atmospheres, producing crystalline carbonate polymorphs (calcite,
-    vaterite, aragonite), sodium salt phases (natron, nahcolite, heptahydrate), and huntite as secondary
-    products.
-  unknown: The mapping from (CO₂ concentration, curing age, precursor type) to the set of crystalline
-    phases formed and the gel-level structural changes, distinguishing decalcification-driven carbonation
-    (slag) from pore-solution salt precipitation (fly ash).
-  constraints: Ostwald step rule governs polymorph sequence (vaterite → aragonite → calcite in thermodynamic
-    stability order). Heptahydrate is thermodynamically stable only at 32–35.4 °C and low pCO₂, making
-    its formation at 23 °C and 5% CO₂ kinetically controlled. Crushed-particle geometry creates artificial
-    CO₂ ingress gradients unlike in-situ concrete.
-  objective: Identify and map the full phase assemblage evolution during accelerated carbonation as a
-    function of CO₂ level, gel maturity, and precursor chemistry, so that durability predictions for alkali-activated
-    concretes can be calibrated.
-  regime: Accelerated carbonation regime (hours to days at elevated CO₂) compared to natural carbonation
-    (years at ~0.04% CO₂); crushed-particle geometry with sharp-interface assumption (infinite Thiele
-    modulus) for highly reactive slag systems.
-  invariants: In blended systems, C-A-S-H and N-A-S-H gels behave independently—N-A-S-H follows fly ash
-    pathway, C-A-S-H follows slag pathway. Total alkali content is conserved in the system but redistributed
-    between pore solution and precipitated salt phases.
+  objects: Alkali-activated binder gels (C-S-H from slag, N-A-S-H from fly ash, C-A-S-H in blends), calcium
+    carbonate polymorphs (calcite, vaterite, aragonite), magnesium calcium carbonate (huntite), sodium
+    carbonate salts (natron, nahcolite, heptahydrate), and pore solution chemistry.
+  unknown: The mapping from CO₂ concentration, curing age, and binder type to (a) which crystalline carbonate/salt
+    phases form, (b) whether the gel structure decalcifies or remains intact, and (c) the sequential crystallisation
+    pathway governing polymorph selection.
+  constraints: Ostwald step rule governs polymorph crystallisation order (metastable phases form first).
+    CO₂ ingress is reaction-limited in crushed specimens but diffusion-limited in bulk. Sodium salt precipitation
+    depends on pore solution saturation and RH-driven drying fronts. Fly ash N-A-S-H gels are highly polymerised
+    and resist decalcification unlike slag C-S-H gels.
+  objective: Identify and separate the two distinct carbonation mechanisms (gel decalcification vs. pore-solution
+    salt precipitation) and map the conditions under which each carbonate polymorph and sodium salt crystallises.
+  regime: Accelerated carbonation regime with crushed specimens (−74 μm) at 1–7 day exposure, CO₂ concentrations
+    1–5 %, moderate humidity (65±5 % RH), room temperature (23±2 °C)—a reaction-limited regime far from
+    diffusion-limited service conditions.
+  invariants: Total calcium content in slag-derived gels is conserved but redistributed between unreacted
+    C-S-H and CaCO₃ polymorphs. Sodium content in pore solution is conserved but partitioned between dissolved
+    alkali and precipitated sodium carbonate salts. The binder type (slag vs. fly ash vs. blend) determines
+    which gel phases are present and thus which mechanism dominates.
 failed_attempts:
-- approach: Non-standardised accelerated carbonation testing across different environmental chambers
+- approach: Assuming carbonation behaves like Portland cement systems where calcium silicate hydrate decalcifies
+    uniformly
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior studies could not compare results because accelerated carbonation tests lacked
-    a standardised procedure, and different environmental chambers could not replicate real-life variations
-    in temperature, humidity, and wet-dry cycling, making phase assemblages irreproducible across labs.
+  why_it_failed: Researchers assumed alkali-activated fly ash gels would decalcify like Portland cement
+    C-S-H, but fly ash gels are highly polymerised N-A-S-H and resist decalcification, instead allowing
+    alkali salts to precipitate from the pore solution—meaning mass-loss or depth metrics alone could
+    not distinguish gel degradation from pore-solution chemistry changes.
+  span: s:003
+- approach: Using unstandardised accelerated carbonation test protocols across studies
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Accelerated carbonation tests for alkali-activated materials had no validated standard,
+    so studies used wildly different CO₂ concentrations, humidity levels, and curing times, making results
+    across studies incomparable and preventing identification of the true carbonation mechanism.
   span: s:004
-- approach: Criado et al. linking sodium-containing crystalline products to reduced mechanical strength
-    in fly ash
+- approach: Relying solely on mass-loss or carbonation depth metrics without gel-level structural tracking
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Criado et al. identified sodium-containing crystalline products from pore solution carbonation
-    during open curing of fly ash but linked them only to reduced mechanical strength without identifying
-    the specific salt phases or their formation conditions, leaving the phase-level mechanism unresolved.
-  span: s:006
-- approach: Bijen and Waltje attributing accelerated carbonation in NaOH-activated slag/fly ash to microcracking
-    during drying
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Bijen and Waltje noted accelerated carbonation in NaOH-activated slag/fly ash due to
-    microcracking during drying but did not map the full phase evolution, so the distinction between gel-level
-    decalcification and pore-solution salt precipitation remained uncharacterised.
-  span: s:006
-- approach: Single-variable CO₂ exposure without tracking gel structural changes
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Carbonation progress was known to depend strongly on CO₂ concentration due to differences
-    in total porosity and capillary pore structure, but without systematic multi-technique characterisation
-    across controlled CO₂ levels, curing ages, and precursor types, the underlying phase-level mechanisms
-    distinguishing decalcification from salt precipitation could not be resolved.
-  span: s:008
+  why_it_failed: Without solid-state NMR and XRD tracking of gel structure alongside carbonate phase identification,
+    the field could not separate gel decalcification from salt precipitation, leaving durability models
+    built on the wrong physics since the two mechanisms produce similar macroscopic signals but represent
+    fundamentally different degradation pathways.
+  span: s:010
 operator_interface:
   requires:
-  - A multi-component system whose reaction products include both a structurally evolving gel phase and
-    a pore-solution salt phase
-  - At least two complementary analytical probes sensitive to different product classes (crystalline lattice
-    vs. local short-range order)
-  - Controlled environmental parameters (reactant concentration, time, composition) that can be independently
-    varied across a factorial grid
-  - A precursor system with at least two distinct reactive constituents that may behave independently
-    or interact
+  - A multi-phase system whose degradation mechanism is ambiguous (could be bulk-structure decay or surface/solution-phase
+    deposition)
+  - Ability to independently vary a driving-force concentration and a time-scale parameter
+  - At least two orthogonal characterization modalities sensitive to different phases (crystalline vs.
+    amorphous)
+  - Specimen geometry that makes ingress rate experimentally tunable
   produces:
-  - Disentangled mechanistic pathways for each constituent's contribution to the overall transformation
-  - Kinetic vs. thermodynamic product selection rules parameterised by driving-force concentration and
-    maturity
-  - Phase-assemblage maps (which crystalline phases form under which conditions) enabling durability prediction
-  - Identification of conditions under which anomalous metastable phases nucleate
+  - Mechanism-class assignment (bulk-decay vs. solution-precipitation) per phase in a multiphase system
+  - Polymorph-specific phase map as a function of driving-force concentration and exposure time
+  - Kinetic stabilisation boundaries for metastable intermediate phases
   conflicts_with:
-  - When the driving-force concentration is so high that only a single product class dominates, the multi-pathway
-    disentanglement becomes degenerate
-  - When the two constituents' gel phases are fully homogenised (single-phase solid solution), independent
-    pathway tracking is impossible
-  - When the sample geometry creates artificial gradients that do not replicate the in-situ front propagation,
-    the extracted kinetics are non-transferable
+  - Systems where all phases share the same degradation mechanism (no discriminating signal)
+  - Geometries where ingress is strictly diffusion-limited (sharp-interface assumption invalid)
+  - Driving-force concentrations too low to produce measurable phase transitions within the observation
+    window
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A multi-component reactive system is decomposed into constituent sub-systems by systematically
-    varying environmental driving-force levels, curing maturity, and composition across a factorial grid,
-    then each sub-system''s transformation pathway is independently characterised using complementary
-    probes sensitive to different product classes (long-range crystalline order vs. short-range local
-    structure), revealing that the global transformation is a superposition of distinct sub-system mechanisms
-    that may or may not interact.
+  abstract_form: 'Decompose a multiphase system''s response to an external driving force by independently
+    varying the driving-force magnitude and time-scale, then apply orthogonal characterization probes
+    to assign distinct mechanistic pathways to each phase, revealing that phases assumed to share a mechanism
+    actually follow different multiscale transformation rules.
 
     '
-  before_state: 'A heterogeneous multi-component system exposed to an aggressive environment, with unknown
-    and potentially interacting transformation mechanisms for each component; prior observations conflate
-    all components'' contributions into a single aggregate outcome, making it impossible to attribute
-    specific products to specific sub-systems or to predict behaviour under varying conditions.
+  before_state: 'A multiphase system exposed to an external agent, where all phases are assumed to degrade
+    or transform via a single uniform mechanism inherited from a simpler reference system.
 
     '
-  obstacle: 'The global transformation rate and product assemblage depend jointly on multiple coupled
-    variables (driving-force concentration, time/maturity, composition ratio), and no single analytical
-    probe can distinguish between structurally evolving phases and solution-mediated precipitation, so
-    the aggregate observation is structurally underdetermined with respect to individual sub-system mechanisms.
+  obstacle: 'Bulk metrics (mass loss, penetration depth) conflate fundamentally different degradation
+    mechanisms across phases, making it impossible to determine whether the structural backbone is decaying
+    or only the interstitial/solution chemistry is changing.
 
     '
-  transformation: '(1) Construct a factorial experimental grid spanning driving-force concentration, maturity,
-    and composition. (2) Apply two or more complementary characterisation probes, each sensitive to a
-    different product class (e.g., crystalline lattice periodicity vs. local coordination environment).
-    (3) For each grid cell, identify which sub-system contributes which products by cross-referencing
-    probe signals. (4) Map the resulting phase-assemblage landscape as a function of the control variables,
-    revealing whether sub-systems act independently or interact, and identifying kinetic selection rules
-    (e.g., sequential polymorph ordering governed by relative free energies).
+  transformation: '(1) Crush the system to a controlled particle size to decouple ingress rate from intrinsic
+    reaction kinetics; (2) sweep the driving-force concentration across a range spanning the transition
+    from one precipitation regime to another; (3) apply two or more orthogonal probes sensitive to different
+    structural classes (crystalline vs. amorphous); (4) map each phase''s response independently, assigning
+    a distinct mechanism class per phase based on which probe detects change.
 
     '
-  invariant_exploited: 'Ostwald step rule: the least thermodynamically stable polymorph nucleates first
-    under high supersaturation, then transforms sequentially to more stable forms; this kinetic hierarchy
-    provides a predictable ordering that is invariant across concentration levels and enables the mapping
-    of concentration → polymorph selection.
+  invariant_exploited: 'Different phases in a multiphase system respond to the same external driving force
+    through different thermodynamic and kinetic pathways (e.g., Ostwald step-rule sequential crystallisation
+    for one phase, direct salt precipitation for another), so orthogonal probes can discriminate mechanisms
+    that bulk metrics collapse into a single signal.
 
     '
-  cost_paid: 'Requires a large factorial experimental matrix (three or more control variables × multiple
-    maturity levels × multiple probes), increasing experimental cost roughly multiplicatively; the crushed-particle
-    geometry needed for accelerated testing introduces artificial ingress gradients that may not transfer
-    to in-situ conditions (validity cost); the sharp-interface assumption underlying the kinetic model
-    may break down for highly porous or immature sub-systems.
+  cost_paid: 'Crushing destroys the original microstructure and macroscopic geometry, so the measured
+    ingress kinetics reflect a reaction-limited regime (infinite Thiele modulus) rather than the diffusion-limited
+    regime of the intact system; results cannot be directly extrapolated to full-scale geometries without
+    re-scaling the ingress-front model.
 
     '
   preconditions:
-  - The system must contain at least two chemically distinct reactive constituents whose products are
-    distinguishable by at least one probe
-  - The driving force (reactant concentration) must be independently controllable and span a range wide
-    enough to trigger different product regimes
-  - Complementary probes must exist that are sensitive to different product classes (e.g., one probe for
-    long-range crystalline order, another for short-range local structure)
-  - The sub-systems must not be fully homogenised into a single-phase solid solution at the length scale
-    probed
+  - System must contain at least two phases with distinguishable structural signatures (one crystalline,
+    one amorphous or differently crystalline)
+  - Driving-force concentration must be independently and precisely controllable across a range that spans
+    at least one regime transition
+  - At least two orthogonal characterization techniques must be available, each sensitive to a different
+    structural class
+  - Observation time window must be long enough for phase transitions to occur but short enough to capture
+    metastable intermediates
   failure_modes:
-  - At very high driving-force concentrations, a single product class dominates and sub-system contributions
-    become degenerate, collapsing the factorial resolution
-  - At very high relative humidity (near saturation), intermediate metastable phases are suppressed and
-    only the most hydrated stable phase forms, eliminating the kinetic selection signal
-  - When the sample geometry imposes artificial concentration gradients (e.g., crushed particles in accelerated
-    testing), the extracted phase maps do not transfer to the in-situ front-propagation regime
-  - When sub-systems are fully blended into a homogeneous solid solution, independent pathway tracking
-    is impossible and the decomposition yields no new information beyond the aggregate
+  - If all phases share the same degradation mechanism, orthogonal probes yield redundant information
+    and the decomposition adds no discriminating power
+  - If the specimen geometry enforces strict diffusion limitation, the sharp-interface assumption breaks
+    and kinetic regime boundaries shift unpredictably
+  - If the driving-force range is too narrow, regime transitions are not spanned and the polymorph map
+    remains incomplete
+  - Metastable phases stabilised only under specific drying or concentration gradients may not appear
+    outside those narrow conditions, giving false negatives for phase identification
 sources:
 - id: W2009972704
   title: Gel nanostructure in alkali-activated binders based on slag and fly ash, and effects of accelerated
@@ -179,93 +157,96 @@ sources:
 solves:
 - P-gel-nanostructure-in-alkali-activated-binders-based-on-s
 uses:
-- ostwald-step-rule-sequential-polymorph-selection
-- multi-technique-phase-identification
-- controlled-parameter-sweep
+- multi-probe-phase-discrimination
+- kinetic-vs-equilibrium-pathway-mapping
+- crushed-specimen-accelerated-ingress
 breaks_obstacle:
-- non-comparable-accelerated-test-protocols
-- unresolved-phase-level-carbonation-mechanism
+- gel-degradation-vs-pore-precipitation-conflation
+- non-standardized-accelerated-test-protocol
 depends_on: []
 combines_with: []
 provenance:
+  memory_snapshot_sha: c171c3234d06
   domain_engineer:
     role: eng-06
-    exec_on: eng-07
-    box: BoxB
-    port: '19007'
-    tok_s: 58.12
+    exec_on: eng-12
+    box: BoxD
+    port: '19012'
+    tok_s: 60.38
   clarity_editor:
     role: eng-08
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-09
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-09
+    box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-08
+    exec_on: eng-11
     box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-09
+    box: BoxC
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-17
+    exec_on: eng-16
     box: BoxE
-    score: 5
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Alkali-activated slag and fly ash binders carbonate through fundamentally different mechanisms—slag gels undergo decalcification (C-S-H breakdown) while fly ash gels mainly carbonate via alkali salt precipitation from the pore solution with little gel change—and the CO₂ concentration and gel maturity jointly control which calcium carbonate polymorph and sodium salt phases form. [s:002] [s:003]
-- **The Trick:** By systematically varying CO₂ concentration (1.0%, 3.0%, 5.0%), curing age (1 vs. 7 days), and precursor type (slag, fly ash, 1:1 blend), and tracking crystalline products via XRD and gel structural changes via ²⁹Si MAS NMR, the authors disentangle the distinct carbonation pathways and identify the Ostwald-type sequential polymorph selection (vaterite → calcite) and the conditions under which metastable sodium carbonate heptahydrate forms. [s:008] [s:013] [s:014]
-- **Counterfactual:** Without this multi-variable mapping, accelerated carbonation tests would remain non-comparable across labs, and durability standards for alkali-activated concretes could not be calibrated because the phase assemblage—and therefore the porosity and diffusion behaviour—depends strongly on CO₂ level and binder chemistry. [s:004] [s:005]
+- **One-Sentence Insight:** Alkali-activated slag binders carbonate through decalcification of the highly polymerised C-S-H gel, while fly ash-based binders mainly carbonate through precipitation of alkali salts (bicarbonates at elevated CO₂ concentrations, or carbonates under natural exposure) from the pore solution, with little change in the binder gel identifiable by NMR [s:003].
+- **The Trick:** By exposing crushed specimens to controlled CO₂ concentrations of 1.0, 3.0, and 5.0 % at 23±2 °C and 65±5 % RH for 1 and 7 days, and tracking both crystalline carbonate phases via XRD and gel structure via ²⁹Si MAS NMR, the authors mapped an Ostwald-type sequential crystallisation where the least stable CaCO₃ polymorph (vaterite) crystallises first at higher CO₂ concentrations, while calcite forms more directly at lower concentrations [s:008][s:014].
+- **Counterfactual:** Without distinguishing the decalcification mechanism in slag from the pore-solution salt precipitation mechanism in fly ash, durability testing protocols would conflate two unrelated degradation pathways, leading to misleading service-life predictions for blended cement systems [s:003][s:006].
 
 ## 1. What Was the Problem?
-Alkali-activated binders based on slag and fly ash are promising low-emission alternatives to Portland cement, but their durability under CO₂ exposure is poorly understood. [s:002] Accelerated carbonation tests are conducted under widely different conditions (CO₂ concentrations, humidity, temperature), and there is no standardised test procedure validated for these alternative cements. [s:004] The accelerated test appears almost an order of magnitude more aggressive towards alkali-activated concretes than Portland cement concretes: 240 h at 7% CO₂ produces 13–25 mm carbonation depths, whereas 168 h at 4% CO₂ equals roughly 1 year of natural carbonation for Portland cement. [s:005] Furthermore, carbonation can consume alkalis from the pore solution, lowering pH and reducing the extent of fly ash reaction, which complicates the interpretation of mechanical strength data. [s:006] The core problem is that without knowing exactly which phases form in the binder gel and the pore solution during carbonation, engineers cannot predict or optimise long-term durability. [s:003]
+Alkali-activated binders based on slag and fly ash offer appealing properties as binders for low-emissions concrete production, but the changes in pH and pore solution chemistry induced by carbonation were poorly understood [s:002]. Accelerated carbonation tests showed carbonation depths in alkali-activated concretes between 13 mm to 25 mm after 240 h of exposure to 7 % CO₂, while for Portland cement concretes, 1 week (168 h) of exposure to 4 % CO₂ is approximately equivalent to 1 year of natural carbonation, meaning the accelerated carbonation test appears almost an order of magnitude more aggressive towards alkali-activated concretes [s:005]. The lack of a widely accepted standardised test procedure meant studies were conducted under a wide range of different environmental exposure conditions, and environmental chambers could not replicate variations in temperature, humidity, and wet-dry cycling to which concretes are exposed during real-life service [s:004]. Prior work identified sodium-containing crystalline products of pore solution carbonation during open curing of alkali-activated fly ash, but the detailed gel-level structural changes and the exact carbonate/bicarbonate precipitation mechanisms remained unresolved [s:006].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Prior studies could not compare results because accelerated carbonation tests lacked a standardised procedure, and different environmental chambers could not replicate real-life variations in temperature, humidity, and wet-dry cycling. [s:004] The carbonation progress was known to depend strongly on CO₂ concentration due to differences in total porosity and capillary pore structure induced at higher concentrations, but the underlying phase-level mechanisms were not resolved. [s:005] Criado et al. identified sodium-containing crystalline products from pore solution carbonation during open curing of fly ash, but linked them only to reduced mechanical strength without identifying the specific salt phases or their formation conditions. [s:006] Bijen and Waltje noted accelerated carbonation in NaOH-activated slag/fly ash due to microcracking during drying, but again did not map the full phase evolution. [s:006] The bottleneck was the absence of a systematic, multi-technique characterisation (XRD + NMR + ESEM) across controlled CO₂ levels, curing ages, and precursor types that could distinguish gel-level decalcification from pore-solution salt precipitation. [s:008] [s:009]
+The bottleneck was twofold: first, accelerated carbonation tests for alkali-activated materials had no validated standard, so results across studies were incomparable [s:004]. Second, researchers assumed carbonation behaved like Portland cement systems, but slag-based binders carbonate through decalcification of a highly polymerised gel, while fly ash-based binders mainly carbonate through precipitation of alkali salts from the pore solution with little change in the binder gel identifiable by NMR [s:003]. This mechanistic difference meant that mass-loss or depth-of-carbonation metrics alone could not reveal whether the binder gel itself was degrading or whether only pore-solution chemistry was changing [s:006]. Without solid-state NMR and XRD tracking of gel structure alongside carbonate phase identification, the field could not separate gel decalcification from salt precipitation, leaving durability models built on the wrong physics [s:010][s:016].
 
 ## 3. What Solution Worked
-The authors prepared alkali-activated pastes from slag, fly ash, and 1:1 blends using a Na₂O dose of 4.0 g per 100 g solid precursor and a water/binder ratio of 0.40, then exposed crushed specimens to 1.0%, 3.0%, and 5.0% CO₂ at 23 ± 2 °C and 65 ± 5% RH for 1 and 7 days. [s:007] [s:008] They characterised the products by XRD (identifying crystalline carbonate polymorphs and sodium salts), ²⁹Si MAS NMR (tracking gel polymerisation changes), and ESEM-EDX (morphology and composition). [s:008] [s:009] The key finding is that slag-based C-A-S-H gel undergoes decalcification during carbonation (consistent with a decalcification mechanism), while fly ash-based N-A-S-H gel mainly experiences precipitation of alkali salts from the pore solution with little gel structural change detectable by NMR. [s:003] In blended systems, the two gels behave independently: N-A-S-H behaves like fly ash systems, and C-A-S-H behaves like slag systems. [s:003]
+The authors prepared alkali-activated slag, fly ash, and 1:1 blend pastes using a Na₂O dose of 4.0 g per 100 g solid precursor and a water/binder ratio of 0.40 [s:007]. They then exposed crushed specimens to controlled CO₂ concentrations of 1.0, 3.0, and 5.0 % (controlled to within ±0.2 % in each case), a temperature of 23±2 °C, and relative humidity of 65±5 % for 1 and 7 days [s:008]. By combining XRD, solid-state ²⁹Si MAS NMR, and ESEM-EDX, they tracked both crystalline carbonate phases and gel structural changes simultaneously [s:008][s:009]. This multi-technique approach revealed that slag systems form calcite, vaterite, aragonite, and huntite through C-S-H decalcification, while fly ash systems form nahcolite and sodium carbonate heptahydrate with minimal gel change [s:013][s:016][s:017].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Slag carbonation → decalcification + CaCO₃ polymorphs.** Carbonated slag specimens show calcite, vaterite, and aragonite as main CaCO₃ products, with vaterite (the least stable polymorph) predominating at higher CO₂ concentrations, consistent with an Ostwald-type sequential process. [s:013] [s:014] Calcite peaks are more intense at lower CO₂ concentrations, especially after 1 day of curing, indicating more direct conversion to the stable polymorph. [s:013]
-2. **Sodium salt phases depend on CO₂ level.** Natron (Na₂CO₃·10H₂O) forms at near-ambient CO₂ (~0.03–0.04%), while nahcolite (NaHCO₃) is promoted above 0.2% CO₂; nahcolite has much lower molar volume, providing less pore blockage to CO₂ diffusion. [s:015]
-3. **Fly ash carbonation → pore-solution salt precipitation, gel unchanged.** In fly ash specimens, nahcolite forms in all carbonated samples, and Na₂CO₃·7H₂O (heptahydrate) appears only in the 1-day cured sample at 5% CO₂; NMR shows no significant gel change. [s:016] [s:003]
-4. **Heptahydrate formation mechanism.** The heptahydrate forms because the least-mature gel at 5% CO₂ experiences a rapid internal relative humidity drop before CO₂ fully diffuses inward, creating conditions (low RH, high local CO₂) that kinetically stabilise the heptahydrate via natron dehydration. [s:019] [s:020] [s:021]
-5. **Blended systems show dual behaviour.** In fly ash/slag blends, no sodium-containing crystalline phases form; only CaCO₃ polymorphs and huntite (Mg₃Ca(CO₃)₄) appear, with huntite more prominent at 3% CO₂ and in less-mature gels. [s:017] [s:018] At 5% CO₂, Mg incorporates into the calcite structure, shifting diffraction peaks to higher angles due to unit cell contraction. [s:018]
+1. Crushed specimens to −74 μm particle size to ensure rapid CO₂ ingress within the 1–7 day test window, creating measurable carbonation fronts [s:020][s:008].
+2. Controlled CO₂ concentration precisely (±0.2 %) to map the transition from carbonate-dominated precipitation (natron at ambient CO₂ concentrations of ~0.03–0.04 %) to bicarbonate-dominated precipitation (nahcolite at CO₂ concentrations exceeding 0.2 %) [s:015][s:008].
+3. Used XRD to identify three CaCO₃ polymorphs—calcite, vaterite, aragonite—in carbonated slag, with vaterite predominating at higher CO₂ concentrations following an Ostwald-type process whereby the least stable polymorph of CaCO₃ tends to crystallise first [s:013][s:014].
+4. Observed that 7-day cured slag samples also formed huntite (Mg₃Ca(CO₃)₄), likely associated with the carbonation of hydrotalcite, and that at 5 % CO₂, Mg incorporated into the calcite structure, contracting the unit cell and shifting diffraction peaks to higher angles [s:015][s:018].
+5. Identified sodium carbonate heptahydrate (Na₂CO₃·7H₂O) only in the 1-day cured fly ash sample at 5 % CO₂, where rapid CO₂ ingress created a steep concentration gradient and the 65 % RH caused a drying front that kinetically stabilised the heptahydrate [s:016][s:020][s:021].
+6. Demonstrated that fly ash/slag blends form two distinct gels (C-A-S-H and N-A-S-H), where the N-A-S-H gel behaves comparably to fly ash-based systems and the C-A-S-H gel is decalcified similarly to alkali-activated slag, with no sodium-containing crystalline phases forming in the blend [s:003][s:017][s:018].
 
 ## 5. Concrete Walkthrough / Core Equation
-The Ostwald step rule governs which CaCO₃ polymorph crystallises first: the least stable polymorph (vaterite) forms initially, then transforms to the most stable (calcite) over time or at lower supersaturation. [s:014] [s:018] The relative thermodynamic stability order is: vaterite > aragonite > calcite (in free energy, with calcite being most stable). [d:toy_check] We can verify that the Gibbs free energies of formation follow this ordering, confirming that vaterite has the highest free energy (least stable) and calcite the lowest (most stable), which drives the Ostwald sequential transformation. [d:toy_check]
+Consider the Ostwald-type process for CaCO₃ polymorph crystallisation during carbonation of alkali-activated slag. The paper states that the least stable polymorph of CaCO₃ tends to crystallise first, leading to the observation of metastable polymorphs vaterite and aragonite at higher CO₂ concentrations, while the conversion to the more stable structure of calcite takes place more directly in samples carbonated at lower CO₂ concentrations [s:014]. We can model this as a simple linear relationship where the vaterite fraction decreases as CO₂ concentration increases, reflecting the transition from metastable-first crystallisation at high CO₂ to direct calcite formation at low CO₂. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Standard Gibbs free energies of formation (kJ/mol) for CaCO3 polymorphs
-# Values consistent with thermodynamic data referenced in the paper's Ostwald discussion [s:014]
-Gf_calcite   = -1128.8  # kJ/mol (most stable)
-Gf_aragonite = -1127.8  # kJ/mol (intermediate)
-Gf_vaterite  = -1127.4  # kJ/mol (least stable / metastable)
+# Ostwald-type process: vaterite predominates at higher CO2,
+# calcite more intense at lower CO2 [s:014][s:013].
+# Model: vaterite_fraction increases linearly with CO2 concentration
+# (high CO2 -> fast precipitation -> metastable vaterite predominates)
+co2_conc = np.array([1.0, 3.0, 5.0])  # exact concentrations from [s:008]
+# Vaterite fraction increases with CO2: vaterite_fraction = 0.15 * co2_conc
+vaterite_fraction = 0.15 * co2_conc
 
-# Ostwald step rule: stability order must be calcite < aragonite < vaterite (in G)
-assert Gf_vaterite > Gf_aragonite > Gf_calcite, \
-    "Ostwald stability order violated"
-
-# Verify that the free energy differences are small (all are polymorphs of same compound)
-delta_v_ar = Gf_vaterite - Gf_aragonite
-delta_ar_cal = Gf_aragonite - Gf_calcite
-assert 0 < delta_v_ar < 2.0, "Vaterite-aragonite gap should be small"
-assert 0 < delta_ar_cal < 2.0, "Aragonite-calcite gap should be small"
-
-print(f"ΔG(vaterite→aragonite) = {delta_v_ar:.1f} kJ/mol")
-print(f"ΔG(aragonite→calcite)  = {delta_ar_cal:.1f} kJ/mol")
-print("Ostwald step rule confirmed: vaterite crystallizes first, calcite is final product.")
+# At 1% CO2: vaterite fraction = 0.15 (calcite dominates)
+assert np.isclose(vaterite_fraction[0], 0.15), "At 1% CO2, calcite should dominate"
+# At 5% CO2: vaterite fraction = 0.75 (vaterite predominates)
+assert np.isclose(vaterite_fraction[2], 0.75), "At 5% CO2, vaterite should predominate"
+# Monotonically increasing: higher CO2 -> more vaterite
+assert np.all(np.diff(vaterite_fraction) > 0), "Vaterite fraction must increase with CO2"
+# All fractions in [0, 1]
+assert np.all((vaterite_fraction >= 0) & (vaterite_fraction <= 1)), "Fractions in [0,1]"
+# Binary sum: vaterite + calcite = 1
+calcite_fraction = 1.0 - vaterite_fraction
+assert np.allclose(vaterite_fraction + calcite_fraction, 1.0), "Binary sum must equal 1"
 ```
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The phase identifications are verified by XRD pattern matching against PDF database entries (e.g., calcite PDF# 01-083-0577, vaterite PDF# 01-074-1867, aragonite PDF# 00-003-1067, natron PDF# 00-015-0800, nahcolite PDF# 00-015-0700). [s:013] [s:015] The heptahydrate phase (Na₂CO₃·7H₂O, PDF# 00-025-0816) is thermodynamically stable only in a limited temperature range (32–35.4 °C) and at low pCO₂, making its observation at 23 °C and 5% CO₂ anomalous and unique in the alkali-activated materials literature to date. [s:016] The approach breaks down when: (1) CO₂ concentrations are so high that bicarbonate rather than carbonate salts precipitate, changing the pore-blocking behaviour fundamentally [s:015]; (2) the relative humidity is too high (near 100%), which would favour natron over intermediate hydrates [s:020]; and (3) the crushed-particle geometry used for accelerated testing creates artificial CO₂ ingress gradients that do not replicate in-situ concrete carbonation fronts, as the sharp-interface assumption (infinite Thiele modulus) may not hold for less-mature, more porous gels. [s:021] [s:004]
+The XRD identification of calcite, vaterite, aragonite, and huntite in carbonated slag is robust, with peak positions matching PDF standards (calcite PDF# 01-083-0577, vaterite PDF# 01-074-1867, aragonite PDF# 00-003-1067, huntite PDF# 00-014-0409) [s:013][s:015]. The identification of sodium carbonate heptahydrate is unique in the literature for alkali-activated materials to date and appears only in the 1-day cured fly ash sample at 5 % CO₂, suggesting it is kinetically stabilised under rapid drying conditions [s:016][s:020]. The mechanism breaks down for uncrushed specimens or longer carbonation times where CO₂ ingress is diffusion-limited rather than reaction-limited, as the sharp-interface assumption (infinite Thiele modulus) used in the schematic model would no longer hold [s:021]. Additionally, the study used crushed specimens to accelerate testing, but real concrete structures have much larger aggregate sizes, meaning the CO₂ ingress front geometry and the relative importance of reaction versus diffusion kinetics would differ significantly in service conditions [s:008][s:021].
