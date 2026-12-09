@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2691647",
+  "md_path": "streams/neuroscience/solved/2009-neurodegenerative-diseases-target-large-scale-human-brain-networks-pmc-2691647.md",
+  "md_sha256": "2da57b69474f1bc75a744b9d97adbc88445c28b6b11e8c1207ff4930d3289573",
+  "source_sha256": "11a7193a5720b9e0a92e5411ed0ccee1faf696250a4544c3dc1d76730b2de401",
+  "canonical_title": "Neurodegenerative Diseases Target Large-Scale Human Brain Networks",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:49:51.718031+00:00"
+}

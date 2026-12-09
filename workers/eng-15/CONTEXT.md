@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:46 UTC] `PMC-7250485` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale exome sequencing association study that identifies 102 ASD risk genes through statistical enrichment of de novo a
 - [2026-12-09 01:46 UTC] `PMC-5404890` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:46 UTC] `PMC-3683830` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper systematically quantifies how head motion confounds resting-state fcMRI metrics using a large cohort (n=1088), but does not propos
 - [2026-12-09 01:47 UTC] `PMC-3021840` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract circuit/coding/measurement bottleneck, exact neural computation or optic
 - [2026-12-09 01:49 UTC] `PMC-4159618` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports two Phase 3 randomized controlled trials of bapineuzumab that both failed to meet their primary endpoints (no significant
 - [2026-12-09 01:49 UTC] `PMC-3021798` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale case-control association study that reports a higher global burden of rare genic CNVs in ASD cases versus control
 - [2026-12-09 01:49 UTC] `PMC-3480225` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 01:49 UTC] `PMC-2691647` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
