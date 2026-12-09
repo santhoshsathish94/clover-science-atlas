@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "ARXIV-1606.09282",
   "md_path": "streams/ai-solved-science/solved/2017-learning-without-forgetting-arxiv-1606.09282.md",
-  "md_sha256": "83e1988ba64446d9764105534861713038e97ed4fd947796ab8710101c598869",
+  "md_sha256": "976cd8289e12e1c2743e16319c6c5ea1c4c012551afc410d7ee048980b08b864",
   "source_sha256": "3b3c23e7024caad5f9c6b5b0e04aff643dfdc7aea2dd5a4c5be448e0f43632c3",
   "canonical_title": "Learning without Forgetting",
   "canonical_year": 2017,
-  "epistemic_status": "replicated",
+  "epistemic_status": "benchmark",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:38:27.751421+00:00"
+  "verified_at": "2026-12-09T06:13:28.830364+00:00"
 }
