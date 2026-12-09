@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12095036",
+  "md_path": "streams/engineering/solved/2025-a-manufacturable-platform-for-photonic-quantum-computing-pmc-12095036.md",
+  "md_sha256": "0028c0c8bf0f4b6c7acc01672d5823cd72078d32a3ec105992bb2a16e0782b00",
+  "source_sha256": "73fd440dc57e19e58090fed08b065cdc8f76d49fea1beb9d5a1567b52765ba92",
+  "canonical_title": "A manufacturable platform for photonic quantum computing",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:54:02.857258+00:00"
+}
