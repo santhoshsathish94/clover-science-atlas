@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3387277",
+  "md_path": "streams/medicine/solved/2011-chimeric-antigen-receptor-modified-t-cells-in-chronic-lymphoid-leuke-pmc-3387277.md",
+  "md_sha256": "15a7e5bf8273a34c44fb21ae74dc3dbe5c1ca8c85bb9f50b70c5b442bd6ca998",
+  "source_sha256": "e7f12d38782568a15d2603c278841abf46b25ee95ccb7619e9644f341ca1d1f8",
+  "canonical_title": "Chimeric Antigen Receptor\u2013Modified T Cells in Chronic Lymphoid Leukemia",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:57:50.070910+00:00"
+}
