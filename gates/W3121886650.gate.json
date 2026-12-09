@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3121886650",
+  "md_path": "streams/economics/solved/2013-pricing-the-term-structure-with-linear-regressions-w3121886650.md",
+  "md_sha256": "b8e3309f0ddcd584ab2824de8e8915389cc1c7501b64161df8e6ab51094b371b",
+  "source_sha256": "eff3d326d1866f58c37fe0bd5dd63d3f341e93603f32bfed4da755355634b046",
+  "canonical_title": "Pricing the term structure with linear regressions",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:04:52.244429+00:00"
+}
