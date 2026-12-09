@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-1564154",
+  "md_path": "streams/earth-climate/solved/2006-unifrac-an-online-tool-for-comparing-microbial-community-diversity-i-pmc-1564154.md",
+  "md_sha256": "4a9ce9491dc7cd4618254b0c6ea930aa0dea006f2624f8cf84b1e78070d5b1fc",
+  "source_sha256": "3ed5ee0a1a95748375e50427165d185f109e114170c90b7194e8d09ea2803627",
+  "canonical_title": "UniFrac \u2013 An online tool for comparing microbial community diversity in a phylogenetic context",
+  "canonical_year": 2006,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:10:17.294969+00:00"
+}
