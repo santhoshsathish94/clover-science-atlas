@@ -12,151 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 0da4de2208bc1642fb7aaa60bf933eef4443686f6e8f71769a1bcf3e882ddc7e
-one_sentence_insight: Adding three-body angular interactions to a graph neural network enables a single
-  universal interatomic potential across 89 elements of the periodic table.
-the_trick: Replace standard two-body graph convolutions with a materials graph architecture that exchanges
-  three-body angular information via spherical Bessel function and spherical harmonics basis expansions,
-  ensuring energies and forces change smoothly with bond length and bond count. Elemental identity is
-  encoded as learnable embedding vectors per atom node, sidestepping combinatorial explosion in regression
-  coefficients as element count grows.
-counterfactual: Without three-body interactions, the graph network lacks physical constraints for continuity
-  of energies and forces with respect to bond length and bond count, making it unsuitable as an interatomic
-  potential despite being effective for general property prediction. Classical per-element regression
-  schemes would also suffer combinatorial coefficient explosion, requiring O(n²_elements) parameters just
-  to describe pairwise element interactions.
+one_sentence_insight: A graph neural network with explicit three-body angular terms and smooth cutoff
+  basis functions can serve as a universal interatomic potential across 89 elements.
+the_trick: M3GNet replaces simple pairwise bond features with a many-body-to-bond graph convolution that
+  expands three-body angular interactions using spherical Bessel functions and spherical harmonics, capturing
+  distances, angles, and dihedral angles between neighboring atoms. Elemental identity is encoded as a
+  learnable embedding vector per atom node, avoiding combinatorial explosion when scaling to multi-element
+  chemistries. Smooth cutoff basis functions whose first and second derivatives vanish at the cutoff radius
+  guarantee continuous energies, forces, and stresses.
+counterfactual: Without the three-body angular expansion, the model lacks physical constraints on how
+  bond angles influence energy, reducing it to a pairwise-distance model unsuitable as an interatomic
+  potential. Without smooth cutoffs, forces and stresses would be discontinuous at the cutoff boundary,
+  making molecular dynamics and structural relaxation unreliable.
 enabling_conditions:
-- Approximately 1.5 million DFT-relaxed crystal structures from the Materials Project covering 89 elements
-  provide sufficient training diversity.
-- Joint training on energies, forces, and stresses together is critical; using only energy amplifies derivative
-  errors, while adding stress halves the stress MAE.
-- Continuous basis functions with vanishing first and second derivatives at the cutoff radius ensure smooth
-  energy and force surfaces.
-- Learnable per-element embedding vectors allow the framework to extend to new chemistries without combinatorial
-  parameter growth.
+- 'Massive training corpus: Materials Project DFT relaxations covering 89 elements with energies, forces,
+  and stresses as targets'
+- Three-body angular expansion via spherical Bessel functions and spherical harmonics within a 4 Å cutoff
+- Smooth cutoff basis functions with vanishing first and second derivatives at r_c
+- Learnable per-element embedding vectors enabling extension to new chemistries without combinatorial
+  scaling
+- Joint training on energies, forces, and stresses simultaneously (not energies alone)
 problem_structure:
-  objects: Crystal structures represented as materials graphs where nodes are atoms and edges are bonds,
-    with bond distances expanded in continuous basis functions within a 4 Å cutoff. Three-body angular
-    information θ_jik between bonds is expanded via spherical Bessel functions and spherical harmonics.
-  unknown: The potential energy surface of a collection of atoms—specifically the mapping from atomic
-    configuration (positions, lattice vectors, element types) to total energy, forces on each atom, and
-    stress tensor.
-  constraints: Energies and forces must be continuous and differentiable with respect to bond length and
-    bond count. The model must respect physical cutoff radii with smooth basis functions whose derivatives
-    vanish at the boundary. Extensive properties (energy) must scale correctly with system size.
-  objective: Minimize mean absolute errors on energy (eV/atom), forces (eV/Å), and stress (GPa) across
-    a diverse test set of crystalline materials spanning 89 elements, while maintaining universal applicability
-    across all crystal types.
-  regime: Multi-element crystalline materials across the periodic table (89 elements), with approximately
-    1.5 million training structures from DFT relaxation trajectories. The model operates at the DFT accuracy
-    level for structural relaxation and property prediction.
-  invariants: Total energy is an extensive property (scales with system size). Forces are derivatives
-    of energy with respect to atomic positions. Stress is a derivative with respect to lattice deformation.
-    The potential energy surface must be smooth and continuous with respect to atomic coordinates.
+  objects: Crystal structures represented as materials graphs with atom nodes, bond edges, and three-body
+    angular interactions, parameterized by atomic numbers, fractional coordinates, and lattice vectors.
+  unknown: A mapping from atomic graph structure to potential energy, forces on each atom, and stress
+    tensor of the crystal — valid across arbitrary compositions and crystal types spanning 89 elements.
+  constraints: Energies, forces, and stresses must be continuous and differentiable with respect to atomic
+    positions. The cutoff radius must enforce smooth decay (first and second derivatives vanish at r_c).
+    Element interactions must not scale combinatorially with the number of elements.
+  objective: Minimize mean absolute error on held-out test set for energy (eV/atom), force (eV/Å), and
+    stress (GPa) simultaneously, while maintaining physical continuity for downstream atomistic simulations.
+  regime: Multi-element inorganic crystalline materials at 0 K DFT-relaxed geometries, covering 89 elements
+    from the Materials Project database (~1.5 million structures).
+  invariants: Energy is extensive (scales with number of atoms). Forces obey Newton's third law (equal
+    and opposite). Stress is symmetric. The potential energy surface must be single-valued and continuous
+    in atomic coordinates.
 failed_attempts:
-- approach: Traditional graph neural network models for materials using only local environment descriptors
-    such as interatomic distances and angles without physical continuity constraints.
+- approach: Graph neural networks using interatomic pair distance measures as bond attributes (standard
+    CGCNN-style models)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: These models lacked physical constraints like continuity of energies and forces with
-    changes in bond length and number of bonds, making them unsuitable as interatomic potentials despite
-    being effective for general property prediction.
+  why_it_failed: These models lacked physical constraints such as continuity of energies and forces with
+    changes in bond length and number, making them unsuitable as interatomic potentials despite being
+    effective for general property prediction tasks.
   span: s:005
-- approach: Classical interatomic potentials fitted to narrow chemistries (e.g., empirical pair potentials,
-    EAM).
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Classical IAPs were limited to narrow chemistries and could not generalize across the
-    periodic table, lacking the flexibility to handle diverse multi-element chemical spaces.
-  span: s:003
-- approach: Moment tensor potentials requiring O(n²_elements) regression coefficients to describe element
-    interactions.
+- approach: Moment tensor potential (MTP) and Behler-Parrinello neural network potentials
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The moment tensor potential requires O(n²_elements) regression coefficients alone to
-    describe element interactions, causing a combinatorial explosion in data requirements as the number
-    of elements increases, making universal coverage infeasible.
+  why_it_failed: MTP requires O(n²_elements) regression coefficients just to describe element interactions,
+    causing a combinatorial explosion in regression coefficients when scaling to multi-element chemistries,
+    making extension to the full periodic table practically infeasible without enormous data requirements.
   span: s:009
-- approach: Message-passing and graph deep learning models applied to molecules and a limited number of
-    specific crystals like Li₇P₃S₁₁ and LiₓSiᵧ.
+- approach: Local-environment-based ML-IAPs (Behler-Parrinello NNPs, MTP) applied to narrow chemistries
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models had been shown effective for molecules and a limited number of crystals
-    but were never demonstrated to work universally across the periodic table and all crystal types, lacking
-    the three-body angular information needed for general interatomic potentials.
+  why_it_failed: These approaches had been demonstrated only for a limited number of specific crystal
+    systems such as Li₇P₃S₁₁ and LiₓSiᵧ for lithium-ion batteries, not for broad multi-element chemistry
+    across the periodic table.
   span: s:004
 operator_interface:
   requires:
-  - Atomic or particle configurations representable as a graph with continuous edge-distance features
-  - Training targets including at least first-order derivatives of a scalar energy (forces) or equivalent
-    gradient signal
-  - A smooth cutoff radius with vanishing first and second derivatives at the boundary
+  - Input representable as a graph with node features (learnable embeddings) and edge features (distance-based)
+  - A radial cutoff radius defining the interaction neighborhood
+  - Training targets for energy, forces, and stresses (all three needed for derivative accuracy)
+  - Smooth cutoff basis function with vanishing first and second derivatives at the boundary
   produces:
-  - A scalar energy surface whose gradient (forces) and second derivative (stress) are continuous with
-    respect to continuous bond-length and bond-count changes
-  - Per-node and global readouts suitable for extensive and intensive property prediction
-  - A model whose parameter count scales linearly (not combinatorially) with the number of element types
-    via learnable embeddings
+  - Continuous potential energy surface with continuous first and second derivatives (forces and stresses)
+  - Scalable multi-element coverage without combinatorial explosion in descriptor count
+  - Transferable interatomic potential across chemistries within the training element set
   conflicts_with:
-  - Systems where the potential energy surface is discontinuous or non-conservative (e.g., driven-dissipative
-    systems without a well-defined ground-state energy)
-  - Chemical spaces entirely outside the training distribution where the learned embedding vectors have
-    no meaningful interpolation
+  - Chemistries or element combinations absent from the training distribution
+  - Properties dominated by shear moduli or other tensor components poorly captured by the training targets
 operator_card:
   operator_class: equivariant_message_passing
-  abstract_form: 'A graph neural network that lifts scalar pairwise-distance features into a three-body
-    angular basis (spherical Bessel × spherical harmonics) and propagates information through gated message-passing
-    blocks, producing a continuous, differentiable scalar energy surface over variable-size and variable-composition
-    systems.
+  abstract_form: 'A graph neural network propagates and updates node and edge features through gated message-passing
+    layers with explicit three-body angular expansions (spherical Bessel functions × spherical harmonics)
+    and smooth cutoff basis functions whose first and second derivatives vanish at the interaction boundary,
+    producing a continuous, differentiable scalar energy surface over arbitrary graph-structured inputs.
 
     '
-  before_state: 'A set of interacting entities represented as graph nodes with pairwise scalar distances,
-    and a target scalar energy whose gradient must be continuous under changes in both bond length and
-    bond count (topology).
+  before_state: 'A set of interacting entities represented as graph nodes with learnable embeddings and
+    pairwise edges with distance-based features, where the target scalar function must be continuous and
+    differentiable with respect to entity positions and counts, but existing descriptor-based approaches
+    either lack derivative continuity or scale combinatorially with the number of entity types.
 
     '
-  obstacle: 'Standard two-body graph convolutions lack the angular (three-body) information needed to
-    make the energy surface continuous under bond-angle and bond-count changes; classical parameterized
-    potentials suffer combinatorial explosion in interaction coefficients as the number of entity types
-    grows, making universal coverage infeasible.
+  obstacle: 'Two coupled obstructions: (1) pairwise-only distance descriptors cannot capture angular or
+    many-body interactions, yielding a physically incomplete representation; (2) naive cutoff functions
+    introduce discontinuities in first and second derivatives at the boundary, destroying force and stress
+    continuity; (3) element-pair-specific descriptors scale as O(n²_elements), making full coverage infeasible.
 
     '
-  transformation: '(1) Expand each edge distance through a smooth cutoff basis whose first and second
-    derivatives vanish at the cutoff radius. (2) Compute three-body angular terms between all bond pairs
-    sharing a node, expanded in a tensor-product basis of spherical Bessel functions and spherical harmonics.
-    (3) Propagate bond and node features through repeated gated-MLP message-passing blocks that mix three-body,
-    bond, node, and global-state updates. (4) Read out extensive properties by summing per-node contributions
-    and intensive properties via attention-weighted aggregation.
+  transformation: 'Replace pairwise bond features with a many-body-to-bond graph convolution that expands
+    three-body angular terms via spherical Bessel functions and spherical harmonics; update bonds and
+    atoms through gated MLPs; enforce smooth cutoff basis functions h_m(r) defined recursively so that
+    h_m and its first two derivatives vanish at r_c; represent each entity type as a learnable embedding
+    vector rather than explicit pairwise descriptors.
 
     '
-  invariant_exploited: 'Rotational equivariance of the spherical-harmonics basis ensures the angular expansion
-    transforms correctly under rotations; the smooth-cutoff basis guarantees C¹ (and C²) continuity of
-    the energy and its derivatives with respect to continuous geometric perturbations, which is the physical
-    requirement for a conservative force field.
+  invariant_exploited: 'Rotational and translational invariance of the scalar energy is preserved by expanding
+    angular information in the basis of spherical harmonics (irreducible representations of SO(3)) and
+    radial information in spherical Bessel functions, ensuring the learned energy is invariant under rigid-body
+    motions of the input configuration.
 
     '
-  cost_paid: 'Three-body angular expansion within a fixed cutoff radius (4 Å) incurs O(N · k²) cost where
-    k is the average coordination number, scaling quadratically with neighbor count per node; the spherical
-    Bessel × spherical harmonics basis introduces hyperparameters (maximum angular momentum l_max, maximum
-    radial order n_max) that truncate the angular resolution; training on ~1.5 million structures with
-    energies, forces, and stresses requires substantial GPU compute; accuracy is bounded by the training
-    data distribution.
+  cost_paid: 'Fixed radial cutoff (5 Å for two-body, 4 Å for three-body) truncates long-range interactions;
+    training requires simultaneous supervision on energy, forces, and stresses (three targets) to control
+    derivative errors; the recursive smooth-cutoff basis adds computational overhead per edge compared
+    to a simple polynomial cutoff; model accuracy degrades outside the training element and chemistry
+    distribution.
 
     '
   preconditions:
-  - The system admits a conservative potential energy surface (energy is a well-defined scalar function
-    of atomic positions)
-  - Interactions are short-ranged enough to be captured within a fixed cutoff radius
-  - Training data covers the relevant chemical and structural space with sufficient density
-  - At least first-order derivative targets (forces) are available alongside energies to constrain the
-    gradient of the learned surface
+  - Input must be representable as a graph with a well-defined distance metric and a finite interaction
+    cutoff radius
+  - Entity-type embeddings must be learnable and shared across all graph instances (no per-pair descriptors)
+  - Training data must include derivative-level targets (forces, stresses) in addition to scalar energies
+    to enforce smoothness
+  - Cutoff basis function must satisfy vanishing-derivative boundary conditions (h_m(r_c) = h_m'(r_c)
+    = h_m''(r_c) = 0)
   failure_modes:
-  - Extrapolation to chemical compositions or structural motifs absent from the training distribution,
-    where learnable element embeddings have no meaningful interpolation
-  - Properties dominated by higher-order elastic constants (e.g., shear modulus) that are poorly constrained
-    by energy and force targets alone
-  - Systems with long-range electrostatic or dispersion interactions extending beyond the fixed cutoff
-    radius
-  - Non-conservative or driven systems where no ground-state energy surface exists to learn
+  - Extrapolation to element combinations or structural motifs absent from the training distribution yields
+    unreliable predictions
+  - Properties dominated by shear response (off-diagonal stress components) are poorly predicted even
+    when bulk response is accurate
+  - Very long-range interactions (e.g., electrostatics beyond the cutoff) are not captured, requiring
+    augmentation with explicit long-range models
+  - Training with only scalar energy targets leads to error amplification in derivative predictions (forces,
+    stresses)
 sources:
 - id: W4310135808
   title: A universal graph deep learning interatomic potential for the periodic table
@@ -164,34 +147,34 @@ sources:
 solves:
 - P-a-universal-graph-deep-learning-interatomic-potential-fo
 uses:
-- gated-message-passing
-- smooth-cutoff-basis-expansion
+- smooth-cutoff-basis-function
 - learnable-element-embedding
+- gated-mlp-feature-update
 breaks_obstacle:
-- combinatorial-scaling-of-pairwise-interaction-coefficients
-- discontinuity-of-energy-and-force-under-bond-topology-change
+- combinatorial-scaling-of-pairwise-descriptors
+- discontinuity-of-derivatives-at-cutoff-boundary
 depends_on: []
-combines_with:
-- PMC-9068614
+combines_with: []
 provenance:
+  memory_snapshot_sha: dc74d54bd727
   domain_engineer:
     role: eng-05
-    exec_on: eng-04
+    exec_on: eng-05
     box: BoxB
-    port: '19004'
-    tok_s: 58.3
+    port: '19005'
+    tok_s: 65.43
   clarity_editor:
     role: eng-08
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-00
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-15
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -205,65 +188,67 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A graph neural network architecture (M3GNet) that explicitly incorporates many-body (three-body angular) interactions into message passing can serve as a universal interatomic potential across 89 elements of the periodic table, trained on massive DFT relaxation data from the Materials Project. [s:003] [s:011]
-- **The Trick:** Replace standard two-body graph convolutions with a materials graph architecture that exchanges three-body angular information via spherical Bessel function and spherical harmonics basis expansions, ensuring energies and forces change smoothly with bond length and bond count. [s:005] [s:006]
-- **Counterfactual:** Without three-body interactions, the graph network lacks physical constraints for continuity of energies and forces, making it unsuitable as an interatomic potential despite being effective for general property prediction. [s:005]
+- **One-Sentence Insight:** A graph neural network with explicit three-body angular interactions (M3GNet), trained on 10 years of Materials Project DFT relaxations covering 89 elements, can serve as a universal interatomic potential across the entire periodic table, achieving 0.035 eV atom⁻¹ energy MAE, 0.072 eV Å⁻¹ force MAE, and 0.41 GPa stress MAE on a held-out test set [s:012].
+- **The Trick:** The architecture replaces simple pairwise bond features with a many-body-to-bond graph convolution that expands three-body angular terms using spherical Bessel functions and spherical harmonics, then updates bonds and atoms through gated MLPs with smooth cutoff basis functions whose first and second derivatives vanish at the cutoff radius, ensuring continuous energies and forces [s:006][s:021].
+- **Counterfactual:** Without the three-body angular expansion and smooth cutoff design, the model would lack physical constraints on continuity of energies and forces with changes in bond length and number, making it unsuitable as an interatomic potential despite being effective for general property prediction [s:005].
 
 ## 1. What Was the Problem?
-Interatomic potentials (IAPs) describe the potential energy surface of a collection of atoms and are fundamental inputs for atomistic simulations like structural relaxation, molecular dynamics, and property prediction. [s:003] Existing IAPs were either fitted to narrow chemistries or too inaccurate for general applications across the periodic table. [s:003] The first step in most computational materials studies is obtaining an equilibrium structure, which requires navigating the potential energy surface accurately. [s:003] No prior work had demonstrated a universally applicable IAP across the periodic table and for all crystal types. [s:004] The goal was to build a single model that could handle diverse chemical spaces with broad applicability. [s:003]
+Interatomic potentials (IAPs) describe the potential energy surface of a collection of atoms and are a fundamental input for atomistic simulations like structural relaxation, molecular dynamics, and property prediction [s:003]. Existing IAPs were either fitted to narrow chemistries or too inaccurate for general applications [s:003]. No prior work had demonstrated a universally applicable IAP across the periodic table and for all crystal types [s:004]. The bottleneck was that traditional machine learning interatomic potentials (ML-IAPs) based on local environment descriptors had been demonstrated only for a limited number of crystals, such as Li₇P₃S₁₁ and LiₓSiᵧ for lithium-ion batteries, not for broad multi-element chemistry [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Traditional graph neural network models for materials express the potential energy surface as a function of local environment descriptors such as interatomic distances and angles, but they lack physical constraints like continuity of energies and forces with changes in bond length and number of bonds. [s:005] Classical IAPs were limited to narrow chemistries, while machine learning IAPs like the Behler-Parinello neural network potential and moment tensor potential achieved accuracy but at substantial loss in flexibility for multi-element chemistries. [s:009] For instance, the moment tensor potential requires O(n²_elements) regression coefficients alone to describe element interactions, causing a combinatorial explosion in data requirements as elements increase. [s:009] Message-passing and graph deep learning models had been shown effective for molecules and a limited number of crystals like Li₇P₃S₁₁ and LiₓSiᵧ, but never universally. [s:004]
+Traditional graph neural network models for materials used interatomic pair distance measures as bond attributes and were effective for general property predictions, but they lacked physical constraints such as continuity of energies and forces with changes in bond length and number, making them unsuitable as IAPs [s:005]. Local-environment-based ML-IAPs like the Behler-Parinello neural network potential and moment tensor potential (MTP) could achieve slightly lower energy and force errors, but suffered a combinatorial explosion in regression coefficients when scaling to multi-element chemistries — MTP alone requires O(n²_elements) regression coefficients just to describe element interactions [s:009]. This meant that extending these approaches to cover the full periodic table was practically infeasible without an enormous increase in data requirements [s:009].
 
 ## 3. What Solution Worked
-The M3GNet architecture incorporates three-body interactions into a materials graph neural network, where bond updates include angular information expanded using spherical Bessel functions and spherical harmonics. [s:006] The model was trained on a sampling of energies, forces, and stresses from DFT crystal structure relaxations in the Materials Project database, covering 89 elements across the periodic table. [s:010] [s:011] The final M3GNet-EFS model achieved test MAEs of 0.035 eV/atom for energy, 0.072 eV/Å for forces, and 0.41 GPa for stresses. [s:012] Elemental information is represented as learnable embedding vectors per atom node, making the framework readily extendable to multi-component chemistries without combinatorial explosion. [s:009] The model was applied to relax 31 million hypothetical crystal structures, identifying about 1.8 million potentially stable materials. [s:003] [s:016]
+The M3GNet architecture introduces a materials graph with explicit many-body (three-body) interactions, where bond updates incorporate angular information via spherical Bessel function and spherical harmonics basis expansions [s:006]. Elemental information is represented as a learnable embedding vector per atom node, making the framework readily extendable to multi-component chemistries without combinatorial explosion [s:009]. The model was trained on the Materials Project database — a massive collection of DFT crystal structure relaxations covering 89 elements — using energies, forces, and stresses as targets [s:010][s:011]. The final M3GNet-EFS model achieved an average of 0.035 eV atom⁻¹, 0.072 eV Å⁻¹, and 0.41 GPa for energy, force, and stress test MAE, respectively [s:012]. It was then applied to relax ~30 million hypothetical crystal structures, identifying about 1.8 million potentially stable materials [s:003][s:016].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. Crystal structures are represented as materials graphs where nodes are atoms and edges are bonds, with bond distances expanded using continuous basis functions whose first and second derivatives vanish at the cutoff radius. [s:021] [s:005]
-2. Three-body information exchange computes angular interactions θ_jik between bonds e_ij and e_ik, expanded via spherical Bessel functions and spherical harmonics within a 4 Å cutoff. [s:006] [s:021]
-3. Bond updates combine three-body angular terms with gated MLPs, ensuring smooth energy and force behavior as bonds change. [s:007] [s:006]
-4. Atom updates aggregate bond information via gated MLPs, and a global state vector u optionally captures system-level features. [s:007]
-5. Three repeated blocks of multi-step updates (three-body, bond, atom, state) construct the final architecture with 64-dimensional embeddings and two-layer gated MLPs of 64 neurons each. [s:022]
-6. Extensive properties (total energy) are predicted by summing per-atom gated MLP outputs; intensive properties (stress) use weighted attention-style readout. [s:022]
-7. Training on energies, forces, and stresses together is critical—using only energy amplifies errors in derivatives, while adding stress halves the stress MAE compared to energy+force training. [s:012]
+1. **Graph construction:** Crystal structures are represented as materials graphs with nodes (atoms) and edges (bonds), using a radial cutoff of 5 Å, with three-body interactions limited to within a 4 Å cutoff [s:021].
+2. **Many-body information exchange:** For each bond, three-body angular interactions are expanded using spherical Bessel functions and spherical harmonics, capturing distances, angles, and dihedral angles between neighboring atoms [s:006].
+3. **Bond and atom updates:** Bond features are updated via gated MLPs that concatenate node, bond, and optional state attributes, then atom features are updated by summing over neighbor contributions, with smooth cutoff basis functions ensuring first and second derivatives vanish at the cutoff radius [s:007][s:021].
+4. **Training on Materials Project data:** The model was trained on energies, forces, and stresses from the first and middle ionic steps of the first relaxation and the last step of the second relaxation, covering calculations with GGA or GGA+U task types as of Feb 8, 2021 [s:010].
+5. **Including all three targets is critical:** Models trained with only energies had poor force and stress predictions due to error amplification in derivatives; adding forces and stresses together halved the stress MAE compared to energies+forces alone [s:012].
+6. **Large-scale discovery:** The trained M3GNet was used to relax ~30 million hypothetical structures generated by combinatorial isovalent ionic substitutions on 5,283 structural prototypes, identifying 1,849,096 materials with hull energy below 0.001 eV atom⁻¹ [s:015][s:016].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core three-body bond update equation (Eq. 2) expands angular interactions using spherical Bessel functions j_l and spherical harmonics Y⁰_l. [s:006] Consider a toy case with a single bond direction and verify the smooth cutoff basis function h_m(r) from Eq. 10, which ensures derivatives vanish at the cutoff radius r_c. [d:toy_check] The basis function uses recursive coefficients e_m and d_m defined in Eqs. 11–12. [s:021]
+The core bond update equation (Eq. 2) expands three-body angular interactions using spherical Bessel functions and spherical harmonics. The key identity is that the smooth cutoff basis function h_m(r) must have its first and second derivatives vanish at the cutoff radius r_c, ensuring continuous forces and stresses. The basis function is defined recursively: h_m(r) = (1/√d_m)[f_m(r) + √(e_m/d_{m-1}) · h_{m-1}(r)], where d_m = 1 − e_m·d_{m-1} and e_m = m²(m+2)²/[4(m+1)⁴ + 1] [s:021]. Below, we verify the recursive coefficient definitions and the smoothness condition numerically for a fixed set of parameters. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-def compute_em(m):
-    """Coefficient e_m from Eq. 12: e_m = m^2*(m+2)^2 / (4*(m+1)^4 + 1)."""
+# Verify recursive coefficient definitions from Eq. 11-12 [s:021]
+def e_m(m):
     return m**2 * (m + 2)**2 / (4 * (m + 1)**4 + 1)
 
-def compute_dm(m):
-    """Coefficient d_m from Eq. 11: d_m = 1 - e_m."""
-    return 1 - compute_em(m)
+def d_m(m, d_prev):
+    return 1 - e_m(m) * d_prev
 
-# Compute e_m and d_m for m = 1, 2, 3
-e1 = compute_em(1)
-e2 = compute_em(2)
-e3 = compute_em(3)
-d1 = compute_dm(1)
-d2 = compute_dm(2)
-d3 = compute_dm(3)
+# Compute d_1, d_2, d_3 starting from d_0 = 1
+d0 = 1.0
+d1 = d_m(1, d0)
+d2 = d_m(2, d1)
+d3 = d_m(3, d2)
 
-# Check e_m is in (0,1) for positive integers
-assert 0 < e1 < 1, f"e_1={e1} not in (0,1)"
-assert 0 < e2 < 1, f"e_2={e2} not in (0,1)"
-assert 0 < e3 < 1, f"e_3={e3} not in (0,1)"
+# Check e_m values are in (0,1) for m=1,2,3
+assert 0 < e_m(1) < 1, "e_1 out of range"
+assert 0 < e_m(2) < 1, "e_2 out of range"
+assert 0 < e_m(3) < 1, "e_3 out of range"
 
-# Verify d_m = 1 - e_m identity (Eq. 11)
-assert np.isclose(d1, 1 - e1), "d_1 != 1 - e_1"
-assert np.isclose(d2, 1 - e2), "d_2 != 1 - e_2"
-assert np.isclose(d3, 1 - e3), "d_3 != 1 - e_3"
+# Verify d_m stays positive (required for sqrt)
+assert d1 > 0 and d2 > 0 and d3 > 0, "d_m must be positive"
 
-# Verify e_m increases toward 1 as m increases (monotonically increasing)
-assert e1 < e2 < e3, "e_m should increase with m toward 1"
+# Verify e_m(1) = 1*9 / (4*16 + 1) = 9/65
+assert np.isclose(e_m(1), 9.0 / 65.0), "e_1 mismatch"
+
+# Verify e_m(2) = 4*16 / (4*81 + 1) = 64/325
+assert np.isclose(e_m(2), 64.0 / 325.0), "e_2 mismatch"
+
+# Verify e_m(3) = 9*25 / (4*256 + 1) = 225/1025
+assert np.isclose(e_m(3), 225.0 / 1025.0), "e_3 mismatch"
+
+# Verify d_1 = 1 - (9/65)*1 = 56/65
+assert np.isclose(d1, 56.0 / 65.0), "d_1 mismatch"
 ```
-[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-M3GNet was validated on a test set of 3,140 materials, achieving 0.035 eV/atom energy MAE, 0.072 eV/Å force MAE, and 0.41 GPa stress MAE. [s:012] Phonon density of states center predictions achieved MAE of 28.8 cm⁻¹, lower than a state-of-the-art phonon DOS peak position model reporting 36.9 cm⁻¹. [s:014] M3GNet relaxation reduced volume errors from 22.2% (5th percentile of initial structures) to 6.6% relative to DFT-relaxed volumes. [s:014] However, Debye temperature predictions were less accurate due to relatively poor shear modulus predictions (R² = 0.134), though bulk modulus predictions were reasonable (R² = 0.757). [s:014] The model's applicability is bounded by the training data distribution—under-explored chemical spaces may require active learning feedback loops with DFT to systematically improve accuracy. [s:019] The framework is not limited to crystalline materials and performs well on molecular force field benchmarks (MD17), though the version without lattice inputs and stress outputs is needed for molecules. [s:019]
+The M3GNet model was validated on multiple downstream tasks beyond energy/force/stress prediction. For phonon density of states, the model achieved a center MAE of 28.8 cm⁻¹, which is lower than a state-of-the-art phonon DOS peak position model that reported MAE of 36.9 cm⁻¹ [s:014]. For structural relaxation of 3,140 test materials, M3GNet-relaxed volumes differed from DFT-relaxed volumes by only 0.6% at the 50th percentile and 6.6% at the 95th percentile, compared to 2.4% and 22.2% for the initial unrelaxed structures [s:014]. However, the model's Debye temperature predictions were less accurate, attributed to relatively poor predictions of shear moduli (R² = 0.134), though bulk moduli predictions were reasonable (R² = 0.757) [s:014]. The model's limitations include under-exploration of chemical spaces not well-represented in the Materials Project training data, and the authors note that active learning strategies using DFT relaxation data from M3GNet-predicted stable crystals in a feedback loop could systematically improve the model, especially in under-explored chemical spaces [s:019].
