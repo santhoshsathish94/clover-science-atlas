@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:43 UTC] `PMC-4968574` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 01:44 UTC] `PMC-2886201` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:44 UTC] `PMC-11057359` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a large-scale epidemiological data compilation effort (the 10th edition of the IDF Diabetes Atlas). It aggregates 219 data sou
 - [2026-12-09 01:44 UTC] `PMC-3544539` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:44 UTC] `PMC-4770258` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a cross-sectional prevalence and trend analysis using NHANES data (2003–2012). It reports descriptive epidemiological estimates
@@ -27,3 +25,5 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 01:45 UTC] `PMC-7159086` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a genomic characterisation and epidemiological description of early 2019-nCoV cases: it sequences viral genomes from nine patie
 - [2026-12-09 01:45 UTC] `PMC-7102538` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a single-centre retrospective observational study describing the clinical course, organ dysfunction patterns, and 28-day morta
 - [2026-12-09 01:45 UTC] `PMC-4356534` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
+- [2026-12-09 01:45 UTC] `PMC-7159286` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper reports epidemiological, clinical, laboratory, radiological, and microbiological observations of a family cluster of six patients
+- [2026-12-09 01:45 UTC] `PMC-7177629` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a retrospective descriptive cohort study reporting presenting characteristics, comorbidities, and clinical outcomes among 5,700

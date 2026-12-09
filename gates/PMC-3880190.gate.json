@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3880190",
+  "md_path": "streams/neuroscience/solved/2013-sleep-drives-metabolite-clearance-from-the-adult-brain-pmc-3880190.md",
+  "md_sha256": "e9b089c5ece26fe52bd8ae25404edcf0f9d8c3e4c958275ec95d35bb7d81c44b",
+  "source_sha256": "1ca547e93c882b152a76a0128adfc8eb380e88510fd2056a556508db61321ebc",
+  "canonical_title": "Sleep Drives Metabolite Clearance from the Adult Brain",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:46:06.578653+00:00"
+}
