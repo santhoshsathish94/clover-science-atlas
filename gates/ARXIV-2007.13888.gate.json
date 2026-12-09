@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2007.13888",
+  "md_path": "streams/economics/solved/2021-local-projection-inference-is-simpler-and-more-robust-than-you-think-arxiv-2007.13888.md",
+  "md_sha256": "92cb8c17178b1e310f6fe9a89aef59249ef4713d17472964c402fc73c072d9b4",
+  "source_sha256": "f5b922e82314d01ff0aa861ed29dd77db2ff292e4426654f315bf08a253e092d",
+  "canonical_title": "Local Projection Inference Is Simpler and More Robust Than You Think",
+  "canonical_year": 2021,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:51:01.061865+00:00"
+}
