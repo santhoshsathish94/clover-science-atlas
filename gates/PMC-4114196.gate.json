@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4114196",
+  "md_path": "streams/mathematics/solved/2014-using-bayes-to-get-the-most-out-of-non-significant-results-pmc-4114196.md",
+  "md_sha256": "be555357723f3e40a706b7f0ef1264942e8c37880d1a0662c2ace1d9b7df36cf",
+  "source_sha256": "e76ea7f3b3de65eab2cac9546c169bda6c86460c019e89ea1794cfa7212a91a1",
+  "canonical_title": "Using Bayes to get the most out of non-significant results",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:35:25.788598+00:00"
+}
