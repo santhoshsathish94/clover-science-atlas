@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:53 UTC] `PMC-6335433` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper compiles a global permafrost temperature dataset from GTN-P boreholes and reports observed warming rates across zones (continuous,
 - [2026-12-09 01:53 UTC] `PMC-5517107` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale data compilation and material-flow accounting exercise, not a solved problem, discovered mechanism, or novel meth
 - [2026-12-09 01:54 UTC] `PMC-2837382` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:55 UTC] `W2035503922` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("REVIEW" in header, s:001) tracing the evolution of conceptual models of coastal eutrophication across two
@@ -19,3 +18,4 @@
 - [2026-12-09 02:01 UTC] `PMC-7611104` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-09 02:01 UTC] `W1986580580` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:02 UTC] `PMC-6820795` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:02 UTC] `W3080319602` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
