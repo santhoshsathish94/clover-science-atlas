@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3856241",
+  "md_path": "streams/neuroscience/solved/2013-optical-control-of-mammalian-endogenous-transcription-and-epigenetic-pmc-3856241.md",
+  "md_sha256": "923efe16d68724a1c16e822e889a41a684ef7e207225109d4f38538d31ac0abd",
+  "source_sha256": "b1fe3b2c75bc96ac034ae3b0c78470f44d69dd02b3bd1eb5f13ff7b0d2f54a8f",
+  "canonical_title": "Optical control of mammalian endogenous transcription and epigenetic states",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:12:27.832628+00:00"
+}
