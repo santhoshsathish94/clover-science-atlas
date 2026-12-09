@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2745098867",
+  "md_path": "streams/mathematics/solved/2014-causal-inference-in-conjoint-analysis-understanding-multidimensional-w2745098867.md",
+  "md_sha256": "498765213bd58ca9c90ea5faa3dc3ef954e3d7bb0a6081580db03cf11fd80412",
+  "source_sha256": "ba17a7e8de90daf124242561e4c7906e8b94ef87dea1f2a23a6cfadc21f743bd",
+  "canonical_title": "Causal Inference in Conjoint Analysis: Understanding Multidimensional Choices via Stated Preference Experiments",
+  "canonical_year": 2014,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:45:46.505799+00:00"
+}
