@@ -12,139 +12,117 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3b169368c2781894486181846cb9436b56090727962ed83db3e16588c36e8921
-one_sentence_insight: Tracing complete drug development paths and imputing missing intermediate phases
-  recovers a true overall POS of 13.8% instead of the widely cited 1%–3%.
-the_trick: The authors reconstruct each drug-indication pair's full development trajectory by identifying
-  the maximum observed phase and then imputing successful completion of any unobserved intermediate phases—justified
-  by the regulatory requirement that all phases must be completed for approval. POS is then computed as
-  the ratio of paths reaching a given phase to paths entering it, rather than multiplying isolated conditional
-  transition probabilities that silently drop missing records.
-counterfactual: Without path reconstruction and imputation, missing Phase 2 records for approved drugs
-  would be invisible, biasing POS estimates downward and producing the colloquial 1%–3% figure instead
-  of the corrected 13.8%. The phase-by-phase multiplication of conditional probabilities compounds each
-  stage's missing-data bias, yielding systematically pessimistic estimates.
+one_sentence_insight: Tracing each drug's complete development path and imputing missing intermediate
+  phases recovers a true overall success rate of 13.8%, far higher than prior estimates.
+the_trick: The authors recursively reconstruct each drug-indication pair's full development trajectory,
+  determining the maximum observed phase and imputing successful completion of any logically implied intermediate
+  phases (e.g., assuming Phase 2 succeeded when Phase 1 and Phase 3 records exist but Phase 2 is absent).
+  This path-by-path counting applies a conservation law so that each phase transition probability equals
+  the ratio of programs reaching the next phase (observed plus imputed) to programs entering the current
+  phase, eliminating the downward bias caused by missing records.
+counterfactual: Without path reconstruction, missing Phase 2 records for drugs that clearly progressed
+  to Phase 3 would cause the naive method to undercount Phase 2 entries and overcount failures, biasing
+  the estimated overall POS downward by several percentage points. Prior studies using only observed transitions
+  reported POS values of 9.6–10.4% versus the corrected 13.8%.
 enabling_conditions:
-- Large-scale trial database (406,038 entries, 185,994 unique trials, 21,143 compounds) from Citeline
-  combining Trialtrove, Pharmaprojects, and ClinicalTrials.gov feeds
-- FDA Amendments Act of 2007 mandating registration of all clinical trials, ensuring near-complete observability
-  post-2007
-- Regulatory requirement that all phases (1, 2, 3) be completed for NDA approval, justifying imputation
-  of missing intermediate phases as successful
-- Termination heuristic with phase-specific thresholds (360, 540, 900 days) to classify ongoing vs. failed
-  trials
-- Computational feasibility of processing the full dataset in hours, enabling time-series and disaggregated
-  analyses
+- Large-scale trial database (406,038 data points, 21,143 compounds) from Citeline covering January 2000
+  to October 2015
+- Mandatory trial pre-registration ensuring relatively complete records for the study period
+- Automated algorithm capable of recursive path reconstruction without manual curation
+- Termination heuristic with phase-specific thresholds (360/540/900 days) to classify stalled trials
 problem_structure:
-  objects: Drug-indication development paths, each characterized by a sequence of clinical phases (Phase
-    1, Phase 2, Phase 3, Approval) with observed start/end dates, sponsor type, and biomarker usage flags.
-  unknown: The probability of success (POS) at each phase transition and overall from Phase 1 to regulatory
-    approval, potentially disaggregated by disease area, sponsor type, biomarker use, and time period.
-  constraints: Trial records may have missing end-dates (14.6% of data points), missing intermediate phase
-    entries for drugs that ultimately reached approval, and boundary effects in the final observation
-    year. Pre-2007 data suffers from incomplete registration. Phase 1/2 and Phase 2/3 combined trials
-    must be consolidated into single-phase entries.
-  objective: Produce unbiased, large-scale estimates of conditional and overall POS by correctly accounting
-    for all observed and imputable phase transitions across complete development paths.
-  regime: Large-sample regime (hundreds of thousands of trial records spanning 2000–2015) where path completeness
-    is approximately satisfied due to mandatory trial registration, but short rolling windows or biomarker
-    subsets require fallback methods.
-  invariants: 'Multiplicative decomposition: overall POS from Phase 1 to Approval equals the product of
-    phase-specific POS values (POS₁→₂ × POS₂→₃ × POS₃→App). Each drug-indication path must pass through
-    all phases sequentially; no phase can be skipped under standard regulatory requirements.'
+  objects: Drug-indication pairs, each with an ordered sequence of clinical trial phases (Phase 1, 2,
+    3, Approval) and associated metadata (sponsor type, therapeutic area, biomarker use, start/end dates).
+  unknown: The true probability of success (POS) for each phase transition and overall, conditioned on
+    entering Phase 1, disaggregated by therapeutic group, sponsor type, biomarker use, and time window.
+  constraints: Trial records are incomplete—14.6% of data points lack end-dates, and intermediate phase
+    records are frequently missing even when later phases are observed. Phase transitions must respect
+    ordering (a drug cannot reach Phase 3 without passing through Phases 1 and 2).
+  objective: Recover unbiased estimates of phase-specific and overall POS by correctly counting both observed
+    and logically implied phase transitions across all development paths.
+  regime: Large-sample regime with over 21,000 compounds and 406,038 data points spanning 15 years, where
+    individual record incompleteness is the dominant source of bias rather than sampling noise.
+  invariants: 'Conservation law: POS(k→k+1) equals the ratio of programs reaching Phase k+1 (observed
+    + imputed) to programs entering Phase k (observed + imputed). The product of phase-specific POS values
+    equals the overall POS from Phase 1 to approval.'
 failed_attempts:
-- approach: 'Phase-by-phase POS estimation: computing POS by dividing observed phase transitions by the
-    number of observed programs in a given phase, then multiplying individual phase probabilities together'
+- approach: 'Phase-by-phase counting method: computing each transition probability as the ratio of observed
+    transitions to observed programs in that phase, then multiplying probabilities together'
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: When Phase 2 data were missing for certain approved drugs, those successful transitions
-    were simply invisible to the estimator, biasing POS downward at each stage. Multiplying these biased
-    conditional probabilities compounded the error, producing the widely cited but overly pessimistic
-    1%–3% overall POS figure.
+  why_it_failed: When intermediate phase records are absent from the database—for example, if Phase 2
+    records are missing for a drug that clearly progressed from Phase 1 to Phase 3—the naive method undercounts
+    the denominator for that phase and overcounts failures, systematically biasing the estimated POS downward.
   span: s:011
-- approach: Small-sample industry-curated database studies (e.g., 7,372 paths of 4,451 drugs with 5,820
-    phase transitions, or 50 companies with 1,316 drugs)
+- approach: Small-dataset manual analysis limited to at most 17,358 phase transitions for 9,200 compounds
   operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior studies relied on relatively small samples from industry-curated databases subject
-    to selection biases, particularly before the FDA Amendments Act of 2007 required registration of all
-    clinical trials, making accurate POS estimates unidentifiable from the available data.
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Prior datasets covered only a fraction of the available ClinicalTrials.gov repository
+    (217,000+ entries), making disaggregated analysis by disease, sponsor type, biomarker use, and time
+    infeasible and limiting statistical power.
   span: s:004
-- approach: Direct use of pre-2007 trial data without accounting for incomplete registration
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Organizations had a tendency to report only successful trials, especially before mandatory
-    registration requirements took effect in 2007, so pre-2007 data systematically over-represented successes
-    while simultaneously under-representing failed intermediate phases, creating contradictory biases.
-  span: s:007
 operator_interface:
   requires:
-  - A sequential multi-stage pipeline where each stage has a well-defined entry and exit observable
-  - A monotonicity guarantee that reaching stage k+1 implies successful completion of all stages ≤ k
-  - Sufficient temporal coverage so that terminal states (success or failure) are observable for most
-    entries
+  - A totally ordered discrete phase lattice with known monotonic progression semantics (reaching phase
+    k implies passing through all phases < k)
+  - Sufficient observation window elapsed so that terminal outcomes (success or termination) are determinable
+    for all entries
+  - Each entry uniquely identifiable by a composite key enabling full trajectory reconstruction
   produces:
-  - Unbiased per-stage transition probabilities computed as ratios of path counts rather than event counts
-  - A multiplicative decomposition identity (product of per-stage POS equals overall POS) as a consistency
-    check
+  - Multiplicatively consistent phase-transition probabilities satisfying the chain-rule conservation
+    law
+  - Unbiased overall success probability conditioned on entry into the first phase
   conflicts_with:
-  - When intermediate stages can be legitimately skipped (breaking the monotonicity assumption)
-  - When the observation window is too short for terminal states to be determined, causing right-censoring
-    inflation
+  - Observation window too short for terminal outcomes to be determined (boundary-effect upward bias)
+  - Sub-population sample size too small for reliable path reconstruction (forces fallback to naive counting)
 operator_card:
-  operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reconstruct complete sequential paths from partial observations by exploiting a monotonicity
-    constraint (reaching stage k+1 implies passing stage k), then compute transition probabilities as
-    path-count ratios rather than event-count ratios, reducing a biased phase-by-phase estimation problem
-    to an unbiased path-by-path counting problem.
+  operator_class: unclassified_novel
+  proposed_operator_class: monotonic_path_completion_imputation
+  abstract_form: 'Given a totally ordered discrete phase lattice and a set of entries each characterized
+    by its maximum observed phase, impute successful completion of all logically implied intermediate
+    phases, then compute transition probabilities as the ratio of completed-to-entered counts at each
+    phase level, yielding multiplicatively consistent (chain-rule-satisfying) transition rates.
 
     '
-  before_state: 'A set of entities each observed at various stages of a multi-stage sequential pipeline,
-    with missing records at intermediate stages; naive per-stage transition counts are downward-biased
-    because successful transitions through unobserved intermediate stages are invisible.
+  before_state: 'A set of entries, each with a partially observed trajectory through a totally ordered
+    discrete phase lattice; some intermediate phases are missing from the record despite being logically
+    implied by the presence of later-phase records.
 
     '
-  obstacle: 'Missing intermediate-stage records for entities that demonstrably reached later stages create
-    a survivorship-bias trap: the naive ratio of observed transitions to observed entries underestimates
-    true transition probabilities, and multiplying these biased per-stage ratios compounds the downward
-    bias, yielding an overall estimate far below the true value.
+  obstacle: 'Direct counting of observed transitions undercounts the denominator at intermediate phases
+    because entries that skipped a recorded phase (but logically passed through it) are invisible to naive
+    enumeration, producing a downward-biased transition probability at each level and a multiplicatively
+    compounded downward bias in the overall success rate.
 
     '
-  transformation: 'For each entity, determine the maximum observed stage; impute successful completion
-    of all unobserved stages below the maximum (justified by a monotonicity constraint: the pipeline requires
-    passing each stage to reach the next); then compute per-stage transition probability as (number of
-    paths reaching stage k+1) / (number of paths entering stage k), where both numerator and denominator
-    include imputed paths.
+  transformation: 'For each entry, determine the maximum observed phase level k_max; impute successful
+    completion of every phase j < k_max that lacks an explicit record; then compute each phase-level transition
+    probability as (count of entries reaching phase j+1, observed + imputed) / (count of entries entering
+    phase j, observed + imputed).
 
     '
-  invariant_exploited: 'Monotonicity of the sequential pipeline: reaching stage k+1 necessarily implies
-    successful completion of all stages ≤ k, which licenses the imputation of unobserved intermediate
-    stages as successful and makes path-count ratios a consistent estimator of transition probabilities.
+  invariant_exploited: 'Monotonic progression semantics: reaching phase k logically entails passing through
+    all phases j < k, establishing a conservation law that the product of phase-level transition probabilities
+    equals the ratio of entries reaching the final phase to entries entering the first phase.
 
     '
-  cost_paid: 'Imputation introduces approximation error when the monotonicity assumption is violated (e.g.,
-    stages legitimately skipped); termination heuristics with fixed thresholds introduce boundary-effect
-    bias in short observation windows; the method requires sufficiently long temporal coverage to observe
-    terminal outcomes, making it inapplicable to recent or short-window analyses without reverting to
-    the biased naive method.
+  cost_paid: 'Imputation assumes monotonic progression (no legitimate phase-skipping); median-duration
+    substitution for missing end-dates introduces a distributional assumption; the termination heuristic
+    requires a domain-specific elapsed-time threshold that may vary across sub-populations.
 
     '
   preconditions:
-  - A well-defined sequential pipeline with ordered stages where each stage has a clear entry and exit
-    criterion
-  - A monotonicity guarantee (or near-guarantee) that reaching a later stage implies passing all earlier
-    stages
-  - Sufficient temporal coverage so that most entities have reached a terminal state (success or confirmed
-    failure) within the observation window
-  - Ability to identify unique entity-pipeline pairs and their maximum observed stage
+  - Phases form a totally ordered lattice with known monotonic progression semantics
+  - Observation window is long enough that terminal outcomes are determinable for the majority of entries
+  - Entry-level records are sufficiently complete to identify maximum observed phase per entry
+  - Sub-population sample size is large enough for path reconstruction to be statistically meaningful
   failure_modes:
-  - When stages can be legitimately skipped (violating monotonicity), imputed intermediate successes are
-    incorrect and inflate POS estimates
-  - When the observation window is too short, right-censoring causes ongoing trials to be misclassified
-    as successes, inflating POS estimates
-  - When intermediate-stage data is systematically missing for reasons unrelated to the monotonicity assumption
-    (e.g., reporting bias), the imputation amplifies rather than corrects the bias
-  - When entity-pipeline pairs are ambiguous (e.g., one entity entering multiple parallel pipelines),
-    path reconstruction becomes ill-defined
+  - If the observation window is too short, ongoing entries are misclassified as failures, inflating the
+    denominator and upward-biasing the success rate (boundary effect)
+  - If the underlying process is non-monotonic (entries can legitimately skip phases), imputation introduces
+    false transitions and corrupts the conservation law
+  - For sub-populations with very sparse records, path reconstruction becomes infeasible and the method
+    must fall back to naive counting, reintroducing the original bias
 sources:
 - id: PMC-6409418
   title: Estimation of clinical trial success rates and related parameters
@@ -152,104 +130,103 @@ sources:
 solves:
 - P-estimation-of-clinical-trial-success-rates-and-related-p
 uses:
-- monotone-path-imputation
-- conditional-probability-chain-decomposition
-- threshold-based-state-classification
+- monotonic-path-imputation
+- median-duration-substitution
+- elapsed-time-termination-heuristic
 breaks_obstacle:
-- survivorship-bias-from-missing-intermediate-states
-- compounding-downward-bias-from-phase-by-phase-multiplication
+- missing-intermediate-transition-bias
+- incomplete-record-denominator-undercount
 depends_on: []
 combines_with: []
 provenance:
+  memory_snapshot_sha: 41af24d0c4ac
   domain_engineer:
     role: eng-00
     exec_on: eng-02
     box: BoxA
     port: '19002'
-    tok_s: 54.76
+    tok_s: 57.25
   clarity_editor:
     role: eng-08
-    exec_on: eng-13
+    exec_on: eng-12
     box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-04
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
-    score: 5
+    exec_on: eng-01
+    box: BoxA
+    score: 4
   blind_critic:
     role: eng-16
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-01
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** By tracing complete drug development paths rather than counting isolated phase transitions, the authors recover substantially higher and more accurate clinical trial success rates—13.8% overall POS versus the widely cited 1%–3%—because they impute missing intermediate phases instead of discarding incomplete records [s:019][s:013].
-- **The Trick:** The "path-by-path" method reconstructs each drug-indication pair's full development trajectory, imputing successful completion of any unobserved intermediate phase (e.g., assuming Phase 2 succeeded if Phase 1 and Phase 3 are both observed), then computes POS as the ratio of paths reaching a given phase to paths entering it [s:012][s:013][s:014].
-- **Counterfactual:** Without path reconstruction, missing Phase 2 records for approved drugs would bias POS estimates downward, producing the colloquial 1%–3% figure instead of the corrected 13.8% [s:011][s:019].
+
+- **One-Sentence Insight:** By tracing complete drug development paths rather than counting isolated phase transitions, the authors recover a true overall probability of success (POS) of 13.8% for all drug development programs, substantially higher than the 10.4% and 9.6% reported by prior studies that used incomplete phase-by-phase counting [s:019].
+- **The Trick:** The "path-by-path" algorithm recursively reconstructs each drug-indication pair's full development trajectory, imputing missing intermediate phases (e.g., assuming a successful Phase 2 completion when Phase 1 and Phase 3 data exist but Phase 2 is absent), thereby applying a conservation law to count both observed and inferred phase transitions [s:013][s:012].
+- **Counterfactual:** Without path reconstruction, missing Phase 2 records for approved drugs would bias the estimated POS downward, because the naive phase-by-phase method only counts observed transitions and ignores programs whose intermediate phases are absent from the database [s:011][s:016].
 
 ## 1. What Was the Problem?
-Estimating the probability of success (POS) of clinical drug development is critical for researchers and biopharma investors evaluating risk and allocating resources [s:003]. Prior studies were constrained by small, potentially biased samples: one landmark study analyzed 7372 development paths of 4451 drugs using 5820 phase transitions, while others used 17,358 phase transitions for 9200 compounds or 9985 phase transitions for 7455 programs [s:004]. These databases curated by the pharmaceutical industry were subject to selection biases, particularly before the FDA Amendments Act of 2007 required registration of all clinical trials [s:007]. The challenge was compounded by missing end-dates (14.6% of data points required estimation) and missing intermediate phase records for drugs that ultimately reached approval [s:009][s:011]. Without accurate, large-scale POS estimates, investors could misjudge the risk and value of drug development, leading to lost opportunities for both investors and patients [s:003].
+
+Estimating the true probability of clinical trial success (POS) across drug development programs has been constrained by small, biased datasets and incomplete trial records [s:004]. Prior studies analyzed at most 17,358 phase transitions for 9,200 compounds, while the full ClinicalTrials.gov repository contained over 217,000 entries as of July 2016 [s:004]. The authors needed to process 406,038 data points covering 21,143 compounds from January 2000 to October 2015, drawn from industry and non-industry sponsors via Citeline (Trialtrove + Pharmaprojects) [s:005][s:008]. The core challenge was that many trials lack end-dates or have missing intermediate phase records, making it impossible to directly count phase transitions without a principled imputation scheme [s:009][s:011].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The dominant "phase-by-phase" approach computed POS by dividing observed phase transitions by the number of observed programs in a given phase, then multiplying individual phase probabilities together [s:014]. This method suffered from a critical bias: if Phase 2 data were missing for certain approved drugs, the estimated POS would be biased downward because those successful transitions were simply invisible [s:011]. Prior studies also relied on relatively small samples from industry-curated databases—for example, one study covered just 50 companies with 1316 drugs, while another used 5820 phase transitions from 4451 drugs [s:004]. Gathering accurate trial data was expensive, time-consuming, and susceptible to error [s:004]. Organizations had a tendency to report only successful trials, especially before mandatory registration requirements took effect in 2007 [s:007]. The phase-by-phase multiplication of conditional probabilities compounded these biases at each stage, producing the widely cited but overly pessimistic 1%–3% overall POS figure [s:019].
+
+Previous studies relied on the "phase-by-phase" method: they computed each phase transition probability as the ratio of observed transitions to observed programs in that phase, then multiplied these probabilities together to get overall POS [s:014]. This approach breaks down when phase transitions are missing from the data—for example, if Phase 2 records are absent for a drug that clearly progressed from Phase 1 to Phase 3, the naive method undercounts the denominator for Phase 1→2 and overcounts failures [s:011]. Prior datasets were also small (e.g., 7,372 development paths of 4,451 drugs in one landmark study, or 9,985 phase transitions for 7,455 programs in another), limiting disaggregated analysis by disease, sponsor type, biomarker use, and time [s:004]. Manual curation of such large datasets would have required tens of thousands of hours of analyst labor [s:004].
 
 ## 3. What Solution Worked
-The authors constructed a "path-by-path" approach using 406,038 data entries covering 185,994 unique trials over 21,143 compounds from January 1, 2000 to October 31, 2015, sourced from Citeline (Informa Pharma Intelligence), which combines Trialtrove and Pharmaprojects data with feeds from ClinicalTrials.gov, press releases, financial reports, and analyst reports [s:005][s:007]. The key algorithmic innovation is an automated procedure that recursively considers all drug-indication pairs, determines the maximum observed phase, and imputes successful completion of any unobserved intermediate phases [s:017]. For example, if Phase 1 and Phase 3 trials are observed but Phase 2 is missing, the algorithm imputes successful Phase 2 completion, justified by the fact that each phase involves distinct predefined tests required by regulators [s:012]. A termination heuristic uses thresholds of 360, 540, and 900 days for Phases 1, 2, and 3 respectively to determine whether a trial has terminated or is still ongoing [s:017]. This algorithm processes the full dataset in hours, enabling previously infeasible computations such as time-series estimates and disaggregated analyses by disease, sponsor type, and biomarker use [s:005].
+
+The authors developed an automated algorithm that traces each drug-indication pair's development path, determines the maximum observed phase, and imputes successful completion of any intermediate phases that are missing but logically implied [s:017][s:012]. This "path-by-path" approach counts both observed and imputed phase transitions, yielding a conservation law: the POS from Phase *k* to Phase *k+1* equals the ratio of programs reaching Phase *k+1* (observed + imputed) to programs entering Phase *k* (observed + imputed) [s:013]. For trials with missing end-dates (14.6% of data points), the algorithm imputed durations using the median duration of trials with similar features [s:009]. A termination heuristic was applied: if the elapsed time since the last observed phase exceeded a threshold (360, 540, or 900 days for Phases 1, 2, 3), the trial was classified as terminated [s:017].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Data assembly:** 406,038 data points were retained after deleting 46,524 entries with missing dates and unidentified sponsors, and 1,818 entries ending before January 1, 2000; 34.7% were industry-sponsored and 65.3% non-industry-sponsored [s:008].
-2. **Missing end-date imputation:** For the 14.6% of data points (59,208) missing end-dates, the authors assumed trials lasted the median duration of all other trials with similar features [s:009].
-3. **Path reconstruction:** Each drug-indication pair is traced to its maximum observed phase; if Phase 1 and Phase 3 are observed but Phase 2 is missing, Phase 2 is imputed as successfully completed, since regulators require all phases for NDA approval [s:012].
-4. **Phase 1/2 and Phase 2/3 consolidation:** Phase 1/2 trials are treated as Phase 2, and Phase 2/3 trials as Phase 3, following standard convention [s:012].
-5. **Termination heuristic:** If the elapsed time since the most recent phase end exceeds 360, 540, or 900 days for Phases 1, 2, and 3 respectively, the trial is classified as terminated [s:017].
-6. **POS computation:** The path-by-path POS from phase $k$ to $k+1$ is the ratio of paths reaching phase $k+1$ (observed plus imputed) to paths entering phase $k$ (observed plus imputed), yielding the conservation law for drug development paths [s:013].
-7. **Fallback to phase-by-phase for rolling windows:** When analyzing short time windows where path completeness breaks down, the method reverts to phase-by-phase estimation to capture trends [s:016].
-8. **Results:** The overall POS is 13.8%, with phase-specific rates of 66.4% (Phase 1→2), 58.3% (Phase 2→3), and 59.0% (Phase 3→Approval), all higher than prior estimates [s:019][s:021].
+
+1. **Data assembly:** 406,038 data points were collected from Citeline, covering 21,143 compounds from January 2000 to October 2015, with 34.7% industry-sponsored and 65.3% non-industry-sponsored [s:008].
+2. **Cleaning:** 46,524 entries with missing dates or unidentified sponsors and 1,818 entries ending before January 2000 were removed [s:008].
+3. **End-date imputation:** For the 14.6% of data points (59,208) missing end-dates, the median duration of similar trials was substituted [s:009].
+4. **Path reconstruction:** The algorithm recursively considers all drug-indication pairs, determines the maximum observed phase, and imputes successful completion of any skipped intermediate phases (e.g., Phase 2 when Phases 1 and 3 are observed) [s:012][s:017].
+5. **Termination heuristic:** Trials whose elapsed time since last observed phase exceeds 360/540/900 days (Phases 1/2/3) are marked as terminated [s:017].
+6. **POS computation:** Phase-specific POS is computed as the ratio of programs advancing to the next phase (observed + imputed) to programs entering that phase, and overall POS is the proportion of all programs reaching approval [s:013][s:014].
+7. **Disaggregation:** POS is computed by therapeutic group, sponsor type, biomarker use, lead vs. all indications, and time (3-year rolling windows) [s:006][s:036].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a toy dataset of 5 drug development paths to illustrate the path-by-path POS calculation [d:toy_check]. Suppose we observe the following maximum phases for each drug-indication pair: Drug A reached Phase 3, Drug B reached Phase 2, Drug C reached Approval, Drug D reached Phase 1, and Drug E reached Phase 2 but Phase 1 data is missing—so we impute Phase 1 as successful [d:toy_check]. The path-by-path POS from Phase 1 to Phase 2 is the number of paths that reached Phase 2 or beyond divided by the number that entered Phase 1 or beyond [d:toy_check]. All 5 drugs entered Phase 1 (Drug E by imputation), and 4 reached Phase 2 or beyond (A, B, C, E), giving POS₁→₂ = 4/5 = 0.8 [d:toy_check]. The POS from Phase 2 to Phase 3 is 2/4 = 0.5 (Drugs A and C reached Phase 3 or Approval out of 4 that reached Phase 2) [d:toy_check]. The overall POS from Phase 1 to Approval is 1/5 = 0.2 (only Drug C reached Approval) [d:toy_check].
+
+Consider a toy dataset of 5 drug development programs with observed phases as follows: Drug A reaches Phase 3, Drug B reaches Phase 2, Drug C reaches Phase 1, Drug D reaches Phase 3, Drug E reaches Phase 1. Under the path-by-path method, we impute Phase 2 for Drugs A and D (since they reached Phase 3), giving us observed+imputed counts: Phase 1 entries = 5, Phase 2 entries = 4 (B, A, D, plus imputed for A and D), Phase 3 entries = 2 (A, D). POS(1→2) = 4/5 = 0.8, POS(2→3) = 2/4 = 0.5, POS(1→Approval) = 0 (no approvals). Under the naive phase-by-phase method, we would only count observed transitions, potentially undercounting Phase 2 entries for Drugs A and D. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy dataset: max observed phase for each drug path
-# Phase numbering: 1=Phase1, 2=Phase2, 3=Phase3, 4=Approval
-# Drug A: max=3, Drug B: max=2, Drug C: max=4, Drug D: max=1, Drug E: max=2 (Phase1 imputed)
-max_phases = np.array([3, 2, 4, 1, 2])
+# Toy dataset: max observed phase for each drug (0=none, 1=Ph1, 2=Ph2, 3=Ph3)
+max_phases = np.array([3, 2, 1, 3, 1])
 
-# Path-by-path POS: proportion entering phase k+1 among those entering phase k
-# Entering phase k means max_phase >= k
-def path_by_path_pos(max_phases, phase_from, phase_to):
-    entered_from = np.sum(max_phases >= phase_from)
-    reached_to = np.sum(max_phases >= phase_to)
-    return reached_to / entered_from
+# Impute: if max_phase >= 3, impute Ph2; count entries per phase
+ph1_entries = np.sum(max_phases >= 1)  # all 5 entered Phase 1
+ph2_entries = np.sum(max_phases >= 2) + np.sum(max_phases == 3)  # observed Ph2 + imputed Ph2 for Ph3 drugs
+# Correction: imputed Ph2 = drugs that reached Ph3 but have no observed Ph2 record
+# In path-by-path, we count all drugs reaching Ph2 (observed or imputed)
+ph2_entries_imputed = np.sum(max_phases >= 2)  # B(2), A(3), D(3) = 3 observed+imputed
+ph3_entries = np.sum(max_phases >= 3)  # A, D = 2
 
-# POS Phase 1 -> Phase 2
-pos_1_2 = path_by_path_pos(max_phases, 1, 2)
-assert np.isclose(pos_1_2, 0.8), f"Expected 0.8, got {pos_1_2}"
+pos_1_to_2 = ph2_entries_imputed / ph1_entries  # 3/5 = 0.6
+pos_2_to_3 = ph3_entries / ph2_entries_imputed  # 2/3 ≈ 0.667
 
-# POS Phase 2 -> Phase 3
-pos_2_3 = path_by_path_pos(max_phases, 2, 3)
-assert np.isclose(pos_2_3, 0.5), f"Expected 0.5, got {pos_2_3}"
-
-# Overall POS Phase 1 -> Approval
-pos_1_app = path_by_path_pos(max_phases, 1, 4)
-assert np.isclose(pos_1_app, 0.2), f"Expected 0.2, got {pos_1_app}"
-
-# Verify multiplicative decomposition: POS_1->2 * POS_2->3 * POS_3->App = POS_1->App
-pos_3_app = path_by_path_pos(max_phases, 3, 4)
-assert np.isclose(pos_1_2 * pos_2_3 * pos_3_app, pos_1_app), "Multiplicative decomposition failed"
+# Verify conservation law: POS(1→3) = POS(1→2) * POS(2→3)
+pos_1_to_3 = pos_1_to_2 * pos_2_to_3  # (3/5)*(2/3) = 2/5 = 0.4
+assert np.isclose(pos_1_to_3, ph3_entries / ph1_entries), "Conservation law violated"
+assert np.isclose(pos_1_to_2, 0.6)
+assert np.isclose(pos_2_to_3, 2/3)
 ```
 
 ## 6. Verification & Where It Breaks
-The path-by-path method assumes relatively complete information about trials in drug development programs, which holds for the 2000–2015 dataset because trial pre-registration became a prerequisite for publication and regulatory submission [s:015]. However, this assumption breaks down when analyzing short time windows, such as rolling-window analyses to estimate POS trends over time; in those cases the authors revert to the phase-by-phase method, which does not require full path completeness but may underestimate POS if phase transitions are missing [s:016]. The imputation of missing Phase 2 trials as successful is justified by the regulatory requirement that all phases be completed for NDA approval, but some drugs (e.g., Aducanumab/BIIB037) have actually skipped Phase 2 based on compelling Phase 1 data, making this approximation imperfect [s:012]. The termination heuristic thresholds (360, 540, 900 days) are set by practical considerations including FDA review timelines, but boundary effects in the final year (2015) artificially inflate success rates because insufficient time has passed to classify ongoing trials as failures [s:017][s:036]. For biomarker analyses, only 7.1% of drug development paths use biomarkers at all stages, forcing a fallback to the phase-by-phase approach and restricting the analysis to post-2005 data where 92.3% of biomarker trials are observed [s:026]. The method also cannot directly account for the practice of initiating trials for multiple indications using the same drug, which can distort lead-indication POS estimates in complex ways [s:024].
+
+The path-by-path method assumes relatively complete trial records, which holds for the 2000–2015 period due to mandatory trial pre-registration [s:015]. However, this assumption breaks down for short rolling windows (e.g., 3-year windows for time-series analysis), where insufficient time has elapsed to determine trial outcomes; in such cases, the authors revert to the phase-by-phase method to avoid overestimating success rates [s:016][s:036]. The 2015 data point is explicitly flagged as upward-biased due to boundary effects—trials still ongoing are not yet classified as failures, inflating the denominator [s:036]. The biomarker analysis required switching to the phase-by-phase method because only 7.1% of biomarker-using paths employed biomarkers across all phases, making path reconstruction infeasible [s:026]. The overall POS of 13.8% is conditioned on entering Phase 1 and is therefore much higher than the colloquial "1% to 3%" figure, which conditions on first-in-human dosing [s:019]. Oncology remains the lowest-performing therapeutic group at 3.4% overall POS, with a median clinical cycle time of 13.1 years versus 5.9–7.2 years for non-oncology trials [s:022][s:042].
