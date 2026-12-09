@@ -1,0 +1,146 @@
+{
+  "inquiry_id": "OPEN-WORLD-NET-07",
+  "spawned_by_autonomous_tension_card": "ARXIV-2611.16817",
+  "synthetic_barabasi_albert_3_scales": [
+    {
+      "N_nodes": 2000,
+      "true_asymptotic_alpha": 3.0,
+      "csn_ks_dist": 0.0141,
+      "k_min": 4,
+      "n_tail": 1220,
+      "alpha_mle": 2.722,
+      "vuong_Z": -0.877,
+      "verdict": "INDISTINGUISHABLE",
+      "alpha_bias": -0.278
+    },
+    {
+      "N_nodes": 20000,
+      "true_asymptotic_alpha": 3.0,
+      "csn_ks_dist": 0.0088,
+      "k_min": 5,
+      "n_tail": 8008,
+      "alpha_mle": 2.776,
+      "vuong_Z": -1.41,
+      "verdict": "INDISTINGUISHABLE",
+      "alpha_bias": -0.224
+    },
+    {
+      "N_nodes": 100000,
+      "true_asymptotic_alpha": 3.0,
+      "csn_ks_dist": 0.0054,
+      "k_min": 8,
+      "n_tail": 16782,
+      "alpha_mle": 2.857,
+      "vuong_Z": -1.212,
+      "verdict": "INDISTINGUISHABLE",
+      "alpha_bias": -0.143
+    }
+  ],
+  "empirical_5_networks_p85_vs_csn_ks": [
+    {
+      "network": "Scale1_Bio_Yeast_Interactome",
+      "domain": "biology",
+      "n_nodes": 21538,
+      "p85_fit": {
+        "k_min": 55,
+        "n_tail": 3278,
+        "alpha_mle": 2.39,
+        "vuong_Z": -7.769,
+        "verdict": "LOGNORMAL_FAVORED"
+      },
+      "csn_ks_optimal_fit": {
+        "k_min": 237,
+        "n_tail": 418,
+        "alpha_mle": 3.581,
+        "vuong_Z": -0.745,
+        "verdict": "INDISTINGUISHABLE",
+        "ks_dist": 0.0431
+      },
+      "verdict_changed": true
+    },
+    {
+      "network": "Scale1_Tech_P2P_Gnutella08",
+      "domain": "technology",
+      "n_nodes": 6301,
+      "p85_fit": {
+        "k_min": 13,
+        "n_tail": 956,
+        "alpha_mle": 4.631,
+        "vuong_Z": 9.089,
+        "verdict": "POWER_LAW_FAVORED"
+      },
+      "csn_ks_optimal_fit": {
+        "k_min": 11,
+        "n_tail": 1890,
+        "alpha_mle": 4.741,
+        "vuong_Z": 6.785,
+        "verdict": "POWER_LAW_FAVORED",
+        "ks_dist": 0.0666
+      },
+      "verdict_changed": false
+    },
+    {
+      "network": "Scale2_Collab_Physics_GrQc",
+      "domain": "science_net",
+      "n_nodes": 5241,
+      "p85_fit": {
+        "k_min": 9,
+        "n_tail": 835,
+        "alpha_mle": 2.489,
+        "vuong_Z": -5.462,
+        "verdict": "LOGNORMAL_FAVORED"
+      },
+      "csn_ks_optimal_fit": {
+        "k_min": 3,
+        "n_tail": 2929,
+        "alpha_mle": 2.113,
+        "vuong_Z": -7.688,
+        "verdict": "LOGNORMAL_FAVORED",
+        "ks_dist": 0.0441
+      },
+      "verdict_changed": false
+    },
+    {
+      "network": "Scale2_Tech_Internet_AS2007",
+      "domain": "technology",
+      "n_nodes": 26475,
+      "p85_fit": {
+        "k_min": 5,
+        "n_tail": 2536,
+        "alpha_mle": 2.111,
+        "vuong_Z": -0.701,
+        "verdict": "INDISTINGUISHABLE"
+      },
+      "csn_ks_optimal_fit": {
+        "k_min": 9,
+        "n_tail": 1252,
+        "alpha_mle": 2.095,
+        "vuong_Z": -2.455,
+        "verdict": "LOGNORMAL_FAVORED",
+        "ks_dist": 0.0114
+      },
+      "verdict_changed": true
+    },
+    {
+      "network": "Scale3_Social_Email_Enron",
+      "domain": "social",
+      "n_nodes": 36692,
+      "p85_fit": {
+        "k_min": 11,
+        "n_tail": 5777,
+        "alpha_mle": 1.998,
+        "vuong_Z": -8.368,
+        "verdict": "LOGNORMAL_FAVORED"
+      },
+      "csn_ks_optimal_fit": {
+        "k_min": 8,
+        "n_tail": 7853,
+        "alpha_mle": 1.973,
+        "vuong_Z": -8.335,
+        "verdict": "LOGNORMAL_FAVORED",
+        "ks_dist": 0.0326
+      },
+      "verdict_changed": false
+    }
+  ]
+}

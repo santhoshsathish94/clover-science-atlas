@@ -1,0 +1,182 @@
+{
+  "inquiry_id": "OPEN-WORLD-MED-08",
+  "disclaimer": "Observational unweighted Breslow Cox proportional-hazards survival analysis on public CDC NHANES 2005-2010 (ages 20-79, avoiding 80+ top-coding) + NCHS 2019 Linked Mortality (`permth_int` person-months, wave-adjusted, 24-month landmark left-truncation); complex survey weights & baseline diagnostic history not included; ZERO clinical or medical advice.",
+  "file_sha256_prefixes": {
+    "DEMO_D.xpt": "bf9cc79cce501b2f",
+    "BMX_D.xpt": "a52909be94cf825b",
+    "SMQ_D.xpt": "ef82433aca1a36ba",
+    "NHANES_2005_2006_MORT_2019_PUBLIC.dat": "69388ea13a4f395f",
+    "DEMO_E.xpt": "02b8e97703d04bc9",
+    "BMX_E.xpt": "b67b50dbd12c9510",
+    "SMQ_E.xpt": "881865ee05f4b2be",
+    "NHANES_2007_2008_MORT_2019_PUBLIC.dat": "75f89bd545a13ba7",
+    "DEMO_F.xpt": "78c4d4a6e5eafa9d",
+    "BMX_F.xpt": "1fa42e0776403767",
+    "SMQ_F.xpt": "ee85c82ea55046eb",
+    "NHANES_2009_2010_MORT_2019_PUBLIC.dat": "eabf074331e20d3f"
+  },
+  "cox_crude_all_adults_20_79": {
+    "n": 14897,
+    "deaths": 1767,
+    "person_years": 167574.8,
+    "ref_normal_18.5_25": 1.0,
+    "overweight_25_30": {
+      "HR": 1.101,
+      "CI95": [
+        0.973,
+        1.245
+      ]
+    },
+    "obesity_I_30_35": {
+      "HR": 1.125,
+      "CI95": [
+        0.981,
+        1.29
+      ]
+    },
+    "obesity_II_III_ge_35": {
+      "HR": 1.334,
+      "CI95": [
+        1.159,
+        1.536
+      ]
+    }
+  },
+  "cox_adjusted_all_adults_20_79": {
+    "n": 14897,
+    "deaths": 1767,
+    "person_years": 167574.8,
+    "ref_normal_18.5_25": 1.0,
+    "overweight_25_30": {
+      "HR": 0.86,
+      "CI95": [
+        0.76,
+        0.973
+      ]
+    },
+    "obesity_I_30_35": {
+      "HR": 0.857,
+      "CI95": [
+        0.747,
+        0.983
+      ]
+    },
+    "obesity_II_III_ge_35": {
+      "HR": 1.277,
+      "CI95": [
+        1.108,
+        1.473
+      ]
+    }
+  },
+  "cox_lifetime_never_smokers_landmark_24m": {
+    "n": 7868,
+    "deaths": 538,
+    "person_years": 75122.8,
+    "ref_normal_18.5_25": 1.0,
+    "overweight_25_30": {
+      "HR": 0.939,
+      "CI95": [
+        0.74,
+        1.193
+      ]
+    },
+    "obesity_I_30_35": {
+      "HR": 1.156,
+      "CI95": [
+        0.899,
+        1.486
+      ]
+    },
+    "obesity_II_III_ge_35": {
+      "HR": 1.554,
+      "CI95": [
+        1.196,
+        2.02
+      ]
+    }
+  },
+  "cox_never_smokers_by_3_age_scales": {
+    "Scale_1_Age_20_59_NeverSmoker": {
+      "n": 5965,
+      "deaths": 124,
+      "person_years": 58337.0,
+      "ref_normal_18.5_25": 1.0,
+      "overweight_25_30": {
+        "HR": 1.156,
+        "CI95": [
+          0.691,
+          1.932
+        ]
+      },
+      "obesity_I_30_35": {
+        "HR": 1.234,
+        "CI95": [
+          0.713,
+          2.135
+        ]
+      },
+      "obesity_II_III_ge_35": {
+        "HR": 1.427,
+        "CI95": [
+          0.822,
+          2.477
+        ]
+      }
+    },
+    "Scale_2_Age_60_69_NeverSmoker": {
+      "n": 1132,
+      "deaths": 156,
+      "person_years": 10344.1,
+      "ref_normal_18.5_25": 1.0,
+      "overweight_25_30": {
+        "HR": 0.96,
+        "CI95": [
+          0.58,
+          1.591
+        ]
+      },
+      "obesity_I_30_35": {
+        "HR": 1.489,
+        "CI95": [
+          0.905,
+          2.449
+        ]
+      },
+      "obesity_II_III_ge_35": {
+        "HR": 2.436,
+        "CI95": [
+          1.482,
+          4.003
+        ]
+      }
+    },
+    "Scale_3_Age_70_79_NeverSmoker": {
+      "n": 771,
+      "deaths": 258,
+      "person_years": 6441.8,
+      "ref_normal_18.5_25": 1.0,
+      "overweight_25_30": {
+        "HR": 0.886,
+        "CI95": [
+          0.643,
+          1.221
+        ]
+      },
+      "obesity_I_30_35": {
+        "HR": 0.999,
+        "CI95": [
+          0.702,
+          1.421
+        ]
+      },
+      "obesity_II_III_ge_35": {
+        "HR": 1.306,
+        "CI95": [
+          0.879,
+          1.938
+        ]
+      }
+    }
+  }
+}

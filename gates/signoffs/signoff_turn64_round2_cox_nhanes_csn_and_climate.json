@@ -1,0 +1,25 @@
+{
+  "batch_id": "turn64_round2_cox_nhanes_csn_and_climate",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "agent_f195ae69-b32d-4a6d-8684-41ec12a62e8d:turn_60_61_62",
+  "review_scope": "Packet/hash review across Turns 60-62 by Claude Opus 5.5; end-to-end deterministic script execution & SHA-256 data verification by Copilot Lead. Four inquiry scripts published as experimental research tools. CHEM-04 compares like-with-like on identical n=625 matched reactions (LOO-CV MAE 0.134 eV vs pooled 0.721 eV; 7.36% vs 61.92% >0.40 eV; 338 sparse-stratum <8 reactions disclosed). NET-05 JSON deterministic across re-runs. MED-06 promoted solely under OPEN-WORLD-MED-06-NHEFS-PILOT.* (no prior NHANES-PARADOX path existed on main).",
+  "approved_item_ids": [],
+  "rejected_items": {},
+  "approved_files": {
+    "problems/open_world/OPEN-WORLD-NET-07-CSN-THRESHOLD-SENSITIVITY.md": "d48e4c21c3b25d5232e52faf53e4f593562d9742dece146f9ab92e122c25fd86",
+    "problems/open_world/OPEN-WORLD-NET-07-CSN-THRESHOLD-SENSITIVITY.json": "fbe0842cb05be0e67c78ea85061840ffc833f17d9a83240f01a09bf31bb2db96",
+    "problems/open_world/OPEN-WORLD-MED-08-CDC-NHANES-MORTALITY.md": "ce70d52b0776bb8e59bd9cdd985a77c7d3190516f5fb75362ad6360da9e44e2b",
+    "problems/open_world/OPEN-WORLD-MED-08-CDC-NHANES-MORTALITY.json": "b13a1c19912a8fc297fc5042efdcdd071771467c0cf97047cd836dc5477c2543",
+    "problems/open_world/OPEN-WORLD-CLIM-09-WARMING-ACCELERATION.md": "dc5cdbdbe8ac7e79a45e98026c54bee980fbd74147b00306a3f8a6551831161f",
+    "problems/open_world/OPEN-WORLD-CLIM-09-WARMING-ACCELERATION.json": "00442b118b412610ff3a97939c8effb287b2b1b6e6c7238d72bc4e322bd1226c",
+    "problems/open_world/WHOLE_WORLD_INQUIRY_LEDGER.md": "54a1e0eda1fbfe4f56bcc91d9af94709c8939caa4a35db528b233c5da8a43c4f",
+    "tools/round2_world7_net_world8_nhanes_world9_climate.py": "6d0891c89ee014150cf390aa2e25de0bc19b33d94af23e2ad1c61af87b9565d3",
+    "tools/run_whole_world_autonomous_forever.py": "c22b6c9d3de49c895a59ca6b971a1bf7862754231efa7cf89081252ce12159e9"
+  },
+  "lead_summary": "Verified 6 whole-world open scientific inquiries across Physics, Biology, Earth, Chemistry, Networks, and Epidemiology on SHA-256-pinned public datasets.",
+  "opus_summary": "SIGN-OFF APPROVED (Turns 60-62) with LOO-CV held-out matched-625 catalysis check, Kolokotrones/Broido-Clauset prior-art citations, and NHEFS pilot scope.",
+  "promoted_at_utc": "2026-12-09T19:13:16.429134+00:00",
+  "signed_at_utc": "2026-12-09T19:13:16.294620+00:00",
+  "reviewer_notes": "Opus 5.5 Turn 64 SIGN-OFF APPROVED (packet/hash-manifest scope; all 9 hashes independently verified 64-hex; n_tail verified in NET-07.json; Cox PH permth_int + 24m landmark + ages 20-79 non-top-coded on MED-08; annual + Hansen 2023 knot + El Chichon/Pinatubo masking on CLIM-09; tools experimental)."
+}
