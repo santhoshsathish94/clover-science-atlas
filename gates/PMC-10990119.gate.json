@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10990119",
+  "md_path": "streams/economics/solved/2024-policies-projections-and-the-social-cost-of-carbon-results-from-the-pmc-10990119.md",
+  "md_sha256": "4e86a0c3b9ca5886a8b11fce2483a9d7818e4cdac3947cb3ac0c68495db99d0f",
+  "source_sha256": "9a15eaaa56fad9441f20073c00954d83f3d773e69c5b8b41e9729e6ce0a930f3",
+  "canonical_title": "Policies, projections, and the social cost of carbon: Results from the DICE-2023 model",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:36:08.689801+00:00"
+}
