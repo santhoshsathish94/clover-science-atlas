@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7986567",
+  "md_path": "streams/mathematics/solved/2021-interrupted-time-series-analysis-using-autoregressive-integrated-mov-pmc-7986567.md",
+  "md_sha256": "1ba9d0e7a16f56cd48511156006f0a136cda198c0b21e8f320e5788d77479cf0",
+  "source_sha256": "133a5608107dce42471e6e83fd0f828674e994b985a14aeb347d4c4843436512",
+  "canonical_title": "Interrupted time series analysis using autoregressive integrated moving average (ARIMA) models: a guide for evaluating large-scale health interventions",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:38:36.234635+00:00"
+}
