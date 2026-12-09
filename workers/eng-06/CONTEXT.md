@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:46 UTC] `ARXIV-2412.02376` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 02:48 UTC] `ARXIV-1509.01187` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 02:49 UTC] `PMC-4462997` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:49 UTC] `ARXIV-1712.04696` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 02:53 UTC] `ARXIV-2501.02116` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive survey ("This survey offers a comprehensive overview of the state-of-the-art in humanoid locomotion
 - [2026-12-09 02:55 UTC] `ARXIV-1511.08610` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 02:55 UTC] `ARXIV-2501.02595` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
+- [2026-12-09 02:55 UTC] `ARXIV-2007.03435` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive overview/survey of RIS technology. Span s:002 states "we provide a comprehensive overview of the sta
