@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5632530",
+  "md_path": "streams/chemistry/solved/2017-ligand-and-target-discovery-by-fragment-based-screening-in-human-cel-pmc-5632530.md",
+  "md_sha256": "0d830ace7e52f52e554b0bcb76a62fbfff918e5f83709967daf75a72bac285f1",
+  "source_sha256": "5b32d14c7c7c3c13a97eb4afea5d1476fe6e700cbb306681a99a8be502aefca2",
+  "canonical_title": "Ligand and Target Discovery by Fragment-Based Screening in Human Cells",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:37:02.212333+00:00"
+}
