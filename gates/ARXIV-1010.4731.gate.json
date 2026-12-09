@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1010.4731",
+  "md_path": "streams/materials/solved/2010-graphene-films-with-large-domain-size-by-a-two-step-chemical-vapor-d-arxiv-1010.4731.md",
+  "md_sha256": "9a013903cfbc41d95684563c1cc5c07ff30af7021a8184c9bcc32fcecf02d690",
+  "source_sha256": "a58d0dd9c4b2c6eb818a8df4436794a2197ecf4c76dca6430b7e9c02a883467f",
+  "canonical_title": "Graphene Films with Large Domain Size by a Two-Step Chemical Vapor Deposition Process",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:08:46.150722+00:00"
+}
