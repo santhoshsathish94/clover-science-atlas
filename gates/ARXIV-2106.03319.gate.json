@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2106.03319",
+  "md_path": "streams/mathematics/solved/2021-a-point-plane-incidence-theorem-in-matrix-rings-arxiv-2106.03319.md",
+  "md_sha256": "d901fd1259ddf6aeb10d41498875e5dddcfdf5330596e5b272bceb8da547476c",
+  "source_sha256": "733b235aae1acbdf8e48d18011491a6546533c1146adc8dd5df7773e86e3a4ab",
+  "canonical_title": "A point-plane incidence theorem in matrix rings",
+  "canonical_year": 2021,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:46:47.792767+00:00"
+}
