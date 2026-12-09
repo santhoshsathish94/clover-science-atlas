@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6324070",
+  "md_path": "streams/biology-genetics/solved/2018-new-approach-for-understanding-genome-variations-in-kegg-pmc-6324070.md",
+  "md_sha256": "8c165ccc99cc789e3eb9fa610e861fdf0fac6c9938855274a0f08b6a31c2009d",
+  "source_sha256": "9e2195910a0873268b283902ae2237fbb13e2085e4ec95cce044d1eacc4ac57e",
+  "canonical_title": "New approach for understanding genome variations in KEGG",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:32:31.373924+00:00"
+}
