@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4491179",
+  "md_path": "streams/engineering/solved/2015-ionic-transport-in-hybrid-lead-iodide-perovskite-solar-cells-pmc-4491179.md",
+  "md_sha256": "f5bcadb0433c9a33d785b988d33de80b711422fb8372267c2f5ef64b70cae02d",
+  "source_sha256": "fe098406cbc78d4250490128affdbdf0325055a31f52b97f6be60c534c01e6ba",
+  "canonical_title": "Ionic transport in hybrid lead iodide perovskite solar cells",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:08:29.500678+00:00"
+}
