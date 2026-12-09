@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0907.2478",
+  "md_path": "streams/mathematics/solved/2012-why-we-usually-don-t-have-to-worry-about-multiple-comparisons-arxiv-0907.2478.md",
+  "md_sha256": "c75a250859909b29ddc3de82d8c6456cf4c9716f4307ea25f14c04e084d6ac8c",
+  "source_sha256": "b91360957922ae1cc5b87719a29c164e4d7531838ff34150583fbbdb44e79231",
+  "canonical_title": "Why We (Usually) Don't Have to Worry About Multiple Comparisons",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:14:34.582964+00:00"
+}
