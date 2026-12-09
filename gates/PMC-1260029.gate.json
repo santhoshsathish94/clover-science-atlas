@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-1260029",
   "md_path": "streams/materials/solved/2005-principles-for-characterizing-the-potential-human-health-effects-fro-pmc-1260029.md",
-  "md_sha256": "4a53bfc31d723a2811a8ada898aad1c838b8049959b7dbceff3f40f8fe4b898c",
+  "md_sha256": "45eb708a82552fbf6082c2b8ec61300fe6ef75fa562de1bf727391a9addbab63",
   "source_sha256": "e3623627548121a0a162e284a869143e6ad3b6e96dcbbb62c86a171e2c650982",
   "canonical_title": "Principles for characterizing the potential human health effects from exposure to nanomaterials: elements of a screening strategy",
   "canonical_year": 2005,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:38:07.566850+00:00"
+  "verified_at": "2026-12-09T06:22:03.024118+00:00"
 }
