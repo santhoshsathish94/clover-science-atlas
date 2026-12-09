@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2301.04195",
+  "md_path": "streams/ai-solved-science/solved/2023-orbit-a-unified-simulation-framework-for-interactive-robot-learning-arxiv-2301.04195.md",
+  "md_sha256": "74ec8193b611f0b966dbea6bc55c1882d9cc1d599aee3a9bf0d6d17992aad261",
+  "source_sha256": "11cdd5b2b9114aa13bd446d2e6765224c2ec391564516806067a5000f6cbf43f",
+  "canonical_title": "Orbit: A Unified Simulation Framework for Interactive Robot Learning Environments",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:46:44.806764+00:00"
+}
