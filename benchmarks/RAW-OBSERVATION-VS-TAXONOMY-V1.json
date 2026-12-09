@@ -1,0 +1,64 @@
+{
+  "n_post_cutoff_2025_2026": 30,
+  "raw_observation_mean_score": 2.97,
+  "taxonomy_box_mean_score": 2.7,
+  "head_to_head": {
+    "raw_observation_wins": 14,
+    "taxonomy_box_wins": 8,
+    "ties": 8
+  },
+  "concrete_examples": [
+    {
+      "id": "ARXIV-2501.07018",
+      "stream": "mathematics",
+      "scores": "obs=4/5 vs tax=3/5",
+      "gt_trick": "The algorithm layers five targeted enhancements onto standard PDHG: diagonal preconditioning to balance the constraint matrix, adaptive step sizes that grow or shrink dynamically, a restart scheme tri",
+      "obs_obj": {
+        "what_is_happening": "The problem is a large sparse LP being solved via a first-order primal-dual hybrid gradient (PDHG) method. At each iteration, the primal variable x and dual variable y are updated via proximal gradient steps involving sparse matrix-vector products with A and A^T. The duality gap \u2014 the sum of primal infeasibility, dual infeasibility, and complementarity \u2014 decreases monotonically but slowly. Without restarts, the iterates can drift along the central path without tightening, and fixed step sizes become suboptimal as the geometry of the problem changes. The signal 'leaks' in the sense that the algorithm's progress stalls when the primal and dual iterates become imbalanced (one side converges much faster than the other), and the duality gap plateaus because the step size is mismatched to the local curvature.",
+        "hidden_assumption": "Prior attempts assume that a single run of PDHG with fixed or naively adapted step sizes and no restarts will drive the duality gap to high precision. They also assume that the primal and dual variables converge at comparable rates, which is false when the constraint matrix has widely varying row/column scales or when the problem is highly degenerate.",
+        "what_stays_constant": "The duality gap is non-negative and monotonically non-increasing under proper PDHG updates. The sparsity pattern of A is fixed \u2014 every iteration costs exactly two sparse matrix-vector products (one with A, one with A^T), and this cost never changes regardless of problem size. The weighted balance between primal and dual step sizes (governed by the primal weight omega) is the single lever that controls which side of the saddle point converges faster.",
+        "mechanism": "Apply periodic restarts: every K iterations, check whether the duality gap has decreased by a sufficient factor; if not, reset the primal iterate to the average of recent primal iterates (or to the current point with a reduced step size), which exploits the monotonicity of the gap to avoid drift. Simultaneously, adapt the primal weight omega by comparing the norms of primal and dual infeasibility residuals \u2014 if primal infeasibility dominates, increase omega to take larger primal steps, and vice versa \u2014 so the two sides stay balanced without manual tuning. This keeps the method matrix-free (only Ax and A^T y products), uses O(nnz(A)) memory, and drives the gap to 1% or better without factorization."
+      },
+      "tax_mech": "Formulate the LP as a saddle-point problem via its Lagrangian and apply preconditioned Primal-Dual Hybrid Gradient (PDHG) iterations that alternately update primal variables x, dual variables y, and s"
+    },
+    {
+      "id": "ARXIV-2503.08548",
+      "stream": "engineering",
+      "scores": "obs=4/5 vs tax=2/5",
+      "gt_trick": "Eight left and right fingertip tactile frames captured at four timestamps are arranged into a 3\u00d73 grid with a white filler image, resized to 616\u00d7616, and fed through a frozen ViT whose 1936 output tok",
+      "obs_obj": {
+        "what_is_happening": "Eight tactile images (left/right fingertips \u00d7 four timestamps) are tiled into a fixed 3\u00d73 grid with one white filler cell, passed through a frozen tactile encoder, and projected into a language model's embedding space alongside language instruction tokens. The language model must autoregressively predict a 3D action vector (\u0394x, \u0394y, \u0394rz) as text tokens. Because Qwen2's tokenizer splits numbers digit-by-digit, continuous-valued actions with many decimal places become long, brittle token sequences. The fix is to scale continuous actions by a constant factor, round to integers, and represent them as short integer token strings, then algebraically invert at inference. The frozen encoder means all gradient signal flows through the projection layer and the language model's parameters, so the model must learn to map tactile features into the language model's semantic space purely through that projection.",
+        "hidden_assumption": "Prior attempts assume the language model can reliably predict long, multi-digit decimal token sequences as a single coherent action\u2014treating each decimal place as an independent prediction target rather than recognizing that digit-by-digit tokenization makes precision exponentially harder and that the model has no incentive to maintain arithmetic consistency across digits.",
+        "what_stays_constant": "The composite grid layout (3\u00d73, one white filler), the number of tactile images per observation (eight), the scale ratio and clipping bounds applied to actions, and the deterministic algebraic identity between raw continuous actions and their integer-scaled representations\u2014these are fixed across training and inference, guaranteeing lossless round-trip conversion.",
+        "mechanism": "Multiply each continuous action component by a fixed scale factor and round to the nearest integer, producing a short integer string (e.g., '3 -1 2') that the tokenizer handles as a few tokens instead of a long decimal sequence. Clip the scaled integers to fixed bounds to prevent outlier actions from destabilizing training. At inference, divide by the same scale factor to recover the continuous action, relying on the constant scale ratio to guarantee exact algebraic inversion."
+      },
+      "tax_mech": "Train a multimodal language model (e.g., Qwen2) to amortize the mapping from tactile observation sequences and language task descriptions directly into continuous robot action predictions, bypassing i"
+    },
+    {
+      "id": "ARXIV-2503.17387",
+      "stream": "economics",
+      "scores": "obs=5/5 vs tax=2/5",
+      "gt_trick": "By restricting each player to exactly one controlled position, the proof constructs a shortest path from the initial vertex to a terminal and identifies the last pre-terminal position as the sole deci",
+      "obs_obj": {
+        "what_is_happening": "In play-once games, each player owns exactly one position, so at any vertex the acting player makes a single binary choice (advance or stop). The game tree is finite and acyclic in structure (or cycles are broken by the play-once constraint preventing revisits to the same player's position). A Nash equilibrium requires that no player can improve by deviating at their single position. The proof proceeds by backward induction from terminals: at each player's position, given the continuation values induced by downstream decisions, the player has a clear best response (pick the branch leading to their preferred terminal or the branch leading to a subgame whose equilibrium value they prefer). Because each player acts exactly once, there is no possibility of using off-path threats or reputation effects across multiple decision points to sustain non-equilibrium behavior. For terminal games with \u22643 terminals where all terminals are strictly preferred to infinity, the linear preference order over at most 3 outcomes plus infinity is simple enough that a minimal counterexample argument exhausts all configurations.",
+        "hidden_assumption": "Prior attempts assumed that strategic complexity scales with the number of positions a player controls, and that the key difficulty is coordinating threats across multiple decision points. This obscures that the real structural lever is the one-position-per-player constraint itself: it collapses each player's strategic problem to a single binary choice, making backward induction globally well-defined without needing to worry about off-path consistency or subgame perfection subtleties.",
+        "what_stays_constant": "The partition of positions among players (each owning exactly one) is fixed and cannot be circumvented by any strategy profile. The finite depth of the game graph is fixed. The linear preference order over terminals is fixed. Crucially, the mapping from any strategy profile to a unique terminal outcome is deterministic and well-defined \u2014 there is no ambiguity about which terminal is reached given a profile of choices.",
+        "mechanism": "Order the players' positions by their graph-theoretic distance from terminals (or by topological order in the DAG). Process positions in reverse topological order: for each player's position, compute the terminal outcome induced by each available action given already-determined downstream choices, then assign the player their preferred action. This backward induction terminates because the graph is finite and each player acts exactly once, so no player faces a decision that depends on their own future choice. The resulting strategy profile is a pure stationary Nash equilibrium because each player's single decision is optimal given all others' fixed decisions, and no player has a second position at which to deviate."
+      },
+      "tax_mech": "Exploit the play-once structural invariant\u2014each player owns exactly one position\u2014to define a dominance partial order on vertices via backward induction from terminals, ensuring every player's single d"
+    },
+    {
+      "id": "ARXIV-2505.23716",
+      "stream": "computer-science",
+      "scores": "obs=2/5 vs tax=1/5",
+      "gt_trick": "A differentiable voxelization module clusters pixel-wise Gaussian primitives into voxel-level Gaussians using softmax-weighted attribute aggregation, eliminating 30\u201370% of redundant primitives while p",
+      "obs_obj": {
+        "what_is_happening": "The system is trying to simultaneously solve two deeply coupled problems\u2014camera pose estimation and 3D scene reconstruction\u2014from unposed images. Signal leaks in two places: (1) camera pose errors propagate into Gaussian position/shape estimates, which then feed back into worse pose estimates via the photometric loss, creating a circular dependency; (2) pseudo-label depth from a pretrained model (VGGT) is treated as a reliable geometric anchor, but its errors are baked into the supervision signal, so the network learns to match VGGT's biases rather than true geometry. The mixing happens at the voxel level where softmax-weighted Gaussian contributions are averaged\u2014when poses are wrong, Gaussians from different views land in wrong voxels and blend incompatible colors/shapes, producing ghosting artifacts that further degrade both rendering and depth consistency.",
+        "hidden_assumption": "Prior attempts assume that accurate camera poses are a prerequisite for good 3D reconstruction (or vice versa), treating them as sequential stages. They also assume pseudo-label depth from a pretrained model is sufficiently accurate to serve as geometric ground truth, when in fact VGGT's errors\u2014especially in textureless or reflective regions\u2014are systematically propagated and reinforced rather than corrected.",
+        "what_stays_constant": "The first camera pose is fixed to identity, anchoring the entire coordinate frame. Voxel assignment is deterministic by spatial coordinate. Softmax weights within each voxel sum to one. These invariants hold regardless of pose quality or pseudo-label accuracy\u2014they define the structural skeleton that any solution must respect.",
+        "mechanism": "Jointly optimize camera poses and Gaussian parameters in a single feed-forward pass by treating pose uncertainty as part of the prediction target rather than a prerequisite input. Mask depth supervision to the top-30% confidence pixels (as already specified) to prevent VGGT's unreliable regions from contaminating geometry learning. Use the photometric loss as the primary signal for both pose and geometry simultaneously, letting the identity-anchored first view serve as the fixed reference that breaks the circular dependency\u2014other poses are predicted relative to it, and the voxel softmax ensures each Gaussian's contribution is normalized within its spatial bin regardless of pose drift."
+      },
+      "tax_mech": "A feed-forward transformer network is trained end-to-end to simultaneously predict 3D Gaussian primitives and camera parameters from raw unposed multi-view images, amortizing the inference cost across"
+    }
+  ]
+}
