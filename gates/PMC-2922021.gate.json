@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2922021",
+  "md_path": "streams/neuroscience/solved/2010-structural-conversion-of-neurotoxic-amyloid-1-42-oligomers-to-fibril-pmc-2922021.md",
+  "md_sha256": "016f0deea018ed8510d8c06c6d894eed506d4f12ba5d23e9497a92b7ed627629",
+  "source_sha256": "bd071adfc1d0b06f4c3f2d1a726991d0ffd78652d4bfd3abebc4e8ae685fa351",
+  "canonical_title": "Structural conversion of neurotoxic amyloid-\u03b21\u201342 oligomers to fibrils",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:02:34.552623+00:00"
+}
