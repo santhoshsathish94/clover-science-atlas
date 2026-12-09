@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5828433",
+  "md_path": "streams/ai-solved-science/solved/2018-deepsurv-personalized-treatment-recommender-system-using-a-cox-propo-pmc-5828433.md",
+  "md_sha256": "90ee49eb3e18fa6b989c70db18c005067f1c7fb687ac93b71a6a59005f00af4d",
+  "source_sha256": "db3f84b74734f22968f7b5b243a4061b4f88a6665bae5d838cb2dcb6c4107676",
+  "canonical_title": "DeepSurv: personalized treatment recommender system using a Cox proportional hazards deep neural network",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:08:42.930615+00:00"
+}
