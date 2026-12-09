@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11723507",
+  "md_path": "streams/chemistry/solved/2022-catalytic-deconstruction-of-waste-polyethylene-with-ethylene-to-form-pmc-11723507.md",
+  "md_sha256": "ba0d855e7479bd53cf486f73e7cae1c41f9f2882c8ca8b7f612829c46f8d0bbf",
+  "source_sha256": "eff80efcae378ef1fd0cacade5bcd6a83e402386eff686bda8faeab2b0336b8d",
+  "canonical_title": "Catalytic deconstruction of waste polyethylene with ethylene to form propylene",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:44:29.518016+00:00"
+}
