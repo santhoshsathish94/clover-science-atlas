@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6913580",
   "md_path": "streams/neuroscience/solved/2019-distributed-coding-of-choice-action-and-engagement-across-the-mouse-pmc-6913580.md",
-  "md_sha256": "9edaed6bf8472dd28c0b0660436e0e7504ba63914713ed6b86976b9e7b14a324",
+  "md_sha256": "38fb1628f1842283e9874f12d81ed9baf54ef8580617bf7a981e47faaa096b24",
   "source_sha256": "f6dd18023ac670e94da53a9fe19c9cbbde65097f3bce1ea5b669c2031f282700",
   "canonical_title": "Distributed coding of choice, action and engagement across the mouse brain",
   "canonical_year": 2019,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:18:29.510680+00:00"
+  "verified_at": "2026-12-09T06:55:32.663537+00:00"
 }
