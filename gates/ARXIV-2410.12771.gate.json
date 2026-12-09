@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2410.12771",
+  "md_path": "streams/materials/solved/2026-the-open-materials-2024-omat24-inorganic-materials-dataset-and-model-arxiv-2410.12771.md",
+  "md_sha256": "da7c5670715172135d20e36d56e14a45a64a7c6ee68d95fbfd474ae967031418",
+  "source_sha256": "2d013eeeddda290a3bc3c41372798b3fb111721b1c2417ae08d17943345d8223",
+  "canonical_title": "The Open Materials 2024 (OMat24) inorganic materials dataset and models",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:43:46.258477+00:00"
+}
