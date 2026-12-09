@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1507.05717",
+  "md_path": "streams/computer-science/solved/2016-an-end-to-end-trainable-neural-network-for-image-based-sequence-reco-arxiv-1507.05717.md",
+  "md_sha256": "4aeecc7d5c8bcd951238ae12e2b6da046f25eb983af5b4d0a592f1ad9c02aaaa",
+  "source_sha256": "2b9f6935e294e438ff16cb26fda0fc5ea99caff0283ac9ec46ea773ed61c70bf",
+  "canonical_title": "An End-to-End Trainable Neural Network for Image-Based Sequence Recognition and Its Application to Scene Text Recognition",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:15:57.186377+00:00"
+}
