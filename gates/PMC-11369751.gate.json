@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11369751",
+  "md_path": "streams/mathematics/solved/2024-developing-clinical-prediction-models-a-step-by-step-guide-pmc-11369751.md",
+  "md_sha256": "e390bb925b9b4bbaf40f907cf060e64c2f26628112d4f9176fc79515a2c635a4",
+  "source_sha256": "c098a84ecec2161d1e9fa1f1c0ccf911dbeadfe98015c53d4db79b813efcda22",
+  "canonical_title": "Developing clinical prediction models: a step-by-step guide",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:01:43.566486+00:00"
+}
