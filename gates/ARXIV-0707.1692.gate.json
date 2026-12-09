@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0707.1692",
+  "md_path": "streams/physics/solved/2008-superconducting-proximity-effect-and-majorana-fermions-at-the-surfac-arxiv-0707.1692.md",
+  "md_sha256": "badc184480dddc8742438e9747a03c2fce8fe4ec8dbc251401626ae1e2a17177",
+  "source_sha256": "bca7ff0a478bea38219b2e8d38b52e991808ffcb7385e67f186a8e5a73e12d12",
+  "canonical_title": "Superconducting Proximity Effect and Majorana Fermions at the Surface of a Topological Insulator",
+  "canonical_year": 2008,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:48:13.591071+00:00"
+}
