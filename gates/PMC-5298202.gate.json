@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5298202",
+  "md_path": "streams/biology-genetics/solved/2015-the-phyre2-web-portal-for-protein-modeling-prediction-and-analysis-pmc-5298202.md",
+  "md_sha256": "35ff18d025d39a278890ae6dc46da4c7db81938e4fa602394f27ea9691595d81",
+  "source_sha256": "6c75b4ee890e072c87b07e00e29829cf82b78d6d203dcd78ebdf9f1adcd8941c",
+  "canonical_title": "The Phyre2 web portal for protein modeling, prediction and analysis",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:50:46.953016+00:00"
+}
