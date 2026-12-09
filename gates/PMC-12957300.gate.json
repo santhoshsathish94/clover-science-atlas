@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12957300",
+  "md_path": "streams/engineering/solved/2026-femtosecond-laser-synthesis-of-multiscale-high-entropy-alloys-graphe-pmc-12957300.md",
+  "md_sha256": "224b634a1e0229c591ebd9ad71323528a97b5b32178d857ddcb44880812ecf91",
+  "source_sha256": "438d3dd25121d58d3917b1a4c3b43e89ac662b09d2ef88617ca8621d0c9b172d",
+  "canonical_title": "Femtosecond laser synthesis of multiscale high-entropy alloys/graphene composites for high-performance Joule heating",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:32:43.140788+00:00"
+}
