@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1112.5675",
+  "md_path": "streams/physics/solved/2014-top-a-program-for-the-calculation-of-the-top-pair-cross-section-at-h-arxiv-1112.5675.md",
+  "md_sha256": "3ad8cf6795214b3a3198baa116adc4fce47df2d78cd2c9256571b8b3239c416b",
+  "source_sha256": "6c65bad2097093dff70fc323522d1b6fda95cf64bc56cbe9b78b60fdee466cd6",
+  "canonical_title": "Top++: A program for the calculation of the top-pair cross-section at hadron colliders",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:38:42.630045+00:00"
+}
