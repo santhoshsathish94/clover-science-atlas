@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:11 UTC] `ARXIV-2604.17457` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
-- [2026-12-09 00:16 UTC] `ARXIV-1301.0091` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-09 00:29 UTC] `ARXIV-1109.3151` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:31 UTC] `ARXIV-1711.05324` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 00:34 UTC] `ARXIV-1905.13180` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +25,5 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 01:18 UTC] `ARXIV-1102.1256` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
 - [2026-12-09 01:25 UTC] `ARXIV-1312.6421` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 01:25 UTC] `ARXIV-1509.01898` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 42, in <module>\nAssertionError: R_c second row not zero'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 01:32 UTC] `ARXIV-1601.01019` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 33, in <module>\nAssertionError: Liouville check failed: got 0.08103958401886238, expected 0.328631718426397'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 01:33 UTC] `ARXIV-1311.5220` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
