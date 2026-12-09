@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2058046532",
+  "md_path": "streams/neuroscience/solved/2002-automated-anatomical-labeling-of-activations-in-spm-using-a-macrosco-w2058046532.md",
+  "md_sha256": "a24fc20891c03f5ba4b7d879241840c945164e31d1ae5567bbfbd5bff39ce5a5",
+  "source_sha256": "9cf264591f10ec1c885ca350c4a35beaa55efccf623ffaf7cee178c96d73ca12",
+  "canonical_title": "Automated Anatomical Labeling of Activations in SPM Using a Macroscopic Anatomical Parcellation of the MNI MRI Single-Subject Brain",
+  "canonical_year": 2002,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:42:50.071597+00:00"
+}

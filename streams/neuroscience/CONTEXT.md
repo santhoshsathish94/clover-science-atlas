@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:24 UTC] `PMC-7779012` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:30 UTC] `PMC-3919509` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 57, in <module>\nAssertionError: Naive should flag Gene B, got [2]'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:30 UTC] `PMC-3069738` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an explicit overview and citation guide for the CCP4 software suite. Span s:004 states the intent directly: "we give an overvie
 - [2026-12-08 22:33 UTC] `W2058317558` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=causal_identification_or_iv)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:41 UTC] `W2093353037` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-09 01:42 UTC] `ARXIV-1904.12591` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 01:42 UTC] `W1885639605` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
+- [2026-12-09 01:42 UTC] `W2058046532` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
