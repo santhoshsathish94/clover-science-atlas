@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2727841424",
+  "md_path": "streams/earth-climate/solved/2017-a-multi-species-synthesis-of-physiological-mechanisms-in-drought-ind-w2727841424.md",
+  "md_sha256": "d8d047a95bf67bc552743b43a27b19292e80d8fd0e1c1724c1a175f9f4798f32",
+  "source_sha256": "aeb21c720fc19a4becddaf361236be4861e0cc259458c3350da0d9c334bda5f2",
+  "canonical_title": "A multi-species synthesis of physiological mechanisms in drought-induced tree mortality",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:06:43.133543+00:00"
+}
