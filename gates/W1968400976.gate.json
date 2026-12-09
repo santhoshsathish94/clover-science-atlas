@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1968400976",
+  "md_path": "streams/earth-climate/solved/2004-iron-and-phosphorus-co-limit-nitrogen-fixation-in-the-eastern-tropic-w1968400976.md",
+  "md_sha256": "cdb2cb387620a00ef5388986d59a0a01f00c30c8543d24dc173d5f448abff2a9",
+  "source_sha256": "bb63443a6895b00780e0b4d0db747a95acfdd4a8ad010d78b6fcc563a0bf2a08",
+  "canonical_title": "Iron and phosphorus co-limit nitrogen fixation in the eastern tropical North Atlantic",
+  "canonical_year": 2004,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:07:44.667384+00:00"
+}
