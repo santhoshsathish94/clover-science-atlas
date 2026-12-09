@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2107.05292",
+  "md_path": "streams/mathematics/solved/2021-near-optimal-spectral-gaps-for-hyperbolic-surfaces-arxiv-2107.05292.md",
+  "md_sha256": "9fad51725169a31c8443104d628f2b51adee593633d3d2ea2e1a7dc80b0ead18",
+  "source_sha256": "5244948636528b55197423fdc8f2057f2d168d99e104ecd52240ac4ac80b4857",
+  "canonical_title": "Near optimal spectral gaps for hyperbolic surfaces",
+  "canonical_year": 2021,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:41:28.522599+00:00"
+}
