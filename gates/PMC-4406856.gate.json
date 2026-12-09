@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4406856",
+  "md_path": "streams/chemistry/solved/2015-bidentate-monoanionic-auxiliary-directed-functionalization-of-carbon-pmc-4406856.md",
+  "md_sha256": "77a82db8f4ffbf3acb935c8f188bde6e8e40062cba3ca51dbacaddae752ef168",
+  "source_sha256": "08a1d8e4ff52f14f0a74b10d4dac3553917892700d66a55e365f447aacc684d7",
+  "canonical_title": "Bidentate, Monoanionic Auxiliary-Directed Functionalization of Carbon\u2013Hydrogen Bonds",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:27:47.236541+00:00"
+}
