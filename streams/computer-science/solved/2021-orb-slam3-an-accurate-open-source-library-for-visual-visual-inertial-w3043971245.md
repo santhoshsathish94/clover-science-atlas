@@ -12,156 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: de448a99afd2c33bcd7ff421b933308b42bd73999baae0b705e4bfea8d6095e5
-one_sentence_insight: ORB-SLAM3 unifies visual, visual–inertial, and multimap SLAM under a single MAP-estimation
-  framework, achieving two to ten times better accuracy than prior systems across all major camera configurations.
-the_trick: The system formulates inertial-only MAP estimation as a standalone optimization over preintegrated
-  IMU residuals and a Gaussian bias prior, running concurrently with visual bundle adjustment rather than
-  as a separate initialization phase. This lets the system exploit calibrated inertial data and metric
-  scale from the very first frame, eliminating the 20–30 second convergence window that plagued prior
-  visual–inertial systems. A second mechanism—a multimap architecture with two-stage welding via local
-  covisible keyframes followed by global pose-graph optimization—allows the system to survive prolonged
-  tracking loss and later merge disjoint maps into a coherent whole.
-counterfactual: Without the unified MAP formulation, the system would still require a slow visual-only
-  initialization phase during which scale is ambiguous and IMU biases are uncalibrated, leaving it vulnerable
-  to tracking loss in texture-poor or fast-motion sequences. Without the multimap architecture, any tracking
-  loss beyond the relocalization window would permanently abandon the old map, making long-duration or
-  multi-session operation impossible.
+one_sentence_insight: ORB-SLAM3 unifies visual, visual-inertial, and multimap SLAM across all camera models
+  by using fast MAP-based IMU initialization and seamless map merging.
+the_trick: A tightly integrated visual-inertial MAP estimator initializes IMU parameters in a few seconds
+  and uses them from the very beginning, rather than waiting for a separate convergence phase. Combined
+  with a novel place-recognition method with improved recall, the system starts new maps when lost and
+  seamlessly merges them into a single Atlas upon revisiting known areas.
+counterfactual: Without the fast MAP-based IMU initialization, the system would need 20–30 seconds for
+  visual-inertial bundle adjustment to converge within 1% scale error, leaving a long window of uncalibrated
+  tracking during which the system could become lost and unable to recover.
 enabling_conditions:
-- Preintegrated IMU measurements (ΔR, Δv, Δp with covariance) computed on manifolds between consecutive
-  visual frames
-- A Gaussian prior on IMU biases to regularize the inertial-only MAP problem and prevent drift during
-  initialization
-- An abstract camera representation decoupling SLAM equations from any specific projection model, enabling
-  pin-hole and fisheye support via pluggable projection/unprojection/Jacobian functions
-- DBoW2 bag-of-words place recognition with roll-angle consistency checks to confirm map merges
-- A two-stage map welding procedure (local covisible window + global pose-graph optimization) to propagate
-  corrections across merged maps
+- Preintegrated IMU measurements formulated on manifolds using Lie group logarithmic maps
+- Abstract camera representation decoupling SLAM code from specific camera models (pin-hole and fisheye)
+- Covisibility graph structure enabling local welding windows for map merging
+- DBoW2 bag-of-words place recognition with improved recall for loop closure detection
+- MAP estimation framework unifying visual reprojection errors and inertial residuals in a single optimization
 problem_structure:
-  objects: Camera frames, 3D map points, keyframe poses (position, velocity, orientation on SE(3)), IMU
-    bias vectors, preintegrated IMU increments (ΔR, Δv, Δp) with covariance matrices, bag-of-words place-recognition
-    descriptors, and multiple coexisting map atlases.
-  unknown: The full trajectory of camera poses, 3D structure of the environment, metric scale, and IMU
-    biases—potentially spanning multiple disjoint map segments that must be merged into a single consistent
-    estimate.
-  constraints: Rotation errors must be handled on the SO(3) manifold via the Log map; IMU measurements
-    are noisy and bias-drifting; visual features may vanish entirely during tracking loss; the system
-    must operate in real time; camera models vary (pin-hole vs. fisheye); scale is unobservable in monocular
-    mode without inertial or stereo data.
-  objective: Minimize a joint MAP cost combining inertial residuals (preintegrated IMU vs. predicted kinematics)
-    and visual reprojection errors, while maintaining real-time tracking and enabling post-hoc map merging
-    via pose-graph optimization.
-  regime: Real-time embedded operation on resource-constrained hardware; sequences range from short indoor
-    clips to long-duration multi-session traversals with intermittent tracking loss; accuracy regime spans
-    centimeter-level (stereo-inertial AR/VR) to meter-level (monocular-inertial).
-  invariants: Gravity magnitude and direction are estimated and remain consistent across map segments;
-    IMU biases converge to stable values after initialization; the preintegrated IMU measurements are
-    frame-rate independent and reusable across different bundle-adjustment windows; map merging preserves
-    relative pose consistency within each original segment.
+  objects: Camera frames, 3-D map points, IMU preintegrated measurements (ΔR, Δv, Δp with covariance Σ_I),
+    keyframes, covisibility graphs, and multiple map Atlas entries.
+  unknown: The camera trajectory (poses over time), 3-D structure of the environment, IMU biases, and
+    metric scale — all estimated jointly via MAP estimation.
+  constraints: Real-time operation required; IMU measurements are noisy and biased; visual information
+    can degrade for extended periods; monocular configuration lacks absolute scale; fisheye and pin-hole
+    cameras require different projection models.
+  objective: Maximize the posterior distribution (MAP estimation) by minimizing the sum of squared Mahalanobis
+    distances of inertial residuals plus reprojection errors, weighted by their respective covariance
+    matrices.
+  regime: Real-time online operation across indoor and outdoor environments with varying visual quality;
+    multisession scenarios spanning minutes to hours of sequential operation.
+  invariants: Gravity vector magnitude and direction; IMU bias random-walk model; rigid-body kinematics
+    linking consecutive frames; covisibility graph connectivity preserved during map merging.
 failed_attempts:
-- approach: VI-DSO dedicated visual–inertial bundle adjustment initialization
+- approach: VI-DSO visual-inertial bundle adjustment initialization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: VI-DSO ran a dedicated visual–inertial bundle adjustment for 20–30 seconds before producing
-    metric-scale estimates, during which the system operated without calibrated IMU biases or reliable
-    scale, risking tracking failure in dynamic or texture-poor scenes before convergence.
+  why_it_failed: VI-DSO relied on visual-inertial bundle adjustment that took 20–30 seconds to converge
+    within 1% scale error, meaning the system operated without accurate inertial calibration during a
+    critical startup period where tracking could fail entirely.
   span: s:004
-- approach: ORB-SLAM VI slow inertial initialization
+- approach: ORB-SLAM VI with decoupled IMU initialization phase
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: ORB-SLAM VI used a slower initialization procedure that delayed inertial calibration,
-    leaving the system unable to exploit IMU data during the critical early phase and degrading accuracy
-    in sequences requiring rapid scale and bias convergence.
+  why_it_failed: ORB-SLAM VI treated IMU initialization as a separate phase decoupled from the main SLAM
+    optimization loop, so it could not use inertial information from the very beginning of tracking, degrading
+    accuracy and robustness compared to tightly coupled approaches.
   span: s:011
-- approach: Single-map SLAM with DBoW2 relocalization only
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Prior systems relied solely on relocalization to a previous map after tracking loss;
-    if relocalization failed, the old map was effectively abandoned with no mechanism to build a new map
-    and later merge it, making multi-session or long-duration operation impossible.
-  span: s:008
-- approach: Hardcoded camera model in SLAM equations
+- approach: Prior multisession SLAM with isolated per-session maps
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The camera projection model was hardcoded into the core SLAM equations, making it painful
-    to support fisheye lenses or new projection models without rewriting fundamental code, limiting the
-    system's applicability across sensor configurations.
-  span: s:003
+  why_it_failed: Prior systems used DBoW2 bag-of-words place recognition but lacked a mechanism to seamlessly
+    merge separate maps when revisiting previously mapped areas, so each session produced an isolated
+    map preventing a coherent global representation.
+  span: s:009
+- approach: Visual-only SLAM without complementary inertial sensing
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Visual-only systems fail during long periods of poor visual information such as textureless
+    corridors or fast motion blur because they lack any complementary sensing modality to maintain pose
+    estimation when visual features are unavailable.
+  span: s:013
 operator_interface:
   requires:
-  - A stream of noisy, partially redundant sensor measurements (visual features and/or inertial readings)
-    with known noise covariances
-  - A set of candidate projection or observation models that can be abstracted behind a common interface
-    (projection, unprojection, Jacobian)
-  - Sufficient temporal overlap between consecutive measurement windows to enable preintegration on manifolds
-  - A detectable tracking-loss signal (e.g., insufficient inlier matches) to trigger map segmentation
+  - A stream of noisy incremental measurements from at least two heterogeneous sensing modalities with
+    complementary failure modes
+  - A covariance-weighted residual formulation admitting joint MAP optimization over all state variables
+    simultaneously
+  - A graph-based data-association structure (covisibility or similarity graph) enabling localized sub-map
+    assembly
   produces:
-  - A real-time consistent metric-scale trajectory estimate fusable across multiple sensor configurations
-    (monocular, stereo, RGB-D, inertial-augmented)
-  - A persistent multi-map atlas with topologically merged sub-maps connected via pose-graph optimization
-  - Calibrated sensor bias estimates available from the first usable frame, not after a dedicated initialization
-    phase
+  - A real-time joint state estimate initialized within seconds of startup, with metric scale recovered
+    from the secondary modality
+  - A seamlessly merged global map assembled from multiple disjoint sub-maps via localized welding and
+    graph propagation
   conflicts_with:
-  - Pure rotational motion without translational excitation prevents scale and bias observability in monocular-inertial
-    mode
-  - Extremely low-frequency inertial data or absent IMU clock synchronization invalidates preintegrated
-    residuals
-  - Scenes with no visual features at all (e.g., featureless corridors) cause tracking loss in all visual
-    modes; inertial-only dead reckoning drifts unboundedly
+  - Degenerate motion profiles lacking sufficient excitation in all degrees of freedom (e.g., pure planar
+    translation without rotation) prevent initialization of the secondary modality
+  - Extended periods of complete sensory deprivation exceeding the discard threshold cause active map
+    loss without recovery
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Unify multiple heterogeneous sensor configurations and camera models under a single
-    MAP-estimation framework by (a) formulating inertial-only optimization as a standalone MAP problem
-    with preintegrated residuals and a bias prior, (b) abstracting the projection model behind a pluggable
-    interface, and (c) introducing a multi-map architecture with graph-based welding to recover from tracking
-    loss.
+  abstract_form: 'Unify three distinct sensing configurations (visual-only, visual–inertial, and multi-session)
+    into a single real-time MAP estimation pipeline by replacing a decoupled two-phase initialization
+    with a tightly coupled joint optimization that uses secondary-modality residuals from the first frame,
+    and by replacing a single monolithic map with a multi-map Atlas whose sub-maps are merged via localized
+    graph welding.
 
     '
-  before_state: 'A set of heterogeneous sensor pipelines (visual-only, visual-inertial, stereo, RGB-D)
-    each requiring separate initialization, separate camera-model code, and each unable to recover from
-    prolonged tracking loss without abandoning accumulated state.
+  before_state: 'A state estimator operating over a single sensing modality (or a secondary modality bolted
+    on after a slow, separate convergence phase), maintaining one monolithic map that cannot recover from
+    tracking loss and cannot merge across sessions.
 
     '
-  obstacle: 'The decoupling of sensor calibration (e.g., IMU bias and scale) from the main estimation
-    pipeline forces a slow dedicated initialization phase during which the system operates without metric
-    scale or calibrated biases, and the absence of a map-merging mechanism means tracking loss permanently
-    fragments the state space.
+  obstacle: 'The secondary modality''s calibration (scale, bias, gravity) requires 20–30 seconds of joint
+    optimization to converge within acceptable error, leaving a critical startup window where the estimator
+    operates without the secondary modality''s information; additionally, a single-map architecture has
+    no mechanism to survive or recover from extended tracking loss, and no mechanism to merge disjoint
+    sub-maps into a coherent global representation.
 
     '
-  transformation: '(1) Reformulate inertial calibration as an inertial-only MAP optimization over preintegrated
-    manifold-valued residuals plus a Gaussian bias prior, solvable concurrently with visual bundle adjustment—eliminating
-    the separate initialization phase. (2) Introduce an abstract camera representation that decouples
-    SLAM equations from any specific projection model, enabling pin-hole and fisheye cameras via three
-    pluggable functions (projection, unprojection, Jacobian). (3) Add a multi-map architecture: on tracking
-    loss, spawn a new active map; on relocalization, weld maps via a local covisible-keyframe window followed
-    by global pose-graph optimization.
+  transformation: '(1) Reformulate secondary-modality calibration as a set of covariance-weighted residuals
+    appended to the primary-modality MAP objective, enabling joint optimization from the first frame and
+    reducing initialization to a few seconds. (2) Introduce a multi-map architecture: when tracking is
+    lost, spawn a new active map; when place recognition detects a revisit, assemble a welding window
+    from covisibility-graph neighbors, perform local rigid alignment, then propagate corrections across
+    the full map via pose-graph optimization. (3) Abstract the sensing model behind a projection/unprojection
+    interface so that multiple sensor geometries are handled by the same optimization kernel.
 
     '
-  invariant_exploited: 'The manifold structure of SO(3) × R^3 allows preintegration of IMU measurements
-    into compact increments (ΔR, Δv, Δp) with additive covariance, so that the inertial-only MAP sub-problem
-    is separable from the visual sub-problem when the visual trajectory is held fixed—exploiting the conditional
-    independence of IMU biases given a fixed visual up-to-scale trajectory.
+  invariant_exploited: 'The preintegrated secondary-modality increment (rotation, velocity, position change)
+    is a function only of the raw measurements and bias parameters, independent of the state trajectory;
+    this allows the increment to be treated as a fixed noisy observation whose residual against the predicted
+    state change is a valid MAP term from the very first frame, bypassing the need for a converged separate
+    initialization phase.
 
     '
-  cost_paid: 'Preintegration introduces first-order Lie-group approximation error that grows with the
-    time interval between visual frames; the multi-map welding step requires a global pose-graph optimization
-    whose cost scales with the number of stored keyframes; the abstract camera interface adds a small
-    virtual-dispatch overhead per projection call.
+  cost_paid: 'The welding-window merge is approximate: local alignment is exact within the window but
+    corrections to distant parts of the map are propagated via pose-graph optimization, introducing drift-dependent
+    error proportional to the graph''s longest shortest-path. The 15-second discard threshold for post-initialization
+    maps is a heuristic cutoff that may discard valid maps in scenarios with brief but genuine tracking
+    loss. The abstract camera interface adds a small per-frame dispatch overhead for projection/unprojection
+    calls.
 
     '
   preconditions:
-  - IMU measurements must be available at a frequency sufficient for preintegration between consecutive
-    visual frames (typically ≥ 100 Hz)
-  - A coarse gravity-direction estimate or visual-only initialization must precede inertial-only MAP to
-    anchor the up-to-scale visual trajectory
-  - The bag-of-words place-recognition vocabulary must contain enough visual-word discriminability to
-    avoid false-positive map merges
+  - At least two sensing modalities with complementary failure modes must be available (e.g., visual features
+    and inertial measurements)
+  - The secondary modality must provide preintegrated increments with associated covariance matrices over
+    consecutive primary-modality frames
+  - A covisibility or similarity graph over keyframes must be maintained to define welding windows for
+    map merging
+  - Sufficient motion excitation (non-degenerate trajectories with rotation) must occur within the initialization
+    window
   failure_modes:
-  - Pure rotational excitation without translation renders scale and IMU biases unobservable in monocular-inertial
-    mode, causing initialization to stall
-  - Slow or planar motion with negligible roll/pitch variation provides insufficient inertial excitation
-    for reliable bias estimation
-  - False-positive place recognition between topologically distinct but visually similar maps corrupts
-    the merged pose graph with no built-in outlier rejection at the map level
+  - Degenerate motion (pure rotation, planar translation without roll/pitch change) prevents secondary-modality
+    initialization, causing the system to fall back to primary-modality-only operation with unknown scale
+  - Extended sensory deprivation beyond the discard threshold causes the active map to be thrown away;
+    if the environment is never revisited, the information is permanently lost
+  - In scenes with very large depth range relative to baseline, triangulation precision degrades, reducing
+    the accuracy of the primary-modality residuals and weakening the joint MAP estimate
 sources:
 - id: W3043971245
   title: 'ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual–Inertial, and Multimap SLAM'
@@ -169,112 +157,103 @@ sources:
 solves:
 - P-orb-slam3-an-accurate-open-source-library-for-visual-vis
 uses:
-- manifold-constrained-map-estimation
-- sensor-measurement-preintegration
-- abstract-projection-model-decoupling
-- multi-map-graph-welding
+- preintegrated-increment-residual-fusion
+- map-estimation-maximization
+- covisibility-graph-local-merge
+- bag-of-words-place-recognition
 breaks_obstacle:
-- slow-decoupled-initialization-phase
-- tracking-loss-map-abandonment
-- hardcoded-sensor-model-rigidity
+- slow-decoupled-initialization-window
+- single-map-loss-of-tracking
+- sensor-model-coupling
 depends_on: []
-combines_with:
-- PMC-7658227
+combines_with: []
 provenance:
+  memory_snapshot_sha: 4d1a1ec02707
   domain_engineer:
     role: eng-01
-    exec_on: eng-02
+    exec_on: eng-01
     box: BoxA
-    port: '19002'
-    tok_s: 62.95
+    port: '19001'
+    tok_s: 68.11
   clarity_editor:
     role: eng-08
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
+    exec_on: eng-02
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-02
+    box: BoxA
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-01
+    box: BoxA
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-17
+    exec_on: eng-16
     box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** ORB-SLAM3 is the first system to unify visual, visual–inertial, and multimap SLAM under a single MAP-estimation framework, achieving two to ten times better accuracy than prior approaches across monocular, stereo, and RGB-D cameras with both pin-hole and fisheye lens models [s:001].
-- **The Trick:** Instead of treating IMU initialization as a separate phase bolted onto visual SLAM, ORB-SLAM3 formulates inertial-only MAP estimation as a standalone optimization over preintegrated IMU residuals and a bias prior, then seamlessly fuses it with visual bundle adjustment—so the system uses calibrated inertial data from the very first frame rather than waiting 20–30 seconds for convergence [s:007][s:011].
-- **Counterfactual:** Without this unified MAP formulation, the system would still need a slow visual-only initialization phase during which scale is ambiguous and IMU biases are uncalibrated, leaving it vulnerable to tracking loss in texture-poor or fast-motion sequences where prior systems like VINS-Fusion and VI-DSO struggle [s:004][s:013].
+- **One-Sentence Insight:** ORB-SLAM3 is the first system to unify visual, visual–inertial, and multimap SLAM across monocular, stereo, and RGB-D cameras with pin-hole and fisheye lens models, achieving two to ten times more accuracy than previous approaches by fully relying on maximum a posteriori (MAP) estimation even during IMU initialization [s:001].
+- **The Trick:** A tightly integrated visual–inertial MAP estimator that initializes IMU parameters in a few seconds and uses them from the very beginning, combined with a novel place-recognition method with improved recall that lets the system survive long periods of poor visual information by starting new maps that are seamlessly merged into a single Atlas [s:001][s:011].
+- **Counterfactual:** Without the fast MAP-based IMU initialization, the system would need 20–30 seconds for visual–inertial BA to converge within 1% scale error (as VI-DSO requires), leaving a long window of uncalibrated, inaccurate tracking during which the system could become lost and unable to recover [s:004][s:011].
 
 ## 1. What Was the Problem?
-Existing visual and visual–inertial SLAM systems could not simultaneously handle monocular, stereo, and RGB-D cameras, support multiple camera models (pin-hole and fisheye), and survive long periods of tracking loss by building and merging multiple maps [s:001]. Prior visual–inertial systems relied on slow initialization procedures—VI-DSO, for instance, needed 20–30 seconds of visual–inertial bundle adjustment to converge within 1% scale error—during which the system operated without metric scale or calibrated IMU biases [s:004]. When tracking was lost for extended periods, most systems simply failed rather than starting a new map and later merging it with the old one [s:008]. The lack of a unified library meant practitioners had to choose between visual-only robustness and visual–inertial accuracy, with no single open-source system covering all sensor configurations and multi-session scenarios [s:002][s:003].
+Prior visual SLAM systems could not robustly handle all three major modalities—monocular, stereo, and RGB-D cameras—under both visual-only and visual–inertial configurations within a single library [s:001]. Visual-only systems fail during long periods of poor visual information, such as textureless corridors or fast motion blur, because they lack any complementary sensing to maintain pose estimation [s:013]. Visual–inertial systems suffered from slow IMU initialization that took 20–30 seconds to converge within 1% scale error, leaving the system without metric scale and accurate inertial calibration during a critical startup window [s:004]. Furthermore, no existing system could handle multisession SLAM—processing multiple sequential sessions in the same environment—by automatically detecting when revisited areas belong to a different map and seamlessly merging them into a coherent global Atlas [s:001][s:009]. The bottleneck was not any single algorithmic component but the tight integration of MAP estimation, fast IMU initialization, and multimap management into a real-time-capable system that works across all sensor configurations [s:002][s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The core bottleneck was the decoupling of IMU initialization from the main SLAM pipeline. Systems like VI-DSO ran a dedicated visual–inertial bundle adjustment for 20–30 seconds before the system could produce metric-scale estimates, wasting time and risking tracking failure during initialization [s:004]. ORB-SLAM VI, the direct predecessor, used a slower initialization that delayed inertial calibration, leaving the system unable to exploit IMU data early [s:011]. On the mapping side, prior systems used DBoW2 bag-of-words place recognition but lacked a mechanism to merge maps built during separate tracking-loss episodes, so relocalization to a previous map was the only recovery path—if relocalization failed, the old map was effectively abandoned [s:008]. Additionally, the camera model was hardcoded into the SLAM equations, making it painful to support fisheye lenses or new projection models without rewriting core code [s:003].
+The core bottleneck was that visual–inertial initialization was treated as a separate phase decoupled from the main SLAM optimization loop [s:002]. Systems like VI-DSO relied on visual–inertial bundle adjustment that took 20–30 seconds to converge within 1% scale error, meaning the system operated without accurate inertial calibration during a critical startup period [s:004]. ORB-SLAM VI's slower IMU initialization meant it could not use inertial information from the very beginning of tracking, degrading accuracy and robustness compared to systems that could immediately leverage IMU data [s:011]. For multisession operation, prior systems used DBoW2 bag-of-words place recognition but lacked a mechanism to seamlessly merge separate maps when the system detected it had revisited a previously mapped area [s:008]. Without map merging, each session produced an isolated map, preventing the system from building a coherent global representation and reusing prior knowledge across sessions [s:009][s:014]. The real bottleneck was architectural: no system tightly coupled fast MAP-based IMU initialization with multimap management and a camera-model-agnostic representation [s:002][s:003].
 
 ## 3. What Solution Worked
-ORB-SLAM3 introduces three tightly coupled innovations. First, a fast MAP-based IMU initialization that runs concurrently with visual SLAM: the system solves an inertial-only MAP problem (equation 8) using preintegrated IMU measurements and a Gaussian prior on biases, then feeds the calibrated biases and scale back into the full visual–inertial bundle adjustment [s:007]. Second, a multimap system with a novel place-recognition method that, upon tracking loss, starts a new map and later seamlessly merges it with a stored map via a two-step welding procedure: a local welding window around covisible keyframes followed by pose-graph optimization to propagate corrections across the full merged map [s:009]. Third, an abstract camera representation that decouples the SLAM code from any specific projection model, allowing pin-hole and fisheye cameras to be supported by simply providing projection, unprojection, and Jacobian functions [s:003].
+ORB-SLAM3's solution is a tightly integrated visual–inertial SLAM system that fully relies on MAP estimation, even during IMU initialization, resulting in real-time robust operation in small and large, indoor and outdoor environments [s:001]. The system initializes IMU parameters in a few seconds using a novel MAP-estimation technique and uses them from the very beginning, rather than waiting for a separate convergence phase [s:011]. The second major component is a multiple map system relying on a new place recognition method with improved recall that lets ORB-SLAM3 survive long periods of poor visual information: when it gets lost, it starts a new map that will be seamlessly merged with previous maps when the system revisits a known area [s:001]. The map merging process brings the active map into the reference frame of the stored map through a welding window defined by covisibility graph neighbors, then propagates corrections via pose graph optimization [s:009]. An abstract camera representation makes the SLAM code agnostic of the camera model, allowing pin-hole and fisheye models to be added by providing their projection, unprojection, and Jacobian functions [s:003].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Preintegrate IMU measurements** between consecutive visual frames to obtain ΔR, Δv, Δp and covariance Σ_I, formulated on manifolds so that rotation errors are handled via the Log map from SO(3) to R³ [s:006].
-2. **Formulate inertial-only MAP estimation** as minimizing ‖b‖²_{Σ_b⁻¹} + Σ ‖r_I‖²_{Σ_I⁻¹}, where the visual up-to-scale trajectory is held constant and a prior on IMU biases prevents drift [s:007].
-3. **Initialize IMU parameters in the mapping thread** using this MAP technique, refining biases and scale concurrently with visual bundle adjustment—no separate slow initialization phase is needed [s:005].
-4. **Run visual–inertial bundle adjustment** combining inertial residuals (equation 2) and reprojection errors (equation 3) in a local window of keyframes, maintaining real-time performance [s:006].
-5. **Detect tracking loss** and, if it persists beyond 15 seconds post-initialization, start a new active map while storing the old map in the Atlas [s:008].
-6. **Perform place recognition** via DBoW2 bag-of-words matching between the active map and stored Atlas maps; once a match is confirmed with sufficient inliers and roll-angle consistency, launch map merging [s:008][s:009].
-7. **Merge maps in two stages:** first weld a local window of covisible keyframes from both maps, then propagate the correction via pose-graph optimization across the entire merged map [s:009].
-8. **Launch full bundle adjustment** in an independent thread after loop correction or map merging, refining the global map without blocking real-time tracking [s:005].
+1. **Preintegrated IMU measurements** between consecutive visual frames yield rotation, velocity, and position increments (ΔR, Δv, Δp) plus a covariance matrix Σ_I, formulated on manifolds using Lie group logarithmic maps [s:006].
+2. **Inertial residuals** are computed as the difference between preintegrated measurements and predicted values from current state estimates, covering rotation, velocity, and position errors [s:006].
+3. **Reprojection errors** between frame i and 3-D point j are computed using the camera projection function Π applied to the transformed point, combining visual and inertial residuals in the MAP optimization [s:006].
+4. **MAP estimation** maximizes the posterior distribution by minimizing the sum of squared Mahalanobis distances of inertial residuals plus a prior residual forcing IMU biases close to zero, weighted by their respective covariance matrices [s:007].
+5. **Fast IMU initialization** uses this MAP formulation to calibrate the inertial sensor in a few seconds and use it from the very beginning, enabling completion of all EuRoC sequences with better accuracy than ORB-SLAM VI [s:011].
+6. **Multimap management** detects when the system is lost and starts a new active map; if the system gets lost within 15 seconds after IMU initialization, the map is discarded to prevent accumulating inaccurate maps [s:008].
+7. **Map merging** assembles a welding window from covisibility graph neighbors of matching keyframes, performs local merging, then propagates corrections to the rest of the merged map via pose graph optimization [s:009].
+8. **Loop closing** uses DBoW2 bag-of-words place recognition for long-term data association, detecting common regions between the active map and the whole Atlas at keyframe rate [s:005][s:008].
 
 ## 5. Concrete Walkthrough / Core Equation
-Let us verify the inertial position residual from equation (2) of the paper. The residual measures the discrepancy between the preintegrated position increment Δp and the position increment predicted by the current state estimate (position, velocity, gravity, and time interval) [s:006]. Specifically: r_Δp = R_i^T (p_j − p_i − v_i Δt − ½ g Δt²) − Δp [s:006]. We construct a small numerical example with known values and confirm the residual computation [d:toy_check].
+Consider the inertial residual for velocity from equation (2) in the paper: r_Δv = R_i^T (v_{i+1} − v_i − gΔt) − Δv_{i,i+1} [s:006]. This residual measures the discrepancy between the predicted velocity change (from current velocity state and gravity) and the preintegrated IMU measurement. Let us verify this identity with concrete numbers. Suppose frame i has velocity v_i = [1, 0, 0], frame i+1 has velocity v_{i+1} = [3, 1, 0], gravity g = [0, 0, −9.81], time interval Δt = 0.1 s, and the preintegrated velocity increment Δv_{i,i+1} = [0.2, 0.1, 0.981]. If R_i is the identity rotation, the residual should equal R_i^T(v_{i+1} − v_i − gΔt) − Δv_{i,i+1} = [3−1−0, 1−0−0, 0−0−(−9.81)(0.1)] − [0.2, 0.1, 0.981] = [2, 1, 0.981] − [0.2, 0.1, 0.981] = [1.8, 0.9, 0] [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Known state at frame i
-p_i = np.array([1.0, 2.0, 3.0])
-v_i = np.array([0.5, 0.0, 0.1])
+# State velocities
+v_i = np.array([1.0, 0.0, 0.0])
+v_i1 = np.array([3.0, 1.0, 0.0])
+
+# Gravity and time interval
 g = np.array([0.0, 0.0, -9.81])
-dt = 0.1  # time interval
+dt = 0.1
 
-# Compute p_j via constant-acceleration model (equation 2 rearranged)
-p_j = p_i + v_i * dt + 0.5 * g * dt**2
+# Preintegrated velocity increment (from IMU)
+delta_v = np.array([0.2, 0.1, 0.981])
 
-# Preintegrated measurement equals the true kinematic increment
-delta_p = p_j - p_i - v_i * dt - 0.5 * g * dt**2
-
-# Rotation is identity for simplicity
+# Identity rotation R_i
 R_i = np.eye(3)
 
-# Compute residual per equation (2):
-# r_dp = R_i^T (p_j - p_i - v_i*dt - 0.5*g*dt^2) - delta_p
-predicted_increment = p_j - p_i - v_i * dt - 0.5 * g * dt**2
-assert np.allclose(predicted_increment, delta_p, atol=1e-14), \
-    f"Predicted increment {predicted_increment} should equal delta_p {delta_p}"
+# Compute inertial velocity residual per equation (2)
+# r_dv = R_i^T (v_{i+1} - v_i - g*dt) - delta_v
+predicted_dv = v_i1 - v_i - g * dt  # = [2, 1, 0.981]
+r_dv = R_i.T @ predicted_dv - delta_v
 
-r_dp = R_i.T @ predicted_increment - delta_p
-assert np.allclose(r_dp, np.zeros(3), atol=1e-14), \
-    f"Residual should vanish for consistent state, got {r_dp}"
-
-# Now perturb delta_p to simulate measurement noise
-delta_p_noisy = delta_p + np.array([0.001, 0.0, 0.0])
-r_dp_noisy = R_i.T @ predicted_increment - delta_p_noisy
-assert np.allclose(r_dp_noisy, np.array([-0.001, 0.0, 0.0]), atol=1e-14), \
-    f"Noisy residual should be negative of noise, got {r_dp_noisy}"
+# Expected: [1.8, 0.9, 0.0]
+expected = np.array([1.8, 0.9, 0.0])
+assert np.allclose(r_dv, expected, atol=1e-10), f"Residual mismatch: {r_dv}"
 ```
-
-The residual is zero when the state prediction matches the preintegrated measurement exactly, and equals the negative of the measurement noise otherwise—confirming the algebraic identity in equation (2) [s:006][d:toy_check].
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-On the EuRoC dataset, ORB-SLAM3 completes all 11 sequences across all four sensor configurations (monocular, monocular–inertial, stereo, stereo–inertial), whereas prior systems like VINS-Fusion and Kimera fail on some sequences [s:010][s:011]. In stereo-inertial mode, ORB-SLAM3 is three to four times more accurate than Kimera and VINS-Fusion, with accuracy only approached by BASALT—a native stereo-inertial system that could not complete sequence V203 due to missing camera frames [s:011]. On TUM-VI, the system handles fisheye lenses and sequences with almost total lack of visual features where pure visual systems are lost [s:013]. For AR/VR room sequences, stereo-inertial SLAM brings error below 1 cm [s:014]. However, the system has known limitations: pure rotations during exploration prevent depth estimation in monocular-inertial mode, and slow motions or flat-road driving without roll/pitch rotations make IMU initialization difficult [s:015]. In those cases, stereo SLAM or CNN-based monocular depth estimation is recommended as alternatives [s:015].
+In stereo-inertial configuration on the EuRoC dataset, ORB-SLAM3 is three to four times more accurate than Kimera and VINS-Fusion, with its accuracy only approached by BASALT, which could not complete sequence V203 where some frames from one of the cameras are missing [s:011]. On the TUM-VI benchmark, ORB-SLAM3's stereo-inertial SLAM brings error below 1 cm, making it an excellent choice for AR/VR applications [s:014]. The system completes all EuRoC sequences, whereas prior systems like ORB-SLAM VI could not, due to the fast IMU initialization that calibrates the inertial sensor in a few seconds and uses it from the very beginning [s:011]. The system breaks down in specific scenarios: for applications with slow motions or without roll and pitch rotations, such as a car in a flat area, IMU sensors can be difficult to initialize, and in those cases stereo SLAM without IMU is recommended [s:015]. Pure rotations during exploration with monocular-inertial configuration would not allow depth estimation [s:015]. Additionally, for Machine Hall sequences with greater depth scenes, stereo triangulation becomes less precise, leading to slightly lower accuracy in those specific cases [s:011].
