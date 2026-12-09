@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3068975",
+  "md_path": "streams/mathematics/solved/2011-proc-an-open-source-package-for-r-and-s-to-analyze-and-compare-roc-c-pmc-3068975.md",
+  "md_sha256": "b7c15d9f60fc08f2f3a4241c973823059575a0aa2fe4bfab7f7ed0bfd1afb008",
+  "source_sha256": "ac15fb55d5cb9e93416b8c24022c2bf1d3dec8999f80e8139a427ccfbfd89b82",
+  "canonical_title": "pROC: an open-source package for R and S+ to analyze and compare ROC curves",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:18:14.165027+00:00"
+}
