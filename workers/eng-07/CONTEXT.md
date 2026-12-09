@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:33 UTC] `W2919496064` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a synthesis/review letter that quantifies global trends in marine heatwave
 frequency and intensity, compiles a meta-analysis of
 - [2026-12-09 02:38 UTC] `W3190581971` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:40 UTC] `PMC-7175860` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a broad descriptive survey/review of the early SARS-CoV-2 pandemic. Spans s:002–s:008 provide epidemiological statistics (case
@@ -27,3 +26,4 @@ frequency and intensity, compiles a meta-analysis of
 - [2026-12-09 02:45 UTC] `PMC-3562447` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports large-scale observational correlations between tree species richness and multiple ecosystem services (biomass, soil carbon
 - [2026-12-09 02:45 UTC] `W2158662288` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:48 UTC] `PMC-5437046` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
+- [2026-12-09 02:48 UTC] `W2485420366` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
