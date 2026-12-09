@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2003.02681",
+  "md_path": "streams/computer-science/solved/2020-stochastic-linear-contextual-bandits-with-diverse-contexts-arxiv-2003.02681.md",
+  "md_sha256": "8f3576a21be82f2c13c776b01c5593369373f14359bd90676878703e91d09f38",
+  "source_sha256": "fc1ceeb7f58ed62bb20bc296f35bd00e699c1f20aedd10456199894d46f9301d",
+  "canonical_title": "Stochastic Linear Contextual Bandits with Diverse Contexts",
+  "canonical_year": 2020,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:32:42.564625+00:00"
+}
