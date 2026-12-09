@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2788650779",
+  "md_path": "streams/mathematics/solved/2013-ggmap-spatial-visualization-with-ggplot2-w2788650779.md",
+  "md_sha256": "1fbfbcefee744ce6791eec18f5bdd017e1400f058f766a18a3d87e4af091d7fd",
+  "source_sha256": "0533eb186e5af16cb01f032c741baba2e6b72f85b746873363730a27f3976a3c",
+  "canonical_title": "ggmap: Spatial Visualization with ggplot2",
+  "canonical_year": 2013,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:56:55.433825+00:00"
+}
