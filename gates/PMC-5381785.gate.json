@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5381785",
+  "md_path": "streams/ai-solved-science/solved/2017-multiagent-cooperation-and-competition-with-deep-reinforcement-learn-pmc-5381785.md",
+  "md_sha256": "3396fbb9a2a930376c41437a8846be40507f88be690b311bb4c4d24caf783381",
+  "source_sha256": "238f3aa9d2c8a7e62168008d42e259eab895fab9521d97f119485b4b40c3c08d",
+  "canonical_title": "Multiagent cooperation and competition with deep reinforcement learning",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:31:28.599943+00:00"
+}
