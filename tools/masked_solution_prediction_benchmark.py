@@ -29,15 +29,39 @@ EXCLUDED_OPS = {"unclassified_novel", "problem_reduction_or_unified_interface", 
 SPECIFIC_OPS = [op for op in SCHEMA["operator_classes"] if op not in {"unclassified_novel"}]
 
 
+import concurrent.futures
+import requests as _rq
+import run_specialized_5squad_pipeline as _P
+
+_FLEET = None
+
+def _call_one(idx_and_req: tuple[int, dict[str, Any]]) -> str:
+    idx, req = idx_and_req
+    global _FLEET
+    eids = sorted(_FLEET.eng_info.keys())
+    for attempt in range(4):
+        info = _FLEET.eng_info[eids[(idx + attempt * 5) % len(eids)]]
+        hdrs = {"Content-Type": "application/json"}
+        if info.get("gw_key"):
+            hdrs["Authorization"] = f"Bearer {info['gw_key']}"
+        try:
+            r = _rq.post(f"{info['local_url']}/v1/chat/completions", headers=hdrs, json=req, timeout=(4.0, 75.0))
+            if r.status_code == 200:
+                return ((r.json().get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+        except Exception:
+            pass
+    return ""
+
 def _batch_chat(reqs: list[dict[str, Any]]) -> list[str]:
-    payload = json.dumps({"requests": reqs}).encode("utf-8")
-    r = urllib.request.Request("http://127.0.0.1:8890/v1/chat/completions/batch", data=payload, headers={"Content-Type": "application/json"})
-    resp = json.loads(urllib.request.urlopen(r, timeout=180).read().decode("utf-8"))
-    out = []
-    for item in resp.get("results") or []:
-        ch = (item.get("choices") or [{}])[0]
-        out.append((ch.get("message") or {}).get("content") or "")
-    return out
+    global _FLEET
+    if _FLEET is None:
+        _FLEET = _P.FleetManager()
+        for b in _P.BOXES:
+            for g in range(4):
+                eid = f"eng-{b['base_eng'] + g:02d}"
+                _FLEET.eng_info[eid] = {"local_url": f"http://127.0.0.1:{b['local_port_base'] + g}", "gw_key": ""}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        return list(ex.map(_call_one, enumerate(reqs)))
 
 
 def _parse_json_obj(txt: str) -> dict[str, Any]:
@@ -82,7 +106,7 @@ def run_benchmark(max_items: int = 30) -> dict[str, Any]:
                    (n.operator_json::jsonb)->>'operator_class' AS gt_op,
                    n.path
             FROM nodes n
-            WHERE n.kind = 'solved_problem' AND n.year >= 2025
+            WHERE n.kind = 'solved_problem' AND (n.id LIKE 'ARXIV-25%' OR n.id LIKE 'ARXIV-26%')
             ORDER BY n.id
         """).fetchall()
 
