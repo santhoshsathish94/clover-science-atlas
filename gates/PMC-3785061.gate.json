@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3785061",
+  "md_path": "streams/biology-genetics/solved/2013-global-epigenomic-reconfiguration-during-mammalian-brain-development-pmc-3785061.md",
+  "md_sha256": "b3f3f5bb41c72f5ec26037288e0cce1ce5959fba7aeaec2b46b2193a1eceadd0",
+  "source_sha256": "c91a5ea671e86c90f2607b737ee3e96fe5dd2db542e13c78b8f943a38d50eac8",
+  "canonical_title": "Global Epigenomic Reconfiguration During Mammalian Brain Development",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:38:08.351714+00:00"
+}
