@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5437046",
+  "md_path": "streams/earth-climate/solved/2017-doubling-of-coastal-flooding-frequency-within-decades-due-to-sea-lev-pmc-5437046.md",
+  "md_sha256": "feb949a34fcfb5dcb4ec7b156ad7a0df1dd245fae64d7c6760aff83828085d38",
+  "source_sha256": "6f633d0786b824de059936f42953eceaeb4135061b1ea7c86605aaee63ebf119",
+  "canonical_title": "Doubling of coastal flooding frequency within decades due to sea-level rise",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:48:38.945141+00:00"
+}

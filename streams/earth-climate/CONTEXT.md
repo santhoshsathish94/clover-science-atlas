@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:33 UTC] `W1989120577` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 02:33 UTC] `W2919496064` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a synthesis/review letter that quantifies global trends in marine heatwave
 frequency and intensity, compiles a meta-analysis of
 - [2026-12-09 02:38 UTC] `W3190581971` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -19,3 +18,4 @@ frequency and intensity, compiles a meta-analysis of
 - [2026-12-09 02:44 UTC] `PMC-3290560` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:45 UTC] `PMC-3562447` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports large-scale observational correlations between tree species richness and multiple ecosystem services (biomass, soil carbon
 - [2026-12-09 02:45 UTC] `W2158662288` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:48 UTC] `PMC-5437046` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
