@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7738004",
+  "md_path": "streams/chemistry/solved/2020-from-pd-oac-2-to-chiral-catalysts-the-discovery-and-development-of-b-pmc-7738004.md",
+  "md_sha256": "b7ca7d75b4c87f6e3f9ae5e0571ab40f3102fa4b18c63c87d077c46db6b87c6b",
+  "source_sha256": "63c947941f82549c4a361849c921f9e248fc11e5ad6c2a8083957ad56541a0aa",
+  "canonical_title": "From Pd(OAc)2 to Chiral Catalysts: The Discovery and Development of Bifunctional Mono-N-Protected Amino Acid Ligands for Diverse C\u2013H Functionalization Reactions",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:08:02.064878+00:00"
+}
