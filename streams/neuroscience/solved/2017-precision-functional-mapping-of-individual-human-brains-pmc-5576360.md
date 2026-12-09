@@ -175,19 +175,7 @@ breaks_obstacle:
 - low-snr-noise-induced-spurious-edges
 - group-averaging-erases-individual-variability
 - short-scan-graph-measure-bias
-depends_on:
-- id: PMC-3493743
-  span: s:002
-- id: PMC-3758404
-  span: s:002
-- id: PMC-6309730
-  span: s:002
-- id: PMC-4019210
-  span: s:002
-- id: PMC-5705698
-  span: s:002
-- id: PMC-3779648
-  span: s:002
+depends_on: []
 combines_with:
 - W2123341385
 - ARXIV-2006.05113

@@ -184,16 +184,8 @@ uses:
 breaks_obstacle:
 - cannot-distinguish-stable-strain-from-transient-induction
 depends_on:
-- id: PMC-2943511
-  span: s:005
 - id: PMC-2691647
   span: s:005
-- id: PMC-3769938
-  span: s:005
-- id: PMC-2861655
-  span: s:005
-- id: W2093353037
-  span: s:039
 combines_with: []
 provenance:
   memory_snapshot_sha: 423e5b847697

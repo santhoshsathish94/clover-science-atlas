@@ -12,133 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3302ddb05cbdb0490153468635853c1e8c5d506fb396a404e449df01aa85f07d
-one_sentence_insight: Training a DNA methylation clock to predict a clinical composite of nine biomarkers
-  rather than chronological age yields a far stronger predictor of mortality and healthspan.
-the_trick: Replace the regression target from chronological age to a "phenotypic age" score built via
-  Cox penalized regression on 42 clinical biomarkers (yielding 9 selected biomarkers plus age), then fit
-  an elastic-net model on 20,169 CpGs to predict this composite. Because the target now encodes physiological
-  dysregulation rather than calendar time, the selected CpGs capture the rate at which an individual's
-  biology diverges from their birth certificate, which is the signal that actually predicts death and
-  disease.
-counterfactual: Without the phenotypic-age target, the elastic-net would select only CpGs whose methylation
-  drifts monotonically with calendar time, systematically excluding the CpGs that signal accelerated or
-  decelerated biological aging. The resulting clock would show only small-to-moderate mortality associations,
-  as the first-generation Hannum and Horvath clocks did.
+one_sentence_insight: Training a DNA methylation clock to predict a clinical composite
+  of nine biomarkers rather than chronological age yields a far stronger predictor
+  of mortality and healthspan.
+the_trick: Replace the regression target from chronological age to a "phenotypic age"
+  score built via Cox penalized regression on 42 clinical biomarkers (yielding 9 selected
+  biomarkers plus age), then fit an elastic-net model on 20,169 CpGs to predict this
+  composite. Because the target now encodes physiological dysregulation rather than
+  calendar time, the selected CpGs capture the rate at which an individual's biology
+  diverges from their birth certificate, which is the signal that actually predicts
+  death and disease.
+counterfactual: Without the phenotypic-age target, the elastic-net would select only
+  CpGs whose methylation drifts monotonically with calendar time, systematically excluding
+  the CpGs that signal accelerated or decelerated biological aging. The resulting
+  clock would show only small-to-moderate mortality associations, as the first-generation
+  Hannum and Horvath clocks did.
 enabling_conditions:
-- A large clinical cohort (NHANES III) with 42 measured biomarkers and longitudinal mortality follow-up
-  sufficient to fit a stable Cox penalized regression.
-- An independent validation cohort (NHANES IV) confirming the clinical phenotypic age score predicts all-cause
-  mortality (HR=1.09 per year, p=3.8E-49) before using it as a training target.
-- High-throughput Illumina 450K methylation arrays providing 20,169 CpG measurements in whole blood from
-  the InCHIANTI training cohort.
-- Multiple independent cohorts (WHI, FHS, NAS, JHS) with both methylation data and mortality follow-up
-  for external validation.
+- A large clinical cohort (NHANES III) with 42 measured biomarkers and longitudinal
+  mortality follow-up sufficient to fit a stable Cox penalized regression.
+- An independent validation cohort (NHANES IV) confirming the clinical phenotypic
+  age score predicts all-cause mortality (HR=1.09 per year, p=3.8E-49) before using
+  it as a training target.
+- High-throughput Illumina 450K methylation arrays providing 20,169 CpG measurements
+  in whole blood from the InCHIANTI training cohort.
+- Multiple independent cohorts (WHI, FHS, NAS, JHS) with both methylation data and
+  mortality follow-up for external validation.
 problem_structure:
-  objects: 'A vector of 20,169 CpG methylation levels (continuous, 0–1) measured from whole-blood DNA,
-    and a composite clinical phenotypic age scalar (units: years) derived from 9 biomarkers plus chronological
-    age via Cox penalized regression.'
-  unknown: A sparse weight vector over the 513 selected CpGs that, when dotted with the methylation vector,
-    predicts phenotypic age as accurately as possible.
-  constraints: Elastic-net L1+L2 penalty with 10-fold cross-validation enforces sparsity and prevents
-    overfitting on the ~900-sample InCHIANTI training set; the methylation matrix is high-dimensional
-    (20,169 features) relative to sample size, requiring strong regularization.
-  objective: Minimize prediction error of phenotypic age (a mortality-relevant composite) while maximizing
-    the selected CpGs' ability to predict mortality and morbidity in independent cohorts.
-  regime: High-dimensional regression (p >> n) with moderate sample sizes (~900 training, ~7,000 validation);
-    the problem lives in the regime where elastic-net sparsity is essential to avoid overfitting.
-  invariants: The 9 clinical biomarkers selected by the Cox model in NHANES III are held fixed as the
-    phenotypic-age target definition; the 513-CpG weight vector is frozen after training on InCHIANTI
-    and applied unchanged to all validation cohorts.
+  objects: 'A vector of 20,169 CpG methylation levels (continuous, 0–1) measured from
+    whole-blood DNA, and a composite clinical phenotypic age scalar (units: years)
+    derived from 9 biomarkers plus chronological age via Cox penalized regression.'
+  unknown: A sparse weight vector over the 513 selected CpGs that, when dotted with
+    the methylation vector, predicts phenotypic age as accurately as possible.
+  constraints: Elastic-net L1+L2 penalty with 10-fold cross-validation enforces sparsity
+    and prevents overfitting on the ~900-sample InCHIANTI training set; the methylation
+    matrix is high-dimensional (20,169 features) relative to sample size, requiring
+    strong regularization.
+  objective: Minimize prediction error of phenotypic age (a mortality-relevant composite)
+    while maximizing the selected CpGs' ability to predict mortality and morbidity
+    in independent cohorts.
+  regime: High-dimensional regression (p >> n) with moderate sample sizes (~900 training,
+    ~7,000 validation); the problem lives in the regime where elastic-net sparsity
+    is essential to avoid overfitting.
+  invariants: The 9 clinical biomarkers selected by the Cox model in NHANES III are
+    held fixed as the phenotypic-age target definition; the 513-CpG weight vector
+    is frozen after training on InCHIANTI and applied unchanged to all validation
+    cohorts.
 failed_attempts:
 - approach: Hannum 2013 DNA methylation clock trained on chronological age
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Training on chronological age as the regression target selects only CpGs that drift with
-    calendar time, which conflates biological aging rate with mere passage of time; in joint models Hannum
-    showed no significant association with mortality once DNAm PhenoAge was included.
+  why_it_failed: Training on chronological age as the regression target selects only
+    CpGs that drift with calendar time, which conflates biological aging rate with
+    mere passage of time; in joint models Hannum showed no significant association
+    with mortality once DNAm PhenoAge was included.
   span: s:003
 - approach: Horvath 2013 DNA methylation clock trained on chronological age
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Horvath clock's chronological-age target inherently excludes CpGs whose methylation
-    signals departure of biological age from calendar age; in joint mortality models Horvath DNAm Age
-    became negatively associated with mortality, indicating it captured confounding temporal drift rather
-    than health-relevant aging acceleration.
+  why_it_failed: The Horvath clock's chronological-age target inherently excludes
+    CpGs whose methylation signals departure of biological age from calendar age;
+    in joint mortality models Horvath DNAm Age became negatively associated with mortality,
+    indicating it captured confounding temporal drift rather than health-relevant
+    aging acceleration.
   span: s:016
 operator_interface:
   requires:
-  - A high-dimensional feature space (e.g., thousands of molecular or genomic measurements per sample)
-  - A composite clinical or outcome-based target variable that encodes a latent rate or severity beyond
-    a trivial covariate
-  - A training cohort with longitudinal or survival follow-up sufficient to fit the composite target via
-    penalized survival regression
-  - Sufficient sample size relative to feature dimensionality to permit sparse regularization (p >> n
-    regime)
+  - A high-dimensional feature space (e.g., thousands of molecular or genomic measurements
+    per sample)
+  - A composite clinical or outcome-based target variable that encodes a latent rate
+    or severity beyond a trivial covariate
+  - A training cohort with longitudinal or survival follow-up sufficient to fit the
+    composite target via penalized survival regression
+  - Sufficient sample size relative to feature dimensionality to permit sparse regularization
+    (p >> n regime)
   produces:
-  - A sparse weighted linear predictor over a small subset of features that estimates a latent biological
-    or physiological rate
-  - A scalar score whose deviation from the trivial covariate (e.g., chronological age) captures inter-individual
-    heterogeneity in decline rate
-  - Cross-tissue or cross-domain transferability of the sparse predictor despite single-domain training
+  - A sparse weighted linear predictor over a small subset of features that estimates
+    a latent biological or physiological rate
+  - A scalar score whose deviation from the trivial covariate (e.g., chronological
+    age) captures inter-individual heterogeneity in decline rate
+  - Cross-tissue or cross-domain transferability of the sparse predictor despite single-domain
+    training
   conflicts_with:
-  - When the composite target is unavailable or cannot be validated in an independent cohort, the pipeline
-    degenerates to predicting the trivial covariate
-  - When the feature space is low-dimensional relative to sample size, sparse regularization provides
-    no selection benefit and the operator reduces to dense regression
+  - When the composite target is unavailable or cannot be validated in an independent
+    cohort, the pipeline degenerates to predicting the trivial covariate
+  - When the feature space is low-dimensional relative to sample size, sparse regularization
+    provides no selection benefit and the operator reduces to dense regression
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a trivially predictable covariate as the regression target with a composite
-    outcome-derived score, then apply sparse penalized regression to discover which high-dimensional features
-    predict the composite, yielding a biomarker that captures latent inter-individual rate differences
-    rather than mere covariate tracking.
+  abstract_form: 'Replace a trivially predictable covariate as the regression target
+    with a composite outcome-derived score, then apply sparse penalized regression
+    to discover which high-dimensional features predict the composite, yielding a
+    biomarker that captures latent inter-individual rate differences rather than mere
+    covariate tracking.
 
     '
-  before_state: 'A high-dimensional feature matrix and a trivially predictable covariate (e.g., elapsed
-    time) as the sole regression target; a penalized regression selects features that track the covariate
-    but cannot distinguish fast-declining from slow-declining instances at the same covariate value.
+  before_state: 'A high-dimensional feature matrix and a trivially predictable covariate
+    (e.g., elapsed time) as the sole regression target; a penalized regression selects
+    features that track the covariate but cannot distinguish fast-declining from slow-declining
+    instances at the same covariate value.
 
     '
-  obstacle: 'The regression target is confounded with the trivial covariate: any feature predictive of
-    the covariate is selected, crowding out features that signal deviation of the latent rate from the
-    covariate, so the resulting predictor has only weak association with downstream outcomes.
+  obstacle: 'The regression target is confounded with the trivial covariate: any feature
+    predictive of the covariate is selected, crowding out features that signal deviation
+    of the latent rate from the covariate, so the resulting predictor has only weak
+    association with downstream outcomes.
 
     '
-  transformation: '(1) Construct a composite target by fitting a penalized survival model on a panel of
-    measurable outcome indicators plus the trivial covariate, producing a scalar score in covariate-equivalent
-    units. (2) Re-run sparse penalized regression of the high-dimensional features on this composite target
-    instead of the trivial covariate, selecting a small subset of features whose weighted combination
+  transformation: '(1) Construct a composite target by fitting a penalized survival
+    model on a panel of measurable outcome indicators plus the trivial covariate,
+    producing a scalar score in covariate-equivalent units. (2) Re-run sparse penalized
+    regression of the high-dimensional features on this composite target instead of
+    the trivial covariate, selecting a small subset of features whose weighted combination
     estimates the latent rate.
 
     '
-  invariant_exploited: 'The composite target decomposes the trivial covariate into a baseline component
-    and a residual rate component; sparse regularization on the composite target preferentially selects
-    features that load on the residual rate, which are invisible to regression on the covariate alone.
+  invariant_exploited: 'The composite target decomposes the trivial covariate into
+    a baseline component and a residual rate component; sparse regularization on the
+    composite target preferentially selects features that load on the residual rate,
+    which are invisible to regression on the covariate alone.
 
     '
-  cost_paid: 'Requires an external cohort with longitudinal outcome data to construct and validate the
-    composite target; the composite target itself is model-dependent (coefficients from penalized survival
-    regression), introducing a layer of estimation uncertainty; the final sparse predictor is tissue-
-    or domain-specific unless cross-domain validation confirms transferability.
+  cost_paid: 'Requires an external cohort with longitudinal outcome data to construct
+    and validate the composite target; the composite target itself is model-dependent
+    (coefficients from penalized survival regression), introducing a layer of estimation
+    uncertainty; the final sparse predictor is tissue- or domain-specific unless cross-domain
+    validation confirms transferability.
 
     '
   preconditions:
-  - A panel of measurable outcome indicators with sufficient prognostic signal to construct a composite
-    target via penalized survival regression
-  - An independent validation cohort with outcome follow-up to confirm the composite target predicts the
-    outcome of interest
-  - A high-dimensional feature space where sparse regularization can discriminate informative from noise
-    features
-  - The trivial covariate alone is a poor predictor of the outcome, leaving room for improvement via the
-    composite target
+  - A panel of measurable outcome indicators with sufficient prognostic signal to
+    construct a composite target via penalized survival regression
+  - An independent validation cohort with outcome follow-up to confirm the composite
+    target predicts the outcome of interest
+  - A high-dimensional feature space where sparse regularization can discriminate
+    informative from noise features
+  - The trivial covariate alone is a poor predictor of the outcome, leaving room for
+    improvement via the composite target
   failure_modes:
-  - If the composite target is dominated by the trivial covariate (i.e., outcome indicators add negligible
-    prognostic signal), the sparse regression recovers the same features as direct covariate regression
-  - If the outcome panel is unavailable or not generalizable across populations, the composite target
-    cannot be constructed or validated, collapsing the pipeline
-  - Social, demographic, or environmental confounders in the outcome panel leak into the composite target,
-    causing the feature predictor to encode non-biological variance
-  - The sparse predictor may fail to transfer across domains (tissues, populations) if the selected features
-    are domain-specific and the latent rate is not conserved
+  - If the composite target is dominated by the trivial covariate (i.e., outcome indicators
+    add negligible prognostic signal), the sparse regression recovers the same features
+    as direct covariate regression
+  - If the outcome panel is unavailable or not generalizable across populations, the
+    composite target cannot be constructed or validated, collapsing the pipeline
+  - Social, demographic, or environmental confounders in the outcome panel leak into
+    the composite target, causing the feature predictor to encode non-biological variance
+  - The sparse predictor may fail to transfer across domains (tissues, populations)
+    if the selected features are domain-specific and the latent rate is not conserved
 sources:
 - id: PMC-5940111
   title: An epigenetic biomarker of aging for lifespan and healthspan
@@ -151,12 +170,7 @@ uses:
 - cross-validation-model-selection
 breaks_obstacle:
 - regression-target-conflation-of-calendar-time-with-biological-rate
-depends_on:
-- id: PMC-4015143
-  span: s:003
-  reason: Span s:003 explicitly names Hannum and Horvath DNAm Age clocks as prior work; Horvath (PMC-4015143)
-    trained elastic-net on 7,844 samples to predict chronological age, which is the exact method and target
-    this paper replaces with a clinical composite target.
+depends_on: []
 combines_with:
 - PMC-3218848
 provenance:

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1403.0565
 kind: solved_problem
-title: Fast and Broadband Photoresponse of Few-Layer Black Phosphorus Field-Effect Transistors
+title: Fast and Broadband Photoresponse of Few-Layer Black Phosphorus Field-Effect
+  Transistors
 year: 2014
 streams:
 - materials
@@ -12,140 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 11092ea1d71787b4b62c550585f20a96f9b4cdaee2da9a2bffa1d1bd13dad084
-one_sentence_insight: Few-layer black phosphorus's narrow direct bandgap enables broadband visible-to-NIR
-  photodetection in a fast, gate-tunable field-effect transistor.
-the_trick: Black phosphorus possesses a direct bandgap that shrinks from ~2.0 eV (monolayer) down to ~0.35
-  eV (bulk), which is far narrower than TMDCs like MoS₂ or WS₂, allowing absorption of low-energy near-infrared
-  photons up to ~997 nm. Its layered semiconductor structure supports ambipolar transport, so a single
-  device can operate in both hole and electron regimes by sweeping the gate voltage, while maintaining
-  hole mobility around 100 cm²/V·s for millisecond-scale switching speeds.
-counterfactual: Without black phosphorus's narrow direct bandgap, NIR photodetection would remain limited
-  to materials like InGaAs requiring epitaxial growth on lattice-matched substrates, while TMDC-based
-  detectors are cut off in the visible and graphene lacks any bandgap for semiconducting gain. No existing
-  2D material simultaneously offered a small enough bandgap for NIR absorption and sufficient mobility
-  for fast transistor operation.
+one_sentence_insight: Few-layer black phosphorus's narrow direct bandgap enables broadband
+  visible-to-NIR photodetection in a fast, gate-tunable field-effect transistor.
+the_trick: Black phosphorus possesses a direct bandgap that shrinks from ~2.0 eV (monolayer)
+  down to ~0.35 eV (bulk), which is far narrower than TMDCs like MoS₂ or WS₂, allowing
+  absorption of low-energy near-infrared photons up to ~997 nm. Its layered semiconductor
+  structure supports ambipolar transport, so a single device can operate in both hole
+  and electron regimes by sweeping the gate voltage, while maintaining hole mobility
+  around 100 cm²/V·s for millisecond-scale switching speeds.
+counterfactual: Without black phosphorus's narrow direct bandgap, NIR photodetection
+  would remain limited to materials like InGaAs requiring epitaxial growth on lattice-matched
+  substrates, while TMDC-based detectors are cut off in the visible and graphene lacks
+  any bandgap for semiconducting gain. No existing 2D material simultaneously offered
+  a small enough bandgap for NIR absorption and sufficient mobility for fast transistor
+  operation.
 enabling_conditions:
-- Bulk black phosphorus crystal of high purity (99.998%) available for mechanical exfoliation into few-layer
-  flakes
-- Degenerate SiO₂ (285 nm)/Si substrate providing both back-gating and optical contrast for thin-flake
-  identification
-- Ohmic Ti/Au contact formation enabling linear symmetric I-V curves in both doping regimes
-- Vacuum environment (10⁻⁵ mbar) during measurement to prevent ambient degradation of the b-P surface
-- Thickness control in the 3–8 nm range to balance bandgap tunability with sufficient absorption and mobility
+- Bulk black phosphorus crystal of high purity (99.998%) available for mechanical
+  exfoliation into few-layer flakes
+- Degenerate SiO₂ (285 nm)/Si substrate providing both back-gating and optical contrast
+  for thin-flake identification
+- Ohmic Ti/Au contact formation enabling linear symmetric I-V curves in both doping
+  regimes
+- Vacuum environment (10⁻⁵ mbar) during measurement to prevent ambient degradation
+  of the b-P surface
+- Thickness control in the 3–8 nm range to balance bandgap tunability with sufficient
+  absorption and mobility
 problem_structure:
-  objects: Layered 2D semiconductor flakes (few-layer black phosphorus, 3–8 nm thick) contacted by metal
-    electrodes on a gated substrate, forming a field-effect transistor channel whose conductance is modulated
-    by both gate voltage and incident photon flux.
-  unknown: The spectral range, responsivity, and temporal bandwidth of photoresponse achievable in a 2D-semiconductor
-    FET photodetector, and whether the material's bandgap and mobility are sufficient to cover visible
-    through near-infrared wavelengths with gate-tunable on/off switching.
-  constraints: The channel material must have a nonzero direct bandgap (ruling out graphene), a bandgap
-    small enough to absorb NIR photons (ruling out wide-gap TMDCs), sufficient carrier mobility for fast
-    switching, and environmental/mechanical stability for device fabrication. The metal-semiconductor
-    contacts must form ohmic junctions in at least one doping regime.
-  objective: Demonstrate broadband photodetection (visible to NIR) with measurable responsivity and sub-millisecond-to-millisecond
-    rise/fall times in a single 2D-material FET, with gate-tunable ambipolar operation confirming semiconducting
-    character.
-  regime: Few-layer (3–8 nm) thin-film regime where quantum confinement opens a thickness-dependent direct
-    bandgap, carrier transport is limited by contact Schottky barriers and surface traps rather than bulk
-    scattering, and photon energies span ~1.3 eV (visible) to ~1.24 eV (NIR cutoff).
-  invariants: The direct bandgap of black phosphorus scales inversely with layer number (thickness), the
-    ambipolar transfer characteristic is governed by the flatband voltage (~+10 V) set by natural p-type
-    doping, and the Schottky barrier height at the metal/b-P interface modulates carrier injection asymmetrically
-    between hole and electron regimes.
+  objects: Layered 2D semiconductor flakes (few-layer black phosphorus, 3–8 nm thick)
+    contacted by metal electrodes on a gated substrate, forming a field-effect transistor
+    channel whose conductance is modulated by both gate voltage and incident photon
+    flux.
+  unknown: The spectral range, responsivity, and temporal bandwidth of photoresponse
+    achievable in a 2D-semiconductor FET photodetector, and whether the material's
+    bandgap and mobility are sufficient to cover visible through near-infrared wavelengths
+    with gate-tunable on/off switching.
+  constraints: The channel material must have a nonzero direct bandgap (ruling out
+    graphene), a bandgap small enough to absorb NIR photons (ruling out wide-gap TMDCs),
+    sufficient carrier mobility for fast switching, and environmental/mechanical stability
+    for device fabrication. The metal-semiconductor contacts must form ohmic junctions
+    in at least one doping regime.
+  objective: Demonstrate broadband photodetection (visible to NIR) with measurable
+    responsivity and sub-millisecond-to-millisecond rise/fall times in a single 2D-material
+    FET, with gate-tunable ambipolar operation confirming semiconducting character.
+  regime: Few-layer (3–8 nm) thin-film regime where quantum confinement opens a thickness-dependent
+    direct bandgap, carrier transport is limited by contact Schottky barriers and
+    surface traps rather than bulk scattering, and photon energies span ~1.3 eV (visible)
+    to ~1.24 eV (NIR cutoff).
+  invariants: The direct bandgap of black phosphorus scales inversely with layer number
+    (thickness), the ambipolar transfer characteristic is governed by the flatband
+    voltage (~+10 V) set by natural p-type doping, and the Schottky barrier height
+    at the metal/b-P interface modulates carrier injection asymmetrically between
+    hole and electron regimes.
 failed_attempts:
 - approach: TMDC-based photodetectors (MoS₂, WS₂, GaSe, GaS)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: TMDCs possess large bandgaps that set a short-wavelength cutoff excluding near-infrared
-    detection entirely; their measured cutoff wavelengths were shorter than b-P's ~997 nm, and they exhibited
-    relatively slow photoresponse times that bottlenecked speed performance.
+  why_it_failed: TMDCs possess large bandgaps that set a short-wavelength cutoff excluding
+    near-infrared detection entirely; their measured cutoff wavelengths were shorter
+    than b-P's ~997 nm, and they exhibited relatively slow photoresponse times that
+    bottlenecked speed performance.
   span: s:014
 - approach: Graphene-based optoelectronic devices
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Graphene has no intrinsic bandgap, which eliminates its applicability in semiconducting
-    and optoelectronic devices requiring on/off switching and photogain mechanisms; without a bandgap
-    there is no photocurrent multiplication or gate-tunable dark current suppression.
+  why_it_failed: Graphene has no intrinsic bandgap, which eliminates its applicability
+    in semiconducting and optoelectronic devices requiring on/off switching and photogain
+    mechanisms; without a bandgap there is no photocurrent multiplication or gate-tunable
+    dark current suppression.
   span: s:004
 - approach: Silicene as a 2D semiconductor channel
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Silicene, the silicon counterpart to graphene, was considered semiconducting but its
-    poor environmental stability made it impractical for device applications, as the material degrades
-    rapidly under ambient conditions.
+  why_it_failed: Silicene, the silicon counterpart to graphene, was considered semiconducting
+    but its poor environmental stability made it impractical for device applications,
+    as the material degrades rapidly under ambient conditions.
   span: s:004
 operator_interface:
   requires:
-  - A layered semiconductor whose direct bandgap is tunable by layer count and falls within the target
-    spectral absorption window
-  - A gate-tunable contact architecture allowing ambipolar carrier injection (Schottky barrier modulated
-    by gate voltage)
-  - Substrate or encapsulation providing sufficient environmental stability for measurement duration
+  - A layered semiconductor whose direct bandgap is tunable by layer count and falls
+    within the target spectral absorption window
+  - A gate-tunable contact architecture allowing ambipolar carrier injection (Schottky
+    barrier modulated by gate voltage)
+  - Substrate or encapsulation providing sufficient environmental stability for measurement
+    duration
   produces:
-  - Broadband photodetector with gate-tunable spectral cutoff and ambipolar operation from a single device
-    architecture
-  - Thickness-programmable absorption edge spanning visible to NIR by selecting flake layer count
+  - Broadband photodetector with gate-tunable spectral cutoff and ambipolar operation
+    from a single device architecture
+  - Thickness-programmable absorption edge spanning visible to NIR by selecting flake
+    layer count
   conflicts_with:
   - Ambient-exposure operation without encapsulation (material degrades)
-  - High-photon-flux operation where trap-state saturation or Auger recombination reduces bandwidth and
-    responsivity
+  - High-photon-flux operation where trap-state saturation or Auger recombination
+    reduces bandwidth and responsivity
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a bulk layered semiconductor to a few-atomic-layer thickness tunes its direct
-    bandgap continuously across a target spectral window, enabling selective absorption of photons whose
-    energy falls within the confinement-adjusted gap while preserving in-plane carrier transport.
+  abstract_form: 'Confining a bulk layered semiconductor to a few-atomic-layer thickness
+    tunes its direct bandgap continuously across a target spectral window, enabling
+    selective absorption of photons whose energy falls within the confinement-adjusted
+    gap while preserving in-plane carrier transport.
 
     '
-  before_state: 'A bulk layered crystal with a fixed, relatively narrow bandgap and a separate class of
-    2D materials with either zero bandgap (no switching) or wide bandgap (spectrally limited absorption).
-    No single available 2D material simultaneously offers a gate-tunable semiconducting gap small enough
-    for NIR absorption and sufficient mobility for fast device operation.
+  before_state: 'A bulk layered crystal with a fixed, relatively narrow bandgap and
+    a separate class of 2D materials with either zero bandgap (no switching) or wide
+    bandgap (spectrally limited absorption). No single available 2D material simultaneously
+    offers a gate-tunable semiconducting gap small enough for NIR absorption and sufficient
+    mobility for fast device operation.
 
     '
-  obstacle: 'The available 2D material palette presents a spectral-coverage gap: zero-gap materials cannot
-    provide on/off switching or photogain; wide-gap semiconductors cannot absorb low-energy (NIR) photons;
-    and no existing platform combines narrow tunable gap with adequate mobility for transistor-based broadband
-    detection.
+  obstacle: 'The available 2D material palette presents a spectral-coverage gap: zero-gap
+    materials cannot provide on/off switching or photogain; wide-gap semiconductors
+    cannot absorb low-energy (NIR) photons; and no existing platform combines narrow
+    tunable gap with adequate mobility for transistor-based broadband detection.
 
     '
-  transformation: 'Mechanically reduce a layered crystal to a few-nanometer thickness via exfoliation,
-    exploiting quantum confinement to open and tune a direct bandgap (0.35 eV bulk → ~2.0 eV monolayer)
-    while maintaining in-plane band-like transport (~100 cm²/V·s hole mobility). Fabricate a gate-defined
-    FET with Schottky contacts whose barrier height is modulated by gate voltage, enabling ambipolar operation
+  transformation: 'Mechanically reduce a layered crystal to a few-nanometer thickness
+    via exfoliation, exploiting quantum confinement to open and tune a direct bandgap
+    (0.35 eV bulk → ~2.0 eV monolayer) while maintaining in-plane band-like transport
+    (~100 cm²/V·s hole mobility). Fabricate a gate-defined FET with Schottky contacts
+    whose barrier height is modulated by gate voltage, enabling ambipolar operation
     and photodetection across the confinement-set absorption window.
 
     '
-  invariant_exploited: 'The inverse relationship between layer count N and bandgap E_g (E_g ∝ 1/N^α for
-    small α) in layered semiconductors preserves the direct-gap character across thicknesses, ensuring
-    strong optical absorption at the confinement-tuned edge while in-plane translational symmetry maintains
-    high in-plane carrier mobility.
+  invariant_exploited: 'The inverse relationship between layer count N and bandgap
+    E_g (E_g ∝ 1/N^α for small α) in layered semiconductors preserves the direct-gap
+    character across thicknesses, ensuring strong optical absorption at the confinement-tuned
+    edge while in-plane translational symmetry maintains high in-plane carrier mobility.
 
     '
-  cost_paid: 'Environmental instability of the ultrathin layer (degradation in ambient conditions requiring
-    vacuum or encapsulation); reduced electron mobility (~0.5 cm²/V·s) relative to hole mobility due to
-    asymmetric Schottky barrier modulation; sublinear photocurrent-power response at high flux due to
-    trap-state saturation or Auger recombination; bandwidth reduction at high incident power.
+  cost_paid: 'Environmental instability of the ultrathin layer (degradation in ambient
+    conditions requiring vacuum or encapsulation); reduced electron mobility (~0.5
+    cm²/V·s) relative to hole mobility due to asymmetric Schottky barrier modulation;
+    sublinear photocurrent-power response at high flux due to trap-state saturation
+    or Auger recombination; bandwidth reduction at high incident power.
 
     '
   preconditions:
-  - Source crystal must be a layered van der Waals material with a bulk bandgap small enough that confinement
-    tuning reaches the target spectral window
-  - Substrate must provide a sufficiently flat, dielectric surface for exfoliation and gate control
-  - Contact metal work function must allow at least one carrier type to inject efficiently (Schottky barrier
-    thin enough for tunneling)
+  - Source crystal must be a layered van der Waals material with a bulk bandgap small
+    enough that confinement tuning reaches the target spectral window
+  - Substrate must provide a sufficiently flat, dielectric surface for exfoliation
+    and gate control
+  - Contact metal work function must allow at least one carrier type to inject efficiently
+    (Schottky barrier thin enough for tunneling)
   failure_modes:
-  - If the bulk bandgap is too wide, even monolayer confinement cannot reduce it enough to absorb target-wavelength
-    photons
-  - If environmental degradation outpaces measurement timescale, device characteristics drift and reproducibility
-    is lost
-  - At very high photon flux, trap-state filling or Auger recombination saturates photocurrent and reduces
-    bandwidth below the rise-time-limited estimate
-  - If contact resistance is too high for the minority carrier, ambipolar operation collapses to unipolar
-    and one spectral/gate regime becomes inaccessible
+  - If the bulk bandgap is too wide, even monolayer confinement cannot reduce it enough
+    to absorb target-wavelength photons
+  - If environmental degradation outpaces measurement timescale, device characteristics
+    drift and reproducibility is lost
+  - At very high photon flux, trap-state filling or Auger recombination saturates
+    photocurrent and reduces bandwidth below the rise-time-limited estimate
+  - If contact resistance is too high for the minority carrier, ambipolar operation
+    collapses to unipolar and one spectral/gate regime becomes inaccessible
 sources:
 - id: ARXIV-1403.0565
-  title: Fast and Broadband Photoresponse of Few-Layer Black Phosphorus Field-Effect Transistors
+  title: Fast and Broadband Photoresponse of Few-Layer Black Phosphorus Field-Effect
+    Transistors
   url: https://doi.org/10.1021/nl5008085
 solves:
 - P-fast-and-broadband-photoresponse-of-few-layer-black-phos
@@ -155,15 +176,11 @@ breaks_obstacle:
 - wide-bandgap-2d-semiconductors-cannot-absorb-nir-photons
 - zero-bandgap-materials-lack-semiconducting-switching
 depends_on:
-- id: ARXIV-1401.4117
-  span: s:004
-  reason: Span explicitly contrasts this work against prior few-layer b-P FET results, noting that while
-    those devices demonstrated high mobility and ambipolar transport, they did not demonstrate broadband
-    photoresponse; this paper extends the same material platform to optoelectronic detection.
 - id: ARXIV-1402.4192
   span: s:005
-  reason: Span cites the layer-dependent bandgap tuning (0.3 eV to 2.0 eV) of few-layer b-P, which is
-    the critical material property enabling NIR absorption that wider-gap TMDCs cannot provide.
+  reason: Span cites the layer-dependent bandgap tuning (0.3 eV to 2.0 eV) of few-layer
+    b-P, which is the critical material property enabling NIR absorption that wider-gap
+    TMDCs cannot provide.
 combines_with:
 - ARXIV-1504.07025
 provenance:

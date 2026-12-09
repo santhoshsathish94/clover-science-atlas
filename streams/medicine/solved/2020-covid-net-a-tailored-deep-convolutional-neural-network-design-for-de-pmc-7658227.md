@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7658227
 kind: solved_problem
-title: 'COVID-Net: a tailored deep convolutional neural network design for detection of COVID-19 cases
-  from chest X-ray images'
+title: 'COVID-Net: a tailored deep convolutional neural network design for detection
+  of COVID-19 cases from chest X-ray images'
 year: 2020
 streams:
 - medicine
@@ -13,160 +13,176 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: cd6f255f0303ee1b69236b45cd49f763d26c726356b703ffc2c539bfd81375f0
-one_sentence_insight: A human-machine collaborative design strategy combining residual prototyping with
-  generative architecture search produced a lightweight PEPX-block CNN achieving 93.3% three-class chest
-  X-ray accuracy at roughly 12× fewer MACs than VGG-19.
-the_trick: The projection-expansion-projection-extension (PEPX) residual block compresses input features
-  to a lower dimension via a 1×1 convolution, expands them to a higher dimension, applies a depth-wise
-  3×3 convolution for spatial learning, projects back down, and then extends the channel dimension—delivering
-  richer representational capacity at a fraction of the computational cost of standard residual blocks.
-  Selective long-range connectivity further reduces overhead by using only four densely connected 1×1
-  shortcut blocks where necessary rather than dense connections across all layers.
-counterfactual: Without the PEPX pattern and selective long-range connectivity, a conventional architecture
-  like ResNet-50 would require roughly 2.37× more MAC operations for comparable accuracy, making deployment
-  on resource-limited clinical hardware substantially harder. Conventional networks like VGG-19 lack residual
-  design principles entirely, resulting in prohibitively high computational complexity for clinical screening.
+one_sentence_insight: A human-machine collaborative design strategy combining residual
+  prototyping with generative architecture search produced a lightweight PEPX-block
+  CNN achieving 93.3% three-class chest X-ray accuracy at roughly 12× fewer MACs than
+  VGG-19.
+the_trick: The projection-expansion-projection-extension (PEPX) residual block compresses
+  input features to a lower dimension via a 1×1 convolution, expands them to a higher
+  dimension, applies a depth-wise 3×3 convolution for spatial learning, projects back
+  down, and then extends the channel dimension—delivering richer representational
+  capacity at a fraction of the computational cost of standard residual blocks. Selective
+  long-range connectivity further reduces overhead by using only four densely connected
+  1×1 shortcut blocks where necessary rather than dense connections across all layers.
+counterfactual: Without the PEPX pattern and selective long-range connectivity, a
+  conventional architecture like ResNet-50 would require roughly 2.37× more MAC operations
+  for comparable accuracy, making deployment on resource-limited clinical hardware
+  substantially harder. Conventional networks like VGG-19 lack residual design principles
+  entirely, resulting in prohibitively high computational complexity for clinical
+  screening.
 enabling_conditions:
-- Large open-access benchmark dataset (13,975 CXR images across 13,870 patient cases from five public
-  repositories) sufficient for reproducible training and evaluation
-- Preprocessing pipeline that crops the top 8% of each image to remove embedded textual metadata, preventing
-  spurious feature leakage
-- ImageNet pretraining followed by fine-tuning with Adam optimizer (lr=2e−4, 22 epochs, batch size 64)
-  to stabilize convergence
-- Generative-synthesis architecture search constrained by ≥80% sensitivity and a specified PPV threshold
-  to guide macro- and micro-architectural exploration
-- GSInquire explainability audit to verify the model relies on clinically relevant lung features rather
-  than artifacts
+- Large open-access benchmark dataset (13,975 CXR images across 13,870 patient cases
+  from five public repositories) sufficient for reproducible training and evaluation
+- Preprocessing pipeline that crops the top 8% of each image to remove embedded textual
+  metadata, preventing spurious feature leakage
+- ImageNet pretraining followed by fine-tuning with Adam optimizer (lr=2e−4, 22 epochs,
+  batch size 64) to stabilize convergence
+- Generative-synthesis architecture search constrained by ≥80% sensitivity and a specified
+  PPV threshold to guide macro- and micro-architectural exploration
+- GSInquire explainability audit to verify the model relies on clinically relevant
+  lung features rather than artifacts
 problem_structure:
-  objects: Chest X-ray images (grayscale, spatial tensors) mapped through a deep convolutional neural
-    network composed of PEPX residual blocks with selective long-range shortcut connections; each block
-    operates on feature maps via sequences of 1×1 point-wise convolutions (channel mixing) and depth-wise
-    3×3 convolutions (spatial mixing).
-  unknown: A three-class classification map from input CXR image to {normal, non-COVID-19 pneumonia, confirmed
-    SARS-CoV-2 positive}, optimized for high sensitivity (true-positive detection) and high PPV (positive-predictive
-    value) simultaneously.
-  constraints: Sensitivity must be ≥80%; PPV must meet a specified threshold; computational budget is
-    constrained to remain deployable on resource-limited clinical hardware; the architecture must remain
-    open-source and reproducible; training data is drawn from five specific open-access repositories with
-    inherent distributional limitations.
-  objective: Maximize three-class classification accuracy while minimizing MAC operations (computational
-    complexity), subject to sensitivity and PPV constraints—effectively a constrained optimization over
-    the space of macro- and micro-architectural design choices.
-  regime: Finite-sample regime with ~14K images across ~14K patient cases; moderate-dimensional feature
-    spaces where depth-wise separable convolutions and bottleneck projections yield computational savings
-    without expressiveness loss; clinical deployment regime requiring inference efficiency on constrained
-    hardware.
-  invariants: 'The PEPX bottleneck property is invariant: projection always reduces channels (C_proj <
-    C_in), expansion always exceeds the projection dimension (C_expand > C_proj), second projection reduces
-    again (C_proj2 < C_expand), and extension exceeds the second projection (C_out > C_proj2). Tensor
-    shape algebra through the block pipeline is deterministic and preserved at every stage.'
+  objects: Chest X-ray images (grayscale, spatial tensors) mapped through a deep convolutional
+    neural network composed of PEPX residual blocks with selective long-range shortcut
+    connections; each block operates on feature maps via sequences of 1×1 point-wise
+    convolutions (channel mixing) and depth-wise 3×3 convolutions (spatial mixing).
+  unknown: A three-class classification map from input CXR image to {normal, non-COVID-19
+    pneumonia, confirmed SARS-CoV-2 positive}, optimized for high sensitivity (true-positive
+    detection) and high PPV (positive-predictive value) simultaneously.
+  constraints: Sensitivity must be ≥80%; PPV must meet a specified threshold; computational
+    budget is constrained to remain deployable on resource-limited clinical hardware;
+    the architecture must remain open-source and reproducible; training data is drawn
+    from five specific open-access repositories with inherent distributional limitations.
+  objective: Maximize three-class classification accuracy while minimizing MAC operations
+    (computational complexity), subject to sensitivity and PPV constraints—effectively
+    a constrained optimization over the space of macro- and micro-architectural design
+    choices.
+  regime: Finite-sample regime with ~14K images across ~14K patient cases; moderate-dimensional
+    feature spaces where depth-wise separable convolutions and bottleneck projections
+    yield computational savings without expressiveness loss; clinical deployment regime
+    requiring inference efficiency on constrained hardware.
+  invariants: 'The PEPX bottleneck property is invariant: projection always reduces
+    channels (C_proj < C_in), expansion always exceeds the projection dimension (C_expand
+    > C_proj), second projection reduces again (C_proj2 < C_expand), and extension
+    exceeds the second projection (C_out > C_proj2). Tensor shape algebra through
+    the block pipeline is deterministic and preserved at every stage.'
 failed_attempts:
 - approach: Closed-source AI systems for radiography-based detection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Most prior AI systems for radiography-based detection were closed-source and unavailable
-    for public use, preventing the research community from building upon, auditing, or reproducing them,
-    which stalled collective progress and reproducibility.
+  why_it_failed: Most prior AI systems for radiography-based detection were closed-source
+    and unavailable for public use, preventing the research community from building
+    upon, auditing, or reproducing them, which stalled collective progress and reproducibility.
   span: s:009
 - approach: VGG-19 architecture applied to CXR classification
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: VGG-19 lacks residual design principles, lightweight patterns, and architectural diversity,
-    resulting in very high computational complexity that makes it impractical for deployment in resource-limited
-    clinical screening settings.
+  why_it_failed: VGG-19 lacks residual design principles, lightweight patterns, and
+    architectural diversity, resulting in very high computational complexity that
+    makes it impractical for deployment in resource-limited clinical screening settings.
   span: s:036
 - approach: ResNet-50 architecture applied to CXR classification
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: While ResNet-50 leverages residual and bottleneck designs, it does not exploit lightweight
-    PEPX patterns or selective long-range connectivity, leaving significant computational overhead on
-    the table—requiring roughly 2.37× more MAC operations than the PEPX-based design for comparable accuracy.
+  why_it_failed: While ResNet-50 leverages residual and bottleneck designs, it does
+    not exploit lightweight PEPX patterns or selective long-range connectivity, leaving
+    significant computational overhead on the table—requiring roughly 2.37× more MAC
+    operations than the PEPX-based design for comparable accuracy.
   span: s:037
 - approach: Absence of large open-access benchmark CXR datasets
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: There was no large open-access benchmark dataset with sufficient publicly available positive
-    cases to train and evaluate a CXR-based detection model in a reproducible manner, blocking community-wide
-    validation and iteration.
+  why_it_failed: There was no large open-access benchmark dataset with sufficient
+    publicly available positive cases to train and evaluate a CXR-based detection
+    model in a reproducible manner, blocking community-wide validation and iteration.
   span: s:007
 operator_interface:
   requires:
-  - A fixed-dimensional input tensor (e.g., grayscale image) with a known channel/spatial structure amenable
-    to convolutional decomposition
-  - A labeled training set spanning the target classification schema with sufficient examples per class
-  - A pretrained feature extractor (e.g., ImageNet-pretrained backbone) for transfer learning initialization
+  - A fixed-dimensional input tensor (e.g., grayscale image) with a known channel/spatial
+    structure amenable to convolutional decomposition
+  - A labeled training set spanning the target classification schema with sufficient
+    examples per class
+  - A pretrained feature extractor (e.g., ImageNet-pretrained backbone) for transfer
+    learning initialization
   produces:
-  - A lightweight deep classifier achieving high sensitivity and PPV on multi-class image classification
-    with ~12× fewer MACs than a standard deep baseline
-  - An explainability-grounded audit confirming that learned features align with domain-relevant discriminative
-    signals rather than spurious artifacts
+  - A lightweight deep classifier achieving high sensitivity and PPV on multi-class
+    image classification with ~12× fewer MACs than a standard deep baseline
+  - An explainability-grounded audit confirming that learned features align with domain-relevant
+    discriminative signals rather than spurious artifacts
   conflicts_with:
-  - Tasks requiring dense all-layer connectivity where selective shortcuts are insufficient for gradient
-    flow
-  - Domains where input dimensionality or spatial structure is incompatible with depthwise-separable convolution
-    assumptions
+  - Tasks requiring dense all-layer connectivity where selective shortcuts are insufficient
+    for gradient flow
+  - Domains where input dimensionality or spatial structure is incompatible with depthwise-separable
+    convolution assumptions
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'A generative-synthesis architecture search over a residual-block template—where each
-    block compresses, expands, applies a depthwise spatial kernel, re-projects, and extends channels—yields
-    a lightweight deep network whose selective long-range shortcuts maintain trainability at a fraction
-    of the computational cost of standard residual architectures.
+  abstract_form: 'A generative-synthesis architecture search over a residual-block
+    template—where each block compresses, expands, applies a depthwise spatial kernel,
+    re-projects, and extends channels—yields a lightweight deep network whose selective
+    long-range shortcuts maintain trainability at a fraction of the computational
+    cost of standard residual architectures.
 
     '
-  before_state: 'A deep convolutional network architecture with high computational complexity (e.g., VGG-19
-    or ResNet-50) that achieves acceptable accuracy but requires orders of magnitude more multiply-accumulate
-    operations than the target hardware budget permits, and whose residual blocks use uniform-width projections
-    without bottleneck-expansion structure.
+  before_state: 'A deep convolutional network architecture with high computational
+    complexity (e.g., VGG-19 or ResNet-50) that achieves acceptable accuracy but requires
+    orders of magnitude more multiply-accumulate operations than the target hardware
+    budget permits, and whose residual blocks use uniform-width projections without
+    bottleneck-expansion structure.
 
     '
-  obstacle: 'Standard residual blocks (e.g., bottleneck blocks in ResNet-50) still carry significant computational
-    overhead because they do not exploit a compress-expand-recompress-extend pipeline with depthwise spatial
-    separation, and dense all-layer connectivity inflates memory and compute beyond what resource-constrained
-    deployment allows.
+  obstacle: 'Standard residual blocks (e.g., bottleneck blocks in ResNet-50) still
+    carry significant computational overhead because they do not exploit a compress-expand-recompress-extend
+    pipeline with depthwise spatial separation, and dense all-layer connectivity inflates
+    memory and compute beyond what resource-constrained deployment allows.
 
     '
-  transformation: '(1) Construct a human-driven residual prototype following identity-shortcut design
-    principles. (2) Run a machine-driven generative-synthesis generator-inquisitor pair to explore macro-
-    and micro-architectural designs under sensitivity and PPV constraints, discovering a PEPX block (project
-    → expand → depthwise conv → project → extend) and selective long-range connectivity (only four densely
-    connected 1×1 shortcut blocks where necessary). (3) Pretrain on a large external corpus, then fine-tune
-    on the target task with Adam optimization.
+  transformation: '(1) Construct a human-driven residual prototype following identity-shortcut
+    design principles. (2) Run a machine-driven generative-synthesis generator-inquisitor
+    pair to explore macro- and micro-architectural designs under sensitivity and PPV
+    constraints, discovering a PEPX block (project → expand → depthwise conv → project
+    → extend) and selective long-range connectivity (only four densely connected 1×1
+    shortcut blocks where necessary). (3) Pretrain on a large external corpus, then
+    fine-tune on the target task with Adam optimization.
 
     '
-  invariant_exploited: 'The bottleneck-expansion bottleneck pattern exploits the near-low-rank structure
-    of intermediate feature representations: compressing to a lower dimension before expanding reduces
-    the number of parameters and MACs in the spatially expensive convolution, while the identity shortcut
-    preserves gradient flow through the network, ensuring trainability at depth.
+  invariant_exploited: 'The bottleneck-expansion bottleneck pattern exploits the near-low-rank
+    structure of intermediate feature representations: compressing to a lower dimension
+    before expanding reduces the number of parameters and MACs in the spatially expensive
+    convolution, while the identity shortcut preserves gradient flow through the network,
+    ensuring trainability at depth.
 
     '
-  cost_paid: 'The PEPX pipeline introduces four sequential 1×1 projections/expansions per block, adding
-    sequential depth within each block; the selective (not dense) connectivity sacrifices some gradient
-    paths; and the generative-synthesis search requires a constrained optimization loop with sensitivity/PPV
-    thresholds as hard constraints.
+  cost_paid: 'The PEPX pipeline introduces four sequential 1×1 projections/expansions
+    per block, adding sequential depth within each block; the selective (not dense)
+    connectivity sacrifices some gradient paths; and the generative-synthesis search
+    requires a constrained optimization loop with sensitivity/PPV thresholds as hard
+    constraints.
 
     '
   preconditions:
-  - Input data must be representable as a fixed-resolution multi-channel tensor compatible with depthwise-separable
-    convolution
-  - A sufficiently large labeled training set must exist to fine-tune the architecture without severe
-    overfitting
-  - A pretrained backbone (e.g., ImageNet-pretrained) must be available for transfer learning to avoid
-    training from scratch
-  - Sensitivity and PPV thresholds must be specified a priori to constrain the architecture search space
+  - Input data must be representable as a fixed-resolution multi-channel tensor compatible
+    with depthwise-separable convolution
+  - A sufficiently large labeled training set must exist to fine-tune the architecture
+    without severe overfitting
+  - A pretrained backbone (e.g., ImageNet-pretrained) must be available for transfer
+    learning to avoid training from scratch
+  - Sensitivity and PPV thresholds must be specified a priori to constrain the architecture
+    search space
   failure_modes:
-  - When the training data distribution does not cover the full population or equipment variability, the
-    model's sensitivity degrades on out-of-distribution inputs
-  - Selective long-range connectivity may be insufficient for tasks requiring dense inter-layer gradient
-    flow, leading to underfitting in very deep variants
-  - The generative-synthesis search is constrained by the specified thresholds; if thresholds are set
-    too tightly, the search space may be infeasible, and if too loosely, the discovered architecture may
-    not be meaningfully lightweight
-  - The PEPX bottleneck-expansion pattern assumes intermediate features are approximately low-rank; if
-    the task requires high-rank intermediate representations, the compression step discards critical information
+  - When the training data distribution does not cover the full population or equipment
+    variability, the model's sensitivity degrades on out-of-distribution inputs
+  - Selective long-range connectivity may be insufficient for tasks requiring dense
+    inter-layer gradient flow, leading to underfitting in very deep variants
+  - The generative-synthesis search is constrained by the specified thresholds; if
+    thresholds are set too tightly, the search space may be infeasible, and if too
+    loosely, the discovered architecture may not be meaningfully lightweight
+  - The PEPX bottleneck-expansion pattern assumes intermediate features are approximately
+    low-rank; if the task requires high-rank intermediate representations, the compression
+    step discards critical information
 sources:
 - id: PMC-7658227
-  title: 'COVID-Net: a tailored deep convolutional neural network design for detection of COVID-19 cases
-    from chest X-ray images'
+  title: 'COVID-Net: a tailored deep convolutional neural network design for detection
+    of COVID-19 cases from chest X-ray images'
   url: https://doi.org/10.1038/s41598-020-76550-z
 solves:
 - P-covid-net-a-tailored-deep-convolutional-neural-network-d
@@ -180,11 +196,7 @@ breaks_obstacle:
 - prohibitive-compute-for-deep-classification-on-resource-limited-hardware
 - closed-source-models-block-reproducible-community-extension
 - vanishing-gradient-in-plain-deep-networks
-depends_on:
-- id: ARXIV-1512.03385
-  span: s:015
-  reason: Human-driven prototyping follows established residual design principles to enable reliable training
-    of deeper networks, directly building on the residual/identity reparameterization method.
+depends_on: []
 combines_with:
 - W639708223
 - PMC-8382232

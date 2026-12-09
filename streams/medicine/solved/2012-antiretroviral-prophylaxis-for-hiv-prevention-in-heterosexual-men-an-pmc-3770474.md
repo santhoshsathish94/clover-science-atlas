@@ -181,23 +181,7 @@ breaks_obstacle:
 - low-adherence-dilutes-pharmacological-signal
 - unproven-drug-efficacy-in-target-population
 - confounding-behavioral-risk-reduction-with-drug-effect
-depends_on:
-- id: PMC-3079639
-  span: s:028
-  reason: Span s:028 explicitly cites the iPrEx trial (PMC-3079639) among MSM showing
-    44% overall protection with adherence-stratified analysis revealing 73% at >=90%
-    adherence and 92% with detectable tenofovir, establishing the adherence-efficacy
-    coupling that this trial replicated and extended to heterosexual couples.
-- id: PMC-3372918
-  span: s:006
-- id: PMC-2928471
-  span: s:006
-- id: PMC-3544539
-  span: s:006
-- id: PMC-2804874
-  span: s:006
-- id: PMC-3200068
-  span: s:006
+depends_on: []
 combines_with:
 - PMC-3200068
 provenance:

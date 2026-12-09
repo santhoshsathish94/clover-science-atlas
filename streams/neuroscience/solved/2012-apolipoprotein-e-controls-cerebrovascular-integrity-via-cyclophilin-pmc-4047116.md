@@ -213,14 +213,6 @@ depends_on:
   span: s:002
 - id: PMC-2943511
   span: s:002
-- id: PMC-2845804
-  span: s:002
-- id: PMC-3073831
-  span: s:002
-- id: PMC-3779648
-  span: s:002
-- id: PMC-2593745
-  span: s:002
 combines_with:
 - PMC-2172943
 provenance:

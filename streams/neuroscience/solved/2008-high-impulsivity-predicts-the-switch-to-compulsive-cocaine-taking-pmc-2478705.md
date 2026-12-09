@@ -172,13 +172,7 @@ uses:
 breaks_obstacle:
 - post-hoc-trait-outcome-confounding
 - multidimensional-construct-conflation
-depends_on:
-- id: W2058317558
-  span: s:004
-- id: PMC-6576955
-  span: s:004
-- id: W1885639605
-  span: s:004
+depends_on: []
 combines_with:
 - PMC-2947358
 provenance:

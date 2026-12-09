@@ -195,19 +195,7 @@ breaks_obstacle:
 - long-form-answer-quality-gap
 - evaluation-blindness-on-safety-axes
 - single-task-model-limitation
-depends_on:
-- id: PMC-3150044
-  span: s:024
-- id: PMC-4820050
-  span: s:024
-- id: PMC-3084507
-  span: s:024
-- id: PMC-3544539
-  span: s:016
-- id: PMC-7745181
-  span: s:016
-- id: PMC-3645500
-  span: s:024
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

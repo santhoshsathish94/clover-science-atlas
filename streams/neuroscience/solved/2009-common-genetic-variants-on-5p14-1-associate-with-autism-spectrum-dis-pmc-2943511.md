@@ -187,15 +187,7 @@ breaks_obstacle:
 - insufficient-statistical-power-in-single-cohort
 - genetic-heterogeneity-masking-common-variant-signal
 - intergenic-gene-desert-functional-opacity
-depends_on:
-- id: PMC-6569044
-  span: s:010
-- id: PMC-261882
-  span: s:007
-- id: PMC-2925224
-  span: s:007
-- id: W2093353037
-  span: s:007
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: b81205f030e0

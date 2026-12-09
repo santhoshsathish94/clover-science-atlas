@@ -187,9 +187,7 @@ uses:
 - targeted-microglial-phagocytic-perturbation
 breaks_obstacle:
 - human-microglia-in-vitro-modeling-barrier
-depends_on:
-- id: PMC-3769938
-  span: s:039
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 7fe25dc47677

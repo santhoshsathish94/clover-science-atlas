@@ -12,135 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d5fca4ad5962b87548df21f7a3ca1b7f4c1e9b5026481dac14f813621a1c405a
-one_sentence_insight: Exact finite-sample conditional coverage is impossible in general, but restricting
-  covariate shifts to a finite-dimensional linear span recovers exact simultaneous coverage via augmented
-  quantile regression.
-the_trick: Reinterpret the split conformal threshold as an intercept-only quantile regression minimizing
-  the pinball loss over an augmented dataset that includes a candidate test score. Then generalize the
-  scalar intercept θ to a function f(X) = Φ(X)ᵀβ fit by the same quantile regression over the basis Φ
-  used in the coverage target, so the prediction boundary adapts locally to each covariate region while
+one_sentence_insight: Exact finite-sample conditional coverage is impossible in general,
+  but restricting covariate shifts to a finite-dimensional linear span recovers exact
+  simultaneous coverage via augmented quantile regression.
+the_trick: Reinterpret the split conformal threshold as an intercept-only quantile
+  regression minimizing the pinball loss over an augmented dataset that includes a
+  candidate test score. Then generalize the scalar intercept θ to a function f(X)
+  = Φ(X)ᵀβ fit by the same quantile regression over the basis Φ used in the coverage
+  target, so the prediction boundary adapts locally to each covariate region while
   preserving exact coverage under all shifts in that class.
-counterfactual: Without reinterpreting conformal prediction as quantile regression, one would need to
-  search over all measurable functions f to achieve full conditional coverage, which prior work proved
-  impossible in finite samples. The method would collapse to either exact coverage for rigid non-overlapping
-  groups or only asymptotic guarantees for richer function classes.
+counterfactual: Without reinterpreting conformal prediction as quantile regression,
+  one would need to search over all measurable functions f to achieve full conditional
+  coverage, which prior work proved impossible in finite samples. The method would
+  collapse to either exact coverage for rigid non-overlapping groups or only asymptotic
+  guarantees for richer function classes.
 enabling_conditions:
 - Exchangeability of the test point with the calibration set
-- The function class F used in the coverage target must match the function class used to fit the quantile
-  regression estimate
-- F must be finite-dimensional (linear span of a known basis Φ) for exact coverage; infinite-dimensional
-  classes yield exact coverage-error estimates instead
-- The quantile regression solver must be invariant under re-orderings of input data (e.g., interior point
-  methods)
+- The function class F used in the coverage target must match the function class used
+  to fit the quantile regression estimate
+- F must be finite-dimensional (linear span of a known basis Φ) for exact coverage;
+  infinite-dimensional classes yield exact coverage-error estimates instead
+- The quantile regression solver must be invariant under re-orderings of input data
+  (e.g., interior point methods)
 problem_structure:
-  objects: 'Calibration scores S_i = S(X_i, Y_i) from a split dataset, a test score S(X_{n+1}, y), a finite-dimensional
-    basis Φ: X → ℝᵈ, and a pinball (quantile) loss ℓ_α.'
-  unknown: 'A locally adaptive prediction threshold function f(X) = Φ(X)ᵀβ such that the prediction set
-    Ĉ(X_{n+1}) = {y : S(X_{n+1}, y) ≤ f(X_{n+1})} achieves exact coverage under all covariate shifts in
-    F.'
-  constraints: No assumptions on the data-generating mechanism; finite-sample validity required; coverage
-    must hold simultaneously for all f ∈ F (a finite-dimensional linear class); exchangeability of test
-    and calibration points.
-  objective: Prove that the augmented quantile regression estimate achieves E_f[1{Y_{n+1} ∈ Ĉ(X_{n+1})}]
-    ≥ 1 − α for all f ∈ F, with equality for the randomized variant.
-  regime: Finite-sample, nonparametric regime with no distributional assumptions; exact guarantees hold
-    when F is finite-dimensional, approximate (with exact error bounds) when F is infinite-dimensional.
-  invariants: The rank of S_{n+1} among the n+1 augmented scores is uniformly distributed under exchangeability,
-    which is the conserved quantity that drives the coverage proof regardless of the basis Φ or the score
-    function S.
+  objects: 'Calibration scores S_i = S(X_i, Y_i) from a split dataset, a test score
+    S(X_{n+1}, y), a finite-dimensional basis Φ: X → ℝᵈ, and a pinball (quantile)
+    loss ℓ_α.'
+  unknown: 'A locally adaptive prediction threshold function f(X) = Φ(X)ᵀβ such that
+    the prediction set Ĉ(X_{n+1}) = {y : S(X_{n+1}, y) ≤ f(X_{n+1})} achieves exact
+    coverage under all covariate shifts in F.'
+  constraints: No assumptions on the data-generating mechanism; finite-sample validity
+    required; coverage must hold simultaneously for all f ∈ F (a finite-dimensional
+    linear class); exchangeability of test and calibration points.
+  objective: Prove that the augmented quantile regression estimate achieves E_f[1{Y_{n+1}
+    ∈ Ĉ(X_{n+1})}] ≥ 1 − α for all f ∈ F, with equality for the randomized variant.
+  regime: Finite-sample, nonparametric regime with no distributional assumptions;
+    exact guarantees hold when F is finite-dimensional, approximate (with exact error
+    bounds) when F is infinite-dimensional.
+  invariants: The rank of S_{n+1} among the n+1 augmented scores is uniformly distributed
+    under exchangeability, which is the conserved quantity that drives the coverage
+    proof regardless of the basis Φ or the score function S.
 failed_attempts:
-- approach: Nonparametric conformal methods modifying calibration or prediction rule (Barber et al. 2020)
+- approach: Nonparametric conformal methods modifying calibration or prediction rule
+    (Barber et al. 2020)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These methods obtained at most weak asymptotic guarantees relying on slow, non-parametric
-    convergence rates, and could be computationally infeasible and severely conservative, yielding wide
-    intervals with coverage far above the target level.
+  why_it_failed: These methods obtained at most weak asymptotic guarantees relying
+    on slow, non-parametric convergence rates, and could be computationally infeasible
+    and severely conservative, yielding wide intervals with coverage far above the
+    target level.
   span: s:011
 - approach: Mondrian conformal prediction (Vovk et al. 2003)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Mondrian conformal prediction provides exact finite-sample coverage but does not allow
-    groups in G to overlap, making it unable to handle rich or intersecting subgroup structures needed
-    in practice.
+  why_it_failed: Mondrian conformal prediction provides exact finite-sample coverage
+    but does not allow groups in G to overlap, making it unable to handle rich or
+    intersecting subgroup structures needed in practice.
   span: s:012
-- approach: Linear quantile regression over subgroup-inclusion indicators (Jung et al. 2023)
+- approach: Linear quantile regression over subgroup-inclusion indicators (Jung et
+    al. 2023)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: This method is practical and allows overlapping groups, but can severely undercover even
-    at large sample sizes because the indicator-based basis does not align with the coverage target function
-    class.
+  why_it_failed: This method is practical and allows overlapping groups, but can severely
+    undercover even at large sample sizes because the indicator-based basis does not
+    align with the coverage target function class.
   span: s:012
 - approach: Exact conditional coverage over all measurable functions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work proved that satisfying exact conditional coverage, finite-sample validity,
-    and distribution-free assumptions simultaneously is impossible, making the unrestricted problem fundamentally
-    unsolvable.
+  why_it_failed: Prior work proved that satisfying exact conditional coverage, finite-sample
+    validity, and distribution-free assumptions simultaneously is impossible, making
+    the unrestricted problem fundamentally unsolvable.
   span: s:004
 operator_interface:
   requires:
-  - '{''A finite-dimensional linear basis Φ'': ''X → ℝ^d spanning the target class F of covariate-shift
-    functions''}'
-  - Exchangeability of the test point with the calibration set (or known covariate-shift density ratio
-    in F)
-  - A scalar score function S(X, y) whose conditional distribution given X is the object to calibrate
+  - '{''A finite-dimensional linear basis Φ'': ''X → ℝ^d spanning the target class
+    F of covariate-shift functions''}'
+  - Exchangeability of the test point with the calibration set (or known covariate-shift
+    density ratio in F)
+  - A scalar score function S(X, y) whose conditional distribution given X is the
+    object to calibrate
   produces:
-  - Exact finite-sample coverage E_f[1{Y ∈ Ĉ(X)}] ≥ 1 − α for all f ∈ F (finite-dimensional case)
+  - Exact finite-sample coverage E_f[1{Y ∈ Ĉ(X)}] ≥ 1 − α for all f ∈ F (finite-dimensional
+    case)
   - Exact finite-sample estimate of coverage error for infinite-dimensional F
-  - Locally-adaptive prediction set Ĉ(X) whose width varies with X through the fitted function f̂(X)
+  - Locally-adaptive prediction set Ĉ(X) whose width varies with X through the fitted
+    function f̂(X)
   conflicts_with:
-  - When F is infinite-dimensional, exact coverage is unattainable (only coverage-error estimation is
-    guaranteed)
-  - When the score distribution S | X is discrete and randomization is not applied, coverage is conservative
-    rather than exact
+  - When F is infinite-dimensional, exact coverage is unattainable (only coverage-error
+    estimation is guaranteed)
+  - When the score distribution S | X is discrete and randomization is not applied,
+    coverage is conservative rather than exact
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Generalize a scalar calibration parameter (intercept) to a finite-dimensional function
-    class by reparameterizing a quantile-regression objective, so that a single fit simultaneously satisfies
-    coverage constraints over all shifts in that class.
+  abstract_form: 'Generalize a scalar calibration parameter (intercept) to a finite-dimensional
+    function class by reparameterizing a quantile-regression objective, so that a
+    single fit simultaneously satisfies coverage constraints over all shifts in that
+    class.
 
     '
-  before_state: 'A scalar threshold θ calibrated to achieve marginal (average) coverage over an exchangeable
-    dataset, with no ability to adapt locally to covariate regions; conditional coverage is provably unachievable
-    in finite samples over unrestricted function classes.
+  before_state: 'A scalar threshold θ calibrated to achieve marginal (average) coverage
+    over an exchangeable dataset, with no ability to adapt locally to covariate regions;
+    conditional coverage is provably unachievable in finite samples over unrestricted
+    function classes.
 
     '
-  obstacle: 'Exact finite-sample conditional coverage over all measurable covariate-shift functions is
-    provably impossible; prior methods either restrict to non-overlapping groups (losing generality) or
-    offer only asymptotic guarantees with slow non-parametric rates.
+  obstacle: 'Exact finite-sample conditional coverage over all measurable covariate-shift
+    functions is provably impossible; prior methods either restrict to non-overlapping
+    groups (losing generality) or offer only asymptotic guarantees with slow non-parametric
+    rates.
 
     '
-  transformation: 'Reinterpret the scalar threshold as the intercept-only minimizer of the pinball loss
-    over an augmented dataset (calibration scores plus a candidate test score), then replace the scalar
-    intercept θ with f(X) = Φ(X)ᵀβ and fit β by the same pinball-loss minimization over the augmented
-    set, yielding a locally-adaptive threshold function whose coverage guarantee holds exactly for all
-    f in the span of Φ.
+  transformation: 'Reinterpret the scalar threshold as the intercept-only minimizer
+    of the pinball loss over an augmented dataset (calibration scores plus a candidate
+    test score), then replace the scalar intercept θ with f(X) = Φ(X)ᵀβ and fit β
+    by the same pinball-loss minimization over the augmented set, yielding a locally-adaptive
+    threshold function whose coverage guarantee holds exactly for all f in the span
+    of Φ.
 
     '
-  invariant_exploited: 'Exchangeability of the test point with calibration data ensures the rank of the
-    test score among n+1 scores is uniformly distributed, which—combined with the piecewise-linearity
-    of the pinball loss in the candidate score—yields an exact finite-sample coverage identity for every
-    function in the finite-dimensional basis span.
+  invariant_exploited: 'Exchangeability of the test point with calibration data ensures
+    the rank of the test score among n+1 scores is uniformly distributed, which—combined
+    with the piecewise-linearity of the pinball loss in the candidate score—yields
+    an exact finite-sample coverage identity for every function in the finite-dimensional
+    basis span.
 
     '
-  cost_paid: 'The function class F must be finite-dimensional (or one must accept coverage-error estimation
-    rather than exact coverage); computational cost scales with the dimension d of Φ and requires solving
-    a linear quantile regression on the augmented set, mitigated by exploiting piecewise-linearity of
-    the pinball loss in the score variable.
+  cost_paid: 'The function class F must be finite-dimensional (or one must accept
+    coverage-error estimation rather than exact coverage); computational cost scales
+    with the dimension d of Φ and requires solving a linear quantile regression on
+    the augmented set, mitigated by exploiting piecewise-linearity of the pinball
+    loss in the score variable.
 
     '
   preconditions:
-  - The target coverage class F is a finite-dimensional linear span Φ: X → ℝ^d with known basis functions
-  - The test point is exchangeable with the calibration set (or the covariate-shift density ratio lies
-    in F)
-  - A scalar score function S(X, y) is available whose conditional quantile is the calibration target
+  - The target coverage class F is a finite-dimensional linear span Φ: X → ℝ^d with
+      known basis functions
+  - The test point is exchangeable with the calibration set (or the covariate-shift
+    density ratio lies in F)
+  - A scalar score function S(X, y) is available whose conditional quantile is the
+    calibration target
   failure_modes:
-  - When F is infinite-dimensional (e.g., RKHS), exact coverage is impossible and only a finite-sample
-    coverage-error estimate is provided
-  - When the score distribution S | X is discrete and randomization is omitted, the guarantee degrades
-    to conservative (over-)coverage
-  - Computational tractability degrades when d is very high, requiring efficient solvers that exploit
-    piecewise-linearity of the pinball loss
+  - When F is infinite-dimensional (e.g., RKHS), exact coverage is impossible and
+    only a finite-sample coverage-error estimate is provided
+  - When the score distribution S | X is discrete and randomization is omitted, the
+    guarantee degrades to conservative (over-)coverage
+  - Computational tractability degrades when d is very high, requiring efficient solvers
+    that exploit piecewise-linearity of the pinball loss
 sources:
 - id: ARXIV-2305.12616
   title: Conformal prediction with conditional guarantees
@@ -151,12 +169,7 @@ uses:
 - quantile-regression-reparameterization-of-calibration-threshold
 breaks_obstacle:
 - impossibility-of-exact-conditional-coverage-in-finite-samples
-depends_on:
-- id: ARXIV-2107.07511
-  span: s:033
-  reason: '[s:033] explicitly builds on split conformal prediction, reinterpreting its scalar threshold
-    as an intercept-only quantile regression minimizer of the pinball loss, which is the foundational
-    step this operator generalizes.'
+depends_on: []
 combines_with:
 - ARXIV-2301.09633
 provenance:

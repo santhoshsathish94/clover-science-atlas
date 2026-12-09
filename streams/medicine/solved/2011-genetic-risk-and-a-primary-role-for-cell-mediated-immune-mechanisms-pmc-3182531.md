@@ -194,19 +194,7 @@ uses:
 breaks_obstacle:
 - population-structure-confounding-in-genetic-association
 - targeted-panel-blindness-to-novel-agent
-depends_on:
-- id: PMC-3218848
-  span: s:009
-- id: PMC-3150044
-  span: s:009
-- id: PMC-3084507
-  span: s:009
-- id: PMC-2763564
-  span: s:009
-- id: PMC-3128492
-  span: s:016
-- id: PMC-2886201
-  span: s:016
+depends_on: []
 combines_with:
 - PMC-5972549
 provenance:

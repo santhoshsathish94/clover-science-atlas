@@ -169,11 +169,7 @@ breaks_obstacle:
 - tissue-specific-signal-confounding
 - high-dimensional-overfitting-from-noise-features
 - batch-and-platform-artifact-contamination
-depends_on:
-- id: PMC-3254728
-  span: s:012
-- id: W1974975426
-  span: s:012
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

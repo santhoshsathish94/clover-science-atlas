@@ -170,19 +170,7 @@ breaks_obstacle:
 - species-specific-progenitor-architecture-absent-in-model-organisms
 - absence-of-3d-self-organizing-culture-with-regional-heterogeneity
 - inability-to-recapitulate-progenitor-expansion-defect-in-simplified-models
-depends_on:
-- id: PMC-6576955
-  span: s:053
-- id: PMC-6569044
-  span: s:029
-- id: PMC-3493743
-  span: s:012
-- id: PMC-2943511
-  span: s:053
-- id: PMC-2845804
-  span: s:012
-- id: PMC-4461038
-  span: s:012
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

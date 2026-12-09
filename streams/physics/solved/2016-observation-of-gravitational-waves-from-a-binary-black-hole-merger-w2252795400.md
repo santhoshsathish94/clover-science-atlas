@@ -12,143 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 5c00c368da86e64bfc0dddc83c6de5cbb94b0424ad7a7bd6a8148efe71032836
-one_sentence_insight: A 4-km Michelson interferometer with resonant cavities amplifying strain by 300×
-  and quadruple-pendulum seismic isolation can directly measure gravitational-wave strain at 10⁻²¹.
-the_trick: A passing gravitational wave differentially stretches one arm and compresses the other, producing
-  a length change ΔL = h·L that shifts the optical phase at the beam splitter. Resonant optical cavities
-  in each arm bounce the light hundreds of times, multiplying this phase shift by a factor of 300, while
-  power recycling boosts laser intensity to push below photon shot noise. Quadruple-pendulum suspensions
-  on active platforms reject ground motion by more than ten orders of magnitude, clearing the low-frequency
-  seismic noise floor.
-counterfactual: Without the 300× cavity enhancement and the multi-stage seismic isolation, the differential
-  arm-length change of 4×10⁻¹⁸ m would remain buried beneath thermal and seismic noise, and the chirp
-  signal sweeping from 35 to 250 Hz would be undetectable.
+one_sentence_insight: A 4-km Michelson interferometer with resonant cavities amplifying
+  strain by 300× and quadruple-pendulum seismic isolation can directly measure gravitational-wave
+  strain at 10⁻²¹.
+the_trick: A passing gravitational wave differentially stretches one arm and compresses
+  the other, producing a length change ΔL = h·L that shifts the optical phase at the
+  beam splitter. Resonant optical cavities in each arm bounce the light hundreds of
+  times, multiplying this phase shift by a factor of 300, while power recycling boosts
+  laser intensity to push below photon shot noise. Quadruple-pendulum suspensions
+  on active platforms reject ground motion by more than ten orders of magnitude, clearing
+  the low-frequency seismic noise floor.
+counterfactual: Without the 300× cavity enhancement and the multi-stage seismic isolation,
+  the differential arm-length change of 4×10⁻¹⁸ m would remain buried beneath thermal
+  and seismic noise, and the chirp signal sweeping from 35 to 250 Hz would be undetectable.
 enabling_conditions:
-- 4-km arm baseline providing sufficient differential displacement ΔL = h·L to produce a measurable optical
-  phase shift
+- 4-km arm baseline providing sufficient differential displacement ΔL = h·L to produce
+  a measurable optical phase shift
 - Resonant optical cavities multiplying the strain-induced phase by a factor of 300
-- Power-recycling mirror increasing effective laser power to overcome photon shot noise
-- Quadruple-pendulum seismic isolation with active platforms providing >10 orders of magnitude ground-motion
-  rejection above 10 Hz
-- Low-mechanical-loss fused silica test masses and fibers minimizing thermal noise at intermediate frequencies
-- Ultrahigh vacuum below 1 μPa in 1.2-m diameter arm-cavity tubes eliminating gas-phase noise
+- Power-recycling mirror increasing effective laser power to overcome photon shot
+  noise
+- Quadruple-pendulum seismic isolation with active platforms providing >10 orders
+  of magnitude ground-motion rejection above 10 Hz
+- Low-mechanical-loss fused silica test masses and fibers minimizing thermal noise
+  at intermediate frequencies
+- Ultrahigh vacuum below 1 μPa in 1.2-m diameter arm-cavity tubes eliminating gas-phase
+  noise
 problem_structure:
-  objects: A gravitational-wave strain field h(t) propagating at the speed of light, a pair of 4-km orthogonal
-    laser interferometer arms with 40-kg fused silica test-mass mirrors, resonant optical cavities, and
-    a binary black hole system characterized by component masses and orbital frequency.
-  unknown: The time-dependent strain amplitude h(t) and its frequency evolution (chirp), from which the
-    component masses, chirp mass, and final remnant properties of the merging binary are inferred.
-  constraints: Seismic noise dominates below ~10 Hz, thermal noise dominates at intermediate frequencies,
-    and photon shot noise dominates above ~100 Hz; all three noise floors must be suppressed simultaneously.
-    The signal sweeps upward in frequency from 35 to 250 Hz over ~0.2 s. The strain amplitude is of order
-    10⁻²¹, requiring displacement sensitivity below 10⁻¹⁸ m.
-  objective: Achieve strain sensitivity sufficient to detect a chirp signal with peak strain 1.0×10⁻²¹
-    at a false alarm rate below 1 per 203,000 years, and confirm consistency with general relativity through
-    independent search methods and waveform cross-checks.
-  regime: Ground-based broadband detection in the 35–250 Hz band, corresponding to the final inspiral,
-    merger, and ringdown of stellar-mass binary black holes (~30–70 solar masses) at cosmological distances.
-  invariants: The differential arm-length response ΔL = h·L is linear in strain and proportional to arm
-    length. The chirp mass governs the frequency evolution of the inspiral phase. The remnant mass and
-    spin inferred from the inspiral must match those from the ringdown, providing a consistency invariant
-    of general relativity.
+  objects: A gravitational-wave strain field h(t) propagating at the speed of light,
+    a pair of 4-km orthogonal laser interferometer arms with 40-kg fused silica test-mass
+    mirrors, resonant optical cavities, and a binary black hole system characterized
+    by component masses and orbital frequency.
+  unknown: The time-dependent strain amplitude h(t) and its frequency evolution (chirp),
+    from which the component masses, chirp mass, and final remnant properties of the
+    merging binary are inferred.
+  constraints: Seismic noise dominates below ~10 Hz, thermal noise dominates at intermediate
+    frequencies, and photon shot noise dominates above ~100 Hz; all three noise floors
+    must be suppressed simultaneously. The signal sweeps upward in frequency from
+    35 to 250 Hz over ~0.2 s. The strain amplitude is of order 10⁻²¹, requiring displacement
+    sensitivity below 10⁻¹⁸ m.
+  objective: Achieve strain sensitivity sufficient to detect a chirp signal with peak
+    strain 1.0×10⁻²¹ at a false alarm rate below 1 per 203,000 years, and confirm
+    consistency with general relativity through independent search methods and waveform
+    cross-checks.
+  regime: Ground-based broadband detection in the 35–250 Hz band, corresponding to
+    the final inspiral, merger, and ringdown of stellar-mass binary black holes (~30–70
+    solar masses) at cosmological distances.
+  invariants: The differential arm-length response ΔL = h·L is linear in strain and
+    proportional to arm length. The chirp mass governs the frequency evolution of
+    the inspiral phase. The remnant mass and spin inferred from the inspiral must
+    match those from the ringdown, providing a consistency invariant of general relativity.
 failed_attempts:
 - approach: Weber resonant mass detectors (bar antennas)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Weber bar detectors are narrowband resonant devices sensitive only near a single mechanical
-    resonance frequency, making them unable to capture broadband chirp signals sweeping from 35 to 250
-    Hz, and their sensitivity was insufficient for the expected strain amplitudes.
+  why_it_failed: Weber bar detectors are narrowband resonant devices sensitive only
+    near a single mechanical resonance frequency, making them unable to capture broadband
+    chirp signals sweeping from 35 to 250 Hz, and their sensitivity was insufficient
+    for the expected strain amplitudes.
   span: s:004
 - approach: International network of cryogenic resonant detectors
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Cryogenic resonant detectors shared the narrow-bandwidth limitation of bar antennas and
-    lacked the sensitivity needed to detect the strain amplitudes expected from binary black hole mergers.
+  why_it_failed: Cryogenic resonant detectors shared the narrow-bandwidth limitation
+    of bar antennas and lacked the sensitivity needed to detect the strain amplitudes
+    expected from binary black hole mergers.
   span: s:004
 - approach: Initial LIGO interferometers (pre-2010)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The initial interferometric detectors lacked the sensitivity required to resolve strain
-    amplitudes of order 10⁻²¹; they could not simultaneously suppress seismic noise at low frequencies,
-    thermal noise at intermediate frequencies, and photon shot noise at high frequencies to the degree
-    needed for binary black hole merger detection.
+  why_it_failed: The initial interferometric detectors lacked the sensitivity required
+    to resolve strain amplitudes of order 10⁻²¹; they could not simultaneously suppress
+    seismic noise at low frequencies, thermal noise at intermediate frequencies, and
+    photon shot noise at high frequencies to the degree needed for binary black hole
+    merger detection.
   span: s:004
 operator_interface:
   requires:
-  - A differential observable whose signal is a common-mode-rejected difference between two nominally
-    identical long-baseline channels
-  - A broadband transient signal whose frequency sweeps upward through the detector band during the observation
-    window
-  - Cascaded noise suppression achieving >10 orders of magnitude rejection at the signal band
-  - Resonant structures providing a multiplicative enhancement factor on the differential path-length
-    signal
+  - A differential observable whose signal is a common-mode-rejected difference between
+    two nominally identical long-baseline channels
+  - A broadband transient signal whose frequency sweeps upward through the detector
+    band during the observation window
+  - Cascaded noise suppression achieving >10 orders of magnitude rejection at the
+    signal band
+  - Resonant structures providing a multiplicative enhancement factor on the differential
+    path-length signal
   produces:
-  - A strain time-series with amplitude calibrated to <10% uncertainty and phase to <10 degrees
-  - A chirp mass and luminosity distance inferred from frequency-time evolution of the differential signal
+  - A strain time-series with amplitude calibrated to <10% uncertainty and phase to
+    <10 degrees
+  - A chirp mass and luminosity distance inferred from frequency-time evolution of
+    the differential signal
   - A detection significance quantified by false-alarm rate from template-bank correlation
   conflicts_with:
-  - Signal bandwidth entirely outside the detector sensitive band (e.g., redshifted beyond 250 Hz)
-  - Correlated instrumental transients between nominally independent detectors mimicking a coincident
-    signal
-  - Signal-to-noise ratio below the detection threshold where template-bank false-alarm rate becomes unacceptably
-    high
+  - Signal bandwidth entirely outside the detector sensitive band (e.g., redshifted
+    beyond 250 Hz)
+  - Correlated instrumental transients between nominally independent detectors mimicking
+    a coincident signal
+  - Signal-to-noise ratio below the detection threshold where template-bank false-alarm
+    rate becomes unacceptably high
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A differential interferometer with resonant-cavity path-length amplification and cascaded
-    passive-plus-active isolation converts an extremely small differential displacement between two orthogonal
-    baselines into a measurable optical phase signal, overcoming three distinct noise floors (seismic,
-    thermal, shot) simultaneously.
+  abstract_form: 'A differential interferometer with resonant-cavity path-length amplification
+    and cascaded passive-plus-active isolation converts an extremely small differential
+    displacement between two orthogonal baselines into a measurable optical phase
+    signal, overcoming three distinct noise floors (seismic, thermal, shot) simultaneously.
 
     '
-  before_state: 'Two orthogonal baselines of length L, each terminated by a free test mass, with a weak
-    differential displacement δL = h·L induced by an external perturbation, buried under ground motion
-    exceeding the signal by >10 orders of magnitude, thermal Brownian motion at intermediate frequencies,
-    and photon shot noise at high frequencies.
+  before_state: 'Two orthogonal baselines of length L, each terminated by a free test
+    mass, with a weak differential displacement δL = h·L induced by an external perturbation,
+    buried under ground motion exceeding the signal by >10 orders of magnitude, thermal
+    Brownian motion at intermediate frequencies, and photon shot noise at high frequencies.
 
     '
-  obstacle: 'The differential displacement is sub-proton-scale (h ~ 10⁻²¹), while ground motion, thermal
-    fluctuations, and quantum shot noise each individually exceed the signal by many orders of magnitude
-    in different frequency bands, making direct measurement impossible without simultaneous suppression
-    of all three noise floors.
+  obstacle: 'The differential displacement is sub-proton-scale (h ~ 10⁻²¹), while
+    ground motion, thermal fluctuations, and quantum shot noise each individually
+    exceed the signal by many orders of magnitude in different frequency bands, making
+    direct measurement impossible without simultaneous suppression of all three noise
+    floors.
 
     '
-  transformation: '(1) Resonant optical cavities in each arm multiply the differential phase shift by
-    a factor N_cav (≈300), converting the sub-proton displacement into a measurable optical signal above
-    the shot-noise floor. (2) A cascaded quadruple-pendulum suspension on an active isolation platform
-    provides >10¹⁰ suppression of ground motion above the signal band. (3) Low-mechanical-loss materials
-    (fused silica) minimize thermal Brownian noise at intermediate frequencies. (4) Power recycling increases
-    effective laser power to further push down shot noise. (5) The two-arm differential readout rejects
-    common-mode laser frequency and intensity noise.
+  transformation: '(1) Resonant optical cavities in each arm multiply the differential
+    phase shift by a factor N_cav (≈300), converting the sub-proton displacement into
+    a measurable optical signal above the shot-noise floor. (2) A cascaded quadruple-pendulum
+    suspension on an active isolation platform provides >10¹⁰ suppression of ground
+    motion above the signal band. (3) Low-mechanical-loss materials (fused silica)
+    minimize thermal Brownian noise at intermediate frequencies. (4) Power recycling
+    increases effective laser power to further push down shot noise. (5) The two-arm
+    differential readout rejects common-mode laser frequency and intensity noise.
 
     '
-  invariant_exploited: 'The differential (anti-symmetric) response of the two orthogonal arms to the external
-    perturbation, combined with the common-mode rejection of the Michelson topology, isolates the signal
-    from all common-mode noise sources; resonant cavity enhancement exploits the round-trip phase coherence
-    of light in a lossless cavity to coherently accumulate the differential phase over N_cav effective
+  invariant_exploited: 'The differential (anti-symmetric) response of the two orthogonal
+    arms to the external perturbation, combined with the common-mode rejection of
+    the Michelson topology, isolates the signal from all common-mode noise sources;
+    resonant cavity enhancement exploits the round-trip phase coherence of light in
+    a lossless cavity to coherently accumulate the differential phase over N_cav effective
     bounces.
 
     '
-  cost_paid: 'Extreme engineering complexity (4-km baselines, ultrahigh vacuum at <1 μPa, 40-kg suspended
-    test masses, multi-stage active isolation); narrow operational bandwidth limited by cavity finesse
-    and arm length; long integration times needed for template-bank matched filtering; calibration uncertainty
-    of ~10% in amplitude and ~10° in phase.
+  cost_paid: 'Extreme engineering complexity (4-km baselines, ultrahigh vacuum at
+    <1 μPa, 40-kg suspended test masses, multi-stage active isolation); narrow operational
+    bandwidth limited by cavity finesse and arm length; long integration times needed
+    for template-bank matched filtering; calibration uncertainty of ~10% in amplitude
+    and ~10° in phase.
 
     '
   preconditions:
-  - The external perturbation must produce a differential (not common-mode) effect on two orthogonal baselines
-  - The signal frequency band must lie above the seismic isolation corner frequency and below the cavity
-    bandwidth cutoff
-  - All optical and mechanical surfaces must have sufficiently low loss to sustain resonant enhancement
-    and minimize thermal noise
-  - Two or more spatially separated detectors must observe the same signal with uncorrelated noise for
-    coincidence validation
+  - The external perturbation must produce a differential (not common-mode) effect
+    on two orthogonal baselines
+  - The signal frequency band must lie above the seismic isolation corner frequency
+    and below the cavity bandwidth cutoff
+  - All optical and mechanical surfaces must have sufficiently low loss to sustain
+    resonant enhancement and minimize thermal noise
+  - Two or more spatially separated detectors must observe the same signal with uncorrelated
+    noise for coincidence validation
   failure_modes:
-  - Signal bandwidth entirely outside the detector sensitive band (redshifted or intrinsically off-band)
-  - Correlated environmental or instrumental transients between detectors producing false coincidences
-  - Signal-to-noise ratio below the template-bank detection threshold, yielding unacceptably high false-alarm
-    rates
-  - Cavity finesse degradation (mirror loss, misalignment) collapsing the resonant enhancement factor
-    below the level needed to overcome shot noise
+  - Signal bandwidth entirely outside the detector sensitive band (redshifted or intrinsically
+    off-band)
+  - Correlated environmental or instrumental transients between detectors producing
+    false coincidences
+  - Signal-to-noise ratio below the template-bank detection threshold, yielding unacceptably
+    high false-alarm rates
+  - Cavity finesse degradation (mirror loss, misalignment) collapsing the resonant
+    enhancement factor below the level needed to overcome shot noise
 sources:
 - id: W2252795400
   title: Observation of Gravitational Waves from a Binary Black Hole Merger
@@ -165,11 +189,7 @@ breaks_obstacle:
 - photon_shot_noise_floor_at_high_frequency
 - thermal_noise_floor_at_intermediate_frequency
 - narrow_bandwidth_of_resonant_mass_detectors
-depends_on:
-- id: ARXIV-1602.03837
-  span: s:011
-  reason: Same paper — Advanced LIGO modified Michelson interferometer with resonant cavities and quadruple-pendulum
-    isolation is the core instrument described in this detection report.
+depends_on: []
 combines_with:
 - W1631559605
 provenance:

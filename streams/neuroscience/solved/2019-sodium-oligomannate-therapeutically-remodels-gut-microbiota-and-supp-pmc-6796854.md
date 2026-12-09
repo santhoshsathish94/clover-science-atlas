@@ -206,17 +206,7 @@ uses:
 - targeted-molecular-or-genetic-perturbation
 breaks_obstacle:
 - peripheral-metabolite-driven-neuroinflammation
-depends_on:
-- id: PMC-2691647
-  span: s:027
-- id: PMC-3880190
-  span: s:027
-- id: PMC-4782964
-  span: s:027
-- id: PMC-2925224
-  span: s:027
-- id: W2124940469
-  span: s:027
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: b103bc5d1435

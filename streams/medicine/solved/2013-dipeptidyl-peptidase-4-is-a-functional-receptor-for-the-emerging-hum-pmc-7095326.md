@@ -169,13 +169,7 @@ uses:
 - targeted_molecular_or_genetic_perturbation
 breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent
-depends_on:
-- id: W2132260239
-  span: s:001
-- id: PMC-3084507
-  span: s:028
-- id: PMC-3182531
-  span: s:027
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 4a3e57de4345

@@ -202,19 +202,7 @@ breaks_obstacle:
 - flat-labels-cannot-express-causal-structure
 - unvalidated-knowledgebase-propagates-errors
 - scattered-knowledge-lacks-unified-queryable-interface
-depends_on:
-- id: PMC-6569044
-  span: s:013
-- id: PMC-2943511
-  span: s:013
-- id: PMC-3367514
-  span: s:041
-- id: PMC-3769938
-  span: s:013
-- id: PMC-5705698
-  span: s:013
-- id: PMC-2925224
-  span: s:013
+depends_on: []
 combines_with:
 - PMC-6323986
 - W2179438025

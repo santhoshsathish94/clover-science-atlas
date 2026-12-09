@@ -180,17 +180,7 @@ breaks_obstacle:
 - t-cell-anergy-in-peripheral-tissue-via-ligand-engagement
 - immune-refractory-solid-tumor-microenvironment
 depends_on:
-- id: PMC-4208619
-  span: s:004
-- id: PMC-441860
-  span: s:004
-- id: W2132260239
-  span: s:004
-- id: PMC-3084507
-  span: s:004
 - id: PMC-3182531
-  span: s:004
-- id: PMC-3128492
   span: s:004
 combines_with: []
 provenance:

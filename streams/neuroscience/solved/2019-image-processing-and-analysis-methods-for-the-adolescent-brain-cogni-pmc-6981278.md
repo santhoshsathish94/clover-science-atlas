@@ -200,16 +200,6 @@ depends_on:
   span: s:002
   reason: ABCD imaging acquisition paper provides the harmonized multi-site 3T protocol
     and real-time motion correction that this pipeline processes.
-- id: PMC-3493743
-  span: s:005
-- id: PMC-2943511
-  span: s:005
-- id: PMC-4091761
-  span: s:005
-- id: PMC-4513196
-  span: s:005
-- id: PMC-5171207
-  span: s:005
 combines_with:
 - W1615991656
 provenance:

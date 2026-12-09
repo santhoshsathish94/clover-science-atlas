@@ -184,19 +184,7 @@ uses:
 breaks_obstacle:
 - arbitrary-parcellation-boundaries
 - local-microstructure-blindness-to-global-organization
-depends_on:
-- id: PMC-4461038
-  span: s:023
-- id: PMC-3758404
-  span: s:023
-- id: PMC-4019210
-  span: s:007
-- id: PMC-4214144
-  span: s:023
-- id: PMC-4230887
-  span: s:001
-- id: PMC-4990127
-  span: s:023
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

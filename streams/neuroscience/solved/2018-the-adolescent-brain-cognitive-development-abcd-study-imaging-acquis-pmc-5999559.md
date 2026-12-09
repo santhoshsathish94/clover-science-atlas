@@ -189,19 +189,7 @@ breaks_obstacle:
 - multi-site-heterogeneous-platform-incompatibility
 - pediatric-head-motion-corruption
 - developmental-stage-task-inappropriateness
-depends_on:
-- id: PMC-6569044
-  span: s:046
-- id: PMC-3493743
-  span: s:046
-- id: PMC-2943511
-  span: s:004
-- id: PMC-4513196
-  span: s:046
-- id: PMC-3367514
-  span: s:046
-- id: PMC-4019210
-  span: s:004
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

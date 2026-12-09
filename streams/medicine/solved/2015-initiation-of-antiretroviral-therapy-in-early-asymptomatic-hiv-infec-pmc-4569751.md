@@ -182,11 +182,7 @@ breaks_obstacle:
 - observational-confounding-at-high-immune-preservation
 - narrow-endpoint-blindness-to-non-primary-event-burden
 - threshold-gated-intervention-blind-spot
-depends_on:
-- id: PMC-3770474
-  span: s:012
-- id: PMC-3200068
-  span: s:012
+depends_on: []
 combines_with:
 - PMC-3200068
 provenance:

@@ -187,13 +187,7 @@ breaks_obstacle:
 - single_method_cnv_detection_blindness
 - candidate_gene_replication_crisis
 - scattered_loci_without_convergent_mechanism
-depends_on:
-- id: PMC-2943511
-  span: s:004
-- id: PMC-261882
-  span: s:004
-- id: W2093353037
-  span: s:004
+depends_on: []
 combines_with:
 - PMC-7334197
 provenance:

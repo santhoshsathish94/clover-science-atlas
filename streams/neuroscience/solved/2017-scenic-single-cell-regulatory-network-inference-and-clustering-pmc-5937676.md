@@ -169,17 +169,7 @@ breaks_obstacle:
 - co-expression-false-positive-inflation
 - technical-dropout-noise-in-single-element-data
 depends_on:
-- id: PMC-4008496
-  span: s:023
-- id: PMC-4096908
-  span: s:022
-- id: PMC-5094372
-  span: s:007
 - id: PMC-6309730
-  span: s:023
-- id: PMC-261882
-  span: s:007
-- id: PMC-3990408
   span: s:023
 combines_with: []
 provenance:

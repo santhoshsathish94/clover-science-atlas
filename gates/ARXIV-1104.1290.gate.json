@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1104.1290",
+  "md_path": "streams/physics/solved/2011-quantum-spin-hall-effect-in-silicene-and-two-dimensional-germanium-arxiv-1104.1290.md",
+  "md_sha256": "343e8a73885ce2adb7931297b0c2ba34076c89484b537865781e81df87888cdb",
+  "source_sha256": "ab391f18d0e9ae5ff52f1e0fc703cf7d60b331336926250930eee163bf670783",
+  "canonical_title": "Quantum Spin Hall Effect in Silicene and Two-Dimensional Germanium",
+  "canonical_year": 2011,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:32:40.874700+00:00"
+}

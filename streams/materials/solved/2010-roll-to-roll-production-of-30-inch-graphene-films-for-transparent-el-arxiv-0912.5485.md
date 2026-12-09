@@ -171,8 +171,6 @@ depends_on:
   reason: Span s:004 explicitly cites X. Li et al.'s CVD process on arbitrarily large
     Cu substrates as the prior graphene growth method whose resulting films still
     exhibited ~350 Ω/sq, establishing the baseline this work builds upon.
-- id: W2119882629
-  span: s:002
 combines_with:
 - W2136334331
 provenance:

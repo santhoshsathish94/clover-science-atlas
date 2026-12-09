@@ -186,9 +186,7 @@ uses:
 breaks_obstacle:
 - invisible-tissue-assumed-absent
 - invasive-only-access-bottleneck
-depends_on:
-- id: W2132260239
-  span: s:001
+depends_on: []
 combines_with:
 - PMC-3522098
 provenance:

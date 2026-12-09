@@ -12,135 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 2d90d91d05bbd58e7119bd19cbc53316d11af44fcb7a98502d16a7fea441dbed
-one_sentence_insight: A single (d+1)-dimensional topological field theory encodes all universal symmetry
-  and anomaly data of a d-dimensional quantum field theory, remaining invariant under topological manipulations
-  that shuffle individual symmetry types.
-the_trick: Start from the Dijkgraaf-Witten theory for the underlying group-like symmetry (e.g., Z_N gauge
-  theory), then gauge its emergent electromagnetic duality symmetry, which exchanges electric and magnetic
-  operators. This two-step gauging produces an explicit Lagrangian topological field theory whose spectrum
-  of topological operators reproduces the Tambara-Yamagami fusion rules for duality defects.
-counterfactual: Without the EM-gauging step, there is no single invariant object capturing the full fusion
-  higher-category of a theory under all topological manipulations, because non-invertibility of a given
-  symmetry is not itself invariant under such manipulations. One cannot systematically distinguish intrinsically
-  non-invertible symmetries from those that can be rotated away.
+one_sentence_insight: A single (d+1)-dimensional topological field theory encodes
+  all universal symmetry and anomaly data of a d-dimensional quantum field theory,
+  remaining invariant under topological manipulations that shuffle individual symmetry
+  types.
+the_trick: Start from the Dijkgraaf-Witten theory for the underlying group-like symmetry
+  (e.g., Z_N gauge theory), then gauge its emergent electromagnetic duality symmetry,
+  which exchanges electric and magnetic operators. This two-step gauging produces
+  an explicit Lagrangian topological field theory whose spectrum of topological operators
+  reproduces the Tambara-Yamagami fusion rules for duality defects.
+counterfactual: Without the EM-gauging step, there is no single invariant object capturing
+  the full fusion higher-category of a theory under all topological manipulations,
+  because non-invertibility of a given symmetry is not itself invariant under such
+  manipulations. One cannot systematically distinguish intrinsically non-invertible
+  symmetries from those that can be rotated away.
 enabling_conditions:
-- The underlying group-like symmetry must have a well-defined Dijkgraaf-Witten SymTFT with known BF-type
-  Lagrangian.
-- The gauge theory must possess an emergent electromagnetic duality that can be promoted to a local symmetry.
-- The SymTFT must be placed on an interval with topological boundary conditions on one side and dynamical
-  boundary conditions on the other.
-- The Tambara-Yamagami category data (Frobenius-Schur indicator and bicharacter) must be specified, with
-  trivial choices assumed for the base construction.
+- The underlying group-like symmetry must have a well-defined Dijkgraaf-Witten SymTFT
+  with known BF-type Lagrangian.
+- The gauge theory must possess an emergent electromagnetic duality that can be promoted
+  to a local symmetry.
+- The SymTFT must be placed on an interval with topological boundary conditions on
+  one side and dynamical boundary conditions on the other.
+- The Tambara-Yamagami category data (Frobenius-Schur indicator and bicharacter) must
+  be specified, with trivial choices assumed for the base construction.
 problem_structure:
-  objects: d-dimensional quantum field theories with generalized global symmetries described by fusion
-    (d-1)-categories; (d+1)-dimensional topological field theories (Dijkgraaf-Witten and EM-gauged variants);
-    topological defect operators (Wilson and 't Hooft lines, duality defects); Tambara-Yamagami fusion
-    categories.
-  unknown: The explicit Lagrangian topological field theory in (d+1) dimensions whose topological operator
-    spectrum reproduces the full fusion higher-category of the d-dimensional theory, including non-invertible
-    duality defects.
-  constraints: The SymTFT must be invariant under topological manipulations (gauging, stacking with invertible
-    phases). The fusion rules must satisfy associativity and match known Drinfeld center results. The
-    construction must distinguish intrinsic from non-intrinsic non-invertibility.
-  objective: Construct a single topological field theory object that packages all symmetry data—both invertible
-    and non-invertible—into one bulk theory whose operator spectrum and fusion rules are topological invariants.
-  regime: Finite N discrete gauge groups in (1+1)d and (3+1)d dimensions; extends to general d. The construction
-    is algebraic and exact, not asymptotic.
-  invariants: The fusion higher-category of the theory under all topological manipulations; the Drinfeld
-    center Z(TY(Z_N)); modular S and T matrices; the distinction between intrinsic and non-intrinsic non-invertible
-    symmetries.
+  objects: d-dimensional quantum field theories with generalized global symmetries
+    described by fusion (d-1)-categories; (d+1)-dimensional topological field theories
+    (Dijkgraaf-Witten and EM-gauged variants); topological defect operators (Wilson
+    and 't Hooft lines, duality defects); Tambara-Yamagami fusion categories.
+  unknown: The explicit Lagrangian topological field theory in (d+1) dimensions whose
+    topological operator spectrum reproduces the full fusion higher-category of the
+    d-dimensional theory, including non-invertible duality defects.
+  constraints: The SymTFT must be invariant under topological manipulations (gauging,
+    stacking with invertible phases). The fusion rules must satisfy associativity
+    and match known Drinfeld center results. The construction must distinguish intrinsic
+    from non-intrinsic non-invertibility.
+  objective: Construct a single topological field theory object that packages all
+    symmetry data—both invertible and non-invertible—into one bulk theory whose operator
+    spectrum and fusion rules are topological invariants.
+  regime: Finite N discrete gauge groups in (1+1)d and (3+1)d dimensions; extends
+    to general d. The construction is algebraic and exact, not asymptotic.
+  invariants: The fusion higher-category of the theory under all topological manipulations;
+    the Drinfeld center Z(TY(Z_N)); modular S and T matrices; the distinction between
+    intrinsic and non-intrinsic non-invertible symmetries.
 failed_attempts:
-- approach: Gauging anomalous discrete symmetries to produce individual non-invertible defect operators.
+- approach: Gauging anomalous discrete symmetries to produce individual non-invertible
+    defect operators.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods produce individual defect operators but do not provide a unified topological
-    field theory framework that packages all symmetry data into a single bulk object, leaving no systematic
-    way to capture the full fusion higher-category.
+  why_it_failed: These methods produce individual defect operators but do not provide
+    a unified topological field theory framework that packages all symmetry data into
+    a single bulk object, leaving no systematic way to capture the full fusion higher-category.
   span: s:003
 - approach: Half-space gauging to generate non-invertible duality defects.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Half-space gauging yields specific defect operators in particular setups but does not
-    construct a single invariant SymTFT object, and cannot distinguish whether a non-invertible symmetry
-    is intrinsic or can be rotated away by topological manipulations.
+  why_it_failed: Half-space gauging yields specific defect operators in particular
+    setups but does not construct a single invariant SymTFT object, and cannot distinguish
+    whether a non-invertible symmetry is intrinsic or can be rotated away by topological
+    manipulations.
   span: s:004
-- approach: Gauging non-normal subgroups or diagonal symmetries between a QFT and a lower-dimensional
-    topological theory on a defect.
+- approach: Gauging non-normal subgroups or diagonal symmetries between a QFT and
+    a lower-dimensional topological theory on a defect.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These ad-hoc constructions produce isolated defect operators case by case without a unified
-    Lagrangian description, and statements about non-invertible symmetries can often be recast as invertible-symmetry
-    statements in a topologically manipulated theory, meaning the non-invertibility itself is not a topological
+  why_it_failed: These ad-hoc constructions produce isolated defect operators case
+    by case without a unified Lagrangian description, and statements about non-invertible
+    symmetries can often be recast as invertible-symmetry statements in a topologically
+    manipulated theory, meaning the non-invertibility itself is not a topological
     invariant.
   span: s:005
 operator_interface:
   requires:
-  - A d-dimensional QFT with a fusion (d-1)-category symmetry whose underlying group-like symmetry admits
-    a Dijkgraaf-Witten SymTFT in (d+1) dimensions
-  - The gauge theory must possess an emergent electromagnetic duality symmetry that can be promoted to
-    a local symmetry
+  - A d-dimensional QFT with a fusion (d-1)-category symmetry whose underlying group-like
+    symmetry admits a Dijkgraaf-Witten SymTFT in (d+1) dimensions
+  - The gauge theory must possess an emergent electromagnetic duality symmetry that
+    can be promoted to a local symmetry
   produces:
-  - A (d+1)-dimensional topological field theory whose spectrum of topological operators encodes the full
-    fusion higher-category of the d-dimensional symmetry, invariant under all topological manipulations
-  - A criterion (comparison of SymTFTs under different manipulations) to distinguish intrinsically from
-    non-intrinsically non-invertible symmetries
+  - A (d+1)-dimensional topological field theory whose spectrum of topological operators
+    encodes the full fusion higher-category of the d-dimensional symmetry, invariant
+    under all topological manipulations
+  - A criterion (comparison of SymTFTs under different manipulations) to distinguish
+    intrinsically from non-intrinsically non-invertible symmetries
   conflicts_with:
-  - When the underlying group-like symmetry has no Dijkgraaf-Witten description (e.g., continuous or non-discrete
-    symmetries without a finite gauge group)
-  - When non-trivial Frobenius-Schur indicator or bicharacter data is required beyond what fusion rules
-    alone determine
+  - When the underlying group-like symmetry has no Dijkgraaf-Witten description (e.g.,
+    continuous or non-discrete symmetries without a finite gauge group)
+  - When non-trivial Frobenius-Schur indicator or bicharacter data is required beyond
+    what fusion rules alone determine
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'Lift a d-dimensional system with non-invertible symmetry data into a (d+1)-dimensional
-    topological field theory by gauging an emergent electromagnetic duality of the underlying group-like
-    symmetry TFT, producing a single bulk object invariant under all topological manipulations of the
-    original theory.
+  abstract_form: 'Lift a d-dimensional system with non-invertible symmetry data into
+    a (d+1)-dimensional topological field theory by gauging an emergent electromagnetic
+    duality of the underlying group-like symmetry TFT, producing a single bulk object
+    invariant under all topological manipulations of the original theory.
 
     '
-  before_state: 'A d-dimensional quantum field theory whose symmetry is described by a fusion higher-category
-    containing non-invertible (duality-type) topological defects, with no known unified (d+1)-dimensional
-    topological field theory encoding all symmetry data.
+  before_state: 'A d-dimensional quantum field theory whose symmetry is described
+    by a fusion higher-category containing non-invertible (duality-type) topological
+    defects, with no known unified (d+1)-dimensional topological field theory encoding
+    all symmetry data.
 
     '
-  obstacle: 'Non-invertible symmetries are not themselves topological invariants—they can be mapped to
-    invertible symmetries in a topologically manipulated theory—so no single static bulk object was known
-    to capture the full fusion category intrinsically.
+  obstacle: 'Non-invertible symmetries are not themselves topological invariants—they
+    can be mapped to invertible symmetries in a topologically manipulated theory—so
+    no single static bulk object was known to capture the full fusion category intrinsically.
 
     '
-  transformation: '(1) Identify the Dijkgraaf-Witten TFT for the underlying group-like symmetry in (d+1)
-    dimensions. (2) Recognize the emergent electromagnetic duality of that gauge theory. (3) Gauge this
-    EM duality symmetry, producing a new topological field theory with an explicit Lagrangian in twisted
-    cocycles whose topological operator spectrum reproduces the Tambara-Yamagami-type fusion rules of
-    the non-invertible defects.
+  transformation: '(1) Identify the Dijkgraaf-Witten TFT for the underlying group-like
+    symmetry in (d+1) dimensions. (2) Recognize the emergent electromagnetic duality
+    of that gauge theory. (3) Gauge this EM duality symmetry, producing a new topological
+    field theory with an explicit Lagrangian in twisted cocycles whose topological
+    operator spectrum reproduces the Tambara-Yamagami-type fusion rules of the non-invertible
+    defects.
 
     '
-  invariant_exploited: 'The electromagnetic self-duality of the group-like gauge theory (exchanging electric
-    and magnetic sectors) is a symmetry of the Dijkgraaf-Witten action; gauging it promotes a global identification
-    to a local redundancy, and the resulting gauge-invariant observables are invariant under all topological
-    manipulations (gauging, stacking with invertible phases) of the original d-dimensional theory.
+  invariant_exploited: 'The electromagnetic self-duality of the group-like gauge theory
+    (exchanging electric and magnetic sectors) is a symmetry of the Dijkgraaf-Witten
+    action; gauging it promotes a global identification to a local redundancy, and
+    the resulting gauge-invariant observables are invariant under all topological
+    manipulations (gauging, stacking with invertible phases) of the original d-dimensional
+    theory.
 
     '
-  cost_paid: 'The (d+1)-dimensional SymTFT has a larger operator spectrum than the original d-dimensional
-    theory (the full Drinfeld center), and extracting physical data requires compactification on an interval
-    with specified boundary conditions; normalization factors in fusion rules depend on careful Euler
-    counterterms and cohomological data.
+  cost_paid: 'The (d+1)-dimensional SymTFT has a larger operator spectrum than the
+    original d-dimensional theory (the full Drinfeld center), and extracting physical
+    data requires compactification on an interval with specified boundary conditions;
+    normalization factors in fusion rules depend on careful Euler counterterms and
+    cohomological data.
 
     '
   preconditions:
-  - The d-dimensional theory must have a symmetry whose underlying group-like part admits a finite-group
-    Dijkgraaf-Witten TFT description in (d+1) dimensions
-  - The gauge theory must possess an emergent electromagnetic duality (electric-magnetic exchange symmetry)
-    that can be consistently gauged
-  - The Tambara-Yamagami-type fusion data (group G, Frobenius-Schur indicator, bicharacter) must be specified
-    or trivial
+  - The d-dimensional theory must have a symmetry whose underlying group-like part
+    admits a finite-group Dijkgraaf-Witten TFT description in (d+1) dimensions
+  - The gauge theory must possess an emergent electromagnetic duality (electric-magnetic
+    exchange symmetry) that can be consistently gauged
+  - The Tambara-Yamagami-type fusion data (group G, Frobenius-Schur indicator, bicharacter)
+    must be specified or trivial
   failure_modes:
-  - When N is even versus odd, the form of EM duality defects in the (d+2)-dimensional SymTFT changes
-    qualitatively, requiring separate treatment
-  - Non-trivial Frobenius-Schur indicator or bicharacter requires additional cohomological data beyond
-    fusion rules, which the minimal construction does not capture
-  - The construction assumes the underlying symmetry is group-like before gauging; theories with no such
-    underlying finite-group symmetry (e.g., purely continuous symmetries without a discrete subgroup)
-    fall outside the construction
+  - When N is even versus odd, the form of EM duality defects in the (d+2)-dimensional
+    SymTFT changes qualitatively, requiring separate treatment
+  - Non-trivial Frobenius-Schur indicator or bicharacter requires additional cohomological
+    data beyond fusion rules, which the minimal construction does not capture
+  - The construction assumes the underlying symmetry is group-like before gauging;
+    theories with no such underlying finite-group symmetry (e.g., purely continuous
+    symmetries without a discrete subgroup) fall outside the construction
 sources:
 - id: ARXIV-2209.11062
   title: Symmetry TFTs for Non-invertible Defects
@@ -158,13 +173,9 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-2204.02407
   span: s:003
-  reason: Prior constructions of non-invertible symmetries via gauging anomalous discrete symmetries and
-    half-space gauging are explicitly cited as the bottleneck this SymTFT framework overcomes.
-- id: ARXIV-2409.02159
-  span: s:007
-  reason: The interval compactification with topological and dynamical boundary conditions recovering
-    the physical theory from a (d+1)-dimensional symmetry TFT is the same generalized tube algebra / boundary
-    junction framework.
+  reason: Prior constructions of non-invertible symmetries via gauging anomalous discrete
+    symmetries and half-space gauging are explicitly cited as the bottleneck this
+    SymTFT framework overcomes.
 combines_with:
 - ARXIV-2204.02407
 provenance:

@@ -173,17 +173,9 @@ breaks_obstacle:
 - amyloid_tau_confounding_in_disease_models
 - isoform_specific_pathogenicity_invisible_in_wildtype
 depends_on:
-- id: PMC-6569044
-  span: s:011
-- id: PMC-2943511
-  span: s:026
-- id: PMC-4008496
-  span: s:047
 - id: PMC-2691647
   span: s:026
 - id: PMC-4171396
-  span: s:047
-- id: PMC-4121670
   span: s:047
 combines_with: []
 provenance:

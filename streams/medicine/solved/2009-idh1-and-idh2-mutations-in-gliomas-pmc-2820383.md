@@ -194,9 +194,7 @@ uses:
 breaks_obstacle:
 - histopathological-grading-ambiguity
 - driver-vs-passenger-unresolved
-depends_on:
-- id: PMC-7116650
-  span: s:025
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

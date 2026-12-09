@@ -187,19 +187,7 @@ breaks_obstacle:
 - between-subject-variability-treated-as-noise
 - spatial-registration-cannot-capture-topological-variability
 - task-evoked-data-required-for-activation-prediction
-depends_on:
-- id: PMC-4121670
-  span: s:006
-- id: PMC-4513196
-  span: s:006
-- id: PMC-4737486
-  span: s:006
-- id: PMC-3943671
-  span: s:006
-- id: W2093353037
-  span: s:017
-- id: W2124940469
-  span: s:006
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: acd2629033dc

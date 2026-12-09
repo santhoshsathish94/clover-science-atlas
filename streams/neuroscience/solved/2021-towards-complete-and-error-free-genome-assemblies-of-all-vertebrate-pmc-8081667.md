@@ -200,19 +200,7 @@ breaks_obstacle:
 - haplotype-heterozygosity-false-duplication
 - short-read-fragmentation-and-misjoins
 - unresolved-repeat-collapse
-depends_on:
-- id: PMC-2943511
-  span: s:041
-- id: PMC-5705698
-  span: s:041
-- id: PMC-2925224
-  span: s:041
-- id: PMC-5576360
-  span: s:041
-- id: PMC-5063500
-  span: s:041
-- id: PMC-3719181
-  span: s:041
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

@@ -192,9 +192,7 @@ uses:
 breaks_obstacle:
 - unidentified-long-range-muscle-to-adipose-signaling-molecule
 - overlooked-signal-peptide-of-membrane-protein
-depends_on:
-- id: PMC-2583329
-  span: s:044
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

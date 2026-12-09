@@ -180,19 +180,7 @@ uses:
 - problem-reduction-or-unified-interface
 breaks_obstacle:
 - hypothesis-free-unknown-target-identification
-depends_on:
-- id: PMC-7539326
-  span: s:016
-- id: W2132260239
-  span: s:016
-- id: PMC-4290021
-  span: s:023
-- id: PMC-6340744
-  span: s:016
-- id: PMC-2804874
-  span: s:016
-- id: PMC-6323986
-  span: s:023
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

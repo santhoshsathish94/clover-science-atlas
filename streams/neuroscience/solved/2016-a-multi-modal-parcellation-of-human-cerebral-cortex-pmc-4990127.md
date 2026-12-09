@@ -177,19 +177,7 @@ uses:
 breaks_obstacle:
 - single-modality-boundary-ambiguity
 - folding-based-registration-blur
-depends_on:
-- id: W2058317558
-  span: s:001
-- id: PMC-6576955
-  span: s:034
-- id: PMC-3493743
-  span: s:001
-- id: PMC-4461038
-  span: s:001
-- id: PMC-4121670
-  span: s:004
-- id: PMC-3758404
-  span: s:001
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

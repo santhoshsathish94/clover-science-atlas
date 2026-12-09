@@ -12,133 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 29ceb830860705a4d3eb0c8f09d1e9399bb6904bb5226dc96b8df9bbdc6859c0
-one_sentence_insight: Replacing rough, charged SiO₂ with atomically flat hexagonal boron nitride as the
-  graphene substrate eliminates carrier scattering and charge puddles, boosting mobility by an order of
-  magnitude.
-the_trick: A dry mechanical transfer using a PMMA/water-soluble polymer stack places graphene onto clean
-  h-BN surfaces without wet-chemistry residues, preserving the van der Waals interface. Heating to 110
-  °C during transfer drives off adsorbed water, ensuring a contaminant-free contact. The resulting heterostructure
-  combines h-BN's atomic flatness (~70 pm RMS) with compatible dielectric properties, enabling graphene
+one_sentence_insight: Replacing rough, charged SiO₂ with atomically flat hexagonal
+  boron nitride as the graphene substrate eliminates carrier scattering and charge
+  puddles, boosting mobility by an order of magnitude.
+the_trick: A dry mechanical transfer using a PMMA/water-soluble polymer stack places
+  graphene onto clean h-BN surfaces without wet-chemistry residues, preserving the
+  van der Waals interface. Heating to 110 °C during transfer drives off adsorbed water,
+  ensuring a contaminant-free contact. The resulting heterostructure combines h-BN's
+  atomic flatness (~70 pm RMS) with compatible dielectric properties, enabling graphene
   electronics that rival suspended-device quality.
-counterfactual: Without h-BN substrates, graphene remains on disordered SiO₂ surfaces with ~185 pm RMS
-  roughness and trapped charge impurities, producing broad charge-neutrality peaks, carrier inhomogeneity,
-  and mobilities capped near 2,000 cm²/Vs. Suspended graphene avoids this disorder but is mechanically
-  fragile and unscalable for practical device architectures.
+counterfactual: Without h-BN substrates, graphene remains on disordered SiO₂ surfaces
+  with ~185 pm RMS roughness and trapped charge impurities, producing broad charge-neutrality
+  peaks, carrier inhomogeneity, and mobilities capped near 2,000 cm²/Vs. Suspended
+  graphene avoids this disorder but is mechanically fragile and unscalable for practical
+  device architectures.
 enabling_conditions:
-- h-BN surface roughness approaching instrument resolution limit (~70 pm) for flakes thicker than ~5 nm
-- h-BN dielectric constant (~3–4) and breakdown field (~0.7 V/nm) comparable to SiO₂, preserving gate
-  functionality
-- Dry PMMA/water-soluble polymer transfer process that avoids wet-chemistry contamination of the van der
-  Waals interface
+- h-BN surface roughness approaching instrument resolution limit (~70 pm) for flakes
+  thicker than ~5 nm
+- h-BN dielectric constant (~3–4) and breakdown field (~0.7 V/nm) comparable to SiO₂,
+  preserving gate functionality
+- Dry PMMA/water-soluble polymer transfer process that avoids wet-chemistry contamination
+  of the van der Waals interface
 - Availability of ultra-pure single-crystal h-BN flakes exfoliable onto SiO₂/Si wafers
 problem_structure:
-  objects: Two-dimensional charge carriers (electrons and holes) in a graphene sheet, a crystalline insulating
-    substrate surface characterized by roughness and charge-impurity density, and a gate-electrode dielectric
-    layer.
-  unknown: The substrate material and interface quality that minimize carrier inhomogeneity density δn
-    and maximize field-effect mobility μ in substrate-supported graphene devices.
-  constraints: The substrate must be an insulator compatible with back-gating, must present atomically
-    flat and dangling-bond-free surfaces, and must allow clean graphene transfer without polymer residue.
-    Charge impurity scattering and surface roughness scattering are the dominant decoherence channels.
-  objective: Maximize carrier mobility and minimize charge inhomogeneity density δn in substrate-supported
-    graphene, approaching the electronic quality of suspended graphene while retaining robust device geometry.
-  regime: Substrate-supported monolayer and bilayer graphene at cryogenic (2 K) to room temperature, in
-    moderate magnetic fields (up to ~14 T) where quantum Hall states emerge.
-  invariants: Graphene's intrinsic Dirac-cone band structure and short-range scattering contribution ρ_S
-    remain unchanged across substrates; the substrate exclusively modifies long-range Coulomb (charge
-    impurity) scattering and roughness-induced inhomogeneity.
+  objects: Two-dimensional charge carriers (electrons and holes) in a graphene sheet,
+    a crystalline insulating substrate surface characterized by roughness and charge-impurity
+    density, and a gate-electrode dielectric layer.
+  unknown: The substrate material and interface quality that minimize carrier inhomogeneity
+    density δn and maximize field-effect mobility μ in substrate-supported graphene
+    devices.
+  constraints: The substrate must be an insulator compatible with back-gating, must
+    present atomically flat and dangling-bond-free surfaces, and must allow clean
+    graphene transfer without polymer residue. Charge impurity scattering and surface
+    roughness scattering are the dominant decoherence channels.
+  objective: Maximize carrier mobility and minimize charge inhomogeneity density δn
+    in substrate-supported graphene, approaching the electronic quality of suspended
+    graphene while retaining robust device geometry.
+  regime: Substrate-supported monolayer and bilayer graphene at cryogenic (2 K) to
+    room temperature, in moderate magnetic fields (up to ~14 T) where quantum Hall
+    states emerge.
+  invariants: Graphene's intrinsic Dirac-cone band structure and short-range scattering
+    contribution ρ_S remain unchanged across substrates; the substrate exclusively
+    modifies long-range Coulomb (charge impurity) scattering and roughness-induced
+    inhomogeneity.
 failed_attempts:
 - approach: Standard SiO₂ substrates for graphene device fabrication
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: SiO₂ surfaces possess inherent roughness (~185 pm RMS) and trapped charge impurities
-    that create electron-hole puddles, broadening the charge neutrality point and capping mobility near
-    2,000 cm²/Vs, far below graphene's intrinsic potential.
+  why_it_failed: SiO₂ surfaces possess inherent roughness (~185 pm RMS) and trapped
+    charge impurities that create electron-hole puddles, broadening the charge neutrality
+    point and capping mobility near 2,000 cm²/Vs, far below graphene's intrinsic potential.
   span: s:017
 - approach: Alternative dielectrics or hydrophobic coatings on SiO₂
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches reduced doping to some extent but did not address the fundamental surface
-    roughness and impurity problem, leaving carrier inhomogeneity and mobility suppression largely unchanged.
+  why_it_failed: These approaches reduced doping to some extent but did not address
+    the fundamental surface roughness and impurity problem, leaving carrier inhomogeneity
+    and mobility suppression largely unchanged.
   span: s:003
 - approach: Suspended graphene (no substrate)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Suspended graphene achieved high mobility by eliminating substrate disorder entirely,
-    but its mechanical fragility and lack of scalability made it impractical for real electronic device
-    architectures.
+  why_it_failed: Suspended graphene achieved high mobility by eliminating substrate
+    disorder entirely, but its mechanical fragility and lack of scalability made it
+    impractical for real electronic device architectures.
   span: s:002
 operator_interface:
   requires:
-  - A 2D material layer grown on a catalytic substrate with sufficiently low adhesion to permit mechanical
-    delamination
-  - A target substrate presenting atomically flat, dangling-bond-free surfaces with roughness below the
-    material's mean free path scale
-  - A clean-transfer medium (polymer stack) removable without chemical residue at the van der Waals interface
+  - A 2D material layer grown on a catalytic substrate with sufficiently low adhesion
+    to permit mechanical delamination
+  - A target substrate presenting atomically flat, dangling-bond-free surfaces with
+    roughness below the material's mean free path scale
+  - A clean-transfer medium (polymer stack) removable without chemical residue at
+    the van der Waals interface
   produces:
-  - A substrate-supported 2D material with carrier mobility approaching the suspended limit (order-of-magnitude
-    improvement over conventional oxide substrates)
-  - Quantized quantum Hall plateaus at reduced magnetic field, confirming disorder-limited transport is
-    lifted
+  - A substrate-supported 2D material with carrier mobility approaching the suspended
+    limit (order-of-magnitude improvement over conventional oxide substrates)
+  - Quantized quantum Hall plateaus at reduced magnetic field, confirming disorder-limited
+    transport is lifted
   - A reproducible device architecture compatible with standard lithographic gating
   conflicts_with:
-  - Target substrate thinner than ~5 nm where surface roughness reverts to disordered-oxide levels
-  - Post-transfer exposure to uncontrolled environments that reintroduce adsorbate doping (e.g., cryostat
-    insertion without passivation)
+  - Target substrate thinner than ~5 nm where surface roughness reverts to disordered-oxide
+    levels
+  - Post-transfer exposure to uncontrolled environments that reintroduce adsorbate
+    doping (e.g., cryostat insertion without passivation)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: substrate_environment_replacement
-  abstract_form: 'Replace a disordered, rough, charge-impurity-laden environment surrounding a sensitive
-    quantum system with an atomically flat, electronically inert environment via a residue-free mechanical
-    transfer, thereby eliminating extrinsic scattering and inhomogeneity while preserving the system''s
-    intrinsic physics.
+  abstract_form: 'Replace a disordered, rough, charge-impurity-laden environment surrounding
+    a sensitive quantum system with an atomically flat, electronically inert environment
+    via a residue-free mechanical transfer, thereby eliminating extrinsic scattering
+    and inhomogeneity while preserving the system''s intrinsic physics.
 
     '
-  before_state: 'A quantum-mechanical 2D system is in contact with a rough, chemically active substrate
-    whose surface roughness (~185 pm RMS) and trapped charges induce carrier scattering, electron-hole
-    puddles, and unintentional doping, suppressing mobility by an order of magnitude below the intrinsic
-    limit.
+  before_state: 'A quantum-mechanical 2D system is in contact with a rough, chemically
+    active substrate whose surface roughness (~185 pm RMS) and trapped charges induce
+    carrier scattering, electron-hole puddles, and unintentional doping, suppressing
+    mobility by an order of magnitude below the intrinsic limit.
 
     '
-  obstacle: 'The substrate''s intrinsic surface roughness and charge impurities create a disorder potential
-    that localizes carriers and broadens the charge neutrality point, making it impossible to observe
-    intrinsic quantum transport phenomena in a supported device geometry.
+  obstacle: 'The substrate''s intrinsic surface roughness and charge impurities create
+    a disorder potential that localizes carriers and broadens the charge neutrality
+    point, making it impossible to observe intrinsic quantum transport phenomena in
+    a supported device geometry.
 
     '
-  transformation: 'Mechanically delaminate the 2D system from its growth substrate using a sacrificial
-    polymer stack, then re-deposit it onto a target surface that is atomically flat (roughness at the
-    instrumental floor), free of dangling bonds, and electronically compatible, using a dry transfer process
-    that avoids chemical residues at the interface.
+  transformation: 'Mechanically delaminate the 2D system from its growth substrate
+    using a sacrificial polymer stack, then re-deposit it onto a target surface that
+    is atomically flat (roughness at the instrumental floor), free of dangling bonds,
+    and electronically compatible, using a dry transfer process that avoids chemical
+    residues at the interface.
 
     '
-  invariant_exploited: 'The van der Waals gap between the 2D material and the target substrate is preserved
-    intact during transfer—no covalent bonding or chemical interaction degrades the material''s intrinsic
-    band structure, so the only variable changed is the disorder landscape of the surrounding environment.
+  invariant_exploited: 'The van der Waals gap between the 2D material and the target
+    substrate is preserved intact during transfer—no covalent bonding or chemical
+    interaction degrades the material''s intrinsic band structure, so the only variable
+    changed is the disorder landscape of the surrounding environment.
 
     '
-  cost_paid: '(1) Transfer process introduces potential contamination if handling is imperfect (e.g.,
-    cryostat insertion shifted CNP by ~27 V); (2) target substrate quality degrades below a critical thickness
-    (~5 nm), reverting to disordered behavior; (3) short-range scattering intrinsic to the 2D material
-    (e.g., ripples) is not addressed and remains unchanged; (4) mechanical transfer is not inherently
-    scalable to arbitrary areas without additional process development.
+  cost_paid: '(1) Transfer process introduces potential contamination if handling
+    is imperfect (e.g., cryostat insertion shifted CNP by ~27 V); (2) target substrate
+    quality degrades below a critical thickness (~5 nm), reverting to disordered behavior;
+    (3) short-range scattering intrinsic to the 2D material (e.g., ripples) is not
+    addressed and remains unchanged; (4) mechanical transfer is not inherently scalable
+    to arbitrary areas without additional process development.
 
     '
   preconditions:
-  - The 2D material must be mechanically robust enough to survive delamination and re-deposition without
-    fracture
-  - The target substrate must present surface roughness below the material's carrier mean free path and
-    lack dangling bonds or trapped charges
-  - A transfer medium must exist that adheres to the 2D material during handling but releases cleanly
-    at the target interface without residue
+  - The 2D material must be mechanically robust enough to survive delamination and
+    re-deposition without fracture
+  - The target substrate must present surface roughness below the material's carrier
+    mean free path and lack dangling bonds or trapped charges
+  - A transfer medium must exist that adheres to the 2D material during handling but
+    releases cleanly at the target interface without residue
   failure_modes:
-  - Target substrate below critical thickness exhibits roughness comparable to the disordered substrate,
-    negating the mobility advantage
-  - Post-transfer environmental exposure reintroduces adsorbate doping, shifting the charge neutrality
-    point and degrading mobility
-  - Intrinsic short-range scattering (e.g., out-of-plane ripples) dominates once long-range Coulomb scattering
-    is eliminated, imposing a mobility ceiling unrelated to the substrate
-  - Mechanical transfer introduces wrinkles, tears, or polymer residue that create new scattering centers
-    or trap charges at the interface
+  - Target substrate below critical thickness exhibits roughness comparable to the
+    disordered substrate, negating the mobility advantage
+  - Post-transfer environmental exposure reintroduces adsorbate doping, shifting the
+    charge neutrality point and degrading mobility
+  - Intrinsic short-range scattering (e.g., out-of-plane ripples) dominates once long-range
+    Coulomb scattering is eliminated, imposing a mobility ceiling unrelated to the
+    substrate
+  - Mechanical transfer introduces wrinkles, tears, or polymer residue that create
+    new scattering centers or trap charges at the interface
 sources:
 - id: ARXIV-1005.4917
   title: Boron nitride substrates for high-quality graphene electronics
@@ -153,12 +169,7 @@ breaks_obstacle:
 - substrate-roughness-induced-carrier-scattering
 - charge-impurity-induced-electron-hole-puddle-disorder
 - polymer-residue-interface-contamination
-depends_on:
-- id: W2092188263
-  span: s:007
-  reason: The CVD-grown graphene on Cu foils (self-limiting monolayer growth) is the source material that
-    must be transferred onto h-BN; the dry PMMA transfer process described in [s:007] directly operates
-    on CVD graphene produced by the low-carbon-solubility Cu-foil method.
+depends_on: []
 combines_with:
 - W2136334331
 - ARXIV-0912.5485

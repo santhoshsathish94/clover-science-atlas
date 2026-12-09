@@ -173,19 +173,7 @@ uses:
 breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent
 - hypothesis-free-identification-of-unknown-high-abundance-sequence
-depends_on:
-- id: W2132260239
-  span: s:002
-- id: PMC-3544539
-  span: s:002
-- id: PMC-7745181
-  span: s:002
-- id: PMC-3128492
-  span: s:002
-- id: PMC-7787219
-  span: s:002
-- id: PMC-3146043
-  span: s:002
+depends_on: []
 combines_with:
 - W3001897055
 - PMC-7092803

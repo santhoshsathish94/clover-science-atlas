@@ -175,18 +175,8 @@ breaks_obstacle:
 - marker-panel-limitation-prevents-unbiased-cell-type-resolution
 - subjective-manual-annotation-of-high-dimensional-transcriptomes
 depends_on:
-- id: PMC-4820050
-  span: s:002
-- id: PMC-7539326
-  span: s:002
-- id: W2132260239
-  span: s:002
-- id: PMC-3084507
-  span: s:018
 - id: PMC-3645500
   span: s:002
-- id: PMC-2583329
-  span: s:018
 combines_with: []
 provenance:
   memory_snapshot_sha: e6e6a188e132

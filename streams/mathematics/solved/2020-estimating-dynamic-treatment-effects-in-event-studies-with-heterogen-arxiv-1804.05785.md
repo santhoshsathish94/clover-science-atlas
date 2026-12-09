@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1804.05785
 kind: solved_problem
-title: Estimating dynamic treatment effects in event studies with heterogeneous treatment effects
+title: Estimating dynamic treatment effects in event studies with heterogeneous treatment
+  effects
 year: 2020
 streams:
 - mathematics
@@ -12,145 +13,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5024f1404522c162b619a2808e4063ec849c40e987e06e6d70b81bbf8470216d
-one_sentence_insight: In staggered-adoption event studies, the standard two-way fixed effects coefficient
-  silently mixes treatment effects from multiple cohorts and relative periods, so it is biased whenever
-  effects are heterogeneous.
-the_trick: Decompose the TWFE coefficient into a weighted sum of cohort-specific treatment effects (CATT),
-  where the weights are computed via an auxiliary regression that depends only on the cohort distribution
-  and relative-time indicators. Then estimate each cohort-specific effect directly and aggregate them
-  with interpretable cohort-share weights, guaranteeing the final estimate is a transparent weighted average
-  of the underlying causal quantities.
-counterfactual: Without the decomposition, researchers interpret the TWFE coefficient as a clean average
-  effect at a single relative period, but it actually contains contamination from effects at other relative
-  periods weighted by non-linear functions of cohort proportions. This makes the widely used pretrends
-  test invalid, since apparent pretrends can arise purely from treatment effect heterogeneity even when
+one_sentence_insight: In staggered-adoption event studies, the standard two-way fixed
+  effects coefficient silently mixes treatment effects from multiple cohorts and relative
+  periods, so it is biased whenever effects are heterogeneous.
+the_trick: Decompose the TWFE coefficient into a weighted sum of cohort-specific treatment
+  effects (CATT), where the weights are computed via an auxiliary regression that
+  depends only on the cohort distribution and relative-time indicators. Then estimate
+  each cohort-specific effect directly and aggregate them with interpretable cohort-share
+  weights, guaranteeing the final estimate is a transparent weighted average of the
+  underlying causal quantities.
+counterfactual: Without the decomposition, researchers interpret the TWFE coefficient
+  as a clean average effect at a single relative period, but it actually contains
+  contamination from effects at other relative periods weighted by non-linear functions
+  of cohort proportions. This makes the widely used pretrends test invalid, since
+  apparent pretrends can arise purely from treatment effect heterogeneity even when
   parallel trends holds perfectly.
 enabling_conditions:
 - Parallel trends in baseline (never-treated) outcomes across cohorts
 - No anticipatory effects before treatment onset
-- Treatment effect homogeneity across cohorts (required only for standard TWFE interpretation, not for
-  the alternative estimator)
+- Treatment effect homogeneity across cohorts (required only for standard TWFE interpretation,
+  not for the alternative estimator)
 - Known cohort assignment (first treatment period E_i observable for each unit)
 problem_structure:
-  objects: Panel data with units indexed by i observed over calendar time t, each unit belonging to a
-    cohort e defined by its first treatment period E_i. Treatment is absorbing (once treated, always treated).
-    The key objects are relative-period treatment indicators D_{i,t}^ell = 1{t - E_i = ell}, unit fixed
-    effects alpha_i, and time fixed effects lambda_t.
-  unknown: The cohort-specific average treatment effect on the treated CATT_{e,ell} = E[Y_{i,e+ell}^e
-    - Y_{i,e+ell}^infinity | E_i = e] for each cohort e and relative period ell, and the weights in the
-    decomposition of the TWFE coefficient mu_ell.
-  constraints: Parallel trends requires the expected change in baseline outcomes to be identical across
-    cohorts. No anticipation requires zero treatment effect in all pre-treatment relative periods. The
-    TWFE specification includes a fixed set G of relative-period indicators, and the weights in the decomposition
-    are non-linear functions of cohort proportions, not simple shares.
-  objective: Identify and estimate the causal dynamic treatment effects CATT_{e,ell} for each cohort-period
-    cell, and characterize exactly how the standard TWFE coefficient decomposes into these building blocks
-    with explicit contamination weights.
-  regime: Finite-sample staggered-adoption event study design with heterogeneous treatment timing across
-    cohorts, where the number of cohorts and relative periods are moderate and the key concern is identification
-    rather than asymptotic efficiency.
-  invariants: Under parallel trends and no anticipation, the pre-treatment CATT_{e,ell} for ell < 0 are
-    all zero. The sum of cohort-share weights in the alternative estimator equals one, making it a proper
-    weighted average. The auxiliary regression weights depend only on the cohort distribution and the
-    set of included relative-period indicators, not on outcome values.
+  objects: Panel data with units indexed by i observed over calendar time t, each
+    unit belonging to a cohort e defined by its first treatment period E_i. Treatment
+    is absorbing (once treated, always treated). The key objects are relative-period
+    treatment indicators D_{i,t}^ell = 1{t - E_i = ell}, unit fixed effects alpha_i,
+    and time fixed effects lambda_t.
+  unknown: The cohort-specific average treatment effect on the treated CATT_{e,ell}
+    = E[Y_{i,e+ell}^e - Y_{i,e+ell}^infinity | E_i = e] for each cohort e and relative
+    period ell, and the weights in the decomposition of the TWFE coefficient mu_ell.
+  constraints: Parallel trends requires the expected change in baseline outcomes to
+    be identical across cohorts. No anticipation requires zero treatment effect in
+    all pre-treatment relative periods. The TWFE specification includes a fixed set
+    G of relative-period indicators, and the weights in the decomposition are non-linear
+    functions of cohort proportions, not simple shares.
+  objective: Identify and estimate the causal dynamic treatment effects CATT_{e,ell}
+    for each cohort-period cell, and characterize exactly how the standard TWFE coefficient
+    decomposes into these building blocks with explicit contamination weights.
+  regime: Finite-sample staggered-adoption event study design with heterogeneous treatment
+    timing across cohorts, where the number of cohorts and relative periods are moderate
+    and the key concern is identification rather than asymptotic efficiency.
+  invariants: Under parallel trends and no anticipation, the pre-treatment CATT_{e,ell}
+    for ell < 0 are all zero. The sum of cohort-share weights in the alternative estimator
+    equals one, making it a proper weighted average. The auxiliary regression weights
+    depend only on the cohort distribution and the set of included relative-period
+    indicators, not on outcome values.
 failed_attempts:
-- approach: Goodman-Bacon (2018) decomposition using averaged CATT over relative-period ranges
+- approach: Goodman-Bacon (2018) decomposition using averaged CATT over relative-period
+    ranges
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Goodman-Bacon's building block averages CATT_{e,ell} over ranges of relative periods,
-    which is less granular than the cohort-specific CATT_{e,ell} needed to cleanly isolate each cohort-period
-    cell, leaving residual contamination that cannot be attributed to a single relative period.
+  why_it_failed: Goodman-Bacon's building block averages CATT_{e,ell} over ranges
+    of relative periods, which is less granular than the cohort-specific CATT_{e,ell}
+    needed to cleanly isolate each cohort-period cell, leaving residual contamination
+    that cannot be attributed to a single relative period.
   span: s:012
-- approach: Borusyak and Jaravel (2017) implicitly assuming away heterogeneity across cohorts within a
-    relative period
+- approach: Borusyak and Jaravel (2017) implicitly assuming away heterogeneity across
+    cohorts within a relative period
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Borusyak and Jaravel implicitly assumed away heterogeneity across cohorts within a relative
-    period, reducing their building block to ATT_ell, which collapses distinct cohort-specific effects
-    into a single aggregate and cannot detect or correct for contamination when effects genuinely differ
-    across cohorts.
+  why_it_failed: Borusyak and Jaravel implicitly assumed away heterogeneity across
+    cohorts within a relative period, reducing their building block to ATT_ell, which
+    collapses distinct cohort-specific effects into a single aggregate and cannot
+    detect or correct for contamination when effects genuinely differ across cohorts.
   span: s:012
-- approach: Standard TWFE specification with leads and lags interpreted as dynamic treatment effects
+- approach: Standard TWFE specification with leads and lags interpreted as dynamic
+    treatment effects
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The standard TWFE coefficient mu_g is a weighted combination of CATT_{e,ell} terms with
-    weights that are non-linear functions of cohort proportions, so without strong homogeneity assumptions
-    the contamination terms do not cancel and the coefficient does not cleanly isolate any single cohort-period
-    effect.
+  why_it_failed: The standard TWFE coefficient mu_g is a weighted combination of CATT_{e,ell}
+    terms with weights that are non-linear functions of cohort proportions, so without
+    strong homogeneity assumptions the contamination terms do not cancel and the coefficient
+    does not cleanly isolate any single cohort-period effect.
   span: s:038
 operator_interface:
   requires:
-  - Panel data with staggered absorbing treatment adoption at varying calendar times across cohorts
+  - Panel data with staggered absorbing treatment adoption at varying calendar times
+    across cohorts
   - Parallel trends assumption in baseline (never-treated) outcomes across cohorts
   - No-anticipation assumption for pre-treatment periods
   - Known cohort assignment (first treatment period) for each unit
   produces:
-  - Exact linear decomposition of any pooled regression coefficient into cohort-specific treatment effects
-    with computable contamination weights
-  - An alternative estimator that is a guaranteed weighted average of cohort-specific effects with interpretable
-    cohort-share weights
-  - Diagnostic weights revealing whether a given specification's coefficient is contaminated by effects
-    from other relative periods
+  - Exact linear decomposition of any pooled regression coefficient into cohort-specific
+    treatment effects with computable contamination weights
+  - An alternative estimator that is a guaranteed weighted average of cohort-specific
+    effects with interpretable cohort-share weights
+  - Diagnostic weights revealing whether a given specification's coefficient is contaminated
+    by effects from other relative periods
   conflicts_with:
   - Parallel trends violated (e.g., Ashenfelter dip or anticipatory behavior)
   - No clean control group available (never-treated or last-treated cohort must exist)
-  - Treatment effect heterogeneity present when relying on the standard pooled coefficient interpretation
-    (homogeneity assumption required)
+  - Treatment effect heterogeneity present when relying on the standard pooled coefficient
+    interpretation (homogeneity assumption required)
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Decompose a pooled regression coefficient from a staggered-adoption design into a weighted
-    sum of cohort-specific causal building blocks, compute contamination weights via an auxiliary regression
-    on the design matrix alone, and replace the contaminated pooled estimate with a direct cohort-level
-    estimator aggregated by interpretable share weights.
+  abstract_form: 'Decompose a pooled regression coefficient from a staggered-adoption
+    design into a weighted sum of cohort-specific causal building blocks, compute
+    contamination weights via an auxiliary regression on the design matrix alone,
+    and replace the contaminated pooled estimate with a direct cohort-level estimator
+    aggregated by interpretable share weights.
 
     '
-  before_state: 'A single pooled coefficient from a fixed-effects regression with relative-time indicators,
-    intended to represent the average effect at one specific relative period, but actually encoding a
-    mixture of effects from multiple cohorts and multiple relative periods due to heterogeneous treatment
-    timing.
+  before_state: 'A single pooled coefficient from a fixed-effects regression with
+    relative-time indicators, intended to represent the average effect at one specific
+    relative period, but actually encoding a mixture of effects from multiple cohorts
+    and multiple relative periods due to heterogeneous treatment timing.
 
     '
-  obstacle: 'When treatment timing varies across units, the pooled coefficient is a non-linear function
-    of cohort proportions that mixes causal effects from different relative periods; the mixing weights
-    are not the interpretable cohort shares researchers assume, and even a single period of cross-cohort
-    heterogeneity invalidates the standard interpretation and any pre-trend placebo test.
+  obstacle: 'When treatment timing varies across units, the pooled coefficient is
+    a non-linear function of cohort proportions that mixes causal effects from different
+    relative periods; the mixing weights are not the interpretable cohort shares researchers
+    assume, and even a single period of cross-cohort heterogeneity invalidates the
+    standard interpretation and any pre-trend placebo test.
 
     '
-  transformation: '(1) Express the pooled coefficient as an explicit weighted sum of cohort-specific treatment
-    effects plus contamination terms from other relative periods. (2) Compute the contamination weights
-    by regressing each relative-time indicator on the remaining indicators and fixed effects — a regression
-    that depends only on the cohort distribution and specification, not on outcomes. (3) Replace the pooled
-    estimator with a two-step procedure: estimate each cohort-specific effect directly, then aggregate
-    across cohorts using transparent cohort-share weights.
+  transformation: '(1) Express the pooled coefficient as an explicit weighted sum
+    of cohort-specific treatment effects plus contamination terms from other relative
+    periods. (2) Compute the contamination weights by regressing each relative-time
+    indicator on the remaining indicators and fixed effects — a regression that depends
+    only on the cohort distribution and specification, not on outcomes. (3) Replace
+    the pooled estimator with a two-step procedure: estimate each cohort-specific
+    effect directly, then aggregate across cohorts using transparent cohort-share
+    weights.
 
     '
-  invariant_exploited: 'The linear structure of the fixed-effects regression: the coefficient is a linear
-    functional of the outcome vector, so its decomposition into causal building blocks follows from linearity
-    of expectation applied to the potential-outcomes representation, given parallel trends and no-anticipation
-    assumptions that pin down the counterfactual baseline.
+  invariant_exploited: 'The linear structure of the fixed-effects regression: the
+    coefficient is a linear functional of the outcome vector, so its decomposition
+    into causal building blocks follows from linearity of expectation applied to the
+    potential-outcomes representation, given parallel trends and no-anticipation assumptions
+    that pin down the counterfactual baseline.
 
     '
-  cost_paid: 'Requires estimating O(E × L) cohort-period cells instead of a single pooled coefficient,
-    increasing variance when cohorts are small or relative periods are many; the auxiliary weight regression
-    adds a computational step but depends only on the design matrix; the alternative estimator sacrifices
-    the efficiency of pooling under homogeneity in exchange for robustness under arbitrary heterogeneity.
+  cost_paid: 'Requires estimating O(E × L) cohort-period cells instead of a single
+    pooled coefficient, increasing variance when cohorts are small or relative periods
+    are many; the auxiliary weight regression adds a computational step but depends
+    only on the design matrix; the alternative estimator sacrifices the efficiency
+    of pooling under homogeneity in exchange for robustness under arbitrary heterogeneity.
 
     '
   preconditions:
-  - Parallel trends in baseline outcomes holds across all cohorts (conditional on covariates if included)
+  - Parallel trends in baseline outcomes holds across all cohorts (conditional on
+    covariates if included)
   - No anticipatory effects before treatment onset
   - A clean control group exists (never-treated units or last-treated cohort)
   - Treatment is absorbing (once treated, units remain treated)
   - Cohort assignment (first treatment period) is observed for every unit
   failure_modes:
-  - Parallel trends violated (e.g., selection on time-varying unobservables or Ashenfelter dip)
-  - Anticipatory behavior shifts effects into pre-treatment periods, contaminating placebo tests
-  - No clean control group available (all units eventually treated with no last-treated cohort identifiable)
-  - Very small cohort sizes or very long relative-time horizons cause high-variance cell estimates
-  - Non-absorbing (reversible) treatment violates the cohort definition and breaks the decomposition
+  - Parallel trends violated (e.g., selection on time-varying unobservables or Ashenfelter
+    dip)
+  - Anticipatory behavior shifts effects into pre-treatment periods, contaminating
+    placebo tests
+  - No clean control group available (all units eventually treated with no last-treated
+    cohort identifiable)
+  - Very small cohort sizes or very long relative-time horizons cause high-variance
+    cell estimates
+  - Non-absorbing (reversible) treatment violates the cohort definition and breaks
+    the decomposition
 sources:
 - id: ARXIV-1804.05785
-  title: Estimating dynamic treatment effects in event studies with heterogeneous treatment effects
+  title: Estimating dynamic treatment effects in event studies with heterogeneous
+    treatment effects
   url: https://doi.org/10.1016/j.jeconom.2020.09.006
 solves:
 - P-estimating-dynamic-treatment-effects-in-event-studies-wi
@@ -160,13 +183,7 @@ uses:
 breaks_obstacle:
 - heterogeneous-treatment-effect-contamination-in-pooled-regression
 - invalid-pretrend-test-under-staggered-adoption
-depends_on:
-- id: ARXIV-1803.09015
-  span: s:010
-  reason: Explicitly cited as prior work investigating causal interpretations of two-way fixed effects
-    under staggered adoption; the group-time average treatment effect decomposition from this paper provides
-    the CATT building blocks that the current decomposition expresses in terms of cohort-specific relative-period
-    effects.
+depends_on: []
 combines_with:
 - W4413754779
 provenance:

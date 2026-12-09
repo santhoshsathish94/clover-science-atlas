@@ -197,18 +197,8 @@ breaks_obstacle:
 - multi-allelic-structural-variation-invisible-to-snp-gwas
 - broad-locus-association-unresolvable-by-single-variant
 depends_on:
-- id: PMC-441860
-  span: s:006
 - id: PMC-3182531
   span: s:002
-- id: PMC-3544539
-  span: s:002
-- id: PMC-7095326
-  span: s:006
-- id: PMC-2763564
-  span: s:048
-- id: PMC-2886201
-  span: s:048
 combines_with:
 - ARXIV-2606.13556
 provenance:

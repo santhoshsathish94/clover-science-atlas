@@ -223,16 +223,6 @@ breaks_obstacle:
 - reward-shaping-requires-domain-expertise
 - exploration-in-high-dimensional-contact-rich-spaces
 depends_on:
-- id: PMC-4646826
-  span: s:004
-- id: ARXIV-1608.01828
-  span: s:004
-- id: ARXIV-1803.10448
-  span: s:026
-- id: ARXIV-1412.0611
-  span: s:026
-- id: W3201870057
-  span: s:026
 - id: ARXIV-2409.12514
   span: s:004
 combines_with:

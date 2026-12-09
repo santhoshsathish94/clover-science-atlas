@@ -188,19 +188,7 @@ breaks_obstacle:
 - high-dimensional-noise-false-positive-inflation
 - statistical-significance-without-biological-relevance
 - inability-to-incorporate-prior-group-structure
-depends_on:
-- id: PMC-3084507
-  span: s:011
-- id: PMC-3128492
-  span: s:048
-- id: PMC-2820389
-  span: s:011
-- id: PMC-2852313
-  span: s:014
-- id: PMC-2206446
-  span: s:014
-- id: PMC-3836256
-  span: s:011
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

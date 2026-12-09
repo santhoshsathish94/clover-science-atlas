@@ -12,125 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: df84ba987fe61c4fe6a15e2040ea8ef132570ddfb61e9624f81143c68a065d4d
-one_sentence_insight: Circularly polarized light selectively populates one valley in monolayer MoS₂, producing
-  a measurable anomalous Hall voltage without any external magnetic field.
-the_trick: Monolayer MoS₂ breaks inversion symmetry (staggered honeycomb lattice), so circularly polarized
-  light at 657 nm can preferentially excite electrons into one valley (K or K′), creating a controlled
-  population imbalance. This valley polarization drives a net transverse Hall voltage whose sign flips
-  with the light's helicity, and the effect vanishes in bilayer MoS₂ where inversion symmetry is restored.
-counterfactual: Without broken inversion symmetry (as in graphene or bilayer MoS₂), the Berry curvatures
-  at the two valleys remain equal and opposite under time-reversal symmetry, so any valley-dependent Hall
-  currents cancel exactly and no net anomalous Hall voltage can be observed regardless of optical excitation
-  helicity.
+one_sentence_insight: Circularly polarized light selectively populates one valley
+  in monolayer MoS₂, producing a measurable anomalous Hall voltage without any external
+  magnetic field.
+the_trick: Monolayer MoS₂ breaks inversion symmetry (staggered honeycomb lattice),
+  so circularly polarized light at 657 nm can preferentially excite electrons into
+  one valley (K or K′), creating a controlled population imbalance. This valley polarization
+  drives a net transverse Hall voltage whose sign flips with the light's helicity,
+  and the effect vanishes in bilayer MoS₂ where inversion symmetry is restored.
+counterfactual: Without broken inversion symmetry (as in graphene or bilayer MoS₂),
+  the Berry curvatures at the two valleys remain equal and opposite under time-reversal
+  symmetry, so any valley-dependent Hall currents cancel exactly and no net anomalous
+  Hall voltage can be observed regardless of optical excitation helicity.
 enabling_conditions:
 - Monolayer MoS₂ with broken inversion symmetry (staggered honeycomb lattice)
 - Direct band gap located at K and K′ valleys of the Brillouin zone
-- Circularly polarized light at photon energy matching the A-exciton resonance (~1.89 eV / 657 nm)
-- High-quality Hall bar device with clean ohmic contacts (Ti/Au) enabling sensitive transverse voltage
-  measurement
+- Circularly polarized light at photon energy matching the A-exciton resonance (~1.89
+  eV / 657 nm)
+- High-quality Hall bar device with clean ohmic contacts (Ti/Au) enabling sensitive
+  transverse voltage measurement
 - Photoelastic modulator for fast (50 kHz) helicity switching with lock-in detection
 problem_structure:
-  objects: Two-dimensional electron gas in a honeycomb-lattice crystal with two inequivalent valleys (K
-    and K′), each carrying opposite Berry curvature; circularly polarized photons that couple selectively
-    to one valley; a Hall bar geometry with source-drain and transverse contacts.
-  unknown: The anomalous Hall conductivity σ_H as a function of valley polarization Δn_v and total carrier
-    density n_e, and its dependence on optical helicity and gate voltage.
-  constraints: Time-reversal symmetry must be explicitly broken (via optical excitation) to allow a net
-    valley current; crystal inversion symmetry must be broken (monolayer, not bilayer) to prevent cancellation
-    of valley-Hall responses; the spin Hall effect must be distinguished from the valley Hall effect as
-    a competing confounding mechanism.
-  objective: Demonstrate and quantify a finite anomalous Hall voltage arising purely from valley polarization,
-    confirm its helicity dependence, and rule out spin-Hall origin.
-  regime: Two-dimensional degenerate semiconductor regime at low temperature; carrier densities in the
-    range 10¹¹–10¹² cm⁻²; photon energy near the direct A-exciton gap of monolayer MoS₂.
-  invariants: The sum of valley populations is conserved under excitation; the Berry curvature magnitudes
-    at K and K′ are equal (only their relative sign matters); the Hall voltage must scale linearly with
-    source-drain bias in the ohmic regime; the signal must reverse sign under helicity reversal.
+  objects: Two-dimensional electron gas in a honeycomb-lattice crystal with two inequivalent
+    valleys (K and K′), each carrying opposite Berry curvature; circularly polarized
+    photons that couple selectively to one valley; a Hall bar geometry with source-drain
+    and transverse contacts.
+  unknown: The anomalous Hall conductivity σ_H as a function of valley polarization
+    Δn_v and total carrier density n_e, and its dependence on optical helicity and
+    gate voltage.
+  constraints: Time-reversal symmetry must be explicitly broken (via optical excitation)
+    to allow a net valley current; crystal inversion symmetry must be broken (monolayer,
+    not bilayer) to prevent cancellation of valley-Hall responses; the spin Hall effect
+    must be distinguished from the valley Hall effect as a competing confounding mechanism.
+  objective: Demonstrate and quantify a finite anomalous Hall voltage arising purely
+    from valley polarization, confirm its helicity dependence, and rule out spin-Hall
+    origin.
+  regime: Two-dimensional degenerate semiconductor regime at low temperature; carrier
+    densities in the range 10¹¹–10¹² cm⁻²; photon energy near the direct A-exciton
+    gap of monolayer MoS₂.
+  invariants: The sum of valley populations is conserved under excitation; the Berry
+    curvature magnitudes at K and K′ are equal (only their relative sign matters);
+    the Hall voltage must scale linearly with source-drain bias in the ohmic regime;
+    the signal must reverse sign under helicity reversal.
 failed_attempts:
-- approach: Optical or electrical valley control in graphene (centrosymmetric honeycomb lattice)
+- approach: Optical or electrical valley control in graphene (centrosymmetric honeycomb
+    lattice)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Graphene's inversion symmetry forces the Berry curvatures at K and K′ to be exactly equal
-    and opposite, so under time-reversal symmetry any valley-dependent Hall currents from the two valleys
-    cancel perfectly, making both optical and electrical valley control extremely difficult and preventing
-    any net valley polarization from being established.
+  why_it_failed: Graphene's inversion symmetry forces the Berry curvatures at K and
+    K′ to be exactly equal and opposite, so under time-reversal symmetry any valley-dependent
+    Hall currents from the two valleys cancel perfectly, making both optical and electrical
+    valley control extremely difficult and preventing any net valley polarization
+    from being established.
   span: s:003
-- approach: Attributing anomalous Hall signals in 2D materials to the spin Hall effect without controlling
-    for valley contributions
+- approach: Attributing anomalous Hall signals in 2D materials to the spin Hall effect
+    without controlling for valley contributions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A net spin polarization can also produce a finite anomalous Hall effect, so without a
-    control experiment (bilayer MoS₂ where inversion symmetry is restored) the valley-Hall signal cannot
-    be unambiguously distinguished from a spin-Hall signal.
+  why_it_failed: A net spin polarization can also produce a finite anomalous Hall
+    effect, so without a control experiment (bilayer MoS₂ where inversion symmetry
+    is restored) the valley-Hall signal cannot be unambiguously distinguished from
+    a spin-Hall signal.
   span: s:006
 operator_interface:
   requires:
-  - A two-state (bistable) degree of freedom whose symmetric coupling to an external drive is forbidden
-    by a structural symmetry of the medium
-  - An explicit symmetry-breaking drive (external field, illumination, or perturbation) that can selectively
-    populate one state over the other
-  - A readout channel that responds to the net population imbalance and is distinguishable from competing
-    effects of the same magnitude
+  - A two-state (bistable) degree of freedom whose symmetric coupling to an external
+    drive is forbidden by a structural symmetry of the medium
+  - An explicit symmetry-breaking drive (external field, illumination, or perturbation)
+    that can selectively populate one state over the other
+  - A readout channel that responds to the net population imbalance and is distinguishable
+    from competing effects of the same magnitude
   produces:
-  - A measurable transverse (or equivalent non-dissipative) response whose sign is controlled by the helicity
-    or chirality of the symmetry-breaking drive
-  - A quantitative conductivity or transport coefficient proportional to the population imbalance ratio
-    Δn_v / n_e
+  - A measurable transverse (or equivalent non-dissipative) response whose sign is
+    controlled by the helicity or chirality of the symmetry-breaking drive
+  - A quantitative conductivity or transport coefficient proportional to the population
+    imbalance ratio Δn_v / n_e
   conflicts_with:
-  - Restoration of the protecting symmetry (e.g., doubling the layer count, adding a compensating sublattice)
-    which causes the two-state responses to cancel identically
-  - Competing effects with comparable coupling constants that produce the same observable signature, making
-    attribution ambiguous without a symmetry-based control experiment
+  - Restoration of the protecting symmetry (e.g., doubling the layer count, adding
+    a compensating sublattice) which causes the two-state responses to cancel identically
+  - Competing effects with comparable coupling constants that produce the same observable
+    signature, making attribution ambiguous without a symmetry-based control experiment
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'Break a discrete symmetry of a bistable system by an external chiral drive to create
-    a controlled population imbalance between two degenerate states, then read out a transverse response
-    proportional to the imbalance, whose sign flips with the drive chirality; restore the symmetry and
-    the response annihilates to zero.
+  abstract_form: 'Break a discrete symmetry of a bistable system by an external chiral
+    drive to create a controlled population imbalance between two degenerate states,
+    then read out a transverse response proportional to the imbalance, whose sign
+    flips with the drive chirality; restore the symmetry and the response annihilates
+    to zero.
 
     '
-  before_state: 'A two-state system protected by a discrete symmetry (inversion or time-reversal) in which
-    both states are exactly degenerate and couple identically to any external probe, yielding zero net
-    transverse response under equilibrium or achiral driving.
+  before_state: 'A two-state system protected by a discrete symmetry (inversion or
+    time-reversal) in which both states are exactly degenerate and couple identically
+    to any external probe, yielding zero net transverse response under equilibrium
+    or achiral driving.
 
     '
-  obstacle: 'The protecting symmetry forces the two state-resolved responses to be exactly equal and opposite,
-    so any net observable cancels identically regardless of drive intensity — the symmetry acts as an
-    exact annihilation channel for the desired signal.
+  obstacle: 'The protecting symmetry forces the two state-resolved responses to be
+    exactly equal and opposite, so any net observable cancels identically regardless
+    of drive intensity — the symmetry acts as an exact annihilation channel for the
+    desired signal.
 
     '
-  transformation: 'Apply a chiral (helicity-selective) external drive that couples asymmetrically to the
-    two states due to the broken structural symmetry of the medium, creating a population imbalance Δn
-    between them; measure the transverse transport coefficient σ ∝ Δn / n_total, and verify sign reversal
-    under drive-chirality reversal and signal annihilation under symmetry restoration.
+  transformation: 'Apply a chiral (helicity-selective) external drive that couples
+    asymmetrically to the two states due to the broken structural symmetry of the
+    medium, creating a population imbalance Δn between them; measure the transverse
+    transport coefficient σ ∝ Δn / n_total, and verify sign reversal under drive-chirality
+    reversal and signal annihilation under symmetry restoration.
 
     '
-  invariant_exploited: 'The broken structural symmetry (absence of inversion) permits a non-zero Berry-phase-like
-    geometric coupling of opposite sign at the two degenerate states, so that a chiral drive couples with
-    opposite efficiency to each state — the two-state responses are anti-symmetric under the drive-chirality
-    group action, enabling selective population and a net non-cancelling transverse signal.
+  invariant_exploited: 'The broken structural symmetry (absence of inversion) permits
+    a non-zero Berry-phase-like geometric coupling of opposite sign at the two degenerate
+    states, so that a chiral drive couples with opposite efficiency to each state
+    — the two-state responses are anti-symmetric under the drive-chirality group action,
+    enabling selective population and a net non-cancelling transverse signal.
 
     '
-  cost_paid: 'Continuous optical or electrical energy input to maintain the non-equilibrium population
-    imbalance; the signal amplitude is bounded by the maximum achievable valley (state) polarization Δn_v
-    / n_total < 1, and extrinsic disorder-induced scattering introduces a gate-dependent deviation from
-    the ideal linear scaling.
+  cost_paid: 'Continuous optical or electrical energy input to maintain the non-equilibrium
+    population imbalance; the signal amplitude is bounded by the maximum achievable
+    valley (state) polarization Δn_v / n_total < 1, and extrinsic disorder-induced
+    scattering introduces a gate-dependent deviation from the ideal linear scaling.
 
     '
   preconditions:
-  - The medium must lack the discrete symmetry that would enforce exact degeneracy and identical coupling
-    of the two states to the external drive
-  - The two states must be energetically accessible at the drive frequency (resonant or near-resonant
-    coupling)
-  - Competing effects with the same observable signature must be distinguishable by a symmetry-restoration
-    control (e.g., a bilayer or centrosymmetric reference)
+  - The medium must lack the discrete symmetry that would enforce exact degeneracy
+    and identical coupling of the two states to the external drive
+  - The two states must be energetically accessible at the drive frequency (resonant
+    or near-resonant coupling)
+  - Competing effects with the same observable signature must be distinguishable by
+    a symmetry-restoration control (e.g., a bilayer or centrosymmetric reference)
   failure_modes:
-  - Restoration of the protecting symmetry (e.g., even-layer stacking, centrosymmetric phase transition)
-    causes exact cancellation of the two-state responses, annihilating the net signal to zero
-  - A competing effect with a comparable coupling constant produces the same observable, making attribution
-    to the intended two-state mechanism ambiguous without a dedicated symmetry-based control
-  - Excessive disorder or decoherence relaxes the population imbalance back to the symmetric equilibrium
-    faster than the measurement timescale, suppressing the transverse response
+  - Restoration of the protecting symmetry (e.g., even-layer stacking, centrosymmetric
+    phase transition) causes exact cancellation of the two-state responses, annihilating
+    the net signal to zero
+  - A competing effect with a comparable coupling constant produces the same observable,
+    making attribution to the intended two-state mechanism ambiguous without a dedicated
+    symmetry-based control
+  - Excessive disorder or decoherence relaxes the population imbalance back to the
+    symmetric equilibrium faster than the measurement timescale, suppressing the transverse
+    response
 sources:
 - id: ARXIV-1403.5039
   title: The valley Hall effect in MoS 2 transistors
@@ -141,12 +160,7 @@ uses:
 - mechanical-exfoliation-to-atomically-thin-limit
 breaks_obstacle:
 - inversion-symmetry-restored-valley-cancellation
-depends_on:
-- id: ARXIV-1112.3144
-  span: s:003
-  reason: '[s:003] explicitly cites the spin-valley locking framework in monolayer MoS₂ and other group-VI
-    dichalcogenides as the theoretical foundation for why broken inversion symmetry enables valley-selective
-    optical excitation.'
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 01ec39efadb9

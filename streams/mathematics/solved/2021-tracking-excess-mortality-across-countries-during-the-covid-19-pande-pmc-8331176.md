@@ -189,15 +189,7 @@ uses:
 breaks_obstacle:
 - biased-or-incomplete-reporting-channel
 - fragmented-non-unified-data-sources
-depends_on:
-- id: W2097673562
-  span: s:010
-- id: W1993405207
-  span: s:010
-- id: ARXIV-1809.07766
-  span: s:010
-- id: W2143288831
-  span: s:010
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: a9b37a1c2c03

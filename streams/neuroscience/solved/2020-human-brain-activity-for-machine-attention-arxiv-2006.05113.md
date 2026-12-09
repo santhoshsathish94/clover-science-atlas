@@ -180,17 +180,7 @@ uses:
 breaks_obstacle:
 - high-dimensional-noise-obstruction
 - surface-signal-insufficiency
-depends_on:
-- id: PMC-6576955
-  span: s:049
-- id: PMC-4461038
-  span: s:049
-- id: PMC-5999559
-  span: s:049
-- id: PMC-6981278
-  span: s:049
-- id: W1974975426
-  span: s:049
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

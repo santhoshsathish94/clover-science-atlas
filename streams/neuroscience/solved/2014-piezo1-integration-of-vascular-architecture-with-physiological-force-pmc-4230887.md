@@ -191,15 +191,7 @@ uses:
 breaks_obstacle:
 - unknown_sensor_identity_behind_physical_force_transduction
 - indirect_phenotype_from_whole_organism_knockout
-depends_on:
-- id: PMC-6576955
-  span: s:017
-- id: PMC-3990408
-  span: s:017
-- id: W2093353037
-  span: s:017
-- id: PMC-3613737
-  span: s:017
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 7c316e98f6b0

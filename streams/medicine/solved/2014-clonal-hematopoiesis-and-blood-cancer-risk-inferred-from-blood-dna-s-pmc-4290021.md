@@ -170,19 +170,7 @@ uses:
 breaks_obstacle:
 - somatic-vs-germline-indistinguishability-without-paired-tissue
 - subclinical-clonal-expansion-invisible-to-cytogenetics
-depends_on:
-- id: W2132260239
-  span: s:003
-- id: PMC-2819840
-  span: s:003
-- id: PMC-3128492
-  span: s:003
-- id: PMC-7116650
-  span: s:003
-- id: PMC-2852313
-  span: s:003
-- id: PMC-4356534
-  span: s:003
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: c54f057ba6e7

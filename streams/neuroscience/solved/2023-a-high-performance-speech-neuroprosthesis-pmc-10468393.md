@@ -194,18 +194,10 @@ breaks_obstacle:
 - neural-non-stationarity-across-days
 - insufficient-decoding-accuracy-for-large-vocabulary
 depends_on:
-- id: PMC-4461038
-  span: s:005
-- id: PMC-4096908
-  span: s:005
 - id: PMC-6309730
-  span: s:005
-- id: PMC-6533084
   span: s:005
 - id: ARXIV-2006.05113
   span: s:005
-- id: PMC-4019210
-  span: s:007
 combines_with:
 - PMC-5955206
 provenance:

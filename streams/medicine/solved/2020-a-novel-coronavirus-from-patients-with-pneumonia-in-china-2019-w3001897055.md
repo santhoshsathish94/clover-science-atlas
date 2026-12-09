@@ -180,18 +180,10 @@ breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent
 - slow-propagation-on-conventional-substrate
 depends_on:
-- id: PMC-3770474
-  span: s:001
-- id: PMC-4820050
-  span: s:001
-- id: PMC-7539326
-  span: s:001
 - id: W2132260239
   span: s:001
 - id: W3003217347
   span: s:001
-- id: PMC-3645500
-  span: s:008
 combines_with: []
 provenance:
   domain_engineer:

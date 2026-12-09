@@ -190,9 +190,7 @@ breaks_obstacle:
 - systematic-source-bias-in-observational-data
 - mid-series-data-source-transition-discontinuity
 - rigid-data-availability-stratification
-depends_on:
-- id: PMC-2852313
-  span: s:005
+depends_on: []
 combines_with:
 - W1991308688
 provenance:

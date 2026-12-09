@@ -179,15 +179,7 @@ breaks_obstacle:
 - long-form-answer-alignment-gap
 - ungrounded-claim-generation
 - benchmark-to-real-world-evaluation-gap
-depends_on:
-- id: PMC-3084507
-  span: s:016
-- id: PMC-4493418
-  span: s:016
-- id: PMC-6719291
-  span: s:016
-- id: PMC-7703786
-  span: s:016
+depends_on: []
 combines_with:
 - PMC-10396962
 provenance:

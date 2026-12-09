@@ -192,17 +192,7 @@ breaks_obstacle:
 - slow-conventional-antigen-discovery-pipeline
 - insufficient-nph-control-measures
 depends_on:
-- id: PMC-3770474
-  span: s:008
-- id: PMC-4208619
-  span: s:008
-- id: PMC-4820050
-  span: s:008
 - id: PMC-7539326
-  span: s:008
-- id: PMC-2928471
-  span: s:008
-- id: PMC-3544539
   span: s:008
 combines_with: []
 provenance:

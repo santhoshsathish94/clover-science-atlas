@@ -188,13 +188,7 @@ uses:
 breaks_obstacle:
 - histology-based-grouping-masks-heterogeneous-genomic-subtypes
 - checkpoint-ligand-upregulation-suppresses-pre-existing-effector-response
-depends_on:
-- id: PMC-3182531
-  span: s:035
-- id: PMC-4290021
-  span: s:035
-- id: PMC-4356534
-  span: s:035
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

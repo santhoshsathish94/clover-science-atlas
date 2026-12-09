@@ -12,133 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ad53682262f8f20fe350387970ca41a76ab8753198034bb2f3b7af57058ad73c
-one_sentence_insight: Strong electron-electron interactions in magic-angle twisted bilayer graphene near
-  three-quarters miniband filling produce an emergent ferromagnetic state with a giant anomalous Hall
-  effect.
-the_trick: The authors fabricate TBG via tear-and-stack dry transfer fully encapsulated in hexagonal boron
-  nitride, which shields the channel from substrate disorder and provides clean dielectric layers for
-  dual-gate electrostatic control of both charge density and displacement field independently. This enables
-  resolution of narrow correlated insulating windows at fractional fillings and observation of hysteretic
+one_sentence_insight: Strong electron-electron interactions in magic-angle twisted
+  bilayer graphene near three-quarters miniband filling produce an emergent ferromagnetic
+  state with a giant anomalous Hall effect.
+the_trick: The authors fabricate TBG via tear-and-stack dry transfer fully encapsulated
+  in hexagonal boron nitride, which shields the channel from substrate disorder and
+  provides clean dielectric layers for dual-gate electrostatic control of both charge
+  density and displacement field independently. This enables resolution of narrow
+  correlated insulating windows at fractional fillings and observation of hysteretic
   anomalous Hall signatures that betray spontaneous magnetization.
-counterfactual: Without hBN encapsulation and dual-gate tuning, substrate-induced disorder would broaden
-  or completely mask the delicate correlated insulating states near three-quarters filling, making it
-  impossible to resolve the hysteretic anomalous Hall signal that serves as the fingerprint of emergent
-  ferromagnetism.
+counterfactual: Without hBN encapsulation and dual-gate tuning, substrate-induced
+  disorder would broaden or completely mask the delicate correlated insulating states
+  near three-quarters filling, making it impossible to resolve the hysteretic anomalous
+  Hall signal that serves as the fingerprint of emergent ferromagnetism.
 enabling_conditions:
-- Magic-angle twist (~1.1–1.2°) producing flat minibands where interaction energy exceeds bandwidth
-- hBN encapsulation minimizing disorder and enabling clean dual-gate electrostatic control of density
-  and displacement field
+- Magic-angle twist (~1.1–1.2°) producing flat minibands where interaction energy
+  exceeds bandwidth
+- hBN encapsulation minimizing disorder and enabling clean dual-gate electrostatic
+  control of density and displacement field
 - Base temperature below ~4 K to stabilize the magnetic ordering and hysteretic transport
-- High-quality tear-and-stack fabrication achieving twist-angle uniformity sufficient to resolve sharp
-  correlated gaps
+- High-quality tear-and-stack fabrication achieving twist-angle uniformity sufficient
+  to resolve sharp correlated gaps
 problem_structure:
-  objects: Two graphene monolayers stacked at a small twist angle forming a moiré superlattice with flat
-    electronic minibands; dual-gated Hall-bar device geometry with hBN dielectrics; spin and valley degeneracy
-    indices of the flat band.
-  unknown: The nature of the ordered electronic phase underlying correlated insulating states at fractional
-    fillings (1/4, 1/2, 3/4) of the moiré miniband—specifically whether it carries spontaneous magnetization
-    and topological Chern character.
-  constraints: Four-fold spin-valley degeneracy of the flat band must be lifted by interactions; no transition-metal
-    dopants or heavy elements (hence negligible spin-orbit coupling) are present; disorder must remain
-    below the ~meV-scale correlation gaps; temperature must stay below the ordering scale (~4 K).
-  objective: Identify and characterize the ordered phase (magnetic, topological, or otherwise) responsible
-    for correlated insulating states, using transport signatures—hysteretic anomalous Hall resistance,
-    coercive field, nonlocal resistance—to distinguish between competing theoretical scenarios.
-  regime: Two-dimensional moiré superlattice at magic-angle twist (~1°), carrier densities near fractional
-    fillings of the flat miniband, temperatures below ~5 K, in the regime where Coulomb interaction energy
-    dominates over kinetic bandwidth (~10 meV).
-  invariants: Total carrier density n relative to full miniband filling n_s is the controlling tuning
-    parameter; the moiré superlattice periodicity (set by twist angle) fixes n_s; spin-valley degeneracy
-    of the flat band provides the symmetry that interactions must break.
+  objects: Two graphene monolayers stacked at a small twist angle forming a moiré
+    superlattice with flat electronic minibands; dual-gated Hall-bar device geometry
+    with hBN dielectrics; spin and valley degeneracy indices of the flat band.
+  unknown: The nature of the ordered electronic phase underlying correlated insulating
+    states at fractional fillings (1/4, 1/2, 3/4) of the moiré miniband—specifically
+    whether it carries spontaneous magnetization and topological Chern character.
+  constraints: Four-fold spin-valley degeneracy of the flat band must be lifted by
+    interactions; no transition-metal dopants or heavy elements (hence negligible
+    spin-orbit coupling) are present; disorder must remain below the ~meV-scale correlation
+    gaps; temperature must stay below the ordering scale (~4 K).
+  objective: Identify and characterize the ordered phase (magnetic, topological, or
+    otherwise) responsible for correlated insulating states, using transport signatures—hysteretic
+    anomalous Hall resistance, coercive field, nonlocal resistance—to distinguish
+    between competing theoretical scenarios.
+  regime: Two-dimensional moiré superlattice at magic-angle twist (~1°), carrier densities
+    near fractional fillings of the flat miniband, temperatures below ~5 K, in the
+    regime where Coulomb interaction energy dominates over kinetic bandwidth (~10
+    meV).
+  invariants: Total carrier density n relative to full miniband filling n_s is the
+    controlling tuning parameter; the moiré superlattice periodicity (set by twist
+    angle) fixes n_s; spin-valley degeneracy of the flat band provides the symmetry
+    that interactions must break.
 failed_attempts:
 - approach: Defect- or impurity-induced magnetism in graphitic carbon systems
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior magnetism in graphitic carbon was observed only through defects or adsorbed impurities,
-    not through intrinsic electron-electron interactions in clean systems, making it impossible to distinguish
-    interaction-driven order from disorder-driven artifacts.
+  why_it_failed: Prior magnetism in graphitic carbon was observed only through defects
+    or adsorbed impurities, not through intrinsic electron-electron interactions in
+    clean systems, making it impossible to distinguish interaction-driven order from
+    disorder-driven artifacts.
   span: s:024
 - approach: Transition-metal-doped magnetic topological insulators
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Ferromagnetism in magnetic topological insulators was achieved only through exchange
-    coupling induced by doping with transition metals, an extrinsic approach that introduced disorder
-    incompatible with observing clean intrinsic correlated physics.
+  why_it_failed: Ferromagnetism in magnetic topological insulators was achieved only
+    through exchange coupling induced by doping with transition metals, an extrinsic
+    approach that introduced disorder incompatible with observing clean intrinsic
+    correlated physics.
   span: s:024
 - approach: Standard non-hysteretic magnetotransport in graphene heterostructures
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Conventional magnetotransport measurements in graphene-based heterostructures do not
-    depend on the history of the applied magnetic field, rendering them insensitive to emergent magnetic
-    order and unable to detect spontaneous symmetry breaking.
+  why_it_failed: Conventional magnetotransport measurements in graphene-based heterostructures
+    do not depend on the history of the applied magnetic field, rendering them insensitive
+    to emergent magnetic order and unable to detect spontaneous symmetry breaking.
   span: s:009
 operator_interface:
   requires:
   - A moiré superlattice with flat minibands where interaction energy exceeds bandwidth
-  - Ultra-clean encapsulation (inert dielectric cladding) to suppress extrinsic disorder below correlation
-    gap scale
+  - Ultra-clean encapsulation (inert dielectric cladding) to suppress extrinsic disorder
+    below correlation gap scale
   - Independent dual-gate control of carrier density and displacement field
   - Base temperature well below magnetic ordering scale (T << T_c)
   produces:
-  - Hysteretic anomalous Hall resistance signaling spontaneous symmetry-breaking magnetic order
-  - Chiral edge-state transport with nonlocal resistance orders of magnitude above bulk expectation
+  - Hysteretic anomalous Hall resistance signaling spontaneous symmetry-breaking magnetic
+    order
+  - Chiral edge-state transport with nonlocal resistance orders of magnitude above
+    bulk expectation
   - Current-driven magnetization switching analogous to spin-transfer torque
   conflicts_with:
-  - Substrate-induced or twist-angle inhomogeneity broadens correlated gap beyond detection
+  - Substrate-induced or twist-angle inhomogeneity broadens correlated gap beyond
+    detection
   - Temperature approaching coercive-field vanishing point destroys hysteretic signature
-  - Excessive disorder fills the correlated gap, preventing symmetry-broken state from opening
+  - Excessive disorder fills the correlated gap, preventing symmetry-broken state
+    from opening
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: interaction_driven_symmetry_breaking_detection
-  abstract_form: 'In a clean flat-band system where quenched kinetic energy allows electron-electron interactions
-    to dominate, electrostatic gating into a fractional miniband filling reveals an emergent ordered phase
-    whose spontaneous symmetry breaking is detected via hysteretic transport and nonlocal edge-state signatures.
+  abstract_form: 'In a clean flat-band system where quenched kinetic energy allows
+    electron-electron interactions to dominate, electrostatic gating into a fractional
+    miniband filling reveals an emergent ordered phase whose spontaneous symmetry
+    breaking is detected via hysteretic transport and nonlocal edge-state signatures.
 
     '
-  before_state: 'A flat-band system with degenerate spin-valley manifold at fractional filling, where
-    single-particle theory predicts metallic behavior but strong interactions open a correlated gap of
-    unknown character.
+  before_state: 'A flat-band system with degenerate spin-valley manifold at fractional
+    filling, where single-particle theory predicts metallic behavior but strong interactions
+    open a correlated gap of unknown character.
 
     '
-  obstacle: 'Extrinsic disorder (substrate coupling, twist-angle inhomogeneity, impurities) masks the
-    narrow density window of the correlated gap and prevents unambiguous identification of the ordered
-    phase; conventional magnetotransport is insensitive to emergent order in the absence of heavy elements
-    or magnetic dopants.
+  obstacle: 'Extrinsic disorder (substrate coupling, twist-angle inhomogeneity, impurities)
+    masks the narrow density window of the correlated gap and prevents unambiguous
+    identification of the ordered phase; conventional magnetotransport is insensitive
+    to emergent order in the absence of heavy elements or magnetic dopants.
 
     '
-  transformation: 'Encapsulate the flat-band channel in inert dielectric cladding to suppress disorder,
-    apply dual-gate electrostatic tuning to resolve fractional fillings beyond single-particle superlattice
-    peaks, then sweep out-of-plane magnetic field to extract hysteretic anomalous Hall resistance and
-    nonlocal chiral edge transport as order-parameter diagnostics.
+  transformation: 'Encapsulate the flat-band channel in inert dielectric cladding
+    to suppress disorder, apply dual-gate electrostatic tuning to resolve fractional
+    fillings beyond single-particle superlattice peaks, then sweep out-of-plane magnetic
+    field to extract hysteretic anomalous Hall resistance and nonlocal chiral edge
+    transport as order-parameter diagnostics.
 
     '
-  invariant_exploited: 'Spin-valley degeneracy of the flat miniband is lifted by Coulomb interaction at
-    commensurate fractional fillings, producing a symmetry-broken ground state whose topology is detected
-    through the Berry-phase curvature (anomalous Hall) without requiring spin-orbit coupling or magnetic
-    dopants.
+  invariant_exploited: 'Spin-valley degeneracy of the flat miniband is lifted by Coulomb
+    interaction at commensurate fractional fillings, producing a symmetry-broken ground
+    state whose topology is detected through the Berry-phase curvature (anomalous
+    Hall) without requiring spin-orbit coupling or magnetic dopants.
 
     '
-  cost_paid: 'Requires ultra-low temperature (T < 5 K) well below the ordering scale; twist-angle fabrication
-    precision of ~0.01° to hit the magic angle; significant dissipation prevents full quantization (incipient
-    rather than ideal Chern insulator); local twist-angle inhomogeneity produces domain-wall pinning and
-    intermediate switching jumps.
+  cost_paid: 'Requires ultra-low temperature (T < 5 K) well below the ordering scale;
+    twist-angle fabrication precision of ~0.01° to hit the magic angle; significant
+    dissipation prevents full quantization (incipient rather than ideal Chern insulator);
+    local twist-angle inhomogeneity produces domain-wall pinning and intermediate
+    switching jumps.
 
     '
   preconditions:
-  - Flat-band width sufficiently narrow that interaction-to-bandwidth ratio exceeds critical threshold
-    for symmetry breaking
+  - Flat-band width sufficiently narrow that interaction-to-bandwidth ratio exceeds
+    critical threshold for symmetry breaking
   - Disorder potential strength below the correlated gap magnitude
   - Independent electrostatic control of carrier density and displacement field
   - Operating temperature well below magnetic ordering temperature
   failure_modes:
-  - Twist-angle or strain inhomogeneity broadens the correlated gap, smearing fractional insulating states
-    below detection threshold
-  - Temperature approaching the coercive-field vanishing point destroys the hysteretic signature and anomalous
-    Hall signal
-  - Excessive charge disorder fills the miniband gap, preventing the symmetry-broken state from opening
-    at any filling
-  - System remains in a non-magnetic correlated insulator (e.g., valley-polarized or charge-density-wave
-    order) where anomalous Hall response is absent
+  - Twist-angle or strain inhomogeneity broadens the correlated gap, smearing fractional
+    insulating states below detection threshold
+  - Temperature approaching the coercive-field vanishing point destroys the hysteretic
+    signature and anomalous Hall signal
+  - Excessive charge disorder fills the miniband gap, preventing the symmetry-broken
+    state from opening at any filling
+  - System remains in a non-magnetic correlated insulator (e.g., valley-polarized
+    or charge-density-wave order) where anomalous Hall response is absent
 sources:
 - id: ARXIV-1901.03520
   title: Emergent ferromagnetism near three-quarters filling in twisted bilayer graphene
@@ -151,14 +166,10 @@ breaks_obstacle:
 - substrate-coupled-disorder-masking-correlated-gap
 - extrinsic-dopant-magnetism-requires-disorder
 depends_on:
-- id: ARXIV-1903.06513
-  span: s:006
-  reason: Tear-and-stack dry-transfer fabrication method with hBN encapsulation directly adopted from
-    Cao et al. (2019) for device fabrication.
 - id: ARXIV-1812.08776
   span: s:003
-  reason: Magic-angle flat-band physics and van Hove singularity bandwidth minimization underpin the interaction-dominated
-    regime exploited here.
+  reason: Magic-angle flat-band physics and van Hove singularity bandwidth minimization
+    underpin the interaction-dominated regime exploited here.
 combines_with:
 - ARXIV-1808.07865
 provenance:

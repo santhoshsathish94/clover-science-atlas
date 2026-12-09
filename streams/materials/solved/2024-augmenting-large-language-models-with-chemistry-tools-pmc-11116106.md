@@ -176,15 +176,7 @@ uses:
 breaks_obstacle:
 - parametric_knowledge_hallucination
 - tool_silo_isolation
-depends_on:
-- id: W2118492507
-  span: s:013
-- id: ARXIV-1812.09815
-  span: s:013
-- id: PMC-10700131
-  span: s:013
-- id: ARXIV-1703.05753
-  span: s:013
+depends_on: []
 combines_with:
 - ARXIV-1810.11193
 provenance:

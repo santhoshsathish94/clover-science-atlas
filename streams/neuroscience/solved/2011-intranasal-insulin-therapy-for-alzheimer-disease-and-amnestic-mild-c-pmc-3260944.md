@@ -204,9 +204,7 @@ uses:
 breaks_obstacle:
 - blood_brain_barrier_peripheral_route_blockade
 - dose_limited_systemic_toxicity_boundary
-depends_on:
-- id: W2093353037
-  span: s:008
+depends_on: []
 combines_with:
 - PMC-3544539
 provenance:

@@ -12,137 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 20b1ab7bf7791e6eba1b9c3f4d4eac1a0ff64689448cd228667ac610c58dc710
-one_sentence_insight: Mechanically exfoliated few-layer phosphorene is a direct-gap p-type 2D semiconductor
-  with 286 cm²/V·s hole mobility, enabling the first 2D CMOS inverter.
-the_trick: Black phosphorus's layered structure, held by weak van der Waals forces (~20 meV/atom), makes
-  mechanical exfoliation feasible and yields a non-planar ridged honeycomb lattice whose strong in-plane
-  anisotropy produces high hole mobility along the ridge direction. The inherent direct band gap (0.9
-  eV monolayer, tunable with layer number) provides the p-type semiconducting behavior that graphene lacks
-  and that complements n-type MoS₂, together enabling CMOS logic in a purely 2D architecture.
-counterfactual: Without a p-type 2D semiconductor, CMOS logic circuits built solely from n-type MoS₂ transistors
-  would suffer excessive static power consumption, making low-power 2D integrated systems impractical.
-  No complementary pair of 2D channel materials would exist to realize a 2D inverter or any digital logic
-  gate.
+one_sentence_insight: Mechanically exfoliated few-layer phosphorene is a direct-gap
+  p-type 2D semiconductor with 286 cm²/V·s hole mobility, enabling the first 2D CMOS
+  inverter.
+the_trick: Black phosphorus's layered structure, held by weak van der Waals forces
+  (~20 meV/atom), makes mechanical exfoliation feasible and yields a non-planar ridged
+  honeycomb lattice whose strong in-plane anisotropy produces high hole mobility along
+  the ridge direction. The inherent direct band gap (0.9 eV monolayer, tunable with
+  layer number) provides the p-type semiconducting behavior that graphene lacks and
+  that complements n-type MoS₂, together enabling CMOS logic in a purely 2D architecture.
+counterfactual: Without a p-type 2D semiconductor, CMOS logic circuits built solely
+  from n-type MoS₂ transistors would suffer excessive static power consumption, making
+  low-power 2D integrated systems impractical. No complementary pair of 2D channel
+  materials would exist to realize a 2D inverter or any digital logic gate.
 enabling_conditions:
-- Black phosphorus is the thermodynamically most stable phosphorus allotrope at room temperature with
-  a layered van der Waals structure amenable to mechanical exfoliation.
-- Monolayer phosphorene possesses a direct band gap at Γ (0.9 eV) that is tunable with layer number via
-  quantum confinement.
-- The ridged, non-planar honeycomb lattice creates strongly anisotropic in-plane transport with a preferred
-  high-mobility ridge direction.
-- Ti contacts form a manageable Schottky barrier (0.21 eV for holes) enabling thermal-assisted tunneling
-  injection at room temperature.
-- MoS₂ is available as a complementary n-type 2D semiconductor for CMOS pairing on the same substrate.
+- Black phosphorus is the thermodynamically most stable phosphorus allotrope at room
+  temperature with a layered van der Waals structure amenable to mechanical exfoliation.
+- Monolayer phosphorene possesses a direct band gap at Γ (0.9 eV) that is tunable
+  with layer number via quantum confinement.
+- The ridged, non-planar honeycomb lattice creates strongly anisotropic in-plane transport
+  with a preferred high-mobility ridge direction.
+- Ti contacts form a manageable Schottky barrier (0.21 eV for holes) enabling thermal-assisted
+  tunneling injection at room temperature.
+- MoS₂ is available as a complementary n-type 2D semiconductor for CMOS pairing on
+  the same substrate.
 problem_structure:
-  objects: Atomically thin crystalline layers of black phosphorus (phosphorene) with a ridged honeycomb
-    lattice, characterized by orthogonal in-plane lattice parameters (a₁ = 3.35 Å, a₂ = 4.62 Å), layered
-    under van der Waals forces (~20 meV/atom inter-layer binding).
-  unknown: The field-effect hole mobility μ_FE, on/off current ratio, direct band gap as a function of
-    layer number, Schottky barrier height at metal-phosphorene contacts, and the anisotropy ratio of in-plane
-    transport.
-  constraints: The material must be a stable elemental 2D semiconductor with a finite direct band gap,
-    p-type transport, and sufficient ambient stability for device fabrication. The band gap must be large
-    enough to achieve a useful on/off ratio at room temperature. Contact resistance from Schottky barriers
-    must not dominate channel resistance at operating temperatures.
-  objective: Demonstrate a p-type 2D semiconductor with high hole mobility and a direct band gap, and
-    integrate it with n-type MoS₂ to produce a functioning 2D CMOS inverter.
-  regime: Few-layer to monolayer 2D crystals (4–6 nm, ~8–12 layers for devices) at room temperature, with
-    measurements spanning 10 K to 300 K; channel lengths ~1 μm; 90 nm SiO₂/Si back-gated and ALD Al₂O₃
-    top-gated geometries.
-  invariants: The direct band gap at Γ is preserved across layer numbers (though its magnitude changes
-    from 0.9 eV monolayer to 0.04 eV bulk). The p-type carrier polarity is intrinsic and does not flip
-    with temperature or gate bias. The in-plane anisotropy ratio (~50% sinusoidal variation) is a structural
-    invariant of the ridged lattice.
+  objects: Atomically thin crystalline layers of black phosphorus (phosphorene) with
+    a ridged honeycomb lattice, characterized by orthogonal in-plane lattice parameters
+    (a₁ = 3.35 Å, a₂ = 4.62 Å), layered under van der Waals forces (~20 meV/atom inter-layer
+    binding).
+  unknown: The field-effect hole mobility μ_FE, on/off current ratio, direct band
+    gap as a function of layer number, Schottky barrier height at metal-phosphorene
+    contacts, and the anisotropy ratio of in-plane transport.
+  constraints: The material must be a stable elemental 2D semiconductor with a finite
+    direct band gap, p-type transport, and sufficient ambient stability for device
+    fabrication. The band gap must be large enough to achieve a useful on/off ratio
+    at room temperature. Contact resistance from Schottky barriers must not dominate
+    channel resistance at operating temperatures.
+  objective: Demonstrate a p-type 2D semiconductor with high hole mobility and a direct
+    band gap, and integrate it with n-type MoS₂ to produce a functioning 2D CMOS inverter.
+  regime: Few-layer to monolayer 2D crystals (4–6 nm, ~8–12 layers for devices) at
+    room temperature, with measurements spanning 10 K to 300 K; channel lengths ~1
+    μm; 90 nm SiO₂/Si back-gated and ALD Al₂O₃ top-gated geometries.
+  invariants: The direct band gap at Γ is preserved across layer numbers (though its
+    magnitude changes from 0.9 eV monolayer to 0.04 eV bulk). The p-type carrier polarity
+    is intrinsic and does not flip with temperature or gate bias. The in-plane anisotropy
+    ratio (~50% sinusoidal variation) is a structural invariant of the ridged lattice.
 failed_attempts:
 - approach: Graphene as a 2D channel material for switching transistors
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Graphene's semi-metallic nature with a vanishing band gap meant it could not be switched
-    off, making it unsuitable for transistor applications requiring a finite on/off ratio.
+  why_it_failed: Graphene's semi-metallic nature with a vanishing band gap meant it
+    could not be switched off, making it unsuitable for transistor applications requiring
+    a finite on/off ratio.
   span: s:003
 - approach: MoS₂ as a universal 2D semiconductor for both n-type and p-type CMOS logic
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Sulfur vacancies and charge-neutral defect levels coincided near the conduction band
-    edge in MoS₂, pinning the Fermi level and preventing hole-dominated transport, so MoS₂ transistors
-    exhibited only n-type characteristics and could not form a complementary pair for CMOS logic.
+  why_it_failed: Sulfur vacancies and charge-neutral defect levels coincided near
+    the conduction band edge in MoS₂, pinning the Fermi level and preventing hole-dominated
+    transport, so MoS₂ transistors exhibited only n-type characteristics and could
+    not form a complementary pair for CMOS logic.
   span: s:004
 - approach: External doping via gas adsorption to induce p-type behavior in TMDs
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Attempts to produce p-type TMDs relied on external doping via gas adsorption, which was
-    not easily practicable for solid-state device applications and could not provide stable, reproducible
-    p-type contacts in a fabricated transistor architecture.
+  why_it_failed: Attempts to produce p-type TMDs relied on external doping via gas
+    adsorption, which was not easily practicable for solid-state device applications
+    and could not provide stable, reproducible p-type contacts in a fabricated transistor
+    architecture.
   span: s:013
 operator_interface:
   requires:
-  - A layered bulk crystal with weak van der Waals inter-layer binding energy (≲20 meV/atom) amenable
-    to mechanical exfoliation
-  - A substrate with sufficient gate dielectric thickness to electrostatically modulate the exfoliated
-    channel
-  - Metal contacts whose work function permits Schottky barrier formation for majority-carrier injection
+  - A layered bulk crystal with weak van der Waals inter-layer binding energy (≲20
+    meV/atom) amenable to mechanical exfoliation
+  - A substrate with sufficient gate dielectric thickness to electrostatically modulate
+    the exfoliated channel
+  - Metal contacts whose work function permits Schottky barrier formation for majority-carrier
+    injection
   produces:
-  - A thickness-tunable direct-band-gap 2D semiconductor with confirmed p-type (or n-type) majority-carrier
-    transport
-  - Quantified field-effect mobility, on/off ratio, and Schottky barrier height from temperature-dependent
-    transport measurements
-  - Complementary p/n pair enabling 2D CMOS inverter operation when paired with an n-type 2D semiconductor
+  - A thickness-tunable direct-band-gap 2D semiconductor with confirmed p-type (or
+    n-type) majority-carrier transport
+  - Quantified field-effect mobility, on/off ratio, and Schottky barrier height from
+    temperature-dependent transport measurements
+  - Complementary p/n pair enabling 2D CMOS inverter operation when paired with an
+    n-type 2D semiconductor
   conflicts_with:
-  - In-plane compressive strain exceeding ~3% drives direct-to-indirect gap transition, destroying optoelectronic
-    utility
-  - Unpassivated reactive surfaces introduce carrier scattering that caps mobility below bulk crystal
-    values
+  - In-plane compressive strain exceeding ~3% drives direct-to-indirect gap transition,
+    destroying optoelectronic utility
+  - Unpassivated reactive surfaces introduce carrier scattering that caps mobility
+    below bulk crystal values
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a bulk layered material to atomically thin sheets exploits quantum confinement
-    to open and tune a direct band gap while preserving high in-plane carrier mobility along structurally
-    anisotropic crystal axes, yielding a switchable semiconducting channel absent in the parent semi-metal
-    or in competing thin-film materials locked to a single carrier type.
+  abstract_form: 'Confining a bulk layered material to atomically thin sheets exploits
+    quantum confinement to open and tune a direct band gap while preserving high in-plane
+    carrier mobility along structurally anisotropic crystal axes, yielding a switchable
+    semiconducting channel absent in the parent semi-metal or in competing thin-film
+    materials locked to a single carrier type.
 
     '
-  before_state: 'A bulk layered crystal exists with weak inter-layer van der Waals forces, but no atomically
-    thin form has been isolated; the available 2D semiconductors are locked to a single carrier polarity
-    due to intrinsic defect-level pinning, preventing complementary logic.
+  before_state: 'A bulk layered crystal exists with weak inter-layer van der Waals
+    forces, but no atomically thin form has been isolated; the available 2D semiconductors
+    are locked to a single carrier polarity due to intrinsic defect-level pinning,
+    preventing complementary logic.
 
     '
-  obstacle: 'The existing 2D semiconductor library lacks any elemental material with a direct band gap
-    and p-type transport; defect states near the conduction band edge pin the Fermi level, making hole-dominated
-    channels unachievable through doping alone.
+  obstacle: 'The existing 2D semiconductor library lacks any elemental material with
+    a direct band gap and p-type transport; defect states near the conduction band
+    edge pin the Fermi level, making hole-dominated channels unachievable through
+    doping alone.
 
     '
-  transformation: 'Mechanically exfoliate the weakly bound layered crystal into few-layer sheets, reducing
-    dimensionality to induce quantum confinement that opens a thickness-tunable direct band gap at Γ;
-    the resulting ridged anisotropic lattice provides high hole mobility along the ridge direction, and
-    the intrinsic defect chemistry naturally yields p-type transport complementary to existing n-type
-    2D semiconductors.
+  transformation: 'Mechanically exfoliate the weakly bound layered crystal into few-layer
+    sheets, reducing dimensionality to induce quantum confinement that opens a thickness-tunable
+    direct band gap at Γ; the resulting ridged anisotropic lattice provides high hole
+    mobility along the ridge direction, and the intrinsic defect chemistry naturally
+    yields p-type transport complementary to existing n-type 2D semiconductors.
 
     '
-  invariant_exploited: 'The weak van der Waals inter-layer binding (~20 meV/atom) is the same invariant
-    that enables graphite exfoliation, guaranteeing that the layered crystal can be thinned to the monolayer/few-layer
-    limit without covalent bond scission; quantum confinement in the confined direction monotonically
-    increases the direct gap as thickness decreases.
+  invariant_exploited: 'The weak van der Waals inter-layer binding (~20 meV/atom)
+    is the same invariant that enables graphite exfoliation, guaranteeing that the
+    layered crystal can be thinned to the monolayer/few-layer limit without covalent
+    bond scission; quantum confinement in the confined direction monotonically increases
+    the direct gap as thickness decreases.
 
     '
-  cost_paid: 'Surface reactivity of the unpassivated 2D sheets introduces carrier scattering that reduces
-    measured mobility by ~3–5× below bulk crystal values; moderate in-plane strain (>3%) can close the
-    direct gap; Schottky contact resistance at metal/2D interfaces limits low-temperature mobility until
-    thermal tunneling is suppressed.
+  cost_paid: 'Surface reactivity of the unpassivated 2D sheets introduces carrier
+    scattering that reduces measured mobility by ~3–5× below bulk crystal values;
+    moderate in-plane strain (>3%) can close the direct gap; Schottky contact resistance
+    at metal/2D interfaces limits low-temperature mobility until thermal tunneling
+    is suppressed.
 
     '
   preconditions:
-  - Parent bulk crystal must be layered with van der Waals inter-layer coupling weak enough for mechanical
-    exfoliation
-  - The confined thin-film geometry must produce a direct (not indirect) band gap at the relevant k-point
-    for device-relevant optoelectronics
-  - Intrinsic defect levels must not pin the Fermi level to one band edge, or the material will be locked
-    to a single carrier polarity
+  - Parent bulk crystal must be layered with van der Waals inter-layer coupling weak
+    enough for mechanical exfoliation
+  - The confined thin-film geometry must produce a direct (not indirect) band gap
+    at the relevant k-point for device-relevant optoelectronics
+  - Intrinsic defect levels must not pin the Fermi level to one band edge, or the
+    material will be locked to a single carrier polarity
   failure_modes:
-  - Excessive in-plane strain (>~3%) drives direct-to-indirect gap crossover, degrading radiative efficiency
-    and switching performance
-  - Unpassivated reactive surfaces accelerate degradation and introduce trap-assisted scattering, capping
-    mobility
-  - If the material's native defects pin the Fermi level to the opposite band edge, the desired carrier
-    polarity is not achieved
+  - Excessive in-plane strain (>~3%) drives direct-to-indirect gap crossover, degrading
+    radiative efficiency and switching performance
+  - Unpassivated reactive surfaces accelerate degradation and introduce trap-assisted
+    scattering, capping mobility
+  - If the material's native defects pin the Fermi level to the opposite band edge,
+    the desired carrier polarity is not achieved
 sources:
 - id: ARXIV-1401.4133
   title: 'Phosphorene: An Unexplored 2D Semiconductor with a High Hole Mobility'
@@ -162,12 +177,9 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-1401.4117
   span: s:004
-  reason: '[s:004] explicitly frames the problem as needing a p-type 2D semiconductor to complement n-type
-    MoS₂ for CMOS logic, directly building on the black phosphorus FET platform demonstrated in that node.'
-- id: W2017871657
-  span: s:004
-  reason: '[s:004] explicitly cites MoS₂ as the existing n-type 2D semiconductor whose Fermi-level pinning
-    prevents p-type operation, motivating the search for a complementary p-type channel.'
+  reason: '[s:004] explicitly frames the problem as needing a p-type 2D semiconductor
+    to complement n-type MoS₂ for CMOS logic, directly building on the black phosphorus
+    FET platform demonstrated in that node.'
 combines_with:
 - ARXIV-1401.4117
 - W2017871657

@@ -12,136 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d94f72ebb2159a32460b66368fbfb435e3dff8177fd5bff9dcce28eb1b851ed9
-one_sentence_insight: Classical data mapped into an exponentially large quantum Hilbert space via a diagonal
-  unitary feature map creates a feature space where classification becomes tractable even when classical
-  kernel estimation is computationally hard.
-the_trick: 'Two complementary protocols exploit the exponentially large quantum state space: a variational
-  quantum circuit learns a separating hyperplane directly in quantum state space, while a quantum kernel
-  estimator computes the kernel function on hardware and feeds it to a classical SVM. Both rely on a diagonal
-  unitary feature map that encodes classical data nonlinearly into quantum states whose inner products
+one_sentence_insight: Classical data mapped into an exponentially large quantum Hilbert
+  space via a diagonal unitary feature map creates a feature space where classification
+  becomes tractable even when classical kernel estimation is computationally hard.
+the_trick: 'Two complementary protocols exploit the exponentially large quantum state
+  space: a variational quantum circuit learns a separating hyperplane directly in
+  quantum state space, while a quantum kernel estimator computes the kernel function
+  on hardware and feeds it to a classical SVM. Both rely on a diagonal unitary feature
+  map that encodes classical data nonlinearly into quantum states whose inner products
   are #P-hard to estimate classically.'
-counterfactual: Without the exponentially large quantum feature space, a classifier using only product-state
-  feature maps could be immediately simulated on classical hardware, yielding no advantage over conventional
-  SVMs. The kernel would become trivially estimable, collapsing the quantum advantage entirely.
+counterfactual: Without the exponentially large quantum feature space, a classifier
+  using only product-state feature maps could be immediately simulated on classical
+  hardware, yielding no advantage over conventional SVMs. The kernel would become
+  trivially estimable, collapsing the quantum advantage entirely.
 enabling_conditions:
-- Feature map must generate entangled (non-product) states so that inner products are classically hard
-  to compute
-- Circuit depth must remain short enough for noisy intermediate-scale hardware with error mitigation
-- Diagonal unitary gates in the computational basis allow nonlinear data encoding with single- and two-qubit
-  operations
-- Zero-noise extrapolation error mitigation applied at each optimization step to counter decoherence
+- Feature map must generate entangled (non-product) states so that inner products
+  are classically hard to compute
+- Circuit depth must remain short enough for noisy intermediate-scale hardware with
+  error mitigation
+- Diagonal unitary gates in the computational basis allow nonlinear data encoding
+  with single- and two-qubit operations
+- Zero-noise extrapolation error mitigation applied at each optimization step to counter
+  decoherence
 problem_structure:
-  objects: Classical data vectors x in a bounded domain Omega subset of R^d, quantum states produced by
-    a diagonal unitary feature map U_Phi(x) acting on a reference state |0^n>, variational parameter vectors
-    theta, and kernel matrices K(x_i, x_j) estimated via quantum sampling.
-  unknown: A classifier map m-tilde from data to binary labels {+1, -1} that correlates with an unknown
-    labeling function m, either parameterized by variational angles theta or by SVM dual variables alpha.
-  constraints: Feature map circuits are products of single- and two-qubit unitaries diagonal in the computational
-    basis; circuit depth is limited by decoherence on NISQ hardware; measurements are restricted to the
-    computational (Z) basis; kernel estimation requires finite-shot sampling with statistical error.
-  objective: Minimize empirical risk (variational classifier) or maximize SVM margin (kernel method) to
-    achieve high classification success probability on unseen test data.
-  regime: Finite-dimensional Hilbert space of dimension 4^n for n qubits; finite-shot sampling regime
-    (thousands to tens of thousands of shots); noisy intermediate-scale quantum hardware with limited
-    coherence times.
-  invariants: The kernel satisfies K(x,x) = 1 (self-overlap normalization) and K(x,z) = K(z,x) (symmetry);
-    the feature map preserves unitarity so quantum states remain normalized; the parity measurement function
-    f = Z1 Z2 defines a fixed boolean observable for the decision rule.
+  objects: Classical data vectors x in a bounded domain Omega subset of R^d, quantum
+    states produced by a diagonal unitary feature map U_Phi(x) acting on a reference
+    state |0^n>, variational parameter vectors theta, and kernel matrices K(x_i, x_j)
+    estimated via quantum sampling.
+  unknown: A classifier map m-tilde from data to binary labels {+1, -1} that correlates
+    with an unknown labeling function m, either parameterized by variational angles
+    theta or by SVM dual variables alpha.
+  constraints: Feature map circuits are products of single- and two-qubit unitaries
+    diagonal in the computational basis; circuit depth is limited by decoherence on
+    NISQ hardware; measurements are restricted to the computational (Z) basis; kernel
+    estimation requires finite-shot sampling with statistical error.
+  objective: Minimize empirical risk (variational classifier) or maximize SVM margin
+    (kernel method) to achieve high classification success probability on unseen test
+    data.
+  regime: Finite-dimensional Hilbert space of dimension 4^n for n qubits; finite-shot
+    sampling regime (thousands to tens of thousands of shots); noisy intermediate-scale
+    quantum hardware with limited coherence times.
+  invariants: The kernel satisfies K(x,x) = 1 (self-overlap normalization) and K(x,z)
+    = K(z,x) (symmetry); the feature map preserves unitarity so quantum states remain
+    normalized; the parity measurement function f = Z1 Z2 defines a fixed boolean
+    observable for the decision rule.
 failed_attempts:
 - approach: Classical kernel methods with large feature spaces
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Kernel functions for large feature spaces become computationally intractable to evaluate
-    on classical hardware because the feature space dimension grows exponentially, making kernel matrix
-    estimation scale beyond feasible classical computation.
+  why_it_failed: Kernel functions for large feature spaces become computationally
+    intractable to evaluate on classical hardware because the feature space dimension
+    grows exponentially, making kernel matrix estimation scale beyond feasible classical
+    computation.
   span: s:001
 - approach: Classifiers using product-state feature maps
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A classifier whose feature map only generates product states can be immediately implemented
-    on classical hardware, providing no quantum advantage because the computation remains efficiently
-    simulable without entanglement.
+  why_it_failed: A classifier whose feature map only generates product states can
+    be immediately implemented on classical hardware, providing no quantum advantage
+    because the computation remains efficiently simulable without entanglement.
   span: s:007
 - approach: Exact classical evaluation of quantum state inner products
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: 'Exact evaluation of inner products between two quantum states generated from a diagonal
-    circuit with a single layer is #P-hard, meaning no efficient classical algorithm exists to compute
-    the kernel entries precisely.'
+  why_it_failed: 'Exact evaluation of inner products between two quantum states generated
+    from a diagonal circuit with a single layer is #P-hard, meaning no efficient classical
+    algorithm exists to compute the kernel entries precisely.'
   span: s:008
 operator_interface:
   requires:
-  - Classical data x ∈ Ω ⊂ ℝ^d that can be encoded as non-linear phase or amplitude parameters of a diagonal
-    unitary feature map on n qubits
+  - Classical data x ∈ Ω ⊂ ℝ^d that can be encoded as non-linear phase or amplitude
+    parameters of a diagonal unitary feature map on n qubits
   - A training set with known binary labels {+1, −1} over the data domain
-  - A quantum device capable of executing short-depth circuits with sufficient gate fidelity (or a classical
-    simulator for small n)
-  - A feature map whose induced Hilbert-space dimension grows exponentially with qubit count (i.e., not
-    restricted to product states)
+  - A quantum device capable of executing short-depth circuits with sufficient gate
+    fidelity (or a classical simulator for small n)
+  - A feature map whose induced Hilbert-space dimension grows exponentially with qubit
+    count (i.e., not restricted to product states)
   produces:
-  - '{''A binary classifier m̃'': ''S → {+1, −1} operating in an exponentially large quantum feature space''}'
-  - A kernel matrix K(x_i, x_j) = |⟨Φ(x_i)|Φ(x_j)⟩|² whose entries are classically hard to compute for
-    entangling feature maps, consumable by any kernel-based classical learner
+  - '{''A binary classifier m̃'': ''S → {+1, −1} operating in an exponentially large
+    quantum feature space''}'
+  - A kernel matrix K(x_i, x_j) = |⟨Φ(x_i)|Φ(x_j)⟩|² whose entries are classically
+    hard to compute for entangling feature maps, consumable by any kernel-based classical
+    learner
   conflicts_with:
-  - Feature maps that generate only product states, which collapse to classically simulable kernels and
-    eliminate any quantum advantage
-  - Circuit depths beyond the coherence budget of the target hardware without adequate error mitigation,
-    where decoherence degrades kernel fidelity
-  - Data distributions that are not classifiable by the chosen feature map geometry, since the exponential
-    feature space cannot help if the encoding itself cannot separate the classes
+  - Feature maps that generate only product states, which collapse to classically
+    simulable kernels and eliminate any quantum advantage
+  - Circuit depths beyond the coherence budget of the target hardware without adequate
+    error mitigation, where decoherence degrades kernel fidelity
+  - Data distributions that are not classifiable by the chosen feature map geometry,
+    since the exponential feature space cannot help if the encoding itself cannot
+    separate the classes
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Map input data non-linearly into a quantum state via a diagonal unitary feature map,
-    then exploit the exponentially large Hilbert-space inner product as a classically intractable kernel
-    for downstream learning.
+  abstract_form: 'Map input data non-linearly into a quantum state via a diagonal
+    unitary feature map, then exploit the exponentially large Hilbert-space inner
+    product as a classically intractable kernel for downstream learning.
 
     '
-  before_state: 'Classical data points x ∈ Ω ⊂ ℝ^d with known binary labels, where the target decision
-    boundary is complex enough that kernel estimation in a high-dimensional feature space is computationally
-    intractable on classical hardware.
+  before_state: 'Classical data points x ∈ Ω ⊂ ℝ^d with known binary labels, where
+    the target decision boundary is complex enough that kernel estimation in a high-dimensional
+    feature space is computationally intractable on classical hardware.
 
     '
-  obstacle: 'Kernel functions for large feature spaces become #P-hard to evaluate classically; any feature
-    map restricted to product states is immediately simulable on classical hardware, providing no computational
-    advantage.
+  obstacle: 'Kernel functions for large feature spaces become #P-hard to evaluate
+    classically; any feature map restricted to product states is immediately simulable
+    on classical hardware, providing no computational advantage.
 
     '
-  transformation: 'Apply a data-dependent diagonal unitary U_Φ(x) to a reference quantum state |0⟩^n,
-    embedding classical data into a quantum state |Φ(x)⟩ whose pairwise inner products K(x,z) = |⟨Φ(x)|Φ(z)⟩|²
-    are estimated by quantum hardware sampling. The estimated kernel matrix is then fed to a classical
-    SVM, or alternatively a short-depth variational circuit W(θ) learns a separating hyperplane directly
-    in quantum state space via SPSA optimization.
+  transformation: 'Apply a data-dependent diagonal unitary U_Φ(x) to a reference quantum
+    state |0⟩^n, embedding classical data into a quantum state |Φ(x)⟩ whose pairwise
+    inner products K(x,z) = |⟨Φ(x)|Φ(z)⟩|² are estimated by quantum hardware sampling.
+    The estimated kernel matrix is then fed to a classical SVM, or alternatively a
+    short-depth variational circuit W(θ) learns a separating hyperplane directly in
+    quantum state space via SPSA optimization.
 
     '
-  invariant_exploited: 'The exponential dimensionality of the n-qubit Hilbert space (2^n) combined with
-    the non-linear, entangling structure of the diagonal feature map ensures that inner products between
-    encoded states are #P-hard to compute classically, while remaining efficiently estimable on quantum
-    hardware via repeated state preparation and measurement.
+  invariant_exploited: 'The exponential dimensionality of the n-qubit Hilbert space
+    (2^n) combined with the non-linear, entangling structure of the diagonal feature
+    map ensures that inner products between encoded states are #P-hard to compute
+    classically, while remaining efficiently estimable on quantum hardware via repeated
+    state preparation and measurement.
 
     '
-  cost_paid: 'Exponential number of quantum shots per kernel matrix entry (50,000 shots demonstrated);
-    O(n²) kernel matrix entries requiring O(n² · shots) total quantum evaluations; decoherence and gate
-    errors accumulate with circuit depth, requiring zero-noise extrapolation error mitigation; the classical
-    hardness conjecture for the induced kernel remains unproven.
+  cost_paid: 'Exponential number of quantum shots per kernel matrix entry (50,000
+    shots demonstrated); O(n²) kernel matrix entries requiring O(n² · shots) total
+    quantum evaluations; decoherence and gate errors accumulate with circuit depth,
+    requiring zero-noise extrapolation error mitigation; the classical hardness conjecture
+    for the induced kernel remains unproven.
 
     '
   preconditions:
-  - Data must be encodable as non-linear phase or amplitude parameters of a diagonal unitary acting on
-    n qubits
-  - The feature map must generate entangled (non-product) states to avoid trivial classical simulability
-  - Circuit depth must remain within the coherence and gate-fidelity budget of the target quantum device
-  - A classical learner (e.g., SVM) must be available to consume the estimated kernel matrix or to optimize
-    the variational parameters
+  - Data must be encodable as non-linear phase or amplitude parameters of a diagonal
+    unitary acting on n qubits
+  - The feature map must generate entangled (non-product) states to avoid trivial
+    classical simulability
+  - Circuit depth must remain within the coherence and gate-fidelity budget of the
+    target quantum device
+  - A classical learner (e.g., SVM) must be available to consume the estimated kernel
+    matrix or to optimize the variational parameters
   failure_modes:
-  - Product-state-only feature maps collapse to classically simulable kernels, eliminating quantum advantage
-  - Excessive circuit depth causes decoherence to degrade kernel fidelity below useful discrimination
-    thresholds
-  - Data that is not classifiable by the geometry induced by the chosen feature map cannot be separated
-    regardless of Hilbert-space dimensionality
-  - The classical hardness of estimating the kernel is conjectured but unproven, so quantum advantage
-    is not guaranteed for all feature map families
+  - Product-state-only feature maps collapse to classically simulable kernels, eliminating
+    quantum advantage
+  - Excessive circuit depth causes decoherence to degrade kernel fidelity below useful
+    discrimination thresholds
+  - Data that is not classifiable by the geometry induced by the chosen feature map
+    cannot be separated regardless of Hilbert-space dimensionality
+  - The classical hardness of estimating the kernel is conjectured but unproven, so
+    quantum advantage is not guaranteed for all feature map families
 sources:
 - id: ARXIV-1804.11326
   title: Supervised learning with quantum-enhanced feature spaces
@@ -153,12 +172,7 @@ uses:
 - zero-noise-extrapolation
 breaks_obstacle:
 - classical-intractability-of-exponentially-large-kernel-evaluation
-depends_on:
-- id: W4239510810
-  span: s:002
-  reason: The quantum kernel estimator feeds the hardware-estimated kernel matrix K(x,z) into a classical
-    SVM dual quadratic program, directly building on the kernel-trick SVM framework of Support-Vector
-    Networks.
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: df71392bc604
