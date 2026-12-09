@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1107.1276",
+  "md_path": "streams/engineering/solved/2012-experiment-driven-characterization-of-full-duplex-wireless-systems-arxiv-1107.1276.md",
+  "md_sha256": "db6c46f7f2dcf6c14558af2487a5bd411190a21c75a93656b695abbe3aab2b28",
+  "source_sha256": "b3947d5f61600dbf64aafc7df625f665c390f64d50028b880a53cddbfda6e862",
+  "canonical_title": "Experiment-Driven Characterization of Full-Duplex Wireless Systems",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:12:53.276174+00:00"
+}
