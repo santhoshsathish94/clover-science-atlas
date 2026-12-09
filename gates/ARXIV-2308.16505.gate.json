@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2308.16505",
+  "md_path": "streams/computer-science/solved/2025-recommender-ai-agent-integrating-large-language-models-for-interacti-arxiv-2308.16505.md",
+  "md_sha256": "709c0e4fcb36dda7c09c8f2017e349e9c39b9aca95e3ff6fc737972a05e0ad09",
+  "source_sha256": "3cae37e5f845a10fd6632322b18adbf08a7330c1d46570ada21ed0c4d6c1df0b",
+  "canonical_title": "Recommender AI Agent: Integrating Large Language Models for Interactive Recommendations",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:18:57.826657+00:00"
+}
