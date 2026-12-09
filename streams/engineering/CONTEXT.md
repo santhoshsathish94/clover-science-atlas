@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:51 UTC] `ARXIV-1605.03651` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 42, in <module>\n  File "/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 463, in solve\n    r = gufunc(a, b,'] — avoid u
 - [2026-12-09 00:55 UTC] `ARXIV-1803.10448` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-09 00:59 UTC] `ARXIV-1707.08477` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-09 01:12 UTC] `ARXIV-1001.2620` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:01 UTC] `ARXIV-1105.1186` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 02:03 UTC] `ARXIV-1608.01828` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 02:04 UTC] `ARXIV-1705.02723` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 02:05 UTC] `ARXIV-2410.22313` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)

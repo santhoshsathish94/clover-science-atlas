@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2410.22313",
+  "md_path": "streams/engineering/solved/2026-senna-bridging-large-vision-language-models-and-end-to-end-autonomou-arxiv-2410.22313.md",
+  "md_sha256": "ed2459e420176b5b8861dea28dfd9cbda693d743288e7f620f352bf38e4ab455",
+  "source_sha256": "0c01557c94bb2e3c72c8df129e0ebfe9af69b752fa9ea45ad4e15c326ec16e77",
+  "canonical_title": "Senna: Bridging Large Vision-Language Models and End-to-End Autonomous Driving",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:05:57.054062+00:00"
+}
