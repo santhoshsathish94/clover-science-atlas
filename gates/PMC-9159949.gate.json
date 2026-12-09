@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9159949",
+  "md_path": "streams/physics/solved/2022-quantum-computational-advantage-with-a-programmable-photonic-process-pmc-9159949.md",
+  "md_sha256": "fc447b6028399b336f1da1d7fa3d90f66f7f3c2340d9ae22fd1f11cc2cdba6f8",
+  "source_sha256": "7e97fdcf49249a8fb31628e44358e76bc7d9d5c33aed255668da713fc0b797f1",
+  "canonical_title": "Quantum computational advantage with a programmable photonic processor",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:09:42.666069+00:00"
+}
