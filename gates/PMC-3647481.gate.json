@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3647481",
+  "md_path": "streams/chemistry/solved/2013-design-and-preparation-of-new-palladium-precatalysts-for-c-c-and-c-n-pmc-3647481.md",
+  "md_sha256": "6c62b0946be516f070313bcb2ebedaaa5e58261e58b8196e1f762737c8bd1fec",
+  "source_sha256": "a8ad4812092c4868d2e8d29b29f35179c323cc111bd14552f44942f37e136c68",
+  "canonical_title": "Design and preparation of new palladium precatalysts for C\u2013C and C\u2013N cross-coupling reactions",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:49:29.706272+00:00"
+}
