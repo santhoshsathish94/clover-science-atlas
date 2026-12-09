@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13004673",
+  "md_path": "streams/medicine/solved/2026-cd19-car-t-cells-for-treatment-refractory-autoimmune-diseases-the-ph-pmc-13004673.md",
+  "md_sha256": "0ca8ce79f80711d8f88430a3ad2f5aa0000c76e6e571b39eb0f0ef6011f0c3e9",
+  "source_sha256": "7f778f175d2cdb2a486418410f347ebeb02f89ca0c9ed8ce67582e87b66301f6",
+  "canonical_title": "CD19 CAR-T cells for treatment-refractory autoimmune diseases: the phase 1/2 CASTLE basket trial",
+  "canonical_year": 2026,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:42:30.488458+00:00"
+}
