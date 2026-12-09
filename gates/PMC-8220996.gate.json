@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8220996",
+  "md_path": "streams/medicine/solved/2021-safety-and-efficacy-of-single-dose-ad26-cov2-s-vaccine-against-covid-pmc-8220996.md",
+  "md_sha256": "195c0c0aa0eb3184e52b67df23a0b39cba0a78ba4666fcab313cb954b90c33d0",
+  "source_sha256": "29128a677573abd7b2ff30cd2ba2d0c82eb65b33a6e6880c73b91943a62f79f5",
+  "canonical_title": "Safety and Efficacy of Single-Dose Ad26.COV2.S Vaccine against Covid-19",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:10:03.172683+00:00"
+}
