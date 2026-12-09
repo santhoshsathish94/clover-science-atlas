@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1499120838",
+  "md_path": "streams/economics/solved/1999-the-rise-and-fall-of-regional-inequalities-w1499120838.md",
+  "md_sha256": "cf252beca359522b7470bc36bb4bef6d02c20f27ca689cfedf9c9aaf07aafcfb",
+  "source_sha256": "ddcc5567b5b135f255a6adb71ab32b9b3f778d07781929d589b8ad6ae9567881",
+  "canonical_title": "The rise and fall of regional inequalities",
+  "canonical_year": 1999,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:11:45.556543+00:00"
+}
