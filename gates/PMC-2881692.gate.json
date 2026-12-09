@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2881692",
+  "md_path": "streams/materials/solved/2010-coadministration-of-a-tumor-penetrating-peptide-enhances-the-efficac-pmc-2881692.md",
+  "md_sha256": "6b7526f746967587e4bb629ed4952f7dcccc0f36f92208c918f884e5c8066f0a",
+  "source_sha256": "9741d9b09383811039aeb26dd71c823ae835a14684e94479337a9b9897ac69ca",
+  "canonical_title": "Coadministration of a Tumor-Penetrating Peptide Enhances the Efficacy of Cancer Drugs",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:05:31.484430+00:00"
+}
