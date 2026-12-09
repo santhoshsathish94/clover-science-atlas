@@ -19,3 +19,4 @@ Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, exp
 
 ## Live Empirical Growth Log
 - [2026-12-09 03:36 UTC] `W2097040991` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.39', 'ungrounded_number_in_claim:2.564', 'ungrounded_number_in_claim:2.7'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 03:39 UTC] `PMC-2754849` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)

@@ -12,3 +12,4 @@
 - [2026-12-09 03:38 UTC] `ARXIV-1504.07025` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:38 UTC] `PMC-4722848` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:39 UTC] `ARXIV-1607.03218` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=feedback_or_homeostatic_control)
+- [2026-12-09 03:39 UTC] `W2210796340` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of the current state of the art and a catalogue of open challenges in laser powder bed fusion (LPBF). Span
