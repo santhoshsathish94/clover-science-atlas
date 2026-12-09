@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5641217",
+  "md_path": "streams/neuroscience/solved/2017-apoe4-markedly-exacerbates-tau-mediated-neurodegeneration-in-a-mouse-pmc-5641217.md",
+  "md_sha256": "06cd3bdc8ab58e72dd960bfaf38d04cca75dc911789c28c3d91fe4621eaf3f20",
+  "source_sha256": "825685fc937fdea9dab4934ba080ed577a6940fd31ab67d5f999a98d407d2add",
+  "canonical_title": "ApoE4 markedly exacerbates tau-mediated neurodegeneration in a mouse model of tauopathy",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:58:36.692655+00:00"
+}

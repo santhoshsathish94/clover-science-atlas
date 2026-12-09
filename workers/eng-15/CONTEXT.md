@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:51 UTC] `PMC-7801665` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:52 UTC] `PMC-4961028` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=spectral_or_eigen_relaxation)
 - [2026-12-09 01:52 UTC] `PMC-6564662` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a comprehensive descriptive anatomical mapping study. It uses combined [3H]proline and HRP tracer injections to chart the cort
 - [2026-12-09 01:54 UTC] `PMC-3694775` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:18.0'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract circuit/coding/measurement bottleneck, exact neural computation or optic
 - [2026-12-09 01:57 UTC] `PMC-3115696` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 01:58 UTC] `PMC-5336143` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 01:58 UTC] `W4378528024` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a Data Descriptor introducing a curated, preprocessed scalp-EEG dataset of 88 subjects (36 AD, 23 FTD, 29 CN) organized in BID
+- [2026-12-09 01:58 UTC] `PMC-5641217` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
