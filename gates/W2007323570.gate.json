@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2007323570",
+  "md_path": "streams/earth-climate/solved/1982-reproduction-by-fragmentation-in-corals-w2007323570.md",
+  "md_sha256": "2069146ca55915fa440fcc6978198f054f112005997d88fe52fbd879db10a264",
+  "source_sha256": "725dd0dd1c0e46d02951095e66b43f4952ed8bf2e18dd65948f253c5301eec27",
+  "canonical_title": "Reproduction by Fragmentation in Corals",
+  "canonical_year": 1982,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:25:45.406789+00:00"
+}
