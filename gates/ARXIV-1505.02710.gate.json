@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1505.02710",
+  "md_path": "streams/biology-genetics/solved/2016-near-optimal-probabilistic-rna-seq-quantification-arxiv-1505.02710.md",
+  "md_sha256": "33d37a23e834498d3693967aff0b8784c1da17314ccaae176db0de137ee1a0de",
+  "source_sha256": "ac627800fab49672a792961fa065d54b95177db2643b764277627e128d7c254b",
+  "canonical_title": "Near-optimal probabilistic RNA-seq quantification",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:35:01.082061+00:00"
+}

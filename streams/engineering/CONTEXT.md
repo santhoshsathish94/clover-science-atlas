@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:17 UTC] `PMC-8112605` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:18 UTC] `ARXIV-2412.04802` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 02:21 UTC] `ARXIV-1410.7809` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:22 UTC] `ARXIV-2103.04286` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:31 UTC] `W2001965107` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/survey of state-of-the-art control strategies and trends in microgrid control, authored by an IEEE task for
 - [2026-12-09 02:33 UTC] `W2149217060` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 02:33 UTC] `PMC-4936376` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:2.21', 'ungrounded_number_in_claim:2.23', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 7, in <module>\nAssertionError: t(Cs₀M) = 0.9736'] — avoid ungrounded glosses/untagge
+- [2026-12-09 02:35 UTC] `ARXIV-1201.3210` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a forward-looking vision/perspective piece that outlines the concept of "very large MIMO" (hundred+ antenna arrays), discusses
