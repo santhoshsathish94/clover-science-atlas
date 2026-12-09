@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W935381980",
+  "md_path": "streams/economics/solved/2015-decoupling-global-environmental-pressure-and-economic-growth-scenari-w935381980.md",
+  "md_sha256": "06abde2d46f45d5f64aa569b01d020dbc38cb43ce93100b436430414bebcc42d",
+  "source_sha256": "67827a0feb0ff16f24448d8c07f54dcf30d6b47c4af2ff423b9153994ae96f95",
+  "canonical_title": "Decoupling global environmental pressure and economic growth: scenarios for energy use, materials use and carbon emissions",
+  "canonical_year": 2015,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:30:53.809126+00:00"
+}
