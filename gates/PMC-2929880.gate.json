@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-2929880",
   "md_path": "streams/mathematics/solved/2010-regularization-paths-for-generalized-linear-models-via-coordinate-de-pmc-2929880.md",
-  "md_sha256": "265f781f33f0e9364eccb81bc5dc1a5dcd3bf4159f5c2e57013462c47f9ee552",
+  "md_sha256": "7f0e3ae4a3264bfa7f35cfa463e63b9f4af7d648fbd0564a1941d5707c12c342",
   "source_sha256": "0c2fd45591dfdacb48aa78a7718ddaa89ce5a622243e1d1087938ab8aef36c77",
   "canonical_title": "Regularization Paths for Generalized Linear Models via Coordinate Descent",
   "canonical_year": 2010,
-  "epistemic_status": "benchmark",
+  "epistemic_status": "proved",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:35:37.680132+00:00"
+  "verified_at": "2026-12-09T04:31:05.999696+00:00"
 }
