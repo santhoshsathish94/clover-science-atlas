@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3058375",
+  "md_path": "streams/neuroscience/solved/2010-a-selective-role-for-dopamine-in-stimulus-reward-learning-pmc-3058375.md",
+  "md_sha256": "e88d5510c758cf1dcbdc110cdf4c1f254f2b6210f02a91ab99f76b39d1e834ca",
+  "source_sha256": "f1746948babf25d991b102e8c16a4a004088f34fe386174372792284a1608fe6",
+  "canonical_title": "A selective role for dopamine in stimulus\u2013reward learning",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:19:43.098158+00:00"
+}
