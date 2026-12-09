@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4990706",
+  "md_path": "streams/ai-solved-science/solved/2016-predicting-non-small-cell-lung-cancer-prognosis-by-fully-automated-m-pmc-4990706.md",
+  "md_sha256": "22e78559c9e2dee12f724a61c073d58a2affd0eb4f84620cdbc56ba3cffde231",
+  "source_sha256": "5db9682ed801f99866f9ef4eb8799634b1a1f4928ef8d71b9801eeadd5559efa",
+  "canonical_title": "Predicting non-small cell lung cancer prognosis by fully automated microscopic pathology image features",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:25:32.337886+00:00"
+}
