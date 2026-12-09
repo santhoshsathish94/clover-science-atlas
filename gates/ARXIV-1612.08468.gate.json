@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1612.08468",
+  "md_path": "streams/ai-solved-science/solved/2020-visualizing-the-effects-of-predictor-variables-in-black-box-supervis-arxiv-1612.08468.md",
+  "md_sha256": "b5b2eebc3d8c42ad3379789dabc5bcb5175c315338d2f4ea3722ae9623818dec",
+  "source_sha256": "80ec440ce3947f301c4a6c766c56c6bee6142f9a89d9034078aff01773b07b64",
+  "canonical_title": "Visualizing the Effects of Predictor Variables in Black Box Supervised Learning Models",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:46:43.910328+00:00"
+}
