@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3773500",
+  "md_path": "streams/chemistry/solved/2013-the-crapome-a-contaminant-repository-for-affinity-purification-mass-pmc-3773500.md",
+  "md_sha256": "6226f3c6406007c69333affaf9fa9f1aa832de2c6085251d05f0275e429f26d3",
+  "source_sha256": "7b60003dfbe92221e58d75b9d8c379407dbc53abab8952ef3be8dcbb985e4e31",
+  "canonical_title": "The CRAPome: a contaminant repository for affinity purification\u2013mass spectrometry data",
+  "canonical_year": 2013,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:26:45.467943+00:00"
+}
