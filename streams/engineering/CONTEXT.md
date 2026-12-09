@@ -6,3 +6,4 @@
 
 ## Live Empirical Growth Log
 - [2026-12-09 03:36 UTC] `W2089635373` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a conceptual/perspective article that proposes a qualitative framework (the "4R" resilience curve) for power system resilience.
+- [2026-12-09 03:37 UTC] `ARXIV-1710.02913` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a tutorial" (s:001) that "provides a comprehensive tutorial that overviews how ANNs-based machine
