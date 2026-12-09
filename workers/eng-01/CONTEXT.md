@@ -13,9 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:58 UTC] `PMC-10346235` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper's core contribution is the compilation of a large-scale IoT attack dataset (CICIoT2023) containing 33 attacks across 7 categories
-- [2026-12-09 03:00 UTC] `ARXIV-1904.08128` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 03:02 UTC] `W3043971245` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:02 UTC] `ARXIV-2307.06435` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive survey/overview of LLM research, not a solved problem, discovery, or novel method. Span s:002 states
 - [2026-12-09 03:03 UTC] `ARXIV-2506.07044` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:04 UTC] `PMC-7326367` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 9, in <module>\nAssertionError', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +24,6 @@ Span s:001 identifies it as an overview ("Concept
 - [2026-12-09 03:10 UTC] `ARXIV-1908.07919` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:11 UTC] `ARXIV-1812.08008` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:11 UTC] `ARXIV-2404.00971` (`rejected_triage`): eng-11 rejected (SURVEY): The paper conducts a thematic analysis of 3,120 LLM-generated code samples to establish a taxonomy of code hallucinations (3 primary categor
+- [2026-12-09 03:12 UTC] `W1980911747` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is explicitly a comparative benchmark study ("a snapshot of the state of the art in affine covariant region detectors, and compare
+- [2026-12-09 03:12 UTC] `W2773314609` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports empirical findings from two large-scale surveys (202 and 724 participants) examining correlations between sense of presenc
+- [2026-12-09 03:12 UTC] `ARXIV-2506.13538` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical study that surveys 1,899 open-source MCP servers, cataloguing their health, security, and maintainability characte

@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:06 UTC] `PMC-7769170` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 03:07 UTC] `PMC-8335790` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 03:07 UTC] `W4220831070` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "Comprehensive Review" (title, s:001) conducting a Systematic Literature Review (SLR) of digital twin technology (
 - [2026-12-09 03:07 UTC] `ARXIV-1112.3810` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
@@ -19,3 +18,5 @@
 - [2026-12-09 03:11 UTC] `ARXIV-1009.0516` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 03:11 UTC] `ARXIV-2108.07581` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
 - [2026-12-09 03:12 UTC] `ARXIV-1606.01962` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:12 UTC] `W3126365018` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a tutorial/survey of the 3GPP Release 16 5G NR V2X standard.
+Span s:001 states "This article presents an in-depth tu
