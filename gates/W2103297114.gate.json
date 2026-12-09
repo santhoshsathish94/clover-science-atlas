@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2103297114",
+  "md_path": "streams/economics/solved/2002-effect-of-nonstationarities-on-detrended-fluctuation-analysis-w2103297114.md",
+  "md_sha256": "1a1da28e1b67a724be848eb2b19924ffbff7b65c4209981dd559896aa63f0275",
+  "source_sha256": "0f31a7d6bb6c9b36bc4e8d66f37e5fb6aa6c907548ed4e1cf3cd9ccbb823b3ee",
+  "canonical_title": "Effect of nonstationarities on detrended fluctuation analysis",
+  "canonical_year": 2002,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:15:57.248083+00:00"
+}
