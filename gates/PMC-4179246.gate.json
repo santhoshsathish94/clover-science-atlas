@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4179246",
   "md_path": "streams/chemistry/solved/2014-ligand-controlled-c-sp-3-h-arylation-and-olefination-in-synthesis-of-pmc-4179246.md",
-  "md_sha256": "820608a3887081f59de4d542e86dbd384cde572aa6953f55debfe13e34281170",
+  "md_sha256": "ace1550cf967f8d68e6e12c41cec5456db49fb1ad4968af50ae133c673d90cd3",
   "source_sha256": "7ba99d8678d7ef83716b8d39a826d0d2a11c4a12b317971f88e2e0576478f1d9",
   "canonical_title": "Ligand-Controlled C(sp 3)\u2013H Arylation and Olefination in Synthesis of Unnatural Chiral \u03b1\u2013Amino Acids",
   "canonical_year": 2014,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T10:43:38.798946+00:00"
+  "verified_at": "2026-12-09T10:45:34.505522+00:00"
 }
