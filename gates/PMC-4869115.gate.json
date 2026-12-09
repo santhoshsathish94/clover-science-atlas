@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4869115",
+  "md_path": "streams/ai-solved-science/solved/2016-deep-patient-an-unsupervised-representation-to-predict-the-future-of-pmc-4869115.md",
+  "md_sha256": "dcd7dd69879a7ed5ecba025cacfe509d29283df729ba10edbab1995c356465b1",
+  "source_sha256": "da81a2959ee0ca84471a036bfd588aab5d90615a758fe2d5f497c6f54391f8ae",
+  "canonical_title": "Deep Patient: An Unsupervised Representation to Predict the Future of Patients from the Electronic Health Records",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:05:26.543845+00:00"
+}
