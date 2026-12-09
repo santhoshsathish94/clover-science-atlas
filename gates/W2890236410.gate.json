@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2890236410",
+  "md_path": "streams/earth-climate/solved/2019-advancements-in-the-aerosol-robotic-network-aeronet-version-3-databa-w2890236410.md",
+  "md_sha256": "044f57b04d3a2208d8b52a6ad0745e4f0832a2f6d63da8b119faf1ead7ee85fe",
+  "source_sha256": "011a207e8f97021b4b33f2466223fe2c156ac6feb10ccb2235097978cbc7ee84",
+  "canonical_title": "Advancements in the Aerosol Robotic Network (AERONET) Version 3 database \u2013 automated near-real-time quality control algorithm with improved cloud screening for Sun photometer aerosol optical depth (AOD) measurements",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:15:54.842915+00:00"
+}
