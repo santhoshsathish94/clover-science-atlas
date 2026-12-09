@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6031066",
+  "md_path": "streams/biology-genetics/solved/2018-castp-3-0-computed-atlas-of-surface-topography-of-proteins-pmc-6031066.md",
+  "md_sha256": "6d58c712ad1660a81cace92e5d0b1d21f35129db5d79e09846ee91b358d7b87d",
+  "source_sha256": "3d7780de91f8dfd194041941e861c8586dbd4be08c92bac329c8c0b7012d522f",
+  "canonical_title": "CASTp 3.0: computed atlas of surface topography of proteins",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:18:52.190560+00:00"
+}
