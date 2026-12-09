@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4481139",
+  "md_path": "streams/biology-genetics/solved/2015-highly-parallel-genome-wide-expression-profiling-of-individual-cells-pmc-4481139.md",
+  "md_sha256": "cc19d4eb213e1f80660db45c61f6b1c4a6349e9e3d4918172e057b937202d87e",
+  "source_sha256": "af42751270e094f9290395f1ea2c82cf05072393ff023df9279a95009b619d86",
+  "canonical_title": "Highly Parallel Genome-wide Expression Profiling of Individual Cells Using Nanoliter Droplets",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:48:03.741719+00:00"
+}
