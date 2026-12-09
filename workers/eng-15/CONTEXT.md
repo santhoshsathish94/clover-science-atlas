@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:51 UTC] `PMC-5552202` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:51 UTC] `PMC-3613847` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale exome sequencing cohort study (175 trios) that reports observed de novo mutation rates, their distribution, and e
 - [2026-12-09 01:51 UTC] `PMC-7801665` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:52 UTC] `PMC-4961028` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=spectral_or_eigen_relaxation)
@@ -27,3 +26,4 @@ Extract circuit/coding/measurement bottleneck, exact neural computation or optic
 - [2026-12-09 01:57 UTC] `PMC-3758404` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 01:57 UTC] `PMC-2172943` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:57 UTC] `PMC-3115696` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 01:58 UTC] `PMC-5336143` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
