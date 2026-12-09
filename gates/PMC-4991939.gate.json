@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4991939",
+  "md_path": "streams/medicine/solved/2014-identification-of-pre-leukaemic-haematopoietic-stem-cells-in-acute-l-pmc-4991939.md",
+  "md_sha256": "b8bcdfa943fa3e84c0814a96262a25f28881183d65c04f05d4eccdc4a5d3b8d5",
+  "source_sha256": "7b85fe63b987f0a3837801f393081404cb1c98d18d778c1d553c1b8e8f09c9c1",
+  "canonical_title": "Identification of pre-leukaemic haematopoietic stem cells in acute leukaemia",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:25:59.888707+00:00"
+}
