@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2673052",
+  "md_path": "streams/neuroscience/solved/2009-astrocytic-modulation-of-sleep-homeostasis-and-cognitive-consequence-pmc-2673052.md",
+  "md_sha256": "14f1231e81043e9bf25b8bdd12939a1a49a9049faa065e714413e6b51c918892",
+  "source_sha256": "c9bc211c4f5974850128370d4374662ac7dbbd6fbf1b199190b135d5edab37f6",
+  "canonical_title": "Astrocytic Modulation of Sleep Homeostasis and Cognitive Consequences of Sleep Loss",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:11:26.016479+00:00"
+}
