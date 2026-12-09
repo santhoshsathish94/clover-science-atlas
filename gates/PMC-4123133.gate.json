@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4123133",
+  "md_path": "streams/neuroscience/solved/2014-natural-neural-projection-dynamics-underlying-social-behavior-pmc-4123133.md",
+  "md_sha256": "2594accc2cb893680f8a431f9afc7871639c62c6d6ede2562556eb88f06d80b9",
+  "source_sha256": "ad2c910613633fd9f042355b196450757ea24a009ea50ea2ff4420966e33a309",
+  "canonical_title": "Natural Neural Projection Dynamics Underlying Social Behavior",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:30:29.868914+00:00"
+}
