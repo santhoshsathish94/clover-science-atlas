@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1105.5138",
+  "md_path": "streams/physics/solved/2011-weyl-semimetal-in-a-topological-insulator-multilayer-arxiv-1105.5138.md",
+  "md_sha256": "bf58fc00c92dec1bb25c9360848b509dae57e76cc6de33ff85f364d0b282718c",
+  "source_sha256": "3073c6d8dbc2d7566daee2908a392064cbea6a24a7495841cb9d959f592be849",
+  "canonical_title": "Weyl Semimetal in a Topological Insulator Multilayer",
+  "canonical_year": 2011,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:45:08.013194+00:00"
+}
