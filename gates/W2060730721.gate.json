@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2060730721",
+  "md_path": "streams/chemistry/solved/1882-ueber-die-synthese-pyridinartiger-verbindungen-aus-acetessig-ther-un-w2060730721.md",
+  "md_sha256": "9622c5a77de2dad9b83204ea5461750dc47bd9deb1ac7359fcb03c3002af9eeb",
+  "source_sha256": "95963247426bdbfd033de11241ff5940dc882b93577a42a3d0e8daa8b9f500bf",
+  "canonical_title": "Ueber die Synthese pyridinartiger Verbindungen aus Acetessig\u00e4ther und Aldehydammoniak",
+  "canonical_year": 1882,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:19:27.505860+00:00"
+}

@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:02 UTC] `PMC-6998782` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an overview / retrospective of Mercury 4.0's evolution from a visualization tool into an analysis, design and prediction platfo
 - [2026-12-09 02:03 UTC] `PMC-11701690` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a periodic status update / resource report for the PRIDE database at its 20-year mark. It describes infrastructure improvement
 - [2026-12-09 02:03 UTC] `PMC-7339254` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale proteomics resource study: it profiles 375 CCLE cell lines by mass spectrometry, reports descriptive observations
 - [2026-12-09 02:04 UTC] `PMC-8728295` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a periodic database update / resource report for PRIDE, summarizing infrastructure developments (new tools, pipelines, APIs, f
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 02:13 UTC] `PMC-8202033` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:13 UTC] `PMC-3156815` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 02:19 UTC] `W1972128701` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
+- [2026-12-09 02:19 UTC] `W2060730721` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=unclassified_novel)
