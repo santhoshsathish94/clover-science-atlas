@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5572465",
+  "md_path": "streams/engineering/solved/2017-tumor-selective-catalytic-nanomedicine-by-nanocatalyst-delivery-pmc-5572465.md",
+  "md_sha256": "da29b096a47cb034cd1223f550b88797711b9824df52c6204fa19f9710bdb37d",
+  "source_sha256": "5baea32e4f838fa453571ebdbdcdd52404da1a1cbd51b3d07e86a582fa2a5695",
+  "canonical_title": "Tumor-selective catalytic nanomedicine by nanocatalyst delivery",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:14:28.520309+00:00"
+}
