@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3930146",
   "md_path": "streams/medicine/solved/2013-2013-classification-criteria-for-systemic-sclerosis-an-american-coll-pmc-3930146.md",
-  "md_sha256": "2dcee51fcb7e45a81574c6f4e73073949d038fd0ab6f8a6251bf7d9dc8c8ce53",
+  "md_sha256": "afd726b5df44dc97bc5aae8413fcb100ec04038abf0bf2bae73b6291d569ddc0",
   "source_sha256": "3006d5e5e723d3cedbc5d42b28250b03407c4be4a7df9479ebe73be2c9b5ac66",
   "canonical_title": "2013 Classification Criteria for Systemic Sclerosis: An American College of Rheumatology/European League Against Rheumatism Collaborative Initiative",
   "canonical_year": 2013,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:54:09.882877+00:00"
+  "verified_at": "2026-12-09T05:32:29.454259+00:00"
 }
