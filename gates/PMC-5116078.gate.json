@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5116078",
   "md_path": "streams/materials/solved/2016-two-dimensional-antimonene-single-crystals-grown-by-van-der-waals-ep-pmc-5116078.md",
-  "md_sha256": "bd4472f4357bb167f871016002aed21acfebf72b1a8fdce0862ec7c071ad24cc",
+  "md_sha256": "7fdbdcbc3bc9dee88eb3ff40e5e2f811ae58a7ccc136f8f5af4b5700677d175e",
   "source_sha256": "cd3e5653fbb27498f419c4be6f1c25359b0c939e79216476bd7ab0d6ba4d2a85",
   "canonical_title": "Two-dimensional antimonene single crystals grown by van der Waals epitaxy",
   "canonical_year": 2016,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:22:38.687831+00:00"
+  "verified_at": "2026-12-09T06:08:44.302661+00:00"
 }
