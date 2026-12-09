@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8866119",
+  "md_path": "streams/medicine/solved/2021-omicron-escapes-the-majority-of-existing-sars-cov-2-neutralizing-ant-pmc-8866119.md",
+  "md_sha256": "2679d15328318519af51b990f86afd86979e7aa2680c4cc777bad97f6a784bf4",
+  "source_sha256": "1d36395c1c5281a06a7136940e2f0e4ee2a809a3a9d8e939fd15b30b3e590882",
+  "canonical_title": "Omicron escapes the majority of existing SARS-CoV-2 neutralizing antibodies",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:30:33.371843+00:00"
+}
