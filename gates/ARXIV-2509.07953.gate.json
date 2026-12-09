@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2509.07953",
+  "md_path": "streams/engineering/solved/2026-ra-c-robot-learning-for-long-horizon-tasks-by-scaling-r-ecovery-a-nd-arxiv-2509.07953.md",
+  "md_sha256": "a152711523bfdc5e2c66d9f7da5f27800c9309e1761d30cc672d0539e182aa99",
+  "source_sha256": "e51c2f23b6a47ffdef56323e384d246bd775eba481738b11bd091ef7a942e84e",
+  "canonical_title": "Ra C: Robot Learning for Long-Horizon Tasks by Scaling R ecovery a nd C orrection",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:24:41.033658+00:00"
+}
