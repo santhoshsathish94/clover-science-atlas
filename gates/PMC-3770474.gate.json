@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3770474",
   "md_path": "streams/medicine/solved/2012-antiretroviral-prophylaxis-for-hiv-prevention-in-heterosexual-men-an-pmc-3770474.md",
-  "md_sha256": "0c0ad4277160d66516f87f8a419fedfbfff41a3c2dac7c7c3db0ecb2001c6cdf",
+  "md_sha256": "23a1a4d93c0a73a82ee409df0501b76c5a0759687cc9a465fc6fe8fff0a42835",
   "source_sha256": "25b804ce99cfd992023e9bce08bb68cc48a8d4327948d321311552aac98bb9f5",
   "canonical_title": "Antiretroviral Prophylaxis for HIV Prevention in Heterosexual Men and Women",
   "canonical_year": 2012,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:58:36.936205+00:00"
+  "verified_at": "2026-12-09T02:11:21.094403+00:00"
 }
