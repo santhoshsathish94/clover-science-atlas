@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.08420",
+  "md_path": "streams/computer-science/solved/2020-combinatorial-group-testing-and-sparse-recovery-schemes-with-near-op-arxiv-2006.08420.md",
+  "md_sha256": "58d481b253f1167d55767d3b533d9f53271619b21845de5b96f3e6fe11c05947",
+  "source_sha256": "4ebe1ced567a414ffe4cf738166abb10abaa537f0e6efedbf7d15b79db3d7010",
+  "canonical_title": "Combinatorial Group Testing and Sparse Recovery Schemes with Near-Optimal Decoding Time",
+  "canonical_year": 2020,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:58:17.955109+00:00"
+}
