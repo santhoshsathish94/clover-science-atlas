@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6063760",
+  "md_path": "streams/biology-genetics/solved/2018-a-molecular-grammar-governing-the-driving-forces-for-phase-separatio-pmc-6063760.md",
+  "md_sha256": "5d1bc57bbc1c94971823a6f29ae07931ce8a4ac1b3fd2bae790a775e8dfd875f",
+  "source_sha256": "3f0cb11bff9f6f117eab3093c4d13ac520e0c251f16c3dbaa1c60e83e54728df",
+  "canonical_title": "A Molecular Grammar Governing the Driving Forces for Phase Separation of Prion-like RNA Binding Proteins",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:14:40.125405+00:00"
+}
