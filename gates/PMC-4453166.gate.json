@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4453166",
+  "md_path": "streams/materials/solved/2015-comparison-of-silver-and-molybdenum-microfocus-x-ray-sources-for-sin-pmc-4453166.md",
+  "md_sha256": "dc7702f82dc78f4afc6a84d0ec17a1efdc11e7e339a015706eafa2929e67aa27",
+  "source_sha256": "a56b300761afabd7adbb99f298205bab596952b682facb219bdb9565fb9effbe",
+  "canonical_title": "Comparison of silver and molybdenum microfocus X-ray sources for single-crystal structure determination",
+  "canonical_year": 2015,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:10:24.447466+00:00"
+}
