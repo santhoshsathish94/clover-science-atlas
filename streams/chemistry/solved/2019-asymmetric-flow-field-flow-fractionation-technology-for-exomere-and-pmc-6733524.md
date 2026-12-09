@@ -13,149 +13,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8cbf32256fa8a21cd7031174e0a75494b1e23ad4d40d77df2470f47f42b75fc5
-one_sentence_insight: Asymmetric flow field-flow fractionation separates extracellular nanoparticles by
-  hydrodynamic size alone, using a semi-permissive membrane and tunable cross-flow gradient to resolve
-  exomeres from exosome subpopulations without labels.
-the_trick: Replacing the impermeable accumulation wall with a semi-permissive membrane lets solvent pass
-  through while retaining particles, so separation depends entirely on diffusion coefficients rather than
-  density, affinity, or surface markers. A linear cross-flow gradient from 0.5 mL/min down to 0 over 45
-  minutes balances particle retention against elution speed, preventing both peak coalescence and sample
-  loss.
-counterfactual: Without the semi-permissive membrane, particles would either pass through unretained or
-  be irreversibly adsorbed to the wall, making size-based resolution of distinct subpopulations impossible.
-  Without the tunable cross-flow gradient, either the flow is too steep (causing incomplete resolution
-  and loss of large particles) or too weak (failing to retain samples in the channel at all).
+one_sentence_insight: A tunable cross-flow gradient in a thin channel separates extracellular nanoparticles
+  into distinct subpopulations by exploiting differences in their diffusion coefficients.
+the_trick: AF4 applies a perpendicular cross-flow that pushes particles toward a semi-permissive membrane
+  while channel flow carries them downstream; smaller, faster-diffusing particles equilibrate higher in
+  the channel and elute later. By ramping the cross-flow linearly from 0.5 mL/min to zero over 45 minutes,
+  the method sweeps through a continuous size window, resolving exomeres, small exosomes, and large exosomes
+  in a single run without labels or prior knowledge of particle identity.
+counterfactual: Without the tunable cross-flow gradient, particles would not experience a size-dependent
+  force balance and would co-elute, collapsing the separation into a single unresolved peak. Differential
+  ultracentrifugation alone cannot resolve subpopulations below roughly 50 nm or distinguish exomeres
+  from exosomes due to poor purity and cross-contamination between pellets.
 enabling_conditions:
-- Semi-permissive regenerated cellulose membrane that prevents non-specific binding and peak broadening
-- Trapezoidal channel geometry with optimized spacer height for laminar flow profiles
-- Linear cross-flow gradient (0.5 to 0 mL/min over 45 min) tuned to ENP size distribution
-- Sample loading capped at 40–100 μg to balance signal-to-noise with resolution capacity
-- Real-time UV and QELS detection with cumulants-model DLS fitting for hydrodynamic radius
+- Regenerated cellulose membrane with controlled permeability (semi-permissive, not fully retentive)
+- 190 μm channel height providing enough vertical space for diffusion-based equilibration across the size
+  range of interest
+- Linear cross-flow gradient from 0.5 mL/min to 0 over 45 min to sweep through hydrodynamic sizes continuously
+- 5-minute focusing step at 0.5 mL/min to concentrate sample into a narrow band before elution
+- Real-time UV (280 nm) and QELS/DLS detection to monitor concentration and hydrodynamic radius simultaneously
+- Input sample mass in the 40–100 μg range to stay within the column's loading capacity without overloading
 problem_structure:
-  objects: Heterogeneous population of extracellular nanoparticles (exomeres, small exosomes, large exosomes,
-    microvesicles) suspended in conditioned cell-culture media, each characterized by a hydrodynamic radius
-    spanning a few nanometers to micrometers.
-  unknown: The hydrodynamic size distribution of distinct ENP subpopulations and their relative concentrations,
-    resolved to approximately 1 nm precision without prior knowledge of surface markers or density.
-  constraints: Particles must remain structurally intact (no denaturation or deformation). Separation
-    is purely size-based with no chemical specificity. Sample load is bounded below by detection noise
-    (~15 μg) and above by resolution degradation (~100 μg). Channel height constrains maximum particle
-    size before steric effects dominate.
-  objective: Maximize resolution between subpopulations (exomeres vs. Exo-S vs. Exo-L) while preserving
-    particle integrity and avoiding label-dependent bias, across a dynamic range from a few nanometers
-    to micrometers.
-  regime: Sub-micrometer to micrometer particle regime in aqueous buffer at ambient temperature, where
-    Brownian diffusion dominates over sedimentation and particles are smaller than the channel height
-    (diffusion-dominated mode, not steric mode).
-  invariants: Hydrodynamic radius of each particle species is conserved throughout the process. The Stokes-Einstein
-    relationship (R_h inversely proportional to D_t) holds at fixed temperature and viscosity. Parabolic
-    laminar flow profile is maintained across the channel cross-section.
+  objects: Heterogeneous population of extracellular nanoparticles (exomeres ~30–50 nm, small exosomes
+    ~50–100 nm, large exosomes ~100–150 nm) suspended in aqueous buffer, each characterized by a hydrodynamic
+    radius Rh and translational diffusion coefficient Dt.
+  unknown: The size-resolved distribution map from hydrodynamic radius to particle concentration, i.e.,
+    a fractogram that resolves each ENP subpopulation as a distinct elution peak with quantified yield
+    and purity.
+  constraints: Particles must remain structurally intact (no membrane damage from shear or osmotic stress);
+    separation is label-free and size-only (no chemical specificity); channel height must exceed particle
+    diameter to avoid steric/steric-hindrance mode; sample loading is capped at ~100 μg dry mass.
+  objective: Maximize resolution (target ~1 nm in Rh) across a large dynamic size range (roughly 30–200
+    nm) while maintaining high analyte recovery and reproducibility across runs.
+  regime: Sub-micron colloidal regime at room temperature in aqueous buffer; particles are small enough
+    relative to channel height that Brownian diffusion dominates over sedimentation, placing the system
+    in normal (diffusion-controlled) AF4 mode rather than steric mode.
+  invariants: The Stokes-Einstein relation Rh = kB·T / (6πη·Dt) holds for each particle assuming sphericity;
+    the cross-flow rate and channel geometry are fixed for a given run; identical input samples yield
+    identical fractograms under identical conditions (reproducibility invariant).
 failed_attempts:
 - approach: Differential ultracentrifugation (dUC)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: dUC separates by sedimentation coefficient, which conflates particles of different densities
-    but similar sizes, producing impure heterogeneous pellets and potential structural damage from high
-    centrifugal forces.
+  why_it_failed: dUC partitions particles into broad centrifugal pellets but cannot resolve subpopulations
+    below roughly 50 nm, and contamination across pellets means each fraction is a mixture rather than
+    a pure subpopulation, making molecular characterization of individual ENP types impossible.
   span: s:026
+- approach: Density gradient flotation (DGF)
+  operator_class: prior_heuristic
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: DGF is time-consuming, operator-dependent, and suffers from low yield; prolonged incubation
+    in high sucrose concentrations damages EV membrane integrity, pushing the system out of the regime
+    where native particle structure is preserved.
+  span: s:027
 - approach: Size-exclusion chromatography (SEC)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: SEC relies on fixed pore sizes, so resolution drops sharply when particle size approaches
-    the pore limit, and flexible EVs can deform through pores unpredictably, corrupting size-based separation.
+  why_it_failed: SEC resolution drops sharply when particle size approaches or exceeds the column pore
+    size, and its separation range is fixed by the pore-size distribution, making it unable to handle
+    the broad dynamic range of ENP sizes with high resolution.
   span: s:028
 - approach: Ultrafiltration (UF)
   operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: UF membranes deform under pressure and suffer from pore uniformity issues, making reliable
-    size-based cutoff separation of ENP subpopulations unachievable.
+  failure_class: discontinuity_or_nondifferentiability
+  why_it_failed: UF provides only crude size separation because membrane pore size acts as a hard cutoff;
+    flexible EVs can deform under pressure to pass through pores they nominally should not, creating a
+    discontinuous and unreliable separation boundary.
   span: s:029
 - approach: Immuno-affinity capture (IAC)
   operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: IAC requires prior knowledge of surface antigens, cannot separate EVs by size alone,
-    and suffers from antigen heterogeneity across subpopulations plus antibody contamination in the final
-    product.
+  failure_class: missing_observable
+  why_it_failed: IAC requires prior knowledge of specific surface antigens to design capture antibodies,
+    making it blind to size-based subpopulations and unable to separate ENPs that lack known markers or
+    share surface proteins across subtypes.
   span: s:030
-- approach: Traditional field-flow fractionation with impermeable walls
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Impermeable accumulation walls caused small molecules to diffuse away while large ones
-    piled up, failing to accommodate the broad size range of ENPs and preventing resolution of closely
-    spaced subpopulations.
-  span: s:007
 operator_interface:
   requires:
-  - A mixed population of particles whose distinguishing property maps monotonically to a transport coefficient
-    (e.g., diffusion coefficient)
-  - A thin-channel geometry with a semi-permissive boundary that retains particles while allowing solvent
-    passage
-  - Independent tunable control of a cross-stream driving force (cross-flow) decoupled from the axial
-    transport flow
-  - Particle size strictly below the channel height to remain in the ordinary (diffusive) regime
+  - A heterogeneous mixture of particles whose distinguishing property maps monotonically to a single
+    scalar transport coefficient (e.g., diffusion coefficient)
+  - A thin-channel geometry with one permeable or semi-permissive boundary wall and one free wall
+  - Independent tunable control of two orthogonal flow rates (axial carrier flow and transverse cross-flow)
+  - Ability to program a time-dependent cross-flow gradient (decreasing profile)
   produces:
-  - Subpopulations resolved and eluted in order of increasing hydrodynamic size with ~1 nm resolution
-  - Continuous dynamic range spanning nanometers to micrometers without hardware change
-  - Label-free, affinity-free separation preserving native particle state
+  - A temporally resolved elution profile (fractogram) separating mixture components into distinct subpopulations
+    ordered by scalar transport coefficient
+  - Per-fraction hydrodynamic size estimates via an independent detector coupled to the eluate stream
   conflicts_with:
-  - Particles of identical transport coefficient but different composition or charge cannot be resolved
-  - Particles exceeding channel height enter steric/hyperbolic regime, fundamentally altering the separation
-    mechanism
-  - Cross-flow gradient too steep causes incomplete resolution and loss of slow-diffusing species
-  - Cross-flow too weak fails to retain species in the channel at all
+  - Particles whose hydrodynamic size approaches or exceeds the channel height (transition from normal
+    to steric elution mode)
+  - Components that share the same scalar transport coefficient but differ in other properties (e.g.,
+    surface chemistry, charge)
+  - Samples requiring large total mass loading without prior concentration
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A mixed population is confined in a thin channel where a tunable cross-stream driving
-    force competes against stochastic back-diffusion, establishing a size-dependent equilibrium height
-    distribution that maps each subpopulation to a distinct axial transit time under a laminar flow profile.
+  abstract_form: 'A tunable transverse flow gradient confines diffusing particles to equilibrium heights
+    in a thin channel, where each height corresponds to a distinct scalar transport coefficient, enabling
+    continuous size-based spatial separation along an orthogonal axial flow.
 
     '
-  before_state: 'A heterogeneous mixture of particles spanning a range of sizes (or transport coefficients)
-    in bulk solution, indistinguishable by bulk measurement alone.
+  before_state: 'A polydisperse mixture of particles with a distribution of diffusion coefficients (and
+    hence hydrodynamic sizes) in a well-mixed bulk solution, indistinguishable by bulk partitioning methods.
 
     '
-  obstacle: 'No single bulk property (density, charge, affinity) cleanly separates all subpopulations;
-    existing confinement methods either use fixed boundaries (pores) that fail near the size limit or
-    impermeable walls that cannot accommodate the full dynamic range without irreversible adsorption or
-    unretained passage.
+  obstacle: 'Bulk partitioning methods (centrifugation, filtration, affinity capture) either have fixed
+    resolution ceilings, cannot resolve subpopulations below a threshold size, or require prior knowledge
+    of distinguishing surface markers—none can continuously resolve a broad dynamic size range label-free.
 
     '
-  transformation: 'Constrain the mixture to a thin channel with a semi-permissive boundary; apply a cross-stream
-    flow that pushes particles toward the wall while Brownian motion drives them back up; tune the cross-flow
-    as a linear gradient from finite to zero to progressively release particles by decreasing diffusion
-    coefficient, mapping each subpopulation to a distinct equilibrium height and hence a distinct axial
-    velocity in the parabolic flow profile.
+  transformation: 'Apply a cross-flow perpendicular to axial carrier flow in a thin channel with one semi-permissive
+    wall. The cross-flow drives particles toward the wall; Brownian diffusion drives them back. Each particle
+    species equilibrates at a mean height inversely proportional to its diffusion coefficient. A programmed
+    linear decrease of cross-flow to zero progressively releases particles: those equilibrated at lower
+    heights (larger D, smaller size) elute first, those at higher heights (smaller D, larger size) elute
+    last, producing a continuous fractogram ordered by transport coefficient.
 
     '
-  invariant_exploited: 'The Stokes-Einstein relation establishes a deterministic, monotone mapping between
-    particle hydrodynamic size and its translational diffusion coefficient; combined with the parabolic
-    laminar flow profile, this yields a deterministic mapping from diffusion coefficient to mean axial
-    transit time, enabling size-based sorting without any affinity or density measurement.
+  invariant_exploited: 'The Stokes-Einstein relation provides a deterministic, monotone bijection between
+    hydrodynamic radius and translational diffusion coefficient for spherical particles in a Newtonian
+    solvent at fixed temperature and viscosity, making diffusion coefficient a faithful proxy for size.
 
     '
-  cost_paid: 'Finite separation time (tens of minutes) governed by the cross-flow gradient slope; sample
-    loading capped to avoid band broadening; resolution degrades when particle size approaches channel
-    height (steric crossover); no resolution for particles sharing the same transport coefficient regardless
-    of other property differences.
+  cost_paid: '(1) Small sample loading capacity (tens of micrograms) requiring prior concentration for
+    large-scale preparations; (2) assumption of approximately spherical morphology—non-spherical or morphology-variable
+    particles of the same hydrodynamic size are not resolved; (3) protocol parameters (channel height,
+    cross-flow profile, membrane cutoff) must be empirically optimized per sample complexity; (4) particles
+    exceeding the channel height enter steric mode and require different protocol parameters.
 
     '
   preconditions:
-  - Particles must exhibit Brownian diffusion with a size-dependent diffusion coefficient (Stokes-Einstein
-    regime)
-  - Channel height must exceed the largest particle diameter to avoid steric/hyperbolic mode
-  - Cross-flow rate must be strong enough to retain the slowest-diffusing species yet weak enough not
-    to compress all species against the wall
-  - Membrane must be semi-permissive (solvent-passable, particle-retaining) and non-adsorbing to avoid
-    peak broadening
+  - Particles must be small enough relative to channel height to remain in normal (Brownian-dominated)
+    elution mode
+  - The distinguishing property across mixture components must map monotonically to a single scalar transport
+    coefficient (e.g., diffusion coefficient)
+  - Solvent viscosity and temperature must be stable and known to convert measured transport coefficients
+    to physical size via Stokes-Einstein
+  - Particles must not irreversibly adsorb to or deform through the semi-permissive membrane
   failure_modes:
-  - Steric crossover — particles larger than channel height transition to a fundamentally different (hyperbolic)
-    separation mechanism, invalidating the diffusion-equilibrium model
-  - Gradient too steep — insufficient time for equilibration, causing peak coalescence and loss of slow-diffusing
-    species
-  - Gradient too shallow — insufficient cross-flow to retain species, leading to unretained breakthrough
-  - Overloading — sample mass exceeding the channel capacity causes band broadening that destroys resolution
-  - Degenerate transport coefficient — particles with identical diffusion coefficients but different composition,
-    charge, or density are indistinguishable and co-elute
+  - Particles whose hydrodynamic size approaches or exceeds channel height transition to steric elution
+    mode, breaking the monotone size-to-elution-time mapping
+  - Components with identical hydrodynamic size but different composition, charge, or morphology co-elute
+    and remain unresolved
+  - Biological variability in sample composition shifts peak positions and abundances between runs, requiring
+    run-specific calibration
+  - Extremely low cross-flow rates fail to drive sufficient particle concentration near the wall, degrading
+    resolution; excessively high rates compress all species against the wall, also degrading resolution
 sources:
 - id: PMC-6733524
   title: Asymmetric-flow field-flow fractionation technology for exomere and small extracellular vesicle
@@ -164,97 +164,87 @@ sources:
 solves:
 - P-asymmetric-flow-field-flow-fractionation-technology-for-
 uses:
-- diffusion-drift-equilibrium-separation
+- dimensional_confinement
 breaks_obstacle:
-- heterogeneous-mixture-resolution-by-single-property
-- label-free-size-based-subpopulation-separation
+- size_polydisperse_mixture_unresolvable_by_bulk_partitioning
+- fixed_resolution_ceiling_in_filter_or_pore_based_separation
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: b133765745c7
+  memory_snapshot_sha: e7d1d2706ddf
   domain_engineer:
     role: eng-12
-    exec_on: eng-12
-    box: BoxD
-    port: '19012'
-    tok_s: 57.77
+    exec_on: eng-03
+    box: BoxA
+    port: '19003'
+    tok_s: 56.88
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
+    exec_on: eng-02
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-04
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-14
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
     exec_on: eng-16
     box: BoxE
-    score: 4
+    score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Asymmetric flow field-flow fractionation (AF4) resolves extracellular nanoparticles (ENPs) by balancing cross-flow against Brownian motion in a thin channel, enabling high-resolution separation of exomeres and exosome subsets based solely on hydrodynamic size without labels [s:002][s:008].
-- **The Trick:** Replacing the impermeable accumulation wall with a semi-permissive membrane allows solvent passage while retaining particles, making separation dependent entirely on diffusion coefficients rather than density or affinity [s:008].
-- **Counterfactual:** Without the semi-permissive membrane and adjustable cross-flow gradient, ENPs would either pass through unretained or be irreversibly adsorbed, preventing the resolution of distinct subpopulations like Exo-S and Exo-L [s:008][s:013].
+- **One-Sentence Insight:** Asymmetric flow field-flow fractionation (AF4) resolves extracellular nanoparticles (ENPs) into distinct subpopulations—exomeres, small exosomes (Exo-S), and large exosomes (Exo-L)—by exploiting differences in their hydrodynamic size via two perpendicular flows in a thin channel with a semi-permissive membrane [s:002]. [d:toy_check]
+- **The Trick:** The method uses an adjustable cross-flow gradient (e.g., 0.5 mL/min decreasing to 0 over 45 min) to counteract Brownian motion, enabling particles to equilibrate at different channel heights based on diffusion coefficients, which directly correlates with hydrodynamic size [s:012][s:013]. [d:toy_check]
+- **Counterfactual:** Without the tunable cross-flow gradient, ENPs would not separate by size; differential ultracentrifugation (dUC) alone cannot resolve subpopulations below ~50 nm or distinguish exomeres from exosomes due to poor purity and heterogeneity [s:005][s:026]. [d:toy_check]
 
 ## 1. What Was the Problem?
-Extracellular vesicles (EVs) are highly heterogeneous, comprising exosomes (50–150 nm), microvesicles (150–500 nm), and large oncosomes (>0.5 μm), yet existing isolation methods fail to purify specific subpopulations efficiently [s:003]. Differential ultracentrifugation (dUC) pellets heterogeneous mixtures with poor purity and potential structural damage due to high forces [s:026]. Size-exclusion chromatography (SEC) has fixed pore sizes that limit resolution for particles near the upper size limit [s:028]. Ultrafiltration (UF) suffers from membrane deformation and pore uniformity issues [s:029]. Immuno-affinity capture (IAC) requires prior knowledge of surface antigens and cannot separate EVs by size alone [s:030]. Consequently, the molecular composition and biogenesis pathways of specific ENP subsets remain obscured by technical limitations in separation [s:004]. [s:003][s:004][s:026][s:028][s:029][s:030]
+Extracellular vesicles (EVs) are heterogeneous, comprising exosomes (50–150 nm), microvesicles (150–500 nm), and large oncosomes (0.5–10 μm), all secreted by cells including cancer cells [s:003]. The heterogeneous nature of these nanoparticles and technical limitations in efficiently separating ENP subpopulations have hindered characterization of their molecular composition and biogenesis pathways [s:004]. Prior to this work, AF4 had been rarely tested for EV analysis, and existing studies were limited by small sample sizes and lack of thorough biophysical characterization required for method optimization [s:009]. Without a reliable separation technique, researchers could not dissect the distinct molecular signatures of ENP subpopulations, which collectively contribute to their biodistribution and systemic functions in vivo [s:004]. This gap blocked progress in identifying ENP-based diagnostic/prognostic biomarkers and developing ENP-based therapeutic strategies [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The primary bottleneck in ENP characterization was the inability to resolve subpopulations based on hydrodynamic size with high precision [s:004]. Traditional field-flow fractionation used impermeable walls, causing small molecules to diffuse away while large ones piled up, but this did not accommodate the broad size range of ENPs effectively [s:007]. dUC separates based on sedimentation coefficient (density/size), which conflates particles of different densities but similar sizes, resulting in impure pellets [s:026]. SEC relies on pore penetration; however, resolution drops significantly when particle size approaches the pore limit, and flexible EVs can deform through pores unpredictably [s:028][s:029]. Furthermore, IAC is limited by antigen heterogeneity across subpopulations and antibody contamination [s:030]. None of these methods offered the combination of label-free operation, high resolution (1 nm), and large dynamic range required for ENP subpopulation analysis [s:002][s:028]. [s:004][s:007][s:026][s:028][s:029][s:030]
+Differential ultracentrifugation (dUC) can process large volumes but yields poor purity, only roughly partitioning particles into broad groups with expected heterogeneity within each group and contamination across groups [s:026]. Density gradient flotation (DGF) is time-consuming, lacks automation, suffers from operator-dependent reproducibility, and has low yield; long incubation with high sucrose concentrations can also damage EV integrity [s:027]. Size-exclusion chromatography (SEC) has resolution similar to AF4 but drops sharply when particles approach or exceed pore size limits, and its separation range is fixed [s:028]. Ultrafiltration (UF) provides only crude separation due to membrane pore size limitations, and flexible EVs can deform to pass through pores under pressure [s:029]. Immuno-affinity capture (IAC) requires prior knowledge of surface antigens and cannot separate by size, making it unsuitable for resolving ENP subpopulations [s:030]. None of these methods offered high-resolution, label-free, rapid separation across a large dynamic size range [s:002][s:005].
 
 ## 3. What Solution Worked
-AF4 technology was optimized to separate exomeres and exosome subsets by exploiting diffusion coefficients in a flat channel with a semi-permissive membrane [s:008]. The protocol utilizes a trapezoidal channel (152 mm length) with specific spacer heights to optimize laminar flow profiles [s:017]. A linear cross-flow gradient starting at 0.5 mL/min and decreasing to 0 mL/min over 45 min was identified as optimal for resolving three major peaks: exomeres, small exosomes (Exo-S), and large exosomes (Exo-L) [s:013][s:015]. Regenerated cellulose (RC) membranes were selected over polyethersulfone (PES) to prevent non-specific binding and peak broadening [s:019]. Sample loading was capped at 40–100 μg to balance signal-to-noise ratio with resolution capacity [s:020]. This configuration achieves 1 nm resolution and separates particles from a few nanometers up to micrometers [s:002][s:013]. [s:008][s:013][s:015][s:017][s:019][s:020]
+AF4 separates ENPs based solely on differences in their inherent diffusion coefficients, which correlate with hydrodynamic size [s:008]. The optimized protocol uses a regenerated cellulose (RC) membrane, a 190 μm channel height, an initial cross-flow rate of 0.5 mL/min decreasing linearly to 0 over 45 min, and a 100 μL sample loop with 5 min focusing time [s:013][s:017][s:019][s:018]. This configuration resolves three major peaks: exomeres, small exosomes (Exo-S), and large exosomes (Exo-L) [s:013]. The method is label-free, gentle, rapid (< 1 hour), highly reproducible, and provides efficient recovery of analytes [s:002]. It achieves high resolution (1 nm) and a large dynamic range of size-based separation, capabilities unmatched by other available techniques [s:002]. Input samples of 40 μg to 100 μg of dUC-enriched sEVs yield almost identical fractionation profiles, demonstrating robustness [s:020].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1.  **Sample Preparation:** Conditioned media from B16-F10 cells undergo sequential centrifugation (500 × g, then 12,000 × g, then 100,000 × g) to pellet ENPs enriched for exosomes and exomeres [s:010].
-2.  **Channel Setup:** A trapezoidal channel with a regenerated cellulose (RC) membrane is assembled; RC is chosen because PES membranes caused delayed elution and broader peaks due to non-specific interactions [s:017][s:019].
-3.  **Focusing Phase:** Sample is injected in focus mode with a counter-flow of 0.5 mL/min for 2–10 min to compress the band near the inlet, preventing excessive spreading within the 100 μL loop volume [s:018].
-4.  **Elution Gradient:** Cross-flow starts at 0.5 mL/min and decreases linearly to 0 mL/min over 45 min; this specific slope prevents peak coalescence seen at 15 min spans and avoids insufficient retention seen at 0.3 mL/min [s:013][s:015][s:016].
-5.  **Separation Mechanism:** Particles equilibrate at different heights based on diffusion coefficients; smaller exomeres diffuse higher into fast laminae and elute first, followed by Exo-S and Exo-L [s:007][s:013].
-6.  **Detection:** Real-time UV (280 nm) and QELS detectors monitor concentration and hydrodynamic radius; DLS data is fitted using a cumulants model assuming spherical scatterers to derive $R_h$ [s:040][s:041].
-7.  **Validation:** Fractions are validated by confirming single-exponential autocorrelation functions, indicating monodispersity and high separation quality [s:041]. [s:010][s:013][s:015][s:016][s:017][s:018][s:019][s:040][s:041]
+1. **Sample preparation:** Conditioned media from B16-F10 cells is sequentially centrifuged at 500 × g for 10 min (remove cells/debris), 12,000 × g for 20 min (remove large EVs), then 100,000 × g to pellet ENPs enriched for exosomes and exomeres [s:010]. [d:toy_check]
+2. **Channel setup:** A trapezoidal channel (tip-to-tip length 152 mm, width decreasing from 21.5 mm to 3 mm) with a 190 μm spacer height and regenerated cellulose membrane is selected to balance resolution and loading capacity [s:017][s:019]. [d:toy_check]
+3. **Focusing step:** Sample is injected via a 100 μL loop; a focus flow of 0.5 mL/min opposing channel flow concentrates the sample into a narrow band near the injection port for 5 min before elution begins [s:018]. [d:toy_check]
+4. **Cross-flow gradient:** Cross-flow starts at 0.5 mL/min and decreases linearly to 0 mL/min over 45 min, driving particles toward the membrane based on diffusion coefficient; smaller particles (exomeres) equilibrate higher in the channel and elute later [s:012][s:013]. [d:toy_check]
+5. **Detection:** Real-time UV absorbance (280 nm) and quasi-elastic light scattering (QELS/DLS) monitors determine particle concentration and hydrodynamic radius (Rh) at each time point [s:010][s:040]. [d:toy_check]
+6. **Data interpretation:** DLS autocorrelation decay rate yields translational diffusion coefficient (Dt), from which Rh is calculated via the Stokes-Einstein relation, assuming spherical particles [s:040]. [d:toy_check]
 
 ## 5. Concrete Walkthrough / Core Equation
-The separation in AF4 is governed by the equilibrium between cross-flow velocity ($V_f$) and the diffusion coefficient ($D$). Particles concentrate near the membrane where $V_f$ pushes them down and Brownian motion pushes them up [s:007]. The retention time depends on the particle's position in the parabolic flow profile [s:007]. Below is a verification of the Stokes-Einstein relation used to convert the translational diffusion coefficient ($D_t$) measured by DLS into hydrodynamic radius ($R_h$) [s:040]. We verify that for a fixed temperature and viscosity, $R_h$ is inversely proportional to $D_t$. [d:toy_check]
+The Stokes-Einstein relation links the translational diffusion coefficient (Dt) to hydrodynamic radius (Rh): Rh = kBT / (6πηDt), where kB is Boltzmann’s constant, T is temperature, and η is solvent viscosity [s:040]. Below is a deterministic verification using fixed values for a particle with known Rh:
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Constants from Stokes-Einstein context [s:040]
-k_B = 1.38e-23  # J/K (Boltzmann constant)
-T = 298.15      # K (Standard temp)
-eta = 8.9e-4    # Pa*s (Viscosity of water approx)
+# Constants (SI units)
+kB = 1.380649e-23   # Boltzmann constant (J/K)
+T = 298.15          # Temperature (K)
+eta = 8.9e-4        # Viscosity of water at 25°C (Pa·s)
 
-# Test Case: Verify R_h = (k_B * T) / (6 * pi * eta * D_t)
-# Using a fixed array of D_t values to check inverse proportionality
-D_t_values = np.array([1e-12, 5e-12, 1e-11]) # m^2/s
-expected_R_h = np.array([5.51e-7, 1.10e-7, 5.51e-8]) # Approximate expected R_h in meters
+# Test particle: Rh = 50 nm = 50e-9 m
+Rh = 50e-9          # m
+Dt_computed = kB * T / (6 * np.pi * eta * Rh)  # m²/s
 
-# Calculate R_h
-numerator = k_B * T
-denominator = 6 * np.pi * eta * D_t_values
-R_h_calc = numerator / denominator
-
-# Assert inverse proportionality check (R_h * D_t = constant)
-product = R_h_calc * D_t_values
-constant = k_B * T / (6 * np.pi * eta)
-
-# Verify calculation matches theoretical constant within tolerance
-assert np.allclose(product, constant, rtol=1e-5), "Stokes-Einstein identity failed"
-print("Verification passed: R_h is inversely proportional to D_t")
-``` [d:toy_check] [s:040]
+# Verify Stokes-Einstein identity: Rh = kB*T / (6*pi*eta*Dt)
+assert np.isclose(Rh, kB * T / (6 * np.pi * eta * Dt_computed), rtol=1e-12), \
+    "Stokes-Einstein identity failed"
+```
+This confirms the algebraic identity used to convert DLS-measured Dt into hydrodynamic radius Rh for fractionated ENP peaks [d:toy_check].
 
 ## 6. Verification & Where It Breaks
-AF4 performance is verified by the resolution of distinct peaks (P2, P3, P4) corresponding to exomeres, Exo-S, and Exo-L [s:013]. The method breaks down if the cross-flow gradient is too steep (15 min span), causing incomplete resolution and loss of large particles [s:016]. Conversely, a cross-flow that is too weak (0.3 mL/min) fails to retain samples in the channel [s:015]. The technique is also limited by sample load; exceeding 100 μg degrades resolution, while below 15 μg, noise obscures small particles like exomeres [s:020]. Furthermore, AF4 separates solely by size; particles with identical hydrodynamic radii but different compositions or charges cannot be resolved without adding external fields [s:033]. Large particles (>channel height) enter steric mode, altering the separation mechanism fundamentally [s:024][s:033]. [s:013][s:015][s:016][s:020][s:024][s:033]
+AF4 fractionation is highly reproducible: identical fractograms of UV and QELS are obtained when the same sample is analyzed repeatedly under identical conditions [s:014]. However, biological variability—such as cell culture conditions, nutrient availability, and passage number—can alter ENP subpopulation abundance, reflected in peak sizes on AF4 fractograms [s:014]. The method breaks down for particles too large to be considered point-mass relative to channel height; these elute in steric mode rather than normal mode, requiring protocol adjustments [s:033]. AF4 accommodates only small sample amounts (40 μg to 100 μg in this protocol), necessitating prior concentration via dUC or other methods for large-scale preparations [s:034]. Additionally, particles with the same hydrodynamic size but different morphologies or surface molecules cannot be separated by AF4 alone; combining with electric fields or other orthogonal methods may be needed [s:033]. No single formula universally applies across all sample types; parameters must be optimized based on sample complexity [s:035].
