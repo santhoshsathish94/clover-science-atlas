@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4947385",
+  "md_path": "streams/physics/solved/2016-single-molecule-strong-coupling-at-room-temperature-in-plasmonic-nan-pmc-4947385.md",
+  "md_sha256": "1ce3bc076bac3e1715f5b5ba11908b027b0573b7a3d38f2d8ed9542b7df0df87",
+  "source_sha256": "a3f6a42065f4ade268b6647eeccb788f5df3e53dcaa9f3dcde78a1d73714b4f3",
+  "canonical_title": "Single-molecule strong coupling at room temperature in plasmonic nanocavities",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:52:59.607115+00:00"
+}
