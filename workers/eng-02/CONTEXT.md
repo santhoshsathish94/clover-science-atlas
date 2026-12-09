@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:11 UTC] `ARXIV-2010.15277` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is explicitly a survey and performance evaluation of existing class-incremental learning methods (s:002, s:007). It does not propo
 - [2026-12-09 03:13 UTC] `W2123066915` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-09 03:14 UTC] `ARXIV-1906.08101` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:14 UTC] `ARXIV-1712.00468` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an overview and review of Graph Signal Processing (GSP). Span s:001 states "we first provide an overview of core ide
@@ -27,3 +26,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-09 03:24 UTC] `PMC-7418463` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:25 UTC] `W2147169507` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:27 UTC] `ARXIV-1912.13445` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
+- [2026-12-09 03:30 UTC] `W2154462399` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
