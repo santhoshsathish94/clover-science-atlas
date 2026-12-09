@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3429598",
   "md_path": "streams/physics/solved/2011-femtosecond-x-ray-protein-nanocrystallography-pmc-3429598.md",
-  "md_sha256": "23a65c690acfcbe8e475822b7f7155315a321f223815bfe44dcb0257d23b8ba7",
+  "md_sha256": "d6793b9502947b2069562ee202d98c6fd8af44335ca53671671880dfd80859f7",
   "source_sha256": "388aad11bd72d502457b7f2a59281c28feea002de9e8b471d1a44f498c6bbaeb",
   "canonical_title": "Femtosecond X-ray protein nanocrystallography",
   "canonical_year": 2011,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:14:24.988687+00:00"
+  "verified_at": "2026-12-09T02:18:29.612203+00:00"
 }
