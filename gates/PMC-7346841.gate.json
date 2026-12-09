@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7346841",
+  "md_path": "streams/economics/solved/2020-how-many-jobs-can-be-done-at-home-pmc-7346841.md",
+  "md_sha256": "9dbb2fbc072cf7f9cf3c2e1c3edb301e0a98a5a9e17b2d03a1385f2e19d262b5",
+  "source_sha256": "09f2f5554172dc0a22633610389618bf5ca7ec3ca144ede3a1f2b75d4963e8ac",
+  "canonical_title": "How many jobs can be done at home?",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:36:03.257850+00:00"
+}
