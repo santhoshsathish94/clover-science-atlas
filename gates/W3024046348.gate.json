@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3024046348",
+  "md_path": "streams/earth-climate/solved/2020-forest-microclimate-dynamics-drive-plant-responses-to-warming-w3024046348.md",
+  "md_sha256": "c3afb6a5777a803c0b684db07efab1ef8270002b62d00328c264e96b5dd6b0fa",
+  "source_sha256": "c16c3a76a0b38b4012d7dc1b96fa80fa2922c68ab43608747d1ed05a6036d352",
+  "canonical_title": "Forest microclimate dynamics drive plant responses to warming",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:50:12.177128+00:00"
+}
