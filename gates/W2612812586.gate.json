@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2612812586",
+  "md_path": "streams/biology-genetics/solved/2004-finishing-the-euchromatic-sequence-of-the-human-genome-w2612812586.md",
+  "md_sha256": "91065346780f627ded1b6b1ed70227593ddd291a47bbf9db030fa5cf3c3c5f0e",
+  "source_sha256": "adf192b02a6e73149d27dfd20afaae226cc79f4a15608bf5477a302adf2bba8c",
+  "canonical_title": "Finishing the euchromatic sequence of the human genome",
+  "canonical_year": 2004,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:00:52.256724+00:00"
+}
