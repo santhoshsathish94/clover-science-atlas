@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4387800058",
+  "md_path": "streams/ai-solved-science/solved/2026-llms-as-hackers-autonomous-linux-privilege-escalation-attacks-w4387800058.md",
+  "md_sha256": "a83f51a708834616742025c03826138b95edef94186ab3b8bf0a49c197ffda6a",
+  "source_sha256": "3f3f1a15a3b45684d0e81820e3336f348a13e7f1167e38b3abd2862866f8583d",
+  "canonical_title": "LLMs as Hackers: Autonomous Linux Privilege Escalation Attacks",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:19:14.718573+00:00"
+}
