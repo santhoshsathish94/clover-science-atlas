@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2889654885",
+  "md_path": "streams/economics/solved/2002-on-theories-explaining-the-success-of-the-gravity-equation-w2889654885.md",
+  "md_sha256": "af56262bb06c1a35f3c79f5796032cc375e96c9790a53a41cae2b9ddd30f5a84",
+  "source_sha256": "bef8abf090e9bf7618b2e034a07d996cb4ac3f8e0851292e5bccc342cc40ad3e",
+  "canonical_title": "On Theories Explaining the Success of the Gravity Equation",
+  "canonical_year": 2002,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:10:13.734777+00:00"
+}
