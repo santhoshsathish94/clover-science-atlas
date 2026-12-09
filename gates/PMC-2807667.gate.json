@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2807667",
+  "md_path": "streams/neuroscience/solved/2010-long-term-potentiation-depends-on-release-of-d-serine-from-astrocyte-pmc-2807667.md",
+  "md_sha256": "bbd4644b57386ce6ca21a2381f9fcb5d4518e0e046ec30d34ae101d5ee4e39aa",
+  "source_sha256": "53c6dc3fb77df2dcf46d3a16d8eefeab6bbf30f5d9437cfb0019e81733afbf00",
+  "canonical_title": "Long-term potentiation depends on release of d-serine from astrocytes",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:53:26.866023+00:00"
+}
