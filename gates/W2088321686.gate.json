@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2088321686",
   "md_path": "streams/materials/solved/2007-detection-of-individual-gas-molecules-adsorbed-on-graphene-w2088321686.md",
-  "md_sha256": "b431c311e5efbdd2b675d7aa1819ad7c2f7f31bb5a2941343b7ec3d009e06cf9",
+  "md_sha256": "e537889cc5e6764c579c068f2b58033aec66b5b360c2f2cef6d98b6f22418ae2",
   "source_sha256": "b15a79cd7b5047ed4b9815e7cd1172514bcc77f9422a0fc15a4e207937443584",
   "canonical_title": "Detection of individual gas molecules adsorbed on graphene",
   "canonical_year": 2007,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:35:12.123534+00:00"
+  "verified_at": "2026-12-09T04:05:26.299092+00:00"
 }
