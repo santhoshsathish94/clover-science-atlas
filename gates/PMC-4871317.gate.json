@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4871317",
+  "md_path": "streams/materials/solved/2015-nanoparticle-biointerfacing-by-platelet-membrane-cloaking-pmc-4871317.md",
+  "md_sha256": "2f881fa798086bede7b8ec9ec7864d58a58ad876e6dd28ff7495f39cf15250de",
+  "source_sha256": "41baf48500e55f83a61b0ef7cd162d0a3580fbfed96e7c2cfd0b97d1853fcce1",
+  "canonical_title": "Nanoparticle biointerfacing by platelet membrane cloaking",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:34:40.821623+00:00"
+}
