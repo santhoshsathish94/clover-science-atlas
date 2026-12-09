@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7190309",
+  "md_path": "streams/earth-climate/solved/2020-global-agricultural-economic-water-scarcity-pmc-7190309.md",
+  "md_sha256": "ef3859c5d1b8d617331563e67f597da49bc46a6562f0686264b6269ff788506c",
+  "source_sha256": "49f4d431488d4961702ef69b2a18aba00cb119dd257df0cc8fd2fc13471c011b",
+  "canonical_title": "Global agricultural economic water scarcity",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:44:55.853511+00:00"
+}
