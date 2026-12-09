@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5339682",
+  "md_path": "streams/medicine/solved/2017-distinct-populations-of-inflammatory-fibroblasts-and-myofibroblasts-pmc-5339682.md",
+  "md_sha256": "09b5bee0588afe36af023c04bc7ceb51ef9d6a53535c4a247b164ad1cff75949",
+  "source_sha256": "478e957d40f2e877a2253bd960f55f99bb6bad1a1731d2f2fddda285164e4429",
+  "canonical_title": "Distinct populations of inflammatory fibroblasts and myofibroblasts in pancreatic cancer",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:57:06.716496+00:00"
+}
