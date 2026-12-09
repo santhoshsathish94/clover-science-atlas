@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1304.6875",
   "md_path": "streams/physics/solved/2013-a-massive-pulsar-in-a-compact-relativistic-binary-arxiv-1304.6875.md",
-  "md_sha256": "1d8a6d8c2a61004fd8e416ed3ba29754ebbe03eacdb5511ed214dfbff540f8df",
+  "md_sha256": "6d33cb925da00360c05d8a665c779b29e874a39ce67f520b06183100dd020158",
   "source_sha256": "0dbe8729cfe2f9347fe150e31e646ffc7dec386134fe6053f206db340591cd99",
   "canonical_title": "A Massive Pulsar in a Compact Relativistic Binary",
   "canonical_year": 2013,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:02:15.814606+00:00"
+  "verified_at": "2026-12-09T05:23:23.779997+00:00"
 }
