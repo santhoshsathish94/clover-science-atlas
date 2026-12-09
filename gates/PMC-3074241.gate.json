@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3074241",
+  "md_path": "streams/mathematics/solved/2011-multiple-imputation-by-chained-equations-what-is-it-and-how-does-it-pmc-3074241.md",
+  "md_sha256": "e225d1c693514d06e58548b4a3c597cca2bf682242eb2aafd69ef03e682b7e84",
+  "source_sha256": "be17e03c8c3e76157e90c1c363b7effc96ace7f27bc2d1084f24c1ab27ded380",
+  "canonical_title": "Multiple imputation by chained equations: what is it and how does it work?",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:13:00.707970+00:00"
+}
