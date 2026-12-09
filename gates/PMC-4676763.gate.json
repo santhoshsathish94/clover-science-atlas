@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4676763",
   "md_path": "streams/chemistry/solved/2015-characterizing-chain-processes-in-visible-light-photoredox-catalysis-pmc-4676763.md",
-  "md_sha256": "dc7ce3f200c81f3d90eabb6be6ff1ed9c3a988e163bfcdd387170c367a546bca",
+  "md_sha256": "cb16846e4118d57e2cbf8ca2d73bfebb51272794ff871954700b56b74f969ad0",
   "source_sha256": "423f25bf19e324d2f220eb391e239e48cf81d21c00704ab8657517ec0f062795",
   "canonical_title": "Characterizing chain processes in visible light photoredox catalysis",
   "canonical_year": 2015,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:07:35.679041+00:00"
+  "verified_at": "2026-12-09T05:55:32.340163+00:00"
 }
