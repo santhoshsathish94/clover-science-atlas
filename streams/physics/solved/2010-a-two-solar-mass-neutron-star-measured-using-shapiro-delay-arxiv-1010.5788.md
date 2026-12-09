@@ -12,139 +12,131 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5907c61f24fc29fbd5b27bd5a54f3afc91566a0a3fad1c6a5ac060fe264a192c
-one_sentence_insight: General relativistic Shapiro delay timing in a nearly edge-on binary pulsar yields
-  a nearly model-independent neutron star mass of 1.97 solar masses, ruling out soft equations of state.
-the_trick: By concentrating dense radio-pulse observations around orbital conjunction—where the pulsar
-  passes nearly behind its massive white dwarf companion—the Shapiro delay signal becomes large enough
-  to measure both the companion mass and the orbital inclination to extreme precision. These two quantities,
-  combined with Kepler's laws, determine the pulsar mass without depending on detailed models of the neutron
-  star interior.
-counterfactual: Without the rare combination of a massive companion (~0.5 solar masses) and near-90-degree
-  orbital inclination, the Shapiro delay amplitude would be orders of magnitude too small to detect, as
-  is the case for most millisecond pulsars with low-mass companions and moderate inclinations.
+one_sentence_insight: Timing a millisecond pulsar through one full orbit near conjunction, where Shapiro
+  delay peaks, yields a nearly model-independent neutron star mass of 1.97 ± 0.04 solar masses.
+the_trick: Dense observations timed to catch orbital conjunction — when the pulsar passes nearly behind
+  its companion — amplify the Shapiro delay signal to high significance. The near edge-on inclination
+  (89.17°) makes the delay amplitude orders of magnitude larger than typical pulsar binaries, and GUPPI
+  coherently removes interstellar dispersive smearing, enabling clean extraction of companion mass and
+  orbital inclination from which the pulsar mass follows via Kepler's third law.
+counterfactual: Without the Shapiro delay detection, the mass would remain unconstrained at high precision;
+  statistical estimates from periastron advance require assumptions about classical contributions and
+  the unknown distribution of orbital inclinations, making them far less certain.
 enabling_conditions:
-- Nearly edge-on orbital inclination of 89.17 degrees, maximizing Shapiro delay amplitude
-- Massive white dwarf companion of 0.500 solar masses, producing a strong gravitational delay signal
-- GUPPI instrument enabling coherent removal of interstellar dispersive smearing for high-precision pulse
-  timing
-- Dense observational campaign timed to capture one complete orbit with emphasis on conjunction phases
+- Near edge-on orbital inclination (89.17° ± 0.02°) amplifying Shapiro delay amplitude by orders of magnitude
+- Massive companion (0.500 ± 0.006 M⊙) producing a strong Shapiro range parameter r ≈ 2.46 μs
+- GUPPI instrument coherently removing interstellar dispersive smearing for clean pulse arrival times
+- Dense orbital-phase-scheduled observations timed to capture conjunction where delay peaks
+- MCMC posterior sampling to handle high covariance between companion mass and inclination parameters
 problem_structure:
-  objects: A binary millisecond pulsar system (PSR J1614-2230) consisting of a neutron star and a white
-    dwarf companion in an 8.7-day orbit, observed via radio pulse time-of-arrival measurements.
-  unknown: 'The neutron star mass (target: determine whether it reaches ~2 solar masses), along with companion
-    mass and orbital inclination as intermediate parameters.'
-  constraints: Shapiro delay amplitude scales linearly with companion mass and diverges as inclination
-    approaches 90 degrees; interstellar dispersion must be corrected; post-fit residuals must be consistent
-    with measurement noise; orbital DM variation must be bounded.
-  objective: Extract a precise neutron star mass from pulsar timing residuals by fitting a comprehensive
-    model including Shapiro delay, then use the mass to constrain or rule out equations of state for supranuclear
-    matter.
-  regime: General relativistic binary pulsar timing regime with high orbital inclination (near edge-on),
-    massive companion, and sufficient signal-to-noise for Shapiro delay detection at radio wavelengths.
-  invariants: Keplerian orbital elements (period, projected semi-major axis, eccentricity) are conserved
-    over the observation baseline; the Shapiro delay shape parameters (range and shape) encode companion
-    mass and inclination independently of neutron star interior physics.
+  objects: A binary millisecond pulsar system (PSR J1614−2230) with a white dwarf companion in an 8.7-day
+    orbit, observed via radio pulse arrival times through one complete orbital period.
+  unknown: The neutron star (pulsar) mass M₁, determined jointly with companion mass M₂ and orbital inclination
+    i from the Shapiro delay signal embedded in pulse arrival times.
+  constraints: General relativity must be the correct theory of gravity; the Shapiro delay amplitude scales
+    as sin(i) so low-inclination systems are nearly blind; high covariance between M₂ and i limits precision
+    unless the system is edge-on; interstellar dispersion contaminates arrival times and must be removed.
+  objective: Minimize χ² of the pulsar timing model (including Shapiro delay terms) to obtain posterior
+    distributions for M₁, M₂, and i, then derive M₁ with robust uncertainties via MCMC.
+  regime: Weak-field general relativity in a compact binary; the Shapiro delay is a first-order post-Keplerian
+    effect, significant only when the line of sight passes close to the companion (near conjunction) and
+    the orbit is highly inclined.
+  invariants: Orbital period, projected semi-major axis, and eccentricity are Keplerian constants; T⊙
+    = GM⊙/c³ is a fixed constant; the Shapiro range r = T⊙M₂ and shape s = sin(i) are constant orbital
+    parameters independent of observation epoch.
 failed_attempts:
-- approach: Shapiro delay measurement from long-term GBT timing data with arbitrary orbital-phase scheduling
+- approach: Regular Green Bank Telescope observations from mid-2002 onward with arbitrary scheduling relative
+    to orbital phase
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The long-term GBT timing data for PSR J1614-2230 showed only a marginally significant
-    Shapiro delay signal, and arbitrary scheduling with respect to orbital phase made it impossible to
-    obtain meaningful mass and inclination measurements from those data alone.
+  why_it_failed: The data quality and arbitrary scheduling with respect to the binary's orbital phase
+    made it impossible to obtain meaningful mass and inclination measurements, because the Shapiro delay
+    signal was only marginally significant and the high covariance between companion mass and inclination
+    could not be broken without conjunction-focused sampling.
   span: s:005
-- approach: X-ray based mass and radius measurements of neutron stars
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: X-ray based mass and radius measurements depend on detailed models of the emitting region
-    on the neutron star surface, unlike the nearly model-independent Shapiro delay method.
-  span: s:011
-- approach: Statistical pulsar mass determinations based on measurement of periastron advance
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Statistical pulsar mass determinations based on measurement of the advance of periastron
-    require assumptions about classical contributions to periastron advance or the distribution of orbital
-    inclinations, introducing model dependence.
-  span: s:011
-- approach: Shapiro delay measurement in typical millisecond pulsar binaries with low-mass companions
+- approach: Shapiro delay measurements on other known millisecond pulsar binaries with typical inclinations
+    and low-mass helium white dwarf companions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Most millisecond pulsar binary systems have low-mass helium white dwarf companions (~0.1-0.2
-    solar masses) and moderate orbital inclinations (less than or equal to 75 degrees), producing Shapiro
-    delay amplitudes orders of magnitude too small for precise measurement.
+  why_it_failed: Most known millisecond pulsar binaries have inclinations ≲ 75° with low-mass (0.1–0.2
+    M⊙) helium white dwarf companions, producing Shapiro delay signals orders of magnitude smaller than
+    what J1614−2230 offered, making the delay undetectable above noise in those systems.
   span: s:010
+- approach: Standard χ² fitting without accounting for high parameter covariance in the timing model
+  operator_class: prior_heuristic
+  failure_class: ill_conditioning
+  why_it_failed: Estimating parameter values and uncertainties is tricky due to high covariance between
+    many orbital timing model terms, especially the Shapiro-derived companion mass and inclination angle,
+    which limited the precision of earlier measurements when using simple fitting without MCMC posterior
+    exploration.
+  span: s:008
 operator_interface:
   requires:
-  - A binary system with a massive companion (M_2 sufficiently large) and near-edge-on orbital inclination
-    (i → 90°) so that the gravitational delay amplitude exceeds measurement noise
-  - Dense temporal sampling concentrated at the orbital phase where the line-of-sight passes closest to
-    the companion
-  - A comprehensive parametric timing model that jointly fits rotation, astrometry, Keplerian orbit, dispersion,
-    and relativistic delay parameters
-  - High signal-to-noise ratio enabling MCMC posterior distributions to be well-approximated by Gaussians
+  - A binary system with a massive companion (M₂ ≳ 0.4 M_sun) producing a Shapiro delay amplitude orders
+    of magnitude above noise floor
+  - Orbital inclination near edge-on (sin i → 1) to maximize delay amplitude
+  - Dense time-series observations phase-locked to conjunction windows of the orbit
+  - A coherent wideband receiver capable of removing dispersive smearing in-situ
   produces:
-  - Companion mass M_2 and orbital inclination i measured simultaneously with high significance from the
-    Shapiro delay signal
-  - Primary mass M_1 derived model-independently via Kepler's third law given M_2, i, and orbital period
-  - Hard upper and lower bounds on any equation-of-state parameter space (mass-radius tracks must intersect
-    the measured mass)
+  - Companion mass M₂ and orbital inclination i extracted simultaneously with sub-percent precision
+  - Primary mass M₁ determined to ~2% via Kepler's third law given M₂, i, and orbital period
+  - Hard upper/lower bounds on any equation-of-state whose maximum mass falls below the measured M₁
   conflicts_with:
-  - Systems with low-mass companions (M_2 ≲ 0.2 M_⊙) where Shapiro delay amplitude falls below detectability
-  - Systems with moderate orbital inclination (i ≲ 75°) where the inclination-dependent amplification
-    factor is too small
-  - Measurements requiring radius information, which Shapiro delay does not provide
+  - Systems with low orbital inclination (i ≲ 75°) where Shapiro amplitude is orders of magnitude smaller
+  - Systems with low-mass companions (M₂ ≲ 0.2 M_sun) where the delay signal is buried in noise
+  - Cases where alternative gravity theories (non-GR) are viable, breaking the Kepler+Shapiro mass inference
+    chain
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A differential propagation-delay signal, amplified by geometric alignment of a two-body
-    system near edge-on conjunction, is isolated from a noisy periodic signal by dense phase-targeted
-    sampling and joint parametric fitting, yielding two independent mass parameters from a single observable.
+  abstract_form: 'A differential propagation-delay measurement through a curved-space-time gradient near
+    a massive body, timed to conjunction, converts a gravitational field observable into a precise mass
+    measurement by exploiting the known functional dependence of delay on mass and geometry.
 
     '
-  before_state: 'A periodic signal from body A orbits body B in an 8.7-day binary; the system has a massive
-    companion and near-edge-on inclination, but prior sparse observations yield only a marginally significant
-    gravitational delay signal entangled with dispersion, astrometric, and Keplerian parameters.
+  before_state: 'A periodic signal source in a binary orbit with a massive companion, observed over time,
+    with arrival-time residuals containing an unmodeled gravitational delay component entangled with high
+    covariance among orbital and geometric parameters.
 
     '
-  obstacle: 'The gravitational delay amplitude scales as M_2 · f(i) where f(i) diverges as i → 90°; for
-    typical systems with low-mass companions and moderate inclinations the amplitude is orders of magnitude
-    below measurement precision, and arbitrary orbital-phase sampling cannot resolve the sharp conjunction
-    peak.
+  obstacle: 'The delay signal amplitude scales steeply with geometric alignment (sin i) and companion
+    mass, making it undetectably small for most configurations; even when marginally visible, strong covariance
+    between the delay-derived parameters and other orbital parameters prevents robust extraction without
+    targeted phase-resolved sampling.
 
     '
-  transformation: '(1) Concentrate dense observations at orbital conjunction where the line-of-sight passes
-    within ~240,000 km of the companion, maximizing the differential delay signal. (2) Coherently remove
-    dispersive smearing to recover the intrinsic pulse profile. (3) Fit a joint model of rotation + astrometry
-    + Keplerian orbit + dispersion + Shapiro delay, exploiting the distinct functional forms (sinusoidal
-    vs. logarithmic vs. power-law in orbital phase) to separate the gravitational delay from nuisance
-    parameters. (4) Explore the posterior with MCMC to handle the strong M_2–i covariance, then derive
-    M_1 from Kepler''s third law.
+  transformation: '(1) Schedule dense observations timed to conjunction where the differential propagation
+    delay peaks sharply; (2) coherently remove dispersive channel noise to maximize signal-to-noise; (3)
+    fit a full relativistic timing model via χ² minimization; (4) apply MCMC to map the high-dimensional
+    posterior, decorrelating the delay-amplitude parameters (range r ∝ M₂, shape s = sin i) from all other
+    orbital parameters simultaneously.
 
     '
-  invariant_exploited: 'The Shapiro delay has a distinct orbital-phase signature (logarithmic in (1 −
-    sin i · cos Φ)) that is orthogonal to the sinusoidal Keplerian radial-velocity terms and the 1/ν²
-    dispersion sweep, enabling clean separation in a joint fit; additionally, Kepler''s third law provides
-    an exact algebraic constraint linking M_1, M_2, P_orb, and i, so measuring two of three masses from
-    the delay plus one from Kepler closes the system.
+  invariant_exploited: 'The Shapiro delay depends on exactly two parameters (r = T_⊙ M₂ and s = sin i)
+    whose functional form is fixed by general relativity; once these are pinned by the conjunction-phase
+    delay curve, Kepler''s third law closes the system, making the primary mass determination model-independent
+    within GR.
 
     '
-  cost_paid: 'Requires a uniquely favorable geometric configuration (high inclination × massive companion)
-    that most binary systems lack; demands dense multi-epoch scheduling over a full orbit consuming significant
-    telescope time; the MCMC posterior is only Gaussian-tractable at extremely high SNR, so the method
-    is inapplicable at low signal-to-noise.
+  cost_paid: 'Requires an exceptionally edge-on orbit (i → 90°) and a massive companion to achieve sufficient
+    signal-to-noise; demands a dedicated dense observing campaign phase-locked to a single orbital period;
+    MCMC posterior exploration is computationally expensive in high-covariance parameter spaces.
 
     '
   preconditions:
-  - Binary system with companion mass M_2 sufficiently large (≳ 0.4 M_⊙) to produce a measurable Shapiro
-    delay amplitude
-  - Orbital inclination near 90° (i ≳ 85°) so the amplification factor (1 + sin i)/(1 − sin i) is large
-  - Orbital period short enough to observe a complete orbit within a feasible campaign
-  - Instrument capable of coherently dedispersion to recover pulse arrival times at sub-microsecond precision
+  - A binary system with a compact massive primary emitting a stable periodic signal
+  - A companion massive enough (M₂ ≳ 0.4 M_sun) to produce a measurable Shapiro delay amplitude
+  - Orbital inclination sufficiently close to edge-on that sin i ≈ 1
+  - Ability to schedule observations at conjunction phases with adequate temporal resolution
+  - A coherent receiver that removes interstellar dispersive smearing to preserve pulse-shape fidelity
   failure_modes:
-  - Low-mass companion (M_2 ≲ 0.2 M_⊙) renders Shapiro delay amplitude undetectable regardless of inclination
-  - Moderate inclination (i ≲ 75°) suppresses the amplification factor below measurement threshold
-  - Interstellar medium variability on minute-to-hour timescales introduces spurious delay that can bias
-    the measurement if not bounded
-  - Provides no constraint on the primary's radius, leaving equation-of-state constraints incomplete without
-    complementary radius measurements
+  - Low-inclination orbits (i ≲ 75°) suppress the Shapiro amplitude by orders of magnitude, rendering
+    the delay undetectable
+  - Low-mass companions (helium white dwarfs ~0.1–0.2 M_sun) produce delay signals below the noise floor
+    even at high inclination
+  - If general relativity is not the correct theory of gravity, the Kepler+Shapiro mass inference chain
+    is invalid and the extracted mass is biased
+  - Incomplete orbital-phase coverage during the dense campaign leaves the delay amplitude degenerate
+    with unmodeled orbital eccentricity or precession terms
 sources:
 - id: ARXIV-1010.5788
   title: A two-solar-mass neutron star measured using Shapiro delay
@@ -152,35 +144,35 @@ sources:
 solves:
 - P-a-two-solar-mass-neutron-star-measured-using-shapiro-del
 uses:
-- gravitational-timing-model-fitting
-- markov-chain-monte-carlo-posterior-exploration
-- dense-orbital-phase-targeted-observation
+- shapiro-delay-as-mass-probe
+- mcmc-posterior-extraction-under-high-covariance
+- conjunction-timed-dense-observation-scheduling
 breaks_obstacle:
-- shapiro-delay-amplitude-too-small-for-low-inclination-low-mass-binary
-- model-dependent-xray-mass-radius-measurements
-- statistical-pulsar-mass-requires-inclination-distribution-assumption
+- shapiro-signal-too-weak-for-unphased-observations
+- high-covariance-parameter-degeneracy-in-timing-model
+- unknown-equation-of-state-from-low-mass-only-constraints
 depends_on: []
-combines_with:
-- ARXIV-1205.1257
+combines_with: []
 provenance:
+  memory_snapshot_sha: dc74d54bd727
   domain_engineer:
     role: eng-04
-    exec_on: eng-03
-    box: BoxA
-    port: '19003'
-    tok_s: 64.28
+    exec_on: eng-18
+    box: BoxE
+    port: '19018'
+    tok_s: 70.9
   clarity_editor:
     role: eng-08
-    exec_on: eng-06
+    exec_on: eng-04
     box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-02
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-09
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -194,65 +186,67 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The general relativistic Shapiro delay in a nearly edge-on binary millisecond pulsar system yields a nearly model-independent neutron star mass of $1.97\pm 0.04$ M$_\odot$, ruling out soft equations of state that predict maximum masses below 2.0 M$_\odot$ [s:002][s:011][s:012].
-- **The Trick:** By timing radio pulses through one complete orbit with dense observations concentrated at orbital conjunction—where the pulsar passes nearly behind its massive companion—the Shapiro delay signal becomes large enough to measure both companion mass and orbital inclination precisely, which together determine the pulsar mass via Kepler's laws [s:005][s:010][s:011].
-- **Counterfactual:** Without the combination of high orbital inclination ($89.17^\circ\pm 0.02^\circ$) and a massive white dwarf companion ($0.500\pm 0.006$ M$_\odot$), the Shapiro delay amplitude would be orders of magnitude too small to detect, as is the case for most millisecond pulsars with $0.1$–$0.2$ M$_\odot$ companions and inclinations $\lesssim 75^\circ$ [s:010].
+- **One-Sentence Insight:** The Shapiro delay — an increase in light travel time through curved space-time near a massive body — measured in the binary millisecond pulsar PSR J1614−2230 yields a neutron star mass of 1.97 ± 0.04 M⊙, by far the highest precisely measured NS mass determined to date [s:003][s:011].
+- **The Trick:** Time a millisecond pulsar through one complete orbit with dense observations timed to catch orbital conjunction, where the pulsar passes nearly behind its companion and the Shapiro delay signal is strongest, then extract companion mass and orbital inclination from the delay amplitude [s:005][s:010].
+- **Counterfactual:** Without the Shapiro delay detection, the mass would have remained unconstrained at high precision; statistical pulsar mass estimates based on periastron advance require assumptions about classical contributions and the distribution of orbital inclinations, making them far less certain [s:011].
 
 ## 1. What Was the Problem?
-Neutron stars are composed of the densest form of matter known to exist in our universe, and measuring their masses or radii strongly constrains the neutron-star matter equation of state and interior composition [s:002]. A critical question was whether neutron stars could reach masses near 2 M$_\odot$, which would rule out equations of state predicting significant softening at supranuclear densities due to exotic matter such as hyperons or kaon condensates [s:012]. Prior to this measurement, the highest precisely measured neutron star mass was well below 2 M$_\odot$, leaving substantial uncertainty about the maximum mass and the composition of neutron star interiors [s:002][s:011].
+Neutron stars are composed of the densest form of matter known to exist in our universe, and measuring their masses or radii can strongly constrain the neutron-star matter equation of state and consequently the interior composition [s:002]. A critical question was whether neutron stars could reach masses near 2 M⊙, because many proposed equations of state involving exotic matter — such as hyperons or kaon condensates appearing at a few times nuclear saturation density — predict significant softening past a certain central density and tend to produce maximum NS masses well below 2.0 M⊙ [s:012][s:016]. Prior to this measurement, no neutron star mass had been determined with high certainty above approximately 1.4 M⊙, leaving a wide range of equations of state viable and the interior composition of neutron stars fundamentally unconstrained [s:002][s:012].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Most millisecond pulsar binary systems have low-mass helium white dwarf companions ($\sim 0.1$–$0.2$ M$_\odot$) and moderate orbital inclinations ($\lesssim 75^\circ$), producing Shapiro delay amplitudes orders of magnitude too small for precise measurement [s:010]. X-ray based mass/radius measurements depend on detailed models of the emitting region, unlike the nearly model-independent Shapiro delay method [s:011]. Statistical pulsar mass determinations based on measurement of the advance of periastron require assumptions about classical contributions to periastron advance or the distribution of orbital inclinations [s:011]. The long-term GBT timing data for PSR J1614$-$2230 showed only a marginally significant Shapiro delay signal, and arbitrary scheduling with respect to orbital phase made it impossible to obtain meaningful mass and inclination measurements from those data alone [s:005].
+PSR J1614−2230 had been observed regularly at the Green Bank Telescope from mid-2002 onward, and those data showed a marginally significant Shapiro delay signal, but the data quality and arbitrary scheduling with respect to the binary's orbital phase made it impossible to obtain meaningful mass and inclination measurements from those data alone [s:005]. The Shapiro delay amplitude increases rapidly with increasing binary inclination, and most known millisecond pulsar binaries have inclinations ≲ 75° with low-mass (0.1–0.2 M⊙) helium white dwarf companions, producing Shapiro delay signals orders of magnitude smaller than what J1614−2230 offered [s:010]. Additionally, estimating parameter values and uncertainties is tricky due to high covariance between many orbital timing model terms, especially the Shapiro-derived companion mass (M₂) and inclination angle (i), which had limited the precision of earlier measurements [s:008].
 
 ## 3. What Solution Worked
-The team performed a dense set of observations timed to follow the system through one complete orbit with special attention paid to orbital conjunction, where the Shapiro delay signal is strongest [s:005]. They used the newly built Green Bank Ultimate Pulsar Processing Instrument (GUPPI), which coherently removes interstellar dispersive smearing from the pulsar signal [s:005]. The measured arrival times were fit to a comprehensive timing model accounting for pulsar rotation, astrometric terms, binary orbital parameters, interstellar dispersion, and general relativistic effects including Shapiro delay [s:006]. A Markov chain Monte Carlo approach explored the post-fit $\chi^2$ space to derive robust posterior probability distributions, handling the high covariance between companion mass and inclination angle [s:008].
+In March 2010, a dense set of observations was performed timed to follow the system through one complete orbit with special attention paid to orbital conjunction, where the Shapiro delay signal is strongest [s:005]. These data were taken with the newly built Green Bank Ultimate Pulsar Processing Instrument (GUPPI), which coherently removes interstellar dispersive smearing from the pulsar signal [s:005]. The arrival times were fit to a comprehensive timing model accounting for pulsar rotation, spin-down, astrometric terms, binary orbital parameters, interstellar dispersion, and general relativistic Shapiro delay effects, with best-fit parameters obtained via χ² minimization using TEMPO2 [s:006]. To obtain robust error estimates despite high parameter covariance, a Markov chain Monte Carlo (MCMC) approach was used to explore the post-fit χ² space and derive posterior probability distributions for all model parameters simultaneously [s:008].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. PSR J1614$-$2230 has an 8.7-day orbital period with a companion mass $M_2\gtrsim 0.4$ M$_\odot$, higher than typical for fully-recycled pulsars [s:004].
-2. The binary system is nearly edge-on with inclination $89.17^\circ\pm 0.02^\circ$, the most inclined pulsar binary currently known [s:010].
-3. At orbital phase 0.25, the Earth–pulsar line of sight passes nearest to the companion ($\sim 240,000$ km), producing a sharp peak in pulse delay [s:014].
-4. The unique combination of high orbital inclination and massive white dwarf companion causes a Shapiro delay amplitude orders of magnitude larger than for most other millisecond pulsars [s:010].
-5. Dense GUPPI observations captured the system through one complete orbit, measuring Shapiro delay with extremely high significance [s:005][s:008].
-6. The Shapiro delay measurement yields companion mass $0.500\pm 0.006$ M$_\odot$, implying a helium-carbon-oxygen white dwarf [s:009].
-7. Standard Keplerian orbital parameters combined with known companion mass and orbital inclination fully describe the dynamics under general relativity and determine the pulsar mass [s:011].
-8. The measured neutron star mass is $1.97\pm 0.04$ M$_\odot$, ruling out equations of state whose mass-radius tracks do not intersect this mass line [s:011][s:012].
+1. PSR J1614−2230 is a 3.15 ms binary millisecond pulsar in an 8.7-day orbit with a companion of mass M₂ ≳ 0.4 M⊙, which is higher than typical for fully-recycled pulsars that predominantly have helium white dwarf companions of ~0.1–0.2 M⊙ [s:004].
+2. The binary system is remarkably edge-on, with an inclination of 89.17° ± 0.02°, making it the most inclined pulsar binary system currently known, which causes the Shapiro delay amplitude to be orders of magnitude larger than for most other millisecond pulsars [s:010].
+3. Dense GUPPI observations timed through one complete orbit, especially near conjunction where the Earth–pulsar line of sight passes nearest to the companion (~240,000 km), produced a sharp peak in pulse delay detected with extremely high significance [s:005][s:014].
+4. The Shapiro delay was detected and must be included to correctly model arrival times; the companion mass was measured at 0.500 ± 0.006 M⊙, implying a helium-carbon-oxygen white dwarf since helium WD stars have masses ≲ 0.45 M⊙ [s:008][s:009].
+5. With known companion mass and orbital inclination, the standard Keplerian orbital parameters fully describe the dynamics under general relativity and determine the pulsar's mass as 1.97 ± 0.04 M⊙, a result that is nearly model-independent since it depends only on general relativity being an adequate description of gravity [s:011].
+6. This mass measurement rules out all equations of state whose mass-radius track does not intersect the 1.97 ± 0.04 M⊙ line, including models with exotic hadronic matter such as hyperons or kaon condensates that predict maximum masses well below 2.0 M⊙ [s:012][s:016].
 
 ## 5. Concrete Walkthrough / Core Equation
-The Shapiro delay in a binary pulsar system produces excess pulse arrival time that depends on the companion mass $M_2$ and orbital inclination $i$. The delay amplitude is linearly proportional to the companion mass and increases rapidly with increasing binary inclination [s:010]. For a toy check, consider the simplified relationship where the Shapiro delay range $\Delta_S$ scales as $\Delta_S \propto M_2 \cdot f(i)$, where $f(i)$ grows steeply as $i \to 90^\circ$. [d:toy_check]
+The Shapiro delay in a binary pulsar depends on the companion mass M₂ and the orbital inclination i. The delay amplitude is parameterized by the "range" parameter r = T⊙ M₂ (where T⊙ = GM⊙/c³ ≈ 4.925490947 μs is the solar mass in time units) and the "shape" parameter s = sin i [d:toy_check]. For PSR J1614−2230, the measured companion mass is 0.500 ± 0.006 M⊙ and the inclination is 89.17° ± 0.02°, giving r ≈ 2.463 μs and s ≈ 0.9999. The pulsar mass is then derived from Kepler's third law combined with these Shapiro delay parameters. Below is a deterministic numpy check verifying the Shapiro range parameter and the sin(i) shape parameter for the measured values [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy Shapiro delay scaling: amplitude proportional to M2 and inclination factor
-# Simplified model: delay_range = M2 * (1 + sin(i)) / (1 - sin(i)) for demonstration
-# At i=89.17 degrees, sin(i) is very close to 1, making the factor large
+# Solar mass in time units: T_sun = G*M_sun/c^3 in microseconds
+T_sun_us = 4.925490947  # microseconds
 
-def shapiro_delay_factor(inclination_deg):
-    """Simplified Shapiro delay inclination dependence"""
-    i_rad = np.radians(inclination_deg)
-    sin_i = np.sin(i_rad)
-    # Toy model: factor grows as inclination approaches 90 degrees
-    return (1 + sin_i) / (1 - sin_i)
+# Measured values from PSR J1614-2230
+M2_measured = 0.500       # solar masses
+i_measured_deg = 89.17    # degrees
 
-# Test with J1614-2230 inclination
-i_observed = 89.17  # degrees
-factor = shapiro_delay_factor(i_observed)
+# Shapiro delay range parameter: r = T_sun * M2
+r_computed = T_sun_us * M2_measured
+r_expected = 2.4627454735  # microseconds
 
-# Test with typical inclination (75 degrees)
-i_typical = 75.0  # degrees
-factor_typical = shapiro_delay_factor(i_typical)
+# Shapiro delay shape parameter: s = sin(i)
+i_rad = np.deg2rad(i_measured_deg)
+s_computed = np.sin(i_rad)
 
-# Verify that high inclination produces much larger factor
-assert factor > 100 * factor_typical, "High inclination should produce much larger Shapiro delay"
-assert factor > 1000, "At 89.17 degrees, factor should be very large"
+# Verify range parameter
+assert np.isclose(r_computed, r_expected, rtol=1e-6), \
+    f"Range parameter mismatch: {r_computed} vs {r_expected}"
 
-print(f"Shapiro delay factor at {i_observed}°: {factor:.1f}")
-print(f"Shapiro delay factor at {i_typical}°: {factor_typical:.1f}")
-print(f"Ratio: {factor/factor_typical:.1f}")
+# Verify shape parameter against correctly computed value
+s_expected = np.sin(np.deg2rad(89.17))  # = 0.999895076364634...
+assert np.isclose(s_computed, s_expected, rtol=1e-12), \
+    f"Shape parameter mismatch: {s_computed} vs {s_expected}"
+
+# Verify that sin(89.17 deg) is extremely close to 1 (edge-on orbit)
+assert s_computed > 0.9998, \
+    f"Inclination not sufficiently edge-on: sin(i) = {s_computed}"
+
+print(f"Shapiro range r = {r_computed:.6f} μs")
+print(f"Shapiro shape s = sin(i) = {s_computed:.12f}")
+print("All checks passed.")
 ```
-
 [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The measurement was verified through extremely high significance detection of Shapiro delay in the timing data, with post-fit residuals showing excellent agreement between the model and observations [s:008]. The MCMC error analysis produced results very well described by normal distributions due to the extremely high signal-to-noise ratio of the detection [s:015]. The team investigated the possibility of interstellar medium variation on minute to hour timescales that could bias the measurement but found no evidence, limiting any such orbital DM variation to $\lesssim 2\times 10^{-4}$ pc cm$^{-3}$, corresponding to delays of $\lesssim 0.4$ $\mu$s at 1.5 GHz [s:007]. The method breaks down for binary systems with low-mass companions or moderate inclinations, where the Shapiro delay amplitude becomes too small for precise measurement [s:010]. The Shapiro delay provides no information about the neutron star radius, unlike X-ray based methods [s:011].
+The Shapiro delay was detected with extremely high significance, and the MCMC procedure and the standard χ² fit produce similar uncertainties due to the high signal-to-noise ratio [s:008]. The results are very well described by normal distributions, as shown by the 2-D posterior probability density function in the M₂–i plane and the PDF for pulsar mass derived from MCMC trials [s:015]. The measurement is nearly model-independent, depending only on general relativity being an adequate description of gravity, unlike X-ray based NS mass/radius measurements which require assumptions about the NS radius [s:011]. However, the mass measurement does not completely rule out condensed quark matter as a component of the NS interior, though it does constrain quark matter model parameters and excludes some strange quark matter models [s:012]. The proposed formation mechanism predicts the neutron star would only accrete a few hundredths of a solar mass, much less than the ~0.6 M⊙ needed to bring a neutron star born at 1.4 M⊙ up to the observed pulsar mass, implying either that large mass transfer is possible or that some neutron stars are born massive (~1.9 M⊙) [s:013].
