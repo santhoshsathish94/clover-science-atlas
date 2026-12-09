@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2409.12514",
+  "md_path": "streams/engineering/solved/2025-tinyvla-toward-fast-data-efficient-vision-language-action-models-for-arxiv-2409.12514.md",
+  "md_sha256": "5a6429e0c4dc23d363a45f5eee133fc6de16eaf1b20cfd0c403967e6e0fe7ae6",
+  "source_sha256": "32f9bcca05c4626d0f7ba1f911222d2187990257d2391b07bba6c1cab59b2e71",
+  "canonical_title": "TinyVLA: Toward Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:16:34.599061+00:00"
+}
