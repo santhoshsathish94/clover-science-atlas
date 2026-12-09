@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5345929",
+  "md_path": "streams/earth-climate/solved/2017-improved-estimates-of-ocean-heat-content-from-1960-to-2015-pmc-5345929.md",
+  "md_sha256": "f83d18431ad278d9b21670c9ce52a447e74720d20dadf984d28ea2383066c45c",
+  "source_sha256": "5163b9432a1257f6e27ca0669c1afba3a12dce149861d2161ac46bb6b88d1ad6",
+  "canonical_title": "Improved estimates of ocean heat content from 1960 to 2015",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:05:38.522293+00:00"
+}
