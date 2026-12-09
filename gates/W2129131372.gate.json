@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2129131372",
+  "md_path": "streams/computer-science/solved/2005-decoding-by-linear-programming-w2129131372.md",
+  "md_sha256": "ac31a56818ddfa3d0dcc010b4e34e7c19955c57379b639520a6f7b16d516340b",
+  "source_sha256": "750e99589579acac040fbbba359109085e16430fe32cc1f1c9a0d31e0fc4415f",
+  "canonical_title": "Decoding by Linear Programming",
+  "canonical_year": 2005,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:47:43.870061+00:00"
+}
