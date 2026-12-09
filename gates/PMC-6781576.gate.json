@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6781576",
+  "md_path": "streams/biology-genetics/solved/2017-mafft-online-service-multiple-sequence-alignment-interactive-sequenc-pmc-6781576.md",
+  "md_sha256": "9a0a7e664df859e3917df2d0411184f1dddaa644c5c22ab202bd55cb0f62c577",
+  "source_sha256": "83d189d3131f8bcb64df93fffdf8eb7db2b4a7ce0f960d98ce173bda128ada94",
+  "canonical_title": "MAFFT online service: multiple sequence alignment, interactive sequence choice and visualization",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:14:57.122666+00:00"
+}
