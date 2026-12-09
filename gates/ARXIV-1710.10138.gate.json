@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1710.10138",
+  "md_path": "streams/physics/solved/2018-the-pseudodojo-training-and-grading-a-85-element-optimized-norm-cons-arxiv-1710.10138.md",
+  "md_sha256": "8fe71bf303010305cb5faead0c65da0debf416c09953d2807ee8f7b57bf7bf90",
+  "source_sha256": "1a089978fe14ad60853ac460d25bb7f84ae6e4bc66114c923f06aafad1512d4e",
+  "canonical_title": "The PseudoDojo: Training and grading a 85 element optimized norm-conserving pseudopotential table",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:41:53.861337+00:00"
+}
