@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1211.4311",
+  "md_path": "streams/materials/solved/2013-electroluminescence-in-single-layer-mos2-arxiv-1211.4311.md",
+  "md_sha256": "737d65ff5f8dc5f4538b0835257b4f24c0a4a9592da68f0298cc6797f338115b",
+  "source_sha256": "4f54ae770d05b83b573cd075ef5260ec14ca3bfd99a8bc0738698213386f8d0e",
+  "canonical_title": "Electroluminescence in Single Layer MoS2",
+  "canonical_year": 2013,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:05:19.455708+00:00"
+}
