@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6522516",
+  "md_path": "streams/biology-genetics/solved/2019-tygs-is-an-automated-high-throughput-platform-for-state-of-the-art-g-pmc-6522516.md",
+  "md_sha256": "5b760d3c335a8b9cac65d46e58f525d569147e0da413dcb3a8f9db1afaabf7cd",
+  "source_sha256": "46ec9a67b85c9549bab8a439e23b00becf16b31123f7a4f7b4eb723a2ea41818",
+  "canonical_title": "TYGS is an automated high-throughput platform for state-of-the-art genome-based taxonomy",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:10:49.362449+00:00"
+}
