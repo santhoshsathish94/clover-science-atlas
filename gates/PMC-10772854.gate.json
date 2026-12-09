@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10772854",
+  "md_path": "streams/mathematics/solved/2024-evaluation-of-clinical-prediction-models-part-1-from-development-to-pmc-10772854.md",
+  "md_sha256": "fe2db707086f848d343aa9e52ee2e2cfc55cfb2c3f2e8ae1905123ae62215081",
+  "source_sha256": "d1c576f0174d3187f358b072b14663ade4ef8ff396cf652fa66ef3863167220a",
+  "canonical_title": "Evaluation of clinical prediction models (part 1): from development to external validation",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:37:29.909014+00:00"
+}
