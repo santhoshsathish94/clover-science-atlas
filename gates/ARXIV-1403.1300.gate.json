@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1403.1300",
   "md_path": "streams/materials/solved/2014-semiconducting-layered-blue-phosphorus-a-computational-study-arxiv-1403.1300.md",
-  "md_sha256": "bc276d5c70fe63d110b0a2be28f3993e87b6451002bd8955a35ddc2f3c2a611a",
+  "md_sha256": "c7f18ae9fd482471e258f03fc0462806e2e5b51a549e4e69a5321fe7627a8486",
   "source_sha256": "33540f05dbd33ccf5f7539e32bb4a33ea1392f0d93a3d1b0afb9300eda17b08b",
   "canonical_title": "Semiconducting Layered Blue Phosphorus: A Computational Study",
   "canonical_year": 2014,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:09:27.513400+00:00"
+  "verified_at": "2026-12-09T08:42:20.625590+00:00"
 }
