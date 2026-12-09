@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:11 UTC] `PMC-2846291` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:11 UTC] `W4205182410` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a periodic database update report (HITRAN 2004/2008). It describes incremental format changes (160-byte record, new fields for
 - [2026-12-09 02:13 UTC] `PMC-8202033` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:13 UTC] `PMC-3156815` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=dimensional_confinement)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:30 UTC] `PMC-8202033` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:32 UTC] `PMC-7295176` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:33 UTC] `W2093196076` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:10.59', 'ungrounded_number_in_claim:32.20', 'ungrounded_number_in_claim:32.20'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 02:34 UTC] `PMC-5600021` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
