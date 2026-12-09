@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3125147766",
+  "md_path": "streams/economics/solved/2000-finance-and-the-sources-of-growth-w3125147766.md",
+  "md_sha256": "b26c3100057a9f328c38e272796f7656e598a93e1d2c6024932f990038805f74",
+  "source_sha256": "8b332e29f7f82337ac67f4dc29483907ec31190d89c3ea162fa6353a728d1cb8",
+  "canonical_title": "Finance and the sources of growth",
+  "canonical_year": 2000,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:25:50.927656+00:00"
+}
