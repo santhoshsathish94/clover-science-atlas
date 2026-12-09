@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6251871",
+  "md_path": "streams/physics/solved/2018-deep-learning-for-universal-linear-embeddings-of-nonlinear-dynamics-pmc-6251871.md",
+  "md_sha256": "26825dff6778c529580d69a12f81d6260cf91eac4f5321de14a887b341b06389",
+  "source_sha256": "935c0f6ef53329025763dceaba33a09fe97029f2152624f81fad22f2937ebc40",
+  "canonical_title": "Deep learning for universal linear embeddings of nonlinear dynamics",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:20:01.381292+00:00"
+}
