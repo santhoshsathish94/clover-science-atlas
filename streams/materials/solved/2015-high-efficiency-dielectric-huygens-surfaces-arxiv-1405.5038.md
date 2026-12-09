@@ -12,132 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d880cdab5a5ad0b623507a6ad3837989ade49a79ecc8921a1e05202e6f9740e2
-one_sentence_insight: Overlapping electric and magnetic dipole resonances of equal strength in all-dielectric
-  silicon nanodisks enables near-unity transmission with full 360° phase coverage for lossless wavefront
-  control.
-the_trick: High-index silicon nanodisks simultaneously support both electric and magnetic dipolar Mie-type
-  resonances with very low intrinsic material losses. When these two resonances are tuned to spectrally
-  overlap at equal strength, they satisfy the Huygens' impedance-matching condition, producing zero reflection
-  and unit-amplitude transmission while still allowing full 2π phase coverage by varying the nanodisk
+one_sentence_insight: Overlapping electric and magnetic dipole resonances of equal
+  strength in all-dielectric silicon nanodisks enables near-unity transmission with
+  full 360° phase coverage for lossless wavefront control.
+the_trick: High-index silicon nanodisks simultaneously support both electric and magnetic
+  dipolar Mie-type resonances with very low intrinsic material losses. When these
+  two resonances are tuned to spectrally overlap at equal strength, they satisfy the
+  Huygens' impedance-matching condition, producing zero reflection and unit-amplitude
+  transmission while still allowing full 2π phase coverage by varying the nanodisk
   radius.
-counterfactual: Without overlapping both dipole modes of equal strength, the metasurface reflects or absorbs
-  a significant fraction of incident light, making high-efficiency transmission impossible. Plasmonic
-  alternatives suffer intrinsic dissipative losses that prevent the near-unity transmission needed for
-  practical flat optics.
+counterfactual: Without overlapping both dipole modes of equal strength, the metasurface
+  reflects or absorbs a significant fraction of incident light, making high-efficiency
+  transmission impossible. Plasmonic alternatives suffer intrinsic dissipative losses
+  that prevent the near-unity transmission needed for practical flat optics.
 enabling_conditions:
-- High-refractive-index dielectric material (silicon) with very low intrinsic absorption at operating
-  wavelength
-- Nanodisk geometry supporting both electric and magnetic dipolar Mie-type resonances simultaneously
-- Spectral overlap of electric and magnetic dipole resonances at equal strength (Huygens' condition)
+- High-refractive-index dielectric material (silicon) with very low intrinsic absorption
+  at operating wavelength
+- Nanodisk geometry supporting both electric and magnetic dipolar Mie-type resonances
+  simultaneously
+- Spectral overlap of electric and magnetic dipole resonances at equal strength (Huygens'
+  condition)
 - Subwavelength lattice constant to suppress diffraction into lattice modes
 - Appropriate embedding medium to maintain resonant impedance matching
 problem_structure:
-  objects: Arrays of subwavelength all-dielectric silicon nanodisks arranged in a 2D square lattice, each
-    modeled as a pair of electric and magnetic point dipoles with Lorentzian frequency-dependent polarizabilities.
-  unknown: The nanodisk geometry (radius, height, lattice constant) and operating wavelength that achieve
-    simultaneous near-unity transmission and full 2π transmission-phase coverage.
-  constraints: Subwavelength lattice spacing to avoid diffraction orders; lossless dielectric material
-    to avoid absorption; impedance-matched electric and magnetic polarizabilities to eliminate reflection;
-    full phase coverage requires continuous variation of resonant response across the operating band.
-  objective: Maximize transmission efficiency T toward unity while achieving complete 0–2π transmission-phase
-    coverage across a usable bandwidth in the near-infrared.
-  regime: Subwavelength, near-infrared (λ ≈ 1,200–1,400 nm), single-layer dielectric metasurface in a
-    homogeneous embedding medium.
-  invariants: Energy conservation (T + R + A = 1); in the lossless dielectric limit A = 0, so maximizing
-    T is equivalent to minimizing R; the Huygens' condition α_e = α_m drives R → 0.
+  objects: Arrays of subwavelength all-dielectric silicon nanodisks arranged in a
+    2D square lattice, each modeled as a pair of electric and magnetic point dipoles
+    with Lorentzian frequency-dependent polarizabilities.
+  unknown: The nanodisk geometry (radius, height, lattice constant) and operating
+    wavelength that achieve simultaneous near-unity transmission and full 2π transmission-phase
+    coverage.
+  constraints: Subwavelength lattice spacing to avoid diffraction orders; lossless
+    dielectric material to avoid absorption; impedance-matched electric and magnetic
+    polarizabilities to eliminate reflection; full phase coverage requires continuous
+    variation of resonant response across the operating band.
+  objective: Maximize transmission efficiency T toward unity while achieving complete
+    0–2π transmission-phase coverage across a usable bandwidth in the near-infrared.
+  regime: Subwavelength, near-infrared (λ ≈ 1,200–1,400 nm), single-layer dielectric
+    metasurface in a homogeneous embedding medium.
+  invariants: Energy conservation (T + R + A = 1); in the lossless dielectric limit
+    A = 0, so maximizing T is equivalent to minimizing R; the Huygens' condition α_e
+    = α_m drives R → 0.
 failed_attempts:
 - approach: Plasmonic nanoparticle metasurfaces using metallic resonant elements
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Plasmonic nanoparticles suffer from intrinsic dissipative (absorptive) losses in the
-    metal, which fundamentally prevent high-efficiency transmission regardless of geometric optimization.
+  why_it_failed: Plasmonic nanoparticles suffer from intrinsic dissipative (absorptive)
+    losses in the metal, which fundamentally prevent high-efficiency transmission
+    regardless of geometric optimization.
   span: s:004
 - approach: Cross-polarization conversion schemes for phase control in plasmonic metasurfaces
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Plasmonic approaches required cross-polarization schemes to achieve phase control, which
-    severely limited practical utility and did not provide full transmission-phase coverage without polarization
-    conversion.
+  why_it_failed: Plasmonic approaches required cross-polarization schemes to achieve
+    phase control, which severely limited practical utility and did not provide full
+    transmission-phase coverage without polarization conversion.
   span: s:004
 - approach: Single-dipole (electric-only) dielectric nanoparticle designs
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without pure magnetic dipole resonances of comparable strength to electric counterparts,
-    true Huygens' sources could not be physically realized, leaving reflection unavoidable and transmission
-    efficiency fundamentally capped.
+  why_it_failed: Without pure magnetic dipole resonances of comparable strength to
+    electric counterparts, true Huygens' sources could not be physically realized,
+    leaving reflection unavoidable and transmission efficiency fundamentally capped.
   span: s:003
 operator_interface:
   requires:
-  - A subwavelength resonant scatterer supporting at least two distinct multipole modes (electric and
-    magnetic) with independently tunable spectral positions
-  - A low-loss dielectric medium so that intrinsic absorption does not dominate over radiative coupling
-  - Ability to tune geometric parameters (radius, height, lattice constant) to bring two mode resonances
-    into spectral overlap
+  - A subwavelength resonant scatterer supporting at least two distinct multipole
+    modes (electric and magnetic) with independently tunable spectral positions
+  - A low-loss dielectric medium so that intrinsic absorption does not dominate over
+    radiative coupling
+  - Ability to tune geometric parameters (radius, height, lattice constant) to bring
+    two mode resonances into spectral overlap
   produces:
-  - Near-unity transmission (T ≈ 1) with full 2π phase coverage across a tunable spectral window, achieved
-    by impedance-matched dual-mode balance
-  - Zero-reflection condition at the design wavelength via destructive interference of the two multipole
-    channels in reflection
+  - Near-unity transmission (T ≈ 1) with full 2π phase coverage across a tunable spectral
+    window, achieved by impedance-matched dual-mode balance
+  - Zero-reflection condition at the design wavelength via destructive interference
+    of the two multipole channels in reflection
   conflicts_with:
-  - Lattice constant too large relative to wavelength, causing spurious diffraction orders that break
-    the subwavelength effective-medium assumption
-  - Embedding medium index mismatch that prevents resonant impedance matching, degrading T below unity
+  - Lattice constant too large relative to wavelength, causing spurious diffraction
+    orders that break the subwavelength effective-medium assumption
+  - Embedding medium index mismatch that prevents resonant impedance matching, degrading
+    T below unity
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Two independently tunable resonant response channels are brought into spectral overlap
-    and amplitude-matched so that their contributions cancel in one output port (reflection) while coherently
-    reinforcing in the other (transmission), achieving lossless full-range phase control.
+  abstract_form: 'Two independently tunable resonant response channels are brought
+    into spectral overlap and amplitude-matched so that their contributions cancel
+    in one output port (reflection) while coherently reinforcing in the other (transmission),
+    achieving lossless full-range phase control.
 
     '
-  before_state: 'A single resonant channel (or two spectrally separated channels) produces non-zero reflection
-    and incomplete phase coverage, limiting transmission efficiency below unity.
+  before_state: 'A single resonant channel (or two spectrally separated channels)
+    produces non-zero reflection and incomplete phase coverage, limiting transmission
+    efficiency below unity.
 
     '
-  obstacle: 'Intrinsic dissipative losses in the original single-channel (plasmonic) implementation, combined
-    with the inability to simultaneously excite two conjugate response types of equal strength, prevent
-    impedance-matched zero-reflection conditions.
+  obstacle: 'Intrinsic dissipative losses in the original single-channel (plasmonic)
+    implementation, combined with the inability to simultaneously excite two conjugate
+    response types of equal strength, prevent impedance-matched zero-reflection conditions.
 
     '
-  transformation: 'Introduce a second, conjugate resonant mode (magnetic dipole) alongside the first (electric
-    dipole) in a low-loss medium; tune geometric parameters to bring both resonances to the same spectral
-    frequency with equal amplitude, so that the reflection amplitudes from the two channels destructively
-    interfere (r ∝ α_e − α_m → 0) while transmission amplitudes constructively maintain unit magnitude.
+  transformation: 'Introduce a second, conjugate resonant mode (magnetic dipole) alongside
+    the first (electric dipole) in a low-loss medium; tune geometric parameters to
+    bring both resonances to the same spectral frequency with equal amplitude, so
+    that the reflection amplitudes from the two channels destructively interfere (r
+    ∝ α_e − α_m → 0) while transmission amplitudes constructively maintain unit magnitude.
 
     '
-  invariant_exploited: 'The impedance-matching identity: when two conjugate response channels have equal
-    polarizability magnitude at the same frequency, the reflection coefficient vanishes identically (r
-    = α_e − α_m = 0), and energy conservation in a lossless system forces T = 1 − |r|² = 1. This is the
-    electromagnetic analogue of matched-impedance termination in transmission-line theory.
+  invariant_exploited: 'The impedance-matching identity: when two conjugate response
+    channels have equal polarizability magnitude at the same frequency, the reflection
+    coefficient vanishes identically (r = α_e − α_m = 0), and energy conservation
+    in a lossless system forces T = 1 − |r|² = 1. This is the electromagnetic analogue
+    of matched-impedance termination in transmission-line theory.
 
     '
-  cost_paid: 'Narrow spectral bandwidth of operation (the overlap condition holds only over a finite wavelength
-    window set by the resonance linewidths); requirement for precise nanofabrication tolerances to hit
-    the geometric parameters that set both resonances to the same frequency; sensitivity to embedding-medium
-    index for maintaining the impedance-match condition.
+  cost_paid: 'Narrow spectral bandwidth of operation (the overlap condition holds
+    only over a finite wavelength window set by the resonance linewidths); requirement
+    for precise nanofabrication tolerances to hit the geometric parameters that set
+    both resonances to the same frequency; sensitivity to embedding-medium index for
+    maintaining the impedance-match condition.
 
     '
   preconditions:
-  - The resonant scatterer must support at least two distinct multipole modes (e.g., electric and magnetic
-    dipole) whose spectral positions can be independently tuned via geometry
-  - The material must be sufficiently low-loss that intrinsic absorption is negligible compared to radiative
-    coupling at the operating wavelength
-  - The lattice period must remain subwavelength to suppress diffraction orders and maintain effective-medium
-    behavior
+  - The resonant scatterer must support at least two distinct multipole modes (e.g.,
+    electric and magnetic dipole) whose spectral positions can be independently tuned
+    via geometry
+  - The material must be sufficiently low-loss that intrinsic absorption is negligible
+    compared to radiative coupling at the operating wavelength
+  - The lattice period must remain subwavelength to suppress diffraction orders and
+    maintain effective-medium behavior
   failure_modes:
-  - Spectral detuning between the two modes (α_e ≠ α_m) produces non-zero reflection and T < 1, degrading
-    efficiency quadratically with detuning magnitude
-  - Lattice constant approaching the operating wavelength excites higher-order diffraction modes, breaking
-    the subwavelength assumption and the analytical transmission/reflection expressions
-  - High-loss material (e.g., metallic) introduces absorption that prevents T from reaching unity even
-    at perfect impedance match, because energy conservation becomes T = 1 − |r|² − A with A > 0
+  - Spectral detuning between the two modes (α_e ≠ α_m) produces non-zero reflection
+    and T < 1, degrading efficiency quadratically with detuning magnitude
+  - Lattice constant approaching the operating wavelength excites higher-order diffraction
+    modes, breaking the subwavelength assumption and the analytical transmission/reflection
+    expressions
+  - High-loss material (e.g., metallic) introduces absorption that prevents T from
+    reaching unity even at perfect impedance match, because energy conservation becomes
+    T = 1 − |r|² − A with A > 0
 sources:
 - id: ARXIV-1405.5038
   title: High‐Efficiency Dielectric Huygens’ Surfaces
   url: https://doi.org/10.1002/adom.201400584
 solves:
 - P-high-efficiency-dielectric-huygens-surfaces
-uses:
-- orthogonalization_or_nuisance_cancellation
+uses: []
 breaks_obstacle:
 - dissipative-loss-limited-transmission
 - incomplete-phase-coverage

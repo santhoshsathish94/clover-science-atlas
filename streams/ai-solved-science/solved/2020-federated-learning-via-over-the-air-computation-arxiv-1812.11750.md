@@ -12,141 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 37b8475e5a2badba6b4e0a5ff98bf6e577506998a3320cbf8fd65fcc9a796925
-one_sentence_insight: Simultaneous over-the-air transmission lets a base station compute the weighted
-  average of all device model updates in one shot, exploiting wireless signal superposition instead of
-  sequential aggregation.
-the_trick: 'The joint device-selection and beamforming problem is reformulated via difference-of-convex
-  (DC) programming: the ℓ₀-norm is written as the difference of the ℓ₁-norm and the Ky Fan k-norm (parameter-free
-  sparsity), and the rank-one constraint on a lifted PSD matrix is enforced as trace minus spectral norm
-  equals zero (exact rank-one detection). This unified DC representation simultaneously induces sparsity
-  for device selection and guarantees exact feasibility detection of the nonconvex quadratic MSE constraints.'
-counterfactual: Without the DC rank-one representation, standard semidefinite relaxation that simply drops
-  the rank-one constraint returns higher-rank solutions with rapidly decreasing probability as the number
-  of antennas N increases, making feasible device selection unreliable. Without the parameter-free Ky
-  Fan k-norm sparsity term, smoothed ℓ_p-minimization methods require careful tuning of smoothing parameters
-  whose sensitivity degrades convergence.
+one_sentence_insight: Simultaneous over-the-air transmission lets a base station compute
+  the weighted average of all device model updates in one shot, exploiting wireless
+  signal superposition instead of sequential aggregation.
+the_trick: 'The joint device-selection and beamforming problem is reformulated via
+  difference-of-convex (DC) programming: the ℓ₀-norm is written as the difference
+  of the ℓ₁-norm and the Ky Fan k-norm (parameter-free sparsity), and the rank-one
+  constraint on a lifted PSD matrix is enforced as trace minus spectral norm equals
+  zero (exact rank-one detection). This unified DC representation simultaneously induces
+  sparsity for device selection and guarantees exact feasibility detection of the
+  nonconvex quadratic MSE constraints.'
+counterfactual: Without the DC rank-one representation, standard semidefinite relaxation
+  that simply drops the rank-one constraint returns higher-rank solutions with rapidly
+  decreasing probability as the number of antennas N increases, making feasible device
+  selection unreliable. Without the parameter-free Ky Fan k-norm sparsity term, smoothed
+  ℓ_p-minimization methods require careful tuning of smoothing parameters whose sensitivity
+  degrades convergence.
 enabling_conditions:
-- Wireless multiple-access channel naturally superimposes simultaneously transmitted signals, enabling
-  analog aggregation without digital decoding.
-- The lifted matrix M = m·m^H is constrained to be positive semidefinite, which makes the trace-minus-spectral-norm
-  identity an exact rank-one certificate.
-- Channel state information h_i is available at the base station to formulate the MSE constraints accurately.
+- Wireless multiple-access channel naturally superimposes simultaneously transmitted
+  signals, enabling analog aggregation without digital decoding.
+- The lifted matrix M = m·m^H is constrained to be positive semidefinite, which makes
+  the trace-minus-spectral-norm identity an exact rank-one certificate.
+- Channel state information h_i is available at the base station to formulate the
+  MSE constraints accurately.
 problem_structure:
-  objects: A set of M single-antenna devices each holding a local model update vector; a base station
-    with N receive antennas; a receiver beamforming vector m; channel vectors h_i for each device; a lifted
-    PSD matrix M = m·m^H encoding the beamforming direction.
-  unknown: The optimal receiver beamforming vector m and the maximum-cardinality subset S of devices that
-    can simultaneously satisfy a per-device MSE threshold γ.
-  constraints: Each selected device must satisfy a nonconvex quadratic MSE constraint ‖m‖² − γ_i‖m^H h_i‖²
-    ≤ 0 under ‖m‖² ≥ 1; the lifted matrix M must be rank-one (exact, not relaxed); transmit power is bounded
-    by P₀.
-  objective: Maximize the number of selected devices |S| (to improve convergence) while minimizing the
-    model aggregation MSE (to improve prediction accuracy).
-  regime: Finite-device, finite-antenna regime typical of cellular edge learning; performance degrades
-    for large M (expensive feasibility loop) or large N (rank-one detection harder without DC reformulation).
-  invariants: The trace of the lifted PSD matrix M equals ‖m‖² and is preserved throughout the DC iterations;
-    the DC decomposition (difference of convex functions) guarantees monotone descent and global convergence
-    to a stationary point.
+  objects: A set of M single-antenna devices each holding a local model update vector;
+    a base station with N receive antennas; a receiver beamforming vector m; channel
+    vectors h_i for each device; a lifted PSD matrix M = m·m^H encoding the beamforming
+    direction.
+  unknown: The optimal receiver beamforming vector m and the maximum-cardinality subset
+    S of devices that can simultaneously satisfy a per-device MSE threshold γ.
+  constraints: Each selected device must satisfy a nonconvex quadratic MSE constraint
+    ‖m‖² − γ_i‖m^H h_i‖² ≤ 0 under ‖m‖² ≥ 1; the lifted matrix M must be rank-one
+    (exact, not relaxed); transmit power is bounded by P₀.
+  objective: Maximize the number of selected devices |S| (to improve convergence)
+    while minimizing the model aggregation MSE (to improve prediction accuracy).
+  regime: Finite-device, finite-antenna regime typical of cellular edge learning;
+    performance degrades for large M (expensive feasibility loop) or large N (rank-one
+    detection harder without DC reformulation).
+  invariants: The trace of the lifted PSD matrix M equals ‖m‖² and is preserved throughout
+    the DC iterations; the DC decomposition (difference of convex functions) guarantees
+    monotone descent and global convergence to a stationary point.
 failed_attempts:
-- approach: Smoothed ℓ_p-minimization with iteratively reweighted algorithms for sparsity-induced device
-    selection
+- approach: Smoothed ℓ_p-minimization with iteratively reweighted algorithms for sparsity-induced
+    device selection
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The method requires careful choice of smoothing parameters that approximate the ℓ₀-norm,
-    and convergence behavior is sensitive to these parameters, making reliable device selection difficult
-    without expert tuning.
+  why_it_failed: The method requires careful choice of smoothing parameters that approximate
+    the ℓ₀-norm, and convergence behavior is sensitive to these parameters, making
+    reliable device selection difficult without expert tuning.
   span: s:032
-- approach: Semidefinite relaxation (SDR) that drops the rank-one constraint on the lifted matrix
+- approach: Semidefinite relaxation (SDR) that drops the rank-one constraint on the
+    lifted matrix
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Dropping the rank-one constraint yields solutions of increasingly high rank as the number
-    of antennas N grows, because the probability of recovering a rank-one solution from the relaxed problem
-    becomes vanishingly low, rendering Gaussian randomization ineffective.
+  why_it_failed: Dropping the rank-one constraint yields solutions of increasingly
+    high rank as the number of antennas N grows, because the probability of recovering
+    a rank-one solution from the relaxed problem becomes vanishingly low, rendering
+    Gaussian randomization ineffective.
   span: s:033
 operator_interface:
   requires:
-  - A combinatorial selection problem whose objective is expressible as a count of feasible nonconvex
-    quadratic constraints
-  - A positive-semidefinite matrix lifting of the decision vector (M = m m^H) with known trace bound
-  - Channel or side-information vectors available for each candidate element in the selection set
+  - A combinatorial selection problem whose objective is expressible as a count of
+    feasible nonconvex quadratic constraints
+  - A positive-semidefinite matrix lifting of the decision vector (M = m m^H) with
+    known trace bound
+  - Channel or side-information vectors available for each candidate element in the
+    selection set
   produces:
-  - A parameter-free sparse solution ranking candidate elements by priority via DC decomposition of the
-    ℓ₀-norm
-  - Exact rank-one detection guarantee (Tr(M) − ‖M�₂ = 0) replacing stochastic Gaussian randomization
-  - A maximum feasible subset found by sequential feasibility detection over increasing cardinality k
+  - A parameter-free sparse solution ranking candidate elements by priority via DC
+    decomposition of the ℓ₀-norm
+  - Exact rank-one detection guarantee (Tr(M) − ‖M�₂ = 0) replacing stochastic Gaussian
+    randomization
+  - A maximum feasible subset found by sequential feasibility detection over increasing
+    cardinality k
   conflicts_with:
-  - When the number of candidate elements is very large, the sequential feasibility loop over k becomes
-    computationally expensive
-  - When side-information vectors are noisy or stale, the nonconvex quadratic constraints become unreliable
-  - When the feasibility threshold is set too aggressively, the selected subset shrinks below the benefit
-    threshold of the original problem
+  - When the number of candidate elements is very large, the sequential feasibility
+    loop over k becomes computationally expensive
+  - When side-information vectors are noisy or stale, the nonconvex quadratic constraints
+    become unreliable
+  - When the feasibility threshold is set too aggressively, the selected subset shrinks
+    below the benefit threshold of the original problem
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A mixed combinatorial optimization with nonconvex quadratic constraints is reformulated
-    via a unified difference-of-convex (DC) program that simultaneously induces sparsity (via ℓ₀ = ℓ₁
-    − Ky Fan k-norm) and exact rank-one structure (via Tr(M) − ‖M‖₂ = 0) on a lifted PSD matrix, then
-    solves a sequence of feasibility problems to find the maximum-cardinality feasible subset.
+  abstract_form: 'A mixed combinatorial optimization with nonconvex quadratic constraints
+    is reformulated via a unified difference-of-convex (DC) program that simultaneously
+    induces sparsity (via ℓ₀ = ℓ₁ − Ky Fan k-norm) and exact rank-one structure (via
+    Tr(M) − ‖M‖₂ = 0) on a lifted PSD matrix, then solves a sequence of feasibility
+    problems to find the maximum-cardinality feasible subset.
 
     '
-  before_state: 'A decision vector m ∈ ℂᴺ subject to M nonconvex quadratic inequality constraints (one
-    per candidate element) and a combinatorial objective to maximize the number of satisfied constraints;
-    the problem is mixed-integer and nonconvex, with no tractable relaxation that simultaneously controls
-    sparsity and rank.
+  before_state: 'A decision vector m ∈ ℂᴺ subject to M nonconvex quadratic inequality
+    constraints (one per candidate element) and a combinatorial objective to maximize
+    the number of satisfied constraints; the problem is mixed-integer and nonconvex,
+    with no tractable relaxation that simultaneously controls sparsity and rank.
 
     '
-  obstacle: 'Standard semidefinite relaxation (SDR) that drops the rank-one constraint returns high-rank
-    solutions whose probability of being rank-one decreases with problem dimension N; smoothed ℓₚ-minimization
-    for sparsity requires careful tuning of smoothing parameters and is sensitive to their choice. Neither
-    sparsity nor rank-one feasibility can be reliably enforced by either method alone.
+  obstacle: 'Standard semidefinite relaxation (SDR) that drops the rank-one constraint
+    returns high-rank solutions whose probability of being rank-one decreases with
+    problem dimension N; smoothed ℓₚ-minimization for sparsity requires careful tuning
+    of smoothing parameters and is sensitive to their choice. Neither sparsity nor
+    rank-one feasibility can be reliably enforced by either method alone.
 
     '
-  transformation: '(1) Lift the decision vector m to a PSD matrix M = m mᴴ, converting quadratic constraints
-    into linear matrix inequalities in M. (2) Express the ℓ₀-norm as the DC difference ‖x‖₁ − ‖x‖₍ₖ₎ (ℓ₁-norm
-    minus Ky Fan k-norm), yielding a parameter-free sparse DC program. (3) Express the rank-one constraint
-    as the DC difference Tr(M) − ‖M‖₂ = 0, which is exact for PSD matrices with Tr(M) ≥ 1 because it forces
-    all singular values beyond the first to zero. (4) Solve a two-step procedure: first induce sparsity
-    to rank candidate priority, then solve sequential feasibility problems for increasing cardinality
-    k to identify the maximum feasible subset.
+  transformation: '(1) Lift the decision vector m to a PSD matrix M = m mᴴ, converting
+    quadratic constraints into linear matrix inequalities in M. (2) Express the ℓ₀-norm
+    as the DC difference ‖x‖₁ − ‖x‖₍ₖ₎ (ℓ₁-norm minus Ky Fan k-norm), yielding a parameter-free
+    sparse DC program. (3) Express the rank-one constraint as the DC difference Tr(M)
+    − ‖M‖₂ = 0, which is exact for PSD matrices with Tr(M) ≥ 1 because it forces all
+    singular values beyond the first to zero. (4) Solve a two-step procedure: first
+    induce sparsity to rank candidate priority, then solve sequential feasibility
+    problems for increasing cardinality k to identify the maximum feasible subset.
 
     '
-  invariant_exploited: 'For any PSD matrix M, Tr(M) equals the sum of all singular values while ‖M‖₂ equals
-    the largest singular value; therefore Tr(M) − ‖M‖₂ = 0 if and only if rank(M) = 1 (given Tr(M) ≥ 1).
-    This algebraic identity provides an exact, parameter-free DC representation of the rank-one cone,
-    replacing stochastic rank recovery.
+  invariant_exploited: 'For any PSD matrix M, Tr(M) equals the sum of all singular
+    values while ‖M‖₂ equals the largest singular value; therefore Tr(M) − ‖M‖₂ =
+    0 if and only if rank(M) = 1 (given Tr(M) ≥ 1). This algebraic identity provides
+    an exact, parameter-free DC representation of the rank-one cone, replacing stochastic
+    rank recovery.
 
     '
-  cost_paid: 'The sequential feasibility detection loop over increasing cardinality k scales linearly
-    with the number of candidate elements, which becomes expensive for large candidate sets. Each feasibility
-    subproblem requires solving a DC program via successive convex approximation, incurring iterative
-    inner-loop cost. The DC decomposition itself is exact (no approximation gap), but convergence of the
-    successive convex approximation depends on the initialization and the strong convexity regularization
-    added to each subproblem.
+  cost_paid: 'The sequential feasibility detection loop over increasing cardinality
+    k scales linearly with the number of candidate elements, which becomes expensive
+    for large candidate sets. Each feasibility subproblem requires solving a DC program
+    via successive convex approximation, incurring iterative inner-loop cost. The
+    DC decomposition itself is exact (no approximation gap), but convergence of the
+    successive convex approximation depends on the initialization and the strong convexity
+    regularization added to each subproblem.
 
     '
   preconditions:
-  - The decision variable can be lifted to a PSD matrix M = m mᴴ with a known lower bound on Tr(M) (e.g.,
-    Tr(M) ≥ 1)
-  - Each candidate element contributes exactly one nonconvex quadratic constraint of the form ‖m‖² − γᵢ‖mᴴhᵢ‖²
-    ≤ 0
-  - The side-information vectors hᵢ for each candidate are available with sufficient accuracy
-  - The feasibility threshold γ is set to a value that admits a non-trivial feasible subset
+  - The decision variable can be lifted to a PSD matrix M = m mᴴ with a known lower
+    bound on Tr(M) (e.g., Tr(M) ≥ 1)
+  - Each candidate element contributes exactly one nonconvex quadratic constraint
+    of the form ‖m‖² − γᵢ‖mᴴhᵢ‖² ≤ 0
+  - The side-information vectors hᵢ for each candidate are available with sufficient
+    accuracy
+  - The feasibility threshold γ is set to a value that admits a non-trivial feasible
+    subset
   failure_modes:
-  - When the candidate set size is very large, the sequential k-loop for maximum feasible subset identification
-    becomes computationally prohibitive
-  - When side-information vectors are imperfect, the quadratic constraints are mis-specified and the selected
-    subset is suboptimal or infeasible
-  - When the feasibility threshold γ is too aggressive, too few candidates satisfy the constraints, negating
-    the benefit of concurrent selection over sequential aggregation
-  - The DC successive convex approximation may converge to a local minimum if the strong convexity regularization
-    is insufficient or initialization is poor
+  - When the candidate set size is very large, the sequential k-loop for maximum feasible
+    subset identification becomes computationally prohibitive
+  - When side-information vectors are imperfect, the quadratic constraints are mis-specified
+    and the selected subset is suboptimal or infeasible
+  - When the feasibility threshold γ is too aggressive, too few candidates satisfy
+    the constraints, negating the benefit of concurrent selection over sequential
+    aggregation
+  - The DC successive convex approximation may converge to a local minimum if the
+    strong convexity regularization is insufficient or initialization is poor
 sources:
 - id: ARXIV-1812.11750
   title: Federated Learning via Over-the-Air Computation
   url: https://doi.org/10.1109/twc.2019.2961673
 solves:
 - P-federated-learning-via-over-the-air-computation
-uses:
-- sparse_or_low_rank_projection
+uses: []
 breaks_obstacle:
 - nonconvex-quadratic-constraint-combinatorial-selection
 - rank-one-relaxation-degeneracy

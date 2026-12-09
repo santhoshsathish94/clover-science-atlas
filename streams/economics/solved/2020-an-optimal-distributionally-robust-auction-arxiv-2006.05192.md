@@ -12,16 +12,19 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 27200d03d8d8b13081caa0f9b8b2aa86aaef8256e44131c876bd0da3c3622680
-one_sentence_insight: When only bidder means and a valuation cap are known, the worst-case revenue-optimal
-  mechanism is a linear score auction with bidder-specific affine scoring functions.
-the_trick: The worst-case expected revenue of any mechanism equals the convex closure of its transfer
-  function evaluated at the known mean vector, which converts a semi-infinite maxmin problem into a tractable
-  linear-programming form via strong LP duality for moment problems. This duality then enables a constructive
-  proof — using Brouwer's fixed-point theorem on a piecewise-linear map — that for every feasible mechanism
+one_sentence_insight: When only bidder means and a valuation cap are known, the worst-case
+  revenue-optimal mechanism is a linear score auction with bidder-specific affine
+  scoring functions.
+the_trick: The worst-case expected revenue of any mechanism equals the convex closure
+  of its transfer function evaluated at the known mean vector, which converts a semi-infinite
+  maxmin problem into a tractable linear-programming form via strong LP duality for
+  moment problems. This duality then enables a constructive proof — using Brouwer's
+  fixed-point theorem on a piecewise-linear map — that for every feasible mechanism
   there exists a linear score auction guaranteeing at least as much worst-case revenue.
-counterfactual: Without the convex-closure reformulation and LP duality, the seller faces a semi-infinite
-  optimization over mechanisms against infinitely many distributions, making it impossible to prove that
-  any simple mechanism class suffices or to characterize the full optimal set.
+counterfactual: Without the convex-closure reformulation and LP duality, the seller
+  faces a semi-infinite optimization over mechanisms against infinitely many distributions,
+  making it impossible to prove that any simple mechanism class suffices or to characterize
+  the full optimal set.
 enabling_conditions:
 - Support of the joint valuation distribution is known and bounded in [0, vbar]^n
 - Each bidder's marginal mean is known exactly
@@ -29,46 +32,52 @@ enabling_conditions:
 - Private values (no interdependent valuations)
 - Finite number of bidders n >= 2
 problem_structure:
-  objects: Deterministic DSIC and ex-post IR mechanisms mapping a valuation profile in [0, vbar]^n to
-    an allocation rule and transfer payments; the joint distribution F over valuation profiles; bidder-specific
-    affine score functions s_i(v_i) = beta_i * v_i - alpha_i.
-  unknown: The maxmin-optimal mechanism parameters (alpha_i, beta_i) that maximize guaranteed worst-case
-    expected revenue over all distributions consistent with known means and support bounds.
-  constraints: Dominant-strategy incentive compatibility, ex-post individual rationality, deterministic
-    allocation, known marginal means m_i, bounded support [0, vbar]^n, and the mechanism must perform
-    well against the worst-case distribution in the set Delta(m, vbar).
-  objective: 'Maximize worst-case expected revenue: sup over mechanisms of the inf over feasible distributions
-    of expected revenue, a maxmin criterion.'
-  regime: Finite n bidders, bounded valuations, no asymptotic or large-market assumption required; the
-    problem is exact for any n >= 2.
-  invariants: The convex closure of the transfer function evaluated at the mean vector is invariant across
-    distributions in Delta(m, vbar); the LP dual variables lambda provide a distribution-free revenue
-    lower bound; optimal reserve prices decrease in n in strong set order for symmetric bidders.
+  objects: Deterministic DSIC and ex-post IR mechanisms mapping a valuation profile
+    in [0, vbar]^n to an allocation rule and transfer payments; the joint distribution
+    F over valuation profiles; bidder-specific affine score functions s_i(v_i) = beta_i
+    * v_i - alpha_i.
+  unknown: The maxmin-optimal mechanism parameters (alpha_i, beta_i) that maximize
+    guaranteed worst-case expected revenue over all distributions consistent with
+    known means and support bounds.
+  constraints: Dominant-strategy incentive compatibility, ex-post individual rationality,
+    deterministic allocation, known marginal means m_i, bounded support [0, vbar]^n,
+    and the mechanism must perform well against the worst-case distribution in the
+    set Delta(m, vbar).
+  objective: 'Maximize worst-case expected revenue: sup over mechanisms of the inf
+    over feasible distributions of expected revenue, a maxmin criterion.'
+  regime: Finite n bidders, bounded valuations, no asymptotic or large-market assumption
+    required; the problem is exact for any n >= 2.
+  invariants: The convex closure of the transfer function evaluated at the mean vector
+    is invariant across distributions in Delta(m, vbar); the LP dual variables lambda
+    provide a distribution-free revenue lower bound; optimal reserve prices decrease
+    in n in strong set order for symmetric bidders.
 failed_attempts:
 - approach: Myersonian optimal auction requiring full knowledge of the joint distribution
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The classical Myersonian framework requires the seller to know the full joint distribution
-    of valuations in order to compute virtual value functions and derive the optimal allocation rule;
-    when the distribution is unknown, these virtual values cannot be written down, rendering the approach
-    inapplicable.
+  why_it_failed: The classical Myersonian framework requires the seller to know the
+    full joint distribution of valuations in order to compute virtual value functions
+    and derive the optimal allocation rule; when the distribution is unknown, these
+    virtual values cannot be written down, rendering the approach inapplicable.
   span: s:006
-- approach: Prior robust mechanism design restricted to single-bidder or specific mechanisms (e.g., second-price
-    with reserve)
+- approach: Prior robust mechanism design restricted to single-bidder or specific
+    mechanisms (e.g., second-price with reserve)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior robust mechanism design work either restricted attention to single-bidder settings
-    or studied specific mechanisms like second-price auctions with reserves without proving whether they
-    are optimal among all DSIC/IR mechanisms, leaving the full characterization of optimal mechanisms
-    unsolved.
+  why_it_failed: Prior robust mechanism design work either restricted attention to
+    single-bidder settings or studied specific mechanisms like second-price auctions
+    with reserves without proving whether they are optimal among all DSIC/IR mechanisms,
+    leaving the full characterization of optimal mechanisms unsolved.
   span: s:018
-- approach: Direct optimization over mechanisms without distributional knowledge (semi-infinite program)
+- approach: Direct optimization over mechanisms without distributional knowledge (semi-infinite
+    program)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Without distributional knowledge the seller faces a semi-infinite optimization problem
-    — optimizing over mechanisms while adversarially choosing among infinitely many distributions consistent
-    with known means and bounds — and existing approaches could not characterize the full set of optimal
-    mechanisms or prove that simple mechanisms suffice.
+  why_it_failed: Without distributional knowledge the seller faces a semi-infinite
+    optimization problem — optimizing over mechanisms while adversarially choosing
+    among infinitely many distributions consistent with known means and bounds — and
+    existing approaches could not characterize the full set of optimal mechanisms
+    or prove that simple mechanisms suffice.
   span: s:007
 operator_interface:
   requires:
@@ -78,46 +87,53 @@ operator_interface:
   - Finite number of agents n >= 2
   produces:
   - Worst-case revenue-optimal linear score auction parameters (alpha_i, beta_i)
-  - Guaranteed worst-case expected revenue equal to convex closure of transfer at m
+  - Guaranteed worst-case expected revenue equal to convex closure of transfer at
+    m
   - Characterization of the full set of optimal mechanisms
   conflicts_with:
-  - Interdependent or correlated-type settings where private-value DSIC/IR decomposition fails
+  - Interdependent or correlated-type settings where private-value DSIC/IR decomposition
+    fails
   - Settings where the uncertainty set is non-convex (e.g., i.i.d. constraint)
   - Randomized mechanisms without commitment power
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A semi-infinite maxmin optimization over mechanisms and adversarial distributions is
-    reduced to a finite-dimensional convex program via strong LP duality on moment problems, yielding
-    a simple parametric family (linear score functions) that dominates all feasible mechanisms in worst-case
-    performance.
+  abstract_form: 'A semi-infinite maxmin optimization over mechanisms and adversarial
+    distributions is reduced to a finite-dimensional convex program via strong LP
+    duality on moment problems, yielding a simple parametric family (linear score
+    functions) that dominates all feasible mechanisms in worst-case performance.
 
     '
-  before_state: 'A seller faces n agents with private types, knows only each agent''s mean and a support
-    bound, and must select a mechanism maximizing worst-case expected revenue over all consistent distributions
-    — a semi-infinite problem with infinitely many adversarial distributions.
+  before_state: 'A seller faces n agents with private types, knows only each agent''s
+    mean and a support bound, and must select a mechanism maximizing worst-case expected
+    revenue over all consistent distributions — a semi-infinite problem with infinitely
+    many adversarial distributions.
 
     '
-  obstacle: 'Without full distributional knowledge, the seller cannot compute virtual-value-based optimal
-    allocations; the maxmin problem couples an infinite-dimensional inner minimization (over distributions)
-    with an infinite-dimensional outer maximization (over mechanisms), making direct solution intractable.
+  obstacle: 'Without full distributional knowledge, the seller cannot compute virtual-value-based
+    optimal allocations; the maxmin problem couples an infinite-dimensional inner
+    minimization (over distributions) with an infinite-dimensional outer maximization
+    (over mechanisms), making direct solution intractable.
 
     '
-  transformation: '(1) Express worst-case revenue of any mechanism as the convex closure of its transfer
-    function evaluated at the known mean vector. (2) Apply strong LP duality for moment problems to obtain
-    an analytic dual representation. (3) For any feasible mechanism, construct a dominating linear score
-    auction via a Brouwer fixed point of a piecewise-linear map. (4) Solve a finite-dimensional optimization
-    over score parameters to identify the revenue-optimal LSA.
+  transformation: '(1) Express worst-case revenue of any mechanism as the convex closure
+    of its transfer function evaluated at the known mean vector. (2) Apply strong
+    LP duality for moment problems to obtain an analytic dual representation. (3)
+    For any feasible mechanism, construct a dominating linear score auction via a
+    Brouwer fixed point of a piecewise-linear map. (4) Solve a finite-dimensional
+    optimization over score parameters to identify the revenue-optimal LSA.
 
     '
-  invariant_exploited: 'Strong duality of the moment-problem LP: the convex closure of a function at a
-    point equals the supremum of expectations of that function over all distributions with the given first
-    moments and support — collapsing the inner infinite-dimensional minimization to a tractable dual.
+  invariant_exploited: 'Strong duality of the moment-problem LP: the convex closure
+    of a function at a point equals the supremum of expectations of that function
+    over all distributions with the given first moments and support — collapsing the
+    inner infinite-dimensional minimization to a tractable dual.
 
     '
-  cost_paid: 'The construction sacrifices full distributional optimality (Myersonian revenue) for robustness;
-    the guaranteed revenue is the worst-case, not the average-case, and the optimal parameters depend
-    only on means and support bounds, discarding higher-moment information. The fixed-point construction
-    requires finite dimensionality and piecewise-linearity.
+  cost_paid: 'The construction sacrifices full distributional optimality (Myersonian
+    revenue) for robustness; the guaranteed revenue is the worst-case, not the average-case,
+    and the optimal parameters depend only on means and support bounds, discarding
+    higher-moment information. The fixed-point construction requires finite dimensionality
+    and piecewise-linearity.
 
     '
   preconditions:
@@ -126,23 +142,21 @@ operator_card:
   - Mechanism class is restricted to deterministic DSIC and ex-post IR
   - Private-values environment (each agent's type affects only their own valuation)
   failure_modes:
-  - If the uncertainty set is non-convex (e.g., i.i.d. constraint), the convex-closure duality no longer
-    characterizes the worst case
-  - If valuations are interdependent, the DSIC/IR payment identity breaks and the transfer-function reformulation
-    fails
-  - If only partial or noisy moment information is available, the convex closure bound is not tight and
-    the LSA may be suboptimal
-  - Randomization without commitment can in principle improve revenue beyond the deterministic LSA bound,
-    leaving a gap
+  - If the uncertainty set is non-convex (e.g., i.i.d. constraint), the convex-closure
+    duality no longer characterizes the worst case
+  - If valuations are interdependent, the DSIC/IR payment identity breaks and the
+    transfer-function reformulation fails
+  - If only partial or noisy moment information is available, the convex closure bound
+    is not tight and the LSA may be suboptimal
+  - Randomization without commitment can in principle improve revenue beyond the deterministic
+    LSA bound, leaving a gap
 sources:
 - id: ARXIV-2006.05192
   title: An Optimal Distributionally Robust Auction
   url: https://arxiv.org/abs/2006.05192
 solves:
 - P-an-optimal-distributionally-robust-auction
-uses:
-- convex_or_lagrangian_duality
-- fixed_point_or_contraction
+uses: []
 breaks_obstacle:
 - semi_infinite_maxmin_robustness
 - unknown_distribution_mechanism_design

@@ -12,135 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f7b4596a0ced10790868300868b20529ac03757c62315c97924e8d225e5a2a5d
-one_sentence_insight: Two mutually exclusive C>T point mutations in the TERT core promoter create a de
-  novo ETS transcription factor binding motif, boosting telomerase transcription and driving immortalization
-  in 71% of melanomas.
-the_trick: Instead of restricting the search for recurrent somatic mutations to protein-coding regions,
-  the authors systematically queried noncoding regulatory sequence from whole-genome sequencing data and
-  discovered that a single-nucleotide change in the TERT promoter generates an entirely new transcription
-  factor binding site. Each of two distinct C>T transitions independently creates an identical 11-bp sequence
-  containing a consensus ETS motif, making them functionally redundant and mutually exclusive.
-counterfactual: Had the analysis been confined to coding mutations, this highly recurrent regulatory driver—exceeding
-  the combined frequency of BRAF and NRAS mutations—would have remained invisible as a tumorigenic mechanism.
-  The entire class of noncoding promoter mutations creating de novo transcription factor binding sites
-  would have gone undetected.
+one_sentence_insight: Two mutually exclusive C>T point mutations in the TERT core
+  promoter create a de novo ETS transcription factor binding motif, boosting telomerase
+  transcription and driving immortalization in 71% of melanomas.
+the_trick: Instead of restricting the search for recurrent somatic mutations to protein-coding
+  regions, the authors systematically queried noncoding regulatory sequence from whole-genome
+  sequencing data and discovered that a single-nucleotide change in the TERT promoter
+  generates an entirely new transcription factor binding site. Each of two distinct
+  C>T transitions independently creates an identical 11-bp sequence containing a consensus
+  ETS motif, making them functionally redundant and mutually exclusive.
+counterfactual: Had the analysis been confined to coding mutations, this highly recurrent
+  regulatory driver—exceeding the combined frequency of BRAF and NRAS mutations—would
+  have remained invisible as a tumorigenic mechanism. The entire class of noncoding
+  promoter mutations creating de novo transcription factor binding sites would have
+  gone undetected.
 enabling_conditions:
-- Whole-genome sequencing (not just exome) of tumor/normal pairs at sufficient coverage (30–60×) to systematically
-  interrogate noncoding regulatory regions
-- Availability of known ETS transcription factor consensus binding motifs to recognize de novo motif creation
-  from single-nucleotide changes
-- UV-signature dipyrimidine context at mutation sites providing a mechanistic hypothesis for mutational
-  origin
-- Luciferase reporter assay system capable of measuring transcriptional output from promoter fragments
-  across multiple cell line contexts
+- Whole-genome sequencing (not just exome) of tumor/normal pairs at sufficient coverage
+  (30–60×) to systematically interrogate noncoding regulatory regions
+- Availability of known ETS transcription factor consensus binding motifs to recognize
+  de novo motif creation from single-nucleotide changes
+- UV-signature dipyrimidine context at mutation sites providing a mechanistic hypothesis
+  for mutational origin
+- Luciferase reporter assay system capable of measuring transcriptional output from
+  promoter fragments across multiple cell line contexts
 problem_structure:
-  objects: Somatic single-nucleotide variants (C>T transitions) in noncoding regulatory DNA, transcription
-    factor binding motifs (consensus nucleotide patterns), promoter fragments, and tumor/normal genome
-    pairs from whole-genome sequencing.
-  unknown: Whether recurrent noncoding somatic mutations exist that function as oncogenic drivers, and
-    if so, which specific regulatory regions harbor them and what molecular mechanism they employ.
-  constraints: Mutations must be somatic (absent in matched normal), recurrent across independent tumors,
-    mutually exclusive (functional redundancy), and must produce a measurable change in transcriptional
-    output. UV-induced dipyrimidine damage signature constrains the mutational context.
-  objective: Identify recurrent noncoding somatic mutations that act as gain-of-function regulatory drivers
-    by creating de novo transcription factor binding sites, and quantify their frequency and functional
-    impact.
-  regime: Human somatic cancer genomics at whole-genome scale; melanoma with high UV mutational burden;
-    discovery cohort of 19 tumor/normal pairs extended to 70 total; cell line panel of 150 CCLE lines
-    for cross-cancer frequency estimation.
-  invariants: Each mutation independently generates the identical 11-bp ETS consensus motif (5′-CCCCTTCCGGG-3′);
-    the two mutations are wholly mutually exclusive across all tumors; mean allelic fraction of 0.32 confirms
-    heterozygous somatic origin; combined frequency of 71% is conserved across discovery and extension
-    sets.
+  objects: Somatic single-nucleotide variants (C>T transitions) in noncoding regulatory
+    DNA, transcription factor binding motifs (consensus nucleotide patterns), promoter
+    fragments, and tumor/normal genome pairs from whole-genome sequencing.
+  unknown: Whether recurrent noncoding somatic mutations exist that function as oncogenic
+    drivers, and if so, which specific regulatory regions harbor them and what molecular
+    mechanism they employ.
+  constraints: Mutations must be somatic (absent in matched normal), recurrent across
+    independent tumors, mutually exclusive (functional redundancy), and must produce
+    a measurable change in transcriptional output. UV-induced dipyrimidine damage
+    signature constrains the mutational context.
+  objective: Identify recurrent noncoding somatic mutations that act as gain-of-function
+    regulatory drivers by creating de novo transcription factor binding sites, and
+    quantify their frequency and functional impact.
+  regime: Human somatic cancer genomics at whole-genome scale; melanoma with high
+    UV mutational burden; discovery cohort of 19 tumor/normal pairs extended to 70
+    total; cell line panel of 150 CCLE lines for cross-cancer frequency estimation.
+  invariants: Each mutation independently generates the identical 11-bp ETS consensus
+    motif (5′-CCCCTTCCGGG-3′); the two mutations are wholly mutually exclusive across
+    all tumors; mean allelic fraction of 0.32 confirms heterozygous somatic origin;
+    combined frequency of 71% is conserved across discovery and extension sets.
 failed_attempts:
-- approach: Exclusive focus on protein-coding regions and splice junctions for somatic mutation discovery
+- approach: Exclusive focus on protein-coding regions and splice junctions for somatic
+    mutation discovery
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior cancer genomics catalogued mutations almost entirely within coding regions, leaving
-    recurrent regulatory mutations in noncoding sequence completely undetected regardless of their functional
-    importance as oncogenic drivers.
+  why_it_failed: Prior cancer genomics catalogued mutations almost entirely within
+    coding regions, leaving recurrent regulatory mutations in noncoding sequence completely
+    undetected regardless of their functional importance as oncogenic drivers.
   span: s:003
-- approach: Reliance on recurrent chromosomal copy number gains spanning the TERT locus as the only known
-    mechanism of TERT reactivation
+- approach: Reliance on recurrent chromosomal copy number gains spanning the TERT
+    locus as the only known mechanism of TERT reactivation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Known TERT reactivation involved large-scale structural copy number changes rather than
-    point mutations in regulatory sequences, so single-nucleotide promoter mutations creating de novo
-    transcription factor binding sites were never considered as a mechanism.
+  why_it_failed: Known TERT reactivation involved large-scale structural copy number
+    changes rather than point mutations in regulatory sequences, so single-nucleotide
+    promoter mutations creating de novo transcription factor binding sites were never
+    considered as a mechanism.
   span: s:008
-- approach: Assumption that de novo mutational generation of transcription factor binding motifs in tumor
-    genomes does not occur
+- approach: Assumption that de novo mutational generation of transcription factor
+    binding motifs in tumor genomes does not occur
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The de novo creation of transcription factor binding motifs by somatic point mutations
-    was heretofore unknown in tumor genomes, with only a single prior association at the MMP-1 locus involving
-    a polymorphism insertion, leaving the field blind to this class of regulatory driver events.
+  why_it_failed: The de novo creation of transcription factor binding motifs by somatic
+    point mutations was heretofore unknown in tumor genomes, with only a single prior
+    association at the MMP-1 locus involving a polymorphism insertion, leaving the
+    field blind to this class of regulatory driver events.
   span: s:009
 operator_interface:
   requires:
-  - Paired tumor/normal whole-genome sequencing at sufficient depth (≥30× normal, ≥60× tumor) to call
-    somatic SNVs with allelic-fraction filtering
-  - A known regulatory locus (promoter/enhancer) whose transcriptional output is linked to a phenotype
-    of interest
-  - A transcription-factor binding motif database or PWM library to score de novo motif creation
+  - Paired tumor/normal whole-genome sequencing at sufficient depth (≥30× normal,
+    ≥60× tumor) to call somatic SNVs with allelic-fraction filtering
+  - A known regulatory locus (promoter/enhancer) whose transcriptional output is linked
+    to a phenotype of interest
+  - A transcription-factor binding motif database or PWM library to score de novo
+    motif creation
   produces:
-  - A validated recurrent somatic point mutation in a noncoding regulatory region that creates a de novo
-    transcription-factor binding motif, with quantified fold-change in reporter activity
-  - Mutual-exclusivity evidence that two independent mutations converge on the same functional motif,
-    establishing functional redundancy
+  - A validated recurrent somatic point mutation in a noncoding regulatory region
+    that creates a de novo transcription-factor binding motif, with quantified fold-change
+    in reporter activity
+  - Mutual-exclusivity evidence that two independent mutations converge on the same
+    functional motif, establishing functional redundancy
   conflicts_with:
-  - Loci where the regulatory region is already amplified or deleted (structural variants confound point-mutation
-    detection)
-  - Genomic regions with high germline polymorphism density where somatic-vs-germline discrimination fails
-    at moderate coverage
+  - Loci where the regulatory region is already amplified or deleted (structural variants
+    confound point-mutation detection)
+  - Genomic regions with high germline polymorphism density where somatic-vs-germline
+    discrimination fails at moderate coverage
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: de_novo_regulatory_motif_creation
-  abstract_form: 'A single-nucleotide substitution in a noncoding regulatory sequence generates a previously
-    absent consensus binding motif for a sequence-specific molecular recognizer, converting a silent regulatory
-    region into an active one and producing a large fold-change in downstream output.
+  abstract_form: 'A single-nucleotide substitution in a noncoding regulatory sequence
+    generates a previously absent consensus binding motif for a sequence-specific
+    molecular recognizer, converting a silent regulatory region into an active one
+    and producing a large fold-change in downstream output.
 
     '
-  before_state: 'A regulatory region upstream of a functionally critical gene contains wild-type sequence
-    with no binding motif for any known transcriptional activator; the gene''s expression level is low
-    or tightly repressed.
+  before_state: 'A regulatory region upstream of a functionally critical gene contains
+    wild-type sequence with no binding motif for any known transcriptional activator;
+    the gene''s expression level is low or tightly repressed.
 
     '
-  obstacle: 'Systematic mutation screening is restricted to protein-coding regions, rendering recurrent
-    noncoding regulatory mutations invisible regardless of their functional impact; the search space for
-    driver events is artificially truncated.
+  obstacle: 'Systematic mutation screening is restricted to protein-coding regions,
+    rendering recurrent noncoding regulatory mutations invisible regardless of their
+    functional impact; the search space for driver events is artificially truncated.
 
     '
-  transformation: 'A C>T transition at a specific position within a core promoter creates a new consensus
-    binding motif (e.g., ETS GGAA on the reverse-complement strand) that recruits a transcriptional activator,
-    yielding a 2–4-fold increase in transcriptional output validated across multiple cellular contexts.
+  transformation: 'A C>T transition at a specific position within a core promoter
+    creates a new consensus binding motif (e.g., ETS GGAA on the reverse-complement
+    strand) that recruits a transcriptional activator, yielding a 2–4-fold increase
+    in transcriptional output validated across multiple cellular contexts.
 
     '
-  invariant_exploited: 'The mutational spectrum is non-uniform: UV-induced C>T transitions at dipyrimidine
-    sites are highly recurrent, and two independent positions within 100 bp of the transcription start
-    site happen to generate the identical 11-bp motif, making convergence on the same regulatory outcome
-    statistically probable under the existing mutational pressure.
+  invariant_exploited: 'The mutational spectrum is non-uniform: UV-induced C>T transitions
+    at dipyrimidine sites are highly recurrent, and two independent positions within
+    100 bp of the transcription start site happen to generate the identical 11-bp
+    motif, making convergence on the same regulatory outcome statistically probable
+    under the existing mutational pressure.
 
     '
-  cost_paid: 'Requires whole-genome sequencing (not just exome) at high depth to detect noncoding somatic
-    mutations; functional validation requires reporter assays across multiple cell contexts to confirm
-    transcriptional activation; mutual exclusivity must be confirmed to rule out trivial co-occurrence.
+  cost_paid: 'Requires whole-genome sequencing (not just exome) at high depth to detect
+    noncoding somatic mutations; functional validation requires reporter assays across
+    multiple cell contexts to confirm transcriptional activation; mutual exclusivity
+    must be confirmed to rule out trivial co-occurrence.
 
     '
   preconditions:
-  - A regulatory region exists within a short window (≤100 bp) of a transcription start site where a single-nucleotide
-    change can create a known consensus binding motif
-  - The mutational process generating the tumor type produces recurrent C>T transitions at dipyrimidine
-    motifs (e.g., UV-signature mutations)
-  - The target gene's upregulation confers a selective growth advantage (functional consequence is required
-    for recurrence)
+  - A regulatory region exists within a short window (≤100 bp) of a transcription
+    start site where a single-nucleotide change can create a known consensus binding
+    motif
+  - The mutational process generating the tumor type produces recurrent C>T transitions
+    at dipyrimidine motifs (e.g., UV-signature mutations)
+  - The target gene's upregulation confers a selective growth advantage (functional
+    consequence is required for recurrence)
   failure_modes:
-  - If the mutational spectrum does not favor the specific nucleotide change needed to create the motif,
-    recurrence will not be observed even if the motif would be functional
-  - If the regulatory region is already structurally altered (amplification, deletion, methylation), the
-    point mutation's effect is masked or redundant
-  - If the created motif is bound by a repressor rather than an activator in the relevant cellular context,
-    the transcriptional consequence is inverted
+  - If the mutational spectrum does not favor the specific nucleotide change needed
+    to create the motif, recurrence will not be observed even if the motif would be
+    functional
+  - If the regulatory region is already structurally altered (amplification, deletion,
+    methylation), the point mutation's effect is masked or redundant
+  - If the created motif is bound by a repressor rather than an activator in the relevant
+    cellular context, the transcriptional consequence is inverted
 sources:
 - id: PMC-4423787
   title: Highly Recurrent TERT Promoter Mutations in Human Melanoma
@@ -149,7 +164,6 @@ solves:
 - P-highly-recurrent-tert-promoter-mutations-in-human-melano
 uses:
 - whole-genome-noncoding-scan-for-recurrent-somatic-drivers
-- targeted_molecular_or_genetic_perturbation
 breaks_obstacle:
 - coding-region-only-mutation-ascertainment-bias
 depends_on: []

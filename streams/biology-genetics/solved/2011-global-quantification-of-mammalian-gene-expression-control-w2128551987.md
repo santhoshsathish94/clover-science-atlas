@@ -12,133 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ccab9e22143e47f3d2f4181ab5a04da44454737f2aea89e9b41a14e1216ff493
-one_sentence_insight: Protein abundance in mammalian cells is controlled primarily by translation rate,
-  not mRNA level or protein degradation rate.
-the_trick: Parallel metabolic pulse labeling with amino acids and 4sU in a single population of exponentially
-  growing non-synchronized mouse fibroblasts allowed simultaneous measurement of protein and mRNA turnover
-  for over 5,000 genes. Coupling LC-MS/MS proteomics with mRNA sequencing in the same experiment eliminated
-  the cross-experiment confound that had plagued all prior comparisons.
-counterfactual: Without parallel measurement in a single experiment, protein and mRNA data come from different
-  times, labs, and conditions, making it impossible to distinguish true biological decorrelation from
-  experimental noise or temporal drift. The dominant role of translation rate constants would remain hidden
-  because the confounding variance from non-parallel experiments swamps the signal.
+one_sentence_insight: Protein abundance in mammalian cells is controlled primarily
+  by translation rate, not mRNA level or protein degradation rate.
+the_trick: Parallel metabolic pulse labeling with amino acids and 4sU in a single
+  population of exponentially growing non-synchronized mouse fibroblasts allowed simultaneous
+  measurement of protein and mRNA turnover for over 5,000 genes. Coupling LC-MS/MS
+  proteomics with mRNA sequencing in the same experiment eliminated the cross-experiment
+  confound that had plagued all prior comparisons.
+counterfactual: Without parallel measurement in a single experiment, protein and mRNA
+  data come from different times, labs, and conditions, making it impossible to distinguish
+  true biological decorrelation from experimental noise or temporal drift. The dominant
+  role of translation rate constants would remain hidden because the confounding variance
+  from non-parallel experiments swamps the signal.
 enabling_conditions:
-- Parallel metabolic pulse labeling with amino acids and 4sU in a single non-synchronized cell population
-- High-performance LC-MS/MS capable of identifying and quantifying thousands of proteins simultaneously
+- Parallel metabolic pulse labeling with amino acids and 4sU in a single non-synchronized
+  cell population
+- High-performance LC-MS/MS capable of identifying and quantifying thousands of proteins
+  simultaneously
 - mRNA sequencing (RNA-seq) replacing less accurate microarray-based mRNA measurement
-- Exponentially growing mouse fibroblasts as a well-characterized mammalian model system
+- Exponentially growing mouse fibroblasts as a well-characterized mammalian model
+  system
 - Independent replicate experiment to validate half-life and level measurements
 problem_structure:
-  objects: Steady-state mRNA copy numbers per cell, protein copy numbers per cell, mRNA half-lives, protein
-    half-lives, and translation rate constants for thousands of genes in a mammalian cell population.
-  unknown: The relative contribution of transcription/mRNA stability, translation rate, and protein degradation
-    rate to the variance in steady-state protein abundance across the genome.
-  constraints: Protein and mRNA measurements must come from the same experiment under identical conditions;
-    protein degradation rates are slow (median half-life 46 h) relative to mRNA half-lives (median 9 h);
-    translation rate constants saturate around 180 protein copies per mRNA per hour; population-averaged
-    data may not reflect single-cell regulation.
-  objective: Maximize the fraction of protein abundance variance explained by a mechanistic model combining
-    mRNA levels, translation rates, and protein degradation rates, validated against independent replicate
-    data.
-  regime: Genome-scale mammalian steady-state gene expression in exponentially growing non-synchronized
-    fibroblast populations, covering over 5,000 genes simultaneously.
+  objects: Steady-state mRNA copy numbers per cell, protein copy numbers per cell,
+    mRNA half-lives, protein half-lives, and translation rate constants for thousands
+    of genes in a mammalian cell population.
+  unknown: The relative contribution of transcription/mRNA stability, translation
+    rate, and protein degradation rate to the variance in steady-state protein abundance
+    across the genome.
+  constraints: Protein and mRNA measurements must come from the same experiment under
+    identical conditions; protein degradation rates are slow (median half-life 46
+    h) relative to mRNA half-lives (median 9 h); translation rate constants saturate
+    around 180 protein copies per mRNA per hour; population-averaged data may not
+    reflect single-cell regulation.
+  objective: Maximize the fraction of protein abundance variance explained by a mechanistic
+    model combining mRNA levels, translation rates, and protein degradation rates,
+    validated against independent replicate data.
+  regime: Genome-scale mammalian steady-state gene expression in exponentially growing
+    non-synchronized fibroblast populations, covering over 5,000 genes simultaneously.
   invariants: The core identity protein_level = mRNA_level × translation_rate / protein_degradation_rate
-    holds at steady state; protein half-lives are uncorrelated with mRNA half-lives (R² = 0.02); translation
-    rate constants are the dominant variable controlling protein level variance.
+    holds at steady state; protein half-lives are uncorrelated with mRNA half-lives
+    (R² = 0.02); translation rate constants are the dominant variable controlling
+    protein level variance.
 failed_attempts:
-- approach: Comparing protein levels from one experiment to mRNA levels from a different experiment at
-    a different time in a different lab
+- approach: Comparing protein levels from one experiment to mRNA levels from a different
+    experiment at a different time in a different lab
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Protein and mRNA data were never measured in parallel under identical conditions, so
-    the observed poor correlation could not be attributed to biology versus experimental noise, temporal
-    drift, or lab-specific artifacts.
+  why_it_failed: Protein and mRNA data were never measured in parallel under identical
+    conditions, so the observed poor correlation could not be attributed to biology
+    versus experimental noise, temporal drift, or lab-specific artifacts.
   span: s:005
-- approach: Small-scale studies limited to a few hundred genes using microarrays for mRNA measurement
+- approach: Small-scale studies limited to a few hundred genes using microarrays for
+    mRNA measurement
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Microarray-based mRNA measurement was less accurate than sequencing, and sample sizes
-    of a few hundred genes were too small to reveal genome-scale regulatory patterns or statistically
-    robust correlations.
+  why_it_failed: Microarray-based mRNA measurement was less accurate than sequencing,
+    and sample sizes of a few hundred genes were too small to reveal genome-scale
+    regulatory patterns or statistically robust correlations.
   span: s:005
-- approach: Studies using artificial fusion proteins with tags to track protein abundance and stability
+- approach: Studies using artificial fusion proteins with tags to track protein abundance
+    and stability
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Tagging proteins with fluorescent or affinity tags can alter their stability and localization,
-    introducing systematic measurement bias that confounds the relationship between native protein levels
-    and mRNA levels.
+  why_it_failed: Tagging proteins with fluorescent or affinity tags can alter their
+    stability and localization, introducing systematic measurement bias that confounds
+    the relationship between native protein levels and mRNA levels.
   span: s:006
-- approach: Genome-wide studies performed in bacteria or yeast rather than mammalian cells
+- approach: Genome-wide studies performed in bacteria or yeast rather than mammalian
+    cells
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prokaryotic and unicellular eukaryotic regulatory mechanisms differ substantially from
-    those in higher eukaryotes, so conclusions about the relative control of protein abundance do not
-    transfer to mammalian biology.
+  why_it_failed: Prokaryotic and unicellular eukaryotic regulatory mechanisms differ
+    substantially from those in higher eukaryotes, so conclusions about the relative
+    control of protein abundance do not transfer to mammalian biology.
   span: s:005
 operator_interface:
   requires:
-  - A two-layer abundance system where a downstream molecular species is produced from an upstream template
-    at a measurable rate constant and decays at its own rate
-  - Ability to independently pulse-label and track turnover of both layers in the same population under
-    identical conditions
-  - Steady-state or near-steady-state assumption so that abundance equals production rate divided by degradation
+  - A two-layer abundance system where a downstream molecular species is produced
+    from an upstream template at a measurable rate constant and decays at its own
     rate
+  - Ability to independently pulse-label and track turnover of both layers in the
+    same population under identical conditions
+  - Steady-state or near-steady-state assumption so that abundance equals production
+    rate divided by degradation rate
   produces:
-  - Per-gene decomposition of downstream abundance variance into contributions from upstream template
-    level, production rate constant, and degradation rate constant
-  - Quantitative prediction of downstream abundance from upstream template plus production rate, validated
-    out-of-sample
+  - Per-gene decomposition of downstream abundance variance into contributions from
+    upstream template level, production rate constant, and degradation rate constant
+  - Quantitative prediction of downstream abundance from upstream template plus production
+    rate, validated out-of-sample
   conflicts_with:
-  - Systems far from steady state where degradation rate is condition-dependent and cannot be treated
-    as a constant
-  - Single-cell or perturbation contexts where population-averaged degradation rates do not hold and per-cell
-    stochasticity dominates
+  - Systems far from steady state where degradation rate is condition-dependent and
+    cannot be treated as a constant
+  - Single-cell or perturbation contexts where population-averaged degradation rates
+    do not hold and per-cell stochasticity dominates
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'A two-layer kinetic identity (downstream = upstream × production_rate / degradation_rate)
-    is used to reparameterize observed downstream abundance into additive variance contributions from
-    each factor, revealing which factor dominates control by comparing the variance explained when each
-    factor is included or excluded.
+  abstract_form: 'A two-layer kinetic identity (downstream = upstream × production_rate
+    / degradation_rate) is used to reparameterize observed downstream abundance into
+    additive variance contributions from each factor, revealing which factor dominates
+    control by comparing the variance explained when each factor is included or excluded.
 
     '
-  before_state: 'Two molecular layers (upstream template abundance and downstream product abundance) measured
-    independently across N entities, with turnover rates for each layer measured in parallel. Downstream
-    abundance shows only moderate correlation with upstream abundance (R² ≈ 0.41), leaving most variance
-    unexplained.
+  before_state: 'Two molecular layers (upstream template abundance and downstream
+    product abundance) measured independently across N entities, with turnover rates
+    for each layer measured in parallel. Downstream abundance shows only moderate
+    correlation with upstream abundance (R² ≈ 0.41), leaving most variance unexplained.
 
     '
-  obstacle: 'The dominant regulatory factor (production rate constant) is unmeasured or unmeasured at
-    scale, so the downstream abundance cannot be predicted from upstream abundance alone, and the apparent
-    poor correlation is misattributed to noise rather than to a missing multiplicative factor.
+  obstacle: 'The dominant regulatory factor (production rate constant) is unmeasured
+    or unmeasured at scale, so the downstream abundance cannot be predicted from upstream
+    abundance alone, and the apparent poor correlation is misattributed to noise rather
+    than to a missing multiplicative factor.
 
     '
-  transformation: 'Measure the production rate constant for each entity via parallel pulse labeling, then
-    reparameterize the steady-state identity so that downstream abundance is expressed as upstream × production_rate
-    / degradation_rate. Compute variance explained (R²) with and without each factor to identify the dominant
+  transformation: 'Measure the production rate constant for each entity via parallel
+    pulse labeling, then reparameterize the steady-state identity so that downstream
+    abundance is expressed as upstream × production_rate / degradation_rate. Compute
+    variance explained (R²) with and without each factor to identify the dominant
     control layer.
 
     '
-  invariant_exploited: 'Multiplicative decomposition of a steady-state ratio: if downstream = upstream
-    × k_prod / k_deg, then log(downstream) = log(upstream) + log(k_prod) − log(k_deg), making each factor''s
-    contribution additive in log-space and separable by variance decomposition.
+  invariant_exploited: 'Multiplicative decomposition of a steady-state ratio: if downstream
+    = upstream × k_prod / k_deg, then log(downstream) = log(upstream) + log(k_prod)
+    − log(k_deg), making each factor''s contribution additive in log-space and separable
+    by variance decomposition.
 
     '
-  cost_paid: 'Requires simultaneous large-scale measurement of turnover rates for both layers (dual pulse
-    labeling + mass spectrometry + RNA sequencing), which is experimentally expensive and limited to exponentially
-    growing populations; population averaging obscures single-cell heterogeneity.
+  cost_paid: 'Requires simultaneous large-scale measurement of turnover rates for
+    both layers (dual pulse labeling + mass spectrometry + RNA sequencing), which
+    is experimentally expensive and limited to exponentially growing populations;
+    population averaging obscures single-cell heterogeneity.
 
     '
   preconditions:
   - Both layers must reach steady state or near-steady state within the labeling window
-  - Production and degradation rates must be measurable independently via pulse-chase or pulse-label protocols
-  - The multiplicative kinetic identity must hold (first-order production and degradation kinetics)
+  - Production and degradation rates must be measurable independently via pulse-chase
+    or pulse-label protocols
+  - The multiplicative kinetic identity must hold (first-order production and degradation
+    kinetics)
   failure_modes:
-  - Non-steady-state conditions (e.g., rapid perturbation, cell cycle arrest) where degradation rates
-    become condition-dependent and the identity breaks
-  - Single-cell regime where stochastic bursts in production rate dominate and population-averaged rate
-    constants lose meaning
-  - Entities where the production rate constant saturates at a maximum, compressing dynamic range and
-    reducing the variance explained by the production-rate term
+  - Non-steady-state conditions (e.g., rapid perturbation, cell cycle arrest) where
+    degradation rates become condition-dependent and the identity breaks
+  - Single-cell regime where stochastic bursts in production rate dominate and population-averaged
+    rate constants lose meaning
+  - Entities where the production rate constant saturates at a maximum, compressing
+    dynamic range and reducing the variance explained by the production-rate term
 sources:
 - id: W2128551987
   title: Global quantification of mammalian gene expression control
@@ -147,7 +166,6 @@ solves:
 - P-global-quantification-of-mammalian-gene-expression-contr
 uses:
 - parallel-metabolic-pulse-labeling
-- targeted-molecular-or-genetic-perturbation
 breaks_obstacle:
 - noisy-per-unit-variance-from-few-replicates
 depends_on: []

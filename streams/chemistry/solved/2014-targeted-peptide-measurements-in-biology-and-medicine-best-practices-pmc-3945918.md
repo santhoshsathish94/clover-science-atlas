@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3945918
 kind: solved_problem
-title: 'Targeted Peptide Measurements in Biology and Medicine: Best Practices for Mass Spectrometry-based
-  Assay Development Using a Fit-for-Purpose Approach'
+title: 'Targeted Peptide Measurements in Biology and Medicine: Best Practices for
+  Mass Spectrometry-based Assay Development Using a Fit-for-Purpose Approach'
 year: 2014
 streams:
 - chemistry
@@ -13,152 +13,173 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: af6cb89f797e87e271701427ca3ace970585c96509944f61bf76dca39adb793c
-one_sentence_insight: Targeted mass spectrometry assays for peptides become trustworthy only when their
-  analytical validation stringency is proportioned to a clearly defined purpose tier.
-the_trick: Instead of demanding a single universal validation standard, the framework sorts assays into
-  three Tiers—clinical/regulatory (Tier 1), biological discovery follow-up (Tier 2), and semi-quantitative
-  label-free (Tier 3)—each with a proportionate set of evidence requirements. Tier 1 and Tier 2 mandate
-  stable isotope-labeled internal standards processed identically to the analyte, so that sample-preparation
-  losses and ion-suppression effects cancel in the peak-area ratio. Tier 3 substitutes layered circumstantial
-  evidence (fragment co-elution, ion-ratio agreement, retention-time correlation, replicate repeatability)
-  for the missing internal standard.
-counterfactual: Without the tiered framework, labs would continue applying wildly inconsistent and undocumented
-  validation criteria, publishing assays whose reliability cannot be judged by readers or reviewers. Researchers
-  would be unable to replicate or adopt published targeted-MS results, and the field would lack any principled
+one_sentence_insight: Targeted mass spectrometry assays for peptides become trustworthy
+  only when their analytical validation stringency is proportioned to a clearly defined
+  purpose tier.
+the_trick: Instead of demanding a single universal validation standard, the framework
+  sorts assays into three Tiers—clinical/regulatory (Tier 1), biological discovery
+  follow-up (Tier 2), and semi-quantitative label-free (Tier 3)—each with a proportionate
+  set of evidence requirements. Tier 1 and Tier 2 mandate stable isotope-labeled internal
+  standards processed identically to the analyte, so that sample-preparation losses
+  and ion-suppression effects cancel in the peak-area ratio. Tier 3 substitutes layered
+  circumstantial evidence (fragment co-elution, ion-ratio agreement, retention-time
+  correlation, replicate repeatability) for the missing internal standard.
+counterfactual: Without the tiered framework, labs would continue applying wildly
+  inconsistent and undocumented validation criteria, publishing assays whose reliability
+  cannot be judged by readers or reviewers. Researchers would be unable to replicate
+  or adopt published targeted-MS results, and the field would lack any principled
   way to distinguish clinical-grade from exploratory measurements.
 enabling_conditions:
-- Stable isotope-labeled internal standards available for each target analyte (Tier 1 and Tier 2)
-- Triple quadrupole mass spectrometers capable of MRM/SRM monitoring of multiple fragment ions per precursor
-- Consensus among diagnostic companies, clinical labs, biomarker verification labs, and small-molecule
-  MRM practitioners (NIH workshop, June 2013)
+- Stable isotope-labeled internal standards available for each target analyte (Tier
+  1 and Tier 2)
+- Triple quadrupole mass spectrometers capable of MRM/SRM monitoring of multiple fragment
+  ions per precursor
+- Consensus among diagnostic companies, clinical labs, biomarker verification labs,
+  and small-molecule MRM practitioners (NIH workshop, June 2013)
 - Retention time standards added to each sample to enable cross-experiment correlation
-- Transparent reporting requirements mandating full analytical validation data as supplements
+- Transparent reporting requirements mandating full analytical validation data as
+  supplements
 problem_structure:
-  objects: Tryptic peptides in complex biological matrices (plasma, tissue, cell lysate), each characterized
-    by precursor mass-to-charge ratio, fragment ion ratios, and retention time; stable isotope-labeled
-    internal standard peptides; calibration curves relating peak-area ratios to known concentrations.
-  unknown: The true concentration of a target peptide in a biological sample, and the confidence level
-    (selectivity, precision, accuracy) with which that concentration is determined.
-  constraints: MRM monitors only 3–5 fragment ions per precursor chosen for abundance rather than sequence
-    informativeness, yielding little sequence information; peptides with similar precursor m/z (±1.5)
-    in complex matrices can produce overlapping fragment ions causing false positives; ion suppression
-    in complex matrices biases endogenous signal without co-processed internal standards.
-  objective: Maximize confidence in analyte identity and quantitative accuracy proportionate to the assay's
-    intended use, while keeping validation cost feasible for the tier.
-  regime: Complex biological matrices at low-to-moderate peptide concentrations; multiplexed targeted-MS
-    experiments on triple quadrupole instruments; ranges from regulatory-grade clinical diagnostics (Tier
-    1) to semi-quantitative discovery proteomics (Tier 3).
-  invariants: The peak-area ratio of labeled internal standard to endogenous analyte is invariant to sample-preparation
-    losses and instrument variability when both peptides are processed identically; fragment-ion co-elution
-    profile and relative ion ratios are characteristic of a given peptide sequence under fixed chromatographic
+  objects: Tryptic peptides in complex biological matrices (plasma, tissue, cell lysate),
+    each characterized by precursor mass-to-charge ratio, fragment ion ratios, and
+    retention time; stable isotope-labeled internal standard peptides; calibration
+    curves relating peak-area ratios to known concentrations.
+  unknown: The true concentration of a target peptide in a biological sample, and
+    the confidence level (selectivity, precision, accuracy) with which that concentration
+    is determined.
+  constraints: MRM monitors only 3–5 fragment ions per precursor chosen for abundance
+    rather than sequence informativeness, yielding little sequence information; peptides
+    with similar precursor m/z (±1.5) in complex matrices can produce overlapping
+    fragment ions causing false positives; ion suppression in complex matrices biases
+    endogenous signal without co-processed internal standards.
+  objective: Maximize confidence in analyte identity and quantitative accuracy proportionate
+    to the assay's intended use, while keeping validation cost feasible for the tier.
+  regime: Complex biological matrices at low-to-moderate peptide concentrations; multiplexed
+    targeted-MS experiments on triple quadrupole instruments; ranges from regulatory-grade
+    clinical diagnostics (Tier 1) to semi-quantitative discovery proteomics (Tier
+    3).
+  invariants: The peak-area ratio of labeled internal standard to endogenous analyte
+    is invariant to sample-preparation losses and instrument variability when both
+    peptides are processed identically; fragment-ion co-elution profile and relative
+    ion ratios are characteristic of a given peptide sequence under fixed chromatographic
     conditions.
 failed_attempts:
-- approach: Reliance on umbrella terms like MRM, SRM, or targeted MS as implicit guarantees of result
-    reliability without documented analytical validation.
+- approach: Reliance on umbrella terms like MRM, SRM, or targeted MS as implicit guarantees
+    of result reliability without documented analytical validation.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These umbrella terms conveyed an erroneous message that results were unquestionably correct,
-    when in reality reliability depended entirely on the extent of analytical validation, which was rarely
-    documented or standardized.
+  why_it_failed: These umbrella terms conveyed an erroneous message that results were
+    unquestionably correct, when in reality reliability depended entirely on the extent
+    of analytical validation, which was rarely documented or standardized.
   span: s:003
-- approach: Direct transfer of small-molecule MS assay development practices to peptide and protein assays
-    without adaptation.
+- approach: Direct transfer of small-molecule MS assay development practices to peptide
+    and protein assays without adaptation.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Unlike small-molecule MS, MRM on peptides monitors only 3–5 fragment ions chosen for
-    abundance rather than sequence informativeness, yielding little-to-no sequence information; peptides
-    with similar precursor m/z in complex matrices can produce overlapping fragment ions, generating false
-    positives that small-molecule practices do not address.
+  why_it_failed: Unlike small-molecule MS, MRM on peptides monitors only 3–5 fragment
+    ions chosen for abundance rather than sequence informativeness, yielding little-to-no
+    sequence information; peptides with similar precursor m/z in complex matrices
+    can produce overlapping fragment ions, generating false positives that small-molecule
+    practices do not address.
   span: s:004
-- approach: Publication of targeted-MS results without clear documentation of analytical methods or assay
-    performance criteria.
+- approach: Publication of targeted-MS results without clear documentation of analytical
+    methods or assay performance criteria.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Published papers frequently lacked sufficient information for readers to establish confidence
-    that the tests worked as intended or to apply them in their own labs, making it difficult if not impossible
-    for reviewers and readers to have confidence that the results were valid.
+  why_it_failed: Published papers frequently lacked sufficient information for readers
+    to establish confidence that the tests worked as intended or to apply them in
+    their own labs, making it difficult if not impossible for reviewers and readers
+    to have confidence that the results were valid.
   span: s:005
 operator_interface:
   requires:
-  - A predefined set of target analytes with known or hypothesized identities in a complex mixture
-  - A declared analytical purpose (clinical, discovery, or semi-quantitative) that determines validation
-    tier
-  - Access to a reference signal channel (isotope-labeled standard or authentic standard spectrum) for
-    each target analyte, or explicit acceptance of label-free evidence stacking
+  - A predefined set of target analytes with known or hypothesized identities in a
+    complex mixture
+  - A declared analytical purpose (clinical, discovery, or semi-quantitative) that
+    determines validation tier
+  - Access to a reference signal channel (isotope-labeled standard or authentic standard
+    spectrum) for each target analyte, or explicit acceptance of label-free evidence
+    stacking
   produces:
-  - Tier-calibrated quantitative measurements with documented precision, accuracy, and selectivity bounds
-    appropriate to the declared purpose
-  - A reproducible validation dossier (calibration curves, interference tests, LOD/LOQ, linearity) or
-    a layered-evidence confidence report
+  - Tier-calibrated quantitative measurements with documented precision, accuracy,
+    and selectivity bounds appropriate to the declared purpose
+  - A reproducible validation dossier (calibration curves, interference tests, LOD/LOQ,
+    linearity) or a layered-evidence confidence report
   conflicts_with:
-  - When no reference signal channel exists and fewer than two independent evidence layers are available,
-    quantification is unanchored and unreliable
-  - When the declared purpose is clinical but the validation tier is below Tier 1, regulatory-grade accuracy
-    cannot be guaranteed
+  - When no reference signal channel exists and fewer than two independent evidence
+    layers are available, quantification is unanchored and unreliable
+  - When the declared purpose is clinical but the validation tier is below Tier 1,
+    regulatory-grade accuracy cannot be guaranteed
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous measurement problem is reduced to a tiered validation interface by mapping
-    each instance onto one of three predefined stringency levels, where each level dictates a proportionate
-    set of calibration, interference-testing, and evidence-stacking requirements that transform an uncalibrated
-    signal into a purpose-calibrated quantitative estimate.
+  abstract_form: 'A heterogeneous measurement problem is reduced to a tiered validation
+    interface by mapping each instance onto one of three predefined stringency levels,
+    where each level dictates a proportionate set of calibration, interference-testing,
+    and evidence-stacking requirements that transform an uncalibrated signal into
+    a purpose-calibrated quantitative estimate.
 
     '
-  before_state: 'A complex mixture containing many co-eluting or mass-overlapping components, each producing
-    a noisy signal with unknown contribution from interfering species; no agreed-upon criterion exists
-    for what constitutes a reliable measurement, so results are reported without calibrated confidence
-    bounds.
+  before_state: 'A complex mixture containing many co-eluting or mass-overlapping
+    components, each producing a noisy signal with unknown contribution from interfering
+    species; no agreed-upon criterion exists for what constitutes a reliable measurement,
+    so results are reported without calibrated confidence bounds.
 
     '
-  obstacle: 'The measurement channel is underdetermined: a small number of monitored observables per target
-    cannot uniquely identify the target in a high-dimensional interfering background, and without a tiered
-    validation protocol, the same raw signal can be over-interpreted (claimed as clinically actionable)
-    or under-interpreted (discarded despite adequate evidence), making reproducibility impossible to assess.
+  obstacle: 'The measurement channel is underdetermined: a small number of monitored
+    observables per target cannot uniquely identify the target in a high-dimensional
+    interfering background, and without a tiered validation protocol, the same raw
+    signal can be over-interpreted (claimed as clinically actionable) or under-interpreted
+    (discarded despite adequate evidence), making reproducibility impossible to assess.
 
     '
-  transformation: '(1) Classify the analytical goal into one of three tiers by a decision rule mapping
-    purpose to stringency. (2) For each tier, apply a proportionate calibration operator: Tier 1 and Tier
-    2 inject a known reference signal per analyte and compute a ratio-based estimate that cancels common-mode
-    noise; Tier 3 stacks independent evidence layers (co-elution, spectral agreement, retention-time correlation,
-    replicate consistency) to build confidence without a reference signal. (3) Output a measurement accompanied
-    by a tier-appropriate validation dossier.
+  transformation: '(1) Classify the analytical goal into one of three tiers by a decision
+    rule mapping purpose to stringency. (2) For each tier, apply a proportionate calibration
+    operator: Tier 1 and Tier 2 inject a known reference signal per analyte and compute
+    a ratio-based estimate that cancels common-mode noise; Tier 3 stacks independent
+    evidence layers (co-elution, spectral agreement, retention-time correlation, replicate
+    consistency) to build confidence without a reference signal. (3) Output a measurement
+    accompanied by a tier-appropriate validation dossier.
 
     '
-  invariant_exploited: 'The ratio of a target signal to a co-processed reference signal is invariant under
-    common-mode perturbations (sample loss, instrument drift, matrix suppression) when the reference and
-    target experience identical processing, exploiting the algebraic identity that shared multiplicative
-    noise cancels in a ratio.
+  invariant_exploited: 'The ratio of a target signal to a co-processed reference signal
+    is invariant under common-mode perturbations (sample loss, instrument drift, matrix
+    suppression) when the reference and target experience identical processing, exploiting
+    the algebraic identity that shared multiplicative noise cancels in a ratio.
 
     '
-  cost_paid: 'Tier 1 and Tier 2 require synthesis or acquisition of a distinct reference standard for
-    every analyte, scaling linearly with analyte count; Tier 3 avoids this cost but sacrifices independent
-    identity confirmation, making it vulnerable to false positives when any evidence layer is missing.
-    The tiered framework itself imposes a meta-cost of upfront purpose declaration and tier-appropriate
-    documentation.
+  cost_paid: 'Tier 1 and Tier 2 require synthesis or acquisition of a distinct reference
+    standard for every analyte, scaling linearly with analyte count; Tier 3 avoids
+    this cost but sacrifices independent identity confirmation, making it vulnerable
+    to false positives when any evidence layer is missing. The tiered framework itself
+    imposes a meta-cost of upfront purpose declaration and tier-appropriate documentation.
 
     '
   preconditions:
-  - Each target analyte must be distinguishable by at least one measurable observable (mass-to-charge
-    ratio, retention time, or fragment pattern) from the bulk of the mixture
-  - For Tier 1 and Tier 2, a reference signal must be obtainable that co-elutes and co-processes with
-    the target analyte
-  - The analytical purpose must be declared before assay development begins, fixing the validation tier
+  - Each target analyte must be distinguishable by at least one measurable observable
+    (mass-to-charge ratio, retention time, or fragment pattern) from the bulk of the
+    mixture
+  - For Tier 1 and Tier 2, a reference signal must be obtainable that co-elutes and
+    co-processes with the target analyte
+  - The analytical purpose must be declared before assay development begins, fixing
+    the validation tier
   failure_modes:
-  - When a reference signal does not perfectly co-elute or co-process with the target (e.g., differential
-    suppression), the ratio-based cancellation is incomplete and introduces systematic bias proportional
-    to the differential suppression factor
-  - When Tier 3 evidence layers are incomplete (e.g., only one of four layers present), false-positive
-    identifications cannot be ruled out because no independent confirmation channel exists
-  - When the declared purpose is misclassified (e.g., a Tier 3 assay used for clinical decisions), the
-    validation is insufficient for the actual use case, producing unquantified error
+  - When a reference signal does not perfectly co-elute or co-process with the target
+    (e.g., differential suppression), the ratio-based cancellation is incomplete and
+    introduces systematic bias proportional to the differential suppression factor
+  - When Tier 3 evidence layers are incomplete (e.g., only one of four layers present),
+    false-positive identifications cannot be ruled out because no independent confirmation
+    channel exists
+  - When the declared purpose is misclassified (e.g., a Tier 3 assay used for clinical
+    decisions), the validation is insufficient for the actual use case, producing
+    unquantified error
 sources:
 - id: PMC-3945918
-  title: 'Targeted Peptide Measurements in Biology and Medicine: Best Practices for Mass Spectrometry-based
-    Assay Development Using a Fit-for-Purpose Approach'
+  title: 'Targeted Peptide Measurements in Biology and Medicine: Best Practices for
+    Mass Spectrometry-based Assay Development Using a Fit-for-Purpose Approach'
   url: https://doi.org/10.1074/mcp.m113.036095
 solves:
 - P-targeted-peptide-measurements-in-biology-and-medicine-be
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - uncalibrated-measurement-reliability
 depends_on: []

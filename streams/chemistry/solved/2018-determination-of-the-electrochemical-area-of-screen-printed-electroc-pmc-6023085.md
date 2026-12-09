@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6023085
 kind: solved_problem
-title: Determination of the Electrochemical Area of Screen-Printed Electrochemical Sensing Platforms
+title: Determination of the Electrochemical Area of Screen-Printed Electrochemical
+  Sensing Platforms
 year: 2018
 streams:
 - chemistry
@@ -12,163 +13,181 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: bb8579b3cdd92b9b42005124851432f2832297eb1eb28f00b7c9ecdce4308dc6
-one_sentence_insight: The real electroactive area of screen-printed electrodes varies wildly (75–145 %)
-  depending on probe choice and technique, and only near-ideal outer-sphere probes with chronocoulometry
-  give reliable values.
-the_trick: Use chronocoulometry with a near-ideal outer-sphere redox probe (RuHex) whose electron transfer
-  is purely diffusion-controlled, then plot charge versus t^½ via the Anson equation; the slope directly
-  yields the electroactive area. This avoids the long chain of experimental parameters—scan rate, reversibility
-  classification, diffusion-coefficient uncertainty—that complicate cyclic voltammetry and inflate apparent
-  area when inner-sphere probes with adsorption artefacts are used.
-counterfactual: If one blindly applies the Randles–Ševčik equation with an inner-sphere probe such as
-  ascorbic acid, adsorption and non-ideal electron-transfer kinetics inflate the apparent signal, yielding
-  %Real values up to 145–161 % and grossly overestimating the true electroactive surface.
+one_sentence_insight: The real electroactive area of screen-printed electrodes varies
+  wildly (75–145 %) depending on probe choice and technique, and only near-ideal outer-sphere
+  probes with chronocoulometry give reliable values.
+the_trick: Use chronocoulometry with a near-ideal outer-sphere redox probe (RuHex)
+  whose electron transfer is purely diffusion-controlled, then plot charge versus
+  t^½ via the Anson equation; the slope directly yields the electroactive area. This
+  avoids the long chain of experimental parameters—scan rate, reversibility classification,
+  diffusion-coefficient uncertainty—that complicate cyclic voltammetry and inflate
+  apparent area when inner-sphere probes with adsorption artefacts are used.
+counterfactual: If one blindly applies the Randles–Ševčik equation with an inner-sphere
+  probe such as ascorbic acid, adsorption and non-ideal electron-transfer kinetics
+  inflate the apparent signal, yielding %Real values up to 145–161 % and grossly overestimating
+  the true electroactive surface.
 enabling_conditions:
-- The redox probe must be a near-ideal outer-sphere species (e.g., RuHex) whose electron transfer is purely
-  diffusion-limited with no adsorption contribution.
-- The electrode must be large enough (≥4 mm radius) for planar-diffusion dominance to hold.
-- The diffusion coefficient must be known with acceptable accuracy (±13 % inherent uncertainty from Wilke–Chang
-  estimation).
-- The Anson plot must pass through the origin (after double-layer correction), confirming purely diffusion-controlled
-  mass transport.
-- Scan rate in CV must be chosen so the response remains electrochemically reversible (ΔEp ≈ 57 mV).
+- The redox probe must be a near-ideal outer-sphere species (e.g., RuHex) whose electron
+  transfer is purely diffusion-limited with no adsorption contribution.
+- The electrode must be large enough (≥4 mm radius) for planar-diffusion dominance
+  to hold.
+- The diffusion coefficient must be known with acceptable accuracy (±13 % inherent
+  uncertainty from Wilke–Chang estimation).
+- The Anson plot must pass through the origin (after double-layer correction), confirming
+  purely diffusion-controlled mass transport.
+- Scan rate in CV must be chosen so the response remains electrochemically reversible
+  (ΔEp ≈ 57 mV).
 problem_structure:
-  objects: A heterogeneous screen-printed carbon electrode with a defined geometric area, immersed in
-    an electrolyte containing a redox probe molecule. The electrode surface comprises graphite, carbon
-    black, and binder, making it electrochemically non-uniform. The redox probe is characterised by its
-    electron-transfer stoichiometry (n), diffusion coefficient (D), and inner- vs. outer-sphere classification.
-  unknown: The real electroactive surface area (Areal) of the electrode, which differs from the geometric
-    area (Ageo) due to surface heterogeneity, porosity, and binder coverage.
-  constraints: Mass transport must be purely planar-diffusion-controlled (no convection, no radial diffusion).
-    The redox probe must not adsorb onto the electrode surface. The reaction stoichiometry must be 1:1.
-    The diffusion coefficient must be independently known or reliably estimated. Temperature must be stable.
-  objective: Extract Areal from the slope of a linear plot (charge vs. t^½ for chronocoulometry, or peak
-    current vs. v^½ for CV) and express it as a percentage of geometric area (%Real) to benchmark electrode
-    quality.
-  regime: Macroscopic planar-diffusion regime on a macroelectrode (radius ≥ 4 mm) in a quiescent, isothermal
-    electrolyte. The probe concentration is dilute (1 mM) so bulk depletion is negligible over the measurement
-    window.
-  invariants: The geometric area Ageo is fixed by electrode design. The number of electrons transferred
-    (n) and the bulk concentration (C) are known constants. For a true outer-sphere probe, the Anson plot
-    intercept (after double-layer correction) is zero, invariant across scan rates and time windows within
-    the diffusion-limited regime.
+  objects: A heterogeneous screen-printed carbon electrode with a defined geometric
+    area, immersed in an electrolyte containing a redox probe molecule. The electrode
+    surface comprises graphite, carbon black, and binder, making it electrochemically
+    non-uniform. The redox probe is characterised by its electron-transfer stoichiometry
+    (n), diffusion coefficient (D), and inner- vs. outer-sphere classification.
+  unknown: The real electroactive surface area (Areal) of the electrode, which differs
+    from the geometric area (Ageo) due to surface heterogeneity, porosity, and binder
+    coverage.
+  constraints: Mass transport must be purely planar-diffusion-controlled (no convection,
+    no radial diffusion). The redox probe must not adsorb onto the electrode surface.
+    The reaction stoichiometry must be 1:1. The diffusion coefficient must be independently
+    known or reliably estimated. Temperature must be stable.
+  objective: Extract Areal from the slope of a linear plot (charge vs. t^½ for chronocoulometry,
+    or peak current vs. v^½ for CV) and express it as a percentage of geometric area
+    (%Real) to benchmark electrode quality.
+  regime: Macroscopic planar-diffusion regime on a macroelectrode (radius ≥ 4 mm)
+    in a quiescent, isothermal electrolyte. The probe concentration is dilute (1 mM)
+    so bulk depletion is negligible over the measurement window.
+  invariants: The geometric area Ageo is fixed by electrode design. The number of
+    electrons transferred (n) and the bulk concentration (C) are known constants.
+    For a true outer-sphere probe, the Anson plot intercept (after double-layer correction)
+    is zero, invariant across scan rates and time windows within the diffusion-limited
+    regime.
 failed_attempts:
-- approach: Cyclic voltammetry with inner-sphere redox probes (ascorbic acid, dopamine, NADH, capsaicin,
-    TMPD)
+- approach: Cyclic voltammetry with inner-sphere redox probes (ascorbic acid, dopamine,
+    NADH, capsaicin, TMPD)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Inner-sphere probes undergo adsorption and coupled chemical reactions at the electrode
-    surface, so the measured current conflates diffusion-controlled mass transport with surface-confined
-    charge transfer; the resulting area estimate is confounded by adsorption contributions and can overestimate
-    %Real by up to 161 %.
+  why_it_failed: Inner-sphere probes undergo adsorption and coupled chemical reactions
+    at the electrode surface, so the measured current conflates diffusion-controlled
+    mass transport with surface-confined charge transfer; the resulting area estimate
+    is confounded by adsorption contributions and can overestimate %Real by up to
+    161 %.
   span: s:026
-- approach: Cyclic voltammetry with Randles–Ševčik equation without verifying reversibility or scan-rate
-    regime
+- approach: Cyclic voltammetry with Randles–Ševčik equation without verifying reversibility
+    or scan-rate regime
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Randles–Ševčik equation assumes a reversible, planar-diffusion-controlled process;
-    at scan rates that are too fast the response becomes non-reversible and the equation breaks down,
-    while at small electrode radii (<4 mm) radial diffusion invalidates the planar-diffusion assumption
-    entirely.
+  why_it_failed: The Randles–Ševčik equation assumes a reversible, planar-diffusion-controlled
+    process; at scan rates that are too fast the response becomes non-reversible and
+    the equation breaks down, while at small electrode radii (<4 mm) radial diffusion
+    invalidates the planar-diffusion assumption entirely.
   span: s:016
-- approach: Area determination relying on Wilke–Chang estimated diffusion coefficients without uncertainty
-    quantification
+- approach: Area determination relying on Wilke–Chang estimated diffusion coefficients
+    without uncertainty quantification
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The Wilke–Chang estimation of diffusion coefficients carries an inherent ±13 % error,
-    which propagates directly into the calculated area; combined with temperature fluctuations that further
-    shift D, the area estimate becomes ill-conditioned and unreliable for cross-laboratory comparison.
+  why_it_failed: The Wilke–Chang estimation of diffusion coefficients carries an inherent
+    ±13 % error, which propagates directly into the calculated area; combined with
+    temperature fluctuations that further shift D, the area estimate becomes ill-conditioned
+    and unreliable for cross-laboratory comparison.
   span: s:017
-- approach: Applying Randles–Ševčik equations to reactions with non-1:1 stoichiometry (e.g., hydrogen
-    evolution)
+- approach: Applying Randles–Ševčik equations to reactions with non-1:1 stoichiometry
+    (e.g., hydrogen evolution)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The Randles–Ševčik equations are derived for a single-electron, single-species redox
-    event; for processes like hydrogen evolution involving 2:1 electron-to-substrate stoichiometry, the
-    current-to-area relationship is discontinuous with the assumed model, producing a systematically wrong
-    area.
+  why_it_failed: The Randles–Ševčik equations are derived for a single-electron, single-species
+    redox event; for processes like hydrogen evolution involving 2:1 electron-to-substrate
+    stoichiometry, the current-to-area relationship is discontinuous with the assumed
+    model, producing a systematically wrong area.
   span: s:018
 operator_interface:
   requires:
-  - A measurable quantity whose response to a controlled perturbation follows a known power-law in time
-    (or rate) with a single unknown amplitude proportional to the target parameter
-  - A probe whose interaction with the measurement surface is purely diffusive (no adsorption, no chemical
-    binding) so that the response function is free of additive surface-retention terms
-  - Ability to verify linearity of the transformed plot through the origin (or a known intercept) as a
-    diagnostic of probe suitability
+  - A measurable quantity whose response to a controlled perturbation follows a known
+    power-law in time (or rate) with a single unknown amplitude proportional to the
+    target parameter
+  - A probe whose interaction with the measurement surface is purely diffusive (no
+    adsorption, no chemical binding) so that the response function is free of additive
+    surface-retention terms
+  - Ability to verify linearity of the transformed plot through the origin (or a known
+    intercept) as a diagnostic of probe suitability
   produces:
-  - A single scalar estimate of the target parameter (effective active area) extracted from the slope
-    of a linearised power-law plot, validated by origin-passing linearity
-  - A binary diagnostic (probe is or is not suitable) derived from whether the linearised plot passes
-    through the origin
+  - A single scalar estimate of the target parameter (effective active area) extracted
+    from the slope of a linearised power-law plot, validated by origin-passing linearity
+  - A binary diagnostic (probe is or is not suitable) derived from whether the linearised
+    plot passes through the origin
   conflicts_with:
-  - When the probe interacts chemically or adsorbs onto the surface, the linearised plot acquires a non-zero
-    intercept and the slope-based extraction becomes inflated
-  - When the perturbation rate is too fast or too slow relative to the system's characteristic timescale,
-    the assumed power-law exponent breaks down
-  - When the system geometry violates the assumed transport regime (e.g., radial diffusion dominates over
-    planar), the prefactor of the power law is wrong
+  - When the probe interacts chemically or adsorbs onto the surface, the linearised
+    plot acquires a non-zero intercept and the slope-based extraction becomes inflated
+  - When the perturbation rate is too fast or too slow relative to the system's characteristic
+    timescale, the assumed power-law exponent breaks down
+  - When the system geometry violates the assumed transport regime (e.g., radial diffusion
+    dominates over planar), the prefactor of the power law is wrong
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: power_law_slope_extraction_with_probe_validation
-  abstract_form: 'Extract a single unknown amplitude parameter from a linearised power-law relationship
-    between a measured cumulative response and a transformed time (or rate) variable, using a carefully
-    selected probe whose interaction model is known to be purely transport-limited, and validate probe
-    suitability by confirming the linearised plot passes through the origin.
+  abstract_form: 'Extract a single unknown amplitude parameter from a linearised power-law
+    relationship between a measured cumulative response and a transformed time (or
+    rate) variable, using a carefully selected probe whose interaction model is known
+    to be purely transport-limited, and validate probe suitability by confirming the
+    linearised plot passes through the origin.
 
     '
-  before_state: 'A heterogeneous measurement surface whose effective active extent is unknown, coupled
-    to a probe species whose interaction with the surface may or may not include adsorption or chemical
-    binding contributions.
+  before_state: 'A heterogeneous measurement surface whose effective active extent
+    is unknown, coupled to a probe species whose interaction with the surface may
+    or may not include adsorption or chemical binding contributions.
 
     '
-  obstacle: 'The measured signal conflates the true active extent with surface-retention artefacts (adsorption,
-    non-ideal kinetics) and with uncertain transport-regime assumptions, making any single measurement
-    technique unreliable without independent validation of probe suitability.
+  obstacle: 'The measured signal conflates the true active extent with surface-retention
+    artefacts (adsorption, non-ideal kinetics) and with uncertain transport-regime
+    assumptions, making any single measurement technique unreliable without independent
+    validation of probe suitability.
 
     '
-  transformation: '(1) Select a probe whose interaction is known to be purely transport-limited (no adsorption).
-    (2) Apply a step perturbation and record cumulative response over time. (3) Plot cumulative response
-    versus t^(1/2) (or the appropriate power-law exponent for the transport regime). (4) Confirm linearity
-    through the origin as a diagnostic that the probe is suitable. (5) Extract the target parameter from
+  transformation: '(1) Select a probe whose interaction is known to be purely transport-limited
+    (no adsorption). (2) Apply a step perturbation and record cumulative response
+    over time. (3) Plot cumulative response versus t^(1/2) (or the appropriate power-law
+    exponent for the transport regime). (4) Confirm linearity through the origin as
+    a diagnostic that the probe is suitable. (5) Extract the target parameter from
     the slope via the known prefactor.
 
     '
-  invariant_exploited: 'For purely diffusive transport, the cumulative charge (or mass) transferred scales
-    exactly as t^(1/2) with a prefactor proportional to the active area and the bulk concentration; any
-    deviation from origin-passing linearity signals an additional surface-retention term that violates
-    this scaling.
+  invariant_exploited: 'For purely diffusive transport, the cumulative charge (or
+    mass) transferred scales exactly as t^(1/2) with a prefactor proportional to the
+    active area and the bulk concentration; any deviation from origin-passing linearity
+    signals an additional surface-retention term that violates this scaling.
 
     '
-  cost_paid: 'Requires prior knowledge of the probe''s interaction class (outer-sphere vs. inner-sphere)
-    and the diffusion coefficient (with its inherent ~13% uncertainty from estimation methods); the method
-    is limited to planar-diffusion-dominated geometries and cannot correct for radial diffusion at small
-    electrodes.
+  cost_paid: 'Requires prior knowledge of the probe''s interaction class (outer-sphere
+    vs. inner-sphere) and the diffusion coefficient (with its inherent ~13% uncertainty
+    from estimation methods); the method is limited to planar-diffusion-dominated
+    geometries and cannot correct for radial diffusion at small electrodes.
 
     '
   preconditions:
-  - A probe exists whose electron-transfer (or mass-transfer) kinetics are fast enough to be purely diffusion-limited
-    on the experimental timescale
-  - The electrode geometry is large enough relative to the diffusion length that planar (not radial) diffusion
-    dominates during the measurement window
-  - The diffusion coefficient of the probe is known to sufficient accuracy (or is independently measured)
+  - A probe exists whose electron-transfer (or mass-transfer) kinetics are fast enough
+    to be purely diffusion-limited on the experimental timescale
+  - The electrode geometry is large enough relative to the diffusion length that planar
+    (not radial) diffusion dominates during the measurement window
+  - The diffusion coefficient of the probe is known to sufficient accuracy (or is
+    independently measured)
   - The perturbation is a clean step function with no overlapping background processes
   failure_modes:
-  - Probe adsorbs onto the surface, adding a non-zero intercept to the linearised plot and inflating the
-    slope-derived area estimate (up to 60% overestimation observed)
-  - Scan rate or perturbation timescale is outside the regime where the assumed power-law exponent holds,
-    breaking the linear relationship
+  - Probe adsorbs onto the surface, adding a non-zero intercept to the linearised
+    plot and inflating the slope-derived area estimate (up to 60% overestimation observed)
+  - Scan rate or perturbation timescale is outside the regime where the assumed power-law
+    exponent holds, breaking the linear relationship
   - Electrode is too small for planar diffusion to dominate, invalidating the prefactor
-  - Temperature drifts during measurement, altering the diffusion coefficient and thus the extracted area
-  - Reaction stoichiometry is not 1:1, invalidating the assumed electron-count in the prefactor
+  - Temperature drifts during measurement, altering the diffusion coefficient and
+    thus the extracted area
+  - Reaction stoichiometry is not 1:1, invalidating the assumed electron-count in
+    the prefactor
 sources:
 - id: PMC-6023085
-  title: Determination of the Electrochemical Area of Screen-Printed Electrochemical Sensing Platforms
+  title: Determination of the Electrochemical Area of Screen-Printed Electrochemical
+    Sensing Platforms
   url: https://doi.org/10.3390/bios8020053
 solves:
 - P-determination-of-the-electrochemical-area-of-screen-prin
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - heterogeneous-surface-area-measurement
 - adsorption-contaminated-electrochemical-signal

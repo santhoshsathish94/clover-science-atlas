@@ -12,133 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: d320416b8f8bf7210a93f43f92102341b44eb6f59130eec68d05b6dca2345a80
-one_sentence_insight: Case study research in software engineering lacked shared definitions and structured
-  guidelines, causing inconsistent quality across studies that investigated contemporary phenomena in
-  their natural context.
-the_trick: Compile and adapt terminology, design phases, and reporting checklists from established methodology
-  handbooks in social science and information systems, then tailor them to software engineering's pragmatic,
-  result-oriented culture. The result is a five-phase structured process—design, protocol, data collection,
-  analysis, reporting—with explicit checklists that make each phase reviewable and repeatable.
-counterfactual: Without adapted guidelines, software engineering researchers have no shared vocabulary
-  or systematic process for case studies, so study quality degrades unpredictably and reviewers cannot
-  evaluate methodology rigor. Researchers risk missing data sources, failing to maintain a chain of evidence,
-  and producing studies whose conclusions cannot be traced back to collected data.
+one_sentence_insight: Case study research in software engineering lacked shared definitions
+  and structured guidelines, causing inconsistent quality across studies that investigated
+  contemporary phenomena in their natural context.
+the_trick: Compile and adapt terminology, design phases, and reporting checklists
+  from established methodology handbooks in social science and information systems,
+  then tailor them to software engineering's pragmatic, result-oriented culture. The
+  result is a five-phase structured process—design, protocol, data collection, analysis,
+  reporting—with explicit checklists that make each phase reviewable and repeatable.
+counterfactual: Without adapted guidelines, software engineering researchers have
+  no shared vocabulary or systematic process for case studies, so study quality degrades
+  unpredictably and reviewers cannot evaluate methodology rigor. Researchers risk
+  missing data sources, failing to maintain a chain of evidence, and producing studies
+  whose conclusions cannot be traced back to collected data.
 enabling_conditions:
-- Established methodology handbooks exist in adjacent fields (social science, information systems) providing
-  a transferable foundation of case study definitions and practices.
-- Software engineering has a pragmatic, result-oriented research culture that accepts adapted guidelines
-  rather than demanding purely philosophical justification.
-- Multiple independent data sources (interviews, observations, documentation, metrics) are available to
-  enable triangulation as a validity mechanism.
-- Case study design is inherently flexible, requiring a continuously updated protocol document rather
-  than a fixed experimental plan.
+- Established methodology handbooks exist in adjacent fields (social science, information
+  systems) providing a transferable foundation of case study definitions and practices.
+- Software engineering has a pragmatic, result-oriented research culture that accepts
+  adapted guidelines rather than demanding purely philosophical justification.
+- Multiple independent data sources (interviews, observations, documentation, metrics)
+  are available to enable triangulation as a validity mechanism.
+- Case study design is inherently flexible, requiring a continuously updated protocol
+  document rather than a fixed experimental plan.
 problem_structure:
-  objects: Case studies as empirical research units investigating contemporary software engineering phenomena
-    in their natural context; each study comprises a design, protocol, data sources, analysis methods,
-    and a report.
-  unknown: A structured, repeatable process and shared vocabulary that ensures case study quality is consistent,
-    traceable, and evaluable across the software engineering community.
-  constraints: Case study design is flexible—parameters may change mid-study—so rigid quantitative analysis
-    assumptions do not hold. A case study can never provide conclusions with statistical significance.
-    Changing objectives mid-study creates a new case study rather than a continuation.
-  objective: Produce a guideline framework that any software engineering researcher can follow to design,
-    conduct, analyze, and report a case study with full traceability from data to conclusions.
-  regime: Empirical software engineering research where phenomena are studied in situ with small samples,
-    multiple data sources, and flexible (non-fixed) research designs.
-  invariants: Triangulation strength is monotone—more converging independent sources yield stronger conclusions.
-    The chain of evidence from raw data to final conclusions must remain unbroken regardless of design
-    flexibility.
+  objects: Case studies as empirical research units investigating contemporary software
+    engineering phenomena in their natural context; each study comprises a design,
+    protocol, data sources, analysis methods, and a report.
+  unknown: A structured, repeatable process and shared vocabulary that ensures case
+    study quality is consistent, traceable, and evaluable across the software engineering
+    community.
+  constraints: Case study design is flexible—parameters may change mid-study—so rigid
+    quantitative analysis assumptions do not hold. A case study can never provide
+    conclusions with statistical significance. Changing objectives mid-study creates
+    a new case study rather than a continuation.
+  objective: Produce a guideline framework that any software engineering researcher
+    can follow to design, conduct, analyze, and report a case study with full traceability
+    from data to conclusions.
+  regime: Empirical software engineering research where phenomena are studied in situ
+    with small samples, multiple data sources, and flexible (non-fixed) research designs.
+  invariants: Triangulation strength is monotone—more converging independent sources
+    yield stronger conclusions. The chain of evidence from raw data to final conclusions
+    must remain unbroken regardless of design flexibility.
 failed_attempts:
-- approach: Relying on existing guidelines for experiments, measurements, and systematic reviews as a
-    proxy for case study methodology
+- approach: Relying on existing guidelines for experiments, measurements, and systematic
+    reviews as a proxy for case study methodology
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing guidelines covered experiments' conduct, reporting, measurements, and systematic
-    reviews, but case studies were underserved—no comprehensive methodology existed despite the term appearing
-    frequently in paper titles, leaving researchers without domain-specific process guidance.
+  why_it_failed: Existing guidelines covered experiments' conduct, reporting, measurements,
+    and systematic reviews, but case studies were underserved—no comprehensive methodology
+    existed despite the term appearing frequently in paper titles, leaving researchers
+    without domain-specific process guidance.
   span: s:002
-- approach: Using general theories to develop research direction without domain-specific adaptation
+- approach: Using general theories to develop research direction without domain-specific
+    adaptation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Using theories to develop research direction was not well established in the software
-    engineering field, as concluded in a systematic review, meaning researchers lacked the observable,
-    structured process needed to conduct rigorous case studies.
+  why_it_failed: Using theories to develop research direction was not well established
+    in the software engineering field, as concluded in a systematic review, meaning
+    researchers lacked the observable, structured process needed to conduct rigorous
+    case studies.
   span: s:010
-- approach: Conducting case studies without a structured protocol or chain-of-evidence discipline
+- approach: Conducting case studies without a structured protocol or chain-of-evidence
+    discipline
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a structured process, researchers risked missing data sources, failing to maintain
-    a chain of evidence, and producing studies whose quality could not be systematically evaluated by
-    reviewers or readers.
+  why_it_failed: Without a structured process, researchers risked missing data sources,
+    failing to maintain a chain of evidence, and producing studies whose quality could
+    not be systematically evaluated by reviewers or readers.
   span: s:011
 operator_interface:
   requires:
-  - A contemporary phenomenon studied in its natural context (no controlled manipulation of variables)
+  - A contemporary phenomenon studied in its natural context (no controlled manipulation
+    of variables)
   - Access to multiple independent data sources enabling triangulation
-  - A pragmatic research community lacking shared vocabulary for the empirical method in question
+  - A pragmatic research community lacking shared vocabulary for the empirical method
+    in question
   produces:
-  - A structured five-phase process (design, protocol, data collection, analysis, reporting) with explicit
-    checklists and traceable chain of evidence
-  - Convergent validity guarantees via multi-source triangulation (monotone strength in number of agreeing
-    independent sources)
+  - A structured five-phase process (design, protocol, data collection, analysis,
+    reporting) with explicit checklists and traceable chain of evidence
+  - Convergent validity guarantees via multi-source triangulation (monotone strength
+    in number of agreeing independent sources)
   conflicts_with:
-  - Studies requiring statistical-significance conclusions (case studies never provide them)
-  - Situations where research objectives change mid-study (becomes a new study, not a continuation)
+  - Studies requiring statistical-significance conclusions (case studies never provide
+    them)
+  - Situations where research objectives change mid-study (becomes a new study, not
+    a continuation)
   - Domains requiring fully standardized quantitative analysis with fixed design parameters
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce an underspecified empirical inquiry method to a structured five-phase process
-    by importing and adapting guidelines from established methodology handbooks in adjacent domains, producing
-    a domain-specific repeatable protocol with explicit design, data-collection, analysis, and reporting
-    checklists.
+  abstract_form: 'Reduce an underspecified empirical inquiry method to a structured
+    five-phase process by importing and adapting guidelines from established methodology
+    handbooks in adjacent domains, producing a domain-specific repeatable protocol
+    with explicit design, data-collection, analysis, and reporting checklists.
 
     '
-  before_state: 'A research community employs an empirical inquiry method whose definition varies widely
-    across practitioners, with no shared vocabulary, no structured process, and no systematic quality
-    criteria—leading to inconsistent and low-quality studies.
+  before_state: 'A research community employs an empirical inquiry method whose definition
+    varies widely across practitioners, with no shared vocabulary, no structured process,
+    and no systematic quality criteria—leading to inconsistent and low-quality studies.
 
     '
-  obstacle: 'The method appears in practice but lacks adapted, domain-specific guidelines bridging general
-    methodology handbooks and the pragmatic needs of the community; researchers have no structured process,
-    risking missed data sources, broken chains of evidence, and unevaluable study quality.
+  obstacle: 'The method appears in practice but lacks adapted, domain-specific guidelines
+    bridging general methodology handbooks and the pragmatic needs of the community;
+    researchers have no structured process, risking missed data sources, broken chains
+    of evidence, and unevaluable study quality.
 
     '
-  transformation: 'Compile terminology and process guidelines from established methodology handbooks in
-    adjacent research domains, adapt them to the target domain''s pragmatic context, and emit a structured
-    five-phase process (design → protocol → data collection → analysis → reporting) with explicit checklists,
-    triangulation requirements, and full traceability from data to conclusions.
+  transformation: 'Compile terminology and process guidelines from established methodology
+    handbooks in adjacent research domains, adapt them to the target domain''s pragmatic
+    context, and emit a structured five-phase process (design → protocol → data collection
+    → analysis → reporting) with explicit checklists, triangulation requirements,
+    and full traceability from data to conclusions.
 
     '
-  invariant_exploited: 'Triangulation invariant: conclusions supported by multiple independent data sources
-    are monotonically stronger than those from a single source; the chain-of-evidence invariant ensures
-    every conclusion is traceable to specific collected data points.
+  invariant_exploited: 'Triangulation invariant: conclusions supported by multiple
+    independent data sources are monotonically stronger than those from a single source;
+    the chain-of-evidence invariant ensures every conclusion is traceable to specific
+    collected data points.
 
     '
-  cost_paid: 'No statistical-significance conclusions are ever produced; the flexible design means quantitative
-    analysis methods assuming fixed parameters are inapplicable; qualitative analysis requires innovative
-    and analytical work that resists full standardization; mid-study objective changes force restart as
-    a new study.
+  cost_paid: 'No statistical-significance conclusions are ever produced; the flexible
+    design means quantitative analysis methods assuming fixed parameters are inapplicable;
+    qualitative analysis requires innovative and analytical work that resists full
+    standardization; mid-study objective changes force restart as a new study.
 
     '
   preconditions:
-  - The phenomenon under study is contemporary and embedded in a real-world context (not artificially
-    manipulated)
+  - The phenomenon under study is contemporary and embedded in a real-world context
+    (not artificially manipulated)
   - Multiple independent data sources are accessible for triangulation
-  - The target domain has a pragmatic, result-oriented research culture receptive to structured methodology
+  - The target domain has a pragmatic, result-oriented research culture receptive
+    to structured methodology
   failure_modes:
-  - Research objectives change mid-study, invalidating the protocol and forcing a new study
+  - Research objectives change mid-study, invalidating the protocol and forcing a
+    new study
   - Only a single data source is available, collapsing triangulation validity
-  - Quantitative analysis methods are imposed despite the flexible, evolving design, producing misleading
-    fixed-parameter conclusions
-  - The domain's epistemological culture rejects structured methodology in favor of purely informal practice
+  - Quantitative analysis methods are imposed despite the flexible, evolving design,
+    producing misleading fixed-parameter conclusions
+  - The domain's epistemological culture rejects structured methodology in favor of
+    purely informal practice
 sources:
 - id: W2162739315
   title: Guidelines for conducting and reporting case study research in software engineering
   url: https://doi.org/10.1007/s10664-008-9102-8
 solves:
 - P-guidelines-for-conducting-and-reporting-case-study-resea
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - fragmented-toolchain-integration-gap
 depends_on: []

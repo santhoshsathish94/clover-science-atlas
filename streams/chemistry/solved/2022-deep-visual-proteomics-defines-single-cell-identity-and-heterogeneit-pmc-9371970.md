@@ -12,166 +12,191 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: c7f12c503192680d1094466c6350312848d819a66afbcbe7313b07ca0d03d025
-one_sentence_insight: Deep Visual Proteomics links high-resolution imaging to single-cell proteomics by
-  using AI-guided laser microdissection to physically isolate classified cells for unbiased mass-spectrometry
-  profiling.
-the_trick: The BIAS software suite coordinates scanning and laser-microdissection microscopes, transferring
-  deep-learning-defined cell contours with 200 nm accuracy so that specific, AI-classified single cells
-  or nuclei can be autonomously excised at scale (1,250 contours per hour). A deep-learning segmentation
-  algorithm (nucleAIzer) combined with project-specific image style transfer overcomes the scarcity of
-  training data, enabling accurate cytoplasm and nucleus segmentation even in novel biological contexts.
-counterfactual: Without automated AI-guided physical isolation, proteomic analysis remains limited to
-  bulk tissue averages or predefined protein subsets, failing to capture unbiased single-cell-resolution
-  proteome changes during disease transitions. Manual laser-microdissection selection admixes different
-  cell types, constraining throughput and preventing de novo discovery of cell states.
+one_sentence_insight: Deep Visual Proteomics links high-resolution imaging to single-cell
+  proteomics by using AI-guided laser microdissection to physically isolate classified
+  cells for unbiased mass-spectrometry profiling.
+the_trick: The BIAS software suite coordinates scanning and laser-microdissection
+  microscopes, transferring deep-learning-defined cell contours with 200 nm accuracy
+  so that specific, AI-classified single cells or nuclei can be autonomously excised
+  at scale (1,250 contours per hour). A deep-learning segmentation algorithm (nucleAIzer)
+  combined with project-specific image style transfer overcomes the scarcity of training
+  data, enabling accurate cytoplasm and nucleus segmentation even in novel biological
+  contexts.
+counterfactual: Without automated AI-guided physical isolation, proteomic analysis
+  remains limited to bulk tissue averages or predefined protein subsets, failing to
+  capture unbiased single-cell-resolution proteome changes during disease transitions.
+  Manual laser-microdissection selection admixes different cell types, constraining
+  throughput and preventing de novo discovery of cell states.
 enabling_conditions:
-- High-resolution whole-slide imaging capable of resolving subcellular morphology for deep-learning segmentation
-- A software interface (BIAS) that seamlessly coordinates scanning and LMD microscopes to transfer cell
-  contours with sub-micron accuracy
-- Deep-learning segmentation (nucleAIzer) augmented by project-specific image style transfer to synthesize
-  artificial training data
-- Ultra-low sample-input proteomic workflow that omits transfer steps and operates directly from 384-well
-  plates
-- diaPASEF mass-spectrometry acquisition providing optimal fragment ion recovery for minute protein quantities
+- High-resolution whole-slide imaging capable of resolving subcellular morphology
+  for deep-learning segmentation
+- A software interface (BIAS) that seamlessly coordinates scanning and LMD microscopes
+  to transfer cell contours with sub-micron accuracy
+- Deep-learning segmentation (nucleAIzer) augmented by project-specific image style
+  transfer to synthesize artificial training data
+- Ultra-low sample-input proteomic workflow that omits transfer steps and operates
+  directly from 384-well plates
+- diaPASEF mass-spectrometry acquisition providing optimal fragment ion recovery for
+  minute protein quantities
 problem_structure:
-  objects: Whole-slide tissue images (2D/3D), segmented cell and nucleus contours, laser-microdissection
-    excision targets, proteomic samples in 384-well plates, and mass-spectrometry intensity matrices.
-  unknown: The unbiased, full-proteome protein abundance map for each individually classified single cell
-    or nucleus, preserving its spatial and phenotypic context within the tissue.
-  constraints: Cell contours must be transferred between imaging and LMD instruments with at least 200
-    nm accuracy; sample quantities are at the single-cell scale requiring ultra-low-input processing;
-    segmentation accuracy is bounded by available training data; LMD excision must avoid laser-induced
-    membrane damage via contour offsets.
-  objective: Maximize the accuracy and throughput of linking AI-classified cellular phenotypes to unbiased
-    proteomic quantification, enabling de novo discovery of protein signatures associated with specific
-    cell states.
-  regime: Single-cell to single-nucleus scale within intact tissue sections; proteome complexity far exceeds
-    predefined imaging panels; sample sizes are in the femtomole range requiring specialized mass-spectrometry
-    sensitivity.
-  invariants: Spatial context of each cell within the tissue is preserved through the workflow; the segmentation-to-isolation
-    pipeline maintains geometric fidelity (contour shape and position) across instrument boundaries; protein
-    identity is determined without preselection bias.
+  objects: Whole-slide tissue images (2D/3D), segmented cell and nucleus contours,
+    laser-microdissection excision targets, proteomic samples in 384-well plates,
+    and mass-spectrometry intensity matrices.
+  unknown: The unbiased, full-proteome protein abundance map for each individually
+    classified single cell or nucleus, preserving its spatial and phenotypic context
+    within the tissue.
+  constraints: Cell contours must be transferred between imaging and LMD instruments
+    with at least 200 nm accuracy; sample quantities are at the single-cell scale
+    requiring ultra-low-input processing; segmentation accuracy is bounded by available
+    training data; LMD excision must avoid laser-induced membrane damage via contour
+    offsets.
+  objective: Maximize the accuracy and throughput of linking AI-classified cellular
+    phenotypes to unbiased proteomic quantification, enabling de novo discovery of
+    protein signatures associated with specific cell states.
+  regime: Single-cell to single-nucleus scale within intact tissue sections; proteome
+    complexity far exceeds predefined imaging panels; sample sizes are in the femtomole
+    range requiring specialized mass-spectrometry sensitivity.
+  invariants: Spatial context of each cell within the tissue is preserved through
+    the workflow; the segmentation-to-isolation pipeline maintains geometric fidelity
+    (contour shape and position) across instrument boundaries; protein identity is
+    determined without preselection bias.
 failed_attempts:
 - approach: Manual laser microdissection with human-eye-observable phenotype selection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Current LMD methods were mostly limited to phenotypes observable by the human eye and
-    required manual selection of cells, which often resulted in admixing of different cell types, severely
-    constraining throughput and preventing de novo discovery of cell states.
+  why_it_failed: Current LMD methods were mostly limited to phenotypes observable
+    by the human eye and required manual selection of cells, which often resulted
+    in admixing of different cell types, severely constraining throughput and preventing
+    de novo discovery of cell states.
   span: s:013
 - approach: Modern microscopy targeting predefined protein subsets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Modern microscopy delivered increasingly detailed images but targeted only a predefined
-    subset of proteins, falling far short of the actual complexity of the proteome, leaving the full proteomic
-    landscape unexplored at single-cell resolution.
+  why_it_failed: Modern microscopy delivered increasingly detailed images but targeted
+    only a predefined subset of proteins, falling far short of the actual complexity
+    of the proteome, leaving the full proteomic landscape unexplored at single-cell
+    resolution.
   span: s:005
-- approach: Mass spectrometry analysis of small numbers of cells without automated sample handling
+- approach: Mass spectrometry analysis of small numbers of cells without automated
+    sample handling
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Analysis of small numbers of cells by mass spectrometry had been a longstanding goal
-    but was held back by formidable analytical challenges in the transfer, processing, and analysis of
-    minute samples, making reliable single-cell proteomic quantification infeasible.
+  why_it_failed: Analysis of small numbers of cells by mass spectrometry had been
+    a longstanding goal but was held back by formidable analytical challenges in the
+    transfer, processing, and analysis of minute samples, making reliable single-cell
+    proteomic quantification infeasible.
   span: s:017
 - approach: Deep learning segmentation trained on limited biological datasets
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Deep learning methods for segmentation required large training datasets, which presented
-    a considerable challenge due to the limited size of high-quality training data available for specific
-    biological scenarios, degrading segmentation accuracy in novel contexts.
+  why_it_failed: Deep learning methods for segmentation required large training datasets,
+    which presented a considerable challenge due to the limited size of high-quality
+    training data available for specific biological scenarios, degrading segmentation
+    accuracy in novel contexts.
   span: s:011
 operator_interface:
   requires:
-  - A high-resolution imaging modality capable of resolving individual unit boundaries in the target domain
-  - A sufficiently labeled or style-transferable training set for the deep segmentation model to generalize
-    to the target domain
-  - A physical isolation mechanism (e.g., laser microdissection) with sub-region precision matching the
-    segmentation boundary accuracy
-  - An ultra-sensitive quantitative assay (e.g., single-cell proteomics) capable of profiling minute isolated
-    samples without prior amplification
+  - A high-resolution imaging modality capable of resolving individual unit boundaries
+    in the target domain
+  - A sufficiently labeled or style-transferable training set for the deep segmentation
+    model to generalize to the target domain
+  - A physical isolation mechanism (e.g., laser microdissection) with sub-region precision
+    matching the segmentation boundary accuracy
+  - An ultra-sensitive quantitative assay (e.g., single-cell proteomics) capable of
+    profiling minute isolated samples without prior amplification
   produces:
-  - Unbiased, full-complexity quantitative profiles of each isolated unit, spatially registered to its
-    original position and classified phenotype
-  - De novo discovery of unit classes and molecular signatures without reliance on predefined marker panels
+  - Unbiased, full-complexity quantitative profiles of each isolated unit, spatially
+    registered to its original position and classified phenotype
+  - De novo discovery of unit classes and molecular signatures without reliance on
+    predefined marker panels
   conflicts_with:
-  - Systems where units of interest are not resolvable by any available imaging modality (no optical contrast
-    or resolution)
-  - Domains where the segmentation model's F1 score is too low for reliable boundary definition (e.g.,
-    highly overlapping or amorphous boundaries)
+  - Systems where units of interest are not resolvable by any available imaging modality
+    (no optical contrast or resolution)
+  - Domains where the segmentation model's F1 score is too low for reliable boundary
+    definition (e.g., highly overlapping or amorphous boundaries)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A unified pipeline that reduces the problem of unbiased, full-complexity profiling of
-    individually classified units within a heterogeneous population to a sequential composition of (1)
-    automated image-based segmentation and classification, (2) precision physical isolation of classified
-    units, and (3) high-sensitivity quantitative assay — bridging three previously disjoint measurement
-    modalities into a single end-to-end workflow.
+  abstract_form: 'A unified pipeline that reduces the problem of unbiased, full-complexity
+    profiling of individually classified units within a heterogeneous population to
+    a sequential composition of (1) automated image-based segmentation and classification,
+    (2) precision physical isolation of classified units, and (3) high-sensitivity
+    quantitative assay — bridging three previously disjoint measurement modalities
+    into a single end-to-end workflow.
 
     '
-  before_state: 'A heterogeneous population of discrete units embedded in a spatial context, where each
-    unit''s identity and molecular composition can be partially observed through imaging (limited to predefined
-    markers) or through bulk assays (averaged across units, losing spatial and phenotypic resolution).
-    No method exists to link a specific unit''s full molecular profile to its imaged phenotype.
+  before_state: 'A heterogeneous population of discrete units embedded in a spatial
+    context, where each unit''s identity and molecular composition can be partially
+    observed through imaging (limited to predefined markers) or through bulk assays
+    (averaged across units, losing spatial and phenotypic resolution). No method exists
+    to link a specific unit''s full molecular profile to its imaged phenotype.
 
     '
-  obstacle: 'Three disjoint measurement modalities (imaging, physical isolation, quantitative assay) cannot
-    be composed because: (a) manual selection of units for isolation is limited to human-observable phenotypes
-    and suffers from cross-contamination between adjacent units; (b) imaging-based profiling is restricted
-    to a predefined subset of markers, far short of full complexity; (c) no software exists to seamlessly
-    coordinate the spatial registration between imaging and isolation instruments at sub-micron accuracy.
+  obstacle: 'Three disjoint measurement modalities (imaging, physical isolation, quantitative
+    assay) cannot be composed because: (a) manual selection of units for isolation
+    is limited to human-observable phenotypes and suffers from cross-contamination
+    between adjacent units; (b) imaging-based profiling is restricted to a predefined
+    subset of markers, far short of full complexity; (c) no software exists to seamlessly
+    coordinate the spatial registration between imaging and isolation instruments
+    at sub-micron accuracy.
 
     '
-  transformation: 'Construct a software interface (BIAS) that coordinates a scanning microscope and a
-    laser microdissection instrument, transferring deep-learning-defined unit contours with ~200 nm accuracy.
-    Apply a domain-adaptive segmentation algorithm (with style-transfer-augmented training) to classify
-    units by phenotype. Autonomously excise classified units into collection plates, then process each
-    isolated unit through an ultra-low-input quantitative assay pipeline. The result is a mapping from
-    each spatially registered, phenotypically classified unit to its full-complexity molecular profile.
+  transformation: 'Construct a software interface (BIAS) that coordinates a scanning
+    microscope and a laser microdissection instrument, transferring deep-learning-defined
+    unit contours with ~200 nm accuracy. Apply a domain-adaptive segmentation algorithm
+    (with style-transfer-augmented training) to classify units by phenotype. Autonomously
+    excise classified units into collection plates, then process each isolated unit
+    through an ultra-low-input quantitative assay pipeline. The result is a mapping
+    from each spatially registered, phenotypically classified unit to its full-complexity
+    molecular profile.
 
     '
-  invariant_exploited: 'Spatial co-registration invariance: the physical position of a unit in the original
-    sample is preserved through the isolation-to-assay pipeline, allowing the molecular profile to be
-    unambiguously attributed to the correct spatial location and phenotype class. The pipeline exploits
-    the fact that phenotype (observable via imaging) and molecular composition (measurable via assay)
-    are properties of the same physical unit, so linking them requires only accurate boundary transfer,
+  invariant_exploited: 'Spatial co-registration invariance: the physical position
+    of a unit in the original sample is preserved through the isolation-to-assay pipeline,
+    allowing the molecular profile to be unambiguously attributed to the correct spatial
+    location and phenotype class. The pipeline exploits the fact that phenotype (observable
+    via imaging) and molecular composition (measurable via assay) are properties of
+    the same physical unit, so linking them requires only accurate boundary transfer,
     not a shared measurement modality.
 
     '
-  cost_paid: 'Throughput is bounded by the laser microdissection rate (~1,250 contours/hour), far below
-    the thousands-of-cells-per-hour throughput of droplet-based methods. Segmentation accuracy is bounded
-    by the deep learning model''s F1 score, which degrades for certain sub-cellular regions (e.g., cytoplasmic
-    boundaries at F1 ≈ 0.55 vs. nuclear boundaries at F1 ≈ 0.77). Practical isolation precision (200 nm)
-    exceeds theoretical laser precision (70 nm), introducing a systematic boundary offset. Style-transfer-augmented
-    training introduces a domain-gap approximation that may not fully capture all imaging artifacts.
+  cost_paid: 'Throughput is bounded by the laser microdissection rate (~1,250 contours/hour),
+    far below the thousands-of-cells-per-hour throughput of droplet-based methods.
+    Segmentation accuracy is bounded by the deep learning model''s F1 score, which
+    degrades for certain sub-cellular regions (e.g., cytoplasmic boundaries at F1
+    ≈ 0.55 vs. nuclear boundaries at F1 ≈ 0.77). Practical isolation precision (200
+    nm) exceeds theoretical laser precision (70 nm), introducing a systematic boundary
+    offset. Style-transfer-augmented training introduces a domain-gap approximation
+    that may not fully capture all imaging artifacts.
 
     '
   preconditions:
-  - Units of interest must be resolvable by at least one imaging modality at sufficient resolution to
-    define their boundaries
-  - A training dataset (real or style-transferred) must exist or be synthesizable for the segmentation
-    model to generalize to the target imaging domain
-  - The quantitative assay must be sensitive enough to profile molecular content from a single unit's
-    minute sample without bulk averaging
-  - The physical isolation instrument must be coordinate-registrable with the scanning microscope to sub-micron
-    accuracy
+  - Units of interest must be resolvable by at least one imaging modality at sufficient
+    resolution to define their boundaries
+  - A training dataset (real or style-transferred) must exist or be synthesizable
+    for the segmentation model to generalize to the target imaging domain
+  - The quantitative assay must be sensitive enough to profile molecular content from
+    a single unit's minute sample without bulk averaging
+  - The physical isolation instrument must be coordinate-registrable with the scanning
+    microscope to sub-micron accuracy
   failure_modes:
-  - If the imaging modality cannot resolve unit boundaries (e.g., no contrast, sub-resolution units),
-    the segmentation step fails and no units can be classified or isolated
-  - If the segmentation model's F1 score is too low for a given sub-cellular region, misclassified or
-    mis-segmented boundaries lead to cross-contamination between adjacent units, corrupting the molecular
-    profile attribution
-  - If the quantitative assay lacks sufficient sensitivity for single-unit sample sizes, the resulting
-    profiles are dominated by noise or require amplification that introduces bias
-  - If the coordinate registration between scanning and isolation instruments drifts, the physical isolation
-    excises the wrong region, decoupling the molecular profile from the correct spatial and phenotypic
-    context
+  - If the imaging modality cannot resolve unit boundaries (e.g., no contrast, sub-resolution
+    units), the segmentation step fails and no units can be classified or isolated
+  - If the segmentation model's F1 score is too low for a given sub-cellular region,
+    misclassified or mis-segmented boundaries lead to cross-contamination between
+    adjacent units, corrupting the molecular profile attribution
+  - If the quantitative assay lacks sufficient sensitivity for single-unit sample
+    sizes, the resulting profiles are dominated by noise or require amplification
+    that introduces bias
+  - If the coordinate registration between scanning and isolation instruments drifts,
+    the physical isolation excises the wrong region, decoupling the molecular profile
+    from the correct spatial and phenotypic context
 sources:
 - id: PMC-9371970
   title: Deep Visual Proteomics defines single-cell identity and heterogeneity
   url: https://doi.org/10.1038/s41587-022-01302-5
 solves:
 - P-deep-visual-proteomics-defines-single-cell-identity-and-
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - manual-region-selection-throughput-ceiling
 - predefined-marker-panel-coverage-ceiling

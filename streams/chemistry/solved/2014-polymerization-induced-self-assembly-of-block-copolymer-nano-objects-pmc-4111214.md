@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4111214
 kind: solved_problem
-title: Polymerization-Induced Self-Assembly of Block Copolymer Nano-objects via RAFT Aqueous Dispersion
-  Polymerization
+title: Polymerization-Induced Self-Assembly of Block Copolymer Nano-objects via RAFT
+  Aqueous Dispersion Polymerization
 year: 2014
 streams:
 - chemistry
@@ -13,18 +13,20 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3ac8011ead0c7c926f524d41858031598d64dba22f266ba26d691fed02dec60d
-one_sentence_insight: RAFT aqueous dispersion polymerization enables one-pot, concentrated synthesis of
-  diblock copolymer nano-objects by chain-extending a water-soluble macro-CTA with a monomer that becomes
-  insoluble upon polymerization, triggering in situ self-assembly.
-the_trick: Select a water-miscible monomer (e.g., HPMA) whose homopolymer is water-insoluble, and conduct
-  RAFT dispersion polymerization at mildly acidic pH (3–6) with high solids (>10% w/w). This combination
-  achieves >99% conversion within 2 h at 70 °C while maintaining narrow polydispersity (Mw/Mn < 1.20),
-  because the acidic pH prevents RAFT chain-end hydrolysis and the water-soluble stabilizer block provides
-  steric stabilization against macroscopic precipitation.
-counterfactual: Without RAFT control or at alkaline pH, chain-end hydrolysis would destroy living character,
-  leading to broad molecular weight distributions and uncontrolled precipitation rather than stable colloidal
-  dispersions. Without identifying a monomer that is water-miscible as monomer but water-insoluble as
-  polymer, the system would undergo macroscopic phase separation instead of controlled nano-object self-assembly.
+one_sentence_insight: RAFT aqueous dispersion polymerization enables one-pot, concentrated
+  synthesis of diblock copolymer nano-objects by chain-extending a water-soluble macro-CTA
+  with a monomer that becomes insoluble upon polymerization, triggering in situ self-assembly.
+the_trick: Select a water-miscible monomer (e.g., HPMA) whose homopolymer is water-insoluble,
+  and conduct RAFT dispersion polymerization at mildly acidic pH (3–6) with high solids
+  (>10% w/w). This combination achieves >99% conversion within 2 h at 70 °C while
+  maintaining narrow polydispersity (Mw/Mn < 1.20), because the acidic pH prevents
+  RAFT chain-end hydrolysis and the water-soluble stabilizer block provides steric
+  stabilization against macroscopic precipitation.
+counterfactual: Without RAFT control or at alkaline pH, chain-end hydrolysis would
+  destroy living character, leading to broad molecular weight distributions and uncontrolled
+  precipitation rather than stable colloidal dispersions. Without identifying a monomer
+  that is water-miscible as monomer but water-insoluble as polymer, the system would
+  undergo macroscopic phase separation instead of controlled nano-object self-assembly.
 enabling_conditions:
 - Water-miscible monomer whose homopolymer is water-insoluble (e.g., HPMA)
 - Mildly acidic pH (3–6) to prevent RAFT chain-end hydrolysis
@@ -32,126 +34,143 @@ enabling_conditions:
 - Low dimethacrylate impurity in HPMA monomer to maintain narrow polydispersity
 - Water-soluble macro-CTA (PGMA, PMPC, or PEG) as stabilizer block
 problem_structure:
-  objects: Diblock copolymers consisting of a water-soluble stabilizer macro-CTA (PGMA, PMPC, or PEG)
-    chain-extended with a core-forming block (PHPMA) via RAFT polymerization in aqueous dispersion.
-  unknown: The mapping from packing parameter P (function of core-forming block DP and copolymer concentration)
-    to final nano-object morphology (sphere, worm, or vesicle) and the phase diagram boundaries between
-    morphologies.
-  constraints: RAFT chain-ends must remain intact (pH 3–6, no hydrolysis); monomer must be water-miscible
-    pre-polymerization but polymer must be water-insoluble; high solids (>10% w/w) required; HPMA purity
-    must be high to avoid branching from dimethacrylate impurity.
-  objective: One-pot synthesis of well-defined block copolymer nano-objects with controlled size, morphology,
-    and surface functionality at high solids content, achieving >99% conversion with Mw/Mn < 1.20 and
-    blocking efficiency ≥90%.
-  regime: Aqueous dispersion polymerization at high solids (>10% w/w), mildly acidic pH (3–6), temperature
-    70 °C, with core-forming block DPs ranging from ~150 to several hundred and copolymer concentrations
-    up to 25% w/w.
-  invariants: Living/controlled character of RAFT chain-end (preserved only under acidic conditions);
-    steric stabilization by water-soluble block; packing parameter P as the governing morphological variable;
-    monomer conversion approaching completion (>99%) within fixed reaction time.
+  objects: Diblock copolymers consisting of a water-soluble stabilizer macro-CTA (PGMA,
+    PMPC, or PEG) chain-extended with a core-forming block (PHPMA) via RAFT polymerization
+    in aqueous dispersion.
+  unknown: The mapping from packing parameter P (function of core-forming block DP
+    and copolymer concentration) to final nano-object morphology (sphere, worm, or
+    vesicle) and the phase diagram boundaries between morphologies.
+  constraints: RAFT chain-ends must remain intact (pH 3–6, no hydrolysis); monomer
+    must be water-miscible pre-polymerization but polymer must be water-insoluble;
+    high solids (>10% w/w) required; HPMA purity must be high to avoid branching from
+    dimethacrylate impurity.
+  objective: One-pot synthesis of well-defined block copolymer nano-objects with controlled
+    size, morphology, and surface functionality at high solids content, achieving
+    >99% conversion with Mw/Mn < 1.20 and blocking efficiency ≥90%.
+  regime: Aqueous dispersion polymerization at high solids (>10% w/w), mildly acidic
+    pH (3–6), temperature 70 °C, with core-forming block DPs ranging from ~150 to
+    several hundred and copolymer concentrations up to 25% w/w.
+  invariants: Living/controlled character of RAFT chain-end (preserved only under
+    acidic conditions); steric stabilization by water-soluble block; packing parameter
+    P as the governing morphological variable; monomer conversion approaching completion
+    (>99%) within fixed reaction time.
 failed_attempts:
 - approach: Emulsion polymerization formulations (Charleux and co-workers)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Emulsion polymerization formulations differ fundamentally from dispersion polymerization
-    in mechanism and operating regime, making them unable to provide the controlled chain-extension and
-    morphology tuning needed for bespoke non-spherical nano-objects.
+  why_it_failed: Emulsion polymerization formulations differ fundamentally from dispersion
+    polymerization in mechanism and operating regime, making them unable to provide
+    the controlled chain-extension and morphology tuning needed for bespoke non-spherical
+    nano-objects.
   span: s:004
-- approach: Post-polymerization self-assembly in dilute solution using co-solvents or pH switches
+- approach: Post-polymerization self-assembly in dilute solution using co-solvents
+    or pH switches
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Traditional multi-step approaches relied on dilute solution processing with water-miscible
-    co-solvents or pH switches to induce self-assembly, which is inefficient for scalable production and
-    cannot achieve the high solids content (>10% w/w) required for practical formulations.
+  why_it_failed: Traditional multi-step approaches relied on dilute solution processing
+    with water-miscible co-solvents or pH switches to induce self-assembly, which
+    is inefficient for scalable production and cannot achieve the high solids content
+    (>10% w/w) required for practical formulations.
   span: s:004
 - approach: RAFT polymerization at neutral or alkaline pH in aqueous media
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: RAFT chain-ends were found susceptible to hydrolysis in water, particularly above pH
-    7, with dithiobenzoates being more susceptible than trithiocarbonates, destroying the living character
-    needed for controlled block copolymer synthesis.
+  why_it_failed: RAFT chain-ends were found susceptible to hydrolysis in water, particularly
+    above pH 7, with dithiobenzoates being more susceptible than trithiocarbonates,
+    destroying the living character needed for controlled block copolymer synthesis.
   span: s:007
 operator_interface:
   requires:
-  - A soluble chain-carrier (stabilizer) block covalently linked to a growing chain-end bearing a reversible
-    capping agent
-  - A monomer that is miscible in the continuous phase but whose homopolymer is immiscible (solubility
-    inversion upon polymerization)
-  - A controlled reaction environment (pH, temperature) that preserves the reversible capping agent's
-    integrity throughout conversion
-  - A packing-parameter design space (block-length ratio and concentration) spanning the target morphology
-    regime
+  - A soluble chain-carrier (stabilizer) block covalently linked to a growing chain-end
+    bearing a reversible capping agent
+  - A monomer that is miscible in the continuous phase but whose homopolymer is immiscible
+    (solubility inversion upon polymerization)
+  - A controlled reaction environment (pH, temperature) that preserves the reversible
+    capping agent's integrity throughout conversion
+  - A packing-parameter design space (block-length ratio and concentration) spanning
+    the target morphology regime
   produces:
-  - Stable colloidal dispersions of self-assembled nano-objects with tunable morphology (sphere, worm,
-    vesicle) at high solids content (>10% w/w)
-  - Narrow molecular weight distributions (Mw/Mn < 1.20) with >99% monomer conversion in a single pot
+  - Stable colloidal dispersions of self-assembled nano-objects with tunable morphology
+    (sphere, worm, vesicle) at high solids content (>10% w/w)
+  - Narrow molecular weight distributions (Mw/Mn < 1.20) with >99% monomer conversion
+    in a single pot
   - A post-mortem phase diagram mapping morphology as a function of block DP and concentration
   conflicts_with:
-  - Continuous-phase pH exceeding the stability window of the reversible capping agent (pH > 6)
-  - Monomer feedstock containing cross-linking impurities that broaden molecular weight distribution
-  - Target block-length ratio below the threshold for non-spherical morphologies at the given concentration
+  - Continuous-phase pH exceeding the stability window of the reversible capping agent
+    (pH > 6)
+  - Monomer feedstock containing cross-linking impurities that broaden molecular weight
+    distribution
+  - Target block-length ratio below the threshold for non-spherical morphologies at
+    the given concentration
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: solubility_inversion_triggered_in_situ_self_organization
-  abstract_form: 'A soluble carrier chain is extended via a controlled reversible-growth mechanism with
-    a monomer that undergoes a solubility inversion upon polymerization, triggering spontaneous segregation
-    into a compact core stabilized by the carrier, with final morphology governed by a geometric packing
-    parameter derived from the block-length ratio.
+  abstract_form: 'A soluble carrier chain is extended via a controlled reversible-growth
+    mechanism with a monomer that undergoes a solubility inversion upon polymerization,
+    triggering spontaneous segregation into a compact core stabilized by the carrier,
+    with final morphology governed by a geometric packing parameter derived from the
+    block-length ratio.
 
     '
-  before_state: 'A single-phase homogeneous solution containing a soluble carrier chain terminated by
-    a reversible capping group, plus a monomer that is fully miscible in the same continuous phase.
+  before_state: 'A single-phase homogeneous solution containing a soluble carrier
+    chain terminated by a reversible capping group, plus a monomer that is fully miscible
+    in the same continuous phase.
 
     '
-  obstacle: 'The growing polymer chain must transition from a dissolved state to a segregated compact
-    phase without macroscopic precipitation, while preserving the reversible capping agent''s ability
-    to maintain narrow molecular weight distributions throughout the transition; additionally, the capping
-    agent itself is chemically vulnerable to degradation in the reaction medium.
+  obstacle: 'The growing polymer chain must transition from a dissolved state to a
+    segregated compact phase without macroscopic precipitation, while preserving the
+    reversible capping agent''s ability to maintain narrow molecular weight distributions
+    throughout the transition; additionally, the capping agent itself is chemically
+    vulnerable to degradation in the reaction medium.
 
     '
-  transformation: 'Chain-extend the carrier via controlled reversible growth with a solubility-inverting
-    monomer under conditions (pH, temperature) that preserve capping-agent integrity; as the growing block
-    crosses a critical length, it becomes thermodynamically immiscible and segregates into a core, while
-    the carrier provides steric stabilization of the resulting colloidal dispersion; tune morphology by
+  transformation: 'Chain-extend the carrier via controlled reversible growth with
+    a solubility-inverting monomer under conditions (pH, temperature) that preserve
+    capping-agent integrity; as the growing block crosses a critical length, it becomes
+    thermodynamically immiscible and segregates into a core, while the carrier provides
+    steric stabilization of the resulting colloidal dispersion; tune morphology by
     adjusting the packing parameter (core-to-carrier length ratio and overall concentration).
 
     '
-  invariant_exploited: 'The solubility inversion of the monomer-to-polymer transition creates a sharp
-    thermodynamic driving force for microphase separation at a critical block length, while the reversible
-    capping mechanism preserves the living-chain-end equilibrium (narrow dispersity) throughout the segregation
-    process; the packing parameter (volume ratio of core to carrier) determines equilibrium morphology
+  invariant_exploited: 'The solubility inversion of the monomer-to-polymer transition
+    creates a sharp thermodynamic driving force for microphase separation at a critical
+    block length, while the reversible capping mechanism preserves the living-chain-end
+    equilibrium (narrow dispersity) throughout the segregation process; the packing
+    parameter (volume ratio of core to carrier) determines equilibrium morphology
     via geometric packing constraints.
 
     '
-  cost_paid: 'Requires a narrow pH window (3–6) to prevent capping-agent hydrolysis; requires high-purity
-    monomer feedstock (low cross-linking impurity) to maintain dispersity control; morphology targeting
-    is constrained to a finite phase-diagram region, with certain morphologies (e.g., worm) occupying
-    a narrow parameter window bounded by mixed-phase regions.
+  cost_paid: 'Requires a narrow pH window (3–6) to prevent capping-agent hydrolysis;
+    requires high-purity monomer feedstock (low cross-linking impurity) to maintain
+    dispersity control; morphology targeting is constrained to a finite phase-diagram
+    region, with certain morphologies (e.g., worm) occupying a narrow parameter window
+    bounded by mixed-phase regions.
 
     '
   preconditions:
-  - A soluble carrier block covalently attached to a reversible capping agent stable under the reaction
-    pH
-  - A monomer whose homopolymer is immiscible in the continuous phase while the monomer itself is miscible
+  - A soluble carrier block covalently attached to a reversible capping agent stable
+    under the reaction pH
+  - A monomer whose homopolymer is immiscible in the continuous phase while the monomer
+    itself is miscible
   - Reaction pH within the stability window of the capping agent
   - Monomer purity sufficient to avoid irreversible cross-linking side reactions
   failure_modes:
-  - Capping agent hydrolysis outside the stable pH window destroys living character, yielding broad molecular
-    weight distributions and uncontrolled precipitation
-  - Excessive cross-linking impurity in monomer feedstock broadens polydispersity beyond acceptable bounds
-  - Core-to-carrier block ratio below the critical threshold yields only spherical morphologies regardless
-    of concentration
-  - Worm-phase targeting is unreliable without full phase-diagram characterization due to narrow parameter
-    window bounded by mixed phases
+  - Capping agent hydrolysis outside the stable pH window destroys living character,
+    yielding broad molecular weight distributions and uncontrolled precipitation
+  - Excessive cross-linking impurity in monomer feedstock broadens polydispersity
+    beyond acceptable bounds
+  - Core-to-carrier block ratio below the critical threshold yields only spherical
+    morphologies regardless of concentration
+  - Worm-phase targeting is unreliable without full phase-diagram characterization
+    due to narrow parameter window bounded by mixed phases
 sources:
 - id: PMC-4111214
-  title: Polymerization-Induced Self-Assembly of Block Copolymer Nano-objects via RAFT Aqueous Dispersion
-    Polymerization
+  title: Polymerization-Induced Self-Assembly of Block Copolymer Nano-objects via
+    RAFT Aqueous Dispersion Polymerization
   url: https://doi.org/10.1021/ja502843f
 solves:
 - P-polymerization-induced-self-assembly-of-block-copolymer-
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - concentrated-solution-nanoobject-synthesis
 - raft-chain-end-hydrolysis-in-water

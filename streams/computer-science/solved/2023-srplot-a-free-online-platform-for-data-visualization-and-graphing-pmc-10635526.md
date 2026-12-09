@@ -12,141 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: cbf2f5e98913d42c1ce8780024634215d53f01d8f309800a9a185f1f07d09916
-one_sentence_insight: SRplot unifies over 120 biomedical plotting functions into a single free browser-based
-  server, eliminating coding, software purchases, and local hardware barriers.
-the_trick: All computationally intensive plotting operations are executed server-side, so users need only
-  paste formatted data into a text box and click Submit to receive publication-quality graphs in real-time.
-  This shifts the entire computational and installation burden from the user's local machine to a centrally
-  maintained web server, making the tool accessible on any modern browser with no software purchase or
-  programming knowledge required.
-counterfactual: Without server-side consolidation, wet-lab biologists must install, learn, and sequentially
-  operate multiple separate packages—often dozens—for a single publication, each with steep learning curves
-  and high local computational requirements. The fragmentation forces users to purchase or download several
-  tools, each with its own interface, file format, and overhead.
+one_sentence_insight: SRplot unifies over 120 biomedical plotting functions into a
+  single free browser-based server, eliminating coding, software purchases, and local
+  hardware barriers.
+the_trick: All computationally intensive plotting operations are executed server-side,
+  so users need only paste formatted data into a text box and click Submit to receive
+  publication-quality graphs in real-time. This shifts the entire computational and
+  installation burden from the user's local machine to a centrally maintained web
+  server, making the tool accessible on any modern browser with no software purchase
+  or programming knowledge required.
+counterfactual: Without server-side consolidation, wet-lab biologists must install,
+  learn, and sequentially operate multiple separate packages—often dozens—for a single
+  publication, each with steep learning curves and high local computational requirements.
+  The fragmentation forces users to purchase or download several tools, each with
+  its own interface, file format, and overhead.
 enabling_conditions:
 - Server-side computation eliminates local hardware and installation barriers
-- Unified graphical user interface consolidates 120+ plotting modules behind a single browser entry point
-- Standardized tab-delimited input format with example files and default settings for every parameter
-- Embedded biomedical databases (genomes, transcriptomes, GO/KEGG, TCGA) hosted on the server
+- Unified graphical user interface consolidates 120+ plotting modules behind a single
+  browser entry point
+- Standardized tab-delimited input format with example files and default settings
+  for every parameter
+- Embedded biomedical databases (genomes, transcriptomes, GO/KEGG, TCGA) hosted on
+  the server
 - Multi-format publication-quality output (PNG, TIFF, PDF, SVG) generated in real-time
 problem_structure:
-  objects: Biomedical data matrices (gene expression values, SNP densities, genomic coordinates, clinical
-    survival times) and their corresponding visualization functions spanning genomics, transcriptomics,
-    epigenomics, population genetics, and clinical statistics.
-  unknown: A unified mapping from raw formatted data plus user-specified style parameters to publication-quality
-    graphical output across all common biomedical plot types.
-  constraints: Users possess no programming skills; local hardware may be low-powered; output must be
-    publication-ready in both bitmap and vector formats; input must be pasteable as plain text; the platform
-    must be free and require zero installation.
-  objective: Minimize the total number of distinct tools, coding steps, and computational resources a
-    researcher needs to produce all figures for a biomedical publication, while maximizing coverage of
-    plot types and output quality.
-  regime: Small-to-medium datasets typical of individual biomedical studies; tens of thousands of concurrent
-    users; browser-based interaction with real-time rendering latency targets.
-  invariants: Each plot type's mathematical mapping from data values to visual encoding (e.g., bar height
-    proportional to magnitude) is preserved exactly; output resolution and aspect ratio remain publication-grade
-    regardless of input size within performance limits.
+  objects: Biomedical data matrices (gene expression values, SNP densities, genomic
+    coordinates, clinical survival times) and their corresponding visualization functions
+    spanning genomics, transcriptomics, epigenomics, population genetics, and clinical
+    statistics.
+  unknown: A unified mapping from raw formatted data plus user-specified style parameters
+    to publication-quality graphical output across all common biomedical plot types.
+  constraints: Users possess no programming skills; local hardware may be low-powered;
+    output must be publication-ready in both bitmap and vector formats; input must
+    be pasteable as plain text; the platform must be free and require zero installation.
+  objective: Minimize the total number of distinct tools, coding steps, and computational
+    resources a researcher needs to produce all figures for a biomedical publication,
+    while maximizing coverage of plot types and output quality.
+  regime: Small-to-medium datasets typical of individual biomedical studies; tens
+    of thousands of concurrent users; browser-based interaction with real-time rendering
+    latency targets.
+  invariants: Each plot type's mathematical mapping from data values to visual encoding
+    (e.g., bar height proportional to magnitude) is preserved exactly; output resolution
+    and aspect ratio remain publication-grade regardless of input size within performance
+    limits.
 failed_attempts:
-- approach: Programming-language-based plotting packages (R/ggplot2, Python/matplotlib, Perl)
+- approach: Programming-language-based plotting packages (R/ggplot2, Python/matplotlib,
+    Perl)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These tools require coding knowledge and command-line proficiency, imposing a steep learning
-    curve rated 5 on a 1-to-5 scale that is inaccessible to wet-lab researchers who lack programming training.
+  why_it_failed: These tools require coding knowledge and command-line proficiency,
+    imposing a steep learning curve rated 5 on a 1-to-5 scale that is inaccessible
+    to wet-lab researchers who lack programming training.
   span: s:003
 - approach: Task-specific bioinformatics tools used sequentially
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Most bioinformatics tools are developed for specific tasks, so scientists must use several
-    or even dozens of different packages sequentially to prepare all graphs for a single paper, each with
-    its own interface, file format, and computational overhead.
+  why_it_failed: Most bioinformatics tools are developed for specific tasks, so scientists
+    must use several or even dozens of different packages sequentially to prepare
+    all graphs for a single paper, each with its own interface, file format, and computational
+    overhead.
   span: s:003
 - approach: Commercial desktop software (Origin, Sigmaplot, Graphpad)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Commercial alternatives require hundreds of US dollars per license and are not out-of-the-box
-    web solutions, nor do they contain embedded biomedical databases, creating both financial and functional
-    barriers.
+  why_it_failed: Commercial alternatives require hundreds of US dollars per license
+    and are not out-of-the-box web solutions, nor do they contain embedded biomedical
+    databases, creating both financial and functional barriers.
   span: s:012
 - approach: Local-execution bioinformatics tools with high computational requirements
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: When software runs locally it always has high computational requirements, and modification
-    of graph features and annotations remains quite sophisticated for an average user, making the regime
-    of low-resource wet-lab environments incompatible with the tool's demands.
+  why_it_failed: When software runs locally it always has high computational requirements,
+    and modification of graph features and annotations remains quite sophisticated
+    for an average user, making the regime of low-resource wet-lab environments incompatible
+    with the tool's demands.
   span: s:003
 operator_interface:
   requires:
-  - A heterogeneous set of N >= 2 task-specific tools, each with its own interface, input format, and
-    computational overhead, addressing sub-problems of a single end-to-end workflow
+  - A heterogeneous set of N >= 2 task-specific tools, each with its own interface,
+    input format, and computational overhead, addressing sub-problems of a single
+    end-to-end workflow
   - A target user population lacking programming or command-line expertise
-  - A server infrastructure capable of executing all computation-side operations on behalf of thin clients
+  - A server infrastructure capable of executing all computation-side operations on
+    behalf of thin clients
   produces:
-  - A single browser-accessible unified interface exposing all N sub-task functions behind one consistent
-    input protocol (paste-formatted-data → submit → output)
-  - Publication-quality outputs in multiple raster and vector formats generated in real-time with zero
-    local compute requirement
+  - A single browser-accessible unified interface exposing all N sub-task functions
+    behind one consistent input protocol (paste-formatted-data → submit → output)
+  - Publication-quality outputs in multiple raster and vector formats generated in
+    real-time with zero local compute requirement
   conflicts_with:
-  - Input data dimensionality or volume exceeding server-side performance thresholds (big-data latency)
-  - Tasks requiring post-hoc aesthetic refinement beyond the built-in parameter space (e.g., complex composite
-    figures needing external vector editors)
+  - Input data dimensionality or volume exceeding server-side performance thresholds
+    (big-data latency)
+  - Tasks requiring post-hoc aesthetic refinement beyond the built-in parameter space
+    (e.g., complex composite figures needing external vector editors)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Consolidate N heterogeneous, mutually incompatible task-specific tools into a single
-    server-hosted unified interface that eliminates the user''s need to learn, install, or orchestrate
-    any individual tool, reducing the entire multi-tool workflow to one input-submit-output cycle.
+  abstract_form: 'Consolidate N heterogeneous, mutually incompatible task-specific
+    tools into a single server-hosted unified interface that eliminates the user''s
+    need to learn, install, or orchestrate any individual tool, reducing the entire
+    multi-tool workflow to one input-submit-output cycle.
 
     '
-  before_state: 'A fragmented ecosystem of N >= 2 specialized tools, each requiring separate installation,
-    distinct input formats, individual learning curves, and sufficient local compute resources; the user
-    must sequentially operate multiple tools to complete a single end-to-end task.
+  before_state: 'A fragmented ecosystem of N >= 2 specialized tools, each requiring
+    separate installation, distinct input formats, individual learning curves, and
+    sufficient local compute resources; the user must sequentially operate multiple
+    tools to complete a single end-to-end task.
 
     '
-  obstacle: 'The structural fragmentation of the tool ecosystem creates a combinatorial usability barrier:
-    each tool solves a narrow sub-problem but imposes its own interface, dependency, and expertise cost,
-    so the aggregate cost of orchestrating N tools exceeds the cost of any single sub-problem, effectively
-    locking out non-expert users from the full workflow.
+  obstacle: 'The structural fragmentation of the tool ecosystem creates a combinatorial
+    usability barrier: each tool solves a narrow sub-problem but imposes its own interface,
+    dependency, and expertise cost, so the aggregate cost of orchestrating N tools
+    exceeds the cost of any single sub-problem, effectively locking out non-expert
+    users from the full workflow.
 
     '
-  transformation: 'Abstract all N tool-specific interfaces into a single uniform input protocol (formatted
-    data → parameter panel → submit), relocate all computation to a centralized server, and expose the
-    full function set behind one graphical interface with default parameters, thereby reducing the user-facing
-    complexity from O(N) tool-specific workflows to O(1) unified interaction.
+  transformation: 'Abstract all N tool-specific interfaces into a single uniform input
+    protocol (formatted data → parameter panel → submit), relocate all computation
+    to a centralized server, and expose the full function set behind one graphical
+    interface with default parameters, thereby reducing the user-facing complexity
+    from O(N) tool-specific workflows to O(1) unified interaction.
 
     '
-  invariant_exploited: 'The output contract of each sub-task is a well-defined mapping from a standardized
-    input schema to a renderable artifact; this shared input-output contract is invariant across otherwise
-    heterogeneous tools and permits a single dispatch layer to subsume all N tools without loss of functional
-    coverage.
+  invariant_exploited: 'The output contract of each sub-task is a well-defined mapping
+    from a standardized input schema to a renderable artifact; this shared input-output
+    contract is invariant across otherwise heterogeneous tools and permits a single
+    dispatch layer to subsume all N tools without loss of functional coverage.
 
     '
-  cost_paid: 'Server-side compute and maintenance cost scales with user concurrency and function breadth;
-    the unified interface sacrifices per-tool depth of customization (advanced aesthetic or analytical
-    parameters beyond the built-in set) and cannot handle arbitrarily large inputs due to server-side
-    performance ceilings.
+  cost_paid: 'Server-side compute and maintenance cost scales with user concurrency
+    and function breadth; the unified interface sacrifices per-tool depth of customization
+    (advanced aesthetic or analytical parameters beyond the built-in set) and cannot
+    handle arbitrarily large inputs due to server-side performance ceilings.
 
     '
   preconditions:
-  - The N sub-task tools share a common output modality (e.g., all produce visual artifacts from tabular
-    or structured input) enabling a unified dispatch layer
-  - Server infrastructure is available and accessible to the target user population via standard network
-    protocols
-  - Each sub-task can be parameterized through a sufficiently small set of user-facing options to fit
-    a single consistent parameter panel
+  - The N sub-task tools share a common output modality (e.g., all produce visual
+    artifacts from tabular or structured input) enabling a unified dispatch layer
+  - Server infrastructure is available and accessible to the target user population
+    via standard network protocols
+  - Each sub-task can be parameterized through a sufficiently small set of user-facing
+    options to fit a single consistent parameter panel
   failure_modes:
-  - Input data volume or dimensionality exceeds server-side throughput, causing latency or timeout (performance
-    ceiling)
-  - A sub-task requires iterative interactive refinement that cannot be expressed in the single submit-and-regenerate
-    loop
-  - The unified parameter space cannot represent the full expressiveness of any individual tool, forcing
-    users back to specialized tools for advanced use cases
+  - Input data volume or dimensionality exceeds server-side throughput, causing latency
+    or timeout (performance ceiling)
+  - A sub-task requires iterative interactive refinement that cannot be expressed
+    in the single submit-and-regenerate loop
+  - The unified parameter space cannot represent the full expressiveness of any individual
+    tool, forcing users back to specialized tools for advanced use cases
 sources:
 - id: PMC-10635526
   title: 'SRplot: A free online platform for data visualization and graphing'
   url: https://doi.org/10.1371/journal.pone.0294236
 solves:
 - P-srplot-a-free-online-platform-for-data-visualization-and
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - fragmented-toolchain-integration-gap
 depends_on: []

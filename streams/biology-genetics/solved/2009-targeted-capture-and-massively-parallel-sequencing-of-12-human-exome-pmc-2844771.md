@@ -12,62 +12,77 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: af32958da45deeb2c4e04d8a639186bfe5ad2b4cd20dffa7fdef80196d6eff7e
-one_sentence_insight: Two rounds of array-based capture from just 10 µg of DNA, combined with a multi-step
-  population filter, enable cost-effective exome-wide variant discovery and causal-gene identification.
-the_trick: A second custom microarray is designed per individual to target regions that the first array
-  failed to capture, exploiting the finding that capture failure is consistent across individuals so the
-  same second-round probes work for everyone. This two-round hybridization, combined with filtering against
-  eight HapMap exomes to eliminate common variants, collapses thousands of candidate genes down to a single
+one_sentence_insight: Two rounds of array-based capture from just 10 µg of DNA, combined
+  with a multi-step population filter, enable cost-effective exome-wide variant discovery
+  and causal-gene identification.
+the_trick: A second custom microarray is designed per individual to target regions
+  that the first array failed to capture, exploiting the finding that capture failure
+  is consistent across individuals so the same second-round probes work for everyone.
+  This two-round hybridization, combined with filtering against eight HapMap exomes
+  to eliminate common variants, collapses thousands of candidate genes down to a single
   causal locus.
-counterfactual: Without the second custom array, roughly 4% of coding bases would remain uncovered, degrading
-  sensitivity for rare variant detection. Without the HapMap population filter, over 2,000 candidate genes
-  would persist even after intersecting four affected individuals, making causal-gene identification impossible.
+counterfactual: Without the second custom array, roughly 4% of coding bases would
+  remain uncovered, degrading sensitivity for rare variant detection. Without the
+  HapMap population filter, over 2,000 candidate genes would persist even after intersecting
+  four affected individuals, making causal-gene identification impossible.
 enabling_conditions:
-- Consistency of capture failure across individuals, enabling a shared second-round array design
-- Availability of population reference exomes (eight HapMap samples) to filter common variants
-- Illumina GA2 massively parallel sequencing providing sufficient throughput at low per-base cost
-- Agilent 244K microarray platform with probe density sufficient to tile CCDS coding targets
-- Short-read mapping and quality-recalibration pipeline (Maq, ELAND) achieving ≥8× coverage on 96.3% of
-  targeted bases
+- Consistency of capture failure across individuals, enabling a shared second-round
+  array design
+- Availability of population reference exomes (eight HapMap samples) to filter common
+  variants
+- Illumina GA2 massively parallel sequencing providing sufficient throughput at low
+  per-base cost
+- Agilent 244K microarray platform with probe density sufficient to tile CCDS coding
+  targets
+- Short-read mapping and quality-recalibration pipeline (Maq, ELAND) achieving ≥8×
+  coverage on 96.3% of targeted bases
 problem_structure:
-  objects: Protein-coding exons (~180,000 exons spanning ~30 Mb) fragmented into short genomic libraries;
-    microarray probe sets; population variant frequency tables; per-individual genotype calls at each
-    covered coordinate.
-  unknown: The set of rare, functionally impactful coding variants (nonsynonymous cSNPs, splice-site disruptions,
-    coding indels) unique to affected individuals, and ultimately the single causal gene among them.
-  constraints: DNA input limited to 10 µg; sequencing depth must reach ≥8× with phred-like consensus quality
-    ≥30 for confident variant calls; only ~1% of the genome is coding; short-read sequencing cannot resolve
-    segmentally duplicated regions or structural variants.
-  objective: Maximize fraction of coding bases covered at variant-calling quality while minimizing cost
-    relative to whole genome sequencing, then minimize the candidate gene set to a single causal locus
-    via population-frequency filtering.
-  regime: 'Early second-generation sequencing era (~2009): per-sample sequencing cost is high relative
-    to array-based capture; cohort sizes are small (single digits to low dozens); variant catalogs (dbSNP)
-    are sparse; population reference panels are limited to a handful of samples.'
-  invariants: The coding target space (~30 Mb of CCDS-annotated exons) is fixed; capture efficiency is
-    a property of probe design and sequence context, not of the individual; concordance with orthogonal
-    genotyping (Illumina Human1M-Duo) is ~99.9% for homozygous calls, establishing a reliable ground-truth
-    ceiling.
+  objects: Protein-coding exons (~180,000 exons spanning ~30 Mb) fragmented into short
+    genomic libraries; microarray probe sets; population variant frequency tables;
+    per-individual genotype calls at each covered coordinate.
+  unknown: The set of rare, functionally impactful coding variants (nonsynonymous
+    cSNPs, splice-site disruptions, coding indels) unique to affected individuals,
+    and ultimately the single causal gene among them.
+  constraints: DNA input limited to 10 µg; sequencing depth must reach ≥8× with phred-like
+    consensus quality ≥30 for confident variant calls; only ~1% of the genome is coding;
+    short-read sequencing cannot resolve segmentally duplicated regions or structural
+    variants.
+  objective: Maximize fraction of coding bases covered at variant-calling quality
+    while minimizing cost relative to whole genome sequencing, then minimize the candidate
+    gene set to a single causal locus via population-frequency filtering.
+  regime: 'Early second-generation sequencing era (~2009): per-sample sequencing cost
+    is high relative to array-based capture; cohort sizes are small (single digits
+    to low dozens); variant catalogs (dbSNP) are sparse; population reference panels
+    are limited to a handful of samples.'
+  invariants: The coding target space (~30 Mb of CCDS-annotated exons) is fixed; capture
+    efficiency is a property of probe design and sequence context, not of the individual;
+    concordance with orthogonal genotyping (Illumina Human1M-Duo) is ~99.9% for homozygous
+    calls, establishing a reliable ground-truth ceiling.
 failed_attempts:
-- approach: Hodges et al. (2007) exome enrichment using 140 µg of genomic DNA and seven microarrays
+- approach: Hodges et al. (2007) exome enrichment using 140 µg of genomic DNA and
+    seven microarrays
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The protocol required 140 µg of genomic DNA and seven microarrays per individual, making
-    DNA input and reagent cost prohibitive for scaling to multiple individuals or larger cohorts.
+  why_it_failed: The protocol required 140 µg of genomic DNA and seven microarrays
+    per individual, making DNA input and reagent cost prohibitive for scaling to multiple
+    individuals or larger cohorts.
   span: s:003
-- approach: Restricting to nonsense mutations and resequencing tumor DNA to narrow causal candidates
+- approach: Restricting to nonsense mutations and resequencing tumor DNA to narrow
+    causal candidates
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These filters greatly limited sensitivity by excluding non-nonsense variant types and
-    applied only to a subset of disease mechanisms, leaving many causal variants undetected.
+  why_it_failed: These filters greatly limited sensitivity by excluding non-nonsense
+    variant types and applied only to a subset of disease mechanisms, leaving many
+    causal variants undetected.
   span: s:013
-- approach: Requiring that a gene contain variants in multiple affected individuals without population-frequency
-    filtering
+- approach: Requiring that a gene contain variants in multiple affected individuals
+    without population-frequency filtering
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Even after intersecting four affected individuals' exomes, over 2,000 candidate genes
-    remained because each human genome carries many apparently private mutations by chance, making the
-    candidate set too large to resolve without a common-variant filter.
+  why_it_failed: Even after intersecting four affected individuals' exomes, over 2,000
+    candidate genes remained because each human genome carries many apparently private
+    mutations by chance, making the candidate set too large to resolve without a common-variant
+    filter.
   span: s:014
 operator_interface:
   requires:
@@ -76,68 +91,79 @@ operator_interface:
   - A population-level variant catalogue for common-variant filtering
   - Sufficient sample size to apply multi-sample intersection filtering
   produces:
-  - High-confidence variant calls restricted to the target subset at ~20-fold cost reduction
-  - A filtered candidate set reduced from thousands to single-digit causal loci via multi-sample intersection
+  - High-confidence variant calls restricted to the target subset at ~20-fold cost
+    reduction
+  - A filtered candidate set reduced from thousands to single-digit causal loci via
+    multi-sample intersection
   conflicts_with:
-  - Diseases governed by recessive inheritance where single-gene intersection logic fails
-  - Targets in segmentally duplicated or structurally complex regions inaccessible to short-read mapping
+  - Diseases governed by recessive inheritance where single-gene intersection logic
+    fails
+  - Targets in segmentally duplicated or structurally complex regions inaccessible
+    to short-read mapping
   - Non-coding or structural variants outside the captured target subset
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a large search space into a small high-value subset via targeted enrichment,
-    apply iterative probe refinement to close coverage gaps, then reduce the candidate solution set through
-    multi-sample intersection filtering against a population reference.
+  abstract_form: 'Partition a large search space into a small high-value subset via
+    targeted enrichment, apply iterative probe refinement to close coverage gaps,
+    then reduce the candidate solution set through multi-sample intersection filtering
+    against a population reference.
 
     '
-  before_state: 'A large unstructured search space (~300× larger than the target subset) with no efficient
-    way to isolate the relevant region, and a high background of spurious candidate solutions that cannot
-    be distinguished from true signals in any single sample.
+  before_state: 'A large unstructured search space (~300× larger than the target subset)
+    with no efficient way to isolate the relevant region, and a high background of
+    spurious candidate solutions that cannot be distinguished from true signals in
+    any single sample.
 
     '
-  obstacle: 'The target subset is too small and fragmented to justify exhaustive search of the full space,
-    and even after enrichment, the number of apparently private candidate solutions per sample remains
-    too large for causal identification without a principled filtering cascade.
+  obstacle: 'The target subset is too small and fragmented to justify exhaustive search
+    of the full space, and even after enrichment, the number of apparently private
+    candidate solutions per sample remains too large for causal identification without
+    a principled filtering cascade.
 
     '
-  transformation: '(1) Enrich the target subset from the full space using a two-round iterative capture
-    protocol where the second round''s probe set is custom-designed to close coverage gaps identified
-    in the first round, exploiting the consistency of capture failure across samples. (2) Apply a multi-step
-    filtering cascade—catalogue removal, then population-reference intersection—to reduce the candidate
-    solution set from thousands to a single locus.
+  transformation: '(1) Enrich the target subset from the full space using a two-round
+    iterative capture protocol where the second round''s probe set is custom-designed
+    to close coverage gaps identified in the first round, exploiting the consistency
+    of capture failure across samples. (2) Apply a multi-step filtering cascade—catalogue
+    removal, then population-reference intersection—to reduce the candidate solution
+    set from thousands to a single locus.
 
     '
-  invariant_exploited: 'Capture failure is consistent across individuals (the same regions are poorly
-    captured in every sample), so a single custom second-round probe design per sample systematically
-    closes the same structural gaps, making the two-round protocol a convergent refinement rather than
-    a random retry.
+  invariant_exploited: 'Capture failure is consistent across individuals (the same
+    regions are poorly captured in every sample), so a single custom second-round
+    probe design per sample systematically closes the same structural gaps, making
+    the two-round protocol a convergent refinement rather than a random retry.
 
     '
-  cost_paid: '~4% of known heterozygous genotypes fall at coordinates with insufficient coverage for confident
-    calls; structural and non-coding variants outside the target subset are entirely missed; segmentally
-    duplicated regions remain inaccessible to short-read approaches; the multi-sample intersection filter
-    requires autosomal dominant inheritance for straightforward causal identification.
+  cost_paid: '~4% of known heterozygous genotypes fall at coordinates with insufficient
+    coverage for confident calls; structural and non-coding variants outside the target
+    subset are entirely missed; segmentally duplicated regions remain inaccessible
+    to short-read approaches; the multi-sample intersection filter requires autosomal
+    dominant inheritance for straightforward causal identification.
 
     '
   preconditions:
-  - A known target subset that is a small, well-defined fraction of the full search space
+  - A known target subset that is a small, well-defined fraction of the full search
+    space
   - A reference coordinate system enabling probe design and read alignment
   - A population-level variant catalogue sufficient to filter common background signals
   - Multiple independent samples sharing the same phenotype for intersection filtering
   failure_modes:
-  - Target subset is too large relative to the full space, negating the cost advantage of enrichment
-  - Capture failure is sample-specific rather than consistent, preventing effective second-round probe
-    refinement
-  - Inheritance model is recessive or complex, breaking the multi-sample intersection logic
-  - True causal signal lies in structurally complex or duplicated regions inaccessible to the enrichment
-    and mapping pipeline
+  - Target subset is too large relative to the full space, negating the cost advantage
+    of enrichment
+  - Capture failure is sample-specific rather than consistent, preventing effective
+    second-round probe refinement
+  - Inheritance model is recessive or complex, breaking the multi-sample intersection
+    logic
+  - True causal signal lies in structurally complex or duplicated regions inaccessible
+    to the enrichment and mapping pipeline
 sources:
 - id: PMC-2844771
   title: Targeted capture and massively parallel sequencing of 12 human exomes
   url: https://doi.org/10.1038/nature08250
 solves:
 - P-targeted-capture-and-massively-parallel-sequencing-of-12
-uses:
-- divide_and_conquer_or_multiscale
+uses: []
 breaks_obstacle:
 - noisy-per-unit-variance-from-few-replicates
 depends_on: []

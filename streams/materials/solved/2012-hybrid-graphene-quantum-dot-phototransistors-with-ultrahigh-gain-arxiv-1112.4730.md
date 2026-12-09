@@ -12,155 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2166316e2ece670a7cb06be20cced895b420e3cd637627c7367e6189e6e797f2
-one_sentence_insight: Trapping electrons in quantum dots on graphene creates a persistent photogate that
-  recirculates carriers, yielding gain of 10⁸ per photon.
-the_trick: PbS colloidal quantum dots deposited on graphene absorb photons and transfer holes into the
-  high-mobility graphene channel while electrons remain trapped in the QD layer. These trapped electrons
-  act as a persistent local gate via capacitive coupling, keeping the graphene channel conductive for
-  up to 2 seconds instead of only the ~1 ns carrier transit time, so each absorbed photon recirculates
-  roughly 10⁸ carriers through the channel.
-counterfactual: Without the QD sensitizer, pristine graphene photodetectors are limited to responsivity
-  below 10⁻² A/W because graphene absorbs only ~2.3% of incident light and provides no gain mechanism.
-  Without electron trapping in the QD layer, there is no photogating effect and carriers traverse the
-  channel in ~1 ns, yielding unity gain.
+one_sentence_insight: Trapping electrons in quantum dots on graphene creates a persistent
+  photogate that recirculates carriers, yielding gain of 10⁸ per photon.
+the_trick: PbS colloidal quantum dots deposited on graphene absorb photons and transfer
+  holes into the high-mobility graphene channel while electrons remain trapped in
+  the QD layer. These trapped electrons act as a persistent local gate via capacitive
+  coupling, keeping the graphene channel conductive for up to 2 seconds instead of
+  only the ~1 ns carrier transit time, so each absorbed photon recirculates roughly
+  10⁸ carriers through the channel.
+counterfactual: Without the QD sensitizer, pristine graphene photodetectors are limited
+  to responsivity below 10⁻² A/W because graphene absorbs only ~2.3% of incident light
+  and provides no gain mechanism. Without electron trapping in the QD layer, there
+  is no photogating effect and carriers traverse the channel in ~1 ns, yielding unity
+  gain.
 enabling_conditions:
-- High-mobility graphene channel (≥10³ cm²V⁻¹s⁻¹) enabling fast carrier transit (~1 ns) and large gain
-  ratio
-- PbS colloidal quantum dots with strong sub-bandgap-tunable absorption and deep electron trap states
-  for long-lived photogating
-- Built-in field at the graphene–QD interface (evidenced by Dirac point shift from 120 V to 50 V) driving
-  selective hole transfer into graphene
-- Capacitive coupling between trapped QD electrons and graphene sheet sustaining photogating over carrier
-  lifetime
-- Layer-by-layer spin-casting of ~80 nm PbS QD films ensuring sufficient absorption thickness and trap
-  density
+- High-mobility graphene channel (≥10³ cm²V⁻¹s⁻¹) enabling fast carrier transit (~1
+  ns) and large gain ratio
+- PbS colloidal quantum dots with strong sub-bandgap-tunable absorption and deep electron
+  trap states for long-lived photogating
+- Built-in field at the graphene–QD interface (evidenced by Dirac point shift from
+  120 V to 50 V) driving selective hole transfer into graphene
+- Capacitive coupling between trapped QD electrons and graphene sheet sustaining photogating
+  over carrier lifetime
+- Layer-by-layer spin-casting of ~80 nm PbS QD films ensuring sufficient absorption
+  thickness and trap density
 problem_structure:
-  objects: A hybrid bilayer system consisting of a high-mobility graphene channel (2D carrier gas) and
-    a colloidal quantum dot absorber layer (PbS nanocrystals with size-tunable bandgap), coupled capacitively
-    at their interface.
-  unknown: The photoconductive gain G (number of recirculated carriers per absorbed photon), responsivity
-    (A/W), and specific detectivity D* as functions of carrier lifetime τ_lifetime, mobility µ, channel
-    geometry, and quantum efficiency.
-  constraints: Graphene absorbs only ~2.3% of incident light regardless of wavelength; carrier transit
-    time is fixed at ~1 ns by µ and channel length; gain is bounded by the ratio τ_lifetime/τ_transit;
-    responsivity decreases at high illumination power due to screening of the built-in interfacial field.
-  objective: Maximize photoconductive gain and responsivity while maintaining detectivity, by decoupling
-    the absorption function (QDs) from the transport function (graphene) and exploiting long-lived trapped
-    charges as a photogate.
-  regime: Room-temperature, low-bias (V_DS ~ 1 V), near-infrared to short-wave-infrared (950–1450 nm)
-    operation; gain regime where τ_lifetime ≫ τ_transit (ratios of 10⁷–10⁹).
-  invariants: Charge neutrality is maintained in graphene via capacitive (not direct charge injection)
-    coupling to trapped QD electrons; the external quantum efficiency (~25%) and the spectral response
-    profile are set by QD absorption and remain invariant under gate voltage changes.
+  objects: A hybrid bilayer system consisting of a high-mobility graphene channel
+    (2D carrier gas) and a colloidal quantum dot absorber layer (PbS nanocrystals
+    with size-tunable bandgap), coupled capacitively at their interface.
+  unknown: The photoconductive gain G (number of recirculated carriers per absorbed
+    photon), responsivity (A/W), and specific detectivity D* as functions of carrier
+    lifetime τ_lifetime, mobility µ, channel geometry, and quantum efficiency.
+  constraints: Graphene absorbs only ~2.3% of incident light regardless of wavelength;
+    carrier transit time is fixed at ~1 ns by µ and channel length; gain is bounded
+    by the ratio τ_lifetime/τ_transit; responsivity decreases at high illumination
+    power due to screening of the built-in interfacial field.
+  objective: Maximize photoconductive gain and responsivity while maintaining detectivity,
+    by decoupling the absorption function (QDs) from the transport function (graphene)
+    and exploiting long-lived trapped charges as a photogate.
+  regime: Room-temperature, low-bias (V_DS ~ 1 V), near-infrared to short-wave-infrared
+    (950–1450 nm) operation; gain regime where τ_lifetime ≫ τ_transit (ratios of 10⁷–10⁹).
+  invariants: Charge neutrality is maintained in graphene via capacitive (not direct
+    charge injection) coupling to trapped QD electrons; the external quantum efficiency
+    (~25%) and the spectral response profile are set by QD absorption and remain invariant
+    under gate voltage changes.
 failed_attempts:
 - approach: Avalanche photodiodes and photomultiplier tubes for high-gain photodetection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These devices require high electric bias, are bulky, and are fundamentally incompatible
-    with CMOS circuit integration, making them unsuitable for scalable opto-electronic platforms.
+  why_it_failed: These devices require high electric bias, are bulky, and are fundamentally
+    incompatible with CMOS circuit integration, making them unsuitable for scalable
+    opto-electronic platforms.
   span: s:005
 - approach: Phototransistors on III-V semiconductors providing photoconductive gain
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: III-V semiconductor phototransistors achieved gain but had limited potential for CMOS
-    integration, restricting their applicability to mainstream circuit technologies.
+  why_it_failed: III-V semiconductor phototransistors achieved gain but had limited
+    potential for CMOS integration, restricting their applicability to mainstream
+    circuit technologies.
   span: s:005
 - approach: Colloidal quantum dot photodetectors with photoconductive gain
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Colloidal QD photodetectors achieved gain of ~10²–10³ carriers per photon but were bottlenecked
-    by the poor carrier mobility of QD films (10⁻³–1 cm²V⁻¹s⁻¹), limiting the gain-lifetime ratio and
-    overall responsivity.
+  why_it_failed: Colloidal QD photodetectors achieved gain of ~10²–10³ carriers per
+    photon but were bottlenecked by the poor carrier mobility of QD films (10⁻³–1
+    cm²V⁻¹s⁻¹), limiting the gain-lifetime ratio and overall responsivity.
   span: s:005
-- approach: Improving graphene absorption via thermo-electric effects, metallic plasmonics, or graphene
-    plasmons
+- approach: Improving graphene absorption via thermo-electric effects, metallic plasmonics,
+    or graphene plasmons
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These approaches attempted to enhance graphene's light absorption but did not address
-    the fundamental absence of a photoconductive gain mechanism, leaving responsivity capped below 10⁻²
-    A/W.
+  why_it_failed: These approaches attempted to enhance graphene's light absorption
+    but did not address the fundamental absence of a photoconductive gain mechanism,
+    leaving responsivity capped below 10⁻² A/W.
   span: s:003
 operator_interface:
   requires:
-  - A high-mobility transport channel with negligible intrinsic absorption of the target signal
-  - A strongly absorbing secondary layer with charge-trap states capable of long-lived carrier retention
-  - A heterointerface with a built-in potential sufficient to drive unidirectional charge transfer from
-    the absorbing layer into the transport channel
-  - Capacitive (electrostatic) coupling between trapped charges in the absorbing layer and the transport
-    channel
+  - A high-mobility transport channel with negligible intrinsic absorption of the
+    target signal
+  - A strongly absorbing secondary layer with charge-trap states capable of long-lived
+    carrier retention
+  - A heterointerface with a built-in potential sufficient to drive unidirectional
+    charge transfer from the absorbing layer into the transport channel
+  - Capacitive (electrostatic) coupling between trapped charges in the absorbing layer
+    and the transport channel
   produces:
-  - Photoconductive gain equal to the ratio of trapped-carrier lifetime to carrier transit time, yielding
-    responsivity many orders of magnitude above the bare channel
-  - Spectral selectivity inherited from the absorbing layer's band structure, decoupled from the transport
-    channel's intrinsic absorption profile
+  - Photoconductive gain equal to the ratio of trapped-carrier lifetime to carrier
+    transit time, yielding responsivity many orders of magnitude above the bare channel
+  - Spectral selectivity inherited from the absorbing layer's band structure, decoupled
+    from the transport channel's intrinsic absorption profile
   - A resettable gain state via external gate pulse to accelerate temporal response
   conflicts_with:
-  - High illumination intensity that screens the built-in interfacial field, collapsing gain
-  - Transport channel materials with mobility too low to sustain recirculating current over the trap lifetime
-  - Applications requiring sub-microsecond intrinsic response without external reset circuitry
+  - High illumination intensity that screens the built-in interfacial field, collapsing
+    gain
+  - Transport channel materials with mobility too low to sustain recirculating current
+    over the trap lifetime
+  - Applications requiring sub-microsecond intrinsic response without external reset
+    circuitry
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: charge_separation_with_capacitive_recirculation_gain
-  abstract_form: 'Couple a strongly absorbing but low-mobility functional layer to a weakly absorbing
-    but high-mobility transport layer via a heterointerface with built-in charge-transfer bias, so that
-    one absorbed quantum generates a long-lived trapped charge that electrostatically gates the transport
-    layer, enabling a single input event to produce N ≫ 1 output carriers through temporal recirculation.
+  abstract_form: 'Couple a strongly absorbing but low-mobility functional layer to
+    a weakly absorbing but high-mobility transport layer via a heterointerface with
+    built-in charge-transfer bias, so that one absorbed quantum generates a long-lived
+    trapped charge that electrostatically gates the transport layer, enabling a single
+    input event to produce N ≫ 1 output carriers through temporal recirculation.
 
     '
-  before_state: 'Two material subsystems: (A) a high-mobility transport channel with negligible absorption
-    of the signal and (B) a strongly absorbing layer with poor carrier transport. Neither subsystem alone
-    can convert a single input quantum into a large, measurable output signal.
+  before_state: 'Two material subsystems: (A) a high-mobility transport channel with
+    negligible absorption of the signal and (B) a strongly absorbing layer with poor
+    carrier transport. Neither subsystem alone can convert a single input quantum
+    into a large, measurable output signal.
 
     '
-  obstacle: 'The high-mobility channel cannot absorb the signal efficiently (responsivity ≪ 1), while
-    the absorbing layer cannot transport carriers fast or far enough to produce gain. The two complementary
-    deficiencies are structurally coupled: improving absorption in the transport channel degrades mobility,
-    and improving transport in the absorbing layer does not create gain.
+  obstacle: 'The high-mobility channel cannot absorb the signal efficiently (responsivity
+    ≪ 1), while the absorbing layer cannot transport carriers fast or far enough to
+    produce gain. The two complementary deficiencies are structurally coupled: improving
+    absorption in the transport channel degrades mobility, and improving transport
+    in the absorbing layer does not create gain.
 
     '
-  transformation: 'Deposit the absorbing layer onto the transport channel to form a heterointerface with
-    a built-in potential. Upon absorption, one carrier type transfers into the high-mobility channel while
-    the opposite carrier type remains trapped in the absorbing layer. The trapped charge acts as a persistent
-    local gate, inducing recirculating majority carriers in the channel for the duration of the trap lifetime
-    τ_trap, yielding gain G = τ_trap / τ_transit.
+  transformation: 'Deposit the absorbing layer onto the transport channel to form
+    a heterointerface with a built-in potential. Upon absorption, one carrier type
+    transfers into the high-mobility channel while the opposite carrier type remains
+    trapped in the absorbing layer. The trapped charge acts as a persistent local
+    gate, inducing recirculating majority carriers in the channel for the duration
+    of the trap lifetime τ_trap, yielding gain G = τ_trap / τ_transit.
 
     '
-  invariant_exploited: 'Temporal separation of charge carriers by type: the transit time of the fast carrier
-    through the high-mobility channel (τ_transit ~ L²/(μV)) is orders of magnitude shorter than the retention
-    time of the trapped slow carrier (τ_trap), creating a many-to-one temporal multiplexing invariant
-    that converts a single quantum event into sustained conductance modulation.
+  invariant_exploited: 'Temporal separation of charge carriers by type: the transit
+    time of the fast carrier through the high-mobility channel (τ_transit ~ L²/(μV))
+    is orders of magnitude shorter than the retention time of the trapped slow carrier
+    (τ_trap), creating a many-to-one temporal multiplexing invariant that converts
+    a single quantum event into sustained conductance modulation.
 
     '
-  cost_paid: '(1) Intrinsic temporal response is slow (limited by τ_trap, up to seconds) unless an external
-    reset pulse is applied. (2) Gain decreases with increasing illumination intensity as accumulated trapped
-    charge screens the built-in interfacial field. (3) Requires fabrication of a heterogeneous bilayer
-    with controlled interface doping, adding process complexity over a single-material device.
+  cost_paid: '(1) Intrinsic temporal response is slow (limited by τ_trap, up to seconds)
+    unless an external reset pulse is applied. (2) Gain decreases with increasing
+    illumination intensity as accumulated trapped charge screens the built-in interfacial
+    field. (3) Requires fabrication of a heterogeneous bilayer with controlled interface
+    doping, adding process complexity over a single-material device.
 
     '
   preconditions:
-  - The transport channel must have carrier mobility μ such that τ_transit = L²/(μV_DS) ≪ τ_trap
-  - The absorbing layer must possess charge-trap states with lifetime τ_trap sufficiently long to sustain
-    recirculation
-  - The heterointerface must exhibit a built-in potential (from work-function or doping mismatch) that
-    enforces unidirectional charge separation
-  - The trapped charge must couple electrostatically (capacitively) to the transport channel to gate it
+  - The transport channel must have carrier mobility μ such that τ_transit = L²/(μV_DS)
+    ≪ τ_trap
+  - The absorbing layer must possess charge-trap states with lifetime τ_trap sufficiently
+    long to sustain recirculation
+  - The heterointerface must exhibit a built-in potential (from work-function or doping
+    mismatch) that enforces unidirectional charge separation
+  - The trapped charge must couple electrostatically (capacitively) to the transport
+    channel to gate it
   failure_modes:
-  - At high illumination intensity, accumulated trapped charge screens the built-in field, reducing charge
-    separation efficiency and collapsing gain
-  - If τ_trap is comparable to or shorter than τ_transit, no recirculation occurs and gain remains at
-    unity
-  - If the absorbing layer lacks deep trap states, photogenerated carriers recombine rapidly and the photogating
-    effect vanishes
-  - If the transport channel mobility is too low, the recirculating current is too small to produce measurable
-    gain despite long τ_trap
+  - At high illumination intensity, accumulated trapped charge screens the built-in
+    field, reducing charge separation efficiency and collapsing gain
+  - If τ_trap is comparable to or shorter than τ_transit, no recirculation occurs
+    and gain remains at unity
+  - If the absorbing layer lacks deep trap states, photogenerated carriers recombine
+    rapidly and the photogating effect vanishes
+  - If the transport channel mobility is too low, the recirculating current is too
+    small to produce measurable gain despite long τ_trap
 sources:
 - id: ARXIV-1112.4730
   title: Hybrid graphene–quantum dot phototransistors with ultrahigh gain
   url: https://doi.org/10.1038/nnano.2012.60
 solves:
 - P-hybrid-graphene-quantum-dot-phototransistors-with-ultrah
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - weak-absorption-high-mobility-material-mismatch
 - absent-photoconductive-gain-in-high-mobility-channel

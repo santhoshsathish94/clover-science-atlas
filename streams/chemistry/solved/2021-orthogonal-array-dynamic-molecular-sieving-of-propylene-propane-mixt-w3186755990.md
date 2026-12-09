@@ -12,148 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: c7117d7c9f508c0366fb8bcc24fb4273ebec3fabc28b18927aacf0f1342587b4
-one_sentence_insight: XXU-3 is a MOF whose one-dimensional diffusion channels contain orthogonal dynamic
-  molecular pockets that open at pressure-dependent thresholds, enabling single-cycle polymer-grade propylene
-  purification from equimolar propylene/propane mixtures.
-the_trick: 'Instead of placing rigid sieving apertures in series along a one-dimensional channel—forcing
-  every molecule to push through many gates and destroying kinetics—the authors embed flexible molecular
-  pockets orthogonally to the channel axis. These pockets act as interaction-induced sieving sites: propylene
-  opens them at roughly one-fifth the pressure required for propane at 303 K, so the channel stays open
+one_sentence_insight: XXU-3 is a MOF whose one-dimensional diffusion channels contain
+  orthogonal dynamic molecular pockets that open at pressure-dependent thresholds,
+  enabling single-cycle polymer-grade propylene purification from equimolar propylene/propane
+  mixtures.
+the_trick: 'Instead of placing rigid sieving apertures in series along a one-dimensional
+  channel—forcing every molecule to push through many gates and destroying kinetics—the
+  authors embed flexible molecular pockets orthogonally to the channel axis. These
+  pockets act as interaction-induced sieving sites: propylene opens them at roughly
+  one-fifth the pressure required for propane at 303 K, so the channel stays open
   for fast diffusion while selectivity is enforced at the pocket gates.'
-counterfactual: Without the orthogonal pocket geometry, a purely size-based rigid sieve cannot separate
-  C₃H₆ from C₃H₈ because their kinetic diameters are too similar for reliable exclusion. A tandem rigid-aperture
-  array along the channel would achieve selectivity but at the cost of severely suppressed adsorption-desorption
-  kinetics, making practical single-cycle separation impossible.
+counterfactual: Without the orthogonal pocket geometry, a purely size-based rigid
+  sieve cannot separate C₃H₆ from C₃H₈ because their kinetic diameters are too similar
+  for reliable exclusion. A tandem rigid-aperture array along the channel would achieve
+  selectivity but at the cost of severely suppressed adsorption-desorption kinetics,
+  making practical single-cycle separation impossible.
 enabling_conditions:
-- One-dimensional channel cross-section (~4.5 Å × 5.3 Å) large enough to accommodate both C₃H₆ (19.34
-  Å²) and C₃H₈ (18.17 Å²) minimum cross-sections for free diffusion.
-- Gourd-shaped apertures (3.7 Å in XXU-3a) connecting molecular pockets to the channel, providing tunable
-  gate-opening thresholds.
-- '{''Cooperative pocket flexibility confirmed by DFT'': ''pyridine-triazole dihedral rotation from 34°
-  to 28° upon sequential C₃H₆ loading lowers the energy cost of subsequent insertions.''}'
-- Cobalt-based framework with carboxylate, triazole, and pyridine binding sites enabling multiple weak
-  interactions (C–H···O, C–H···N, C–H···π) that differentiate C₃H₆ from C₃H₈ binding energies.
-- Structural robustness maintained over 50 consecutive adsorption-desorption cycles and under 50% relative
-  humidity.
+- One-dimensional channel cross-section (~4.5 Å × 5.3 Å) large enough to accommodate
+  both C₃H₆ (19.34 Å²) and C₃H₈ (18.17 Å²) minimum cross-sections for free diffusion.
+- Gourd-shaped apertures (3.7 Å in XXU-3a) connecting molecular pockets to the channel,
+  providing tunable gate-opening thresholds.
+- '{''Cooperative pocket flexibility confirmed by DFT'': ''pyridine-triazole dihedral
+  rotation from 34° to 28° upon sequential C₃H₆ loading lowers the energy cost of
+  subsequent insertions.''}'
+- Cobalt-based framework with carboxylate, triazole, and pyridine binding sites enabling
+  multiple weak interactions (C–H···O, C–H···N, C–H···π) that differentiate C₃H₆ from
+  C₃H₈ binding energies.
+- Structural robustness maintained over 50 consecutive adsorption-desorption cycles
+  and under 50% relative humidity.
 problem_structure:
-  objects: A crystalline porous coordination polymer (MOF) with one-dimensional channels and embedded
-    flexible molecular pockets; binary gas mixture of C₃H₆ and C₃H₈ at equimolar composition; adsorption-desorption
-    cycle parameters (pressure, temperature, flow rate).
-  unknown: The pressure-dependent gate-opening thresholds of molecular pockets for each gas species, and
-    the resulting breakthrough curve that determines whether polymer-grade (≥ 99.5%) C₃H₆ can be produced
-    in a single cycle.
-  constraints: C₃H₆ and C₃H₈ have very similar kinetic diameters and boiling points (183–233 K cryogenic
-    range), making size exclusion and distillation impractical. The MOF must maintain structural integrity
-    over repeated cycling and moderate humidity. Channel cross-section must exceed both molecular cross-sections
-    to permit diffusion.
-  objective: Maximize C₃H₆ productivity (L per kg of adsorbent) at polymer-grade purity (≥ 99.5%) from
-    an equimolar C₃H₆/C₃H₈ mixture in a single adsorption-desorption breakthrough cycle.
-  regime: Moderate-pressure (sub-bar to few-bar) adsorption at 303 K on a microporous crystalline solid
-    with pore apertures near 3.7–5.6 Å, comparable to molecular kinetic diameters.
-  invariants: Monoclinic crystal symmetry (space group P2₁/c) is preserved during single-crystal-to-single-crystal
-    transformations upon gas loading. The 1D channel topology along the a-axis remains intact; selectivity
-    arises from pocket gating, not channel collapse. Unit cell expands by a fixed ~6% upon C₃H₆ loading.
+  objects: A crystalline porous coordination polymer (MOF) with one-dimensional channels
+    and embedded flexible molecular pockets; binary gas mixture of C₃H₆ and C₃H₈ at
+    equimolar composition; adsorption-desorption cycle parameters (pressure, temperature,
+    flow rate).
+  unknown: The pressure-dependent gate-opening thresholds of molecular pockets for
+    each gas species, and the resulting breakthrough curve that determines whether
+    polymer-grade (≥ 99.5%) C₃H₆ can be produced in a single cycle.
+  constraints: C₃H₆ and C₃H₈ have very similar kinetic diameters and boiling points
+    (183–233 K cryogenic range), making size exclusion and distillation impractical.
+    The MOF must maintain structural integrity over repeated cycling and moderate
+    humidity. Channel cross-section must exceed both molecular cross-sections to permit
+    diffusion.
+  objective: Maximize C₃H₆ productivity (L per kg of adsorbent) at polymer-grade purity
+    (≥ 99.5%) from an equimolar C₃H₆/C₃H₈ mixture in a single adsorption-desorption
+    breakthrough cycle.
+  regime: Moderate-pressure (sub-bar to few-bar) adsorption at 303 K on a microporous
+    crystalline solid with pore apertures near 3.7–5.6 Å, comparable to molecular
+    kinetic diameters.
+  invariants: Monoclinic crystal symmetry (space group P2₁/c) is preserved during
+    single-crystal-to-single-crystal transformations upon gas loading. The 1D channel
+    topology along the a-axis remains intact; selectivity arises from pocket gating,
+    not channel collapse. Unit cell expands by a fixed ~6% upon C₃H₆ loading.
 failed_attempts:
-- approach: Size-based rigid molecular sieving with apertures tuned between molecular kinetic diameters
+- approach: Size-based rigid molecular sieving with apertures tuned between molecular
+    kinetic diameters
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Size-based sieving works when one molecule is clearly larger than the aperture, but C₃H₆
-    and C₃H₈ have kinetic diameters that are too similar for reliable rigid exclusion, causing the selectivity
-    to collapse in this regime.
+  why_it_failed: Size-based sieving works when one molecule is clearly larger than
+    the aperture, but C₃H₆ and C₃H₈ have kinetic diameters that are too similar for
+    reliable rigid exclusion, causing the selectivity to collapse in this regime.
   span: s:003
-- approach: Tandem array of rigid apertures along a one-dimensional channel (e.g., SIFSIX-14-Cu-i / UTSA-200)
+- approach: Tandem array of rigid apertures along a one-dimensional channel (e.g.,
+    SIFSIX-14-Cu-i / UTSA-200)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Matching-sized molecules must sequentially pass through many independent rigid apertures
-    along the channel, so the number of gate-crossing events scales with channel length, leading to severely
-    suppressed adsorption-desorption kinetics and reduced energy efficiency despite high selectivity.
+  why_it_failed: Matching-sized molecules must sequentially pass through many independent
+    rigid apertures along the channel, so the number of gate-crossing events scales
+    with channel length, leading to severely suppressed adsorption-desorption kinetics
+    and reduced energy efficiency despite high selectivity.
   span: s:005
-- approach: Flexible MOFs relying on interaction-induced dynamic sieving without rational control of local
-    flexibility (e.g., MAF-41)
+- approach: Flexible MOFs relying on interaction-induced dynamic sieving without rational
+    control of local flexibility (e.g., MAF-41)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Flexible MOFs demonstrated that dynamic sieving based on adsorption energy differences
-    can selectively take up one molecule, but rational design and precise control of local flexibility
-    for reproducible dynamic molecular sieving remained difficult and challenging, making the mechanism
-    unpredictable and hard to engineer.
+  why_it_failed: Flexible MOFs demonstrated that dynamic sieving based on adsorption
+    energy differences can selectively take up one molecule, but rational design and
+    precise control of local flexibility for reproducible dynamic molecular sieving
+    remained difficult and challenging, making the mechanism unpredictable and hard
+    to engineer.
   span: s:007
 operator_interface:
   requires:
-  - A one-dimensional fast-diffusion channel whose cross-section exceeds the minimum cross-sections of
-    both target species
-  - Embedded flexible pockets whose gate-opening pressure differs by a factor >= 3 between the two target
-    species at operating temperature
-  - Cooperative pocket-opening mechanism (multi-body relaxation lowers the energy cost of subsequent occupancies)
+  - A one-dimensional fast-diffusion channel whose cross-section exceeds the minimum
+    cross-sections of both target species
+  - Embedded flexible pockets whose gate-opening pressure differs by a factor >= 3
+    between the two target species at operating temperature
+  - Cooperative pocket-opening mechanism (multi-body relaxation lowers the energy
+    cost of subsequent occupancies)
   produces:
-  - Complete single-cycle separation of two species with similar kinetic diameters into high-purity product
-    streams
-  - Pressure-differentiated selective uptake where the lower-pressure species is preferentially adsorbed
-    and the higher-pressure species is rejected
+  - Complete single-cycle separation of two species with similar kinetic diameters
+    into high-purity product streams
+  - Pressure-differentiated selective uptake where the lower-pressure species is preferentially
+    adsorbed and the higher-pressure species is rejected
   conflicts_with:
-  - Species pair whose gate-opening pressures are too similar (ratio < 2) to achieve selectivity in a
-    single cycle
-  - Operating conditions where competitive co-adsorption at non-selective sites (channels, interstices)
-    degrades breakthrough purity
+  - Species pair whose gate-opening pressures are too similar (ratio < 2) to achieve
+    selectivity in a single cycle
+  - Operating conditions where competitive co-adsorption at non-selective sites (channels,
+    interstices) degrades breakthrough purity
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: orthogonal_dynamic_gate_sieving
-  abstract_form: 'Decouple a fast 1D transport channel from orthogonal selective binding pockets whose
-    conformational gate-opening pressures differ between two target species, replacing static size exclusion
-    with pressure-differentiated dynamic gating to achieve selective uptake in a single cycle.
+  abstract_form: 'Decouple a fast 1D transport channel from orthogonal selective binding
+    pockets whose conformational gate-opening pressures differ between two target
+    species, replacing static size exclusion with pressure-differentiated dynamic
+    gating to achieve selective uptake in a single cycle.
 
     '
-  before_state: 'A mixture of two species with similar kinetic diameters (Δd < 1 Å) must be separated;
-    any rigid-aperture sieve along a single transport path imposes a selectivity–kinetics trade-off because
-    every molecule must traverse many identical gates, and equilibrium uptake is kinetically suppressed.
+  before_state: 'A mixture of two species with similar kinetic diameters (Δd < 1 Å)
+    must be separated; any rigid-aperture sieve along a single transport path imposes
+    a selectivity–kinetics trade-off because every molecule must traverse many identical
+    gates, and equilibrium uptake is kinetically suppressed.
 
     '
-  obstacle: 'A tandem array of rigid apertures along a 1D channel achieves high selectivity by size exclusion
-    but kills adsorption–desorption kinetics: matching-sized molecules must sequentially push through
-    many independent gates, making equilibrium unreachable within practical cycle times.
+  obstacle: 'A tandem array of rigid apertures along a 1D channel achieves high selectivity
+    by size exclusion but kills adsorption–desorption kinetics: matching-sized molecules
+    must sequentially push through many independent gates, making equilibrium unreachable
+    within practical cycle times.
 
     '
-  transformation: 'Embed flexible molecular pockets orthogonally to a wide 1D diffusion channel so that
-    (1) the channel cross-section exceeds both species'' minimum cross-sections, permitting free diffusion,
-    and (2) each pocket undergoes a cooperative conformational gate-opening event at a species-specific
-    pressure threshold, creating pressure-differentiated selective binding sites that are geometrically
-    decoupled from the transport bottleneck.
+  transformation: 'Embed flexible molecular pockets orthogonally to a wide 1D diffusion
+    channel so that (1) the channel cross-section exceeds both species'' minimum cross-sections,
+    permitting free diffusion, and (2) each pocket undergoes a cooperative conformational
+    gate-opening event at a species-specific pressure threshold, creating pressure-differentiated
+    selective binding sites that are geometrically decoupled from the transport bottleneck.
 
     '
-  invariant_exploited: 'Geometric orthogonality between the fast-diffusion axis and the selective-binding
-    axis, combined with a large differential in gate-opening pressure (≈ 5×) between the two species,
-    ensures that at operating pressure only the lower-threshold species is selectively accommodated while
-    the higher-threshold species is kinetically and thermodynamically rejected.
+  invariant_exploited: 'Geometric orthogonality between the fast-diffusion axis and
+    the selective-binding axis, combined with a large differential in gate-opening
+    pressure (≈ 5×) between the two species, ensures that at operating pressure only
+    the lower-threshold species is selectively accommodated while the higher-threshold
+    species is kinetically and thermodynamically rejected.
 
     '
-  cost_paid: 'The flexible pocket framework must undergo a ~6 % unit-cell volume expansion upon loading,
-    requiring structural robustness over many cycles; additionally, non-selective sites (channels, interparticle
-    voids) permit non-trivial co-adsorption of the rejected species, producing a delayed breakthrough
-    front (~40 min) that reduces instantaneous purity at cycle start.
+  cost_paid: 'The flexible pocket framework must undergo a ~6 % unit-cell volume expansion
+    upon loading, requiring structural robustness over many cycles; additionally,
+    non-selective sites (channels, interparticle voids) permit non-trivial co-adsorption
+    of the rejected species, producing a delayed breakthrough front (~40 min) that
+    reduces instantaneous purity at cycle start.
 
     '
   preconditions:
-  - The two target species must exhibit a gate-opening pressure ratio >= 3 at the operating temperature
-  - The 1D channel cross-section must exceed the minimum cross-section of both species to avoid transport
-    bottlenecking
+  - The two target species must exhibit a gate-opening pressure ratio >= 3 at the
+    operating temperature
+  - The 1D channel cross-section must exceed the minimum cross-section of both species
+    to avoid transport bottlenecking
   - Pocket opening must be cooperative (multi-body relaxation) to ensure sharp, pressure-differentiated
     uptake steps
-  - The framework must be mechanically stable over the intended number of adsorption–desorption cycles
+  - The framework must be mechanically stable over the intended number of adsorption–desorption
+    cycles
   failure_modes:
-  - If gate-opening pressures of the two species converge (e.g., at elevated temperature or pressure),
-    selectivity collapses and both species are co-adsorbed
-  - Co-adsorption at non-selective sites (channel walls, interparticle voids) introduces a dead-volume
-    delay that degrades breakthrough purity at the start of the desorption half-cycle
-  - If the cooperative pocket-opening mechanism is disrupted (e.g., by framework amorphization or pore
-    blocking), the sharp pressure-differentiated gating is lost and performance reverts to non-selective
-    physisorption
+  - If gate-opening pressures of the two species converge (e.g., at elevated temperature
+    or pressure), selectivity collapses and both species are co-adsorbed
+  - Co-adsorption at non-selective sites (channel walls, interparticle voids) introduces
+    a dead-volume delay that degrades breakthrough purity at the start of the desorption
+    half-cycle
+  - If the cooperative pocket-opening mechanism is disrupted (e.g., by framework amorphization
+    or pore blocking), the sharp pressure-differentiated gating is lost and performance
+    reverts to non-selective physisorption
 sources:
 - id: W3186755990
   title: Orthogonal-array dynamic molecular sieving of propylene/propane mixtures
   url: https://doi.org/10.1038/s41586-021-03627-8
 solves:
 - P-orthogonal-array-dynamic-molecular-sieving-of-propylene-
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - tandem_rigid_aperture_kinetic_penalty
 - size_based_sieving_failure_for_similar_sized_targets

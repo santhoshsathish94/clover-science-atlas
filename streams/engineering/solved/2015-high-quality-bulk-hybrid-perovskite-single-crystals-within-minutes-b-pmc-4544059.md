@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4544059
 kind: solved_problem
-title: High-quality bulk hybrid perovskite single crystals within minutes by inverse temperature crystallization
+title: High-quality bulk hybrid perovskite single crystals within minutes by inverse
+  temperature crystallization
 year: 2015
 streams:
 - engineering
@@ -12,141 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9e21111a6794ce7f6e4523d1969500863f80b1783154df9cfa0e0870c49494fd
-one_sentence_insight: MAPbX₃ perovskites exhibit retrograde solubility in certain solvents, so heating
-  a concentrated precursor solution triggers crystallization in minutes instead of weeks.
-the_trick: Exploit the inverse (retrograde) solubility of MAPbX₃ by holding a 1 M precursor solution at
-  a fixed elevated temperature—80 °C for MAPbBr₃ in DMF, 110 °C for MAPbI₃ in GBL—where supersaturation
-  is spontaneously reached as heating dissociates solvent–precursor complexes. This yields single crystals
-  with growth rates up to 38 mm³ h⁻¹, an order of magnitude faster than prior methods, with shape controlled
+one_sentence_insight: MAPbX₃ perovskites exhibit retrograde solubility in certain
+  solvents, so heating a concentrated precursor solution triggers crystallization
+  in minutes instead of weeks.
+the_trick: Exploit the inverse (retrograde) solubility of MAPbX₃ by holding a 1 M
+  precursor solution at a fixed elevated temperature—80 °C for MAPbBr₃ in DMF, 110
+  °C for MAPbI₃ in GBL—where supersaturation is spontaneously reached as heating dissociates
+  solvent–precursor complexes. This yields single crystals with growth rates up to
+  38 mm³ h⁻¹, an order of magnitude faster than prior methods, with shape controlled
   by vessel geometry.
-counterfactual: Without retrograde solubility, crystallization would require classical slow cooling or
-  antisolvent vapour-assisted methods, both of which take weeks and offer no mechanism for controlling
-  crystal shape. The field would remain bottlenecked by the inability to produce usable single crystals
-  at the pace needed for device research.
+counterfactual: Without retrograde solubility, crystallization would require classical
+  slow cooling or antisolvent vapour-assisted methods, both of which take weeks and
+  offer no mechanism for controlling crystal shape. The field would remain bottlenecked
+  by the inability to produce usable single crystals at the pace needed for device
+  research.
 enabling_conditions:
-- MAPbX₃ must exhibit retrograde solubility in the chosen solvent (solubility decreases with increasing
-  temperature)
-- 'Correct solvent–perovskite pairing: DMF for MAPbBr₃, GBL for MAPbI₃; DMSO is unsuitable due to strong
-  lead binding'
-- Precursor solution must be at least 1 M concentration to reach supersaturation upon heating
-- Individual precursors PbX₂ and MAX must NOT show inverse solubility, confirming the phenomenon is tied
-  to the perovskite crystal structure
-- Thermodynamic condition εC > ε must hold, where εC is complex binding energy and ε is cohesive energy
-  of the perovskite molecule
+- MAPbX₃ must exhibit retrograde solubility in the chosen solvent (solubility decreases
+  with increasing temperature)
+- 'Correct solvent–perovskite pairing: DMF for MAPbBr₃, GBL for MAPbI₃; DMSO is unsuitable
+  due to strong lead binding'
+- Precursor solution must be at least 1 M concentration to reach supersaturation upon
+  heating
+- Individual precursors PbX₂ and MAX must NOT show inverse solubility, confirming
+  the phenomenon is tied to the perovskite crystal structure
+- Thermodynamic condition εC > ε must hold, where εC is complex binding energy and
+  ε is cohesive energy of the perovskite molecule
 problem_structure:
-  objects: Hybrid organic–inorganic perovskite crystals (MAPbX₃ where X = Br, I), precursor salt solutions
-    (PbX₂ + MAX in solvent), solvent–precursor coordination complexes, and the crystallization vessel
-    geometry.
-  unknown: The optimal temperature–solvent–concentration trajectory that maximizes crystal growth rate
-    while maintaining single-crystal quality (low trap density, high carrier mobility, pure phase).
-  constraints: Solvent choice is constrained by perovskite identity (DMF only for Br, GBL only for I,
-    DMSO retards growth). Solution concentration must be ≥1 M. Crystallization must occur undisturbed
-    at fixed elevated temperature. The thermodynamic inequality εC > ε must be satisfied for retrograde
-    solubility to hold.
-  objective: Maximize crystal growth rate (volume per hour) while achieving single-crystal quality comparable
-    to weeks-long methods, with controllable crystal shape and pure perovskite phase.
-  regime: 'Solution-temperature regime where retrograde solubility dominates: concentrated precursor solutions
-    held at fixed elevated temperatures (80–110 °C) in the large-particle limit (surface energy γ → 0),
-    where bulk thermodynamics govern nucleation and growth.'
-  invariants: Crystal phase purity (perovskite structure maintained regardless of growth rate), carrier
-    mobility and trap density (comparable to slow-growth methods), reversibility of dissolution upon cooling,
-    and the thermodynamic condition εC > ε that underpins inverse solubility.
+  objects: Hybrid organic–inorganic perovskite crystals (MAPbX₃ where X = Br, I),
+    precursor salt solutions (PbX₂ + MAX in solvent), solvent–precursor coordination
+    complexes, and the crystallization vessel geometry.
+  unknown: The optimal temperature–solvent–concentration trajectory that maximizes
+    crystal growth rate while maintaining single-crystal quality (low trap density,
+    high carrier mobility, pure phase).
+  constraints: Solvent choice is constrained by perovskite identity (DMF only for
+    Br, GBL only for I, DMSO retards growth). Solution concentration must be ≥1 M.
+    Crystallization must occur undisturbed at fixed elevated temperature. The thermodynamic
+    inequality εC > ε must be satisfied for retrograde solubility to hold.
+  objective: Maximize crystal growth rate (volume per hour) while achieving single-crystal
+    quality comparable to weeks-long methods, with controllable crystal shape and
+    pure perovskite phase.
+  regime: 'Solution-temperature regime where retrograde solubility dominates: concentrated
+    precursor solutions held at fixed elevated temperatures (80–110 °C) in the large-particle
+    limit (surface energy γ → 0), where bulk thermodynamics govern nucleation and
+    growth.'
+  invariants: Crystal phase purity (perovskite structure maintained regardless of
+    growth rate), carrier mobility and trap density (comparable to slow-growth methods),
+    reversibility of dissolution upon cooling, and the thermodynamic condition εC
+    > ε that underpins inverse solubility.
 failed_attempts:
 - approach: Classical slow cooling crystallization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: For most materials solubility increases with temperature, so crystallization requires
-    slow cooling to induce supersaturation—a process that inherently takes days to weeks, making it an
-    order of magnitude slower than what ITC ultimately achieved.
+  why_it_failed: For most materials solubility increases with temperature, so crystallization
+    requires slow cooling to induce supersaturation—a process that inherently takes
+    days to weeks, making it an order of magnitude slower than what ITC ultimately
+    achieved.
   span: s:005
 - approach: Antisolvent vapour-assisted crystallization
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: While producing good crystals, this method was equally slow and offered no mechanism
-    for controlling crystal shape, severely limiting the pace and versatility of single-crystal production.
+  why_it_failed: While producing good crystals, this method was equally slow and offered
+    no mechanism for controlling crystal shape, severely limiting the pace and versatility
+    of single-crystal production.
   span: s:004
 - approach: DMSO as crystallization solvent for MAPbX₃
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: DMSO retarded crystallization due to its strong binding to the lead precursor, preventing
-    the solvent–precursor complex dissociation needed to reach supersaturation and trigger nucleation.
+  why_it_failed: DMSO retarded crystallization due to its strong binding to the lead
+    precursor, preventing the solvent–precursor complex dissociation needed to reach
+    supersaturation and trigger nucleation.
   span: s:007
 operator_interface:
   requires:
-  - A solute–solvent system exhibiting retrograde (inverse) solubility, i.e. solubility decreases with
-    increasing temperature over a usable range
-  - A solvent that selectively dissolves the target phase but not its individual precursors at operating
-    temperature
-  - Ability to maintain a stable, undisturbed elevated temperature (thermal bath) for sustained crystallization
+  - A solute–solvent system exhibiting retrograde (inverse) solubility, i.e. solubility
+    decreases with increasing temperature over a usable range
+  - A solvent that selectively dissolves the target phase but not its individual precursors
+    at operating temperature
+  - Ability to maintain a stable, undisturbed elevated temperature (thermal bath)
+    for sustained crystallization
   produces:
-  - Single-crystal precipitate growing spontaneously at constant elevated temperature, with shape controlled
-    by vessel geometry
-  - Reversible growth–dissolution cycling enabling continuous crystal enlargement by transfer to fresh
-    hot solution
+  - Single-crystal precipitate growing spontaneously at constant elevated temperature,
+    with shape controlled by vessel geometry
+  - Reversible growth–dissolution cycling enabling continuous crystal enlargement
+    by transfer to fresh hot solution
   conflicts_with:
-  - Systems where solubility increases monotonically with temperature (normal solubility), in which heating
-    dissolves rather than precipitates
-  - Solvent–solute pairs where the solvent binds precursor too strongly (preventing release) or too weakly
-    (no complex-dissociation driving force)
-  - Individual precursors that do not themselves exhibit retrograde solubility, confirming the phenomenon
-    is tied to the assembled crystal structure
+  - Systems where solubility increases monotonically with temperature (normal solubility),
+    in which heating dissolves rather than precipitates
+  - Solvent–solute pairs where the solvent binds precursor too strongly (preventing
+    release) or too weakly (no complex-dissociation driving force)
+  - Individual precursors that do not themselves exhibit retrograde solubility, confirming
+    the phenomenon is tied to the assembled crystal structure
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: retrograde_solubility_inversion
-  abstract_form: 'Exploit a thermodynamic system whose solubility decreases with increasing temperature
-    so that raising temperature spontaneously drives supersaturation and precipitation, inverting the
-    conventional cooling-to-crystallize paradigm.
+  abstract_form: 'Exploit a thermodynamic system whose solubility decreases with increasing
+    temperature so that raising temperature spontaneously drives supersaturation and
+    precipitation, inverting the conventional cooling-to-crystallize paradigm.
 
     '
-  before_state: 'A concentrated solution of molecular precursors at low temperature, where solute is fully
-    dissolved in solvent–precursor complexes and no solid phase is present.
+  before_state: 'A concentrated solution of molecular precursors at low temperature,
+    where solute is fully dissolved in solvent–precursor complexes and no solid phase
+    is present.
 
     '
-  obstacle: 'The solute exhibits normal (or only weakly anomalous) solubility at accessible conditions,
-    so crystallization requires slow cooling over days-to-weeks to reach supersaturation, yielding uncontrolled
-    polycrystalline or slow-grown products.
+  obstacle: 'The solute exhibits normal (or only weakly anomalous) solubility at accessible
+    conditions, so crystallization requires slow cooling over days-to-weeks to reach
+    supersaturation, yielding uncontrolled polycrystalline or slow-grown products.
 
     '
-  transformation: 'Identify a solvent in which the target crystal exhibits retrograde solubility (dnP/dT
-    > 0), then hold the precursor solution at a fixed elevated temperature where solvent–precursor complex
-    dissociation releases free solute molecules, spontaneously achieving supersaturation and nucleation
-    without any cooling step.
+  transformation: 'Identify a solvent in which the target crystal exhibits retrograde
+    solubility (dnP/dT > 0), then hold the precursor solution at a fixed elevated
+    temperature where solvent–precursor complex dissociation releases free solute
+    molecules, spontaneously achieving supersaturation and nucleation without any
+    cooling step.
 
     '
-  invariant_exploited: 'The inequality ε_C > ε (complex binding energy exceeds cohesive energy of the
-    solute in the crystal), which guarantees that the Boltzmann-weighted population of free solute molecules
-    increases with temperature, making precipitation endothermic and thermodynamically favoured at higher
-    T.
+  invariant_exploited: 'The inequality ε_C > ε (complex binding energy exceeds cohesive
+    energy of the solute in the crystal), which guarantees that the Boltzmann-weighted
+    population of free solute molecules increases with temperature, making precipitation
+    endothermic and thermodynamically favoured at higher T.
 
     '
-  cost_paid: 'Requires a specific solvent–solute pairing (not universal); the thermodynamic model remains
-    qualitative regarding exact molecular identity of precursor–solvent complexes; growth is limited to
-    a narrow temperature window and specific concentration (≈1 M); individual precursors do not show the
-    effect, so the assembled crystal structure is essential.
+  cost_paid: 'Requires a specific solvent–solute pairing (not universal); the thermodynamic
+    model remains qualitative regarding exact molecular identity of precursor–solvent
+    complexes; growth is limited to a narrow temperature window and specific concentration
+    (≈1 M); individual precursors do not show the effect, so the assembled crystal
+    structure is essential.
 
     '
   preconditions:
-  - The target material must exhibit retrograde solubility in at least one accessible solvent over a practical
-    temperature range
-  - A solvent must exist that dissolves the assembled phase but not its individual constituents at operating
-    temperature
-  - The system must tolerate sustained elevated temperature without decomposition or side reactions
+  - The target material must exhibit retrograde solubility in at least one accessible
+    solvent over a practical temperature range
+  - A solvent must exist that dissolves the assembled phase but not its individual
+    constituents at operating temperature
+  - The system must tolerate sustained elevated temperature without decomposition
+    or side reactions
   failure_modes:
-  - Solvent binds precursor too strongly (e.g. DMSO with lead), preventing complex dissociation and thus
-    supersaturation even at high temperature
-  - Solvent cannot dissolve the target phase at all at any temperature, yielding no solution to crystallize
-    from
-  - Temperature window too narrow or decomposition onset too low, limiting usable growth rate
-  - Individual precursors (not the assembled structure) are tested, and retrograde solubility vanishes
-    because the phenomenon is emergent from the crystal lattice
+  - Solvent binds precursor too strongly (e.g. DMSO with lead), preventing complex
+    dissociation and thus supersaturation even at high temperature
+  - Solvent cannot dissolve the target phase at all at any temperature, yielding no
+    solution to crystallize from
+  - Temperature window too narrow or decomposition onset too low, limiting usable
+    growth rate
+  - Individual precursors (not the assembled structure) are tested, and retrograde
+    solubility vanishes because the phenomenon is emergent from the crystal lattice
 sources:
 - id: PMC-4544059
-  title: High-quality bulk hybrid perovskite single crystals within minutes by inverse temperature crystallization
+  title: High-quality bulk hybrid perovskite single crystals within minutes by inverse
+    temperature crystallization
   url: https://doi.org/10.1038/ncomms8586
 solves:
 - P-high-quality-bulk-hybrid-perovskite-single-crystals-with
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - slow_uncontrolled_crystal_growth_from_monotone_solubility
 depends_on: []

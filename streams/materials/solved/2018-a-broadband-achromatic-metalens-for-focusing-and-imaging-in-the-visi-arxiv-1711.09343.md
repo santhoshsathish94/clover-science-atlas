@@ -12,147 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9948faf657d242a0a306d81c8edeaed53f11c3927ce9a838b42818e7d010dc23
-one_sentence_insight: Independently controlling phase and group delay of subwavelength TiO₂ nano-fins
-  enables a single-layer metalens to focus achromatically across the full visible spectrum.
-the_trick: 'The nano-fin geometry decouples two design knobs: the rotation angle sets the geometric (polarization-conversion)
-  phase, which is inherently frequency-independent, while the effective-index path length through the
-  fin sets the group delay. By building a library of nano-fins with diverse group delays and selecting
-  each one by its delay before rotating it to satisfy the phase profile, the lens satisfies both the zeroth-order
-  phase and the first-order dispersion requirement simultaneously across a 200 THz bandwidth.'
-counterfactual: Without group-delay engineering, a conventional diffractive metalens satisfies only the
-  phase at one design wavelength, so the focal length shifts with wavelength and broadband imaging collapses
-  into chromatic blur. The higher-order Taylor terms of the phase expansion remain uncontrolled, destroying
-  achromaticity.
+one_sentence_insight: Independently controlling phase and group delay of subwavelength
+  TiO₂ nano-fins enables a single-layer metalens to focus achromatically across the
+  full visible spectrum.
+the_trick: 'The nano-fin geometry decouples two design knobs: the rotation angle sets
+  the geometric (polarization-conversion) phase, which is inherently frequency-independent,
+  while the effective-index path length through the fin sets the group delay. By building
+  a library of nano-fins with diverse group delays and selecting each one by its delay
+  before rotating it to satisfy the phase profile, the lens satisfies both the zeroth-order
+  phase and the first-order dispersion requirement simultaneously across a 200 THz
+  bandwidth.'
+counterfactual: Without group-delay engineering, a conventional diffractive metalens
+  satisfies only the phase at one design wavelength, so the focal length shifts with
+  wavelength and broadband imaging collapses into chromatic blur. The higher-order
+  Taylor terms of the phase expansion remain uncontrolled, destroying achromaticity.
 enabling_conditions:
-- TiO₂ provides a high refractive index enabling sufficient group-delay range within 600 nm fin height
-- Subwavelength period (400 nm) suppresses diffraction orders so the element behaves as a local waveguide
-- Geometric phase from nano-fin rotation is intrinsically broadband and decoupled from group delay
-- FDTD-simulated nano-fin library spans enough group-delay values to cover the full aperture requirement
-- E-beam lithography and atomic layer deposition achieve the 600 nm aspect-ratio fins with high fidelity
+- TiO₂ provides a high refractive index enabling sufficient group-delay range within
+  600 nm fin height
+- Subwavelength period (400 nm) suppresses diffraction orders so the element behaves
+  as a local waveguide
+- Geometric phase from nano-fin rotation is intrinsically broadband and decoupled
+  from group delay
+- FDTD-simulated nano-fin library spans enough group-delay values to cover the full
+  aperture requirement
+- E-beam lithography and atomic layer deposition achieve the 600 nm aspect-ratio fins
+  with high fidelity
 problem_structure:
-  objects: Subwavelength TiO₂ nano-fins (rectangular dielectric pillars) arranged on a square lattice,
-    each characterized by length, width, height, and rotation angle under circularly polarized illumination.
-  unknown: The spatial map of nano-fin geometries (length, width, rotation angle) across the metalens
-    aperture that simultaneously satisfies the achromatic phase condition at all wavelengths in 470–670
-    nm.
-  constraints: Single transmissive layer only; fin height fixed at 600 nm; period fixed at 400 nm (subwavelength);
-    polarization conversion efficiency must exceed 5%; phase spectrum must fit with R² ≥ 0.98 over 120
-    nm bandwidth; no cascading or spatial multiplexing allowed.
-  objective: Minimize focal-length variation across 470–670 nm while maintaining diffraction-limited focusing
-    and imaging quality over a 30-degree field of view.
-  regime: Visible spectrum (470–670 nm, ~200 THz bandwidth), subwavelength structuring regime, single-layer
-    thin metasurface with NA = 0.2 and 20 μm diameter.
-  invariants: The geometric phase depends only on rotation angle (2θ for circular polarization) and is
-    frequency-independent; the group delay depends only on the effective-index path length and is invariant
-    under rotation; total energy is conserved across polarization conversion.
+  objects: Subwavelength TiO₂ nano-fins (rectangular dielectric pillars) arranged
+    on a square lattice, each characterized by length, width, height, and rotation
+    angle under circularly polarized illumination.
+  unknown: The spatial map of nano-fin geometries (length, width, rotation angle)
+    across the metalens aperture that simultaneously satisfies the achromatic phase
+    condition at all wavelengths in 470–670 nm.
+  constraints: Single transmissive layer only; fin height fixed at 600 nm; period
+    fixed at 400 nm (subwavelength); polarization conversion efficiency must exceed
+    5%; phase spectrum must fit with R² ≥ 0.98 over 120 nm bandwidth; no cascading
+    or spatial multiplexing allowed.
+  objective: Minimize focal-length variation across 470–670 nm while maintaining diffraction-limited
+    focusing and imaging quality over a 30-degree field of view.
+  regime: Visible spectrum (470–670 nm, ~200 THz bandwidth), subwavelength structuring
+    regime, single-layer thin metasurface with NA = 0.2 and 20 μm diameter.
+  invariants: The geometric phase depends only on rotation angle (2θ for circular
+    polarization) and is frequency-independent; the group delay depends only on the
+    effective-index path length and is invariant under rotation; total energy is conserved
+    across polarization conversion.
 failed_attempts:
-- approach: Coupling resonances at discrete frequencies to achieve multi-wavelength operation
+- approach: Coupling resonances at discrete frequencies to achieve multi-wavelength
+    operation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Resonant coupling provides achromaticity only at discrete frequencies, not continuously
-    across a broad bandwidth, and the approach was limited to bandwidths of a few tens of terahertz mainly
-    in the near-infrared rather than the full visible.
+  why_it_failed: Resonant coupling provides achromaticity only at discrete frequencies,
+    not continuously across a broad bandwidth, and the approach was limited to bandwidths
+    of a few tens of terahertz mainly in the near-infrared rather than the full visible.
   span: s:005
 - approach: Stacking multiple meta-surface layers to increase dispersion control
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Multi-layer stacking adds fabrication complexity and does not provide continuous broadband
-    operation in the visible; it cannot substitute for independent group-delay control within a single
-    layer.
+  why_it_failed: Multi-layer stacking adds fabrication complexity and does not provide
+    continuous broadband operation in the visible; it cannot substitute for independent
+    group-delay control within a single layer.
   span: s:005
-- approach: Conventional diffractive metalens satisfying phase at a single design frequency
+- approach: Conventional diffractive metalens satisfying phase at a single design
+    frequency
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The conventional design satisfies only the zeroth-order phase term and neglects higher-order
-    derivative terms (group delay and group delay dispersion) in the Taylor expansion of the required
-    phase, so focal length inevitably shifts with wavelength, destroying broadband performance.
+  why_it_failed: The conventional design satisfies only the zeroth-order phase term
+    and neglects higher-order derivative terms (group delay and group delay dispersion)
+    in the Taylor expansion of the required phase, so focal length inevitably shifts
+    with wavelength, destroying broadband performance.
   span: s:006
 - approach: Multi-order diffractive lenses for broadband achromaticity
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Multi-order diffractive approaches failed to provide continuous broadband operation in
-    the visible spectrum and were not demonstrated to achieve experimental achromatic imaging.
+  why_it_failed: Multi-order diffractive approaches failed to provide continuous broadband
+    operation in the visible spectrum and were not demonstrated to achieve experimental
+    achromatic imaging.
   span: s:005
 operator_interface:
   requires:
-  - A physical or computational medium whose response function admits independent control of at least
-    two degrees of freedom (e.g., geometric angle and effective path length) per unit cell
-  - A pre-characterized library of unit-cell responses spanning the required range of dispersion slopes
-    (group delays) and efficiencies
-  - A target phase profile expressible as a Taylor-expandable function of frequency around a design center
+  - A physical or computational medium whose response function admits independent
+    control of at least two degrees of freedom (e.g., geometric angle and effective
+    path length) per unit cell
+  - A pre-characterized library of unit-cell responses spanning the required range
+    of dispersion slopes (group delays) and efficiencies
+  - A target phase profile expressible as a Taylor-expandable function of frequency
+    around a design center
   produces:
-  - A single-layer dispersive element that maintains a prescribed spatial response (e.g., focal spot)
-    across a continuous broadband frequency range
-  - Decoupled control of zeroth-order phase and first-order dispersion at each spatial coordinate
+  - A single-layer dispersive element that maintains a prescribed spatial response
+    (e.g., focal spot) across a continuous broadband frequency range
+  - Decoupled control of zeroth-order phase and first-order dispersion at each spatial
+    coordinate
   conflicts_with:
-  - When the required dispersion range at extreme spatial coordinates exceeds the library's available
-    group-delay span (limits scalability to large apertures)
+  - When the required dispersion range at extreme spatial coordinates exceeds the
+    library's available group-delay span (limits scalability to large apertures)
   - When unit-cell efficiency drops below threshold at band edges, degrading signal-to-noise
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: independent_dispersion_and_phase_decoupling
-  abstract_form: 'Decompose a frequency-dependent spatial response into two independently tunable per-unit-cell
-    degrees of freedom — one controlling the zeroth-order phase (frequency-independent) and one controlling
-    the first-order dispersion slope — then select and configure each unit cell from a pre-characterized
-    library to satisfy both constraints simultaneously across a target bandwidth.
+  abstract_form: 'Decompose a frequency-dependent spatial response into two independently
+    tunable per-unit-cell degrees of freedom — one controlling the zeroth-order phase
+    (frequency-independent) and one controlling the first-order dispersion slope —
+    then select and configure each unit cell from a pre-characterized library to satisfy
+    both constraints simultaneously across a target bandwidth.
 
     '
-  before_state: 'A spatially-varying dispersive medium where each unit cell''s response is governed by
-    a single coupled parameter set, so that satisfying the phase requirement at one frequency automatically
-    determines (and generally violates) the phase at all other frequencies.
+  before_state: 'A spatially-varying dispersive medium where each unit cell''s response
+    is governed by a single coupled parameter set, so that satisfying the phase requirement
+    at one frequency automatically determines (and generally violates) the phase at
+    all other frequencies.
 
     '
-  obstacle: 'The required phase profile is inherently frequency-dependent (via a Taylor expansion whose
-    first derivative is the group delay and whose second derivative is group-delay dispersion), but a
-    single-parameter unit cell couples phase and dispersion, making it impossible to satisfy the full
-    broadband condition without additional degrees of freedom.
+  obstacle: 'The required phase profile is inherently frequency-dependent (via a Taylor
+    expansion whose first derivative is the group delay and whose second derivative
+    is group-delay dispersion), but a single-parameter unit cell couples phase and
+    dispersion, making it impossible to satisfy the full broadband condition without
+    additional degrees of freedom.
 
     '
-  transformation: 'Identify two structurally orthogonal control knobs per unit cell: (1) a geometric rotation
-    angle that imparts a frequency-independent phase shift via a symmetry property (e.g., geometric/Berry
-    phase), and (2) an effective-index path length that sets the group delay via a truncated waveguide
-    or cavity model. Pre-compute a library of unit-cell responses, then for each spatial coordinate select
-    the element whose group delay matches the Taylor-expanded requirement and rotate it to satisfy the
-    phase at the design frequency.
+  transformation: 'Identify two structurally orthogonal control knobs per unit cell:
+    (1) a geometric rotation angle that imparts a frequency-independent phase shift
+    via a symmetry property (e.g., geometric/Berry phase), and (2) an effective-index
+    path length that sets the group delay via a truncated waveguide or cavity model.
+    Pre-compute a library of unit-cell responses, then for each spatial coordinate
+    select the element whose group delay matches the Taylor-expanded requirement and
+    rotate it to satisfy the phase at the design frequency.
 
     '
-  invariant_exploited: 'The geometric phase acquired by rotating a structurally chiral (or polarization-converting)
-    subwavelength element is invariant under frequency change, providing a degree of freedom that is orthogonal
-    to the dispersion controlled by the effective optical path length.
+  invariant_exploited: 'The geometric phase acquired by rotating a structurally chiral
+    (or polarization-converting) subwavelength element is invariant under frequency
+    change, providing a degree of freedom that is orthogonal to the dispersion controlled
+    by the effective optical path length.
 
     '
-  cost_paid: '(1) Polarization-conversion efficiency is capped at ~20% (vs. theoretical 50%) due to fabrication
-    tolerances and finite library resolution; (2) the available group-delay range from the unit-cell library
-    (2–5 fs for high-efficiency elements) limits the maximum aperture radius, preventing scaling to large-diameter
-    lenses without taller or higher-index structures; (3) the design is validated only over a 120 nm bandwidth
-    centered at the design wavelength, with extrapolation beyond that range untested.
+  cost_paid: '(1) Polarization-conversion efficiency is capped at ~20% (vs. theoretical
+    50%) due to fabrication tolerances and finite library resolution; (2) the available
+    group-delay range from the unit-cell library (2–5 fs for high-efficiency elements)
+    limits the maximum aperture radius, preventing scaling to large-diameter lenses
+    without taller or higher-index structures; (3) the design is validated only over
+    a 120 nm bandwidth centered at the design wavelength, with extrapolation beyond
+    that range untested.
 
     '
   preconditions:
-  - The medium supports subwavelength unit cells whose electromagnetic response can be independently tuned
-    along at least two structurally distinct axes
-  - One axis produces a frequency-independent phase response (e.g., via a geometric or topological symmetry)
-  - The other axis produces a tunable group delay (first-order dispersion) via effective-index or path-length
-    variation
-  - A sufficiently dense library of unit-cell responses is available (or simulable) to cover the required
-    group-delay range at acceptable efficiency
+  - The medium supports subwavelength unit cells whose electromagnetic response can
+    be independently tuned along at least two structurally distinct axes
+  - One axis produces a frequency-independent phase response (e.g., via a geometric
+    or topological symmetry)
+  - The other axis produces a tunable group delay (first-order dispersion) via effective-index
+    or path-length variation
+  - A sufficiently dense library of unit-cell responses is available (or simulable)
+    to cover the required group-delay range at acceptable efficiency
   failure_modes:
-  - Required group delay at extreme spatial coordinates exceeds the library's maximum available group
-    delay, leaving edge zones uncorrected
-  - Unit-cell efficiency falls below threshold at band edges, producing a wavelength-dependent transmission
-    envelope that degrades broadband signal
-  - Fabrication deviations shift the effective index, misaligning the group-delay assignment and introducing
-    residual chromatic aberration
-  - Higher-order dispersion (GDD, third-order) becomes significant over very wide bandwidths, requiring
-    additional library dimensions beyond the two-knob decoupling
+  - Required group delay at extreme spatial coordinates exceeds the library's maximum
+    available group delay, leaving edge zones uncorrected
+  - Unit-cell efficiency falls below threshold at band edges, producing a wavelength-dependent
+    transmission envelope that degrades broadband signal
+  - Fabrication deviations shift the effective index, misaligning the group-delay
+    assignment and introducing residual chromatic aberration
+  - Higher-order dispersion (GDD, third-order) becomes significant over very wide
+    bandwidths, requiring additional library dimensions beyond the two-knob decoupling
 sources:
 - id: ARXIV-1711.09343
   title: A broadband achromatic metalens for focusing and imaging in the visible
   url: https://doi.org/10.1038/s41565-017-0034-6
 solves:
 - P-a-broadband-achromatic-metalens-for-focusing-and-imaging
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - chromatic-dispersion-in-dispersive-wave-metamaterials
 - single-wavelength-phase-only-constraint

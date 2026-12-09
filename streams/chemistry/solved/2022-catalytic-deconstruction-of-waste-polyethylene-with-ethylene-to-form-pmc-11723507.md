@@ -12,159 +12,179 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: eff80efcae378ef1fd0cacade5bcd6a83e402386eff686bda8faeab2b0336b8d
-one_sentence_insight: Waste polyethylene can be converted to propylene via a two-stage cascade that first
-  dehydrogenates the polymer to create internal olefin sites, then cleaves those sites through tandem
-  isomerizing ethenolysis.
-the_trick: Because C–H bonds are more reactive than C–C bonds, selectively dehydrogenating PE to introduce
-  internal alkene sites creates reactive handles that olefin metathesis can then cleave, bypassing the
-  need to directly break inert alkyl C–C bonds. A dimeric Pd(I) bromide isomerization catalyst works in
-  synergy with a Hoveyda-Grubbs metathesis catalyst to funnel all terminal olefin fragments toward propylene
-  rather than a mixture of chain lengths.
-counterfactual: Without the dehydrogenation step, direct C–C cleavage of PE chains would require processes
-  like pyrolysis or hydrogenolysis that produce complex, hard-to-separate mixtures of hydrocarbons rather
-  than a single valuable product. Without the isomerization catalyst paired with the metathesis catalyst,
-  terminal olefins accumulate and propylene yields drop below 10%.
+one_sentence_insight: Waste polyethylene can be converted to propylene via a two-stage
+  cascade that first dehydrogenates the polymer to create internal olefin sites, then
+  cleaves those sites through tandem isomerizing ethenolysis.
+the_trick: Because C–H bonds are more reactive than C–C bonds, selectively dehydrogenating
+  PE to introduce internal alkene sites creates reactive handles that olefin metathesis
+  can then cleave, bypassing the need to directly break inert alkyl C–C bonds. A dimeric
+  Pd(I) bromide isomerization catalyst works in synergy with a Hoveyda-Grubbs metathesis
+  catalyst to funnel all terminal olefin fragments toward propylene rather than a
+  mixture of chain lengths.
+counterfactual: Without the dehydrogenation step, direct C–C cleavage of PE chains
+  would require processes like pyrolysis or hydrogenolysis that produce complex, hard-to-separate
+  mixtures of hydrocarbons rather than a single valuable product. Without the isomerization
+  catalyst paired with the metathesis catalyst, terminal olefins accumulate and propylene
+  yields drop below 10%.
 enabling_conditions:
-- Dehydrogenation must introduce internal olefins at controlled levels (~1.9%) without excessive chain
-  scission
-- Tandem catalyst pairing of Hoveyda-Grubbs metathesis catalyst M1 with dimeric Pd(I) bromide isomerization
-  catalyst I1 is essential; alternative pairings fail
-- Large excess of ethylene (64 equivalents per methylene unit) provides thermodynamic driving force (ΔG
-  ≈ −1.52 kcal/mol per propylene formed)
-- Unsaturation must stay below ~2% to avoid conjugated diene formation that poisons the catalyst
+- Dehydrogenation must introduce internal olefins at controlled levels (~1.9%) without
+  excessive chain scission
+- Tandem catalyst pairing of Hoveyda-Grubbs metathesis catalyst M1 with dimeric Pd(I)
+  bromide isomerization catalyst I1 is essential; alternative pairings fail
+- Large excess of ethylene (64 equivalents per methylene unit) provides thermodynamic
+  driving force (ΔG ≈ −1.52 kcal/mol per propylene formed)
+- Unsaturation must stay below ~2% to avoid conjugated diene formation that poisons
+  the catalyst
 problem_structure:
-  objects: High-molecular-weight polyethylene chains (HDPE, Mn ~26 kDa) containing a controlled density
-    of internal C=C double bonds, treated with metathesis and isomerization catalysts under ethylene atmosphere.
-  unknown: The optimal combination of dehydrogenation extent, catalyst pairing, and reaction conditions
-    that maximizes propylene selectivity and yield from PE depolymerization.
-  constraints: C–H bonds are intrinsically more reactive than C–C bonds, so direct backbone cleavage is
-    kinetically disfavored. Olefin density must be low enough to prevent conjugated diene formation (>~2%
-    unsaturation poisons catalyst) but high enough to provide sufficient cleavage sites. Catalyst compatibility
-    with ethylene and each other is a hard constraint.
-  objective: Maximize propylene yield (molar selectivity) from depolymerization of waste polyethylene
-    under mild catalytic conditions.
-  regime: High-molecular-weight polymer regime (Mn > 20 kDa) with low but controlled unsaturation (0.6–3.2%),
-    operated at moderate temperatures (60–130 °C) and elevated ethylene pressure (25 bar).
-  invariants: Total carbon mass is conserved across the cascade; propylene carbon originates from polymer
-    backbone (confirmed by ¹³C labeling), not from background ethylene reactions. Chain-length distribution
-    shifts monotonically downward with increasing unsaturation up to the optimal window.
+  objects: High-molecular-weight polyethylene chains (HDPE, Mn ~26 kDa) containing
+    a controlled density of internal C=C double bonds, treated with metathesis and
+    isomerization catalysts under ethylene atmosphere.
+  unknown: The optimal combination of dehydrogenation extent, catalyst pairing, and
+    reaction conditions that maximizes propylene selectivity and yield from PE depolymerization.
+  constraints: C–H bonds are intrinsically more reactive than C–C bonds, so direct
+    backbone cleavage is kinetically disfavored. Olefin density must be low enough
+    to prevent conjugated diene formation (>~2% unsaturation poisons catalyst) but
+    high enough to provide sufficient cleavage sites. Catalyst compatibility with
+    ethylene and each other is a hard constraint.
+  objective: Maximize propylene yield (molar selectivity) from depolymerization of
+    waste polyethylene under mild catalytic conditions.
+  regime: High-molecular-weight polymer regime (Mn > 20 kDa) with low but controlled
+    unsaturation (0.6–3.2%), operated at moderate temperatures (60–130 °C) and elevated
+    ethylene pressure (25 bar).
+  invariants: Total carbon mass is conserved across the cascade; propylene carbon
+    originates from polymer backbone (confirmed by ¹³C labeling), not from background
+    ethylene reactions. Chain-length distribution shifts monotonically downward with
+    increasing unsaturation up to the optimal window.
 failed_attempts:
 - approach: Pyrolysis and catalytic cracking of polyethylene
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: These thermal and catalytic processes break C–C bonds indiscriminately, producing complex
-    mixtures of hydrocarbons with varying utility that are difficult to separate into a single valuable
-    product.
+  why_it_failed: These thermal and catalytic processes break C–C bonds indiscriminately,
+    producing complex mixtures of hydrocarbons with varying utility that are difficult
+    to separate into a single valuable product.
   span: s:005
 - approach: Hydrogenolysis and tandem hydrogenolysis-aromatization
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Hydrogenolytic cleavage of PE chains yields complex product mixtures rather than a single
-    high-value commodity chemical, making downstream separation costly and product value low.
+  why_it_failed: Hydrogenolytic cleavage of PE chains yields complex product mixtures
+    rather than a single high-value commodity chemical, making downstream separation
+    costly and product value low.
   span: s:005
 - approach: Alkane metathesis of polyethylene
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Alkane metathesis produces complex mixtures of hydrocarbons with varying chain lengths
-    and utility levels, failing to selectively funnel carbon fragments toward a single target product
-    like propylene.
+  why_it_failed: Alkane metathesis produces complex mixtures of hydrocarbons with
+    varying chain lengths and utility levels, failing to selectively funnel carbon
+    fragments toward a single target product like propylene.
   span: s:005
-- approach: Catalytic dehydrogenation of low-molecular-weight PE (Mn = 606) or stoichiometric halogenation-elimination
-    (Mn < 6.6 kDa)
+- approach: Catalytic dehydrogenation of low-molecular-weight PE (Mn = 606) or stoichiometric
+    halogenation-elimination (Mn < 6.6 kDa)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior dehydrogenation efforts were restricted to very low molecular weight materials
-    to ensure solubility, and no one had demonstrated the approach on commercially relevant high-molecular-weight
-    PE or combined it with a selective C–C cleavage step.
+  why_it_failed: Prior dehydrogenation efforts were restricted to very low molecular
+    weight materials to ensure solubility, and no one had demonstrated the approach
+    on commercially relevant high-molecular-weight PE or combined it with a selective
+    C–C cleavage step.
   span: s:007
-- approach: Substituting alternative metathesis catalysts (M2–M4) or alternative isomerization catalysts
-    (I2–I4) in the tandem system
+- approach: Substituting alternative metathesis catalysts (M2–M4) or alternative isomerization
+    catalysts (I2–I4) in the tandem system
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Alternative metathesis catalysts paired with I1 gave <60% propylene, and alternative
-    isomerization catalysts paired with M1 gave <10% propylene, because those catalysts were incompatible
-    with either the metathesis catalyst or the ethylene environment, breaking the required synergy.
+  why_it_failed: Alternative metathesis catalysts paired with I1 gave <60% propylene,
+    and alternative isomerization catalysts paired with M1 gave <10% propylene, because
+    those catalysts were incompatible with either the metathesis catalyst or the ethylene
+    environment, breaking the required synergy.
   span: s:012
 operator_interface:
   requires:
-  - A saturated linear backbone with accessible C–H bonds that can be selectively activated to introduce
-    reactive sites at controlled density
-  - A sacrificial hydrogen acceptor or equivalent thermodynamic sink to drive the activation step forward
-  - A downstream catalyst system capable of both bond cleavage and positional isomerization of the introduced
-    reactive sites, with mutual compatibility
+  - A saturated linear backbone with accessible C–H bonds that can be selectively
+    activated to introduce reactive sites at controlled density
+  - A sacrificial hydrogen acceptor or equivalent thermodynamic sink to drive the
+    activation step forward
+  - A downstream catalyst system capable of both bond cleavage and positional isomerization
+    of the introduced reactive sites, with mutual compatibility
   produces:
-  - A single dominant short-chain product from a long saturated backbone, via selective cleavage at introduced
-    reactive sites followed by isomerization-driven funneling
+  - A single dominant short-chain product from a long saturated backbone, via selective
+    cleavage at introduced reactive sites followed by isomerization-driven funneling
   - Controlled product-chain-length distribution tunable by reactive-site density
   conflicts_with:
-  - Reactive-site density exceeding the threshold where adjacent sites form conjugated dienes that deactivate
-    the cleavage catalyst
-  - Branched backbone topologies that produce sterically hindered substituted sites incompatible with
-    the isomerization step
+  - Reactive-site density exceeding the threshold where adjacent sites form conjugated
+    dienes that deactivate the cleavage catalyst
+  - Branched backbone topologies that produce sterically hindered substituted sites
+    incompatible with the isomerization step
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: selective_activation_then_catalytic_cascade
-  abstract_form: 'Selectively introduce reactive sites into an inert saturated backbone at controlled
-    density, then apply a dual-function catalytic cascade that simultaneously cleaves at those sites and
-    isomerizes resulting fragments toward a single thermodynamically funneled product.
+  abstract_form: 'Selectively introduce reactive sites into an inert saturated backbone
+    at controlled density, then apply a dual-function catalytic cascade that simultaneously
+    cleaves at those sites and isomerizes resulting fragments toward a single thermodynamically
+    funneled product.
 
     '
-  before_state: 'A long, chemically inert saturated backbone with uniform reactivity, where all bonds
-    are kinetically and thermodynamically resistant to selective transformation and no internal reactive
-    handles exist.
+  before_state: 'A long, chemically inert saturated backbone with uniform reactivity,
+    where all bonds are kinetically and thermodynamically resistant to selective transformation
+    and no internal reactive handles exist.
 
     '
-  obstacle: 'The bonds most reactive (C–H) are not the bonds that need to be broken (C–C); direct cleavage
-    of the backbone bonds produces uncontrolled complex mixtures rather than a single target product,
-    and no prior method successfully combined selective activation with downstream selective cleavage
-    on high-molecular-weight substrates.
+  obstacle: 'The bonds most reactive (C–H) are not the bonds that need to be broken
+    (C–C); direct cleavage of the backbone bonds produces uncontrolled complex mixtures
+    rather than a single target product, and no prior method successfully combined
+    selective activation with downstream selective cleavage on high-molecular-weight
+    substrates.
 
     '
-  transformation: 'Stage 1: Selective dehydrogenation introduces unsaturation at controlled, sub-critical
-    density into the inert backbone, creating reactive handles without significant chain scission. Stage
-    2: A synergistic dual-catalyst system performs tandem bond-cleavage (via metathesis at the introduced
-    sites) and positional isomerization (converting terminal fragments to internal positions for further
-    cleavage cycles), funneling all carbon fragments toward a single short-chain product under excess
+  transformation: 'Stage 1: Selective dehydrogenation introduces unsaturation at controlled,
+    sub-critical density into the inert backbone, creating reactive handles without
+    significant chain scission. Stage 2: A synergistic dual-catalyst system performs
+    tandem bond-cleavage (via metathesis at the introduced sites) and positional isomerization
+    (converting terminal fragments to internal positions for further cleavage cycles),
+    funneling all carbon fragments toward a single short-chain product under excess
     small-molecule reagent that shifts equilibrium.
 
     '
-  invariant_exploited: 'Differential bond reactivity hierarchy (C–H more reactive than C–C) is exploited
-    in reverse: the more reactive bond is selectively broken first to create handles, enabling the less
-    reactive bond to be cleaved selectively at those handles. Thermodynamic funneling via excess reagent
-    and isomerization equilibrium drives all fragments to a single kinetic/thermodynamic endpoint.
+  invariant_exploited: 'Differential bond reactivity hierarchy (C–H more reactive
+    than C–C) is exploited in reverse: the more reactive bond is selectively broken
+    first to create handles, enabling the less reactive bond to be cleaved selectively
+    at those handles. Thermodynamic funneling via excess reagent and isomerization
+    equilibrium drives all fragments to a single kinetic/thermodynamic endpoint.
 
     '
-  cost_paid: 'Requires a sacrificial hydrogen acceptor (stoichiometric or catalytic) in stage 1; stage
-    2 requires high pressure of small-molecule reagent (ethylene at 25 bar, 64 equivalents per repeat
-    unit); catalyst synergy is fragile—substituting either catalyst in the dual system causes severe yield
-    collapse; optimal reactive-site density is narrow (~1–2%), with both under- and over-activation causing
-    yield loss.
+  cost_paid: 'Requires a sacrificial hydrogen acceptor (stoichiometric or catalytic)
+    in stage 1; stage 2 requires high pressure of small-molecule reagent (ethylene
+    at 25 bar, 64 equivalents per repeat unit); catalyst synergy is fragile—substituting
+    either catalyst in the dual system causes severe yield collapse; optimal reactive-site
+    density is narrow (~1–2%), with both under- and over-activation causing yield
+    loss.
 
     '
   preconditions:
-  - Backbone must contain accessible C–H bonds that can be selectively activated without backbone scission
-  - The introduced reactive sites must be cleavable by a metathesis-type mechanism and isomerizable by
-    a compatible co-catalyst
-  - A thermodynamic driving force (excess small-molecule reagent, favorable free energy of ~−1.5 kcal/mol
-    per product unit) must exist to push the cascade toward complete conversion
-  - Reactive-site spacing must exceed a minimum threshold to prevent formation of conjugated deactivation
-    products
+  - Backbone must contain accessible C–H bonds that can be selectively activated without
+    backbone scission
+  - The introduced reactive sites must be cleavable by a metathesis-type mechanism
+    and isomerizable by a compatible co-catalyst
+  - A thermodynamic driving force (excess small-molecule reagent, favorable free energy
+    of ~−1.5 kcal/mol per product unit) must exist to push the cascade toward complete
+    conversion
+  - Reactive-site spacing must exceed a minimum threshold to prevent formation of
+    conjugated deactivation products
   failure_modes:
-  - Over-activation (reactive-site density > ~2%) causes adjacent sites to form conjugated dienes that
-    irreversibly poison the cleavage catalyst
-  - Branched or substituted backbone topologies produce sterically hindered sites that undergo slower
-    isomerization, reducing selectivity toward the single target product
-  - Catalyst incompatibility: substituting either catalyst in the dual system with a non-matched alternative
-      causes yield to drop below 60% (metathesis) or 10% (isomerization)
-  - Postconsumer feedstock contamination requires additional purification before stage 1 activation succeeds
+  - Over-activation (reactive-site density > ~2%) causes adjacent sites to form conjugated
+    dienes that irreversibly poison the cleavage catalyst
+  - Branched or substituted backbone topologies produce sterically hindered sites
+    that undergo slower isomerization, reducing selectivity toward the single target
+    product
+  - Catalyst incompatibility: substituting either catalyst in the dual system with
+      a non-matched alternative causes yield to drop below 60% (metathesis) or 10%
+      (isomerization)
+  - Postconsumer feedstock contamination requires additional purification before stage
+    1 activation succeeds
 sources:
 - id: PMC-11723507
   title: Catalytic deconstruction of waste polyethylene with ethylene to form propylene
   url: https://doi.org/10.1126/science.add1088
 solves:
 - P-catalytic-deconstruction-of-waste-polyethylene-with-ethy
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - inert-saturated-backbone-selective-cleavage
 depends_on: []

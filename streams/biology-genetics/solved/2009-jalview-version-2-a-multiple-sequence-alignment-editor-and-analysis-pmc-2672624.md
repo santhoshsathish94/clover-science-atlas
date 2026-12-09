@@ -12,144 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: d460604dbd7399529a7ef399c814f12cc63d3b940a3d3a3caba8b9238cf77641
-one_sentence_insight: Jalview 2 unified interactive multiple sequence alignment editing, conservation
-  analysis, phylogenetic tree building, and linked 3D structure visualization into a single extensible
-  desktop and web application architecture.
-the_trick: The architecture separates shared core JV2 functionality into two deployment flavours—JalviewLite
-  (a Java 1.1 web applet) and Jalview Desktop (a full Java 1.4+ application)—while delegating computation-heavy
-  tasks like ClustalW, Muscle, MAFFT alignment, and Jpred3 secondary structure prediction to remote SOAP
-  web services. This separation lets JVD act as a client that retrieves distributed annotation via DAS
-  1.53 servers and WSDbFetch, mapping external features onto the alignment's local coordinate frame, while
-  Jmol provides linked 3D structure views synchronized with the alignment display.
-counterfactual: Without the linked-view architecture and web-service delegation, researchers would remain
-  confined to static alignment visualization tools or single-alignment editors with no 3D structure integration,
-  no distributed data access, and no ability to launch analysis pipelines from web applications or command
-  lines.
+one_sentence_insight: Jalview 2 unified interactive multiple sequence alignment editing,
+  conservation analysis, phylogenetic tree building, and linked 3D structure visualization
+  into a single extensible desktop and web application architecture.
+the_trick: The architecture separates shared core JV2 functionality into two deployment
+  flavours—JalviewLite (a Java 1.1 web applet) and Jalview Desktop (a full Java 1.4+
+  application)—while delegating computation-heavy tasks like ClustalW, Muscle, MAFFT
+  alignment, and Jpred3 secondary structure prediction to remote SOAP web services.
+  This separation lets JVD act as a client that retrieves distributed annotation via
+  DAS 1.53 servers and WSDbFetch, mapping external features onto the alignment's local
+  coordinate frame, while Jmol provides linked 3D structure views synchronized with
+  the alignment display.
+counterfactual: Without the linked-view architecture and web-service delegation, researchers
+  would remain confined to static alignment visualization tools or single-alignment
+  editors with no 3D structure integration, no distributed data access, and no ability
+  to launch analysis pipelines from web applications or command lines.
 enabling_conditions:
 - Java 1.1 compliance for JalviewLite applet enabling broad web browser deployment
 - Java 1.4+ runtime for Jalview Desktop enabling full feature set and WebStart launch
 - Open-source Jmol molecular graphics viewer available for linked 3D structure visualization
 - Public SOAP web services for ClustalW, Muscle, MAFFT, and Jpred3 alignment and prediction
-- DAS 1.53 specification servers with a public registry for distributed annotation retrieval
+- DAS 1.53 specification servers with a public registry for distributed annotation
+  retrieval
 - WSDbFetch interface for accessing public sequence, structure, and alignment databases
 problem_structure:
-  objects: Multiple sequence alignments (MSAs) of biological sequences (proteins or nucleic acids), associated
-    3D structure files (PDB), sequence annotation features (secondary structure, functional sites), and
-    phylogenetic trees.
-  unknown: The optimal visual layout, colouring, annotation mapping, and conservation profile of a multiple
-    sequence alignment that simultaneously exposes evolutionary relationships, functionally important
-    residues, and structural correspondence across species.
-  constraints: No single alignment algorithm is perfect for all situations; alignments must be inspectable
-    and manually adjustable. Only one alignment can be edited at a time in prior tools. Distributed data
-    sources use heterogeneous formats and coordinate frames that must be mapped to the alignment's local
-    coordinates.
-  objective: Provide a unified interactive workbench that combines WYSIWYG alignment editing, conservation
-    analysis, phylogenetic tree construction, linked 3D structure visualization, and distributed data
-    retrieval into a single coherent environment accessible from both desktop and web contexts.
-  regime: Growing sequence databases and alignment sizes with increasing number of species and sequences
-    per alignment, requiring scalable interactive visualization and distributed computation delegation.
-  invariants: Column-wise residue identity relationships across sequences are preserved under editing;
-    alignment coordinate frame serves as the canonical reference for mapping external annotation features;
-    conservation scores are rational-valued with denominator equal to the number of sequence pairs.
+  objects: Multiple sequence alignments (MSAs) of biological sequences (proteins or
+    nucleic acids), associated 3D structure files (PDB), sequence annotation features
+    (secondary structure, functional sites), and phylogenetic trees.
+  unknown: The optimal visual layout, colouring, annotation mapping, and conservation
+    profile of a multiple sequence alignment that simultaneously exposes evolutionary
+    relationships, functionally important residues, and structural correspondence
+    across species.
+  constraints: No single alignment algorithm is perfect for all situations; alignments
+    must be inspectable and manually adjustable. Only one alignment can be edited
+    at a time in prior tools. Distributed data sources use heterogeneous formats and
+    coordinate frames that must be mapped to the alignment's local coordinates.
+  objective: Provide a unified interactive workbench that combines WYSIWYG alignment
+    editing, conservation analysis, phylogenetic tree construction, linked 3D structure
+    visualization, and distributed data retrieval into a single coherent environment
+    accessible from both desktop and web contexts.
+  regime: Growing sequence databases and alignment sizes with increasing number of
+    species and sequences per alignment, requiring scalable interactive visualization
+    and distributed computation delegation.
+  invariants: Column-wise residue identity relationships across sequences are preserved
+    under editing; alignment coordinate frame serves as the canonical reference for
+    mapping external annotation features; conservation scores are rational-valued
+    with denominator equal to the number of sequence pairs.
 failed_attempts:
-- approach: Jalview Version 1.0 (1996) — single-alignment editor with basic conservation analysis and
-    simple linked 3D view
+- approach: Jalview Version 1.0 (1996) — single-alignment editor with basic conservation
+    analysis and simple linked 3D view
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Jalview V1.0 could only edit one multiple alignment at a time and lacked the ability
-    to exploit web services for data retrieval and analysis, making it unable to handle the distributed
-    data access and multi-alignment workflows that modern bioinformatics required.
+  why_it_failed: Jalview V1.0 could only edit one multiple alignment at a time and
+    lacked the ability to exploit web services for data retrieval and analysis, making
+    it unable to handle the distributed data access and multi-alignment workflows
+    that modern bioinformatics required.
   span: s:004
-- approach: Early interactive alignment programs (HOMED, MALIGNED, distributed since 1985)
+- approach: Early interactive alignment programs (HOMED, MALIGNED, distributed since
+    1985)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Many of these early interactive programs seem not to be actively supported or undergoing
-    further development, leaving researchers without maintained tools that combine multi-alignment editing,
-    distributed data access, and linked 3D visualization.
+  why_it_failed: Many of these early interactive programs seem not to be actively
+    supported or undergoing further development, leaving researchers without maintained
+    tools that combine multi-alignment editing, distributed data access, and linked
+    3D visualization.
   span: s:013
 - approach: Maintained alternatives (DCSE RNA alignment editor, CINEMA, SeaView, ClustalX)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: None of these maintained programs provided the combination of multi-alignment editing,
-    distributed data access via web services, and linked 3D structure visualization that researchers needed
-    for integrated analysis workflows.
+  why_it_failed: None of these maintained programs provided the combination of multi-alignment
+    editing, distributed data access via web services, and linked 3D structure visualization
+    that researchers needed for integrated analysis workflows.
   span: s:013
 operator_interface:
   requires:
-  - A set of aligned or alignable discrete sequences (strings over a finite alphabet) with associated
-    positional indices
-  - At least one external data or computation service reachable via a standard protocol (SOAP, DAS, or
-    equivalent)
-  - A molecular coordinate representation (e.g., PDB) for linked structural views, if 3D visualization
-    is desired
+  - A set of aligned or alignable discrete sequences (strings over a finite alphabet)
+    with associated positional indices
+  - At least one external data or computation service reachable via a standard protocol
+    (SOAP, DAS, or equivalent)
+  - A molecular coordinate representation (e.g., PDB) for linked structural views,
+    if 3D visualization is desired
   produces:
-  - A unified interactive workspace exposing multiple independent views of the same alignment with linked
-    annotation, conservation shading, and optional 3D structure overlay
-  - Delegated computation results (alignment, secondary-structure prediction) returned from remote services
-    and rendered in the local workspace
-  - Distributed annotation features mapped onto the local coordinate frame of each aligned sequence
+  - A unified interactive workspace exposing multiple independent views of the same
+    alignment with linked annotation, conservation shading, and optional 3D structure
+    overlay
+  - Delegated computation results (alignment, secondary-structure prediction) returned
+    from remote services and rendered in the local workspace
+  - Distributed annotation features mapped onto the local coordinate frame of each
+    aligned sequence
   conflicts_with:
-  - When all required external services (alignment SOAP endpoints, DAS 1.53 servers) are unreachable,
-    distributed data retrieval and delegated computation degrade to local-only functionality
-  - When the deployment target enforces Java 1.1 compliance (e.g., legacy browser applet), newer Java
-    features available in the desktop variant cannot be used
+  - When all required external services (alignment SOAP endpoints, DAS 1.53 servers)
+    are unreachable, distributed data retrieval and delegated computation degrade
+    to local-only functionality
+  - When the deployment target enforces Java 1.1 compliance (e.g., legacy browser
+    applet), newer Java features available in the desktop variant cannot be used
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A single client application decomposes a multi-faceted analysis task into independently
-    addressable sub-problems (editing, conservation scoring, tree building, structure visualization, remote
-    computation), each dispatched to a specialized local or remote service, and re-unifies their outputs
-    into a single linked interactive workspace with shared coordinate indexing.
+  abstract_form: 'A single client application decomposes a multi-faceted analysis
+    task into independently addressable sub-problems (editing, conservation scoring,
+    tree building, structure visualization, remote computation), each dispatched to
+    a specialized local or remote service, and re-unifies their outputs into a single
+    linked interactive workspace with shared coordinate indexing.
 
     '
-  before_state: 'Multiple independent tools, each solving one sub-problem (alignment, annotation, structure
-    viewing, conservation analysis), operate in isolation with no shared coordinate frame, no linked views,
-    and no ability to delegate computation to remote services.
+  before_state: 'Multiple independent tools, each solving one sub-problem (alignment,
+    annotation, structure viewing, conservation analysis), operate in isolation with
+    no shared coordinate frame, no linked views, and no ability to delegate computation
+    to remote services.
 
     '
-  obstacle: 'The combinatorial explosion of tool-to-tool integration points: with N sub-problems, pairwise
-    integration requires O(N²) bespoke interfaces, and no single tool can simultaneously provide editing,
-    distributed data access, remote computation delegation, and linked multi-representation visualization.
+  obstacle: 'The combinatorial explosion of tool-to-tool integration points: with
+    N sub-problems, pairwise integration requires O(N²) bespoke interfaces, and no
+    single tool can simultaneously provide editing, distributed data access, remote
+    computation delegation, and linked multi-representation visualization.
 
     '
-  transformation: 'Introduce a unified client architecture that (1) defines a shared positional coordinate
-    frame across all representations, (2) exposes a service-dispatch layer allowing computation-heavy
-    sub-problems to be delegated to remote endpoints via standard protocols, and (3) renders all sub-problem
-    outputs as linked views within a single workspace, reducing O(N²) pairwise integration to O(N) client-to-service
+  transformation: 'Introduce a unified client architecture that (1) defines a shared
+    positional coordinate frame across all representations, (2) exposes a service-dispatch
+    layer allowing computation-heavy sub-problems to be delegated to remote endpoints
+    via standard protocols, and (3) renders all sub-problem outputs as linked views
+    within a single workspace, reducing O(N²) pairwise integration to O(N) client-to-service
     connections.
 
     '
-  invariant_exploited: 'Positional index correspondence: each column in the primary alignment defines
-    a shared coordinate that maps to positions in secondary structure, 3D structure, annotation tracks,
-    and conservation scores, enabling linked views without loss of positional information.
+  invariant_exploited: 'Positional index correspondence: each column in the primary
+    alignment defines a shared coordinate that maps to positions in secondary structure,
+    3D structure, annotation tracks, and conservation scores, enabling linked views
+    without loss of positional information.
 
     '
-  cost_paid: 'Dependency on external service availability (SOAP endpoints, DAS servers); Java 1.1 compliance
-    constraint on the lightweight deployment variant limits feature parity; the unified interface adds
-    architectural complexity over single-purpose tools but eliminates O(N²) integration cost.
+  cost_paid: 'Dependency on external service availability (SOAP endpoints, DAS servers);
+    Java 1.1 compliance constraint on the lightweight deployment variant limits feature
+    parity; the unified interface adds architectural complexity over single-purpose
+    tools but eliminates O(N²) integration cost.
 
     '
   preconditions:
-  - Input consists of discrete sequences that can be represented in a shared positional alignment coordinate
-    frame
-  - At least one external computation or data service is reachable via a standard network protocol for
-    delegation to be useful
-  - A molecular coordinate representation exists for linked structural views (optional; degrades gracefully
-    without it)
+  - Input consists of discrete sequences that can be represented in a shared positional
+    alignment coordinate frame
+  - At least one external computation or data service is reachable via a standard
+    network protocol for delegation to be useful
+  - A molecular coordinate representation exists for linked structural views (optional;
+    degrades gracefully without it)
   failure_modes:
-  - If all external services are unreachable, the system degrades to a local-only editor with no distributed
-    data access or delegated computation
-  - If the alignment coordinate frame is ambiguous (e.g., misaligned input), linked views propagate the
-    misalignment across all representations simultaneously, amplifying rather than correcting the error
-  - The lightweight deployment variant (Java 1.1 applet) cannot access newer platform features, creating
-    a capability gap between deployment targets
+  - If all external services are unreachable, the system degrades to a local-only
+    editor with no distributed data access or delegated computation
+  - If the alignment coordinate frame is ambiguous (e.g., misaligned input), linked
+    views propagate the misalignment across all representations simultaneously, amplifying
+    rather than correcting the error
+  - The lightweight deployment variant (Java 1.1 applet) cannot access newer platform
+    features, creating a capability gap between deployment targets
 sources:
 - id: PMC-2672624
   title: Jalview Version 2—a multiple sequence alignment editor and analysis workbench
   url: https://doi.org/10.1093/bioinformatics/btp033
 solves:
 - P-jalview-version-2-a-multiple-sequence-alignment-editor-a
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - noisy-per-unit-variance-from-few-replicates
 depends_on: []

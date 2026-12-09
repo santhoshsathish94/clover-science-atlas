@@ -12,135 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2a6ecacd4a2943a07a1727359fd402637a4f80b905fcddb5ab2af17cd4c1f9a5
-one_sentence_insight: Spectral clustering converts an NP-hard discrete graph-partitioning problem into
-  a tractable continuous eigenvalue problem by relaxing indicator vectors to real-valued eigenvectors
-  of a graph Laplacian.
-the_trick: The key move is replacing the discrete constraint that entries of the indicator vector f take
-  only two values (±1) with a continuous relaxation allowing arbitrary real values, which transforms a
-  combinatorial optimization into a problem whose solution is given by the eigenvectors corresponding
-  to the smallest eigenvalues of the graph Laplacian. This relaxation makes the problem solvable via standard
-  linear algebra, and the resulting eigenvector representation naturally enhances cluster structure so
-  that a simple k-means step in the new k-dimensional space recovers the partition.
-counterfactual: Without the continuous relaxation, minimizing RatioCut or Ncut directly remains NP-hard
-  even for k=2, making exact solutions infeasible for large graphs. The simpler mincut objective, which
-  avoids the discrete constraint but lacks a balance term, tends to isolate single vertices rather than
-  producing balanced, meaningful clusters.
+one_sentence_insight: Spectral clustering converts an NP-hard discrete graph-partitioning
+  problem into a tractable continuous eigenvalue problem by relaxing indicator vectors
+  to real-valued eigenvectors of a graph Laplacian.
+the_trick: The key move is replacing the discrete constraint that entries of the indicator
+  vector f take only two values (±1) with a continuous relaxation allowing arbitrary
+  real values, which transforms a combinatorial optimization into a problem whose
+  solution is given by the eigenvectors corresponding to the smallest eigenvalues
+  of the graph Laplacian. This relaxation makes the problem solvable via standard
+  linear algebra, and the resulting eigenvector representation naturally enhances
+  cluster structure so that a simple k-means step in the new k-dimensional space recovers
+  the partition.
+counterfactual: Without the continuous relaxation, minimizing RatioCut or Ncut directly
+  remains NP-hard even for k=2, making exact solutions infeasible for large graphs.
+  The simpler mincut objective, which avoids the discrete constraint but lacks a balance
+  term, tends to isolate single vertices rather than producing balanced, meaningful
+  clusters.
 enabling_conditions:
-- A similarity graph can be constructed from data points via epsilon-neighborhood, k-nearest neighbor,
-  or Gaussian-kernel fully connected graphs
-- The graph Laplacian is positive semi-definite and its small-eigenvalue eigenvectors approximate indicator
-  vectors of graph partitions
-- The multiplicity of eigenvalue zero equals the number of connected components, linking spectral structure
-  to graph connectivity
-- k-means in the eigenvector space can recover clusters when the eigenvector representation has enhanced
-  cluster structure
+- A similarity graph can be constructed from data points via epsilon-neighborhood,
+  k-nearest neighbor, or Gaussian-kernel fully connected graphs
+- The graph Laplacian is positive semi-definite and its small-eigenvalue eigenvectors
+  approximate indicator vectors of graph partitions
+- The multiplicity of eigenvalue zero equals the number of connected components, linking
+  spectral structure to graph connectivity
+- k-means in the eigenvector space can recover clusters when the eigenvector representation
+  has enhanced cluster structure
 problem_structure:
-  objects: A set of n data points with pairwise non-negative similarities, encoded as a weighted undirected
-    similarity graph G = (V, E) with adjacency matrix W, degree matrix D, and graph Laplacian L (unnormalized,
-    random-walk, or symmetric normalized).
-  unknown: A partition of the n data points into k disjoint clusters C_1, ..., C_k that maximizes intra-cluster
-    similarity and minimizes inter-cluster connectivity.
-  constraints: Cluster indicator vectors must take discrete values (entries in {1, ..., k} or binary ±1),
-    and balanced partitions are enforced via vertex-count (RatioCut) or edge-volume (Ncut) normalization
-    terms.
-  objective: Minimize a graph-partitioning cost (mincut, RatioCut, or Ncut) that penalizes edge weight
-    between clusters relative to cluster size or volume.
-  regime: Finite graphs of arbitrary size n with k clusters; no asymptotic regime assumed, but computational
-    tractability requires n to be large enough that exhaustive search is infeasible.
-  invariants: The Laplacian L is always symmetric positive semi-definite; its smallest eigenvalue is zero
-    with eigenvector proportional to the all-ones vector; the multiplicity of eigenvalue zero equals the
-    number of connected components.
+  objects: A set of n data points with pairwise non-negative similarities, encoded
+    as a weighted undirected similarity graph G = (V, E) with adjacency matrix W,
+    degree matrix D, and graph Laplacian L (unnormalized, random-walk, or symmetric
+    normalized).
+  unknown: A partition of the n data points into k disjoint clusters C_1, ..., C_k
+    that maximizes intra-cluster similarity and minimizes inter-cluster connectivity.
+  constraints: Cluster indicator vectors must take discrete values (entries in {1,
+    ..., k} or binary ±1), and balanced partitions are enforced via vertex-count (RatioCut)
+    or edge-volume (Ncut) normalization terms.
+  objective: Minimize a graph-partitioning cost (mincut, RatioCut, or Ncut) that penalizes
+    edge weight between clusters relative to cluster size or volume.
+  regime: Finite graphs of arbitrary size n with k clusters; no asymptotic regime
+    assumed, but computational tractability requires n to be large enough that exhaustive
+    search is infeasible.
+  invariants: The Laplacian L is always symmetric positive semi-definite; its smallest
+    eigenvalue is zero with eigenvector proportional to the all-ones vector; the multiplicity
+    of eigenvalue zero equals the number of connected components.
 failed_attempts:
 - approach: Minimum cut (mincut) graph partitioning
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Mincut minimizes the total edge weight between groups but lacks any balance constraint,
-    so in practice it tends to separate a single individual vertex from the rest of the graph rather than
-    finding balanced, meaningful clusters.
+  why_it_failed: Mincut minimizes the total edge weight between groups but lacks any
+    balance constraint, so in practice it tends to separate a single individual vertex
+    from the rest of the graph rather than finding balanced, meaningful clusters.
   span: s:036
 - approach: RatioCut and Ncut direct discrete optimization
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Adding balance constraints via RatioCut (vertex count) or Ncut (edge volume) makes the
-    optimization problem NP-hard, requiring exhaustive search over discrete indicator vectors that is
-    infeasible for large graphs.
+  why_it_failed: Adding balance constraints via RatioCut (vertex count) or Ncut (edge
+    volume) makes the optimization problem NP-hard, requiring exhaustive search over
+    discrete indicator vectors that is infeasible for large graphs.
   span: s:037
 - approach: Traditional clustering methods such as k-means in the original data space
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: K-means and similar methods operate in the original data space and cannot discover clusters
-    with complex, non-convex boundaries, failing when cluster shapes are not well-separated or convex.
+  why_it_failed: K-means and similar methods operate in the original data space and
+    cannot discover clusters with complex, non-convex boundaries, failing when cluster
+    shapes are not well-separated or convex.
   span: s:003
 operator_interface:
   requires:
-  - A symmetric non-negative weighted adjacency matrix encoding pairwise similarity between n elements
-  - A choice of k (number of target partitions) known a priori or estimable from spectral gap
-  - A similarity graph construction that captures local neighborhood structure (epsilon-ball, k-NN, or
-    local kernel)
+  - A symmetric non-negative weighted adjacency matrix encoding pairwise similarity
+    between n elements
+  - A choice of k (number of target partitions) known a priori or estimable from spectral
+    gap
+  - A similarity graph construction that captures local neighborhood structure (epsilon-ball,
+    k-NN, or local kernel)
   produces:
-  - A k-dimensional real-valued embedding of n elements where cluster structure is linearly separable
-    (detectable by k-means)
-  - A partition of n elements into k groups minimizing a relaxed cut-based objective (RatioCut or Ncut)
+  - A k-dimensional real-valued embedding of n elements where cluster structure is
+    linearly separable (detectable by k-means)
+  - A partition of n elements into k groups minimizing a relaxed cut-based objective
+    (RatioCut or Ncut)
   conflicts_with:
-  - Similarity graph that does not encode local neighborhood structure (e.g., fully connected with non-local
-    kernel)
-  - Clusters with non-trivial internal connectivity structure that a single eigenvector cannot summarize
+  - Similarity graph that does not encode local neighborhood structure (e.g., fully
+    connected with non-local kernel)
+  - Clusters with non-trivial internal connectivity structure that a single eigenvector
+    cannot summarize
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Relax a discrete combinatorial partitioning problem over indicator vectors into a continuous
-    eigenvalue problem on a positive semi-definite operator, then recover discrete clusters via secondary
-    clustering in the low-dimensional eigenspace.
+  abstract_form: 'Relax a discrete combinatorial partitioning problem over indicator
+    vectors into a continuous eigenvalue problem on a positive semi-definite operator,
+    then recover discrete clusters via secondary clustering in the low-dimensional
+    eigenspace.
 
     '
-  before_state: 'A set of n elements with pairwise non-negative similarities, to be partitioned into k
-    groups by minimizing a discrete cut-based objective (e.g., RatioCut or Ncut) whose feasible set requires
-    indicator vectors with entries in {values determined by partition membership}.
+  before_state: 'A set of n elements with pairwise non-negative similarities, to be
+    partitioned into k groups by minimizing a discrete cut-based objective (e.g.,
+    RatioCut or Ncut) whose feasible set requires indicator vectors with entries in
+    {values determined by partition membership}.
 
     '
-  obstacle: 'The discrete constraint on indicator vectors (entries restricted to a finite set of values)
-    renders the partitioning objective NP-hard even for k=2; the simplest cut objective (mincut) additionally
-    degenerates by isolating single elements rather than producing balanced partitions.
+  obstacle: 'The discrete constraint on indicator vectors (entries restricted to a
+    finite set of values) renders the partitioning objective NP-hard even for k=2;
+    the simplest cut objective (mincut) additionally degenerates by isolating single
+    elements rather than producing balanced partitions.
 
     '
-  transformation: 'Replace the discrete constraint on indicator vectors with a continuous relaxation allowing
-    arbitrary real values, converting the combinatorial optimization into an eigenvalue problem whose
-    solution is given by the k eigenvectors of a graph Laplacian (unnormalized L = D - W, random-walk
-    L_rw = D^{-1}L, or symmetric L_sym = D^{-1/2} L D^{-1/2}) corresponding to the k smallest eigenvalues;
-    optionally row-normalize the eigenvector matrix before applying a secondary clustering algorithm (k-means)
-    in R^k.
+  transformation: 'Replace the discrete constraint on indicator vectors with a continuous
+    relaxation allowing arbitrary real values, converting the combinatorial optimization
+    into an eigenvalue problem whose solution is given by the k eigenvectors of a
+    graph Laplacian (unnormalized L = D - W, random-walk L_rw = D^{-1}L, or symmetric
+    L_sym = D^{-1/2} L D^{-1/2}) corresponding to the k smallest eigenvalues; optionally
+    row-normalize the eigenvector matrix before applying a secondary clustering algorithm
+    (k-means) in R^k.
 
     '
-  invariant_exploited: 'The multiplicity of eigenvalue 0 of the Laplacian equals the number of connected
-    components, and eigenvectors for small eigenvalues approximate indicator vectors of near-optimal partitions;
-    the positive semi-definiteness of L (f^T L f >= 0 for all f, with equality iff f is constant on each
-    component) guarantees the relaxation is well-posed and the spectral ordering is meaningful.
+  invariant_exploited: 'The multiplicity of eigenvalue 0 of the Laplacian equals the
+    number of connected components, and eigenvectors for small eigenvalues approximate
+    indicator vectors of near-optimal partitions; the positive semi-definiteness of
+    L (f^T L f >= 0 for all f, with equality iff f is constant on each component)
+    guarantees the relaxation is well-posed and the spectral ordering is meaningful.
 
     '
-  cost_paid: 'O(n^3) dense eigendecomposition (or O(n^2) memory for storing W and D); approximation gap
-    between the relaxed continuous optimum and the true discrete optimum (no tight bound in general);
-    sensitivity to similarity-graph construction and kernel bandwidth choice with limited theoretical
-    guidance.
+  cost_paid: 'O(n^3) dense eigendecomposition (or O(n^2) memory for storing W and
+    D); approximation gap between the relaxed continuous optimum and the true discrete
+    optimum (no tight bound in general); sensitivity to similarity-graph construction
+    and kernel bandwidth choice with limited theoretical guidance.
 
     '
   preconditions:
-  - Similarity matrix W is symmetric with non-negative entries encoding meaningful pairwise affinities
+  - Similarity matrix W is symmetric with non-negative entries encoding meaningful
+    pairwise affinities
   - Degree matrix D is positive definite (no isolated vertices) for normalized variants
   - The number of target clusters k is specified or estimable from the spectral gap
   failure_modes:
-  - Similarity graph fails to capture local neighborhood structure (e.g., fully connected graph with non-local
-    kernel), causing eigenvectors to lose cluster-discriminating power
-  - For k > 2, simple sign-based eigenvector thresholding is inadequate; secondary clustering (k-means)
-    in eigenvector space may itself fail if the embedding does not produce well-separated modes
-  - Choice of graph construction (epsilon-neighborhood, k-NN, fully connected) and kernel bandwidth sigma
-    significantly influences results with no universal selection criterion
+  - Similarity graph fails to capture local neighborhood structure (e.g., fully connected
+    graph with non-local kernel), causing eigenvectors to lose cluster-discriminating
+    power
+  - For k > 2, simple sign-based eigenvector thresholding is inadequate; secondary
+    clustering (k-means) in eigenvector space may itself fail if the embedding does
+    not produce well-separated modes
+  - Choice of graph construction (epsilon-neighborhood, k-NN, fully connected) and
+    kernel bandwidth sigma significantly influences results with no universal selection
+    criterion
 sources:
 - id: ARXIV-0711.0189
   title: A tutorial on spectral clustering
   url: https://doi.org/10.1007/s11222-007-9033-z
 solves:
 - P-a-tutorial-on-spectral-clustering
-uses:
-- spectral_or_eigen_relaxation
+uses: []
 breaks_obstacle:
 - discrete-combinatorial-partitioning-np-hardness
 depends_on: []

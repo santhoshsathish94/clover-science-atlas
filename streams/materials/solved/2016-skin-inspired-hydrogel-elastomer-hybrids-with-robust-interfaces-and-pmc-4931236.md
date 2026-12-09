@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4931236
 kind: solved_problem
-title: Skin-inspired hydrogel–elastomer hybrids with robust interfaces and functional microstructures
+title: Skin-inspired hydrogel–elastomer hybrids with robust interfaces and functional
+  microstructures
 year: 2016
 streams:
 - materials
@@ -12,166 +13,192 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 06368f6b8f73f0a73bd829be580c60e08aa6b70f6a94fab485d70c7603867da6
-one_sentence_insight: Benzophenone surface treatment plus physical pre-shaping of the hydrogel enables
-  covalent grafting to elastomers with interfacial toughness exceeding 1,000 J m⁻² while preserving functional
-  microstructures.
-the_trick: Benzophenone molecules absorb into the cured elastomer surface and act as photoradical generators
-  during UV curing, defeating the oxygen-inhibition effect that normally blocks free-radical polymerization
-  at elastomer interfaces. Simultaneously, the hydrogel's dissipative network (e.g., alginate–calcium
-  sulfate) is physically ionically crosslinked before assembly, locking its pre-designed shape and microstructures
-  so that the fluid pre-gel does not infiltrate and destroy features on the cured elastomer. Together
-  these two innovations allow covalent grafting of the stretchy polymer network onto the elastomer without
-  losing either component's functional geometry.
-counterfactual: Without benzophenone treatment, interfacial toughness collapses to 2.6–3.5 J m⁻² and the
-  hydrogel delaminates from the elastomer at stretch ~1.1, rendering the hybrid mechanically useless.
-  Without physical pre-shaping, fluid pre-gel solutions infiltrate and destroy pre-patterned microstructures
-  on the cured elastomer surface.
+one_sentence_insight: Benzophenone surface treatment plus physical pre-shaping of
+  the hydrogel enables covalent grafting to elastomers with interfacial toughness
+  exceeding 1,000 J m⁻² while preserving functional microstructures.
+the_trick: Benzophenone molecules absorb into the cured elastomer surface and act
+  as photoradical generators during UV curing, defeating the oxygen-inhibition effect
+  that normally blocks free-radical polymerization at elastomer interfaces. Simultaneously,
+  the hydrogel's dissipative network (e.g., alginate–calcium sulfate) is physically
+  ionically crosslinked before assembly, locking its pre-designed shape and microstructures
+  so that the fluid pre-gel does not infiltrate and destroy features on the cured
+  elastomer. Together these two innovations allow covalent grafting of the stretchy
+  polymer network onto the elastomer without losing either component's functional
+  geometry.
+counterfactual: Without benzophenone treatment, interfacial toughness collapses to
+  2.6–3.5 J m⁻² and the hydrogel delaminates from the elastomer at stretch ~1.1, rendering
+  the hybrid mechanically useless. Without physical pre-shaping, fluid pre-gel solutions
+  infiltrate and destroy pre-patterned microstructures on the cured elastomer surface.
 enabling_conditions:
-- Benzophenone (10 wt.% in ethanol) applied to cured elastomer surface for 2 minutes to activate radical
-  grafting and defeat oxygen inhibition
-- Physical ionic crosslinking (e.g., alginate–calcium sulfate) of the hydrogel's dissipative network before
-  covalent curing to lock shape and microstructures
-- UV irradiation with photoinitiator (Irgacure 2959) to covalently crosslink the stretchy polymer network
-  onto the activated elastomer surface
-- Use of a tough, dissipative hydrogel network (e.g., PAAm-alginate) whose intrinsic fracture toughness
-  (~300 J m⁻²) sets the interfacial toughness ceiling
+- Benzophenone (10 wt.% in ethanol) applied to cured elastomer surface for 2 minutes
+  to activate radical grafting and defeat oxygen inhibition
+- Physical ionic crosslinking (e.g., alginate–calcium sulfate) of the hydrogel's dissipative
+  network before covalent curing to lock shape and microstructures
+- UV irradiation with photoinitiator (Irgacure 2959) to covalently crosslink the stretchy
+  polymer network onto the activated elastomer surface
+- Use of a tough, dissipative hydrogel network (e.g., PAAm-alginate) whose intrinsic
+  fracture toughness (~300 J m⁻²) sets the interfacial toughness ceiling
 problem_structure:
-  objects: Two dissimilar soft-material phases—an elastomer (PDMS, polyurethane, latex, VHB, Ecoflex)
-    and a tough hydrogel (PAAm-alginate, PAAm-hyaluronan, PEGDA-alginate)—joined at a planar interface,
-    optionally with functional microstructures (micro-channels, vessels) patterned on either surface.
-  unknown: Interfacial fracture toughness (J m⁻²) of the hydrogel–elastomer bond, and the maximum sustainable
-    stretch ratio before delamination, as functions of surface treatment, hydrogel formulation, and elastomer
-    type.
-  constraints: Elastomer surfaces are highly oxygen-permeable, inhibiting free-radical polymerization
-    at the interface. Fluid pre-gel solutions infiltrate and destroy pre-patterned microstructures on
-    cured elastomers. Aging or hydrophobic recovery of functionalized elastomer surfaces degrades bonding
-    over time. The hydrogel must retain its dissipative network for high toughness.
-  objective: Maximize interfacial toughness (target > 1,000 J m⁻²) while preserving functional microstructures
-    and maintaining delamination-free operation at large stretch (≥ 7×).
-  regime: Large-deformation soft-matter regime (equi-biaxial and uniaxial stretch up to ~7×), centimeter-scale
-    laminates, room-temperature aqueous environment, quasi-static peeling and cyclic loading.
-  invariants: Interfacial toughness is insensitive to elastomer type (1,520–1,630 J m⁻² across five elastomers)
-    because failure is cohesive within the hydrogel, not at the interface. The hydrogel's bulk fracture
-    energy, not the interfacial adhesion energy, is the bottleneck. Benzophenone treatment is necessary
-    and sufficient for covalent grafting regardless of elastomer chemistry.
+  objects: Two dissimilar soft-material phases—an elastomer (PDMS, polyurethane, latex,
+    VHB, Ecoflex) and a tough hydrogel (PAAm-alginate, PAAm-hyaluronan, PEGDA-alginate)—joined
+    at a planar interface, optionally with functional microstructures (micro-channels,
+    vessels) patterned on either surface.
+  unknown: Interfacial fracture toughness (J m⁻²) of the hydrogel–elastomer bond,
+    and the maximum sustainable stretch ratio before delamination, as functions of
+    surface treatment, hydrogel formulation, and elastomer type.
+  constraints: Elastomer surfaces are highly oxygen-permeable, inhibiting free-radical
+    polymerization at the interface. Fluid pre-gel solutions infiltrate and destroy
+    pre-patterned microstructures on cured elastomers. Aging or hydrophobic recovery
+    of functionalized elastomer surfaces degrades bonding over time. The hydrogel
+    must retain its dissipative network for high toughness.
+  objective: Maximize interfacial toughness (target > 1,000 J m⁻²) while preserving
+    functional microstructures and maintaining delamination-free operation at large
+    stretch (≥ 7×).
+  regime: Large-deformation soft-matter regime (equi-biaxial and uniaxial stretch
+    up to ~7×), centimeter-scale laminates, room-temperature aqueous environment,
+    quasi-static peeling and cyclic loading.
+  invariants: Interfacial toughness is insensitive to elastomer type (1,520–1,630
+    J m⁻² across five elastomers) because failure is cohesive within the hydrogel,
+    not at the interface. The hydrogel's bulk fracture energy, not the interfacial
+    adhesion energy, is the bottleneck. Benzophenone treatment is necessary and sufficient
+    for covalent grafting regardless of elastomer chemistry.
 failed_attempts:
-- approach: Direct free-radical polymerization of hydrogel onto untreated elastomer surface
+- approach: Direct free-radical polymerization of hydrogel onto untreated elastomer
+    surface
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Elastomers are highly permeable to oxygen, which causes an oxygen inhibition effect that
-    seriously hampers free-radical polymerization or surface covalent crosslinking of hydrogel polymers
-    at the interface, resulting in interfacial toughness of only 2.6–3.5 J m⁻² and delamination at stretch
-    ~1.1.
+  why_it_failed: Elastomers are highly permeable to oxygen, which causes an oxygen
+    inhibition effect that seriously hampers free-radical polymerization or surface
+    covalent crosslinking of hydrogel polymers at the interface, resulting in interfacial
+    toughness of only 2.6–3.5 J m⁻² and delamination at stretch ~1.1.
   span: s:005
-- approach: Surface functionalization of elastomer followed by hydrogel bonding (relying on aged or hydrophobically
-    recovered surface chemistry)
+- approach: Surface functionalization of elastomer followed by hydrogel bonding (relying
+    on aged or hydrophobically recovered surface chemistry)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Aging or hydrophobic recovery of functionalized elastomer surfaces significantly lowers
-    the effectiveness of hydrogel bonding over time, making the approach unreliable and non-reproducible
-    across processing timelines.
+  why_it_failed: Aging or hydrophobic recovery of functionalized elastomer surfaces
+    significantly lowers the effectiveness of hydrogel bonding over time, making the
+    approach unreliable and non-reproducible across processing timelines.
   span: s:005
-- approach: Pouring fluid pre-gel solution directly onto cured elastomer with pre-patterned microstructures
+- approach: Pouring fluid pre-gel solution directly onto cured elastomer with pre-patterned
+    microstructures
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Fluid pre-elastomer resins or pre-gel solutions infiltrate into microstructures patterned
-    on the already-cured counterpart, diminishing or destroying features such as micro-channels, making
-    it impossible to combine robust bonding with functional microstructures.
+  why_it_failed: Fluid pre-elastomer resins or pre-gel solutions infiltrate into microstructures
+    patterned on the already-cured counterpart, diminishing or destroying features
+    such as micro-channels, making it impossible to combine robust bonding with functional
+    microstructures.
   span: s:005
-- approach: Covalent crosslinking methods developed for hydrogel bonding to rigid solids (glass, ceramics,
-    metals)
+- approach: Covalent crosslinking methods developed for hydrogel bonding to rigid
+    solids (glass, ceramics, metals)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior methods for tough bonding of hydrogels to rigid solids are generally inapplicable
-    to elastomer substrates because elastomers combine high oxygen permeability, surface aging, and fluid
-    infiltration into microstructures—three compounding challenges absent on rigid substrates.
+  why_it_failed: Prior methods for tough bonding of hydrogels to rigid solids are
+    generally inapplicable to elastomer substrates because elastomers combine high
+    oxygen permeability, surface aging, and fluid infiltration into microstructures—three
+    compounding challenges absent on rigid substrates.
   span: s:005
 operator_interface:
   requires:
-  - A substrate whose surface actively quenches or inhibits the free-radical polymerization needed to
-    bond a second phase
-  - A second phase whose pre-formed geometry must survive liquid-phase processing before final curing
-  - A sacrificial surface-active agent capable of absorbing into the substrate and generating radicals
-    under external trigger
-  - A dual-network material (one physically crosslinkable, one covalently curable) for the second phase
+  - A substrate whose surface actively quenches or inhibits the free-radical polymerization
+    needed to bond a second phase
+  - A second phase whose pre-formed geometry must survive liquid-phase processing
+    before final curing
+  - A sacrificial surface-active agent capable of absorbing into the substrate and
+    generating radicals under external trigger
+  - A dual-network material (one physically crosslinkable, one covalently curable)
+    for the second phase
   produces:
-  - A robust heterojunction whose interfacial toughness is bounded below by the bulk fracture energy of
-    the tougher phase rather than by the interface itself
-  - Preservation of arbitrary pre-patterned microstructures on both phases through the full fabrication
-    sequence
-  - Cohesive (not adhesive) failure mode, making the interface effectively as strong as the weaker bulk
+  - A robust heterojunction whose interfacial toughness is bounded below by the bulk
+    fracture energy of the tougher phase rather than by the interface itself
+  - Preservation of arbitrary pre-patterned microstructures on both phases through
+    the full fabrication sequence
+  - Cohesive (not adhesive) failure mode, making the interface effectively as strong
+    as the weaker bulk
   conflicts_with:
-  - Substrates that cannot absorb the surface-active agent (e.g., non-permeable or chemically inert surfaces)
-  - Second phases lacking a physically crosslinkable dissipative network (cohesive failure energy collapses
-    to ~24 J m⁻²)
-  - Surface-active agent concentrations below the threshold needed to overcome ambient oxygen quenching
+  - Substrates that cannot absorb the surface-active agent (e.g., non-permeable or
+    chemically inert surfaces)
+  - Second phases lacking a physically crosslinkable dissipative network (cohesive
+    failure energy collapses to ~24 J m⁻²)
+  - Surface-active agent concentrations below the threshold needed to overcome ambient
+    oxygen quenching
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: sequential-phase-lock-and-surface-activation
-  abstract_form: 'Sequentially lock the geometry of a vulnerable phase via reversible physical crosslinks,
-    chemically activate a hostile interface with a sacrificial radical-generating agent, then irreversibly
-    cure the locked phase onto the activated interface—yielding a composite whose failure mode shifts
-    from adhesive to cohesive.
+  abstract_form: 'Sequentially lock the geometry of a vulnerable phase via reversible
+    physical crosslinks, chemically activate a hostile interface with a sacrificial
+    radical-generating agent, then irreversibly cure the locked phase onto the activated
+    interface—yielding a composite whose failure mode shifts from adhesive to cohesive.
 
     '
-  before_state: 'Two material phases, each individually functional but mutually incompatible at their
-    junction: one phase has a surface that chemically inhibits the polymerization needed to bond the other,
-    and the other phase exists as a fluid that destroys pre-patterned microstructures on the first phase
-    upon contact.
+  before_state: 'Two material phases, each individually functional but mutually incompatible
+    at their junction: one phase has a surface that chemically inhibits the polymerization
+    needed to bond the other, and the other phase exists as a fluid that destroys
+    pre-patterned microstructures on the first phase upon contact.
 
     '
-  obstacle: 'A compounding triple barrier at the interface—(1) surface-bound quenchers (e.g., dissolved
-    oxygen) suppress the radical chemistry required for covalent grafting, (2) surface functionalization
-    degrades over time via hydrophobic recovery, and (3) liquid precursor of one phase infiltrates and
-    destroys the micro/nano-features of the other phase—making direct bonding either weak (adhesive failure)
-    or destructive (geometry loss).
+  obstacle: 'A compounding triple barrier at the interface—(1) surface-bound quenchers
+    (e.g., dissolved oxygen) suppress the radical chemistry required for covalent
+    grafting, (2) surface functionalization degrades over time via hydrophobic recovery,
+    and (3) liquid precursor of one phase infiltrates and destroys the micro/nano-features
+    of the other phase—making direct bonding either weak (adhesive failure) or destructive
+    (geometry loss).
 
     '
-  transformation: 'Three-step sequential assembly: (a) physically crosslink the vulnerable phase''s dissipative
-    sub-network to lock its shape against fluid infiltration; (b) apply a sacrificial surface-active agent
-    that absorbs into the hostile substrate and acts as a radical generator under external trigger, simultaneously
-    defeating surface quenchers and activating covalent grafting sites; (c) covalently cure the locked
-    phase onto the activated surface, grafting polymer chains directly into the substrate.
+  transformation: 'Three-step sequential assembly: (a) physically crosslink the vulnerable
+    phase''s dissipative sub-network to lock its shape against fluid infiltration;
+    (b) apply a sacrificial surface-active agent that absorbs into the hostile substrate
+    and acts as a radical generator under external trigger, simultaneously defeating
+    surface quenchers and activating covalent grafting sites; (c) covalently cure
+    the locked phase onto the activated surface, grafting polymer chains directly
+    into the substrate.
 
     '
-  invariant_exploited: 'The bulk fracture energy of the tougher phase serves as a lower bound on interfacial
-    toughness: once covalent grafting succeeds, failure must propagate cohesively through the bulk rather
-    than adhesively at the interface, so the interface is never the weakest link. The physical crosslinks
-    are reversible and do not interfere with subsequent covalent curing, allowing geometry preservation
+  invariant_exploited: 'The bulk fracture energy of the tougher phase serves as a
+    lower bound on interfacial toughness: once covalent grafting succeeds, failure
+    must propagate cohesively through the bulk rather than adhesively at the interface,
+    so the interface is never the weakest link. The physical crosslinks are reversible
+    and do not interfere with subsequent covalent curing, allowing geometry preservation
     and covalent bonding to be decoupled in time.
 
     '
-  cost_paid: 'An additional surface-treatment step (agent absorption, washing, drying) adds fabrication
-    complexity and introduces a concentration threshold below which quenching still defeats curing; the
-    method requires the vulnerable phase to possess a dual-network architecture (one physically and one
-    covalently crosslinkable), excluding single-network materials; demonstrated at centimeter scale but
-    not yet industrialized.
+  cost_paid: 'An additional surface-treatment step (agent absorption, washing, drying)
+    adds fabrication complexity and introduces a concentration threshold below which
+    quenching still defeats curing; the method requires the vulnerable phase to possess
+    a dual-network architecture (one physically and one covalently crosslinkable),
+    excluding single-network materials; demonstrated at centimeter scale but not yet
+    industrialized.
 
     '
   preconditions:
-  - The substrate surface must be permeable enough to absorb the sacrificial surface-active agent
-  - The vulnerable phase must contain at least one sub-network that can be physically crosslinked independently
-    of the covalent network
-  - An external trigger (e.g., UV) must be available to simultaneously activate the surface agent and
-    cure the covalent network
-  - The substrate must be mechanically stable (cured) before the vulnerable phase is applied
+  - The substrate surface must be permeable enough to absorb the sacrificial surface-active
+    agent
+  - The vulnerable phase must contain at least one sub-network that can be physically
+    crosslinked independently of the covalent network
+  - An external trigger (e.g., UV) must be available to simultaneously activate the
+    surface agent and cure the covalent network
+  - The substrate must be mechanically stable (cured) before the vulnerable phase
+    is applied
   failure_modes:
-  - If the surface-active agent concentration is too low, residual quenchers prevent radical generation
-    and interfacial toughness collapses to ~2.6–3.5 J m⁻² with delamination at minimal strain
-  - If the vulnerable phase lacks a physically crosslinkable dissipative network, its bulk fracture energy
-    is too low (~24 J m⁻²) and cohesive failure provides no toughness advantage
-  - If the substrate cannot absorb the surface-active agent (non-permeable surface), the activation step
-    fails and no covalent grafting occurs
-  - The method has not been validated beyond centimeter-scale fabrication; scaling to industrial dimensions
-    may introduce uniformity issues in agent absorption and UV penetration depth
+  - If the surface-active agent concentration is too low, residual quenchers prevent
+    radical generation and interfacial toughness collapses to ~2.6–3.5 J m⁻² with
+    delamination at minimal strain
+  - If the vulnerable phase lacks a physically crosslinkable dissipative network,
+    its bulk fracture energy is too low (~24 J m⁻²) and cohesive failure provides
+    no toughness advantage
+  - If the substrate cannot absorb the surface-active agent (non-permeable surface),
+    the activation step fails and no covalent grafting occurs
+  - The method has not been validated beyond centimeter-scale fabrication; scaling
+    to industrial dimensions may introduce uniformity issues in agent absorption and
+    UV penetration depth
 sources:
 - id: PMC-4931236
-  title: Skin-inspired hydrogel–elastomer hybrids with robust interfaces and functional microstructures
+  title: Skin-inspired hydrogel–elastomer hybrids with robust interfaces and functional
+    microstructures
   url: https://doi.org/10.1038/ncomms12028
 solves:
 - P-skin-inspired-hydrogel-elastomer-hybrids-with-robust-int
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - oxygen-inhibition-of-radical-polymerization-at-interface
 - fluid-infiltration-destroys-preformed-microstructures

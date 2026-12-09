@@ -12,154 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 558af8cc11c7d26423d65e2e9c9544ca8ee678544badd1e2c31ba88e5812b620
-one_sentence_insight: ORB-SLAM2 unifies monocular, stereo, and RGB-D SLAM into one real-time system by
-  converting all depth inputs into a common stereo keypoint representation.
-the_trick: RGB-D depth values are converted into virtual right-image coordinates using the focal length
-  and the baseline between the structured-light projector and infrared camera, so every feature becomes
-  a three-coordinate stereo keypoint handled identically by the back-end. Close stereo points (depth below
-  40× baseline) are triangulated from a single frame to provide metric scale, while far points are triangulated
-  across multiple views to constrain rotation. This unified keypoint abstraction lets a single bundle-adjustment
-  back-end process all three sensor modalities without separate pipelines.
-counterfactual: Without the virtual-coordinate trick, RGB-D input would require an entirely separate depth-processing
-  pipeline, and the monocular ORB-SLAM back-end could not be reused unchanged. The unified keypoint abstraction
-  is what makes a single codebase work across three sensor modalities; removing it fragments the system
+one_sentence_insight: ORB-SLAM2 unifies monocular, stereo, and RGB-D SLAM into one
+  real-time system by converting all depth inputs into a common stereo keypoint representation.
+the_trick: RGB-D depth values are converted into virtual right-image coordinates using
+  the focal length and the baseline between the structured-light projector and infrared
+  camera, so every feature becomes a three-coordinate stereo keypoint handled identically
+  by the back-end. Close stereo points (depth below 40× baseline) are triangulated
+  from a single frame to provide metric scale, while far points are triangulated across
+  multiple views to constrain rotation. This unified keypoint abstraction lets a single
+  bundle-adjustment back-end process all three sensor modalities without separate
+  pipelines.
+counterfactual: Without the virtual-coordinate trick, RGB-D input would require an
+  entirely separate depth-processing pipeline, and the monocular ORB-SLAM back-end
+  could not be reused unchanged. The unified keypoint abstraction is what makes a
+  single codebase work across three sensor modalities; removing it fragments the system
   into incompatible branches.
 enabling_conditions:
-- Known camera intrinsics (focal length, principal point) and baseline for stereo or RGB-D sensors
-- ORB feature extraction with horizontal epipolar matching and subpixel refinement for stereo correspondence
-- Covisibility graph structure enabling local bundle adjustment on a sliding window of keyframes
+- Known camera intrinsics (focal length, principal point) and baseline for stereo
+  or RGB-D sensors
+- ORB feature extraction with horizontal epipolar matching and subpixel refinement
+  for stereo correspondence
+- Covisibility graph structure enabling local bundle adjustment on a sliding window
+  of keyframes
 - DBoW2 place recognition for loop closure detection with geometric validation
-- Close/far depth classification threshold (40× baseline) separating scale-providing from rotation-constraining
-  points
+- Close/far depth classification threshold (40× baseline) separating scale-providing
+  from rotation-constraining points
 problem_structure:
-  objects: Sets of ORB keypoints extracted per frame, each represented as a stereo keypoint (u_L, v_L,
-    u_R) encoding left-image position and right-image disparity; 3D world points X = (X, Y, Z) in a sparse
-    map; keyframe poses (R ∈ SO(3), t ∈ ℝ³); a covisibility graph linking keyframes that share common
-    map points.
-  unknown: The camera trajectory (sequence of rotation and translation poses) and the 3D positions of
-    map points, both estimated simultaneously in real time from a stream of feature-bearing frames.
-  constraints: Stereo epipolar constraint ties left and right pixel coordinates through depth and baseline;
-    reprojection error must be minimized under Huber robust cost; close/far classification determines
-    whether a point is triangulated from one frame or many; real-time budget requires per-frame processing
-    time below the inverse of the camera frame rate.
-  objective: Minimize a robust reprojection cost combining monocular reprojection error and stereo epipolar
-    residual over a sliding window of keyframes and their observed map points, subject to real-time computation
-    constraints.
-  regime: Real-time operation on standard CPUs (Intel Core i7-4790, 16 GB RAM) at 10–30 Hz frame rates,
-    across indoor and outdoor scenes with sparse to moderately dense feature distributions.
-  invariants: Rigid-body transformations between keyframes are preserved through pose-graph optimization;
-    the spanning tree of keyframe corrections propagates full-BA updates to non-updated keyframes; metric
-    scale is fixed by close stereo points from the first frame onward, eliminating scale drift.
+  objects: Sets of ORB keypoints extracted per frame, each represented as a stereo
+    keypoint (u_L, v_L, u_R) encoding left-image position and right-image disparity;
+    3D world points X = (X, Y, Z) in a sparse map; keyframe poses (R ∈ SO(3), t ∈
+    ℝ³); a covisibility graph linking keyframes that share common map points.
+  unknown: The camera trajectory (sequence of rotation and translation poses) and
+    the 3D positions of map points, both estimated simultaneously in real time from
+    a stream of feature-bearing frames.
+  constraints: Stereo epipolar constraint ties left and right pixel coordinates through
+    depth and baseline; reprojection error must be minimized under Huber robust cost;
+    close/far classification determines whether a point is triangulated from one frame
+    or many; real-time budget requires per-frame processing time below the inverse
+    of the camera frame rate.
+  objective: Minimize a robust reprojection cost combining monocular reprojection
+    error and stereo epipolar residual over a sliding window of keyframes and their
+    observed map points, subject to real-time computation constraints.
+  regime: Real-time operation on standard CPUs (Intel Core i7-4790, 16 GB RAM) at
+    10–30 Hz frame rates, across indoor and outdoor scenes with sparse to moderately
+    dense feature distributions.
+  invariants: Rigid-body transformations between keyframes are preserved through pose-graph
+    optimization; the spanning tree of keyframe corrections propagates full-BA updates
+    to non-updated keyframes; metric scale is fixed by close stereo points from the
+    first frame onward, eliminating scale drift.
 failed_attempts:
 - approach: KinectFusion (dense volumetric RGB-D SLAM)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: KinectFusion relied on a dense volumetric representation whose computational cost scaled
-    with map size, limiting it to small workspaces, and it lacked loop closing so accumulated drift went
-    uncorrected.
+  why_it_failed: KinectFusion relied on a dense volumetric representation whose computational
+    cost scaled with map size, limiting it to small workspaces, and it lacked loop
+    closing so accumulated drift went uncorrected.
   span: s:014
 - approach: ElasticFusion (surfel-based dense RGB-D SLAM)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: ElasticFusion achieved impressive dense reconstruction but its complexity scaled with
-    the number of surfels, restricting it to room-size maps and preventing use in larger or long-range
-    environments.
+  why_it_failed: ElasticFusion achieved impressive dense reconstruction but its complexity
+    scaled with the number of surfels, restricting it to room-size maps and preventing
+    use in larger or long-range environments.
   span: s:016
 - approach: Stereo LSD-SLAM (direct photometric stereo SLAM)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Stereo LSD-SLAM minimized photometric error in high-gradient regions, which degraded
-    severely under unmodeled effects such as rolling shutter distortion and non-Lambertian reflectance,
-    breaking the photometric consistency assumption.
+  why_it_failed: Stereo LSD-SLAM minimized photometric error in high-gradient regions,
+    which degraded severely under unmodeled effects such as rolling shutter distortion
+    and non-Lambertian reflectance, breaking the photometric consistency assumption.
   span: s:012
 - approach: Keyframe-based stereo SLAM (Strasdat et al., RSLAM, S-PTAM)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These systems achieved constant-time local bundle adjustment but did not enforce global
-    consistency or lacked large-scale loop closing, leaving accumulated drift uncorrected over long trajectories.
+  why_it_failed: These systems achieved constant-time local bundle adjustment but
+    did not enforce global consistency or lacked large-scale loop closing, leaving
+    accumulated drift uncorrected over long trajectories.
   span: s:011
 - approach: Monocular ORB-SLAM (predecessor)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The monocular predecessor suffered from unobservable scale and scale drift, and could
-    not process sequences where close points were visible only briefly, such as highway driving scenarios.
+  why_it_failed: The monocular predecessor suffered from unobservable scale and scale
+    drift, and could not process sequences where close points were visible only briefly,
+    such as highway driving scenarios.
   span: s:005
 operator_interface:
   requires:
-  - A heterogeneous set of sensor modalities whose depth information can be mapped into a common coordinate
-    representation
-  - A shared downstream optimization back-end (e.g., bundle adjustment) parameterized over the unified
-    representation
-  - A classification criterion (e.g., depth threshold) to partition observations into distinct processing
-    tiers
+  - A heterogeneous set of sensor modalities whose depth information can be mapped
+    into a common coordinate representation
+  - A shared downstream optimization back-end (e.g., bundle adjustment) parameterized
+    over the unified representation
+  - A classification criterion (e.g., depth threshold) to partition observations into
+    distinct processing tiers
   produces:
-  - A single unified observation representation consumable by one back-end regardless of input sensor
-    modality
-  - Metric-scale state estimates (no scale ambiguity) when at least one modality provides absolute depth
-  - Real-time throughput bounded by the cost of the unified back-end, independent of sensor count
+  - A single unified observation representation consumable by one back-end regardless
+    of input sensor modality
+  - Metric-scale state estimates (no scale ambiguity) when at least one modality provides
+    absolute depth
+  - Real-time throughput bounded by the cost of the unified back-end, independent
+    of sensor count
   conflicts_with:
-  - Sensor modalities whose depth information cannot be expressed in the chosen unified coordinate (e.g.,
-    non-projective depth sensors)
-  - Regimes where the unified representation discards modality-specific information critical for accuracy
-    (e.g., dense photometric cues)
+  - Sensor modalities whose depth information cannot be expressed in the chosen unified
+    coordinate (e.g., non-projective depth sensors)
+  - Regimes where the unified representation discards modality-specific information
+    critical for accuracy (e.g., dense photometric cues)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Heterogeneous input modalities are each mapped via a modality-specific pre-processing
-    transform into a single canonical observation tuple, allowing one shared back-end solver to process
-    all modalities without branching logic.
+  abstract_form: 'Heterogeneous input modalities are each mapped via a modality-specific
+    pre-processing transform into a single canonical observation tuple, allowing one
+    shared back-end solver to process all modalities without branching logic.
 
     '
-  before_state: 'Multiple distinct input modalities, each requiring its own dedicated processing pipeline,
-    back-end optimizer, and initialization procedure to produce a common output (e.g., state estimates).
+  before_state: 'Multiple distinct input modalities, each requiring its own dedicated
+    processing pipeline, back-end optimizer, and initialization procedure to produce
+    a common output (e.g., state estimates).
 
     '
-  obstacle: 'Each modality carries depth or structural information in a fundamentally different native
-    format, making it impossible to share a single back-end solver without either (a) writing N separate
-    pipelines or (b) losing modality-specific information by forcing all inputs into the lowest-common-denominator
-    representation.
+  obstacle: 'Each modality carries depth or structural information in a fundamentally
+    different native format, making it impossible to share a single back-end solver
+    without either (a) writing N separate pipelines or (b) losing modality-specific
+    information by forcing all inputs into the lowest-common-denominator representation.
 
     '
-  transformation: 'Define a modality-specific injective map from each native observation format into a
-    common tuple representation (e.g., depth value → virtual coordinate via known sensor geometry). Classify
-    each unified observation into discrete tiers by a scalar criterion (e.g., depth threshold). Route
-    all observations—regardless of source modality—through the same back-end optimization parameterized
-    over the unified tuple, with tier-dependent initialization and constraint weighting.
+  transformation: 'Define a modality-specific injective map from each native observation
+    format into a common tuple representation (e.g., depth value → virtual coordinate
+    via known sensor geometry). Classify each unified observation into discrete tiers
+    by a scalar criterion (e.g., depth threshold). Route all observations—regardless
+    of source modality—through the same back-end optimization parameterized over the
+    unified tuple, with tier-dependent initialization and constraint weighting.
 
     '
-  invariant_exploited: 'The geometric identity linking depth to a coordinate offset in the unified representation
-    (e.g., disparity = f·b/Z) is exact and invertible, so no information is lost in the mapping; the back-end
-    optimization depends only on the unified tuple, not on which modality produced it.
+  invariant_exploited: 'The geometric identity linking depth to a coordinate offset
+    in the unified representation (e.g., disparity = f·b/Z) is exact and invertible,
+    so no information is lost in the mapping; the back-end optimization depends only
+    on the unified tuple, not on which modality produced it.
 
     '
-  cost_paid: 'A modality-specific pre-processing step (cheap, O(1) per observation) must be implemented
-    for each new sensor; the unified representation may discard modality-specific cues (e.g., photometric
-    texture) that a dedicated pipeline could exploit; the depth threshold for tier classification introduces
-    a hyperparameter whose suboptimal choice degrades initialization quality.
+  cost_paid: 'A modality-specific pre-processing step (cheap, O(1) per observation)
+    must be implemented for each new sensor; the unified representation may discard
+    modality-specific cues (e.g., photometric texture) that a dedicated pipeline could
+    exploit; the depth threshold for tier classification introduces a hyperparameter
+    whose suboptimal choice degrades initialization quality.
 
     '
   preconditions:
-  - Each modality's depth information must be expressible as a deterministic function of the unified tuple
-    coordinates via known sensor calibration parameters
-  - A single back-end solver must exist (or be constructible) that operates on the unified tuple and enforces
-    both the shared reprojection constraint and the modality-specific constraint (e.g., epipolar)
-  - A scalar classification criterion must partition observations into tiers with distinct but compatible
-    processing paths
+  - Each modality's depth information must be expressible as a deterministic function
+    of the unified tuple coordinates via known sensor calibration parameters
+  - A single back-end solver must exist (or be constructible) that operates on the
+    unified tuple and enforces both the shared reprojection constraint and the modality-specific
+    constraint (e.g., epipolar)
+  - A scalar classification criterion must partition observations into tiers with
+    distinct but compatible processing paths
   failure_modes:
-  - A new modality arrives whose depth cannot be mapped into the existing unified tuple without loss (e.g.,
-    LiDAR point clouds with no projective structure)
-  - The depth threshold for tier classification is poorly calibrated, causing close points to be misclassified
-    as far (delaying scale initialization) or far points as close (introducing triangulation noise)
-  - The unified representation becomes a bottleneck when one modality provides information (e.g., dense
-    photometric gradients) that the tuple format cannot encode, forcing a parallel pipeline and re-introducing
-    fragmentation
+  - A new modality arrives whose depth cannot be mapped into the existing unified
+    tuple without loss (e.g., LiDAR point clouds with no projective structure)
+  - The depth threshold for tier classification is poorly calibrated, causing close
+    points to be misclassified as far (delaying scale initialization) or far points
+    as close (introducing triangulation noise)
+  - The unified representation becomes a bottleneck when one modality provides information
+    (e.g., dense photometric gradients) that the tuple format cannot encode, forcing
+    a parallel pipeline and re-introducing fragmentation
 sources:
 - id: ARXIV-1610.06475
   title: 'ORB-SLAM2: An Open-Source SLAM System for Monocular, Stereo, and RGB-D Cameras'
   url: https://doi.org/10.1109/tro.2017.2705103
 solves:
 - P-orb-slam2-an-open-source-slam-system-for-monocular-stere
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - fragmented-toolchain-integration-gap
 depends_on: []

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4455139
 kind: solved_problem
-title: High-performance green flexible electronics based on biodegradable cellulose nanofibril paper
+title: High-performance green flexible electronics based on biodegradable cellulose
+  nanofibril paper
 year: 2015
 streams:
 - materials
@@ -12,160 +13,176 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 00372278dd78a057d8110fcccdcc95c5f9c9a34d818617ad8af329c05015aa55
-one_sentence_insight: Transfer-printing pre-fabricated thin-film GaAs and Si devices onto epoxy-coated
-  cellulose nanofibril paper enables GHz-frequency electronics on a fully biodegradable, renewable substrate.
-the_trick: Instead of growing or depositing high-performance semiconductor devices directly onto heat-sensitive
-  cellulose, the team fabricated GaAs HBTs, Schottky diodes, and CMOS circuits on separate rigid temporary
-  substrates using standard high-temperature processes, then picked them up with PDMS elastomer stamps
-  and printed them onto epoxy-coated CNF paper. This decouples the extreme fabrication conditions (high
-  vacuum, 450 °C anneals, plasma etching) from the biopolymer substrate entirely, while drastically reducing
-  the total arsenic mass per device compared to a monolithic GaAs chip.
-counterfactual: Without transfer printing, fabricating GHz-frequency GaAs HBTs directly on cellulose would
-  require epitaxial growth temperatures and vacuum conditions that degrade or destroy the CNF substrate,
-  making monolithic integration impossible. Pure CNF film is also vulnerable to water damage, so even
-  simple deposition processes would compromise the substrate integrity.
+one_sentence_insight: Transfer-printing pre-fabricated thin-film GaAs and Si devices
+  onto epoxy-coated cellulose nanofibril paper enables GHz-frequency electronics on
+  a fully biodegradable, renewable substrate.
+the_trick: Instead of growing or depositing high-performance semiconductor devices
+  directly onto heat-sensitive cellulose, the team fabricated GaAs HBTs, Schottky
+  diodes, and CMOS circuits on separate rigid temporary substrates using standard
+  high-temperature processes, then picked them up with PDMS elastomer stamps and printed
+  them onto epoxy-coated CNF paper. This decouples the extreme fabrication conditions
+  (high vacuum, 450 °C anneals, plasma etching) from the biopolymer substrate entirely,
+  while drastically reducing the total arsenic mass per device compared to a monolithic
+  GaAs chip.
+counterfactual: Without transfer printing, fabricating GHz-frequency GaAs HBTs directly
+  on cellulose would require epitaxial growth temperatures and vacuum conditions that
+  degrade or destroy the CNF substrate, making monolithic integration impossible.
+  Pure CNF film is also vulnerable to water damage, so even simple deposition processes
+  would compromise the substrate integrity.
 enabling_conditions:
-- TEMPO-oxidized CNF paper coated with bisphenol A-based epoxy resin to achieve hydrophobicity (contact
-  angle raised from 28.4° to 74.6°) and mechanical handleability
-- PDMS elastomer stamps with controlled surface adhesion enabling deterministic pick-and-place of microscale
-  devices
-- Polyimide adhesive and sacrificial PMMA layers enabling staged release and re-transfer of devices between
-  temporary and final substrates
-- GaAs sacrificial AlGaAs layers enabling lift-off from parent wafer without damaging device structures
-- Photoresist anchor tethers (SPR220, ~7 μm) maintaining device-to-wafer attachment during intermediate
-  handling steps
+- TEMPO-oxidized CNF paper coated with bisphenol A-based epoxy resin to achieve hydrophobicity
+  (contact angle raised from 28.4° to 74.6°) and mechanical handleability
+- PDMS elastomer stamps with controlled surface adhesion enabling deterministic pick-and-place
+  of microscale devices
+- Polyimide adhesive and sacrificial PMMA layers enabling staged release and re-transfer
+  of devices between temporary and final substrates
+- GaAs sacrificial AlGaAs layers enabling lift-off from parent wafer without damaging
+  device structures
+- Photoresist anchor tethers (SPR220, ~7 μm) maintaining device-to-wafer attachment
+  during intermediate handling steps
 problem_structure:
-  objects: Thin-film semiconductor devices (GaAs HBTs, Schottky diodes, MIM capacitors, spiral inductors,
-    Si CMOS circuits) fabricated on rigid temporary substrates; biodegradable cellulose nanofibril paper
-    substrate; PDMS elastomer stamps; polyimide adhesive interlayers.
-  unknown: Whether high-frequency (>GHz) microwave performance and digital logic functionality can be
-    maintained on a biodegradable substrate while minimizing toxic material content (arsenic mass per
-    device).
-  constraints: CNF substrate cannot withstand high-temperature (>213 °C), high-vacuum, or plasma processing;
-    substrate is vulnerable to water damage without hydrophobic coating; arsenic contamination must stay
-    below EPA drinking water limits (10 p.p.b.); device feature sizes must remain at micrometer scale
-    for GHz operation.
-  objective: Maximize electrical performance (current gain β, insertion loss, switching speed) of microwave
-    and digital circuits on CNF while minimizing arsenic mass and ensuring full biodegradability at end-of-life.
-  regime: GHz microwave and digital logic regime on thin-film flexible biodegradable substrates; micrometer-scale
-    device dimensions; ambient temperature and humidity operational envelope bounded by epoxy coating
-    tolerance and CNF thermal stability limit of 213 °C.
-  invariants: GaAs crystal structure and epitaxial device physics are preserved through transfer printing
-    (devices are not re-grown); arsenic mass fraction in GaAs (≈51.8% by mass) is fixed; CNF fibril network
-    morphology and mechanical integrity are maintained after epoxy coating; electrical characteristics
-    (ideality factor, current gain) remain stable under moderate mechanical bending.
+  objects: Thin-film semiconductor devices (GaAs HBTs, Schottky diodes, MIM capacitors,
+    spiral inductors, Si CMOS circuits) fabricated on rigid temporary substrates;
+    biodegradable cellulose nanofibril paper substrate; PDMS elastomer stamps; polyimide
+    adhesive interlayers.
+  unknown: Whether high-frequency (>GHz) microwave performance and digital logic functionality
+    can be maintained on a biodegradable substrate while minimizing toxic material
+    content (arsenic mass per device).
+  constraints: CNF substrate cannot withstand high-temperature (>213 °C), high-vacuum,
+    or plasma processing; substrate is vulnerable to water damage without hydrophobic
+    coating; arsenic contamination must stay below EPA drinking water limits (10 p.p.b.);
+    device feature sizes must remain at micrometer scale for GHz operation.
+  objective: Maximize electrical performance (current gain β, insertion loss, switching
+    speed) of microwave and digital circuits on CNF while minimizing arsenic mass
+    and ensuring full biodegradability at end-of-life.
+  regime: GHz microwave and digital logic regime on thin-film flexible biodegradable
+    substrates; micrometer-scale device dimensions; ambient temperature and humidity
+    operational envelope bounded by epoxy coating tolerance and CNF thermal stability
+    limit of 213 °C.
+  invariants: GaAs crystal structure and epitaxial device physics are preserved through
+    transfer printing (devices are not re-grown); arsenic mass fraction in GaAs (≈51.8%
+    by mass) is fixed; CNF fibril network morphology and mechanical integrity are
+    maintained after epoxy coating; electrical characteristics (ideality factor, current
+    gain) remain stable under moderate mechanical bending.
 failed_attempts:
-- approach: Direct monolithic growth of GaAs epitaxial layers onto cellulose or other flexible biodegradable
-    substrates
+- approach: Direct monolithic growth of GaAs epitaxial layers onto cellulose or other
+    flexible biodegradable substrates
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: GHz-frequency microwave devices require small feature sizes and high-temperature processing
-    steps (epitaxial growth, 450 °C anneals, high-vacuum deposition) that are fundamentally incompatible
-    with the thermal and chemical stability limits of biopolymer substrates like CNF, which degrade well
-    below those processing temperatures.
+  why_it_failed: GHz-frequency microwave devices require small feature sizes and high-temperature
+    processing steps (epitaxial growth, 450 °C anneals, high-vacuum deposition) that
+    are fundamentally incompatible with the thermal and chemical stability limits
+    of biopolymer substrates like CNF, which degrade well below those processing temperatures.
   span: s:008
 - approach: Using bare (uncoated) CNF film directly as an electronic substrate
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Pure CNF film is vulnerable to water damage, causing abrupt loss of mechanical and electrical
-    integrity upon moisture exposure, making it unsuitable as a direct electronic substrate without surface
-    modification to achieve hydrophobicity.
+  why_it_failed: Pure CNF film is vulnerable to water damage, causing abrupt loss
+    of mechanical and electrical integrity upon moisture exposure, making it unsuitable
+    as a direct electronic substrate without surface modification to achieve hydrophobicity.
   span: s:006
-- approach: Placing bulk conventional GaAs MMIC chips onto paper substrates without device-level miniaturization
+- approach: Placing bulk conventional GaAs MMIC chips onto paper substrates without
+    device-level miniaturization
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: A conventional GaAs MMIC contains significant quantities of arsenic in its bulk substrate
-    (e.g., 40 HBTs on a 1.15 × 0.75 mm² × 100 μm chip), and the total arsenic mass scales with chip volume,
-    posing contamination risk far exceeding EPA drinking water standards of 10 p.p.b. if improperly disposed
-    of in landfills.
+  why_it_failed: A conventional GaAs MMIC contains significant quantities of arsenic
+    in its bulk substrate (e.g., 40 HBTs on a 1.15 × 0.75 mm² × 100 μm chip), and
+    the total arsenic mass scales with chip volume, posing contamination risk far
+    exceeding EPA drinking water standards of 10 p.p.b. if improperly disposed of
+    in landfills.
   span: s:010
 operator_interface:
   requires:
-  - A functional device layer pre-fabricated on a sacrificial substrate tolerant of high-temperature and
-    high-vacuum processing
-  - A target substrate that cannot withstand those same processing conditions but can accept mechanical
-    contact
-  - A sacrificial release layer or undercut enabling selective delamination of the device from its native
-    substrate
-  - An elastomeric stamp surface with tunable adhesion (via geometry or surface chemistry) to mediate
-    pick-and-place
+  - A functional device layer pre-fabricated on a sacrificial substrate tolerant of
+    high-temperature and high-vacuum processing
+  - A target substrate that cannot withstand those same processing conditions but
+    can accept mechanical contact
+  - A sacrificial release layer or undercut enabling selective delamination of the
+    device from its native substrate
+  - An elastomeric stamp surface with tunable adhesion (via geometry or surface chemistry)
+    to mediate pick-and-place
   produces:
-  - A functional device assembled on a thermally fragile substrate with electrical performance comparable
-    to monolithic integration
-  - A composite material system whose end-of-life biodegradability is determined by the target substrate
-    alone, decoupled from device-layer toxicity
+  - A functional device assembled on a thermally fragile substrate with electrical
+    performance comparable to monolithic integration
+  - A composite material system whose end-of-life biodegradability is determined by
+    the target substrate alone, decoupled from device-layer toxicity
   conflicts_with:
-  - Device feature sizes or interconnect densities that exceed the alignment precision or yield ceiling
-    of serial pick-and-place transfer
-  - Target substrates whose mechanical compliance or surface roughness prevents reliable stamp-to-substrate
-    conformal contact
-  - Operating conditions (temperature, humidity) beyond the stability envelope of either the adhesive
-    interface or the target substrate
+  - Device feature sizes or interconnect densities that exceed the alignment precision
+    or yield ceiling of serial pick-and-place transfer
+  - Target substrates whose mechanical compliance or surface roughness prevents reliable
+    stamp-to-substrate conformal contact
+  - Operating conditions (temperature, humidity) beyond the stability envelope of
+    either the adhesive interface or the target substrate
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decouple a high-fidelity functional structure from its native high-fidelity fabrication
-    environment by independently manufacturing on a compatible sacrificial substrate, then mechanically
-    relocating the finished structure onto a target substrate that cannot host the original fabrication
-    process, thereby reducing a monolithic integration problem into two independent sub-problems linked
-    by a transfer interface.
+  abstract_form: 'Decouple a high-fidelity functional structure from its native high-fidelity
+    fabrication environment by independently manufacturing on a compatible sacrificial
+    substrate, then mechanically relocating the finished structure onto a target substrate
+    that cannot host the original fabrication process, thereby reducing a monolithic
+    integration problem into two independent sub-problems linked by a transfer interface.
 
     '
-  before_state: 'A functional structure requiring extreme fabrication conditions (high temperature, vacuum,
-    aggressive chemistry) must coexist on the same substrate as a thermally or chemically fragile material,
-    creating a single integrated system whose fabrication is blocked by the weakest-link constraint.
+  before_state: 'A functional structure requiring extreme fabrication conditions (high
+    temperature, vacuum, aggressive chemistry) must coexist on the same substrate
+    as a thermally or chemically fragile material, creating a single integrated system
+    whose fabrication is blocked by the weakest-link constraint.
 
     '
-  obstacle: 'The fabrication process for the functional structure is incompatible with the target substrate''s
-    thermal, chemical, or mechanical tolerance; monolithic integration would destroy or degrade the target
-    substrate before the functional structure is complete.
+  obstacle: 'The fabrication process for the functional structure is incompatible
+    with the target substrate''s thermal, chemical, or mechanical tolerance; monolithic
+    integration would destroy or degrade the target substrate before the functional
+    structure is complete.
 
     '
-  transformation: '(1) Fabricate the functional structure on a sacrificial substrate that tolerates the
-    required process conditions. (2) Pattern a sacrificial release or undercut layer to enable selective
-    delamination. (3) Use an intermediate-adhesion elastomeric stamp to pick up the structure from the
-    sacrificial substrate. (4) Re-print the structure onto the target substrate via a second stamp interface
-    with lower adhesion, completing the transfer without exposing the target substrate to the original
-    harsh conditions.
+  transformation: '(1) Fabricate the functional structure on a sacrificial substrate
+    that tolerates the required process conditions. (2) Pattern a sacrificial release
+    or undercut layer to enable selective delamination. (3) Use an intermediate-adhesion
+    elastomeric stamp to pick up the structure from the sacrificial substrate. (4)
+    Re-print the structure onto the target substrate via a second stamp interface
+    with lower adhesion, completing the transfer without exposing the target substrate
+    to the original harsh conditions.
 
     '
-  invariant_exploited: 'Functional performance of the structure is invariant under spatial relocation:
-    the electrical, optical, or mechanical properties depend on the structure''s internal composition
-    and geometry, not on the substrate it was originally grown on, provided the interconnect and contact
-    interfaces are re-established post-transfer.
+  invariant_exploited: 'Functional performance of the structure is invariant under
+    spatial relocation: the electrical, optical, or mechanical properties depend on
+    the structure''s internal composition and geometry, not on the substrate it was
+    originally grown on, provided the interconnect and contact interfaces are re-established
+    post-transfer.
 
     '
-  cost_paid: 'Serial pick-and-place throughput limits scalability to large device counts; an additional
-    adhesive/encapsulation layer is introduced at the transfer interface adding parasitic thickness and
-    potentially degrading high-frequency signal integrity; alignment precision is bounded by stamp registration
-    accuracy rather than lithographic resolution.
+  cost_paid: 'Serial pick-and-place throughput limits scalability to large device
+    counts; an additional adhesive/encapsulation layer is introduced at the transfer
+    interface adding parasitic thickness and potentially degrading high-frequency
+    signal integrity; alignment precision is bounded by stamp registration accuracy
+    rather than lithographic resolution.
 
     '
   preconditions:
-  - The functional structure must be mechanically self-supporting or tethered to a temporary carrier after
-    release from its native substrate
-  - A sacrificial layer or etch-stop must exist (or be insertable) between the functional structure and
-    its native substrate to enable clean delamination
-  - The target substrate surface must be compatible with adhesive bonding at temperatures below its degradation
-    threshold
-  - The functional structure's performance must not critically depend on the lattice-matching or thermal-expansion-matching
-    properties of its original substrate
+  - The functional structure must be mechanically self-supporting or tethered to a
+    temporary carrier after release from its native substrate
+  - A sacrificial layer or etch-stop must exist (or be insertable) between the functional
+    structure and its native substrate to enable clean delamination
+  - The target substrate surface must be compatible with adhesive bonding at temperatures
+    below its degradation threshold
+  - The functional structure's performance must not critically depend on the lattice-matching
+    or thermal-expansion-matching properties of its original substrate
   failure_modes:
-  - Transfer-printing yield drops below viable levels when device count or interconnect density scales
-    beyond serial placement capability
-  - Adhesive interface delaminates under thermal cycling or mechanical flexing beyond the adhesive's fatigue
-    limit
-  - Target substrate degrades (e.g., moisture ingress, thermal decomposition) if its protective coating
-    is breached during transfer or subsequent use
-  - High-frequency signal performance degrades due to parasitic capacitance or inductance introduced by
-    the transfer interface and encapsulation layers
+  - Transfer-printing yield drops below viable levels when device count or interconnect
+    density scales beyond serial placement capability
+  - Adhesive interface delaminates under thermal cycling or mechanical flexing beyond
+    the adhesive's fatigue limit
+  - Target substrate degrades (e.g., moisture ingress, thermal decomposition) if its
+    protective coating is breached during transfer or subsequent use
+  - High-frequency signal performance degrades due to parasitic capacitance or inductance
+    introduced by the transfer interface and encapsulation layers
 sources:
 - id: PMC-4455139
-  title: High-performance green flexible electronics based on biodegradable cellulose nanofibril paper
+  title: High-performance green flexible electronics based on biodegradable cellulose
+    nanofibril paper
   url: https://doi.org/10.1038/ncomms8170
 solves:
 - P-high-performance-green-flexible-electronics-based-on-bio
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - incompatible-fabrication-thermal-budget
 - substrate-hydrophilicity-instability

@@ -12,142 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3e8cde09ec0131736312251a7da7366884874526d7191f92a8eddda907637bdd
-one_sentence_insight: ProteoWizard eliminated proteomics software fragmentation by building a modular,
-  cross-platform open-source toolkit with a unified data access interface that abstracts all vendor and
-  open mass spectrometry formats behind a single API.
-the_trick: The toolkit distributes vendor-provided reader libraries directly from AB SCIEX, Agilent, Bruker,
-  Thermo Fisher Scientific, and Waters under negotiated licenses, completely independent of instrument
-  control software, so any developer can access raw vendor data without owning instruments. A strict layered
-  dependency hierarchy ensures each library only depends on lower-level libraries, creating a single maintenance
-  point and a plug-in adapter interface for adding new format readers without touching core code.
-counterfactual: Without the unified interface and direct vendor library distribution, each vendor format
-  would require its own dedicated converter dependent on instrument control software, meaning researchers
-  without physical instruments could not access or convert vendor datafiles, and cross-platform comparison
-  of proteomics analyses would remain impossible.
+one_sentence_insight: ProteoWizard eliminated proteomics software fragmentation by
+  building a modular, cross-platform open-source toolkit with a unified data access
+  interface that abstracts all vendor and open mass spectrometry formats behind a
+  single API.
+the_trick: The toolkit distributes vendor-provided reader libraries directly from
+  AB SCIEX, Agilent, Bruker, Thermo Fisher Scientific, and Waters under negotiated
+  licenses, completely independent of instrument control software, so any developer
+  can access raw vendor data without owning instruments. A strict layered dependency
+  hierarchy ensures each library only depends on lower-level libraries, creating a
+  single maintenance point and a plug-in adapter interface for adding new format readers
+  without touching core code.
+counterfactual: Without the unified interface and direct vendor library distribution,
+  each vendor format would require its own dedicated converter dependent on instrument
+  control software, meaning researchers without physical instruments could not access
+  or convert vendor datafiles, and cross-platform comparison of proteomics analyses
+  would remain impossible.
 enabling_conditions:
-- Negotiated licenses from five major instrument vendors (AB SCIEX, Agilent, Bruker, Thermo Fisher Scientific,
-  Waters) to distribute their reader libraries independently of instrument control software
-- Strict modular dependency hierarchy where each library only depends on libraries at lower levels, enforcing
-  stability and enabling independent development
-- Permissive Apache 2.0 license allowing both academic and commercial use across Linux, Windows, and OSX
-- HUPO-PSI community standards providing a shared vocabulary of data elements translated directly into
-  C++ data structures
-- Plug-in reader adapter architecture allowing new format support without modifying core data structures
+- Negotiated licenses from five major instrument vendors (AB SCIEX, Agilent, Bruker,
+  Thermo Fisher Scientific, Waters) to distribute their reader libraries independently
+  of instrument control software
+- Strict modular dependency hierarchy where each library only depends on libraries
+  at lower levels, enforcing stability and enabling independent development
+- Permissive Apache 2.0 license allowing both academic and commercial use across Linux,
+  Windows, and OSX
+- HUPO-PSI community standards providing a shared vocabulary of data elements translated
+  directly into C++ data structures
+- Plug-in reader adapter architecture allowing new format support without modifying
+  core data structures
 problem_structure:
-  objects: Mass spectrometry datafiles in heterogeneous formats (vendor proprietary and open interchange),
-    peptide sequences, protein digests, mass spectra, chromatographic peaks, and isotope envelopes — all
-    representing proteomics measurements from diverse instrument platforms.
-  unknown: A unified, format-agnostic data access interface and reusable computational modules (mass calculation,
-    in silico digestion, charge state detection, isotope deconvolution) that any proteomics tool can invoke
-    regardless of input file origin.
-  constraints: Vendor formats are proprietary and structurally incompatible; reader libraries must operate
-    without instrument control software; the toolkit must compile natively on three major operating systems;
-    the dependency graph must remain acyclic and layered to prevent cascading breakage.
-  objective: Eliminate format-specific parsing as a barrier to proteomics algorithm development, enabling
-    meaningful cross-platform comparison, sharing, and exchange of data analyses obtained on different
-    instruments or by different laboratories.
-  regime: Post-2005 high-throughput proteomics where mass spectrometers generate vast datasets in fragmented
-    proprietary formats, and the field has numerous analysis methods but no shared computational infrastructure.
-  invariants: The HUPO-PSI data element vocabulary remains stable across formats; monoisotopic masses
-    of amino acids are universal physical constants; the dependency-level ordering of the library hierarchy
-    is preserved; vendor reader libraries maintain backward compatibility with their respective file formats.
+  objects: Mass spectrometry datafiles in heterogeneous formats (vendor proprietary
+    and open interchange), peptide sequences, protein digests, mass spectra, chromatographic
+    peaks, and isotope envelopes — all representing proteomics measurements from diverse
+    instrument platforms.
+  unknown: A unified, format-agnostic data access interface and reusable computational
+    modules (mass calculation, in silico digestion, charge state detection, isotope
+    deconvolution) that any proteomics tool can invoke regardless of input file origin.
+  constraints: Vendor formats are proprietary and structurally incompatible; reader
+    libraries must operate without instrument control software; the toolkit must compile
+    natively on three major operating systems; the dependency graph must remain acyclic
+    and layered to prevent cascading breakage.
+  objective: Eliminate format-specific parsing as a barrier to proteomics algorithm
+    development, enabling meaningful cross-platform comparison, sharing, and exchange
+    of data analyses obtained on different instruments or by different laboratories.
+  regime: Post-2005 high-throughput proteomics where mass spectrometers generate vast
+    datasets in fragmented proprietary formats, and the field has numerous analysis
+    methods but no shared computational infrastructure.
+  invariants: The HUPO-PSI data element vocabulary remains stable across formats;
+    monoisotopic masses of amino acids are universal physical constants; the dependency-level
+    ordering of the library hierarchy is preserved; vendor reader libraries maintain
+    backward compatibility with their respective file formats.
 failed_attempts:
-- approach: Open interchange formats and standalone conversion tools (e.g., MassWolf for Waters, ReAdW
-    for Thermo Fisher)
+- approach: Open interchange formats and standalone conversion tools (e.g., MassWolf
+    for Waters, ReAdW for Thermo Fisher)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each vendor format required its own dedicated converter, creating maintenance complexity
-    across the field, and no robust code-base existed allowing developers to easily extract data from
-    datafiles for their own applications.
+  why_it_failed: Each vendor format required its own dedicated converter, creating
+    maintenance complexity across the field, and no robust code-base existed allowing
+    developers to easily extract data from datafiles for their own applications.
   span: s:004
 - approach: Early converters dependent upon instrument control software libraries
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Users without physical instruments could neither access nor convert vendor datafiles
-    because the converters depended on instrument control software libraries that required the actual
-    hardware to be present.
+  why_it_failed: Users without physical instruments could neither access nor convert
+    vendor datafiles because the converters depended on instrument control software
+    libraries that required the actual hardware to be present.
   span: s:004
 - approach: Vendor-specific tools that could not be applied across instrument types
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Cross-platform comparison of workflows was hampered when tools developed for particular
-    vendors could not be applied to data from other instrument types, and direct access to raw primary
-    data was needed for experimental platform comparability.
+  why_it_failed: Cross-platform comparison of workflows was hampered when tools developed
+    for particular vendors could not be applied to data from other instrument types,
+    and direct access to raw primary data was needed for experimental platform comparability.
   span: s:005
 operator_interface:
   requires:
-  - Multiple heterogeneous input formats sharing a common underlying data schema (e.g., spectra, chromatograms,
-    metadata)
+  - Multiple heterogeneous input formats sharing a common underlying data schema (e.g.,
+    spectra, chromatograms, metadata)
   - At least one canonical open interchange format to anchor the unified schema
-  - Vendor-provided or reverse-engineered reader libraries distributable under permissive terms
+  - Vendor-provided or reverse-engineered reader libraries distributable under permissive
+    terms
   produces:
-  - A single programmatic access interface exposing all input formats through one schema-agnostic API
-  - Modular dependency-layered library stack where each layer depends only on lower layers
+  - A single programmatic access interface exposing all input formats through one
+    schema-agnostic API
+  - Modular dependency-layered library stack where each layer depends only on lower
+    layers
   - Reusable utility and analysis modules decoupled from any specific input format
   conflicts_with:
-  - Vendor formats that change fundamentally faster than the maintenance cycle can adapt
-  - Domains where the common data schema cannot represent format-specific semantics without lossy compression
+  - Vendor formats that change fundamentally faster than the maintenance cycle can
+    adapt
+  - Domains where the common data schema cannot represent format-specific semantics
+    without lossy compression
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'N heterogeneous input formats are reduced to a single unified access interface by distributing
-    a modular, layered library stack with plug-in adapters, so that downstream consumers interact with
-    one schema-agnostic API rather than N format-specific parsers.
+  abstract_form: 'N heterogeneous input formats are reduced to a single unified access
+    interface by distributing a modular, layered library stack with plug-in adapters,
+    so that downstream consumers interact with one schema-agnostic API rather than
+    N format-specific parsers.
 
     '
-  before_state: 'N distinct proprietary and open data formats each require their own dedicated parser,
-    converter, or reader library; developers must own or license the originating system to access its
-    data; common computational primitives (parsing, encoding, domain-specific calculations) are redundantly
-    reimplemented per format and per project.
+  before_state: 'N distinct proprietary and open data formats each require their own
+    dedicated parser, converter, or reader library; developers must own or license
+    the originating system to access its data; common computational primitives (parsing,
+    encoding, domain-specific calculations) are redundantly reimplemented per format
+    and per project.
 
     '
-  obstacle: 'Format fragmentation creates a multiplicative maintenance and development burden: each new
-    format or platform requires a bespoke converter, and early converters are coupled to the originating
-    system''s runtime, making them inaccessible to users who lack that system. No robust, standalone code-base
-    exists for extracting data across formats.
+  obstacle: 'Format fragmentation creates a multiplicative maintenance and development
+    burden: each new format or platform requires a bespoke converter, and early converters
+    are coupled to the originating system''s runtime, making them inaccessible to
+    users who lack that system. No robust, standalone code-base exists for extracting
+    data across formats.
 
     '
-  transformation: '(1) Define a canonical data schema that is a direct translation of the domain''s standard
-    data elements into concrete data structures. (2) Build a strict dependency hierarchy of libraries
-    where each layer depends only on lower layers, enforcing stability. (3) Implement plug-in reader adapters
-    that translate each input format into the canonical schema. (4) Distribute vendor-provided reader
-    libraries under negotiated licenses, decoupled from the originating system''s runtime. (5) Provide
-    a utility layer for shared computational primitives and an analysis layer for domain-specific reusable
-    modules.
+  transformation: '(1) Define a canonical data schema that is a direct translation
+    of the domain''s standard data elements into concrete data structures. (2) Build
+    a strict dependency hierarchy of libraries where each layer depends only on lower
+    layers, enforcing stability. (3) Implement plug-in reader adapters that translate
+    each input format into the canonical schema. (4) Distribute vendor-provided reader
+    libraries under negotiated licenses, decoupled from the originating system''s
+    runtime. (5) Provide a utility layer for shared computational primitives and an
+    analysis layer for domain-specific reusable modules.
 
     '
-  invariant_exploited: 'All N formats encode the same underlying data semantics (spectra, metadata, chromatograms);
-    therefore a single canonical schema can faithfully represent all of them, and a single access interface
-    suffices for all downstream consumers. The dependency-hierarchy invariant (each layer depends only
-    on lower layers) guarantees that changes at any level do not propagate upward.
+  invariant_exploited: 'All N formats encode the same underlying data semantics (spectra,
+    metadata, chromatograms); therefore a single canonical schema can faithfully represent
+    all of them, and a single access interface suffices for all downstream consumers.
+    The dependency-hierarchy invariant (each layer depends only on lower layers) guarantees
+    that changes at any level do not propagate upward.
 
     '
-  cost_paid: 'Negotiation and ongoing maintenance of vendor library licenses; a single point of maintenance
-    for the unified interface (if the interface changes, all adapters must update); abstraction overhead
-    of the plug-in adapter pattern; the canonical schema may not capture every format-specific nuance
-    without extension.
+  cost_paid: 'Negotiation and ongoing maintenance of vendor library licenses; a single
+    point of maintenance for the unified interface (if the interface changes, all
+    adapters must update); abstraction overhead of the plug-in adapter pattern; the
+    canonical schema may not capture every format-specific nuance without extension.
 
     '
   preconditions:
-  - A shared underlying data schema exists that can represent the essential semantics of all N formats
-  - Vendor reader libraries are obtainable and distributable under permissive-enough licenses
-  - The domain has recognized open interchange formats that can anchor the canonical schema
+  - A shared underlying data schema exists that can represent the essential semantics
+    of all N formats
+  - Vendor reader libraries are obtainable and distributable under permissive-enough
+    licenses
+  - The domain has recognized open interchange formats that can anchor the canonical
+    schema
   - Sufficient maintainer capacity exists to keep adapters current as formats evolve
   failure_modes:
-  - Vendor fundamentally changes a file format faster than the maintenance cycle adapts, breaking the
-    adapter
-  - A new format introduces semantics that the canonical schema cannot represent without lossy compression
-    or schema extension
-  - The unified interface becomes a bottleneck if one format's requirements force schema changes that
-    degrade performance for all other formats
-  - Vendor licensing terms are revoked or become incompatible with the permissive license of the toolkit
+  - Vendor fundamentally changes a file format faster than the maintenance cycle adapts,
+    breaking the adapter
+  - A new format introduces semantics that the canonical schema cannot represent without
+    lossy compression or schema extension
+  - The unified interface becomes a bottleneck if one format's requirements force
+    schema changes that degrade performance for all other formats
+  - Vendor licensing terms are revoked or become incompatible with the permissive
+    license of the toolkit
 sources:
 - id: PMC-3471674
   title: A cross-platform toolkit for mass spectrometry and proteomics
   url: https://doi.org/10.1038/nbt.2377
 solves:
 - P-a-cross-platform-toolkit-for-mass-spectrometry-and-prote
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - format_fragmentation_barrier
 - instrument_dependency_lock

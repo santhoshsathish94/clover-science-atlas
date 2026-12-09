@@ -12,149 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: cc9cd34389ab96d72167cf471839366f33b427c864313f04ec83438b3e2a4dfa
-one_sentence_insight: Mechanically blending Pt/WO₃/ZrO₂ with HY zeolite separates dehydrogenation from
-  acid cracking, converting polyolefin plastics to 85% liquid fuel at 225°C.
-the_trick: The catalyst split places platinum nanoparticles on tungstate-zirconia for dehydrogenation
-  and hydrogenation, while HY zeolite provides independent Brønsted acid sites for C–C cracking and isomerization.
-  Because the two functions sit on physically distinct particles, long polymer chains never enter zeolite
-  micropores where diffusional confinement would overcrack them to light gases; instead, olefin intermediates
-  migrate between particles in a controlled tandem sequence that preserves medium-chain branched alkanes
-  in the fuel range.
-counterfactual: Without HY zeolite, Pt/WO₃/ZrO₂ alone yields only 35% diesel after 12 hours with 21% solid
-  residue because it cannot crack long C–C bonds efficiently. Without Pt, pure HY zeolite produces 91%
-  solid residue with extensive coking because it cannot initiate dehydrogenation of saturated polyolefin
-  chains.
+one_sentence_insight: Mechanically blending Pt/WO₃/ZrO₂ with HY zeolite separates
+  dehydrogenation from acid cracking, converting polyolefin plastics to 85% liquid
+  fuel at 225°C.
+the_trick: The catalyst split places platinum nanoparticles on tungstate-zirconia
+  for dehydrogenation and hydrogenation, while HY zeolite provides independent Brønsted
+  acid sites for C–C cracking and isomerization. Because the two functions sit on
+  physically distinct particles, long polymer chains never enter zeolite micropores
+  where diffusional confinement would overcrack them to light gases; instead, olefin
+  intermediates migrate between particles in a controlled tandem sequence that preserves
+  medium-chain branched alkanes in the fuel range.
+counterfactual: Without HY zeolite, Pt/WO₃/ZrO₂ alone yields only 35% diesel after
+  12 hours with 21% solid residue because it cannot crack long C–C bonds efficiently.
+  Without Pt, pure HY zeolite produces 91% solid residue with extensive coking because
+  it cannot initiate dehydrogenation of saturated polyolefin chains.
 enabling_conditions:
-- Physical separation of Pt metal function from zeolite acid function across distinct catalyst particles
-- HY zeolite with SiO₂/Al₂O₃ ratio of 16 providing large supercages that avoid shape-selective overcracking
-- Hydrogen pressure at 30 bar to sustain hydrocracking rate and maintain Brønsted acid strength
-- 1:1 mass ratio blend of Pt/WO₃/ZrO₂ and HY(30) to balance dehydrogenation and cracking activity
+- Physical separation of Pt metal function from zeolite acid function across distinct
+  catalyst particles
+- HY zeolite with SiO₂/Al₂O₃ ratio of 16 providing large supercages that avoid shape-selective
+  overcracking
+- Hydrogen pressure at 30 bar to sustain hydrocracking rate and maintain Brønsted
+  acid strength
+- 1:1 mass ratio blend of Pt/WO₃/ZrO₂ and HY(30) to balance dehydrogenation and cracking
+  activity
 - Mild operating temperature of 225–250°C, well below pyrolysis thresholds of 400–600°C
 problem_structure:
-  objects: Long-chain saturated polyolefin polymer molecules (LDPE, HDPE, isotactic PP) with carbon backbones
-    exceeding C1000, plus a bifunctional catalyst system comprising Pt nanoparticles on WO₃/ZrO₂ and FAU-type
-    HY zeolite particles.
-  unknown: The optimal catalyst architecture, operating temperature, and hydrogen pressure that maximize
-    liquid fuel yield (C5–C22 branched alkanes) while minimizing solid residue, light gas (C1–C4), and
-    coke formation.
-  constraints: Polymer chains are fully saturated (no C=C bonds) and must be activated by dehydrogenation
-    before acid cracking can proceed. Zeolite micropore geometry imposes shape selectivity that can overcrack
-    intermediates to light gases. Catalyst acid sites poison via coke deposition. No solvents or diluents
-    are permitted.
-  objective: Maximize yield of branched liquid hydrocarbons in the gasoline (C5–C12) and diesel (C9–C22)
-    range at the lowest possible temperature and shortest reaction time, with regenerable catalyst stability.
-  regime: Mild hydrocracking regime at 225–300°C and 10–30 bar H₂, far below the 400–600°C pyrolysis regime;
-    operates on bulk solid-to-liquid polymer feedstock with no solvent dilution.
-  invariants: Total carbon atoms are conserved across product fractions (gas, liquid, solid residue selectivities
-    sum to 100% of converted mass). The bifunctional mechanism requires both metal and acid sites to be
-    simultaneously active; deactivating either function collapses conversion.
+  objects: Long-chain saturated polyolefin polymer molecules (LDPE, HDPE, isotactic
+    PP) with carbon backbones exceeding C1000, plus a bifunctional catalyst system
+    comprising Pt nanoparticles on WO₃/ZrO₂ and FAU-type HY zeolite particles.
+  unknown: The optimal catalyst architecture, operating temperature, and hydrogen
+    pressure that maximize liquid fuel yield (C5–C22 branched alkanes) while minimizing
+    solid residue, light gas (C1–C4), and coke formation.
+  constraints: Polymer chains are fully saturated (no C=C bonds) and must be activated
+    by dehydrogenation before acid cracking can proceed. Zeolite micropore geometry
+    imposes shape selectivity that can overcrack intermediates to light gases. Catalyst
+    acid sites poison via coke deposition. No solvents or diluents are permitted.
+  objective: Maximize yield of branched liquid hydrocarbons in the gasoline (C5–C12)
+    and diesel (C9–C22) range at the lowest possible temperature and shortest reaction
+    time, with regenerable catalyst stability.
+  regime: Mild hydrocracking regime at 225–300°C and 10–30 bar H₂, far below the 400–600°C
+    pyrolysis regime; operates on bulk solid-to-liquid polymer feedstock with no solvent
+    dilution.
+  invariants: Total carbon atoms are conserved across product fractions (gas, liquid,
+    solid residue selectivities sum to 100% of converted mass). The bifunctional mechanism
+    requires both metal and acid sites to be simultaneously active; deactivating either
+    function collapses conversion.
 failed_attempts:
 - approach: Noble metal hydrogenolysis over Pt/SrTiO₃ at 300°C for 96 hours
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Noble metal catalysts cannot catalyze carbon backbone isomerization, so most products
-    remained linear and solid at room temperature, yielding only wax and lubricant-range hydrocarbons
-    (42–97%) rather than branched liquid fuels.
+  why_it_failed: Noble metal catalysts cannot catalyze carbon backbone isomerization,
+    so most products remained linear and solid at room temperature, yielding only
+    wax and lubricant-range hydrocarbons (42–97%) rather than branched liquid fuels.
   span: s:005
-- approach: Hydrogenolysis over Pt/SiO₂ with mesoporous SiO₂ shell at 250°C and 13.8-bar H₂
+- approach: Hydrogenolysis over Pt/SiO₂ with mesoporous SiO₂ shell at 250°C and 13.8-bar
+    H₂
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The metal-only catalyst produced only ~38% diesel yield from HDPE in 24 hours because
-    it lacked acid cracking functionality to break long chains into fuel-range fragments with controlled
-    branching.
+  why_it_failed: The metal-only catalyst produced only ~38% diesel yield from HDPE
+    in 24 hours because it lacked acid cracking functionality to break long chains
+    into fuel-range fragments with controlled branching.
   span: s:005
 - approach: Pure acid zeolite HY(30) alone at 250°C
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without Pt dehydrogenation sites to initiate olefin formation from saturated polyolefins,
-    HY(30) zeolite alone showed very little LDPE conversion and produced 91% solid residue with extensive
-    coking.
+  why_it_failed: Without Pt dehydrogenation sites to initiate olefin formation from
+    saturated polyolefins, HY(30) zeolite alone showed very little LDPE conversion
+    and produced 91% solid residue with extensive coking.
   span: s:007
 - approach: Shape-selective cracking over HZSM-5 zeolite
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The narrow micropore geometry of HZSM-5 imposed severe shape-selective diffusion limitations
-    that overcracked intermediates to C1–C4 gases (70% selectivity) rather than preserving medium-chain
-    liquid fuel molecules.
+  why_it_failed: The narrow micropore geometry of HZSM-5 imposed severe shape-selective
+    diffusion limitations that overcracked intermediates to C1–C4 gases (70% selectivity)
+    rather than preserving medium-chain liquid fuel molecules.
   span: s:011
 - approach: Thermal or catalytic pyrolysis at 400–600°C over SiO₂-Al₂O₃ or zeolites
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: High-temperature pyrolysis produced low selectivity toward fuel-range hydrocarbons with
-    undesired high fractions of light C1–C4 gases, tar, and coke, requiring 400–600°C and consuming roughly
-    twofold or more energy compared to the mild hydrocracking approach.
+  why_it_failed: High-temperature pyrolysis produced low selectivity toward fuel-range
+    hydrocarbons with undesired high fractions of light C1–C4 gases, tar, and coke,
+    requiring 400–600°C and consuming roughly twofold or more energy compared to the
+    mild hydrocracking approach.
   span: s:003
 operator_interface:
   requires:
-  - A long-chain substrate requiring sequential activation (dehydrogenation) and cleavage (cracking) steps
-  - Two distinct catalytic functions that are incompatible when co-located in the same confined geometry
-  - An external supply of a reversible reagent (e.g., H₂) to close the activation/cleavage cycle and prevent
-    coking
+  - A long-chain substrate requiring sequential activation (dehydrogenation) and cleavage
+    (cracking) steps
+  - Two distinct catalytic functions that are incompatible when co-located in the
+    same confined geometry
+  - An external supply of a reversible reagent (e.g., H₂) to close the activation/cleavage
+    cycle and prevent coking
   produces:
   - Selectively branched medium-chain products from long-chain feedstock at mild conditions
-  - Tunable product carbon-number distribution via independent adjustment of each catalyst component
+  - Tunable product carbon-number distribution via independent adjustment of each
+    catalyst component
   conflicts_with:
-  - When both catalytic functions are co-located in microporous confinement, shape-selective diffusion
-    causes overcracking to light fragments
-  - When the activation function is removed, the cleavage function alone produces predominantly solid
-    residue via uncontrolled coking
+  - When both catalytic functions are co-located in microporous confinement, shape-selective
+    diffusion causes overcracking to light fragments
+  - When the activation function is removed, the cleavage function alone produces
+    predominantly solid residue via uncontrolled coking
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A monolithic transformation requiring incompatible sub-functions is decomposed into
-    spatially separated specialist sub-units, each operating in its own optimal physical regime, then
-    coupled through a shared intermediate transport channel to achieve a composite transformation unattainable
-    by any single sub-unit.
+  abstract_form: 'A monolithic transformation requiring incompatible sub-functions
+    is decomposed into spatially separated specialist sub-units, each operating in
+    its own optimal physical regime, then coupled through a shared intermediate transport
+    channel to achieve a composite transformation unattainable by any single sub-unit.
 
     '
-  before_state: 'A monolithic transformation task requiring both activation (initiation) and cleavage
-    (fragmentation) of long-chain substrates, where any single-function agent either fails to initiate
-    cleavage or over-cracks intermediates into sub-target fragments.
+  before_state: 'A monolithic transformation task requiring both activation (initiation)
+    and cleavage (fragmentation) of long-chain substrates, where any single-function
+    agent either fails to initiate cleavage or over-cracks intermediates into sub-target
+    fragments.
 
     '
-  obstacle: 'Co-locating incompatible sub-functions in the same confined geometry causes shape-selective
-    or diffusional constraints to dominate, driving the system toward an undesired extreme (over-cracking
-    to light fragments or coking to inert residue) rather than the target intermediate product range.
+  obstacle: 'Co-locating incompatible sub-functions in the same confined geometry
+    causes shape-selective or diffusional constraints to dominate, driving the system
+    toward an undesired extreme (over-cracking to light fragments or coking to inert
+    residue) rather than the target intermediate product range.
 
     '
-  transformation: 'Decompose the composite transformation into two physically distinct sub-units—each
-    hosting one sub-function in an environment optimized for that function—and couple them through a shared
-    intermediate transport channel (diffusion of activated intermediates between sub-units), enabling
-    sequential multi-step processing at mild conditions.
+  transformation: 'Decompose the composite transformation into two physically distinct
+    sub-units—each hosting one sub-function in an environment optimized for that function—and
+    couple them through a shared intermediate transport channel (diffusion of activated
+    intermediates between sub-units), enabling sequential multi-step processing at
+    mild conditions.
 
     '
-  invariant_exploited: 'Functional orthogonality of sub-processes: the activation sub-function and the
-    cleavage sub-function operate on different chemical intermediates (saturated vs. unsaturated species)
-    and can be spatially separated without loss of throughput, provided the intermediate transport channel
-    maintains sufficient flux between sub-units.
+  invariant_exploited: 'Functional orthogonality of sub-processes: the activation
+    sub-function and the cleavage sub-function operate on different chemical intermediates
+    (saturated vs. unsaturated species) and can be spatially separated without loss
+    of throughput, provided the intermediate transport channel maintains sufficient
+    flux between sub-units.
 
     '
-  cost_paid: 'Requires physical blending or coupling infrastructure for two distinct sub-units rather
-    than a single homogeneous agent; intermediate transport between sub-units introduces a diffusional
-    length-scale constraint and finite coupling efficiency; sub-unit ratio must be tuned to balance sub-function
-    rates.
+  cost_paid: 'Requires physical blending or coupling infrastructure for two distinct
+    sub-units rather than a single homogeneous agent; intermediate transport between
+    sub-units introduces a diffusional length-scale constraint and finite coupling
+    efficiency; sub-unit ratio must be tuned to balance sub-function rates.
 
     '
   preconditions:
-  - The composite task must be decomposable into at least two sub-functions with mutually incompatible
-    optimal operating geometries
-  - A transportable intermediate species must exist between sub-function activation and sub-function consumption
+  - The composite task must be decomposable into at least two sub-functions with mutually
+    incompatible optimal operating geometries
+  - A transportable intermediate species must exist between sub-function activation
+    and sub-function consumption
   - Each sub-function must remain stable and selective in its own isolated environment
   failure_modes:
-  - Co-location of sub-functions in confined geometry causes diffusional over-processing (shape-selective
-    over-cracking to light fragments)
-  - Removal of one sub-function causes the remaining sub-function to fail (e.g., cleavage-only leads to
-    coking/residue)
-  - Imbalanced sub-unit ratios cause one sub-function to become rate-limiting, degrading overall selectivity
-  - Poisoning or deactivation of acid sites in either sub-unit collapses the tandem pathway and increases
-    residue yield
+  - Co-location of sub-functions in confined geometry causes diffusional over-processing
+    (shape-selective over-cracking to light fragments)
+  - Removal of one sub-function causes the remaining sub-function to fail (e.g., cleavage-only
+    leads to coking/residue)
+  - Imbalanced sub-unit ratios cause one sub-function to become rate-limiting, degrading
+    overall selectivity
+  - Poisoning or deactivation of acid sites in either sub-unit collapses the tandem
+    pathway and increases residue yield
 sources:
 - id: PMC-11426200
   title: Plastic waste to fuels by hydrocracking at mild conditions
   url: https://doi.org/10.1126/sciadv.abf8283
 solves:
 - P-plastic-waste-to-fuels-by-hydrocracking-at-mild-conditio
-uses:
-- divide_and_conquer_or_multiscale
+uses: []
 breaks_obstacle:
 - tandem-catalyst-overcracking-via-pore-confinement
 - noble-metal-inability-to-isomerize-carbon-backbone

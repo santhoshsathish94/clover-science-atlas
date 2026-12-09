@@ -12,150 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 238003c02500f5c0434e0368e1467eac83475e38a4ece37ac342492d94bbb55e
-one_sentence_insight: A 1000-fold blood velocity drop in liver sinusoids shifts nanoparticle transport
-  from advection to diffusion, making wall contact inevitable and driving hepatic sequestration regardless
-  of surface chemistry.
-the_trick: The authors modelled sequestration probability as a function of the Péclet number (advection-to-diffusion
-  ratio) in a cylindrical channel, showing that the 1000-fold velocity collapse in liver sinusoids makes
-  diffusion-dominated wall contact overwhelmingly likely — a 10⁴-fold increase in sequestration probability
-  over systemic circulation. They then demonstrated that manipulating flow rate or hepatic cell phenotype,
-  rather than nanomaterial surface chemistry, can reduce uptake, and identified that multiple hepatic
-  cell types (B cells, sinusoidal endothelial cells, Kupffer cells) — not just Kupffer cells — drive sequestration.
-counterfactual: If blood velocity in liver sinusoids matched systemic arterial velocity (10–100 cm/s instead
-  of 200–800 μm/s), advection would dominate over diffusion, nanoparticles would be swept through before
-  reaching the vessel wall, and hepatic sequestration probability would collapse toward the extra-hepatic
-  baseline. Without the velocity-collapse insight, all optimization effort would remain trapped in surface-chemistry
+one_sentence_insight: A 1000-fold blood velocity drop in liver sinusoids shifts nanoparticle
+  transport from advection to diffusion, making wall contact inevitable and driving
+  hepatic sequestration regardless of surface chemistry.
+the_trick: The authors modelled sequestration probability as a function of the Péclet
+  number (advection-to-diffusion ratio) in a cylindrical channel, showing that the
+  1000-fold velocity collapse in liver sinusoids makes diffusion-dominated wall contact
+  overwhelmingly likely — a 10⁴-fold increase in sequestration probability over systemic
+  circulation. They then demonstrated that manipulating flow rate or hepatic cell
+  phenotype, rather than nanomaterial surface chemistry, can reduce uptake, and identified
+  that multiple hepatic cell types (B cells, sinusoidal endothelial cells, Kupffer
+  cells) — not just Kupffer cells — drive sequestration.
+counterfactual: If blood velocity in liver sinusoids matched systemic arterial velocity
+  (10–100 cm/s instead of 200–800 μm/s), advection would dominate over diffusion,
+  nanoparticles would be swept through before reaching the vessel wall, and hepatic
+  sequestration probability would collapse toward the extra-hepatic baseline. Without
+  the velocity-collapse insight, all optimization effort would remain trapped in surface-chemistry
   tuning that cannot overcome the dominant physical driver.
 enabling_conditions:
-- Liver sinusoid geometry produces a 1000-fold blood velocity reduction (200–800 μm/s) relative to systemic
-  circulation (10–100 cm/s), shifting transport into the diffusion-dominated regime.
-- Multiple hepatic cell types (Kupffer cells, hepatic B cells, liver sinusoidal endothelial cells) are
-  positioned at or near the sinusoidal wall and possess endocytic capacity to internalize nanomaterials
-  upon contact.
-- Brownian diffusion of nanoparticles at the 10–90 nm scale is sufficient to drive radial transport to
-  the vessel wall within the transit time through a sinusoid.
+- Liver sinusoid geometry produces a 1000-fold blood velocity reduction (200–800 μm/s)
+  relative to systemic circulation (10–100 cm/s), shifting transport into the diffusion-dominated
+  regime.
+- Multiple hepatic cell types (Kupffer cells, hepatic B cells, liver sinusoidal endothelial
+  cells) are positioned at or near the sinusoidal wall and possess endocytic capacity
+  to internalize nanomaterials upon contact.
+- Brownian diffusion of nanoparticles at the 10–90 nm scale is sufficient to drive
+  radial transport to the vessel wall within the transit time through a sinusoid.
 problem_structure:
-  objects: Hard nanomaterials (quantum dots, gold nanoparticles, silica nanoparticles) suspended in blood
-    flowing through a cylindrical channel (liver sinusoid) with multiple wall-resident cell types possessing
-    distinct endocytic phenotypes.
-  unknown: The probability P that a nanomaterial is sequestered by hepatic tissue as a function of flow
-    geometry, particle size, and cellular phenotype — and which hepatic cell types contribute most to
-    that probability.
-  constraints: Blood velocity drops ~1000-fold upon entering liver sinusoids; particle diameter is constrained
-    to 10–90 nm; surface chemistry (including PEGylation) does not eliminate uptake; Kupffer cells preferentially
-    phagocytose larger particles adding a size-dependent layer beyond flow-driven contact.
-  objective: Identify the dominant physical mechanism of hepatic nanomaterial sequestration and determine
-    which levers (flow rate, cell phenotype, particle properties) most effectively reduce sequestration
-    probability.
-  regime: Low-Péclet-number regime inside liver sinusoids (diffusion-dominated transport) versus high-Péclet-number
-    regime in systemic circulation (advection-dominated transport), at physiological nanomaterial sizes
-    (10–90 nm) and hepatic microcirculatory flow rates (200–800 μm/s).
-  invariants: The 1000-fold velocity ratio between systemic circulation and liver sinusoids is a fixed
-    geometric-hemodynamic property; the Péclet-number scaling relationship P = f(Pe) is invariant across
-    nanomaterial types (quantum dots, gold, silica) and surface chemistries tested.
+  objects: Hard nanomaterials (quantum dots, gold nanoparticles, silica nanoparticles)
+    suspended in blood flowing through a cylindrical channel (liver sinusoid) with
+    multiple wall-resident cell types possessing distinct endocytic phenotypes.
+  unknown: The probability P that a nanomaterial is sequestered by hepatic tissue
+    as a function of flow geometry, particle size, and cellular phenotype — and which
+    hepatic cell types contribute most to that probability.
+  constraints: Blood velocity drops ~1000-fold upon entering liver sinusoids; particle
+    diameter is constrained to 10–90 nm; surface chemistry (including PEGylation)
+    does not eliminate uptake; Kupffer cells preferentially phagocytose larger particles
+    adding a size-dependent layer beyond flow-driven contact.
+  objective: Identify the dominant physical mechanism of hepatic nanomaterial sequestration
+    and determine which levers (flow rate, cell phenotype, particle properties) most
+    effectively reduce sequestration probability.
+  regime: Low-Péclet-number regime inside liver sinusoids (diffusion-dominated transport)
+    versus high-Péclet-number regime in systemic circulation (advection-dominated
+    transport), at physiological nanomaterial sizes (10–90 nm) and hepatic microcirculatory
+    flow rates (200–800 μm/s).
+  invariants: The 1000-fold velocity ratio between systemic circulation and liver
+    sinusoids is a fixed geometric-hemodynamic property; the Péclet-number scaling
+    relationship P = f(Pe) is invariant across nanomaterial types (quantum dots, gold,
+    silica) and surface chemistries tested.
 failed_attempts:
-- approach: Tuning nanomaterial physicochemical properties — particle diameter between 10 and 90 nm —
-    to minimize clearance
+- approach: Tuning nanomaterial physicochemical properties — particle diameter between
+    10 and 90 nm — to minimize clearance
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The mathematical model showed that modifying particle diameter between 10 and 90 nm has
-    only a modest (two-fold) effect on sequestration probability within the sinusoid, while the same particle
-    is 1000 times more likely to be sequestered in the sinusoid than in extra-hepatic circulation due
-    to the flow-regime shift — meaning size tuning operates in a parameter range dwarfed by the dominant
-    flow-driven mechanism.
+  why_it_failed: The mathematical model showed that modifying particle diameter between
+    10 and 90 nm has only a modest (two-fold) effect on sequestration probability
+    within the sinusoid, while the same particle is 1000 times more likely to be sequestered
+    in the sinusoid than in extra-hepatic circulation due to the flow-regime shift
+    — meaning size tuning operates in a parameter range dwarfed by the dominant flow-driven
+    mechanism.
   span: s:011
-- approach: PEGylation (polyethylene glycol surface coating) to create stealth nanomaterials invisible
-    to the mononuclear phagocyte system
+- approach: PEGylation (polyethylene glycol surface coating) to create stealth nanomaterials
+    invisible to the mononuclear phagocyte system
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even small PEGylated quantum dots accumulated significantly in the liver, proving that
-    alteration of nanomaterial physicochemical properties will not single-handedly solve the targeting
-    problem because the dominant driver — the 1000-fold velocity drop forcing diffusion-dominated wall
-    contact — is independent of surface chemistry.
+  why_it_failed: Even small PEGylated quantum dots accumulated significantly in the
+    liver, proving that alteration of nanomaterial physicochemical properties will
+    not single-handedly solve the targeting problem because the dominant driver —
+    the 1000-fold velocity drop forcing diffusion-dominated wall contact — is independent
+    of surface chemistry.
   span: s:015
-- approach: Assuming Kupffer cells alone are responsible for hepatic nanomaterial uptake
+- approach: Assuming Kupffer cells alone are responsible for hepatic nanomaterial
+    uptake
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Experimental data revealed that hepatic B cells (81.5±9.3%) and liver sinusoidal endothelial
-    cells (64.6±13.7%) also internalized nanomaterials at high rates while hepatocytes showed none, meaning
-    the prevailing single-cell-type model missed the majority of hepatic uptake contributors and could
-    not guide effective intervention strategies.
+  why_it_failed: Experimental data revealed that hepatic B cells (81.5±9.3%) and liver
+    sinusoidal endothelial cells (64.6±13.7%) also internalized nanomaterials at high
+    rates while hepatocytes showed none, meaning the prevailing single-cell-type model
+    missed the majority of hepatic uptake contributors and could not guide effective
+    intervention strategies.
   span: s:012
 operator_interface:
   requires:
-  - A transport channel with spatially heterogeneous flow velocity (at least two distinct regimes along
-    the particle trajectory)
-  - A dimensionless advection-to-diffusion ratio (Péclet number) computable from channel geometry, flow
-    speed, and particle diffusivity
+  - A transport channel with spatially heterogeneous flow velocity (at least two distinct
+    regimes along the particle trajectory)
+  - A dimensionless advection-to-diffusion ratio (Péclet number) computable from channel
+    geometry, flow speed, and particle diffusivity
   - At least one wall-resident absorber population with measurable uptake capacity
   produces:
-  - A quantitative sequestration probability as a monotone function of the Péclet number, enabling prediction
-    of capture efficiency for any geometry/flow combination
-  - Identification of flow rate and absorber phenotype as independent intervention levers, decoupled from
-    particle physicochemistry
+  - A quantitative sequestration probability as a monotone function of the Péclet
+    number, enabling prediction of capture efficiency for any geometry/flow combination
+  - Identification of flow rate and absorber phenotype as independent intervention
+    levers, decoupled from particle physicochemistry
   conflicts_with:
-  - Systems where particle transport is uniformly advection-dominated (no low-velocity zone exists)
-  - Soft or deformable particles whose clearance is governed by degradation kinetics rather than diffusive
-    wall contact
+  - Systems where particle transport is uniformly advection-dominated (no low-velocity
+    zone exists)
+  - Soft or deformable particles whose clearance is governed by degradation kinetics
+    rather than diffusive wall contact
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: transport_regime_shift_sequestration
-  abstract_form: 'A 1000-fold reduction in advective transport velocity shifts a particle-laden flow from
-    advection-dominated to diffusion-dominated transport, causing sequestration probability to increase
-    by orders of magnitude at a geometric bottleneck, independent of particle physicochemical identity.
+  abstract_form: 'A 1000-fold reduction in advective transport velocity shifts a particle-laden
+    flow from advection-dominated to diffusion-dominated transport, causing sequestration
+    probability to increase by orders of magnitude at a geometric bottleneck, independent
+    of particle physicochemical identity.
 
     '
-  before_state: 'Particles are dispersed in a fast-flowing channel where advection dominates radial transport
-    (high Péclet number), giving negligible probability of wall contact before the particle exits the
-    channel.
+  before_state: 'Particles are dispersed in a fast-flowing channel where advection
+    dominates radial transport (high Péclet number), giving negligible probability
+    of wall contact before the particle exits the channel.
 
     '
-  obstacle: 'A geometric bottleneck reduces flow velocity by ~1000×, flipping the transport regime so
-    that Brownian diffusion dominates radial displacement; particles reach the wall with near-certainty
-    regardless of surface chemistry, size (within a moderate range), or stealth coating, making targeted
-    delivery past the bottleneck essentially impossible by material design alone.
+  obstacle: 'A geometric bottleneck reduces flow velocity by ~1000×, flipping the
+    transport regime so that Brownian diffusion dominates radial displacement; particles
+    reach the wall with near-certainty regardless of surface chemistry, size (within
+    a moderate range), or stealth coating, making targeted delivery past the bottleneck
+    essentially impossible by material design alone.
 
     '
-  transformation: 'Identify the dimensionless Péclet number as the governing parameter for sequestration
-    probability; demonstrate that a regime shift (high Pe → low Pe) at a specific anatomical locus dominates
-    clearance; then manipulate either the flow rate (raising Pe locally) or the absorber-cell phenotype
-    (lowering sticking probability K) to reduce sequestration probability without modifying particle properties.
+  transformation: 'Identify the dimensionless Péclet number as the governing parameter
+    for sequestration probability; demonstrate that a regime shift (high Pe → low
+    Pe) at a specific anatomical locus dominates clearance; then manipulate either
+    the flow rate (raising Pe locally) or the absorber-cell phenotype (lowering sticking
+    probability K) to reduce sequestration probability without modifying particle
+    properties.
 
     '
-  invariant_exploited: 'The Péclet number (ratio of advective to diffusive transport rates) is the sole
-    dimensionless group governing wall-contact probability in a cylindrical channel with a given sticking
-    coefficient; particle diameter enters only weakly (D ∝ 1/r, giving a modest two-fold effect over 10–90
-    nm) compared to the three-orders-of-magnitude effect of velocity change.
+  invariant_exploited: 'The Péclet number (ratio of advective to diffusive transport
+    rates) is the sole dimensionless group governing wall-contact probability in a
+    cylindrical channel with a given sticking coefficient; particle diameter enters
+    only weakly (D ∝ 1/r, giving a modest two-fold effect over 10–90 nm) compared
+    to the three-orders-of-magnitude effect of velocity change.
 
     '
-  cost_paid: 'Requires in vivo or microfluidic measurement of local flow velocity and cell-type-resolved
-    uptake quantification; the flow-manipulation intervention is only partially validated in vitro (two
-    flow rates in a microfluidic chip), and the phenotype-modulation strategy remains theoretical with
-    no demonstrated in vivo protocol.
+  cost_paid: 'Requires in vivo or microfluidic measurement of local flow velocity
+    and cell-type-resolved uptake quantification; the flow-manipulation intervention
+    is only partially validated in vitro (two flow rates in a microfluidic chip),
+    and the phenotype-modulation strategy remains theoretical with no demonstrated
+    in vivo protocol.
 
     '
   preconditions:
-  - A transport channel exhibiting at least two distinct flow-velocity regimes along the particle trajectory
-    (fast systemic circulation vs. slow organ sinusoid)
-  - Particle diffusivity and channel radius known or estimable to compute the Péclet number
+  - A transport channel exhibiting at least two distinct flow-velocity regimes along
+    the particle trajectory (fast systemic circulation vs. slow organ sinusoid)
+  - Particle diffusivity and channel radius known or estimable to compute the Péclet
+    number
   - At least one wall-resident absorber population with quantifiable uptake capacity
   failure_modes:
-  - If flow velocity is uniform (no bottleneck), the regime-shift mechanism does not activate and sequestration
-    remains low everywhere
-  - For soft or deformable particles (micelles, liposomes, polymers), degradation and deformation introduce
-    clearance pathways not captured by rigid-particle convection-diffusion theory
-  - If absorber-cell phenotype is uniformly high-affinity, flow manipulation alone cannot reduce sequestration
-    below a phenotype-determined floor
-  - The model assumes a cylindrical geometry; tortuous or branching microarchitectures introduce additional
-    residence-time heterogeneity not captured by the single-Péclet-number reduction
+  - If flow velocity is uniform (no bottleneck), the regime-shift mechanism does not
+    activate and sequestration remains low everywhere
+  - For soft or deformable particles (micelles, liposomes, polymers), degradation
+    and deformation introduce clearance pathways not captured by rigid-particle convection-diffusion
+    theory
+  - If absorber-cell phenotype is uniformly high-affinity, flow manipulation alone
+    cannot reduce sequestration below a phenotype-determined floor
+  - The model assumes a cylindrical geometry; tortuous or branching microarchitectures
+    introduce additional residence-time heterogeneity not captured by the single-Péclet-number
+    reduction
 sources:
 - id: PMC-5132626
   title: Mechanism of hard-nanomaterial clearance by the liver
   url: https://doi.org/10.1038/nmat4718
 solves:
 - P-mechanism-of-hard-nanomaterial-clearance-by-the-liver
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - hepatic-sequestration-of-nanomaterials
 depends_on: []

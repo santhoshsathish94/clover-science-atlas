@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3355522
 kind: solved_problem
-title: 'Overcoming the “Oxidant Problem”: Strategies to Use O2 as the Oxidant in Organometallic C–H Oxidation
-  Reactions Catalyzed by Pd (and Cu)'
+title: 'Overcoming the “Oxidant Problem”: Strategies to Use O2 as the Oxidant in Organometallic
+  C–H Oxidation Reactions Catalyzed by Pd (and Cu)'
 year: 2012
 streams:
 - chemistry
@@ -13,147 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 402d34c90b7771b43ae154a92c1d8a8768beb58565a7c9273b5331a00cd43dc1
-one_sentence_insight: Electron-deficient ancillary ligands or a switch to copper catalysis can replace
-  stoichiometric oxidants with molecular O₂ in palladium-catalyzed C–H oxidation reactions.
-the_trick: Electron-deficient N-donor ligands such as diazafluorenone raise the electrophilicity of the
-  Pd(II) center via π-backbonding, formally inducing a Pd(IV) resonance contribution that promotes otherwise
-  difficult reductive elimination without benzoquinone. Alternatively, copper catalysts bypass the Pd
-  bottleneck entirely because Cu(III) undergoes extremely facile reductive elimination and the resulting
-  Cu(I) is readily reoxidized by O₂, unlike Pt(II) which is kinetically inert toward O₂.
-counterfactual: Without these ligand strategies or the Cu alternative, Pd-catalyzed C–H oxidations forming
-  C–heteroatom or C–C bonds via reductive elimination would remain dependent on stoichiometric benzoquinone,
-  Cu(II), or Ag(I), undermining atom economy and preventing large-scale or green-chemistry applications.
+one_sentence_insight: Electron-deficient ancillary ligands or a switch to copper catalysis
+  can replace stoichiometric oxidants with molecular O₂ in palladium-catalyzed C–H
+  oxidation reactions.
+the_trick: Electron-deficient N-donor ligands such as diazafluorenone raise the electrophilicity
+  of the Pd(II) center via π-backbonding, formally inducing a Pd(IV) resonance contribution
+  that promotes otherwise difficult reductive elimination without benzoquinone. Alternatively,
+  copper catalysts bypass the Pd bottleneck entirely because Cu(III) undergoes extremely
+  facile reductive elimination and the resulting Cu(I) is readily reoxidized by O₂,
+  unlike Pt(II) which is kinetically inert toward O₂.
+counterfactual: Without these ligand strategies or the Cu alternative, Pd-catalyzed
+  C–H oxidations forming C–heteroatom or C–C bonds via reductive elimination would
+  remain dependent on stoichiometric benzoquinone, Cu(II), or Ag(I), undermining atom
+  economy and preventing large-scale or green-chemistry applications.
 enabling_conditions:
-- Electron-deficient N-donor ancillary ligands (e.g., diazafluorenone, 2-fluoropyridine) whose pKa tunes
-  Pd electrophilicity to an optimal window
-- Ligand must influence multiple mechanistic steps simultaneously—C–H activation, reductive elimination,
-  and Pd(0) reoxidation by O₂
+- Electron-deficient N-donor ancillary ligands (e.g., diazafluorenone, 2-fluoropyridine)
+  whose pKa tunes Pd electrophilicity to an optimal window
+- Ligand must influence multiple mechanistic steps simultaneously—C–H activation,
+  reductive elimination, and Pd(0) reoxidation by O₂
 - For Cu pathway, Cu(I) must be kinetically labile toward O₂ reoxidation (unlike Pt(II))
-- Ancillary carboxylate ligands (acetate, pivalate, trifluoroacetate) to participate in CMD C–H activation
+- Ancillary carboxylate ligands (acetate, pivalate, trifluoroacetate) to participate
+  in CMD C–H activation
 problem_structure:
-  objects: Organopalladium(II) intermediates (Pd(II)–alkyl, Pd(II)–aryl, π-allyl–Pd(II)) bearing C–H substrate
-    and ancillary ligands; molecular O₂ as terminal oxidant; electron-deficient N-donor ligands as electronic
-    tuners.
-  unknown: The optimal combination of ancillary ligand and metal center that enables catalytic turnover
-    with O₂ as sole stoichiometric oxidant while maintaining selectivity and yield.
-  constraints: Pd(II) is not sufficiently oxidizing to drive reductive elimination on its own; oxidation
-    to Pd(III)/Pd(IV) or ligand-promoted reductive elimination is required. The ligand must simultaneously
-    support C–H activation, reductive elimination, and Pd(0) reoxidation by O₂. Pyridine pKa must fall
-    within a narrow optimal window—too basic attenuates electrophilicity, too weakly coordinating fails
-    to break up inactive aggregates.
-  objective: Replace stoichiometric oxidants (benzoquinone, Cu(II), Ag(I)) with catalytic O₂ while preserving
-    or improving yield and regioselectivity in C–H oxidation reactions proceeding via reductive elimination.
-  regime: Catalytic turnover regime with substoichiometric Pd or Cu loading under 1 atm O₂; stoichiometric
-    and mechanistic organometallic chemistry at the molecular level.
-  invariants: The metal oxidation-state cycle must close (Pd(0) → Pd(II) or Cu(I) → Cu(II)); C–H bond
-    cleavage is turnover-limiting (kH/kD = 10.7); the total electron count at the metal must permit reductive
-    elimination from the correct oxidation state.
+  objects: Organopalladium(II) intermediates (Pd(II)–alkyl, Pd(II)–aryl, π-allyl–Pd(II))
+    bearing C–H substrate and ancillary ligands; molecular O₂ as terminal oxidant;
+    electron-deficient N-donor ligands as electronic tuners.
+  unknown: The optimal combination of ancillary ligand and metal center that enables
+    catalytic turnover with O₂ as sole stoichiometric oxidant while maintaining selectivity
+    and yield.
+  constraints: Pd(II) is not sufficiently oxidizing to drive reductive elimination
+    on its own; oxidation to Pd(III)/Pd(IV) or ligand-promoted reductive elimination
+    is required. The ligand must simultaneously support C–H activation, reductive
+    elimination, and Pd(0) reoxidation by O₂. Pyridine pKa must fall within a narrow
+    optimal window—too basic attenuates electrophilicity, too weakly coordinating
+    fails to break up inactive aggregates.
+  objective: Replace stoichiometric oxidants (benzoquinone, Cu(II), Ag(I)) with catalytic
+    O₂ while preserving or improving yield and regioselectivity in C–H oxidation reactions
+    proceeding via reductive elimination.
+  regime: Catalytic turnover regime with substoichiometric Pd or Cu loading under
+    1 atm O₂; stoichiometric and mechanistic organometallic chemistry at the molecular
+    level.
+  invariants: The metal oxidation-state cycle must close (Pd(0) → Pd(II) or Cu(I)
+    → Cu(II)); C–H bond cleavage is turnover-limiting (kH/kD = 10.7); the total electron
+    count at the metal must permit reductive elimination from the correct oxidation
+    state.
 failed_attempts:
-- approach: Stoichiometric benzoquinone or Cu(II)/Ag(I) as oxidant to promote reductive elimination from
-    Pd(II)
+- approach: Stoichiometric benzoquinone or Cu(II)/Ag(I) as oxidant to promote reductive
+    elimination from Pd(II)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Stoichiometric oxidants like benzoquinone, Cu(II), or Ag(I) are consumed in molar quantities,
-    generating large volumes of metal or organic waste that offset the atom-economy benefits of C–H functionalization
-    and make the process economically and environmentally unviable at scale.
+  why_it_failed: Stoichiometric oxidants like benzoquinone, Cu(II), or Ag(I) are consumed
+    in molar quantities, generating large volumes of metal or organic waste that offset
+    the atom-economy benefits of C–H functionalization and make the process economically
+    and environmentally unviable at scale.
   span: s:003
 - approach: Shilov Pt-catalyzed methane oxidation using Pt(IV) as stoichiometric oxidant
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Pt(IV) is used as the stoichiometric oxidant and Pt(II) is kinetically inert toward reaction
-    with O₂, making catalyst reoxidation impossible under aerobic conditions and preventing catalytic
-    turnover with molecular oxygen.
+  why_it_failed: Pt(IV) is used as the stoichiometric oxidant and Pt(II) is kinetically
+    inert toward reaction with O₂, making catalyst reoxidation impossible under aerobic
+    conditions and preventing catalytic turnover with molecular oxygen.
   span: s:006
 - approach: 6,6′-F₂bpy ligand to promote reductive elimination from Pd(II)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The 6,6′-F₂bpy ligand promotes stoichiometric reductive elimination but does not support
-    aerobic catalytic turnover, demonstrating that the ligand must influence multiple mechanistic steps—C–H
-    activation, reductive elimination, and Pd(0) reoxidation by O₂—simultaneously, not just one.
+  why_it_failed: The 6,6′-F₂bpy ligand promotes stoichiometric reductive elimination
+    but does not support aerobic catalytic turnover, demonstrating that the ligand
+    must influence multiple mechanistic steps—C–H activation, reductive elimination,
+    and Pd(0) reoxidation by O₂—simultaneously, not just one.
   span: s:017
-- approach: Existing aerobic reactions with limited synthetic scope for complex molecule synthesis
+- approach: Existing aerobic reactions with limited synthetic scope for complex molecule
+    synthesis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing aerobic oxidation reactions have limited synthetic scope and are seldom used
-    in the synthesis of smaller-volume, more-complex chemicals, leaving Pd-catalyzed C–H oxidations dependent
-    on non-aerobic stoichiometric oxidants.
+  why_it_failed: Existing aerobic oxidation reactions have limited synthetic scope
+    and are seldom used in the synthesis of smaller-volume, more-complex chemicals,
+    leaving Pd-catalyzed C–H oxidations dependent on non-aerobic stoichiometric oxidants.
   span: s:002
 operator_interface:
   requires:
-  - A catalytic cycle whose bottleneck is a two-electron reduction step (reduced-metal reoxidation) rather
-    than substrate activation
-  - An abundant, kinetically accessible terminal oxidant (O₂) whose reaction with the reduced catalyst
-    is intrinsically slow or thermodynamically mismatched
-  - A tunable ancillary ligand or alternative metal center whose electronic properties can be systematically
-    varied along a continuous descriptor (e.g., pKa)
+  - A catalytic cycle whose bottleneck is a two-electron reduction step (reduced-metal
+    reoxidation) rather than substrate activation
+  - An abundant, kinetically accessible terminal oxidant (O₂) whose reaction with
+    the reduced catalyst is intrinsically slow or thermodynamically mismatched
+  - A tunable ancillary ligand or alternative metal center whose electronic properties
+    can be systematically varied along a continuous descriptor (e.g., pKa)
   produces:
-  - A closed catalytic cycle in which the terminal oxidant is O₂ and no stoichiometric sacrificial oxidant
-    is consumed
-  - A quantitative structure–activity descriptor (volcano plot) mapping ligand electronic parameter to
-    turnover frequency with a single optimum
+  - A closed catalytic cycle in which the terminal oxidant is O₂ and no stoichiometric
+    sacrificial oxidant is consumed
+  - A quantitative structure–activity descriptor (volcano plot) mapping ligand electronic
+    parameter to turnover frequency with a single optimum
   conflicts_with:
-  - Catalytic cycles where the reduced metal center is kinetically inert toward O₂ reoxidation (e.g.,
-    PtII) and no alternative metal or ligand can circumvent this
-  - Reactions requiring simultaneous optimization of multiple mechanistic steps (C–H activation, reductive
-    elimination, metal reoxidation) where a single ligand cannot satisfy all three constraints
+  - Catalytic cycles where the reduced metal center is kinetically inert toward O₂
+    reoxidation (e.g., PtII) and no alternative metal or ligand can circumvent this
+  - Reactions requiring simultaneous optimization of multiple mechanistic steps (C–H
+    activation, reductive elimination, metal reoxidation) where a single ligand cannot
+    satisfy all three constraints
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: bottleneck_step_redox_remediation
-  abstract_form: 'Replace a stoichiometric sacrificial reagent driving a kinetically slow two-electron
-    step in a cyclic process by tuning the electronic properties of a mediator (ligand or catalyst center)
-    so that an abundant, low-cost terminal oxidant can close the cycle.
+  abstract_form: 'Replace a stoichiometric sacrificial reagent driving a kinetically
+    slow two-electron step in a cyclic process by tuning the electronic properties
+    of a mediator (ligand or catalyst center) so that an abundant, low-cost terminal
+    oxidant can close the cycle.
 
     '
-  before_state: 'A cyclic catalytic process in which a reduced mediator accumulates because its reoxidation
-    by the available terminal oxidant is kinetically blocked or thermodynamically mismatched, necessitating
-    stoichiometric sacrificial oxidant input to regenerate the active species.
+  before_state: 'A cyclic catalytic process in which a reduced mediator accumulates
+    because its reoxidation by the available terminal oxidant is kinetically blocked
+    or thermodynamically mismatched, necessitating stoichiometric sacrificial oxidant
+    input to regenerate the active species.
 
     '
-  obstacle: 'The reduced form of the catalytic mediator is kinetically inert toward the thermodynamically
-    favorable terminal oxidant, creating a kinetic bottleneck that prevents catalytic turnover without
-    a high-energy stoichiometric reagent.
+  obstacle: 'The reduced form of the catalytic mediator is kinetically inert toward
+    the thermodynamically favorable terminal oxidant, creating a kinetic bottleneck
+    that prevents catalytic turnover without a high-energy stoichiometric reagent.
 
     '
-  transformation: 'Tune the electronic structure of the mediator—either by installing an electron-deficient
-    ancillary ligand that raises the mediator''s reduction potential to promote the slow step, or by substituting
-    an alternative mediator whose reduced form reacts readily with the terminal oxidant—thereby closing
-    the catalytic cycle with the abundant oxidant alone.
+  transformation: 'Tune the electronic structure of the mediator—either by installing
+    an electron-deficient ancillary ligand that raises the mediator''s reduction potential
+    to promote the slow step, or by substituting an alternative mediator whose reduced
+    form reacts readily with the terminal oxidant—thereby closing the catalytic cycle
+    with the abundant oxidant alone.
 
     '
-  invariant_exploited: 'The redox potential of the mediator is a continuous function of ancillary ligand
-    electronic properties (e.g., Brønsted basicity), enabling systematic optimization along a single descriptor;
-    alternatively, different metal centers exhibit intrinsically different kinetic barriers to reoxidation
-    by the same terminal oxidant.
+  invariant_exploited: 'The redox potential of the mediator is a continuous function
+    of ancillary ligand electronic properties (e.g., Brønsted basicity), enabling
+    systematic optimization along a single descriptor; alternatively, different metal
+    centers exhibit intrinsically different kinetic barriers to reoxidation by the
+    same terminal oxidant.
 
     '
-  cost_paid: 'A narrow optimal window exists along the ligand descriptor (volcano-plot topology): deviations
-    in either direction degrade turnover, and a single ligand modification may address only one of several
-    mechanistic steps, requiring simultaneous optimization of multiple cycle stages.
+  cost_paid: 'A narrow optimal window exists along the ligand descriptor (volcano-plot
+    topology): deviations in either direction degrade turnover, and a single ligand
+    modification may address only one of several mechanistic steps, requiring simultaneous
+    optimization of multiple cycle stages.
 
     '
   preconditions:
-  - The catalytic cycle contains at least one kinetically slow two-electron step that is the bottleneck
-    for turnover
-  - The terminal oxidant (O₂) is thermodynamically competent to reoxidize the reduced mediator but kinetically
-    blocked under standard conditions
-  - The mediator's electronic properties are tunable via ancillary ligand substitution or metal-center
-    exchange
+  - The catalytic cycle contains at least one kinetically slow two-electron step that
+    is the bottleneck for turnover
+  - The terminal oxidant (O₂) is thermodynamically competent to reoxidize the reduced
+    mediator but kinetically blocked under standard conditions
+  - The mediator's electronic properties are tunable via ancillary ligand substitution
+    or metal-center exchange
   failure_modes:
-  - A ligand modification that promotes the slow step stoichiometrically but fails to also enable mediator
-    reoxidation by the terminal oxidant (single-step optimization is insufficient)
-  - Ligand descriptor pushed too far from the volcano-plot optimum, causing loss of mediator activity
-    or aggregation
-  - Alternative metal center whose reduced form remains kinetically inert toward the terminal oxidant,
-    reproducing the original bottleneck
+  - A ligand modification that promotes the slow step stoichiometrically but fails
+    to also enable mediator reoxidation by the terminal oxidant (single-step optimization
+    is insufficient)
+  - Ligand descriptor pushed too far from the volcano-plot optimum, causing loss of
+    mediator activity or aggregation
+  - Alternative metal center whose reduced form remains kinetically inert toward the
+    terminal oxidant, reproducing the original bottleneck
 sources:
 - id: PMC-3355522
-  title: 'Overcoming the “Oxidant Problem”: Strategies to Use O2 as the Oxidant in Organometallic C–H
-    Oxidation Reactions Catalyzed by Pd (and Cu)'
+  title: 'Overcoming the “Oxidant Problem”: Strategies to Use O2 as the Oxidant in
+    Organometallic C–H Oxidation Reactions Catalyzed by Pd (and Cu)'
   url: https://doi.org/10.1021/ar2002045
 solves:
 - P-overcoming-the-oxidant-problem-strategies-to-use-o2-as-t
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - stoichiometric-oxidant-dependency-for-reductive-turnover
 depends_on: []

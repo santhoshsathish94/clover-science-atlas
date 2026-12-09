@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2994622674
 kind: solved_problem
-title: Constructive molecular configurations for surface-defect passivation of perovskite photovoltaics
+title: Constructive molecular configurations for surface-defect passivation of perovskite
+  photovoltaics
 year: 2019
 streams:
 - engineering
@@ -12,138 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ca1a62cf4b8c7f3f0e3fd503d9b1f986b3fe03209054a539de4a14a664277932
-one_sentence_insight: A rigid xanthine ring locks C=O and N–H groups in a fixed geometry so both simultaneously
-  bind distinct surface defect sites, maximizing passivation strength.
-the_trick: The coplanar, conjugated xanthine core enforces a fixed distance and orientation between the
-  carbonyl (C=O) and N–H functional groups, allowing C=O to bind the antisite Pb defect while N–H hydrogen-bonds
-  to a neighboring surface iodide. This cooperative two-site engagement strengthens the primary C=O–Pb
-  interaction far beyond what either group achieves alone, converting a flexible-molecule guessing game
-  into a geometrically defined, rational design principle.
-counterfactual: Replacing the N–H with a methyl group (as in caffeine) eliminates the hydrogen-bonding
-  arm, weakening the C=O–Pb interaction from a 30 cm⁻¹ downshift to only 10 cm⁻¹ and lengthening the O–Pb
-  distance from 2.28 Å to 2.32 Å, demonstrating that the constructive configuration is essential for strong
-  passivation.
+one_sentence_insight: A rigid xanthine ring locks C=O and N–H groups in a fixed geometry
+  so both simultaneously bind distinct surface defect sites, maximizing passivation
+  strength.
+the_trick: The coplanar, conjugated xanthine core enforces a fixed distance and orientation
+  between the carbonyl (C=O) and N–H functional groups, allowing C=O to bind the antisite
+  Pb defect while N–H hydrogen-bonds to a neighboring surface iodide. This cooperative
+  two-site engagement strengthens the primary C=O–Pb interaction far beyond what either
+  group achieves alone, converting a flexible-molecule guessing game into a geometrically
+  defined, rational design principle.
+counterfactual: Replacing the N–H with a methyl group (as in caffeine) eliminates
+  the hydrogen-bonding arm, weakening the C=O–Pb interaction from a 30 cm⁻¹ downshift
+  to only 10 cm⁻¹ and lengthening the O–Pb distance from 2.28 Å to 2.32 Å, demonstrating
+  that the constructive configuration is essential for strong passivation.
 enabling_conditions:
 - Rigid, coplanar xanthine scaffold that fixes inter-group distance and orientation
 - Presence of both C=O and N–H functional groups in adjacent positions on the ring
 - PbI₂-terminated perovskite surface hosting antisite Pb defects as passivation targets
 - Conjugated heteroatom-rich core providing non-volatility for long-term device stability
 problem_structure:
-  objects: Organic passivation molecules with multiple Lewis acid/base functional groups (C=O, N–H) adsorbing
-    onto a crystalline perovskite surface containing under-coordinated Pb antisite defects and surface
-    iodide ions.
-  unknown: The optimal molecular configuration — the geometric arrangement and relative positioning of
-    donor groups within a molecule — that maximizes surface-defect binding energy and suppresses non-radiative
-    recombination.
-  constraints: The molecular scaffold must be rigid enough to fix inter-group distances; the functional
-    groups must be positioned to simultaneously engage two distinct defect sites (Pb antisite and surface
-    I); the molecule must remain non-volatile under device operating conditions.
-  objective: Maximize surface-defect passivation strength (measured as C=O stretching frequency red-shift
-    and binding energy) and thereby maximize stabilized power conversion efficiency and operational stability
-    of perovskite photovoltaic devices.
-  regime: Polycrystalline thin-film metal-halide perovskite solar cells with PbI₂-terminated surfaces,
-    operating under standard AM1.5G illumination at room to moderately elevated temperatures (25–40 °C)
-    and moderate humidity (20–40% RH).
-  invariants: The rigid coplanar geometry of the xanthine core is invariant across theophylline, caffeine,
-    and theobromine; the PbI₂ surface termination and antisite Pb defect identity remain constant; the
-    C=O stretching frequency serves as a consistent spectroscopic proxy for binding strength.
+  objects: Organic passivation molecules with multiple Lewis acid/base functional
+    groups (C=O, N–H) adsorbing onto a crystalline perovskite surface containing under-coordinated
+    Pb antisite defects and surface iodide ions.
+  unknown: The optimal molecular configuration — the geometric arrangement and relative
+    positioning of donor groups within a molecule — that maximizes surface-defect
+    binding energy and suppresses non-radiative recombination.
+  constraints: The molecular scaffold must be rigid enough to fix inter-group distances;
+    the functional groups must be positioned to simultaneously engage two distinct
+    defect sites (Pb antisite and surface I); the molecule must remain non-volatile
+    under device operating conditions.
+  objective: Maximize surface-defect passivation strength (measured as C=O stretching
+    frequency red-shift and binding energy) and thereby maximize stabilized power
+    conversion efficiency and operational stability of perovskite photovoltaic devices.
+  regime: Polycrystalline thin-film metal-halide perovskite solar cells with PbI₂-terminated
+    surfaces, operating under standard AM1.5G illumination at room to moderately elevated
+    temperatures (25–40 °C) and moderate humidity (20–40% RH).
+  invariants: The rigid coplanar geometry of the xanthine core is invariant across
+    theophylline, caffeine, and theobromine; the PbI₂ surface termination and antisite
+    Pb defect identity remain constant; the C=O stretching frequency serves as a consistent
+    spectroscopic proxy for binding strength.
 failed_attempts:
-- approach: Flexible alkyl-chain molecules with carbonyl or amine functional groups used as passivation
-    agents without controlling inter-group geometry
+- approach: Flexible alkyl-chain molecules with carbonyl or amine functional groups
+    used as passivation agents without controlling inter-group geometry
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Molecules with flexible alkyl chains could not define a fixed configuration or distance
-    between their carbonyl group and N–H when interacting with defects, making it impossible to isolate
-    the geometric factor as the cause of any observed passivation benefit.
+  why_it_failed: Molecules with flexible alkyl chains could not define a fixed configuration
+    or distance between their carbonyl group and N–H when interacting with defects,
+    making it impossible to isolate the geometric factor as the cause of any observed
+    passivation benefit.
   span: s:005
-- approach: Identifying individual functional groups that bind surface defects without accounting for
-    the spatial relationship between multiple interacting groups within the same molecule
+- approach: Identifying individual functional groups that bind surface defects without
+    accounting for the spatial relationship between multiple interacting groups within
+    the same molecule
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior strategies relied on identifying functional groups that could bind to surface defects
-    but did not account for how the chemical environment surrounding each functional group — specifically
-    the spatial relationship between multiple interacting groups — affected passivation strength, leaving
-    the underlying mechanism opaque and blocking rational design.
+  why_it_failed: Prior strategies relied on identifying functional groups that could
+    bind to surface defects but did not account for how the chemical environment surrounding
+    each functional group — specifically the spatial relationship between multiple
+    interacting groups — affected passivation strength, leaving the underlying mechanism
+    opaque and blocking rational design.
   span: s:004
 operator_interface:
   requires:
-  - A rigid coplanar scaffold that fixes relative position and orientation of at least two distinct functional
-    groups
-  - A target surface hosting at least two distinct reactive defect sites that can be individually addressed
-    by different functional groups
-  - At least one functional group pair where a secondary interaction (e.g., hydrogen bond) cooperatively
-    strengthens a primary interaction (e.g., Lewis acid–base adduct)
+  - A rigid coplanar scaffold that fixes relative position and orientation of at least
+    two distinct functional groups
+  - A target surface hosting at least two distinct reactive defect sites that can
+    be individually addressed by different functional groups
+  - At least one functional group pair where a secondary interaction (e.g., hydrogen
+    bond) cooperatively strengthens a primary interaction (e.g., Lewis acid–base adduct)
   produces:
-  - A maximized multi-site binding energy achieved by constructive geometric co-engagement of distinct
-    defect sites via a single rigid molecule
-  - A reproducible, scaffold-enforced molecular configuration whose binding strength is verifiable through
-    spectroscopic frequency-shift and distance metrics
+  - A maximized multi-site binding energy achieved by constructive geometric co-engagement
+    of distinct defect sites via a single rigid molecule
+  - A reproducible, scaffold-enforced molecular configuration whose binding strength
+    is verifiable through spectroscopic frequency-shift and distance metrics
   conflicts_with:
-  - Flexible or non-coplanar molecular scaffolds that allow conformational averaging and prevent fixed
-    inter-group geometry
-  - Surfaces with a single dominant defect type where cooperative multi-site engagement provides no advantage
-  - Molecules lacking a secondary functional group capable of cooperative interaction with the primary
-    binding site
+  - Flexible or non-coplanar molecular scaffolds that allow conformational averaging
+    and prevent fixed inter-group geometry
+  - Surfaces with a single dominant defect type where cooperative multi-site engagement
+    provides no advantage
+  - Molecules lacking a secondary functional group capable of cooperative interaction
+    with the primary binding site
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A rigid scaffold enforces a fixed geometric relationship between two or more functional
-    groups so that each group simultaneously engages a distinct target site, and cooperative interactions
-    between groups amplify total binding beyond what any single group achieves alone.
+  abstract_form: 'A rigid scaffold enforces a fixed geometric relationship between
+    two or more functional groups so that each group simultaneously engages a distinct
+    target site, and cooperative interactions between groups amplify total binding
+    beyond what any single group achieves alone.
 
     '
-  before_state: 'A target surface hosts multiple distinct reactive defect sites; candidate molecules possess
-    multiple functional groups but lack a rigid scaffold, so inter-group distances and orientations vary
-    conformationally, preventing simultaneous optimal engagement of all defect sites.
+  before_state: 'A target surface hosts multiple distinct reactive defect sites; candidate
+    molecules possess multiple functional groups but lack a rigid scaffold, so inter-group
+    distances and orientations vary conformationally, preventing simultaneous optimal
+    engagement of all defect sites.
 
     '
-  obstacle: 'Without a rigid scaffold, the relative position and orientation of multiple functional groups
-    fluctuate, making it impossible for all groups to co-engagement distinct defect sites at their individually
-    optimal geometry; any observed binding is suboptimal and irreproducible across conformations.
+  obstacle: 'Without a rigid scaffold, the relative position and orientation of multiple
+    functional groups fluctuate, making it impossible for all groups to co-engagement
+    distinct defect sites at their individually optimal geometry; any observed binding
+    is suboptimal and irreproducible across conformations.
 
     '
-  transformation: 'Embed the functional groups into a rigid, coplanar scaffold that locks their relative
-    positions and orientations, enabling simultaneous cooperative engagement of distinct defect sites
-    — a secondary interaction between groups (e.g., hydrogen bond to one site) electronically strengthens
-    the primary interaction of another group with its target site, yielding a constructive molecular configuration
+  transformation: 'Embed the functional groups into a rigid, coplanar scaffold that
+    locks their relative positions and orientations, enabling simultaneous cooperative
+    engagement of distinct defect sites — a secondary interaction between groups (e.g.,
+    hydrogen bond to one site) electronically strengthens the primary interaction
+    of another group with its target site, yielding a constructive molecular configuration
     whose total binding energy exceeds the sum of isolated single-group contributions.
 
     '
-  invariant_exploited: 'The rigid scaffold enforces a fixed inter-group distance and coplanarity, creating
-    a cooperative electronic coupling pathway: the secondary group''s interaction with its target site
-    modifies the electron density of the primary group, strengthening its binding (measured as a larger
-    spectroscopic frequency red-shift and shorter bond distance) — an effect that is geometrically impossible
+  invariant_exploited: 'The rigid scaffold enforces a fixed inter-group distance and
+    coplanarity, creating a cooperative electronic coupling pathway: the secondary
+    group''s interaction with its target site modifies the electron density of the
+    primary group, strengthening its binding (measured as a larger spectroscopic frequency
+    red-shift and shorter bond distance) — an effect that is geometrically impossible
     without scaffold-enforced proximity and orientation.
 
     '
-  cost_paid: 'The rigid scaffold constrains molecular geometry, limiting adaptability to surfaces with
-    different defect geometries or terminations; the scaffold itself must be chemically compatible with
-    the deposition and processing conditions; and the cooperative enhancement is sensitive to the exact
-    inter-group distance enforced by the scaffold, so even small synthetic modifications that alter this
-    distance can degrade performance.
+  cost_paid: 'The rigid scaffold constrains molecular geometry, limiting adaptability
+    to surfaces with different defect geometries or terminations; the scaffold itself
+    must be chemically compatible with the deposition and processing conditions; and
+    the cooperative enhancement is sensitive to the exact inter-group distance enforced
+    by the scaffold, so even small synthetic modifications that alter this distance
+    can degrade performance.
 
     '
   preconditions:
-  - The target surface must present at least two distinct reactive defect sites that are spatially accessible
-    and individually addressable by different functional groups
-  - A rigid, conjugated scaffold must exist (or be synthesizable) that fixes the inter-group distance
-    and coplanarity within the range required for cooperative electronic coupling
-  - At least one functional group pair must exhibit a cooperative interaction where the secondary group's
-    binding modifies the electronic properties of the primary group to enhance its interaction strength
+  - The target surface must present at least two distinct reactive defect sites that
+    are spatially accessible and individually addressable by different functional
+    groups
+  - A rigid, conjugated scaffold must exist (or be synthesizable) that fixes the inter-group
+    distance and coplanarity within the range required for cooperative electronic
+    coupling
+  - At least one functional group pair must exhibit a cooperative interaction where
+    the secondary group's binding modifies the electronic properties of the primary
+    group to enhance its interaction strength
   failure_modes:
-  - Replacing a cooperative secondary group with a non-interacting substituent (e.g., methylation) eliminates
-    the cooperative enhancement, reducing binding strength to near the single-group baseline
-  - A flexible or non-coplanar scaffold allows conformational averaging, destroying the fixed geometry
-    required for cooperative coupling
-  - On surfaces with different termination chemistry or defect types, the specific defect-site geometry
-    may mismatch the scaffold-enforced inter-group distance, breaking the cooperative coupling condition
+  - Replacing a cooperative secondary group with a non-interacting substituent (e.g.,
+    methylation) eliminates the cooperative enhancement, reducing binding strength
+    to near the single-group baseline
+  - A flexible or non-coplanar scaffold allows conformational averaging, destroying
+    the fixed geometry required for cooperative coupling
+  - On surfaces with different termination chemistry or defect types, the specific
+    defect-site geometry may mismatch the scaffold-enforced inter-group distance,
+    breaking the cooperative coupling condition
 sources:
 - id: W2994622674
-  title: Constructive molecular configurations for surface-defect passivation of perovskite photovoltaics
+  title: Constructive molecular configurations for surface-defect passivation of perovskite
+    photovoltaics
   url: https://doi.org/10.1126/science.aay9698
 solves:
 - P-constructive-molecular-configurations-for-surface-defect
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - geometric-blindness-in-multi-site-binding-molecule-design
 depends_on: []

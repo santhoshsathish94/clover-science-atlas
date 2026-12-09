@@ -12,158 +12,176 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 0c1203d8609e42e26bf3e0e91963e92e1dd0e86ae50c33c475d5665cb1f597c9
-one_sentence_insight: Replace handcrafted fusion rules with a learnable residual fusion network at each
-  scale, trained in two stages so the autoencoder masters features before fusion begins.
-the_trick: 'A two-stage training strategy: first train the encoder and decoder as a standard autoencoder
-  on single grayscale images so they learn rich feature extraction and faithful reconstruction, then freeze
-  them and train only the four residual fusion network (RFN) modules with a composite loss that separately
-  preserves visible-image detail and infrared-image salient structures. This decouples the hard problem
-  of learning good features from the hard problem of learning how to fuse them.'
-counterfactual: Without the two-stage split, simultaneous end-to-end training of encoder, decoder, and
-  RFN is insufficient because the encoder and decoder lack the feature extraction and reconstruction ability
-  needed for the RFN to learn a meaningful fusion strategy. The feature spaces are not yet well-formed,
-  so the fusion module has nothing useful to operate on.
+one_sentence_insight: Replace handcrafted fusion rules with a learnable residual fusion
+  network at each scale, trained in two stages so the autoencoder masters features
+  before fusion begins.
+the_trick: 'A two-stage training strategy: first train the encoder and decoder as
+  a standard autoencoder on single grayscale images so they learn rich feature extraction
+  and faithful reconstruction, then freeze them and train only the four residual fusion
+  network (RFN) modules with a composite loss that separately preserves visible-image
+  detail and infrared-image salient structures. This decouples the hard problem of
+  learning good features from the hard problem of learning how to fuse them.'
+counterfactual: Without the two-stage split, simultaneous end-to-end training of encoder,
+  decoder, and RFN is insufficient because the encoder and decoder lack the feature
+  extraction and reconstruction ability needed for the RFN to learn a meaningful fusion
+  strategy. The feature spaces are not yet well-formed, so the fusion module has nothing
+  useful to operate on.
 enabling_conditions:
-- Encoder and decoder must be pre-trained as an autoencoder on single images to produce well-formed multi-scale
-  feature spaces before any fusion is attempted.
-- The fusion loss must separately constrain visible-detail preservation and infrared-salient-feature preservation
-  with scale-balancing weights, because a single combined loss creates conflicting gradients that cause
-  training divergence.
-- Residual fusion modules are inserted at four distinct scales inside the autoencoder, allowing the network
-  to learn scale-specific fusion strategies rather than a single global rule.
+- Encoder and decoder must be pre-trained as an autoencoder on single images to produce
+  well-formed multi-scale feature spaces before any fusion is attempted.
+- The fusion loss must separately constrain visible-detail preservation and infrared-salient-feature
+  preservation with scale-balancing weights, because a single combined loss creates
+  conflicting gradients that cause training divergence.
+- Residual fusion modules are inserted at four distinct scales inside the autoencoder,
+  allowing the network to learn scale-specific fusion strategies rather than a single
+  global rule.
 problem_structure:
-  objects: Paired multi-scale deep feature maps extracted by a shared encoder from two co-registered source
-    images of different sensor modalities (infrared and visible), plus a nest-connection decoder that
-    reconstructs a fused image from fused multi-scale features.
-  unknown: The optimal fusion strategy—encoded as the parameters of four residual fusion networks—that
-    maps multi-scale feature pairs from two modalities into fused features preserving complementary information
-    from both sources.
-  constraints: The encoder and decoder are frozen during fusion training, so the RFN must operate within
-    a fixed feature space. The fused features must simultaneously satisfy two competing preservation objectives
-    (visible detail and infrared saliency) at four scales with geometrically increasing scale-balancing
+  objects: Paired multi-scale deep feature maps extracted by a shared encoder from
+    two co-registered source images of different sensor modalities (infrared and visible),
+    plus a nest-connection decoder that reconstructs a fused image from fused multi-scale
+    features.
+  unknown: The optimal fusion strategy—encoded as the parameters of four residual
+    fusion networks—that maps multi-scale feature pairs from two modalities into fused
+    features preserving complementary information from both sources.
+  constraints: The encoder and decoder are frozen during fusion training, so the RFN
+    must operate within a fixed feature space. The fused features must simultaneously
+    satisfy two competing preservation objectives (visible detail and infrared saliency)
+    at four scales with geometrically increasing scale-balancing weights.
+  objective: Minimize a composite loss L_RFN = alpha * L_detail + L_feature, where
+    L_detail preserves visible-image detail and L_feature preserves infrared-image
+    salient structures, each summed over four scales with per-scale and per-modality
     weights.
-  objective: Minimize a composite loss L_RFN = alpha * L_detail + L_feature, where L_detail preserves
-    visible-image detail and L_feature preserves infrared-image salient structures, each summed over four
-    scales with per-scale and per-modality weights.
-  regime: Finite-sample regime with approximately 80,000 training pairs at 256×256 resolution; four-scale
-    pyramid; evaluation on small public test sets (21–40 pairs).
-  invariants: The encoder and decoder parameters are invariant during Stage 2 training. The multi-scale
-    feature dimensions and spatial resolutions are fixed by the architecture. The fused image must retain
-    both thermal target signatures and background texture detail simultaneously.
+  regime: Finite-sample regime with approximately 80,000 training pairs at 256×256
+    resolution; four-scale pyramid; evaluation on small public test sets (21–40 pairs).
+  invariants: The encoder and decoder parameters are invariant during Stage 2 training.
+    The multi-scale feature dimensions and spatial resolutions are fixed by the architecture.
+    The fused image must retain both thermal target signatures and background texture
+    detail simultaneously.
 failed_attempts:
-- approach: Handcrafted fusion strategies (sparse representation, low-rank representation, multi-scale
-    transforms)
+- approach: Handcrafted fusion strategies (sparse representation, low-rank representation,
+    multi-scale transforms)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Different features require different fusion rules, and no single handcrafted extraction
-    method works universally across fusion tasks; dictionary learning is also computationally expensive.
+  why_it_failed: Different features require different fusion rules, and no single
+    handcrafted extraction method works universally across fusion tasks; dictionary
+    learning is also computationally expensive.
   span: s:006
-- approach: Deep-feature methods with handcrafted fusion rules (e.g., NestFuse with spatial/channel attention)
+- approach: Deep-feature methods with handcrafted fusion rules (e.g., NestFuse with
+    spatial/channel attention)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even when deep features replaced handcrafted ones, the fusion strategy itself remained
-    a handcrafted module designed by heuristic choice rather than learned, making it suboptimal across
-    tasks.
+  why_it_failed: Even when deep features replaced handcrafted ones, the fusion strategy
+    itself remained a handcrafted module designed by heuristic choice rather than
+    learned, making it suboptimal across tasks.
   span: s:017
 - approach: FusionGAN (adversarial end-to-end fusion)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The content loss pulled the fused image toward the infrared image, failing to preserve
-    visible-image detail despite the discriminator, creating a confounded objective where one modality
-    dominated.
+  why_it_failed: The content loss pulled the fused image toward the infrared image,
+    failing to preserve visible-image detail despite the discriminator, creating a
+    confounded objective where one modality dominated.
   span: s:018
 - approach: FusionGANv2 (deeper generator-discriminator with detail losses)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The generator and discriminator remained complex to train, deepening the optimization
-    difficulty without resolving the fundamental tension between competing loss objectives.
+  why_it_failed: The generator and discriminator remained complex to train, deepening
+    the optimization difficulty without resolving the fundamental tension between
+    competing loss objectives.
   span: s:019
 - approach: IFCNN (simple element-wise max/sum/mean fusion rules)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Element-wise max, sum, and mean rules were too simplistic to extract powerful deep features
-    or produce optimal fusion strategies, limiting the representational capacity of the fusion step.
+  why_it_failed: Element-wise max, sum, and mean rules were too simplistic to extract
+    powerful deep features or produce optimal fusion strategies, limiting the representational
+    capacity of the fusion step.
   span: s:020
 operator_interface:
   requires:
-  - Two or more complementary input signals sharing a common spatial or structural domain
-  - A multi-scale encoder capable of extracting hierarchical feature representations from each input
+  - Two or more complementary input signals sharing a common spatial or structural
+    domain
+  - A multi-scale encoder capable of extracting hierarchical feature representations
+    from each input
   - A decoder capable of faithful reconstruction from fused multi-scale features
-  - A two-stage training pipeline (pre-train encoder/decoder as autoencoder, then freeze and train fusion
-    module)
+  - A two-stage training pipeline (pre-train encoder/decoder as autoencoder, then
+    freeze and train fusion module)
   produces:
   - A single fused output retaining complementary information from all input signals
   - Per-scale fused feature maps at each resolution level of the encoder hierarchy
-  - A learned, task-adaptive fusion strategy replacing any handcrafted combination rule
+  - A learned, task-adaptive fusion strategy replacing any handcrafted combination
+    rule
   conflicts_with:
   - Single-modality inputs where no complementary information exists to fuse
-  - Simultaneous end-to-end training without autoencoder pre-training (encoder/decoder feature spaces
-    are not yet well-formed)
-  - Tasks where only one source's information should be preserved (the dual-loss constraint becomes a
-    liability)
+  - Simultaneous end-to-end training without autoencoder pre-training (encoder/decoder
+    feature spaces are not yet well-formed)
+  - Tasks where only one source's information should be preserved (the dual-loss constraint
+    becomes a liability)
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Replace a fixed, hand-designed combination rule with a learnable residual module inserted
-    at each scale of a multi-scale autoencoder, trained in two stages so that feature extraction and reconstruction
-    are mastered before the fusion strategy is learned.
+  abstract_form: 'Replace a fixed, hand-designed combination rule with a learnable
+    residual module inserted at each scale of a multi-scale autoencoder, trained in
+    two stages so that feature extraction and reconstruction are mastered before the
+    fusion strategy is learned.
 
     '
-  before_state: 'Two or more complementary signal sources, each encoded into multi-scale feature maps,
-    with a fixed or heuristic rule (max, sum, attention, decision map) dictating how features from different
-    sources are combined at each scale.
+  before_state: 'Two or more complementary signal sources, each encoded into multi-scale
+    feature maps, with a fixed or heuristic rule (max, sum, attention, decision map)
+    dictating how features from different sources are combined at each scale.
 
     '
-  obstacle: 'The combination rule itself is the bottleneck: handcrafted fusion strategies are arbitrary
-    and task-specific, and simultaneous end-to-end training fails because the encoder and decoder lack
-    the feature extraction and reconstruction ability needed for the fusion module to learn a meaningful
-    strategy.
+  obstacle: 'The combination rule itself is the bottleneck: handcrafted fusion strategies
+    are arbitrary and task-specific, and simultaneous end-to-end training fails because
+    the encoder and decoder lack the feature extraction and reconstruction ability
+    needed for the fusion module to learn a meaningful strategy.
 
     '
-  transformation: '(1) Pre-train encoder and decoder as a standard autoencoder on single-source inputs
-    to establish well-formed multi-scale feature spaces. (2) Freeze encoder and decoder. (3) Insert a
-    residual fusion module at each scale that takes multi-scale features from all sources and outputs
-    fused features via a residual convolutional architecture. (4) Train only the fusion modules with a
-    composite loss that separately preserves detail from one source and salient structure from the other,
-    with per-scale balancing weights.
+  transformation: '(1) Pre-train encoder and decoder as a standard autoencoder on
+    single-source inputs to establish well-formed multi-scale feature spaces. (2)
+    Freeze encoder and decoder. (3) Insert a residual fusion module at each scale
+    that takes multi-scale features from all sources and outputs fused features via
+    a residual convolutional architecture. (4) Train only the fusion modules with
+    a composite loss that separately preserves detail from one source and salient
+    structure from the other, with per-scale balancing weights.
 
     '
-  invariant_exploited: 'The residual architecture preserves the identity mapping of features through skip
-    connections, allowing the fusion module to learn corrections on top of pre-trained feature representations
-    rather than learning fusion from scratch; the multi-scale decomposition ensures that fusion operates
-    at complementary resolution levels where different information types are most separable.
+  invariant_exploited: 'The residual architecture preserves the identity mapping of
+    features through skip connections, allowing the fusion module to learn corrections
+    on top of pre-trained feature representations rather than learning fusion from
+    scratch; the multi-scale decomposition ensures that fusion operates at complementary
+    resolution levels where different information types are most separable.
 
     '
-  cost_paid: 'Two-stage training doubles the training pipeline complexity; the composite loss introduces
-    hyperparameters (trade-off alpha, modality weights, per-scale weights) that are dataset-sensitive
-    and require tuning; the frozen encoder/decoder means the feature extractor cannot adapt to the fusion
-    task, potentially leaving performance on the table.
+  cost_paid: 'Two-stage training doubles the training pipeline complexity; the composite
+    loss introduces hyperparameters (trade-off alpha, modality weights, per-scale
+    weights) that are dataset-sensitive and require tuning; the frozen encoder/decoder
+    means the feature extractor cannot adapt to the fusion task, potentially leaving
+    performance on the table.
 
     '
   preconditions:
-  - A multi-scale encoder-decoder architecture exists and can be pre-trained as an autoencoder on single-source
-    data
-  - The input sources share a common spatial or structural domain so that features are spatially aligned
-    across scales
-  - Complementary information exists across sources (one source carries detail, the other carries salient
-    structure)
+  - A multi-scale encoder-decoder architecture exists and can be pre-trained as an
+    autoencoder on single-source data
+  - The input sources share a common spatial or structural domain so that features
+    are spatially aligned across scales
+  - Complementary information exists across sources (one source carries detail, the
+    other carries salient structure)
   - Sufficient paired training data exists for the second-stage fusion training
   failure_modes:
-  - If encoder/decoder are not pre-trained, the RFN cannot learn a meaningful fusion strategy because
-    feature spaces are unformed
-  - If one loss term dominates (e.g., detail loss weight set to zero), training diverges due to conflicting
-    gradients between the two loss objectives
-  - The method is sensitive to the trade-off parameters and per-scale weights, which must be tuned per
-    dataset
-  - Extending to modalities beyond the original pair requires retraining and re-tuning of all loss weights
+  - If encoder/decoder are not pre-trained, the RFN cannot learn a meaningful fusion
+    strategy because feature spaces are unformed
+  - If one loss term dominates (e.g., detail loss weight set to zero), training diverges
+    due to conflicting gradients between the two loss objectives
+  - The method is sensitive to the trade-off parameters and per-scale weights, which
+    must be tuned per dataset
+  - Extending to modalities beyond the original pair requires retraining and re-tuning
+    of all loss weights
 sources:
 - id: ARXIV-2103.04286
-  title: 'RFN-Nest: An end-to-end residual fusion network for infrared and visible images'
+  title: 'RFN-Nest: An end-to-end residual fusion network for infrared and visible
+    images'
   url: https://doi.org/10.1016/j.inffus.2021.02.023
 solves:
 - P-rfn-nest-an-end-to-end-residual-fusion-network-for-infra
-uses:
-- residual_or_identity_reparameterization
-- divide_and_conquer_or_multiscale
+uses: []
 breaks_obstacle:
 - handcrafted_fusion_rule_not_learnable
 - simultaneous_end_to_end_training_insufficient_feature_space

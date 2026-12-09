@@ -12,130 +12,143 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: cdf1bc99ba27d30d71094b0c3e4c832bdf9aaf29881043b0f72fa43487763e75
-one_sentence_insight: Blocking the MAPK signaling pathway at two sequential nodes—BRAF and MEK—simultaneously
-  with full-dose inhibitors nearly doubles progression-free survival and halves resistance-driven skin
-  toxicities in BRAF V600 melanoma.
-the_trick: Rather than dose-reducing either agent to manage overlapping toxicity, the trial applied vertical
-  blockade at two sequential nodes of the same signaling cascade, so that escape mutations activating
-  any single bypass route are caught by the downstream inhibitor. This dual-node suppression also blocks
-  the paradoxical MAPK reactivation that BRAF inhibitors trigger in wild-type cells, which was the root
-  cause of secondary cutaneous squamous-cell carcinoma.
-counterfactual: Without MEK co-inhibition, BRAF monotherapy triggers paradoxical MAPK activation in wild-type
-  cells causing cutaneous squamous-cell carcinoma in roughly 19% of patients, and disease progresses within
-  6–7 months as the pathway reactivates via COT up-regulation, NRAS/MEK mutations, or BRAF dimerization.
+one_sentence_insight: Blocking the MAPK signaling pathway at two sequential nodes—BRAF
+  and MEK—simultaneously with full-dose inhibitors nearly doubles progression-free
+  survival and halves resistance-driven skin toxicities in BRAF V600 melanoma.
+the_trick: Rather than dose-reducing either agent to manage overlapping toxicity,
+  the trial applied vertical blockade at two sequential nodes of the same signaling
+  cascade, so that escape mutations activating any single bypass route are caught
+  by the downstream inhibitor. This dual-node suppression also blocks the paradoxical
+  MAPK reactivation that BRAF inhibitors trigger in wild-type cells, which was the
+  root cause of secondary cutaneous squamous-cell carcinoma.
+counterfactual: Without MEK co-inhibition, BRAF monotherapy triggers paradoxical MAPK
+  activation in wild-type cells causing cutaneous squamous-cell carcinoma in roughly
+  19% of patients, and disease progresses within 6–7 months as the pathway reactivates
+  via COT up-regulation, NRAS/MEK mutations, or BRAF dimerization.
 enabling_conditions:
-- Preclinical evidence that complete MAPK pathway inhibition (not partial) is required to induce melanoma
-  cell death
-- Pharmacokinetic compatibility confirmed—trametinib does not significantly alter dabrafenib exposure
-  (AUC ratio 0.94–1.03)
-- Full monotherapy doses of both agents are tolerable with manageable dose-modification protocols (93%
-  re-escalation rate)
-- The MAPK pathway has a linear topology with BRAF upstream of MEK, making vertical blockade mechanistically
-  meaningful
+- Preclinical evidence that complete MAPK pathway inhibition (not partial) is required
+  to induce melanoma cell death
+- Pharmacokinetic compatibility confirmed—trametinib does not significantly alter
+  dabrafenib exposure (AUC ratio 0.94–1.03)
+- Full monotherapy doses of both agents are tolerable with manageable dose-modification
+  protocols (93% re-escalation rate)
+- The MAPK pathway has a linear topology with BRAF upstream of MEK, making vertical
+  blockade mechanistically meaningful
 problem_structure:
-  objects: A linear signaling cascade (MAPK pathway) with a constitutively active mutant node (BRAF V600)
-    driving tumor proliferation, plus wild-type cells in the same tissue that can be paradoxically activated
-    by upstream inhibition.
-  unknown: A drug combination and dosing schedule that achieves durable, complete pathway suppression
-    while minimizing paradoxical activation toxicities in non-mutant cells.
-  constraints: The pathway has multiple parallel escape routes (COT, NRAS, MEK mutations, RTK bypass)
-    that reactivate signaling downstream or lateral to BRAF; toxicity from overlapping drug mechanisms
-    must remain clinically manageable; both agents must be given at doses that achieve therapeutic exposure.
-  objective: Maximize progression-free survival and objective response rate while minimizing resistance
-    emergence and paradoxical skin toxicity, subject to a safety ceiling on combined-agent adverse effects.
-  regime: Advanced/metastatic melanoma with BRAF V600 mutation—a setting where single-agent targeted therapy
-    already shows activity but resistance is inevitable within months due to pathway plasticity.
-  invariants: The MAPK pathway topology (RAS → RAF/BRAF → MEK → ERK) is fixed; BRAF V600 mutation status
-    defines the tumor subset; paradoxical activation in wild-type cells is an intrinsic property of RAF
-    inhibition regardless of dosing.
+  objects: A linear signaling cascade (MAPK pathway) with a constitutively active
+    mutant node (BRAF V600) driving tumor proliferation, plus wild-type cells in the
+    same tissue that can be paradoxically activated by upstream inhibition.
+  unknown: A drug combination and dosing schedule that achieves durable, complete
+    pathway suppression while minimizing paradoxical activation toxicities in non-mutant
+    cells.
+  constraints: The pathway has multiple parallel escape routes (COT, NRAS, MEK mutations,
+    RTK bypass) that reactivate signaling downstream or lateral to BRAF; toxicity
+    from overlapping drug mechanisms must remain clinically manageable; both agents
+    must be given at doses that achieve therapeutic exposure.
+  objective: Maximize progression-free survival and objective response rate while
+    minimizing resistance emergence and paradoxical skin toxicity, subject to a safety
+    ceiling on combined-agent adverse effects.
+  regime: Advanced/metastatic melanoma with BRAF V600 mutation—a setting where single-agent
+    targeted therapy already shows activity but resistance is inevitable within months
+    due to pathway plasticity.
+  invariants: The MAPK pathway topology (RAS → RAF/BRAF → MEK → ERK) is fixed; BRAF
+    V600 mutation status defines the tumor subset; paradoxical activation in wild-type
+    cells is an intrinsic property of RAF inhibition regardless of dosing.
 failed_attempts:
 - approach: BRAF inhibitor monotherapy (vemurafenib or dabrafenib alone)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: BRAF inhibitors achieve only partial MAPK suppression; the pathway reactivates within
-    6–7 months through COT up-regulation, NRAS/MEK mutations, BRAF dimerization, or parallel RTK signaling,
-    and paradoxically activates MAPK in wild-type cells causing cutaneous squamous-cell carcinoma in ~19%
-    of patients.
+  why_it_failed: BRAF inhibitors achieve only partial MAPK suppression; the pathway
+    reactivates within 6–7 months through COT up-regulation, NRAS/MEK mutations, BRAF
+    dimerization, or parallel RTK signaling, and paradoxically activates MAPK in wild-type
+    cells causing cutaneous squamous-cell carcinoma in ~19% of patients.
   span: s:006
 - approach: MEK inhibitor monotherapy (trametinib alone)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MEK inhibitors alone showed similar progression-free survival to BRAF inhibitors in BRAF
-    V600 melanoma but did not overcome the paradoxical skin toxicity problem, leaving both resistance
-    and off-target activation unresolved.
+  why_it_failed: MEK inhibitors alone showed similar progression-free survival to
+    BRAF inhibitors in BRAF V600 melanoma but did not overcome the paradoxical skin
+    toxicity problem, leaving both resistance and off-target activation unresolved.
   span: s:007
 - approach: Dose-reduced single-agent strategies to manage toxicity
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Reducing doses of a single MAPK inhibitor to manage side effects leaves escape mechanisms
-    intact because partial pathway suppression is insufficient to prevent MAPK reactivation; the fundamental
-    bottleneck was that any single-node inhibition at any dose leaves bypass routes open.
+  why_it_failed: Reducing doses of a single MAPK inhibitor to manage side effects
+    leaves escape mechanisms intact because partial pathway suppression is insufficient
+    to prevent MAPK reactivation; the fundamental bottleneck was that any single-node
+    inhibition at any dose leaves bypass routes open.
   span: s:006
 operator_interface:
   requires:
-  - A serial pathway with at least two sequentially dependent nodes where upstream escape routes bypass
-    the first inhibited node
-  - A downstream node whose inhibition can block both mutant-driven and paradoxically activated signaling
-    from the upstream node
-  - Pharmacokinetic independence of the two agents (no significant mutual interference in absorption,
-    metabolism, or exposure)
+  - A serial pathway with at least two sequentially dependent nodes where upstream
+    escape routes bypass the first inhibited node
+  - A downstream node whose inhibition can block both mutant-driven and paradoxically
+    activated signaling from the upstream node
+  - Pharmacokinetic independence of the two agents (no significant mutual interference
+    in absorption, metabolism, or exposure)
   produces:
-  - Sustained suppression of pathway output by blocking both the primary escape routes and the paradoxical
-    reactivation channel
-  - Reduced incidence of toxicities caused specifically by paradoxical activation at the upstream node
+  - Sustained suppression of pathway output by blocking both the primary escape routes
+    and the paradoxical reactivation channel
+  - Reduced incidence of toxicities caused specifically by paradoxical activation
+    at the upstream node
   - Delayed onset of resistance relative to single-node inhibition
   conflicts_with:
-  - Pathways where the downstream node is not obligate for all escape routes (parallel bypass renders
-    second node irrelevant)
-  - Cases where combined toxicity is synergistic rather than additive, making full-dose co-administration
-    unsafe
-  - Systems where paradoxical activation at the upstream node is the primary therapeutic mechanism rather
-    than a side effect
+  - Pathways where the downstream node is not obligate for all escape routes (parallel
+    bypass renders second node irrelevant)
+  - Cases where combined toxicity is synergistic rather than additive, making full-dose
+    co-administration unsafe
+  - Systems where paradoxical activation at the upstream node is the primary therapeutic
+    mechanism rather than a side effect
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Simultaneous inhibition of two sequentially dependent nodes in a serial signaling cascade
-    achieves complete pathway suppression by blocking both escape-route reactivation and paradoxical activation,
-    outperforming any single-node intervention.
+  abstract_form: 'Simultaneous inhibition of two sequentially dependent nodes in a
+    serial signaling cascade achieves complete pathway suppression by blocking both
+    escape-route reactivation and paradoxical activation, outperforming any single-node
+    intervention.
 
     '
-  before_state: 'A serial cascade with a mutated upstream node driving constitutive pathway output; a
-    single inhibitor at the upstream node achieves initial suppression but leaves downstream escape routes
-    (parallel kinase upregulation, de novo mutations at downstream nodes, dimerization) and paradoxical
-    activation in non-mutant cells intact.
+  before_state: 'A serial cascade with a mutated upstream node driving constitutive
+    pathway output; a single inhibitor at the upstream node achieves initial suppression
+    but leaves downstream escape routes (parallel kinase upregulation, de novo mutations
+    at downstream nodes, dimerization) and paradoxical activation in non-mutant cells
+    intact.
 
     '
-  obstacle: 'Single-node inhibition of a serial cascade cannot achieve durable pathway shutdown because
-    multiple independent escape mechanisms—bypass upregulation, de novo mutations at downstream nodes,
-    and paradoxical activation in non-mutant cells—reactivate the pathway output within a predictable
-    timeframe.
+  obstacle: 'Single-node inhibition of a serial cascade cannot achieve durable pathway
+    shutdown because multiple independent escape mechanisms—bypass upregulation, de
+    novo mutations at downstream nodes, and paradoxical activation in non-mutant cells—reactivate
+    the pathway output within a predictable timeframe.
 
     '
-  transformation: 'Apply selective inhibitors at two distinct sequential nodes of the same cascade simultaneously
-    at full therapeutic doses, such that the downstream inhibitor blocks all escape routes that bypass
-    the upstream node and also suppresses paradoxical activation originating from the upstream inhibitor
-    acting on non-mutant components.
+  transformation: 'Apply selective inhibitors at two distinct sequential nodes of
+    the same cascade simultaneously at full therapeutic doses, such that the downstream
+    inhibitor blocks all escape routes that bypass the upstream node and also suppresses
+    paradoxical activation originating from the upstream inhibitor acting on non-mutant
+    components.
 
     '
-  invariant_exploited: 'Serial dependency of the cascade: all escape routes from the upstream node must
-    traverse the downstream node, making the downstream node an obligate chokepoint for both resistance-driven
-    and paradoxical reactivation.
+  invariant_exploited: 'Serial dependency of the cascade: all escape routes from the
+    upstream node must traverse the downstream node, making the downstream node an
+    obligate chokepoint for both resistance-driven and paradoxical reactivation.
 
     '
-  cost_paid: 'Increased systemic toxicity from dual-agent administration (notably pyrexia and gastrointestinal
-    effects), requiring dose-modification protocols; pharmacokinetic interaction must be verified as negligible;
-    no reduction in individual agent dose is possible without risking sub-therapeutic exposure.
+  cost_paid: 'Increased systemic toxicity from dual-agent administration (notably
+    pyrexia and gastrointestinal effects), requiring dose-modification protocols;
+    pharmacokinetic interaction must be verified as negligible; no reduction in individual
+    agent dose is possible without risking sub-therapeutic exposure.
 
     '
   preconditions:
   - The cascade is strictly serial (no parallel bypass around the downstream node)
   - Both agents have independent, non-interfering pharmacokinetics
-  - The upstream inhibitor causes paradoxical activation in non-mutant cells that is mediated through
-    the downstream node
+  - The upstream inhibitor causes paradoxical activation in non-mutant cells that
+    is mediated through the downstream node
   - Full-dose co-administration is tolerated without synergistic toxicity
   failure_modes:
-  - Escape via parallel pathways that bypass both inhibited nodes (e.g., receptor-level activation of
-    downstream effectors)
-  - De novo mutations at or below the downstream node that confer resistance to both agents simultaneously
+  - Escape via parallel pathways that bypass both inhibited nodes (e.g., receptor-level
+    activation of downstream effectors)
+  - De novo mutations at or below the downstream node that confer resistance to both
+    agents simultaneously
   - Synergistic toxicity that prevents maintenance of therapeutic doses of both agents
   - Pathway rewiring that restores output through MAPK-independent compensatory signaling
 sources:
@@ -144,8 +157,7 @@ sources:
   url: https://doi.org/10.1056/nejmoa1210093
 solves:
 - P-combined-braf-and-mek-inhibition-in-melanoma-with-braf-v
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - single-node-pathway-escape-resistance
 depends_on: []

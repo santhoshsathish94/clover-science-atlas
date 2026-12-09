@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3965032
 kind: solved_problem
-title: 'ClinVar: public archive of relationships among sequence variation and human phenotype'
+title: 'ClinVar: public archive of relationships among sequence variation and human
+  phenotype'
 year: 2013
 streams:
 - biology-genetics
@@ -12,134 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 98cb32663f68b303d6866ae2c27a5c1fb5573ab08d97291384dc92c42c20e8d1
-one_sentence_insight: ClinVar solves fragmented clinical variant interpretation by creating a single versioned
-  archive that links medically important sequence variations to human phenotypes through structured, conflict-flagged
-  records.
-the_trick: The database tightly couples variant location data from dbSNP and dbVar with phenotypic descriptions
-  from MedGen, then aggregates multiple submitter interpretations into unified RCV accessions that flag
-  conflicts and apply expert-panel precedence. Each submission receives a unique SCV accession keyed to
-  the submitter-variation-phenotype triple, enabling deterministic aggregation and version tracking.
-counterfactual: Without ClinVar's aggregation and conflict-flagging architecture, each laboratory would
-  maintain isolated variant-phenotype assertions with no mechanism to detect disagreements or apply expert
-  curation precedence, leaving clinicians to manually reconcile contradictory interpretations across disconnected
-  sources.
+one_sentence_insight: ClinVar solves fragmented clinical variant interpretation by
+  creating a single versioned archive that links medically important sequence variations
+  to human phenotypes through structured, conflict-flagged records.
+the_trick: The database tightly couples variant location data from dbSNP and dbVar
+  with phenotypic descriptions from MedGen, then aggregates multiple submitter interpretations
+  into unified RCV accessions that flag conflicts and apply expert-panel precedence.
+  Each submission receives a unique SCV accession keyed to the submitter-variation-phenotype
+  triple, enabling deterministic aggregation and version tracking.
+counterfactual: Without ClinVar's aggregation and conflict-flagging architecture,
+  each laboratory would maintain isolated variant-phenotype assertions with no mechanism
+  to detect disagreements or apply expert curation precedence, leaving clinicians
+  to manually reconcile contradictory interpretations across disconnected sources.
 enabling_conditions:
-- Existing variant location databases (dbSNP, dbVar) providing accessioned genomic coordinates
-- Standardized phenotype vocabularies (MIM, MeSH, Human Phenotype Ontology) enabling concept-level matching
-- HGVS nomenclature system for unambiguous variant expression relative to reference sequences
+- Existing variant location databases (dbSNP, dbVar) providing accessioned genomic
+  coordinates
+- Standardized phenotype vocabularies (MIM, MeSH, Human Phenotype Ontology) enabling
+  concept-level matching
+- HGVS nomenclature system for unambiguous variant expression relative to reference
+  sequences
 - RefSeqGene/LRG collaboration identifying preferred reference standard transcripts
 - Structured XML submission format enabling automated validation and aggregation
 problem_structure:
-  objects: Medically important sequence variations (nucleotide changes relative to reference assemblies),
-    human phenotypic concepts, submitter assertions of clinical significance, and expert-panel review
-    statuses.
-  unknown: The aggregated clinical significance classification for each variation-phenotype pair, reconciled
-    across multiple submitters with conflict detection and expert precedence.
-  constraints: Variations must be expressed relative to a reference sequence using HGVS nomenclature;
-    phenotypes must map to controlled vocabularies; each submission is uniquely keyed to submitter-variation-phenotype
-    triple; expert-reviewed submissions take strict precedence over individual submitter assessments.
-  objective: Produce a single, versioned, publicly accessible record per variation-phenotype pair that
-    faithfully represents all submitted interpretations, flags conflicts, and surfaces expert-curated
-    consensus.
-  regime: Multi-submitter aggregation regime with heterogeneous interpretation quality, where the number
-    of submitters per variant grows with clinical adoption and conflicts are common rather than exceptional.
-  invariants: All past record versions are preserved; SCV accessions are immutable per submitter-variation-phenotype
-    triple; RCV aggregation is deterministic given the set of SCV inputs; expert-panel precedence is absolute
-    over individual submissions.
+  objects: Medically important sequence variations (nucleotide changes relative to
+    reference assemblies), human phenotypic concepts, submitter assertions of clinical
+    significance, and expert-panel review statuses.
+  unknown: The aggregated clinical significance classification for each variation-phenotype
+    pair, reconciled across multiple submitters with conflict detection and expert
+    precedence.
+  constraints: Variations must be expressed relative to a reference sequence using
+    HGVS nomenclature; phenotypes must map to controlled vocabularies; each submission
+    is uniquely keyed to submitter-variation-phenotype triple; expert-reviewed submissions
+    take strict precedence over individual submitter assessments.
+  objective: Produce a single, versioned, publicly accessible record per variation-phenotype
+    pair that faithfully represents all submitted interpretations, flags conflicts,
+    and surfaces expert-curated consensus.
+  regime: Multi-submitter aggregation regime with heterogeneous interpretation quality,
+    where the number of submitters per variant grows with clinical adoption and conflicts
+    are common rather than exceptional.
+  invariants: All past record versions are preserved; SCV accessions are immutable
+    per submitter-variation-phenotype triple; RCV aggregation is deterministic given
+    the set of SCV inputs; expert-panel precedence is absolute over individual submissions.
 failed_attempts:
 - approach: Relying on dbSNP and dbVar location databases alone for variant interpretation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: dbSNP and dbVar maintained information about the location of variation on human assemblies
-    but did not capture the relationship of that variation to human health or the evidence supporting
-    each interpretation, making it impossible to determine clinical significance from location data alone.
+  why_it_failed: dbSNP and dbVar maintained information about the location of variation
+    on human assemblies but did not capture the relationship of that variation to
+    human health or the evidence supporting each interpretation, making it impossible
+    to determine clinical significance from location data alone.
   span: s:003
 - approach: Independent laboratory-level variant interpretation without shared aggregation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Individual laboratories and research groups collected clinical interpretations independently
-    with no shared platform to aggregate, compare, or reconcile their assessments, and when multiple submitters
-    provided conflicting interpretations there was no mechanism to flag conflicts or establish precedence
-    for expert-curated interpretations.
+  why_it_failed: Individual laboratories and research groups collected clinical interpretations
+    independently with no shared platform to aggregate, compare, or reconcile their
+    assessments, and when multiple submitters provided conflicting interpretations
+    there was no mechanism to flag conflicts or establish precedence for expert-curated
+    interpretations.
   span: s:013
-- approach: Free-text phenotypic descriptions submitted without structured concept mapping
+- approach: Free-text phenotypic descriptions submitted without structured concept
+    mapping
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Data flow from some submitters was not amenable to establishing reference sequences immediately,
-    requiring free text descriptions connected to public records, and the majority of submissions provided
-    only a single broad diagnostic term rather than detailed phenotypic descriptions, limiting the granularity
-    of phenotype-variant relationships.
+  why_it_failed: Data flow from some submitters was not amenable to establishing reference
+    sequences immediately, requiring free text descriptions connected to public records,
+    and the majority of submissions provided only a single broad diagnostic term rather
+    than detailed phenotypic descriptions, limiting the granularity of phenotype-variant
+    relationships.
   span: s:016
 operator_interface:
   requires:
-  - Multiple independent agents each producing a categorical assessment on the same (item, attribute)
-    pair
-  - A canonical identifier scheme that uniquely keys each item-attribute pair across agents
-  - A review-status hierarchy distinguishing expert-curated assessments from individual submissions
+  - Multiple independent agents each producing a categorical assessment on the same
+    (item, attribute) pair
+  - A canonical identifier scheme that uniquely keys each item-attribute pair across
+    agents
+  - A review-status hierarchy distinguishing expert-curated assessments from individual
+    submissions
   produces:
-  - A single aggregated record per item-attribute pair with a consensus assessment and an explicit conflict
-    flag
+  - A single aggregated record per item-attribute pair with a consensus assessment
+    and an explicit conflict flag
   - Versioned history of all past assessments enabling audit and rollback
-  - Precedence-resolved final interpretation when at least one expert-curated assessment exists
+  - Precedence-resolved final interpretation when at least one expert-curated assessment
+    exists
   conflicts_with:
-  - When assessments cannot be mapped to a shared controlled vocabulary (free-text-only submissions)
-  - When the underlying item identifier cannot be resolved to a canonical reference (no accession exists)
+  - When assessments cannot be mapped to a shared controlled vocabulary (free-text-only
+    submissions)
+  - When the underlying item identifier cannot be resolved to a canonical reference
+    (no accession exists)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce N independent, potentially conflicting categorical assessments of the same (item,
-    attribute) pair into a single versioned aggregate record by keying on the unique (item, attribute)
-    tuple, detecting disagreement via set-cardinality of distinct assessments, and applying a strict review-status
-    precedence lattice to resolve conflicts.
+  abstract_form: 'Reduce N independent, potentially conflicting categorical assessments
+    of the same (item, attribute) pair into a single versioned aggregate record by
+    keying on the unique (item, attribute) tuple, detecting disagreement via set-cardinality
+    of distinct assessments, and applying a strict review-status precedence lattice
+    to resolve conflicts.
 
     '
-  before_state: 'N agents each hold an isolated categorical assessment of the same (item, attribute) pair.
-    No shared key exists to identify which assessments refer to the same pair. No mechanism detects disagreement.
-    No precedence rule exists to resolve conflicting assessments.
+  before_state: 'N agents each hold an isolated categorical assessment of the same
+    (item, attribute) pair. No shared key exists to identify which assessments refer
+    to the same pair. No mechanism detects disagreement. No precedence rule exists
+    to resolve conflicting assessments.
 
     '
-  obstacle: 'Fragmented, unkeyed assessments from multiple agents cannot be compared, aggregated, or reconciled
-    because there is no canonical (item, attribute) join key, no conflict-detection predicate, and no
-    precedence hierarchy to break ties.
+  obstacle: 'Fragmented, unkeyed assessments from multiple agents cannot be compared,
+    aggregated, or reconciled because there is no canonical (item, attribute) join
+    key, no conflict-detection predicate, and no precedence hierarchy to break ties.
 
     '
-  transformation: '(1) Assign each assessment a composite key (canonical_item_id, canonical_attribute_id,
-    agent_id) → SCV record. (2) Group all SCV records sharing (canonical_item_id, canonical_attribute_id)
-    into one aggregate → RCV record. (3) Compute conflict flag = 1[|distinct assessments| > 1]. (4) Apply
-    precedence lattice: expert-curated > individual; if expert exists, select expert assessment; else
+  transformation: '(1) Assign each assessment a composite key (canonical_item_id,
+    canonical_attribute_id, agent_id) → SCV record. (2) Group all SCV records sharing
+    (canonical_item_id, canonical_attribute_id) into one aggregate → RCV record. (3)
+    Compute conflict flag = 1[|distinct assessments| > 1]. (4) Apply precedence lattice:
+    expert-curated > individual; if expert exists, select expert assessment; else
     report conflict. (5) Version each aggregate on content change.
 
     '
-  invariant_exploited: 'The (item, attribute) pair is a stable join key invariant across agents — the
-    same biological entity maps to the same canonical identifier regardless of which agent assesses it,
-    enabling deterministic grouping and comparison.
+  invariant_exploited: 'The (item, attribute) pair is a stable join key invariant
+    across agents — the same biological entity maps to the same canonical identifier
+    regardless of which agent assesses it, enabling deterministic grouping and comparison.
 
     '
-  cost_paid: 'Requires a canonical identifier infrastructure (accessioning service) to exist upstream;
-    requires manual curation effort to resolve free-text assessments into controlled-vocabulary terms;
-    requires ongoing maintenance of versioned records and precedence rules as the agent population grows.
+  cost_paid: 'Requires a canonical identifier infrastructure (accessioning service)
+    to exist upstream; requires manual curation effort to resolve free-text assessments
+    into controlled-vocabulary terms; requires ongoing maintenance of versioned records
+    and precedence rules as the agent population grows.
 
     '
   preconditions:
-  - A canonical identifier service exists that can assign unique, stable keys to items and attributes
+  - A canonical identifier service exists that can assign unique, stable keys to items
+    and attributes
   - Agents can be classified into a review-status hierarchy (e.g., expert vs. individual)
-  - Assessments are categorical (discrete labels) rather than continuous-valued, so that set-cardinality
-    conflict detection is well-defined
+  - Assessments are categorical (discrete labels) rather than continuous-valued, so
+    that set-cardinality conflict detection is well-defined
   failure_modes:
-  - When assessments use incompatible vocabularies that cannot be mapped to a shared controlled vocabulary,
-    the conflict-detection predicate degenerates (false negatives from vocabulary mismatch)
-  - When the canonical item identifier cannot be resolved (novel item with no accession), the grouping
-    step fails and the assessment remains orphaned
-  - When all agents are at the same review-status level and disagree, the precedence lattice provides
-    no resolution and the output is a conflict flag with no consensus — the aggregate is informative but
-    not actionable
+  - When assessments use incompatible vocabularies that cannot be mapped to a shared
+    controlled vocabulary, the conflict-detection predicate degenerates (false negatives
+    from vocabulary mismatch)
+  - When the canonical item identifier cannot be resolved (novel item with no accession),
+    the grouping step fails and the assessment remains orphaned
+  - When all agents are at the same review-status level and disagree, the precedence
+    lattice provides no resolution and the output is a conflict flag with no consensus
+    — the aggregate is informative but not actionable
 sources:
 - id: PMC-3965032
-  title: 'ClinVar: public archive of relationships among sequence variation and human phenotype'
+  title: 'ClinVar: public archive of relationships among sequence variation and human
+    phenotype'
   url: https://doi.org/10.1093/nar/gkt1113
 solves:
 - P-clinvar-public-archive-of-relationships-among-sequence-v
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - fragmented-interpretation-without-aggregation
 depends_on: []

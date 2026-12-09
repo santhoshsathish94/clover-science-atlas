@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2507.17294
 kind: solved_problem
-title: 'VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile Feedback'
+title: 'VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile
+  Feedback'
 year: 2026
 streams:
 - engineering
@@ -12,160 +13,180 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0bdc82baed081f5b5e29a035b76e2a744c5cdcdb8a16b9c40a40a76f206399d4
-one_sentence_insight: Dual-level tactile feedback—linguistic descriptions for planning and continuous
-  force signals for control—enables VLA models to succeed at contact-rich manipulation without fine-tuning
-  the base model.
-the_trick: A pretrained tactile-language model (Octopi) converts raw GelSight sensor frames into semantic
-  text descriptions (e.g., "hard," "rough") that a VLM task planner can consume, while a separate interpolant-based
-  diffusion controller (BRIDGeR) refines VLA-generated action chunks using aggregated tactile force vectors
-  from a marker array. These two independent tactile pathways—one linguistic, one continuous—complement
+one_sentence_insight: Dual-level tactile feedback—linguistic descriptions for planning
+  and continuous force signals for control—enables VLA models to succeed at contact-rich
+  manipulation without fine-tuning the base model.
+the_trick: A pretrained tactile-language model (Octopi) converts raw GelSight sensor
+  frames into semantic text descriptions (e.g., "hard," "rough") that a VLM task planner
+  can consume, while a separate interpolant-based diffusion controller (BRIDGeR) refines
+  VLA-generated action chunks using aggregated tactile force vectors from a marker
+  array. These two independent tactile pathways—one linguistic, one continuous—complement
   each other without requiring any modification to the base VLA model's weights.
-counterfactual: Without tactile feedback at either level, GPT-4o produces consistently non-committal responses
-  for contact properties, and the base RDT policy generates imprecise trajectories causing premature releases
-  and failed grasps, reducing task success rates by up to 58%.
+counterfactual: Without tactile feedback at either level, GPT-4o produces consistently
+  non-committal responses for contact properties, and the base RDT policy generates
+  imprecise trajectories causing premature releases and failed grasps, reducing task
+  success rates by up to 58%.
 enabling_conditions:
-- A pretrained tactile-language model (Octopi) exists that can map GelSight sensor frames to semantic
-  text descriptions without task-specific fine-tuning.
-- The base VLA model (RDT) produces action chunks of sufficient quality that a lightweight interpolant
-  controller can refine them, rather than needing to generate actions from scratch.
-- GelSight Mini sensors with embedded marker arrays provide both surface geometry images and per-marker
-  force vectors from a single contact event.
-- The VLM planner (GPT-4o) can consume structured linguistic descriptions and produce updated manipulation
-  instructions in a cyclical plan-act-reflect loop.
+- A pretrained tactile-language model (Octopi) exists that can map GelSight sensor
+  frames to semantic text descriptions without task-specific fine-tuning.
+- The base VLA model (RDT) produces action chunks of sufficient quality that a lightweight
+  interpolant controller can refine them, rather than needing to generate actions
+  from scratch.
+- GelSight Mini sensors with embedded marker arrays provide both surface geometry
+  images and per-marker force vectors from a single contact event.
+- The VLM planner (GPT-4o) can consume structured linguistic descriptions and produce
+  updated manipulation instructions in a cyclical plan-act-reflect loop.
 problem_structure:
-  objects: A sequence of manipulation tasks defined by language instructions, visual observations (RGB
-    frames), proprioceptive states (joint angles/velocities), and tactile observations (GelSight sensor
-    frames and per-marker force vectors). Action chunks are sequences of end-effector commands of length
-    T_i.
-  unknown: The correct sequence of manipulation actions (grasp trajectories, placement targets, wiping
-    paths, peeling motions) conditioned on object properties (hardness, roughness, fill level) that are
-    only observable through tactile contact.
-  constraints: The base VLA model has no native mechanism to process tactile inputs and cannot be fine-tuned.
-    Tactile information must be injected through external modules. The interpolant controller operates
-    at 8 Hz, limiting high-frequency tactile integration. The gripper control setup differs from Octopi's
-    pretraining dataset, creating contact measurement discrepancies.
-  objective: Maximize task success rate across contact-rich manipulation tasks (cup placement, wiping,
-    peeling) by integrating tactile feedback at both planning and control levels without modifying the
-    base VLA model.
-  regime: Contact-rich manipulation with compliant or ambiguous object properties where visual-only perception
-    is insufficient; evaluated within-task across object positioning and target location variations, not
-    cross-task generalization.
-  invariants: The base VLA model weights remain frozen throughout. The aggregated force representation
-    m_t = (X, Y, M) is invariant to individual marker noise due to summation. The dual-level architecture
-    ensures that removing either tactile pathway degrades performance, confirming both are necessary.
+  objects: A sequence of manipulation tasks defined by language instructions, visual
+    observations (RGB frames), proprioceptive states (joint angles/velocities), and
+    tactile observations (GelSight sensor frames and per-marker force vectors). Action
+    chunks are sequences of end-effector commands of length T_i.
+  unknown: The correct sequence of manipulation actions (grasp trajectories, placement
+    targets, wiping paths, peeling motions) conditioned on object properties (hardness,
+    roughness, fill level) that are only observable through tactile contact.
+  constraints: The base VLA model has no native mechanism to process tactile inputs
+    and cannot be fine-tuned. Tactile information must be injected through external
+    modules. The interpolant controller operates at 8 Hz, limiting high-frequency
+    tactile integration. The gripper control setup differs from Octopi's pretraining
+    dataset, creating contact measurement discrepancies.
+  objective: Maximize task success rate across contact-rich manipulation tasks (cup
+    placement, wiping, peeling) by integrating tactile feedback at both planning and
+    control levels without modifying the base VLA model.
+  regime: Contact-rich manipulation with compliant or ambiguous object properties
+    where visual-only perception is insufficient; evaluated within-task across object
+    positioning and target location variations, not cross-task generalization.
+  invariants: The base VLA model weights remain frozen throughout. The aggregated
+    force representation m_t = (X, Y, M) is invariant to individual marker noise due
+    to summation. The dual-level architecture ensures that removing either tactile
+    pathway degrades performance, confirming both are necessary.
 failed_attempts:
-- approach: Task-specific tactile-augmented policies (augmented 3D tactile point observations, tactile-informed
-    dynamics models, slow-fast architectures)
+- approach: Task-specific tactile-augmented policies (augmented 3D tactile point observations,
+    tactile-informed dynamics models, slow-fast architectures)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches primarily addressed control-level improvements for specific tasks rather
-    than providing a general framework, leaving the planning-level integration of tactile information
-    unaddressed.
+  why_it_failed: These approaches primarily addressed control-level improvements for
+    specific tasks rather than providing a general framework, leaving the planning-level
+    integration of tactile information unaddressed.
   span: s:012
 - approach: Feeding raw tactile images directly to a VLM planner (GPT-4o)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: GPT-4o given raw tactile images achieved only 50% success on force prediction and 60%
-    on hardness inference, demonstrating that raw sensor frames lack the structured abstraction a VLM
-    needs to reason about contact properties.
+  why_it_failed: GPT-4o given raw tactile images achieved only 50% success on force
+    prediction and 60% on hardness inference, demonstrating that raw sensor frames
+    lack the structured abstraction a VLM needs to reason about contact properties.
   span: s:029
 - approach: Tactile feedback for language-conditioned policy excluding visual perception
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: One prior work incorporated tactile feedback for language-conditioned policy but excluded
-    visual perception entirely, making it unable to handle the full manipulation pipeline requiring both
-    visual scene understanding and tactile contact reasoning.
+  why_it_failed: One prior work incorporated tactile feedback for language-conditioned
+    policy but excluded visual perception entirely, making it unable to handle the
+    full manipulation pipeline requiring both visual scene understanding and tactile
+    contact reasoning.
   span: s:011
 - approach: Base VLA model (RDT) without any tactile augmentation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The base RDT policy relies solely on visual and proprioceptive feedback, generating imprecise
-    trajectories that cause premature releases and failed grasps in contact-rich tasks, with tactile ablation
-    showing up to 58% success rate reduction.
+  why_it_failed: The base RDT policy relies solely on visual and proprioceptive feedback,
+    generating imprecise trajectories that cause premature releases and failed grasps
+    in contact-rich tasks, with tactile ablation showing up to 58% success rate reduction.
   span: s:035
 operator_interface:
   requires:
-  - A base action-generation policy producing coarse action chunks (no tactile conditioning required)
-  - A secondary sensor stream yielding raw per-element contact measurements (e.g., per-marker force vectors)
-  - A pretrained cross-modal translator (sensor-to-language or sensor-to-compact-vector) available at
-    inference time
-  - Paired demonstrations (coarse policy outputs + expert trajectories) for supervised refinement-controller
-    training
+  - A base action-generation policy producing coarse action chunks (no tactile conditioning
+    required)
+  - A secondary sensor stream yielding raw per-element contact measurements (e.g.,
+    per-marker force vectors)
+  - A pretrained cross-modal translator (sensor-to-language or sensor-to-compact-vector)
+    available at inference time
+  - Paired demonstrations (coarse policy outputs + expert trajectories) for supervised
+    refinement-controller training
   produces:
-  - Refined action trajectories conditioned on both visual state and aggregated tactile signal
-  - Updated high-level task instructions incorporating semantic descriptions of contact properties
-  - Compact force representation (summed vector + magnitude) suitable for low-frequency conditioning
+  - Refined action trajectories conditioned on both visual state and aggregated tactile
+    signal
+  - Updated high-level task instructions incorporating semantic descriptions of contact
+    properties
+  - Compact force representation (summed vector + magnitude) suitable for low-frequency
+    conditioning
   conflicts_with:
-  - Systems where the base policy cannot be frozen or bypassed (dual-level architecture assumes base policy
-    is opaque)
-  - Tasks requiring high-frequency (>25 Hz) tactile-reactive control when the refinement controller operates
-    at lower frequency
-  - Domains where the sensor-to-language translator's pretraining distribution diverges from the deployment
-    contact regime
+  - Systems where the base policy cannot be frozen or bypassed (dual-level architecture
+    assumes base policy is opaque)
+  - Tasks requiring high-frequency (>25 Hz) tactile-reactive control when the refinement
+    controller operates at lower frequency
+  - Domains where the sensor-to-language translator's pretraining distribution diverges
+    from the deployment contact regime
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A single sensor modality is decomposed into two independent processing pathways operating
-    at different abstraction levels—a discrete semantic channel for high-level planning and a continuous
-    low-dimensional signal channel for low-level control refinement—each tailored to the representational
-    strengths of its target consumer, without modifying the base policy.
+  abstract_form: 'A single sensor modality is decomposed into two independent processing
+    pathways operating at different abstraction levels—a discrete semantic channel
+    for high-level planning and a continuous low-dimensional signal channel for low-level
+    control refinement—each tailored to the representational strengths of its target
+    consumer, without modifying the base policy.
 
     '
-  before_state: 'A base policy generates action trajectories from visual and proprioceptive inputs only;
-    a secondary sensor stream exists but has no integration pathway into either the planning or control
-    hierarchy.
+  before_state: 'A base policy generates action trajectories from visual and proprioceptive
+    inputs only; a secondary sensor stream exists but has no integration pathway into
+    either the planning or control hierarchy.
 
     '
-  obstacle: 'The base policy''s representation space does not natively accommodate the secondary sensor
-    modality, and directly injecting raw sensor data into either the planner or the controller degrades
-    performance (raw sensor images to a language planner yield ~50% accuracy; unaggregated per-element
-    signals are too noisy for the controller).
+  obstacle: 'The base policy''s representation space does not natively accommodate
+    the secondary sensor modality, and directly injecting raw sensor data into either
+    the planner or the controller degrades performance (raw sensor images to a language
+    planner yield ~50% accuracy; unaggregated per-element signals are too noisy for
+    the controller).
 
     '
-  transformation: '(1) Route the secondary sensor stream through a pretrained cross-modal translator to
-    produce discrete semantic labels consumed by the high-level planner, replacing raw signals with a
-    compressed linguistic abstraction. (2) Independently aggregate per-element sensor readings into a
-    single compact vector (summed force + magnitude) and feed it as conditioning input to a refinement
-    controller that interpolates from the base policy''s action distribution toward expert-like actions,
+  transformation: '(1) Route the secondary sensor stream through a pretrained cross-modal
+    translator to produce discrete semantic labels consumed by the high-level planner,
+    replacing raw signals with a compressed linguistic abstraction. (2) Independently
+    aggregate per-element sensor readings into a single compact vector (summed force
+    + magnitude) and feed it as conditioning input to a refinement controller that
+    interpolates from the base policy''s action distribution toward expert-like actions,
     trained via supervised learning on paired coarse/expert trajectories.
 
     '
-  invariant_exploited: 'The two abstraction levels exploit complementary information channels: the semantic
-    channel captures categorical properties (hardness, roughness) invariant to exact force magnitudes,
-    while the continuous channel captures graded force information invariant to semantic labels. Aggregation
-    of per-element signals exploits the additive decomposition of contact forces, reducing a high-dimensional
-    noisy signal to a low-dimensional robust summary without losing task-relevant information.
+  invariant_exploited: 'The two abstraction levels exploit complementary information
+    channels: the semantic channel captures categorical properties (hardness, roughness)
+    invariant to exact force magnitudes, while the continuous channel captures graded
+    force information invariant to semantic labels. Aggregation of per-element signals
+    exploits the additive decomposition of contact forces, reducing a high-dimensional
+    noisy signal to a low-dimensional robust summary without losing task-relevant
+    information.
 
     '
-  cost_paid: 'Requires two auxiliary models (cross-modal translator + refinement controller) trained on
-    separate data; the refinement controller operates at reduced frequency (8 Hz) and cannot exploit high-frequency
-    sensor dynamics (≥25 Hz); the semantic translator''s accuracy degrades when the deployment contact
-    regime diverges from its pretraining distribution; generalization is limited to within-task variation
+  cost_paid: 'Requires two auxiliary models (cross-modal translator + refinement controller)
+    trained on separate data; the refinement controller operates at reduced frequency
+    (8 Hz) and cannot exploit high-frequency sensor dynamics (≥25 Hz); the semantic
+    translator''s accuracy degrades when the deployment contact regime diverges from
+    its pretraining distribution; generalization is limited to within-task variation
     rather than cross-task transfer.
 
     '
   preconditions:
   - A secondary sensor stream with per-element spatial resolution (enabling aggregation)
-  - A pretrained cross-modal translator mapping sensor observations to a representation the high-level
-    planner can consume
-  - A frozen or opaque base policy whose outputs can be treated as a source distribution for refinement
+  - A pretrained cross-modal translator mapping sensor observations to a representation
+    the high-level planner can consume
+  - A frozen or opaque base policy whose outputs can be treated as a source distribution
+    for refinement
   - Paired expert demonstrations for supervised training of the refinement controller
   failure_modes:
-  - If the cross-modal translator's pretraining distribution diverges significantly from the deployment
-    sensor regime, semantic labels become unreliable and planning-level feedback degrades
-  - If the base policy's action chunks are too coarse or too long, the refinement controller cannot correct
-    mid-chunk errors, limiting improvement
-  - If the task requires high-frequency reactive control (≥25 Hz), the refinement controller's lower operating
-    frequency becomes a bottleneck
-  - If per-element sensor aggregation loses spatial structure critical to the task (e.g., torque-sensitive
-    manipulation requiring moment arms), the compact force summary is insufficient
+  - If the cross-modal translator's pretraining distribution diverges significantly
+    from the deployment sensor regime, semantic labels become unreliable and planning-level
+    feedback degrades
+  - If the base policy's action chunks are too coarse or too long, the refinement
+    controller cannot correct mid-chunk errors, limiting improvement
+  - If the task requires high-frequency reactive control (≥25 Hz), the refinement
+    controller's lower operating frequency becomes a bottleneck
+  - If per-element sensor aggregation loses spatial structure critical to the task
+    (e.g., torque-sensitive manipulation requiring moment arms), the compact force
+    summary is insufficient
 sources:
 - id: ARXIV-2507.17294
-  title: 'VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile Feedback'
+  title: 'VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile
+    Feedback'
   url: https://doi.org/10.1109/lra.2026.3692345
 solves:
 - P-vla-touch-enhancing-vision-language-action-model-with-du
-uses:
-- divide_and_conquer_or_multiscale
+uses: []
 breaks_obstacle:
 - modality_gap_in_foundation_model
 - raw_signal_overload_at_planning_level

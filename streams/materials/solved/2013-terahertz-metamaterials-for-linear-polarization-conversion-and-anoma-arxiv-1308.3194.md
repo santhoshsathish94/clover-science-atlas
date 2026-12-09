@@ -12,157 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d3f1c6d94f5d46a8839a75fa9890860e5d8ddc717d2020d8827c114d8e0d965e
-one_sentence_insight: A gold cut-wire array backed by a metal ground plane forms a cavity whose multiple
-  reflections interfere constructively for cross-polarized light, yielding near-unity broadband polarization
-  rotation.
-the_trick: Replace a bare cut-wire array with a three-layer cavity—cut-wires, polyimide spacer, metal
-  ground plane—so that each round-trip reflection adds a partial field whose complex superposition cancels
-  co-polarized reflection and reinforces cross-polarized reflection. For transmission mode, swap the solid
-  ground plane for a metal grating that suppresses co-polarized transmission entirely, then tile resonators
-  with varying orientation to impose a spatial phase gradient that bends the converted beam to a designed
-  anomalous angle.
-counterfactual: Without the cavity interference, a bare cut-wire array produces only weak cross-polarized
-  scattering, leaving most power in the co-polarized beam and yielding elliptically polarized output with
-  low conversion efficiency. Clean anomalous refraction is impossible because the ordinary beam cannot
-  be eliminated.
+one_sentence_insight: A gold cut-wire array backed by a metal ground plane forms a
+  cavity whose multiple reflections interfere constructively for cross-polarized light,
+  yielding near-unity broadband polarization rotation.
+the_trick: Replace a bare cut-wire array with a three-layer cavity—cut-wires, polyimide
+  spacer, metal ground plane—so that each round-trip reflection adds a partial field
+  whose complex superposition cancels co-polarized reflection and reinforces cross-polarized
+  reflection. For transmission mode, swap the solid ground plane for a metal grating
+  that suppresses co-polarized transmission entirely, then tile resonators with varying
+  orientation to impose a spatial phase gradient that bends the converted beam to
+  a designed anomalous angle.
+counterfactual: Without the cavity interference, a bare cut-wire array produces only
+  weak cross-polarized scattering, leaving most power in the co-polarized beam and
+  yielding elliptically polarized output with low conversion efficiency. Clean anomalous
+  refraction is impossible because the ordinary beam cannot be eliminated.
 enabling_conditions:
-- A dielectric spacer of precisely controlled thickness (33 µm polyimide) to tune the Fabry-Pérot cavity
-  resonance across the target bandwidth.
-- Gold cut-wire resonators with sub-wavelength periodicity (68 µm) to avoid spurious diffraction orders
-  in the operating band.
-- Incident polarization at 45° to the cut-wire axis to equally excite parallel and perpendicular dipole
-  components.
-- A metal grating (for transmission mode) whose geometry suppresses co-polarized transmission while passing
-  cross-polarized light.
-- Spatially varying resonator orientation across a super-unit-cell to impose a controlled phase gradient
-  for anomalous refraction.
+- A dielectric spacer of precisely controlled thickness (33 µm polyimide) to tune
+  the Fabry-Pérot cavity resonance across the target bandwidth.
+- Gold cut-wire resonators with sub-wavelength periodicity (68 µm) to avoid spurious
+  diffraction orders in the operating band.
+- Incident polarization at 45° to the cut-wire axis to equally excite parallel and
+  perpendicular dipole components.
+- A metal grating (for transmission mode) whose geometry suppresses co-polarized transmission
+  while passing cross-polarized light.
+- Spatially varying resonator orientation across a super-unit-cell to impose a controlled
+  phase gradient for anomalous refraction.
 problem_structure:
-  objects: Planar arrays of sub-wavelength metallic resonators (gold cut-wires) coupled to a ground plane
-    or grating through a dielectric spacer, forming a layered electromagnetic metamaterial with polarization-selective
-    scattering matrices.
-  unknown: The frequency-dependent complex reflection and transmission coefficients for co-polarized and
-    cross-polarized components, and the anomalous refraction angle as a function of frequency.
-  constraints: Structure must be ultrathin (total thickness ~253 µm), operate in the terahertz gap (0.1–10
-    THz), maintain sub-wavelength periodicity to avoid grating lobes, and achieve near-zero co-polarized
-    output to eliminate the ordinary beam.
-  objective: Maximize cross-polarized conversion efficiency (target near-unity) over the broadest possible
-    bandwidth, then use the converted beam to achieve anomalous refraction at a designed angle with minimal
-    power in the zero-order beam.
-  regime: Terahertz frequencies (0.1–10 THz), sub-wavelength structuring, single-layer metamaterial with
-    one dielectric spacer, far-field reflection or transmission measurement.
-  invariants: Energy conservation (total reflected + transmitted + absorbed = 1), reciprocity of the passive
-    lossless structure, and the generalized law of refraction n₂ sin(θₜ) − n₁ sin(θᵢ) = dΦ/dx governing
-    the anomalous beam direction.
+  objects: Planar arrays of sub-wavelength metallic resonators (gold cut-wires) coupled
+    to a ground plane or grating through a dielectric spacer, forming a layered electromagnetic
+    metamaterial with polarization-selective scattering matrices.
+  unknown: The frequency-dependent complex reflection and transmission coefficients
+    for co-polarized and cross-polarized components, and the anomalous refraction
+    angle as a function of frequency.
+  constraints: Structure must be ultrathin (total thickness ~253 µm), operate in the
+    terahertz gap (0.1–10 THz), maintain sub-wavelength periodicity to avoid grating
+    lobes, and achieve near-zero co-polarized output to eliminate the ordinary beam.
+  objective: Maximize cross-polarized conversion efficiency (target near-unity) over
+    the broadest possible bandwidth, then use the converted beam to achieve anomalous
+    refraction at a designed angle with minimal power in the zero-order beam.
+  regime: Terahertz frequencies (0.1–10 THz), sub-wavelength structuring, single-layer
+    metamaterial with one dielectric spacer, far-field reflection or transmission
+    measurement.
+  invariants: Energy conservation (total reflected + transmitted + absorbed = 1),
+    reciprocity of the passive lossless structure, and the generalized law of refraction
+    n₂ sin(θₜ) − n₁ sin(θᵢ) = dΦ/dx governing the anomalous beam direction.
 failed_attempts:
 - approach: Split-ring resonator based metamaterial polarization converters
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Split-ring resonators exhibited birefringence suitable for polarization conversion, but
-    most investigations remained narrowband and low-efficiency because a single anisotropic layer produces
-    only weak cross-polarized scattering, leaving most power in the co-polarized beam.
+  why_it_failed: Split-ring resonators exhibited birefringence suitable for polarization
+    conversion, but most investigations remained narrowband and low-efficiency because
+    a single anisotropic layer produces only weak cross-polarized scattering, leaving
+    most power in the co-polarized beam.
   span: s:004
 - approach: Conventional birefringent crystals and polymer films
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Birefringent crystals and polymer films suffer intrinsically limited bandwidth because
-    the phase retardation between orthogonal components is wavelength-dependent, and multilayer solutions
-    to broaden bandwidth become complex and lossy.
+  why_it_failed: Birefringent crystals and polymer films suffer intrinsically limited
+    bandwidth because the phase retardation between orthogonal components is wavelength-dependent,
+    and multilayer solutions to broaden bandwidth become complex and lossy.
   span: s:004
 - approach: Metallic meander-line gratings at microwave and millimeter-wave frequencies
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Metallic meander-line gratings work at microwave and millimeter-wave frequencies but
-    are narrowband and suffer fabrication challenges and high losses that make them unsuitable for optical
-    frequencies.
+  why_it_failed: Metallic meander-line gratings work at microwave and millimeter-wave
+    frequencies but are narrowband and suffer fabrication challenges and high losses
+    that make them unsuitable for optical frequencies.
   span: s:004
 operator_interface:
   requires:
-  - A resonant sub-wavelength scatterer whose induced dipole has both co- and cross-polarized components
-    when driven at oblique incidence relative to its principal axis
-  - A reflective or transmissive back-plane (or grating) at a controlled sub-wavelength standoff distance
-    to establish a resonant cavity
-  - Incident field projected at a non-principal angle (e.g., 45°) to the scatterer axis to excite both
-    polarization channels
+  - A resonant sub-wavelength scatterer whose induced dipole has both co- and cross-polarized
+    components when driven at oblique incidence relative to its principal axis
+  - A reflective or transmissive back-plane (or grating) at a controlled sub-wavelength
+    standoff distance to establish a resonant cavity
+  - Incident field projected at a non-principal angle (e.g., 45°) to the scatterer
+    axis to excite both polarization channels
   produces:
-  - Near-unity broadband conversion of one linear polarization component into its orthogonal component
-    via coherent cavity interference
-  - A spatially programmable phase gradient across an array of such resonators, enabling anomalous refraction
-    to a designed angle via the generalized Snell law
+  - Near-unity broadband conversion of one linear polarization component into its
+    orthogonal component via coherent cavity interference
+  - A spatially programmable phase gradient across an array of such resonators, enabling
+    anomalous refraction to a designed angle via the generalized Snell law
   conflicts_with:
-  - Operating frequency pushed high enough that conductor losses in the metallic elements dominate over
-    cavity interference gain
-  - Super-unit-cell periodicity exceeding the free-space wavelength, admitting spurious grating diffraction
-    orders
-  - Dielectric spacer loss tangent too high, destroying the constructive/destructive interference contrast
+  - Operating frequency pushed high enough that conductor losses in the metallic elements
+    dominate over cavity interference gain
+  - Super-unit-cell periodicity exceeding the free-space wavelength, admitting spurious
+    grating diffraction orders
+  - Dielectric spacer loss tangent too high, destroying the constructive/destructive
+    interference contrast
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A resonant cavity formed by a patterned scatterer layer and a back reflector exploits
-    multiple internal reflections to coherently amplify one orthogonal output channel while destructively
-    cancelling the co-polarized channel, achieving near-complete polarization-state conversion; tiling
-    resonators with spatially varying orientation then imposes a phase gradient that redirects the converted
+  abstract_form: 'A resonant cavity formed by a patterned scatterer layer and a back
+    reflector exploits multiple internal reflections to coherently amplify one orthogonal
+    output channel while destructively cancelling the co-polarized channel, achieving
+    near-complete polarization-state conversion; tiling resonators with spatially
+    varying orientation then imposes a phase gradient that redirects the converted
     output to a designed angle.
 
     '
-  before_state: 'A single sub-wavelength anisotropic scatterer layer driven by a linearly polarized input
-    at oblique incidence to its principal axis, producing a weak cross-polarized scattered field that
-    is overwhelmed by the co-polarized component; conversion efficiency is low and output is elliptically
-    polarized.
+  before_state: 'A single sub-wavelength anisotropic scatterer layer driven by a linearly
+    polarized input at oblique incidence to its principal axis, producing a weak cross-polarized
+    scattered field that is overwhelmed by the co-polarized component; conversion
+    efficiency is low and output is elliptically polarized.
 
     '
-  obstacle: 'A single thin anisotropic layer produces only weak cross-polarized scattering relative to
-    co-polarized scattering, making it impossible to eliminate the ordinary (co-polarized) beam; conventional
-    birefringent materials achieve only narrowband, wavelength-dependent phase retardation between orthogonal
-    components.
+  obstacle: 'A single thin anisotropic layer produces only weak cross-polarized scattering
+    relative to co-polarized scattering, making it impossible to eliminate the ordinary
+    (co-polarized) beam; conventional birefringent materials achieve only narrowband,
+    wavelength-dependent phase retardation between orthogonal components.
 
     '
-  transformation: 'Place the scatterer layer at a controlled sub-wavelength standoff from a metallic back-plane
-    (or replace the back-plane with a sub-wavelength grating for transmission mode), forming a Fabry-Pérot-like
-    cavity whose multiple round-trip reflections interfere constructively for the cross-polarized component
-    and destructively for the co-polarized component, yielding near-unity broadband polarization rotation;
-    then tile resonators with spatially varying orientation angle to impose a linear phase gradient dΦ/dx
-    across the aperture, bending the converted beam to an anomalous angle θ_t satisfying n₂ sin θ_t −
-    n₁ sin θ_i = dΦ/dx.
+  transformation: 'Place the scatterer layer at a controlled sub-wavelength standoff
+    from a metallic back-plane (or replace the back-plane with a sub-wavelength grating
+    for transmission mode), forming a Fabry-Pérot-like cavity whose multiple round-trip
+    reflections interfere constructively for the cross-polarized component and destructively
+    for the co-polarized component, yielding near-unity broadband polarization rotation;
+    then tile resonators with spatially varying orientation angle to impose a linear
+    phase gradient dΦ/dx across the aperture, bending the converted beam to an anomalous
+    angle θ_t satisfying n₂ sin θ_t − n₁ sin θ_i = dΦ/dx.
 
     '
-  invariant_exploited: 'Orthogonality of the two linear polarization channels (co- vs. cross-polarized)
-    combined with cavity round-trip phase coherence: the complex superposition of multiple reflected partial
-    waves is engineered so that the cross-polarized partial fields add in phase (constructive) while co-polarized
-    partial fields cancel (destructive), exploiting the polarization orthogonality as the distinguishing
+  invariant_exploited: 'Orthogonality of the two linear polarization channels (co-
+    vs. cross-polarized) combined with cavity round-trip phase coherence: the complex
+    superposition of multiple reflected partial waves is engineered so that the cross-polarized
+    partial fields add in phase (constructive) while co-polarized partial fields cancel
+    (destructive), exploiting the polarization orthogonality as the distinguishing
     degree of freedom for interference selectivity.
 
     '
-  cost_paid: 'Dielectric spacer introduces absorption loss proportional to its loss tangent; metallic
-    elements incur frequency-dependent conductor losses that worsen at higher frequencies; the super-unit-cell
-    periodicity D₁ must remain sub-wavelength to avoid spurious diffraction orders, bounding the maximum
-    operating frequency; fabrication precision at sub-wavelength scale is required.
+  cost_paid: 'Dielectric spacer introduces absorption loss proportional to its loss
+    tangent; metallic elements incur frequency-dependent conductor losses that worsen
+    at higher frequencies; the super-unit-cell periodicity D₁ must remain sub-wavelength
+    to avoid spurious diffraction orders, bounding the maximum operating frequency;
+    fabrication precision at sub-wavelength scale is required.
 
     '
   preconditions:
-  - A sub-wavelength resonant scatterer with controllable anisotropy (e.g., cut-wire) whose principal
-    axes define co- and cross-polarized scattering channels
-  - A reflective or transmissive back-plane at a standoff distance tuned to the operating wavelength to
-    establish constructive/destructive interference conditions
-  - Input polarization projected at a non-principal angle (e.g., 45°) to the scatterer axis to simultaneously
-    excite both polarization channels
-  - For anomalous refraction, the super-unit-cell periodicity must be sub-wavelength at the operating
-    frequency to suppress grating lobes
+  - A sub-wavelength resonant scatterer with controllable anisotropy (e.g., cut-wire)
+    whose principal axes define co- and cross-polarized scattering channels
+  - A reflective or transmissive back-plane at a standoff distance tuned to the operating
+    wavelength to establish constructive/destructive interference conditions
+  - Input polarization projected at a non-principal angle (e.g., 45°) to the scatterer
+    axis to simultaneously excite both polarization channels
+  - For anomalous refraction, the super-unit-cell periodicity must be sub-wavelength
+    at the operating frequency to suppress grating lobes
   failure_modes:
-  - At frequencies where conductor losses in metallic elements dominate, cavity interference contrast
-    degrades and conversion efficiency drops sharply
-  - When the super-unit-cell periodicity exceeds the free-space wavelength, spurious diffraction orders
-    appear and the anomalous refraction angle becomes ambiguous
-  - If the dielectric spacer loss tangent is too high, absorption in the cavity destroys the constructive/destructive
-    interference balance, reducing cross-polarized output and increasing co-polarized leakage
-  - At near-normal incidence to the scatterer axis (α → 0° or 90°), only one polarization channel is excited
-    and the cross-polarized component vanishes
+  - At frequencies where conductor losses in metallic elements dominate, cavity interference
+    contrast degrades and conversion efficiency drops sharply
+  - When the super-unit-cell periodicity exceeds the free-space wavelength, spurious
+    diffraction orders appear and the anomalous refraction angle becomes ambiguous
+  - If the dielectric spacer loss tangent is too high, absorption in the cavity destroys
+    the constructive/destructive interference balance, reducing cross-polarized output
+    and increasing co-polarized leakage
+  - At near-normal incidence to the scatterer axis (α → 0° or 90°), only one polarization
+    channel is excited and the cross-polarized component vanishes
 sources:
 - id: ARXIV-1308.3194
-  title: Terahertz Metamaterials for Linear Polarization Conversion and Anomalous Refraction
+  title: Terahertz Metamaterials for Linear Polarization Conversion and Anomalous
+    Refraction
   url: https://doi.org/10.1126/science.1235399
 solves:
 - P-terahertz-metamaterials-for-linear-polarization-conversi
-uses:
-- interferometric_differential_sensing
+uses: []
 breaks_obstacle:
 - single-layer-weak-cross-polarized-scattering
 - intrinsically-narrowband-birefringent-retardation

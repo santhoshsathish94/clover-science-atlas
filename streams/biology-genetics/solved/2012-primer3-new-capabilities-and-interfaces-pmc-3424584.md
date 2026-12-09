@@ -12,154 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 134026fa5e3471d0c560de29204d62770d1f3aedf087a71ec46643ab75b1fafd
-one_sentence_insight: Primer3 reformulates PCR primer selection as a constrained optimization problem,
-  exhaustively searching for the best legal primer pairs by minimizing a penalty function under thermodynamic
-  and positional constraints.
-the_trick: Replace single-base-pair thermodynamic estimates with nearest-neighbor models that capture
-  overlapping base-pair stacking energies, so that sequences with identical base composition but different
-  ordering receive distinct stability predictions. Decompose the monolithic application into a standalone
-  C/C++ library (libprimer3) with a flat-text boulder IO interface, enabling direct function-call integration
+one_sentence_insight: Primer3 reformulates PCR primer selection as a constrained optimization
+  problem, exhaustively searching for the best legal primer pairs by minimizing a
+  penalty function under thermodynamic and positional constraints.
+the_trick: Replace single-base-pair thermodynamic estimates with nearest-neighbor
+  models that capture overlapping base-pair stacking energies, so that sequences with
+  identical base composition but different ordering receive distinct stability predictions.
+  Decompose the monolithic application into a standalone C/C++ library (libprimer3)
+  with a flat-text boulder IO interface, enabling direct function-call integration
   by external programs without parsing command-line output.
-counterfactual: Without the library interface and rationalized tag system, Primer3 could not have been
-  embedded into over 25 third-party tools and web services, and its adoption scale of over 20,000 downloads
-  and 7,000 citing manuscripts would have been unattainable. Without nearest-neighbor thermodynamics,
-  primers with identical base composition but different stacking orderings would receive identical melting
+counterfactual: Without the library interface and rationalized tag system, Primer3
+  could not have been embedded into over 25 third-party tools and web services, and
+  its adoption scale of over 20,000 downloads and 7,000 citing manuscripts would have
+  been unattainable. Without nearest-neighbor thermodynamics, primers with identical
+  base composition but different stacking orderings would receive identical melting
   temperature estimates, leading to unreliable PCR outcomes.
 enabling_conditions:
-- Availability of experimentally calibrated nearest-neighbor thermodynamic parameters for dinucleotide
-  stacking free energies
+- Availability of experimentally calibrated nearest-neighbor thermodynamic parameters
+  for dinucleotide stacking free energies
 - Modular C/C++ library architecture (libprimer3) decoupled from command-line interface
-- Rationalized boulder IO tag namespace (SEQUENCE_ vs PRIMER_) enabling reliable automated parsing of
-  over 150 parameters
-- Branch-and-bound search strategy to make exhaustive primer-pair enumeration tractable over genomic-length
-  templates
-- Salt and dNTP concentration correction formulae integrated into melting temperature prediction
+- Rationalized boulder IO tag namespace (SEQUENCE_ vs PRIMER_) enabling reliable automated
+  parsing of over 150 parameters
+- Branch-and-bound search strategy to make exhaustive primer-pair enumeration tractable
+  over genomic-length templates
+- Salt and dNTP concentration correction formulae integrated into melting temperature
+  prediction
 problem_structure:
-  objects: A template DNA sequence (string over {A,C,G,T}), candidate primer pairs (forward and reverse
-    oligonucleotides), thermodynamic parameters for nearest-neighbor dinucleotide stacking, and user-specified
-    positional constraint regions.
-  unknown: The optimal pair of forward and reverse primer sequences (and their genomic positions) that
-    minimize a composite penalty function while satisfying all thermodynamic and positional constraints.
-  constraints: 'Hard constraints include: primer melting temperature within user-specified bounds, maximum
-    allowed secondary structure melting temperatures (hairpin, ANY, END), minimum distance between 3′-ends
-    of same-direction primers across returned pairs, primer placement within user-designated OK regions,
-    and optional exon–exon junction overlap requirements for RT-PCR.'
-  objective: Minimize a penalty function that aggregates deviations from ideal melting temperature, undesirable
-    secondary structure propensity, primer-dimer formation risk, and positional suboptimality, returning
-    the lowest-penalty legal primer pairs.
-  regime: Genomic-scale template sequences (up to full chromosomes) with combinatorial search over all
-    candidate primer positions, requiring branch-and-bound pruning to remain tractable.
-  invariants: Nearest-neighbor thermodynamic stability is additive over overlapping dinucleotide steps
-    (n−1 steps for an n-base oligo), and different orderings of the same base composition yield different
-    total free energies—a property invariant to sequence permutation.
+  objects: A template DNA sequence (string over {A,C,G,T}), candidate primer pairs
+    (forward and reverse oligonucleotides), thermodynamic parameters for nearest-neighbor
+    dinucleotide stacking, and user-specified positional constraint regions.
+  unknown: The optimal pair of forward and reverse primer sequences (and their genomic
+    positions) that minimize a composite penalty function while satisfying all thermodynamic
+    and positional constraints.
+  constraints: 'Hard constraints include: primer melting temperature within user-specified
+    bounds, maximum allowed secondary structure melting temperatures (hairpin, ANY,
+    END), minimum distance between 3′-ends of same-direction primers across returned
+    pairs, primer placement within user-designated OK regions, and optional exon–exon
+    junction overlap requirements for RT-PCR.'
+  objective: Minimize a penalty function that aggregates deviations from ideal melting
+    temperature, undesirable secondary structure propensity, primer-dimer formation
+    risk, and positional suboptimality, returning the lowest-penalty legal primer
+    pairs.
+  regime: Genomic-scale template sequences (up to full chromosomes) with combinatorial
+    search over all candidate primer positions, requiring branch-and-bound pruning
+    to remain tractable.
+  invariants: Nearest-neighbor thermodynamic stability is additive over overlapping
+    dinucleotide steps (n−1 steps for an n-base oligo), and different orderings of
+    the same base composition yield different total free energies—a property invariant
+    to sequence permutation.
 failed_attempts:
-- approach: Single-base-pair thermodynamic models (original Primer3 and contemporaries like PrimerSelect,
-    Primer Express, Primer Premier, OLIGO)
+- approach: Single-base-pair thermodynamic models (original Primer3 and contemporaries
+    like PrimerSelect, Primer Express, Primer Premier, OLIGO)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The original thermodynamic models did not account for nearest-neighbor base-pair stacking
-    effects, meaning two sequences with identical base-pair compositions received the same melting temperature
-    estimate even when their actual duplex stabilities differed significantly due to stacking interactions
-    between neighboring base pairs.
+  why_it_failed: The original thermodynamic models did not account for nearest-neighbor
+    base-pair stacking effects, meaning two sequences with identical base-pair compositions
+    received the same melting temperature estimate even when their actual duplex stabilities
+    differed significantly due to stacking interactions between neighboring base pairs.
   span: s:021
-- approach: Monolithic application architecture without library interface (original Primer3)
+- approach: Monolithic application architecture without library interface (original
+    Primer3)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The original architecture offered no C/C++ library interface, making deep integration
-    into third-party bioinformatics pipelines difficult, and its over 150 parameters lacked systematic
-    naming conventions for reliable automated parsing.
+  why_it_failed: The original architecture offered no C/C++ library interface, making
+    deep integration into third-party bioinformatics pipelines difficult, and its
+    over 150 parameters lacked systematic naming conventions for reliable automated
+    parsing.
   span: s:019
 - approach: Primer reuse across returned pairs (original Primer3 default behavior)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior versions frequently reused the same forward or reverse primer across multiple returned
-    primer pairs, a source of frustration for users who needed truly independent primer sets for multiplex
-    or high-throughput applications.
+  why_it_failed: Prior versions frequently reused the same forward or reverse primer
+    across multiple returned primer pairs, a source of frustration for users who needed
+    truly independent primer sets for multiplex or high-throughput applications.
   span: s:031
 operator_interface:
   requires:
-  - A discrete template sequence (string over a finite alphabet) and a set of user-specified thermodynamic
-    and positional constraints
-  - A nearest-neighbor parameter table providing additive free-energy contributions for each overlapping
-    adjacent-pair step
-  - A penalty function defined over candidate solutions, with constraint predicates that can be evaluated
-    per-candidate
+  - A discrete template sequence (string over a finite alphabet) and a set of user-specified
+    thermodynamic and positional constraints
+  - A nearest-neighbor parameter table providing additive free-energy contributions
+    for each overlapping adjacent-pair step
+  - A penalty function defined over candidate solutions, with constraint predicates
+    that can be evaluated per-candidate
   produces:
-  - A set of optimal candidate pairs (or singles) ranked by penalty, each satisfying all hard constraints,
-    with guaranteed minimum separation between same-role elements across returned items
-  - A modular library interface callable from external programs without parsing text output
+  - A set of optimal candidate pairs (or singles) ranked by penalty, each satisfying
+    all hard constraints, with guaranteed minimum separation between same-role elements
+    across returned items
+  - A modular library interface callable from external programs without parsing text
+    output
   conflicts_with:
-  - When the search space is so large that branch-and-bound pruning is insufficient (e.g., extremely long
-    templates with very loose constraints)
-  - When the nearest-neighbor additive model is invalid for the physical regime (e.g., conditions where
-    cooperative or three-body interactions dominate)
+  - When the search space is so large that branch-and-bound pruning is insufficient
+    (e.g., extremely long templates with very loose constraints)
+  - When the nearest-neighbor additive model is invalid for the physical regime (e.g.,
+    conditions where cooperative or three-body interactions dominate)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reformulate a heterogeneous set of constrained selection tasks into a single exhaustive
-    penalty-minimization search over a discrete candidate space, then expose the solver as a composable
-    library with a flat parameter namespace so that external programs can invoke it without parsing or
-    re-implementing the search logic.
+  abstract_form: 'Reformulate a heterogeneous set of constrained selection tasks into
+    a single exhaustive penalty-minimization search over a discrete candidate space,
+    then expose the solver as a composable library with a flat parameter namespace
+    so that external programs can invoke it without parsing or re-implementing the
+    search logic.
 
     '
-  before_state: 'A discrete search space of candidate elements (each evaluable by a thermodynamic or structural
-    scoring function) subject to multiple heterogeneous constraints (positional, thermodynamic, uniqueness),
-    with no unified solver interface and a scoring model that treats each element independently (composition-blind).
+  before_state: 'A discrete search space of candidate elements (each evaluable by
+    a thermodynamic or structural scoring function) subject to multiple heterogeneous
+    constraints (positional, thermodynamic, uniqueness), with no unified solver interface
+    and a scoring model that treats each element independently (composition-blind).
 
     '
-  obstacle: '(1) The scoring model is composition-blind: two candidates with identical element frequencies
-    but different ordering receive identical scores, despite physically distinct behavior due to overlapping
-    adjacent-pair interactions. (2) Prior solvers reuse the same individual element across multiple returned
-    solution pairs, violating independence. (3) The monolithic architecture prevents embedding into external
+  obstacle: '(1) The scoring model is composition-blind: two candidates with identical
+    element frequencies but different ordering receive identical scores, despite physically
+    distinct behavior due to overlapping adjacent-pair interactions. (2) Prior solvers
+    reuse the same individual element across multiple returned solution pairs, violating
+    independence. (3) The monolithic architecture prevents embedding into external
     pipelines without brittle text parsing.
 
     '
-  transformation: '(a) Replace the composition-blind additive score with a nearest-neighbor model that
-    sums free-energy contributions over overlapping adjacent-pair steps (n−1 steps for an n-element sequence),
-    capturing ordering-dependent interactions. (b) Introduce a minimum-separation constraint on same-role
-    elements across returned pairs, enforced during search. (c) Decompose the solver into a callable library
-    with a rationalized flat-text parameter namespace (task-scoped vs. global tags), enabling direct function-call
-    integration. (d) Apply branch-and-bound pruning to keep exhaustive search tractable under the expanded
-    constraint set.
+  transformation: '(a) Replace the composition-blind additive score with a nearest-neighbor
+    model that sums free-energy contributions over overlapping adjacent-pair steps
+    (n−1 steps for an n-element sequence), capturing ordering-dependent interactions.
+    (b) Introduce a minimum-separation constraint on same-role elements across returned
+    pairs, enforced during search. (c) Decompose the solver into a callable library
+    with a rationalized flat-text parameter namespace (task-scoped vs. global tags),
+    enabling direct function-call integration. (d) Apply branch-and-bound pruning
+    to keep exhaustive search tractable under the expanded constraint set.
 
     '
-  invariant_exploited: 'Additive decomposability of nearest-neighbor interactions: the total free energy
-    of a duplex is the sum of overlapping dinucleotide stacking contributions, so the scoring function
-    factorizes over adjacent pairs. This factorization enables efficient incremental evaluation during
-    branch-and-bound search—partial candidates can be scored on their prefix without recomputing the full
-    sequence.
+  invariant_exploited: 'Additive decomposability of nearest-neighbor interactions:
+    the total free energy of a duplex is the sum of overlapping dinucleotide stacking
+    contributions, so the scoring function factorizes over adjacent pairs. This factorization
+    enables efficient incremental evaluation during branch-and-bound search—partial
+    candidates can be scored on their prefix without recomputing the full sequence.
 
     '
-  cost_paid: '(1) The nearest-neighbor model requires a parameter table of size O(k²) for an alphabet
-    of size k (here k=4, so 16 dinucleotide parameters plus correction terms), which is larger than the
-    O(k) parameters of a composition-blind model. (2) Branch-and-bound pruning reduces but does not eliminate
-    the exponential worst-case search space; runtime scales with template length and constraint tightness.
-    (3) The >150-parameter namespace, while rationalized, imposes a configuration burden mitigated only
-    by reusable settings files.
+  cost_paid: '(1) The nearest-neighbor model requires a parameter table of size O(k²)
+    for an alphabet of size k (here k=4, so 16 dinucleotide parameters plus correction
+    terms), which is larger than the O(k) parameters of a composition-blind model.
+    (2) Branch-and-bound pruning reduces but does not eliminate the exponential worst-case
+    search space; runtime scales with template length and constraint tightness. (3)
+    The >150-parameter namespace, while rationalized, imposes a configuration burden
+    mitigated only by reusable settings files.
 
     '
   preconditions:
   - The template sequence is known and finite (not a probabilistic or streaming input)
-  - Nearest-neighbor interaction parameters are available and validated for the relevant physical conditions
-    (salt, dNTP, temperature)
-  - Hard constraints are expressible as per-candidate predicates evaluable during search
-  - The penalty function is well-defined and monotone enough to support branch-and-bound pruning
+  - Nearest-neighbor interaction parameters are available and validated for the relevant
+    physical conditions (salt, dNTP, temperature)
+  - Hard constraints are expressible as per-candidate predicates evaluable during
+    search
+  - The penalty function is well-defined and monotone enough to support branch-and-bound
+    pruning
   failure_modes:
-  - When cooperative or three-body interactions dominate (outside the nearest-neighbor regime), the additive
-    scoring model produces incorrect rankings
-  - When constraints are so loose relative to template length that the pruned search space remains combinatorially
-    explosive, runtime becomes intractable
-  - When the flat parameter namespace grows without further rationalization, configuration errors become
-    likely and the interface loses usability
-  - The solver does not natively perform genome-wide specificity checking; it delegates this to external
-    tools, so standalone use may return primers with off-target binding
+  - When cooperative or three-body interactions dominate (outside the nearest-neighbor
+    regime), the additive scoring model produces incorrect rankings
+  - When constraints are so loose relative to template length that the pruned search
+    space remains combinatorially explosive, runtime becomes intractable
+  - When the flat parameter namespace grows without further rationalization, configuration
+    errors become likely and the interface loses usability
+  - The solver does not natively perform genome-wide specificity checking; it delegates
+    this to external tools, so standalone use may return primers with off-target binding
 sources:
 - id: PMC-3424584
   title: Primer3—new capabilities and interfaces
   url: https://doi.org/10.1093/nar/gks596
 solves:
 - P-primer3-new-capabilities-and-interfaces
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - composition-blind-thermodynamic-estimation
 - solution-reuse-across-returned-items

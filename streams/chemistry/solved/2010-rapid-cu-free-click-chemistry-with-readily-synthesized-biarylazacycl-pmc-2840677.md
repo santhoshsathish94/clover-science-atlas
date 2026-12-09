@@ -12,152 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 37dc97308639552d5be298942686c5d48172dfda1fed04ddd01537cdfec454e5
-one_sentence_insight: Embedding an amide into the strained cyclooctyne ring of BARAC balances stability
-  and reactivity via resonance delocalization, enabling fast Cu-free click kinetics and a modular six-step
-  synthesis.
-the_trick: Install the strained alkyne last by treating an α-trimethylsilyl ketone intermediate with CsF
-  under mild room-temperature conditions for under 30 minutes, circumventing the long reaction times and
-  low yields that plagued prior cyclooctyne syntheses. The amide within the ring leverages nitrogen lone-pair
-  delocalization between nitrogen and carbonyl to stabilize the strained alkyne without quenching its
-  reactivity, a balance never achieved before.
-counterfactual: Without the amide's resonance stabilization, the strained alkyne would be as unstable
-  as prototype ene-yne 4, which decomposed before characterization. Without the α-silyl ketone strategy,
-  strained alkyne formation would require harsh conditions incompatible with the amide linkage, destroying
-  the modular synthetic route.
+one_sentence_insight: Embedding an amide into the strained cyclooctyne ring of BARAC
+  balances stability and reactivity via resonance delocalization, enabling fast Cu-free
+  click kinetics and a modular six-step synthesis.
+the_trick: Install the strained alkyne last by treating an α-trimethylsilyl ketone
+  intermediate with CsF under mild room-temperature conditions for under 30 minutes,
+  circumventing the long reaction times and low yields that plagued prior cyclooctyne
+  syntheses. The amide within the ring leverages nitrogen lone-pair delocalization
+  between nitrogen and carbonyl to stabilize the strained alkyne without quenching
+  its reactivity, a balance never achieved before.
+counterfactual: Without the amide's resonance stabilization, the strained alkyne would
+  be as unstable as prototype ene-yne 4, which decomposed before characterization.
+  Without the α-silyl ketone strategy, strained alkyne formation would require harsh
+  conditions incompatible with the amide linkage, destroying the modular synthetic
+  route.
 enabling_conditions:
-- Amide resonance delocalization within the cyclooctyne ring provides tunable stability-reactivity balance
-- α-Trimethylsilyl ketone intermediate enables CsF-mediated desilylation under mild room-temperature conditions
-- Fisher indole synthesis from commercially available aryl hydrazines and indanones provides modular entry
-  point
-- m-CPBA oxidation cleanly cracks open central rings to unveil cyclic keto-amide without disturbing terminal
-  alkene
-- Selective nitrile oxide cycloaddition installs conjugation linker without affecting strained alkyne
-  precursor
+- Amide resonance delocalization within the cyclooctyne ring provides tunable stability-reactivity
+  balance
+- α-Trimethylsilyl ketone intermediate enables CsF-mediated desilylation under mild
+  room-temperature conditions
+- Fisher indole synthesis from commercially available aryl hydrazines and indanones
+  provides modular entry point
+- m-CPBA oxidation cleanly cracks open central rings to unveil cyclic keto-amide without
+  disturbing terminal alkene
+- Selective nitrile oxide cycloaddition installs conjugation linker without affecting
+  strained alkyne precursor
 problem_structure:
-  objects: A strained cyclooctyne ring bearing an amide linkage, an azide-functionalized biomolecular
-    target, and a conjugation linker for probe attachment (biotin, fluorophore).
-  unknown: The optimal molecular architecture of a cyclooctyne that simultaneously achieves high second-order
-    rate constants with azides, benchtop stability, and a modular synthetic route from commercial precursors.
-  constraints: The strained alkyne must survive synthesis, purification, and storage (stability floor).
-    The compound must react with azides at biologically relevant concentrations without copper catalyst
-    (kinetic ceiling). The amide within the ring must not quench alkyne reactivity through excessive electron
-    withdrawal.
-  objective: Maximize the second-order rate constant of azide-alkyne cycloaddition while maintaining synthetic
-    accessibility and benchtop stability for live-cell and whole-animal imaging.
-  regime: Physiological aqueous conditions at micromolar to nanomolar probe concentrations, ambient temperature,
-    relevant to live-cell and in vivo bioorthogonal labeling.
-  invariants: The strained alkyne moiety must remain intact through all synthetic steps. The amide bond
-    is stable under all reaction and purification conditions. The terminal alkene linker survives oxidation
-    and enol triflate formation without isomerization.
+  objects: A strained cyclooctyne ring bearing an amide linkage, an azide-functionalized
+    biomolecular target, and a conjugation linker for probe attachment (biotin, fluorophore).
+  unknown: The optimal molecular architecture of a cyclooctyne that simultaneously
+    achieves high second-order rate constants with azides, benchtop stability, and
+    a modular synthetic route from commercial precursors.
+  constraints: The strained alkyne must survive synthesis, purification, and storage
+    (stability floor). The compound must react with azides at biologically relevant
+    concentrations without copper catalyst (kinetic ceiling). The amide within the
+    ring must not quench alkyne reactivity through excessive electron withdrawal.
+  objective: Maximize the second-order rate constant of azide-alkyne cycloaddition
+    while maintaining synthetic accessibility and benchtop stability for live-cell
+    and whole-animal imaging.
+  regime: Physiological aqueous conditions at micromolar to nanomolar probe concentrations,
+    ambient temperature, relevant to live-cell and in vivo bioorthogonal labeling.
+  invariants: The strained alkyne moiety must remain intact through all synthetic
+    steps. The amide bond is stable under all reaction and purification conditions.
+    The terminal alkene linker survives oxidation and enol triflate formation without
+    isomerization.
 failed_attempts:
 - approach: Dibenzocyclooctyne (DIBO) synthesis with increased strain energy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DIBO achieved stability but its rate enhancement through increased strain energy was
-    insufficient, and adding one more sp2-like center to create ene-yne 4 produced a highly reactive yet
-    unstable compound that could not be isolated.
+  why_it_failed: DIBO achieved stability but its rate enhancement through increased
+    strain energy was insufficient, and adding one more sp2-like center to create
+    ene-yne 4 produced a highly reactive yet unstable compound that could not be isolated.
   span: s:007
 - approach: DIFO synthesis with fluorine electronics for rate enhancement
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DIFO achieved rate enhancement through fluorine electronics but remained 12-fold slower
-    than BARAC, and its synthesis remained challenging with long reaction times and low yields during
-    strained triple bond formation.
+  why_it_failed: DIFO achieved rate enhancement through fluorine electronics but remained
+    12-fold slower than BARAC, and its synthesis remained challenging with long reaction
+    times and low yields during strained triple bond formation.
   span: s:006
-- approach: Direct α-silyl ketone formation under enolate conditions for mild alkyne introduction
+- approach: Direct α-silyl ketone formation under enolate conditions for mild alkyne
+    introduction
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Silicon's oxophilic nature and oxygen's electronegativity made selective carbon-silicon
-    bond formation under enolate conditions problematic, preventing the mild desilylation strategy that
-    BARAC ultimately exploited.
+  why_it_failed: Silicon's oxophilic nature and oxygen's electronegativity made selective
+    carbon-silicon bond formation under enolate conditions problematic, preventing
+    the mild desilylation strategy that BARAC ultimately exploited.
   span: s:008
 - approach: Cyclooctyne synthesis incorporating an amide within the ring
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No prior cyclooctyne contained an amide within the ring, leaving the balance of stability
-    and reactivity as an unanswered question that BARAC resolved through amide resonance delocalization.
+  why_it_failed: No prior cyclooctyne contained an amide within the ring, leaving
+    the balance of stability and reactivity as an unanswered question that BARAC resolved
+    through amide resonance delocalization.
   span: s:007
 operator_interface:
   requires:
-  - A cyclic scaffold containing a heteroatom-capable resonance-stabilizing group (e.g., amide) adjacent
-    to a strained bond precursor
-  - A protected precursor form (e.g., silyl-protected ketone) that can be selectively deprotected under
-    mild conditions to generate the strained bond
-  - Modular synthetic precursors available from commercial or readily synthesized building blocks
+  - A cyclic scaffold containing a heteroatom-capable resonance-stabilizing group
+    (e.g., amide) adjacent to a strained bond precursor
+  - A protected precursor form (e.g., silyl-protected ketone) that can be selectively
+    deprotected under mild conditions to generate the strained bond
+  - Modular synthetic precursors available from commercial or readily synthesized
+    building blocks
   produces:
-  - A strained cyclic reactive species with tunable kinetic reactivity (rate constants spanning orders
-    of magnitude) that is benchtop-stable and compatible with chromatographic purification
-  - A modular handle (e.g., terminal alkene, linker attachment point) for conjugation to diverse probe
-    molecules without disturbing the strained bond
+  - A strained cyclic reactive species with tunable kinetic reactivity (rate constants
+    spanning orders of magnitude) that is benchtop-stable and compatible with chromatographic
+    purification
+  - A modular handle (e.g., terminal alkene, linker attachment point) for conjugation
+    to diverse probe molecules without disturbing the strained bond
   conflicts_with:
-  - Systems where the resonance-stabilizing group is absent or cannot be incorporated into the ring, leading
-    to instability analogous to the ene-yne prototype
-  - Reactions requiring conditions (strong base, high temperature, oxidative) incompatible with the amide
-    linkage or the strained bond precursor
+  - Systems where the resonance-stabilizing group is absent or cannot be incorporated
+    into the ring, leading to instability analogous to the ene-yne prototype
+  - Reactions requiring conditions (strong base, high temperature, oxidative) incompatible
+    with the amide linkage or the strained bond precursor
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: resonance_stabilized_strain_modulation
-  abstract_form: 'Embed a resonance-delocalizing functional group into a strained cyclic scaffold to decouple
-    thermodynamic stability from kinetic reactivity, then install the strained bond via a mild, selective
-    deprotection step that avoids harsh conditions incompatible with the stabilizing group.
+  abstract_form: 'Embed a resonance-delocalizing functional group into a strained
+    cyclic scaffold to decouple thermodynamic stability from kinetic reactivity, then
+    install the strained bond via a mild, selective deprotection step that avoids
+    harsh conditions incompatible with the stabilizing group.
 
     '
-  before_state: 'A cyclic molecular scaffold lacking internal electronic stabilization, where increasing
-    strain (and thus reactivity) pushes the molecule past a stability threshold into decomposition, or
-    where strained-bond formation requires conditions destructive to other functional groups.
+  before_state: 'A cyclic molecular scaffold lacking internal electronic stabilization,
+    where increasing strain (and thus reactivity) pushes the molecule past a stability
+    threshold into decomposition, or where strained-bond formation requires conditions
+    destructive to other functional groups.
 
     '
-  obstacle: 'A coupled stability-reactivity tradeoff: increasing ring strain to boost reactivity destabilizes
-    the molecule, while reducing strain for stability kills reactivity. Additionally, the synthetic route
-    to the strained bond requires harsh conditions (long times, low yields, incompatible reagents) that
-    destroy the stabilizing functional group.
+  obstacle: 'A coupled stability-reactivity tradeoff: increasing ring strain to boost
+    reactivity destabilizes the molecule, while reducing strain for stability kills
+    reactivity. Additionally, the synthetic route to the strained bond requires harsh
+    conditions (long times, low yields, incompatible reagents) that destroy the stabilizing
+    functional group.
 
     '
-  transformation: '(1) Introduce a heteroatom-bearing resonance-delocalizing group (amide) into the ring
-    so that electron delocalization between the heteroatom lone pair and a carbonyl provides electronic
-    stabilization independent of ring strain. (2) Protect the strained-bond precursor as a silyl species
-    amenable to selective mild deprotection (CsF-mediated desilylation at room temperature, <30 min),
-    installing the strained bond as the final step after all incompatible chemistry is complete.
+  transformation: '(1) Introduce a heteroatom-bearing resonance-delocalizing group
+    (amide) into the ring so that electron delocalization between the heteroatom lone
+    pair and a carbonyl provides electronic stabilization independent of ring strain.
+    (2) Protect the strained-bond precursor as a silyl species amenable to selective
+    mild deprotection (CsF-mediated desilylation at room temperature, <30 min), installing
+    the strained bond as the final step after all incompatible chemistry is complete.
 
     '
-  invariant_exploited: 'Amide resonance delocalization: the nitrogen lone pair is shared between nitrogen
-    and carbonyl carbon, creating a partial double-bond character that stabilizes the ring electronically
-    without reducing ring strain, thereby decoupling the stability-reactivity axis that was previously
-    coupled.
+  invariant_exploited: 'Amide resonance delocalization: the nitrogen lone pair is
+    shared between nitrogen and carbonyl carbon, creating a partial double-bond character
+    that stabilizes the ring electronically without reducing ring strain, thereby
+    decoupling the stability-reactivity axis that was previously coupled.
 
     '
-  cost_paid: 'Six-step linear synthesis from commercial precursors at 18% overall yield; the resonance
-    stabilization, while sufficient for benchtop stability, does not eliminate all reactivity—BARAC''s
-    rate constant (0.96 M⁻¹ s⁻¹) is high but still finite, meaning it will react with any azide present
-    rather than being perfectly inert until triggered.
+  cost_paid: 'Six-step linear synthesis from commercial precursors at 18% overall
+    yield; the resonance stabilization, while sufficient for benchtop stability, does
+    not eliminate all reactivity—BARAC''s rate constant (0.96 M⁻¹ s⁻¹) is high but
+    still finite, meaning it will react with any azide present rather than being perfectly
+    inert until triggered.
 
     '
   preconditions:
-  - A cyclic carbon framework of sufficient ring size (≥8-membered) to accommodate both the strained triple
-    bond and the resonance-stabilizing group without excessive geometric distortion
-  - A heteroatom (N, O, or S) with a lone pair that can participate in resonance delocalization with a
-    carbonyl or equivalent electron-accepting group within the ring
-  - A strained-bond precursor that can be selectively activated by a mild deprotection reagent (e.g.,
-    fluoride-mediated desilylation) without affecting the resonance-stabilizing group
+  - A cyclic carbon framework of sufficient ring size (≥8-membered) to accommodate
+    both the strained triple bond and the resonance-stabilizing group without excessive
+    geometric distortion
+  - A heteroatom (N, O, or S) with a lone pair that can participate in resonance delocalization
+    with a carbonyl or equivalent electron-accepting group within the ring
+  - A strained-bond precursor that can be selectively activated by a mild deprotection
+    reagent (e.g., fluoride-mediated desilylation) without affecting the resonance-stabilizing
+    group
   - Commercial or readily available modular precursors for the ring scaffold
   failure_modes:
-  - If the resonance-stabilizing group is removed or cannot be incorporated (as in the ene-yne prototype),
-    the molecule becomes unstable and decomposes, collapsing the stability-reactivity decoupling
-  - If the strained-bond precursor cannot be installed under mild conditions (e.g., if the silyl-protected
-    intermediate is incompatible with the ring substituents), the harsh conditions destroy the stabilizing
-    group or the ring itself
-  - If the ring size is too small, geometric strain from the triple bond overwhelms the electronic stabilization,
-    reverting to the coupled stability-reactivity regime
-  - If the target reaction partner is not complementary (e.g., not an azide), the high reactivity becomes
-    a liability with no selective payoff
+  - If the resonance-stabilizing group is removed or cannot be incorporated (as in
+    the ene-yne prototype), the molecule becomes unstable and decomposes, collapsing
+    the stability-reactivity decoupling
+  - If the strained-bond precursor cannot be installed under mild conditions (e.g.,
+    if the silyl-protected intermediate is incompatible with the ring substituents),
+    the harsh conditions destroy the stabilizing group or the ring itself
+  - If the ring size is too small, geometric strain from the triple bond overwhelms
+    the electronic stabilization, reverting to the coupled stability-reactivity regime
+  - If the target reaction partner is not complementary (e.g., not an azide), the
+    high reactivity becomes a liability with no selective payoff
 sources:
 - id: PMC-2840677
   title: Rapid Cu-Free Click Chemistry with Readily Synthesized Biarylazacyclooctynones
   url: https://doi.org/10.1021/ja100014q
 solves:
 - P-rapid-cu-free-click-chemistry-with-readily-synthesized-b
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - strained-alkyne-instability-reactivity-tradeoff
 - harsh-conditions-for-strained-bond-formation

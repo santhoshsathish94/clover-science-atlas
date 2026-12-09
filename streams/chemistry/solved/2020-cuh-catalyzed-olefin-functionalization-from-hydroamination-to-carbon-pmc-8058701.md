@@ -12,156 +12,177 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c5068a0998598dc52eaf698896a0114029a74e8046b444c50109cd62ca79dc90
-one_sentence_insight: Ligand-modified CuH inserts into unactivated olefins via hydrocupration, and the
-  resulting alkylcopper intermediate is intercepted by electrophilic partners to achieve selective hydrofunctionalization.
-the_trick: The thermoneutral hydroamination is split into two exothermic half-reactions by assigning the
-  hydrogen component to a hydridic CuH reagent and the nitrogen component to an electrophilic amine source,
-  creating a strong thermodynamic driving force for each catalytic step. Bulky bisphosphine ligands with
-  tert-butyl groups provide attractive London-dispersion interactions that enable hydrocupration of previously
+one_sentence_insight: Ligand-modified CuH inserts into unactivated olefins via hydrocupration,
+  and the resulting alkylcopper intermediate is intercepted by electrophilic partners
+  to achieve selective hydrofunctionalization.
+the_trick: The thermoneutral hydroamination is split into two exothermic half-reactions
+  by assigning the hydrogen component to a hydridic CuH reagent and the nitrogen component
+  to an electrophilic amine source, creating a strong thermodynamic driving force
+  for each catalytic step. Bulky bisphosphine ligands with tert-butyl groups provide
+  attractive London-dispersion interactions that enable hydrocupration of previously
   unreactive unactivated and internal olefins.
-counterfactual: Without the umpolung strategy, the strong reductant LCuH and the reactive oxidant R₂N–X
-  would rapidly annihilate each other before the comparatively unreactive olefin could insert, leaving
-  no productive catalytic cycle. The thermoneutral overall reaction would also lack sufficient driving
-  force for kinetically controlled enantioselectivity.
+counterfactual: Without the umpolung strategy, the strong reductant LCuH and the reactive
+  oxidant R₂N–X would rapidly annihilate each other before the comparatively unreactive
+  olefin could insert, leaving no productive catalytic cycle. The thermoneutral overall
+  reaction would also lack sufficient driving force for kinetically controlled enantioselectivity.
 enabling_conditions:
-- Bulky bisphosphine ligands (e.g., (R)-DTBM-SEGPHOS, (S,S)-Ph-BPE) whose tert-butyl groups engage olefins
-  through London-dispersion attraction rather than steric or inductive effects
-- Electrophilic amine reagents with leaving groups tuned to a Goldilocks reactivity window—resilient to
-  direct CuH reduction yet reactive toward copper alkyl intermediates
-- Pivalate leaving groups replacing benzoate to accelerate the turnover-limiting catalyst regeneration
-  step from copper(I) benzoate resting state
-- Silane reagents (PMHS, DEMS, or DMMS) for σ-bond metathesis to regenerate LCuH and close the catalytic
-  cycle
+- Bulky bisphosphine ligands (e.g., (R)-DTBM-SEGPHOS, (S,S)-Ph-BPE) whose tert-butyl
+  groups engage olefins through London-dispersion attraction rather than steric or
+  inductive effects
+- Electrophilic amine reagents with leaving groups tuned to a Goldilocks reactivity
+  window—resilient to direct CuH reduction yet reactive toward copper alkyl intermediates
+- Pivalate leaving groups replacing benzoate to accelerate the turnover-limiting catalyst
+  regeneration step from copper(I) benzoate resting state
+- Silane reagents (PMHS, DEMS, or DMMS) for σ-bond metathesis to regenerate LCuH and
+  close the catalytic cycle
 problem_structure:
-  objects: Unactivated or internal olefins, ligand-modified CuH complexes, electrophilic amine reagents
-    (hydroxylamine esters with tunable leaving groups), and silane stoichiometric reductants.
-  unknown: A chiral alkylcopper intermediate map and its subsequent electrophilic interception pathway
-    that yields enantioselective C–N or C–C bond formation with regio- and stereocontrol.
-  constraints: The hydridic reductant (LCuH) and electrophilic oxidant (R₂N–X) must coexist without mutual
-    annihilation; the olefin must be sufficiently unreactive to allow selective hydrocupration over direct
-    reagent decomposition; β-elimination from alkylcopper intermediates bearing β-leaving groups must
-    be avoided.
-  objective: Maximize chemoselectivity, enantioselectivity, and turnover frequency for catalytic hydroamination
-    of unactivated olefins under mild conditions.
-  regime: Catalytic steady-state regime with substoichiometric CuH, excess silane as terminal reductant,
-    and moderate temperatures; applies to electronically unpolarized and sterically unactivated olefin
-    substrates.
-  invariants: Markovnikov regioselectivity for styrenes (governed by benzylic alkylcopper stability);
-    anti-Markovnikov selectivity for unactivated terminal olefins; overall stoichiometry conserves H and
-    N atoms from silane and amine reagent respectively.
+  objects: Unactivated or internal olefins, ligand-modified CuH complexes, electrophilic
+    amine reagents (hydroxylamine esters with tunable leaving groups), and silane
+    stoichiometric reductants.
+  unknown: A chiral alkylcopper intermediate map and its subsequent electrophilic
+    interception pathway that yields enantioselective C–N or C–C bond formation with
+    regio- and stereocontrol.
+  constraints: The hydridic reductant (LCuH) and electrophilic oxidant (R₂N–X) must
+    coexist without mutual annihilation; the olefin must be sufficiently unreactive
+    to allow selective hydrocupration over direct reagent decomposition; β-elimination
+    from alkylcopper intermediates bearing β-leaving groups must be avoided.
+  objective: Maximize chemoselectivity, enantioselectivity, and turnover frequency
+    for catalytic hydroamination of unactivated olefins under mild conditions.
+  regime: Catalytic steady-state regime with substoichiometric CuH, excess silane
+    as terminal reductant, and moderate temperatures; applies to electronically unpolarized
+    and sterically unactivated olefin substrates.
+  invariants: Markovnikov regioselectivity for styrenes (governed by benzylic alkylcopper
+    stability); anti-Markovnikov selectivity for unactivated terminal olefins; overall
+    stoichiometry conserves H and N atoms from silane and amine reagent respectively.
 failed_attempts:
-- approach: Traditional nucleophilic hydroamination using amine nitrogen attacking activated substrates
-    directly
+- approach: Traditional nucleophilic hydroamination using amine nitrogen attacking
+    activated substrates directly
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Traditional approaches relied on nucleophilic amine nitrogen reacting with activated
-    substrates, limiting scope to electronically biased olefins and failing to address unactivated or
-    internal olefins under mild catalytic conditions.
+  why_it_failed: Traditional approaches relied on nucleophilic amine nitrogen reacting
+    with activated substrates, limiting scope to electronically biased olefins and
+    failing to address unactivated or internal olefins under mild catalytic conditions.
   span: s:006
-- approach: Prior CuH chemistry focused on α,β-unsaturated carbonyl and electron-deficient substrates
+- approach: Prior CuH chemistry focused on α,β-unsaturated carbonyl and electron-deficient
+    substrates
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior CuH work demonstrated hydrocupration only with activated olefins; unactivated and
-    internal olefins were extremely deactivated relative to substrates typically used, leaving C–N bond
-    formation on such substrates unexplored.
+  why_it_failed: Prior CuH work demonstrated hydrocupration only with activated olefins;
+    unactivated and internal olefins were extremely deactivated relative to substrates
+    typically used, leaving C–N bond formation on such substrates unexplored.
   span: s:008
-- approach: Simultaneous use of strong reductant LCuH and reactive oxidant R₂N–X without umpolung separation
+- approach: Simultaneous use of strong reductant LCuH and reactive oxidant R₂N–X without
+    umpolung separation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The proposed mechanism required an excellent reductant and a relatively reactive oxidant
-    to coexist without rapid annihilation while waiting for a comparatively unreactive olefin to insert
-    into the LCu–H bond, a regime that collapses kinetically.
+  why_it_failed: The proposed mechanism required an excellent reductant and a relatively
+    reactive oxidant to coexist without rapid annihilation while waiting for a comparatively
+    unreactive olefin to insert into the LCu–H bond, a regime that collapses kinetically.
   span: s:009
 - approach: Secondary amine reagents bearing benzoate leaving groups
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Secondary amine reagents with benzoate leaving groups were reduced rapidly in unproductive
-    pathways by CuH, and the turnover-limiting step involved slow regeneration of CuH from a copper(I)
-    benzoate resting state rather than substrate engagement.
+  why_it_failed: Secondary amine reagents with benzoate leaving groups were reduced
+    rapidly in unproductive pathways by CuH, and the turnover-limiting step involved
+    slow regeneration of CuH from a copper(I) benzoate resting state rather than substrate
+    engagement.
   span: s:019
 operator_interface:
   requires:
-  - A thermoneutral or near-zero-ΔG transformation that can be decomposed into two or more individually
-    exothermic half-reactions via polarity-reversed (umpolung) reagent pairing
-  - A kinetically stable reactive intermediate (e.g., organometallic species) that persists long enough
-    to be intercepted by a second electrophilic or nucleophilic partner without premature decomposition
-  - A tunable ligand or scaffold whose steric/dispersion profile can be matched to the substrate's electronic
-    character to enable selective activation of otherwise inert bonds
+  - A thermoneutral or near-zero-ΔG transformation that can be decomposed into two
+    or more individually exothermic half-reactions via polarity-reversed (umpolung)
+    reagent pairing
+  - A kinetically stable reactive intermediate (e.g., organometallic species) that
+    persists long enough to be intercepted by a second electrophilic or nucleophilic
+    partner without premature decomposition
+  - A tunable ligand or scaffold whose steric/dispersion profile can be matched to
+    the substrate's electronic character to enable selective activation of otherwise
+    inert bonds
   produces:
-  - A catalytic cycle with cumulative exothermic driving force sufficient to enforce kinetic selectivity
-    (regio- and stereocontrol) at each half-reaction step
-  - Generalized functionalization of inert substrates by decoupling bond activation from bond formation
-    into temporally and thermodynamically distinct stages
+  - A catalytic cycle with cumulative exothermic driving force sufficient to enforce
+    kinetic selectivity (regio- and stereocontrol) at each half-reaction step
+  - Generalized functionalization of inert substrates by decoupling bond activation
+    from bond formation into temporally and thermodynamically distinct stages
   conflicts_with:
-  - Substrates bearing β-position leaving groups that enable rapid elimination from the reactive intermediate,
-    bypassing the desired interception step
-  - Reagent pairs whose reactivity window is too narrow—where the electrophilic partner is simultaneously
-    reduced by the hydride source or inert toward the organometallic intermediate
+  - Substrates bearing β-position leaving groups that enable rapid elimination from
+    the reactive intermediate, bypassing the desired interception step
+  - Reagent pairs whose reactivity window is too narrow—where the electrophilic partner
+    is simultaneously reduced by the hydride source or inert toward the organometallic
+    intermediate
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: thermodynamic_umpolung_via_half_reaction_decoupling
-  abstract_form: 'Decompose a thermoneutral transformation into two individually exothermic half-reactions
-    by splitting the reactive components into a hydridic donor and an electrophilic acceptor, each paired
-    with a complementary reagent, so that a kinetically persistent intermediate mediates selective bond
-    formation under cumulative thermodynamic driving force.
+  abstract_form: 'Decompose a thermoneutral transformation into two individually exothermic
+    half-reactions by splitting the reactive components into a hydridic donor and
+    an electrophilic acceptor, each paired with a complementary reagent, so that a
+    kinetically persistent intermediate mediates selective bond formation under cumulative
+    thermodynamic driving force.
 
     '
-  before_state: 'A transformation whose overall free energy change is approximately zero (ΔG ≈ 0), offering
-    no thermodynamic bias toward products over reactants, and whose direct pathway requires a strong reductant
-    and a strong oxidant to coexist in the same phase without annihilation.
+  before_state: 'A transformation whose overall free energy change is approximately
+    zero (ΔG ≈ 0), offering no thermodynamic bias toward products over reactants,
+    and whose direct pathway requires a strong reductant and a strong oxidant to coexist
+    in the same phase without annihilation.
 
     '
-  obstacle: 'The reactive reductant and reactive oxidant annihilate each other faster than the comparatively
-    inert substrate can be activated, while the near-zero overall ΔG provides no thermodynamic driving
-    force to enforce kinetic selectivity at any single step.
+  obstacle: 'The reactive reductant and reactive oxidant annihilate each other faster
+    than the comparatively inert substrate can be activated, while the near-zero overall
+    ΔG provides no thermodynamic driving force to enforce kinetic selectivity at any
+    single step.
 
     '
-  transformation: 'Apply a polarity-reversal (umpolung) strategy: convert the single thermoneutral reaction
-    into two sequential exothermic half-reactions by (1) activating the inert substrate via migratory
-    insertion into a metal-hydride bond to form a chiral organometallic intermediate, then (2) intercepting
-    that intermediate with an electrophilic partner whose leaving group is tuned to a "Goldilocks" reactivity
-    window—resilient to direct reduction by the metal hydride but reactive toward the organometallic species—while
-    a stoichiometric reductant regenerates the catalyst via σ-bond metathesis.
+  transformation: 'Apply a polarity-reversal (umpolung) strategy: convert the single
+    thermoneutral reaction into two sequential exothermic half-reactions by (1) activating
+    the inert substrate via migratory insertion into a metal-hydride bond to form
+    a chiral organometallic intermediate, then (2) intercepting that intermediate
+    with an electrophilic partner whose leaving group is tuned to a "Goldilocks" reactivity
+    window—resilient to direct reduction by the metal hydride but reactive toward
+    the organometallic species—while a stoichiometric reductant regenerates the catalyst
+    via σ-bond metathesis.
 
     '
-  invariant_exploited: 'Additivity of free energy changes across sequential steps: two individually exothermic
-    steps (ΔG₁ < 0, ΔG₂ < 0) yield a cumulative driving force (ΔG₁ + ΔG₂) that exceeds the near-zero ΔG
-    of the direct pathway, enabling irreversible kinetic control at each stage. Additionally, attractive
-    dispersion interactions between bulky ligand substituents and the substrate provide a non-covalent
+  invariant_exploited: 'Additivity of free energy changes across sequential steps:
+    two individually exothermic steps (ΔG₁ < 0, ΔG₂ < 0) yield a cumulative driving
+    force (ΔG₁ + ΔG₂) that exceeds the near-zero ΔG of the direct pathway, enabling
+    irreversible kinetic control at each stage. Additionally, attractive dispersion
+    interactions between bulky ligand substituents and the substrate provide a non-covalent
     binding channel that compensates for the substrate''s electronic inertness.
 
     '
-  cost_paid: 'Requires stoichiometric sacrificial reductant (silane) for catalyst turnover; demands precise
-    tuning of leaving-group reactivity to maintain selectivity window; introduces additional synthetic
-    steps for reagent preparation; sensitive to substrate structural features (β-leaving groups) that
-    open competing elimination pathways from the intermediate.
+  cost_paid: 'Requires stoichiometric sacrificial reductant (silane) for catalyst
+    turnover; demands precise tuning of leaving-group reactivity to maintain selectivity
+    window; introduces additional synthetic steps for reagent preparation; sensitive
+    to substrate structural features (β-leaving groups) that open competing elimination
+    pathways from the intermediate.
 
     '
   preconditions:
-  - The target transformation must be decomposable into at least two half-reactions, each individually
-    exothermic
-  - A kinetically persistent organometallic intermediate must be accessible from the inert substrate via
-    insertion into a metal–hydride bond
-  - The electrophilic interception partner must have a tunable leaving group enabling differential reactivity
-    toward the metal hydride versus the organometallic intermediate
-  - A stoichiometric reductant must be available to regenerate the metal–hydride catalyst via σ-bond metathesis
+  - The target transformation must be decomposable into at least two half-reactions,
+    each individually exothermic
+  - A kinetically persistent organometallic intermediate must be accessible from the
+    inert substrate via insertion into a metal–hydride bond
+  - The electrophilic interception partner must have a tunable leaving group enabling
+    differential reactivity toward the metal hydride versus the organometallic intermediate
+  - A stoichiometric reductant must be available to regenerate the metal–hydride catalyst
+    via σ-bond metathesis
   failure_modes:
-  - Substrates with β-position leaving groups undergo rapid elimination from the organometallic intermediate,
-    consuming starting material through net reduction rather than desired functionalization
-  - Electrophilic reagent reactivity window too wide: reagent is reduced directly by the metal hydride
-      before substrate insertion occurs (unproductive annihilation)
-  - Electrophilic reagent reactivity window too narrow: reagent fails to intercept the organometallic
-      intermediate, leading to catalyst dead-end accumulation
-  - Ligand dispersion interactions insufficient for the specific substrate geometry, resulting in no productive
-    hydrocupration of the inert substrate
+  - Substrates with β-position leaving groups undergo rapid elimination from the organometallic
+    intermediate, consuming starting material through net reduction rather than desired
+    functionalization
+  - Electrophilic reagent reactivity window too wide: reagent is reduced directly
+      by the metal hydride before substrate insertion occurs (unproductive annihilation)
+  - Electrophilic reagent reactivity window too narrow: reagent fails to intercept
+      the organometallic intermediate, leading to catalyst dead-end accumulation
+  - Ligand dispersion interactions insufficient for the specific substrate geometry,
+    resulting in no productive hydrocupration of the inert substrate
 sources:
 - id: PMC-8058701
-  title: 'CuH-Catalyzed Olefin Functionalization: From Hydroamination to Carbonyl Addition'
+  title: 'CuH-Catalyzed Olefin Functionalization: From Hydroamination to Carbonyl
+    Addition'
   url: https://doi.org/10.1021/acs.accounts.0c00164
 solves:
 - P-cuh-catalyzed-olefin-functionalization-from-hydroaminati
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - thermoneutral-reaction-insufficient-driving-force
 - reactive-reagent-pair-annihilation

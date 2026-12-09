@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2841226
 kind: solved_problem
-title: Auxiliary-Assisted Palladium-Catalyzed Arylation and Alkylation of sp 2 and sp 3 Carbon−Hydrogen
-  Bonds
+title: Auxiliary-Assisted Palladium-Catalyzed Arylation and Alkylation of sp 2 and
+  sp 3 Carbon−Hydrogen Bonds
 year: 2010
 streams:
 - chemistry
@@ -13,156 +13,179 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 07caeee3318daa712867099546c3021eb792814ede6f43f20b849cf971ca515c
-one_sentence_insight: A removable bidentate auxiliary covalently attached to a carboxylic acid stabilizes
-  the palladacycle intermediate and blocks β-hydride elimination, enabling selective arylation and alkylation
-  of inert sp³ C–H bonds.
-the_trick: The bidentate auxiliary (2-methylthioaniline or 8-aminoquinoline) supplies a second chelating
-  donor atom that saturates the palladium coordination sphere, physically blocking the open site needed
-  for β-hydride elimination that would otherwise divert the palladacycle toward alkene byproducts. Simultaneously,
-  the dianionic tridentate NNC ligand set from the auxiliary stabilizes the high-energy Pd(IV) oxidation
+one_sentence_insight: A removable bidentate auxiliary covalently attached to a carboxylic
+  acid stabilizes the palladacycle intermediate and blocks β-hydride elimination,
+  enabling selective arylation and alkylation of inert sp³ C–H bonds.
+the_trick: The bidentate auxiliary (2-methylthioaniline or 8-aminoquinoline) supplies
+  a second chelating donor atom that saturates the palladium coordination sphere,
+  physically blocking the open site needed for β-hydride elimination that would otherwise
+  divert the palladacycle toward alkene byproducts. Simultaneously, the dianionic
+  tridentate NNC ligand set from the auxiliary stabilizes the high-energy Pd(IV) oxidation
   state long enough for productive reductive elimination to form the new C–C bond.
-counterfactual: Without the bidentate auxiliary, the monodentate pyridine cannot sufficiently stabilize
-  the Pd(IV) intermediate, and the open coordination sphere permits β-hydride elimination, producing stilbene
-  byproducts and polyarylation mixtures instead of clean monoarylation. Only 2-ethylpyridine underwent
-  clean arylation under the old method; all other substrates failed.
+counterfactual: Without the bidentate auxiliary, the monodentate pyridine cannot sufficiently
+  stabilize the Pd(IV) intermediate, and the open coordination sphere permits β-hydride
+  elimination, producing stilbene byproducts and polyarylation mixtures instead of
+  clean monoarylation. Only 2-ethylpyridine underwent clean arylation under the old
+  method; all other substrates failed.
 enabling_conditions:
-- Substrate must bear a free carboxylic acid convertible to an auxiliary amide with an NH group for palladium
-  amide formation
-- Bidentate auxiliary provides both a coordinating heteroatom (N or S) and an acidic NH for cyclometalation
-- Inorganic base (K₂CO₃, K₃PO₄, Cs₃PO₄) in t-amyl alcohol/water replaces stoichiometric silver salts
-- Catalytic pivalic acid serves as proton shuttle for alkylation, avoiding AgOAc destruction of alkyl
-  iodides
-- Auxiliary is removable post-reaction by base hydrolysis or acid-catalyzed conditions to release the
-  functionalized free acid
+- Substrate must bear a free carboxylic acid convertible to an auxiliary amide with
+  an NH group for palladium amide formation
+- Bidentate auxiliary provides both a coordinating heteroatom (N or S) and an acidic
+  NH for cyclometalation
+- Inorganic base (K₂CO₃, K₃PO₄, Cs₃PO₄) in t-amyl alcohol/water replaces stoichiometric
+  silver salts
+- Catalytic pivalic acid serves as proton shuttle for alkylation, avoiding AgOAc destruction
+  of alkyl iodides
+- Auxiliary is removable post-reaction by base hydrolysis or acid-catalyzed conditions
+  to release the functionalized free acid
 problem_structure:
-  objects: Carboxylic acid substrates bearing unactivated sp³ C–H bonds (primary or secondary methylene/methyl
-    groups), coupled with aryl or alkyl iodide electrophiles, and a removable bidentate auxiliary (2-methylthioaniline
-    or 8-aminoquinoline) forming an amide directing group.
-  unknown: The selective catalytic functionalization map—identifying which specific sp³ C–H bond undergoes
-    arylation or alkylation, with what regioselectivity, and under what conditions the mono-coupled product
-    is obtained without polyarylation or β-hydride elimination byproducts.
-  constraints: The sp³ C–H bond lacks a coordinating π system and forms a weaker metal–carbon bond than
-    sp² counterparts; β-hydride elimination from the palladacycle is thermodynamically accessible and
-    must be kinetically suppressed; the palladium must reach Pd(IV) for reductive elimination but that
-    oxidation state is intrinsically high-energy; stoichiometric silver cannot be used for alkylation
-    because it destroys alkyl iodide coupling partners.
-  objective: Maximize yield and selectivity of mono-arylation or mono-alkylation at a specific unactivated
-    sp³ C–H bond while minimizing polyarylation, stilbene byproducts from β-hydride elimination, and racemization,
-    across a broad substrate scope with functional group tolerance.
-  regime: Condensed-phase organometallic catalysis at moderate temperatures (80–160 °C) in mixed aqueous/organic
-    solvents; Pd(II)/Pd(IV) redox manifold; substrates range from linear aliphatic chains to cyclic and
-    heterocyclic scaffolds.
-  invariants: The auxiliary remains covalently bound to the substrate throughout the catalytic cycle (until
-    deliberate removal); palladium cycles through Pd(II) → Pd(IV) → Pd(II) oxidation states; the five-membered
-    palladacycle geometry (Pd–N–C–C–N or Pd–N–C–C–S) is preserved as the key intermediate; the NH proton
-    of the auxiliary amide is consumed during palladium amide formation and regenerated during turnover.
+  objects: Carboxylic acid substrates bearing unactivated sp³ C–H bonds (primary or
+    secondary methylene/methyl groups), coupled with aryl or alkyl iodide electrophiles,
+    and a removable bidentate auxiliary (2-methylthioaniline or 8-aminoquinoline)
+    forming an amide directing group.
+  unknown: The selective catalytic functionalization map—identifying which specific
+    sp³ C–H bond undergoes arylation or alkylation, with what regioselectivity, and
+    under what conditions the mono-coupled product is obtained without polyarylation
+    or β-hydride elimination byproducts.
+  constraints: The sp³ C–H bond lacks a coordinating π system and forms a weaker metal–carbon
+    bond than sp² counterparts; β-hydride elimination from the palladacycle is thermodynamically
+    accessible and must be kinetically suppressed; the palladium must reach Pd(IV)
+    for reductive elimination but that oxidation state is intrinsically high-energy;
+    stoichiometric silver cannot be used for alkylation because it destroys alkyl
+    iodide coupling partners.
+  objective: Maximize yield and selectivity of mono-arylation or mono-alkylation at
+    a specific unactivated sp³ C–H bond while minimizing polyarylation, stilbene byproducts
+    from β-hydride elimination, and racemization, across a broad substrate scope with
+    functional group tolerance.
+  regime: Condensed-phase organometallic catalysis at moderate temperatures (80–160
+    °C) in mixed aqueous/organic solvents; Pd(II)/Pd(IV) redox manifold; substrates
+    range from linear aliphatic chains to cyclic and heterocyclic scaffolds.
+  invariants: The auxiliary remains covalently bound to the substrate throughout the
+    catalytic cycle (until deliberate removal); palladium cycles through Pd(II) →
+    Pd(IV) → Pd(II) oxidation states; the five-membered palladacycle geometry (Pd–N–C–C–N
+    or Pd–N–C–C–S) is preserved as the key intermediate; the NH proton of the auxiliary
+    amide is consumed during palladium amide formation and regenerated during turnover.
 failed_attempts:
-- approach: 2005 pyridine-directed Pd(OAc)₂/AgOAc method for sp² C–H arylation applied to sp³ substrates
+- approach: 2005 pyridine-directed Pd(OAc)₂/AgOAc method for sp² C–H arylation applied
+    to sp³ substrates
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The monodentate pyridine auxiliary could not sufficiently stabilize the high-energy Pd(IV)
-    intermediate required for C–C bond formation, and the coordination sphere around palladium remained
-    open enough to permit β-hydride elimination, which diverted the palladacycle toward stilbene alkene
-    byproducts instead of productive reductive elimination; only 2-ethylpyridine gave clean arylation
-    while all other substrates produced mixtures of mono- and polyarylation products.
+  why_it_failed: The monodentate pyridine auxiliary could not sufficiently stabilize
+    the high-energy Pd(IV) intermediate required for C–C bond formation, and the coordination
+    sphere around palladium remained open enough to permit β-hydride elimination,
+    which diverted the palladacycle toward stilbene alkene byproducts instead of productive
+    reductive elimination; only 2-ethylpyridine gave clean arylation while all other
+    substrates produced mixtures of mono- and polyarylation products.
   span: s:005
 - approach: Stoichiometric AgOAc as halide abstractor for alkylation coupling
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: AgOAc reacted competitively with alkyl iodides, destroying the coupling partner and resulting
-    in low catalytic turnover, making the alkylation pathway non-viable under the original arylation conditions.
+  why_it_failed: AgOAc reacted competitively with alkyl iodides, destroying the coupling
+    partner and resulting in low catalytic turnover, making the alkylation pathway
+    non-viable under the original arylation conditions.
   span: s:013
-- approach: Prior sp³ C–H functionalization limited to quaternary-center-adjacent substrates
+- approach: Prior sp³ C–H functionalization limited to quaternary-center-adjacent
+    substrates
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most prior examples involved sp³ C–H bonds adjacent to quaternary centers where entropic
-    factors and the impossibility of β-hydride elimination simplified the problem, leaving general primary
-    and secondary methylene C–H bonds unaddressed due to their inherent difficulty in both kinetic and
-    thermodynamic terms.
+  why_it_failed: Most prior examples involved sp³ C–H bonds adjacent to quaternary
+    centers where entropic factors and the impossibility of β-hydride elimination
+    simplified the problem, leaving general primary and secondary methylene C–H bonds
+    unaddressed due to their inherent difficulty in both kinetic and thermodynamic
+    terms.
   span: s:004
 operator_interface:
   requires:
-  - A substrate bearing a carboxylic-acid-equivalent handle to which a bidentate auxiliary can be covalently
-    tethered
-  - The auxiliary must supply two distinct donor atoms (one N/S and one acidic NH) enabling tridentate
-    chelation after cyclometalation
-  - An oxidant or oxidative coupling partner (aryl/alkyl electrophile) capable of undergoing oxidative
-    addition to the metal center
+  - A substrate bearing a carboxylic-acid-equivalent handle to which a bidentate auxiliary
+    can be covalently tethered
+  - The auxiliary must supply two distinct donor atoms (one N/S and one acidic NH)
+    enabling tridentate chelation after cyclometalation
+  - An oxidant or oxidative coupling partner (aryl/alkyl electrophile) capable of
+    undergoing oxidative addition to the metal center
   produces:
-  - Selective mono-functionalization at a specific unactivated sp³ C–H bond with controlled oxidation
-    state of the metal catalyst
-  - A removable auxiliary-tethered product that can be hydrolyzed to release the free functionalized acid
+  - Selective mono-functionalization at a specific unactivated sp³ C–H bond with controlled
+    oxidation state of the metal catalyst
+  - A removable auxiliary-tethered product that can be hydrolyzed to release the free
+    functionalized acid
   conflicts_with:
   - Substrates lacking any covalent attachment point for the bidentate auxiliary
-  - Reactions requiring retention of stereochemistry at the activated C–H center (partial racemization
-    observed)
-  - Substrates where the auxiliary's steric bulk prevents access to the target C–H bond (e.g., secondary
-    C–H with 2-methylthioaniline auxiliary)
+  - Reactions requiring retention of stereochemistry at the activated C–H center (partial
+    racemization observed)
+  - Substrates where the auxiliary's steric bulk prevents access to the target C–H
+    bond (e.g., secondary C–H with 2-methylthioaniline auxiliary)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A removable bidentate auxiliary is covalently tethered to a substrate to impose a tridentate
-    chelation geometry that stabilizes a high-energy oxidation state of a catalyst and saturates its coordination
-    sphere, thereby suppressing a kinetically accessible decomposition pathway and enabling selective
-    transformation of an otherwise inert bond.
+  abstract_form: 'A removable bidentate auxiliary is covalently tethered to a substrate
+    to impose a tridentate chelation geometry that stabilizes a high-energy oxidation
+    state of a catalyst and saturates its coordination sphere, thereby suppressing
+    a kinetically accessible decomposition pathway and enabling selective transformation
+    of an otherwise inert bond.
 
     '
-  before_state: 'A substrate with an inert, unactivated bond (no pre-coordinating π-system, no thermodynamically
-    favorable bond to the catalyst) and a reactive handle (e.g., carboxylic acid) available for auxiliary
-    attachment. The catalyst alone cannot selectively activate the target bond because the coordination
-    sphere remains open to parasitic pathways.
+  before_state: 'A substrate with an inert, unactivated bond (no pre-coordinating
+    π-system, no thermodynamically favorable bond to the catalyst) and a reactive
+    handle (e.g., carboxylic acid) available for auxiliary attachment. The catalyst
+    alone cannot selectively activate the target bond because the coordination sphere
+    remains open to parasitic pathways.
 
     '
-  obstacle: 'The catalyst''s coordination sphere is insufficiently saturated to (1) stabilize the high-energy
-    oxidation state required for bond-forming reductive elimination and (2) block a kinetically competitive
-    decomposition pathway (β-hydride elimination) that diverts the metallacyclic intermediate toward undesired
-    byproducts. Monodentate auxiliary tethers fail because they provide only one additional donor, leaving
-    the metal under-coordinated.
+  obstacle: 'The catalyst''s coordination sphere is insufficiently saturated to (1)
+    stabilize the high-energy oxidation state required for bond-forming reductive
+    elimination and (2) block a kinetically competitive decomposition pathway (β-hydride
+    elimination) that diverts the metallacyclic intermediate toward undesired byproducts.
+    Monodentate auxiliary tethers fail because they provide only one additional donor,
+    leaving the metal under-coordinated.
 
     '
-  transformation: 'Covalently attach a bidentate auxiliary to the substrate''s reactive handle. The auxiliary
-    supplies two donor atoms that, together with the cyclometalated carbon, form a tridentate (dianionic
-    NNC-type) ligand set around the metal. This saturates the coordination sphere, kinetically retarding
-    the decomposition pathway and thermodynamically stabilizing the elevated oxidation state, enabling
-    productive reductive elimination. After transformation, the auxiliary is cleaved by hydrolysis to
-    release the free product.
+  transformation: 'Covalently attach a bidentate auxiliary to the substrate''s reactive
+    handle. The auxiliary supplies two donor atoms that, together with the cyclometalated
+    carbon, form a tridentate (dianionic NNC-type) ligand set around the metal. This
+    saturates the coordination sphere, kinetically retarding the decomposition pathway
+    and thermodynamically stabilizing the elevated oxidation state, enabling productive
+    reductive elimination. After transformation, the auxiliary is cleaved by hydrolysis
+    to release the free product.
 
     '
-  invariant_exploited: 'Chelate effect and coordination-sphere saturation: a multidentate ligand set reduces
-    the entropic penalty of maintaining a high oxidation state and raises the kinetic barrier to ligand
-    dissociation (required for the decomposition pathway), exploiting the relationship between denticity,
-    metal oxidation state stability, and ligand-exchange kinetics.
+  invariant_exploited: 'Chelate effect and coordination-sphere saturation: a multidentate
+    ligand set reduces the entropic penalty of maintaining a high oxidation state
+    and raises the kinetic barrier to ligand dissociation (required for the decomposition
+    pathway), exploiting the relationship between denticity, metal oxidation state
+    stability, and ligand-exchange kinetics.
 
     '
-  cost_paid: 'Two extra synthetic steps (auxiliary attachment and removal); steric bulk of the auxiliary
-    restricts which bonds are accessible (selectivity trade-off between primary and secondary sites depending
-    on auxiliary choice); partial racemization at stereocenters near the activated bond; moderate yields
-    for certain coupling partners (alkylation 47–77%).
+  cost_paid: 'Two extra synthetic steps (auxiliary attachment and removal); steric
+    bulk of the auxiliary restricts which bonds are accessible (selectivity trade-off
+    between primary and secondary sites depending on auxiliary choice); partial racemization
+    at stereocenters near the activated bond; moderate yields for certain coupling
+    partners (alkylation 47–77%).
 
     '
   preconditions:
-  - Substrate must possess a covalent handle (e.g., carboxylic acid) for auxiliary tethering
-  - The auxiliary must provide at least two donor atoms including one acidic N–H for metal amide formation
-  - The target bond must be geometrically accessible to intramolecular cyclometalation (typically β to
-    the auxiliary attachment point)
-  - An oxidative coupling partner (aryl/alkyl electrophile) must be available for oxidative addition to
-    the stabilized metal intermediate
+  - Substrate must possess a covalent handle (e.g., carboxylic acid) for auxiliary
+    tethering
+  - The auxiliary must provide at least two donor atoms including one acidic N–H for
+    metal amide formation
+  - The target bond must be geometrically accessible to intramolecular cyclometalation
+    (typically β to the auxiliary attachment point)
+  - An oxidative coupling partner (aryl/alkyl electrophile) must be available for
+    oxidative addition to the stabilized metal intermediate
   failure_modes:
-  - Substrates lacking a tetherable handle cannot engage the auxiliary, leaving the catalyst unprotected
-    against decomposition pathways
-  - Steric mismatch between auxiliary bulk and target bond position (e.g., secondary C–H with a bulky
-    auxiliary) prevents cyclometalation or forces over-functionalization
-  - Stereochemical integrity is not guaranteed at chiral centers adjacent to the activated bond (racemization
-    observed)
-  - The auxiliary cleavage step may be incompatible with sensitive functional groups present in the product
+  - Substrates lacking a tetherable handle cannot engage the auxiliary, leaving the
+    catalyst unprotected against decomposition pathways
+  - Steric mismatch between auxiliary bulk and target bond position (e.g., secondary
+    C–H with a bulky auxiliary) prevents cyclometalation or forces over-functionalization
+  - Stereochemical integrity is not guaranteed at chiral centers adjacent to the activated
+    bond (racemization observed)
+  - The auxiliary cleavage step may be incompatible with sensitive functional groups
+    present in the product
 sources:
 - id: PMC-2841226
-  title: Auxiliary-Assisted Palladium-Catalyzed Arylation and Alkylation of sp 2 and sp 3 Carbon−Hydrogen
-    Bonds
+  title: Auxiliary-Assisted Palladium-Catalyzed Arylation and Alkylation of sp 2 and
+    sp 3 Carbon−Hydrogen Bonds
   url: https://doi.org/10.1021/ja910900p
 solves:
 - P-auxiliary-assisted-palladium-catalyzed-arylation-and-alk
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - beta-hydride-elimination-pathway-diversion
 - open-coordination-sphere-instability-at-high-oxidation-state

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-0803.0429
 kind: solved_problem
-title: 'Density Functional Study of LaFeAsO1−xFx : A Low Carrier Density Superconductor Near Itinerant
-  Magnetism'
+title: 'Density Functional Study of LaFeAsO1−xFx : A Low Carrier Density Superconductor
+  Near Itinerant Magnetism'
 year: 2008
 streams:
 - materials
@@ -13,170 +13,192 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: de578f029b213d9ff00fa6ffd91f10000817d9664fa7ec74f21bb1d5b09ac876
-one_sentence_insight: LaFeAsO₁₋ₓFₓ is a low carrier density, high density of states ionic metal sitting
-  on the borderline of itinerant ferromagnetism, with competing ferromagnetic and antiferromagnetic fluctuations
-  whose balance is controlled by doping level.
-the_trick: 'The Fermi energy for d⁶ Fe²⁺ lies at a pseudogap at an electron count of 6, yielding a high
-  density of states N(E_F) = 2.62 eV⁻¹ per formula unit from only 0.13 electrons per formula unit of carrier
-  density. This combination of high N(E_F) and low carrier density places the material in a unique class
-  of high-T_c superconductors: high density of states ionic metals near magnetism, where competing ferromagnetic
-  and antiferromagnetic fluctuations coexist and doping tunes the balance.'
-counterfactual: If the Fermi energy were shifted away from the pseudogap — for instance by replacing As
-  with the lighter P (as in LaFePO) or by changing the transition metal to Ni (as in LaNiPO) — the density
-  of states and magnetic proximity would change dramatically, and LaNiPO in particular shows much lower
-  susceptibility for both ferromagnetic and antiferromagnetic fluctuations and a very different electronic
+one_sentence_insight: LaFeAsO₁₋ₓFₓ is a low carrier density, high density of states
+  ionic metal sitting on the borderline of itinerant ferromagnetism, with competing
+  ferromagnetic and antiferromagnetic fluctuations whose balance is controlled by
+  doping level.
+the_trick: 'The Fermi energy for d⁶ Fe²⁺ lies at a pseudogap at an electron count
+  of 6, yielding a high density of states N(E_F) = 2.62 eV⁻¹ per formula unit from
+  only 0.13 electrons per formula unit of carrier density. This combination of high
+  N(E_F) and low carrier density places the material in a unique class of high-T_c
+  superconductors: high density of states ionic metals near magnetism, where competing
+  ferromagnetic and antiferromagnetic fluctuations coexist and doping tunes the balance.'
+counterfactual: If the Fermi energy were shifted away from the pseudogap — for instance
+  by replacing As with the lighter P (as in LaFePO) or by changing the transition
+  metal to Ni (as in LaNiPO) — the density of states and magnetic proximity would
+  change dramatically, and LaNiPO in particular shows much lower susceptibility for
+  both ferromagnetic and antiferromagnetic fluctuations and a very different electronic
   structure.
 enabling_conditions:
-- Layered crystal structure with distinct LaO and FeAs layers providing quasi-2D electronic confinement
-- Fe d⁶ electron count placing E_F at a pseudogap produced by competition between As tetrahedral crystal
-  field and direct Fe–Fe interaction
-- Low carrier density (0.13 electrons per formula unit) enabling compensated semimetal with equal electron
-  and hole Fermi surface volumes
-- Dual independent LAPW codes (in-house and WIEN2K) cross-checked against Quantum ESPRESSO phonon calculations
-  for robustness
-- Fixed spin moment methodology resolving the borderline magnetic state with sub-0.1 μ_B/Fe precision
+- Layered crystal structure with distinct LaO and FeAs layers providing quasi-2D electronic
+  confinement
+- Fe d⁶ electron count placing E_F at a pseudogap produced by competition between
+  As tetrahedral crystal field and direct Fe–Fe interaction
+- Low carrier density (0.13 electrons per formula unit) enabling compensated semimetal
+  with equal electron and hole Fermi surface volumes
+- Dual independent LAPW codes (in-house and WIEN2K) cross-checked against Quantum
+  ESPRESSO phonon calculations for robustness
+- Fixed spin moment methodology resolving the borderline magnetic state with sub-0.1
+  μ_B/Fe precision
 problem_structure:
-  objects: Layered ionic crystal LaFeAsO with Fe²⁺ (d⁶) ions in a quasi-2D metallic sheet, described by
-    Bloch bands from Fe d-states, As p-states, and O p-states; Fermi surface sheets (electron cylinders
-    at M–A, hole cylinders at zone center, 3D hole pocket at Z); spin susceptibility tensor; phonon dispersion
-    spectrum.
-  unknown: The electronic ground state near E_F — specifically the density of states N(E_F), Fermi surface
-    topology, carrier density, magnetic proximity (ferromagnetic vs antiferromagnetic), and the Stoner
-    enhancement factor connecting bare and measured susceptibility.
-  constraints: Charge neutrality requires equal electron and hole Fermi surface volumes (compensated semimetal).
-    The As height parameter z_As controls band ordering near E_F with sensitivity δz_As = 0.04 (0.035
-    Å). The material must satisfy crystal symmetry of the ZrCuSiAs structure type with space group P4/nmm.
-    LDA and GGA functionals must give consistent results for conclusions to be robust.
-  objective: Identify whether LaFeAsO is a conventional or unconventional superconductor by determining
-    its electronic structure regime — specifically whether it is a high-N(E_F) metal near a magnetic quantum
-    critical point, and how competing ferromagnetic and antiferromagnetic spin fluctuations mediate or
-    suppress pairing.
-  regime: Low carrier density, quasi-2D correlated metal regime near an itinerant ferromagnetic quantum
-    critical point, with moderate Stoner renormalization factor (~6) and Debye temperature Θ_D = 340 K.
-    The relevant energy scale for magnetic crossover is ~30 K.
-  invariants: Total electron count per formula unit (d⁶ Fe²⁺) is fixed by stoichiometry. The compensated
-    semimetal condition (equal electron and hole volumes) is enforced by charge neutrality. The pseudogap
-    position at 6 d-electrons is set by the crystal field geometry and Fe–Fe hybridization, robust across
-    LDA and GGA functionals.
+  objects: Layered ionic crystal LaFeAsO with Fe²⁺ (d⁶) ions in a quasi-2D metallic
+    sheet, described by Bloch bands from Fe d-states, As p-states, and O p-states;
+    Fermi surface sheets (electron cylinders at M–A, hole cylinders at zone center,
+    3D hole pocket at Z); spin susceptibility tensor; phonon dispersion spectrum.
+  unknown: The electronic ground state near E_F — specifically the density of states
+    N(E_F), Fermi surface topology, carrier density, magnetic proximity (ferromagnetic
+    vs antiferromagnetic), and the Stoner enhancement factor connecting bare and measured
+    susceptibility.
+  constraints: Charge neutrality requires equal electron and hole Fermi surface volumes
+    (compensated semimetal). The As height parameter z_As controls band ordering near
+    E_F with sensitivity δz_As = 0.04 (0.035 Å). The material must satisfy crystal
+    symmetry of the ZrCuSiAs structure type with space group P4/nmm. LDA and GGA functionals
+    must give consistent results for conclusions to be robust.
+  objective: Identify whether LaFeAsO is a conventional or unconventional superconductor
+    by determining its electronic structure regime — specifically whether it is a
+    high-N(E_F) metal near a magnetic quantum critical point, and how competing ferromagnetic
+    and antiferromagnetic spin fluctuations mediate or suppress pairing.
+  regime: Low carrier density, quasi-2D correlated metal regime near an itinerant
+    ferromagnetic quantum critical point, with moderate Stoner renormalization factor
+    (~6) and Debye temperature Θ_D = 340 K. The relevant energy scale for magnetic
+    crossover is ~30 K.
+  invariants: Total electron count per formula unit (d⁶ Fe²⁺) is fixed by stoichiometry.
+    The compensated semimetal condition (equal electron and hole volumes) is enforced
+    by charge neutrality. The pseudogap position at 6 d-electrons is set by the crystal
+    field geometry and Fe–Fe hybridization, robust across LDA and GGA functionals.
 failed_attempts:
-- approach: Applying cuprate superconductor intuition (high carrier concentration, large Fermi surfaces
-    near half filling) to iron pnictides
+- approach: Applying cuprate superconductor intuition (high carrier concentration,
+    large Fermi surfaces near half filling) to iron pnictides
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Cuprate superconductors operate in a fundamentally different electronic regime with high
-    carrier concentration near half filling and lower density of states, whereas LaFeAsO is a low carrier
-    concentration, high density of states superconductor, making cuprate-based reasoning misleading for
-    understanding the pairing mechanism.
+  why_it_failed: Cuprate superconductors operate in a fundamentally different electronic
+    regime with high carrier concentration near half filling and lower density of
+    states, whereas LaFeAsO is a low carrier concentration, high density of states
+    superconductor, making cuprate-based reasoning misleading for understanding the
+    pairing mechanism.
   span: s:009
-- approach: Assuming LaFeAsO is strongly ferromagnetic and applying ferromagnetic spin fluctuation pairing
-    models
+- approach: Assuming LaFeAsO is strongly ferromagnetic and applying ferromagnetic
+    spin fluctuation pairing models
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Ferromagnetic spin fluctuations are strongly pair-breaking for singlet superconductivity
-    in both s-wave and d-wave channels, so if LaFeAsO were strongly ferromagnetic, conventional superconductivity
-    would be suppressed; however, the experimental susceptibility χ(T) is weakly temperature dependent
-    between 20 K and 300 K, implying a Stoner renormalization of at least 6 but not definitively placing
-    the material on the ferromagnetic side of the instability.
+  why_it_failed: Ferromagnetic spin fluctuations are strongly pair-breaking for singlet
+    superconductivity in both s-wave and d-wave channels, so if LaFeAsO were strongly
+    ferromagnetic, conventional superconductivity would be suppressed; however, the
+    experimental susceptibility χ(T) is weakly temperature dependent between 20 K
+    and 300 K, implying a Stoner renormalization of at least 6 but not definitively
+    placing the material on the ferromagnetic side of the instability.
   span: s:012
-- approach: Relying on a single density functional calculation without cross-validation across codes or
-    functionals
+- approach: Relying on a single density functional calculation without cross-validation
+    across codes or functionals
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The small ferromagnetic moment of 0.08 μ_B/Fe is below the precision of any single calculation,
-    and bands near E_F are sensitive to the As height parameter (δz_As = 0.04), so without dual-code and
-    dual-functional cross-checking the borderline magnetic conclusion and Fermi surface topology could
-    not be reliably established.
+  why_it_failed: The small ferromagnetic moment of 0.08 μ_B/Fe is below the precision
+    of any single calculation, and bands near E_F are sensitive to the As height parameter
+    (δz_As = 0.04), so without dual-code and dual-functional cross-checking the borderline
+    magnetic conclusion and Fermi surface topology could not be reliably established.
   span: s:011
 operator_interface:
   requires:
-  - A layered crystalline structure with distinct sub-layers hosting different orbital manifolds (d-pnictogen,
-    d-metal, p-chalcogenide)
-  - A transition-metal ion count near a pseudogap in the orbital-resolved density of states
-  - Access to both bare and renormalized susceptibilities (or Stoner exchange integral) to quantify magnetic
-    proximity
+  - A layered crystalline structure with distinct sub-layers hosting different orbital
+    manifolds (d-pnictogen, d-metal, p-chalcogenide)
+  - A transition-metal ion count near a pseudogap in the orbital-resolved density
+    of states
+  - Access to both bare and renormalized susceptibilities (or Stoner exchange integral)
+    to quantify magnetic proximity
   produces:
-  - A compensated semimetal Fermi surface with quantified electron and hole pocket volumes and carrier
-    density per formula unit
-  - A Stoner enhancement factor χ_exp/χ₀ = (1 − N(E_F)·I)⁻¹ quantifying proximity to a ferromagnetic quantum
-    critical point
-  - A doping-response map showing how carrier injection shrinks specific Fermi surface sheets and shifts
-    magnetic balance
+  - A compensated semimetal Fermi surface with quantified electron and hole pocket
+    volumes and carrier density per formula unit
+  - A Stoner enhancement factor χ_exp/χ₀ = (1 − N(E_F)·I)⁻¹ quantifying proximity
+    to a ferromagnetic quantum critical point
+  - A doping-response map showing how carrier injection shrinks specific Fermi surface
+    sheets and shifts magnetic balance
   conflicts_with:
-  - Systems where the Fermi energy is far from any pseudogap, yielding low N(E_F) and no magnetic borderline
-    (e.g., Ni-analog with large 2D Fermi surfaces)
-  - Structures where small internal-coordinate shifts (δz < 0.05 reduced) cause qualitative Fermi surface
-    topology changes, destroying quantitative transferability
+  - Systems where the Fermi energy is far from any pseudogap, yielding low N(E_F)
+    and no magnetic borderline (e.g., Ni-analog with large 2D Fermi surfaces)
+  - Structures where small internal-coordinate shifts (δz < 0.05 reduced) cause qualitative
+    Fermi surface topology changes, destroying quantitative transferability
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: pseudogap_fermi_level_coincidence
-  abstract_form: 'Identify a material whose Fermi energy coincides with a pseudogap in the orbital-resolved
-    density of states at a specific integer electron count, yielding simultaneously high N(E_F) and low
-    carrier density, then map the resulting Stoner-enhanced magnetic susceptibility to determine proximity
-    to a ferromagnetic quantum critical point and track how carrier doping shifts the magnetic balance.
+  abstract_form: 'Identify a material whose Fermi energy coincides with a pseudogap
+    in the orbital-resolved density of states at a specific integer electron count,
+    yielding simultaneously high N(E_F) and low carrier density, then map the resulting
+    Stoner-enhanced magnetic susceptibility to determine proximity to a ferromagnetic
+    quantum critical point and track how carrier doping shifts the magnetic balance.
 
     '
-  before_state: 'A layered crystalline system with a transition-metal ion whose d-orbital manifold hosts
-    a pseudogap at integer filling, but with no quantitative knowledge of whether the Fermi level sits
-    at or away from that pseudogap, and with competing intuitions from a different class of superconductors
-    (high carrier density, low N(E_F)) suggesting the system should not superconduct.
+  before_state: 'A layered crystalline system with a transition-metal ion whose d-orbital
+    manifold hosts a pseudogap at integer filling, but with no quantitative knowledge
+    of whether the Fermi level sits at or away from that pseudogap, and with competing
+    intuitions from a different class of superconductors (high carrier density, low
+    N(E_F)) suggesting the system should not superconduct.
 
     '
-  obstacle: 'The dominant theoretical framework for high-T_c superconductivity assumes high carrier concentration
-    and large Fermi surfaces; applying it to a low-carrier-density, high-density-of-states system leads
-    to incorrect predictions about pairing mechanisms. Additionally, ferromagnetic spin fluctuations are
-    pair-breaking for singlet superconductivity, so if the system were strongly ferromagnetic, conventional
-    pairing would be suppressed — creating a paradox that requires resolving the exact magnetic proximity
-    from first principles.
+  obstacle: 'The dominant theoretical framework for high-T_c superconductivity assumes
+    high carrier concentration and large Fermi surfaces; applying it to a low-carrier-density,
+    high-density-of-states system leads to incorrect predictions about pairing mechanisms.
+    Additionally, ferromagnetic spin fluctuations are pair-breaking for singlet superconductivity,
+    so if the system were strongly ferromagnetic, conventional pairing would be suppressed
+    — creating a paradox that requires resolving the exact magnetic proximity from
+    first principles.
 
     '
-  transformation: 'Compute the orbital-resolved band structure and density of states via first-principles
-    DFT (LDA and GGA cross-checked with two independent LAPW codes), identify the pseudogap position in
-    the d-manifold, verify that E_F coincides with it at the relevant integer electron count, extract
-    the five-sheet Fermi surface topology and carrier density, compute the bare susceptibility χ₀ and
-    Stoner enhancement factor (1 − N(E_F)·I)⁻¹, and perform fixed-spin-moment calculations to map the
-    ferromagnetic borderline and antiferromagnetic crossover as a function of doping level.
+  transformation: 'Compute the orbital-resolved band structure and density of states
+    via first-principles DFT (LDA and GGA cross-checked with two independent LAPW
+    codes), identify the pseudogap position in the d-manifold, verify that E_F coincides
+    with it at the relevant integer electron count, extract the five-sheet Fermi surface
+    topology and carrier density, compute the bare susceptibility χ₀ and Stoner enhancement
+    factor (1 − N(E_F)·I)⁻¹, and perform fixed-spin-moment calculations to map the
+    ferromagnetic borderline and antiferromagnetic crossover as a function of doping
+    level.
 
     '
-  invariant_exploited: 'Charge neutrality in a compensated semimetal enforces equal enclosed electron
-    and hole Fermi surface volumes (0.13 e⁻/f.u. each), providing a self-consistency check on the band
-    calculation. The pseudogap at integer d-electron count is a structural feature of the tetrahedral
-    crystal field competing with direct inter-site orbital overlap, making N(E_F) robustly high when E_F
-    is pinned there.
+  invariant_exploited: 'Charge neutrality in a compensated semimetal enforces equal
+    enclosed electron and hole Fermi surface volumes (0.13 e⁻/f.u. each), providing
+    a self-consistency check on the band calculation. The pseudogap at integer d-electron
+    count is a structural feature of the tetrahedral crystal field competing with
+    direct inter-site orbital overlap, making N(E_F) robustly high when E_F is pinned
+    there.
 
     '
-  cost_paid: 'Full-potential LAPW calculations with two independent codes plus a separate pseudopotential
-    code for phonons; sensitivity of bands near E_F to internal coordinate z_As at the 0.035 Å level means
-    quantitative Fermi surface predictions are fragile to small structural changes; the small ferromagnetic
-    moment (0.08 μ_B/Fe) is below computational precision, limiting the conclusion to "borderline" rather
-    than definitively ferromagnetic or paramagnetic.
+  cost_paid: 'Full-potential LAPW calculations with two independent codes plus a separate
+    pseudopotential code for phonons; sensitivity of bands near E_F to internal coordinate
+    z_As at the 0.035 Å level means quantitative Fermi surface predictions are fragile
+    to small structural changes; the small ferromagnetic moment (0.08 μ_B/Fe) is below
+    computational precision, limiting the conclusion to "borderline" rather than definitively
+    ferromagnetic or paramagnetic.
 
     '
   preconditions:
-  - A layered crystal structure with well-separated sub-layers enabling quasi-2D band formation
-  - A transition-metal d-manifold with a pseudogap at or near the relevant integer electron count
-  - Validity of DFT-LDA/GGA for the correlated d-electron system (Stoner renormalization factor ~6 indicates
-    moderate but not extreme correlation)
-  - Experimental lattice parameters available as input to avoid structural relaxation ambiguity
+  - A layered crystal structure with well-separated sub-layers enabling quasi-2D band
+    formation
+  - A transition-metal d-manifold with a pseudogap at or near the relevant integer
+    electron count
+  - Validity of DFT-LDA/GGA for the correlated d-electron system (Stoner renormalization
+    factor ~6 indicates moderate but not extreme correlation)
+  - Experimental lattice parameters available as input to avoid structural relaxation
+    ambiguity
   failure_modes:
-  - If the Fermi energy is shifted away from the pseudogap (e.g., by substituting the pnictogen with a
-    lighter element), N(E_F) drops dramatically and the magnetic borderline vanishes
-  - If the transition metal is changed to one with a different d-count (e.g., Ni²⁺ d⁸), the orbital manifold
-    restructures entirely, producing large 2D Fermi surfaces and low susceptibility incompatible with
-    the same mechanism
-  - Small structural perturbations (δz_As ~ 0.04 reduced) can qualitatively change Fermi surface topology,
-    making quantitative predictions non-transferable across chemical substitutions within the family
-  - The Stoner enhancement factor diverges as 1 − N(E_F)·I → 0, but DFT-LDA/GGA cannot capture the resulting
-    quantum-critical fluctuations beyond mean-field, limiting predictive power exactly at the critical
-    point
+  - If the Fermi energy is shifted away from the pseudogap (e.g., by substituting
+    the pnictogen with a lighter element), N(E_F) drops dramatically and the magnetic
+    borderline vanishes
+  - If the transition metal is changed to one with a different d-count (e.g., Ni²⁺
+    d⁸), the orbital manifold restructures entirely, producing large 2D Fermi surfaces
+    and low susceptibility incompatible with the same mechanism
+  - Small structural perturbations (δz_As ~ 0.04 reduced) can qualitatively change
+    Fermi surface topology, making quantitative predictions non-transferable across
+    chemical substitutions within the family
+  - The Stoner enhancement factor diverges as 1 − N(E_F)·I → 0, but DFT-LDA/GGA cannot
+    capture the resulting quantum-critical fluctuations beyond mean-field, limiting
+    predictive power exactly at the critical point
 sources:
 - id: ARXIV-0803.0429
-  title: 'Density Functional Study of LaFeAsO1−xFx : A Low Carrier Density Superconductor Near Itinerant
-    Magnetism'
+  title: 'Density Functional Study of LaFeAsO1−xFx : A Low Carrier Density Superconductor
+    Near Itinerant Magnetism'
   url: https://doi.org/10.1103/physrevlett.100.237003
 solves:
 - P-density-functional-study-of-lafeaso1-xfx-a-low-carrier-d
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - cuprate_intuition_misapplied_to_low_carrier_densities
 - ferromagnetic_fluctuation_pairbreaking_paradox

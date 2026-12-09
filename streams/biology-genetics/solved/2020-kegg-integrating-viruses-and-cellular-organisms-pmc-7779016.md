@@ -168,8 +168,7 @@ sources:
   url: https://doi.org/10.1093/nar/gkaa970
 solves:
 - P-kegg-integrating-viruses-and-cellular-organisms
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - fragmented-per-instance-knowledge-blocking-generalization
 depends_on: []

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6517429
 kind: solved_problem
-title: A strongly adhesive hemostatic hydrogel for the repair of arterial and heart bleeds
+title: A strongly adhesive hemostatic hydrogel for the repair of arterial and heart
+  bleeds
 year: 2019
 streams:
 - materials
@@ -12,165 +13,178 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 37e6bae960364953d9b8693a962e62ba44d179890a2b578979fa8bc6255eb8a1
-one_sentence_insight: Adding GelMA to a slow-curing HA-NB adhesive cuts gelation from over 20 seconds
-  to 1.4 s while creating a dual covalent network that seals high-pressure cardiac wounds.
-the_trick: GelMA photo-crosslinks almost instantly under UV, forming a fast internal polymer network that
-  solidifies before blood can wash it away, while HA-NB simultaneously generates reactive aldehyde groups
-  that bond to tissue proteins via Schiff-base chemistry at the interface. The result is two independent
-  crosslinked networks—one bulk GelMA network for speed and one interfacial Schiff-base network for adhesion—that
+one_sentence_insight: Adding GelMA to a slow-curing HA-NB adhesive cuts gelation from
+  over 20 seconds to 1.4 s while creating a dual covalent network that seals high-pressure
+  cardiac wounds.
+the_trick: GelMA photo-crosslinks almost instantly under UV, forming a fast internal
+  polymer network that solidifies before blood can wash it away, while HA-NB simultaneously
+  generates reactive aldehyde groups that bond to tissue proteins via Schiff-base
+  chemistry at the interface. The result is two independent crosslinked networks—one
+  bulk GelMA network for speed and one interfacial Schiff-base network for adhesion—that
   together yield mechanical strength far exceeding either network alone.
-counterfactual: Without GelMA, HA-NB alone polymerizes too slowly (>20 s), so arterial blood flow washes
-  away the unpolymerized material before any bond forms. Without HA-NB, GelMA alone bonds only weakly
-  at wound edges and is expelled as a plug under pulsing pressure.
+counterfactual: Without GelMA, HA-NB alone polymerizes too slowly (>20 s), so arterial
+  blood flow washes away the unpolymerized material before any bond forms. Without
+  HA-NB, GelMA alone bonds only weakly at wound edges and is expelled as a plug under
+  pulsing pressure.
 enabling_conditions:
-- UV irradiation at 365 nm and 30 mW/cm² intensity sufficient to trigger both GelMA methacrylate polymerization
-  and HA-NB nitro-to-aldehyde conversion simultaneously
+- UV irradiation at 365 nm and 30 mW/cm² intensity sufficient to trigger both GelMA
+  methacrylate polymerization and HA-NB nitro-to-aldehyde conversion simultaneously
 - LAP photo-initiator at 0.1% w/v to enable rapid radical generation for GelMA crosslinking
-- Presence of tissue-surface amino groups (proteins, proteoglycans) to react with photo-generated HA-NB
-  aldehydes for Schiff-base adhesion
-- GelMA-to-HA-NB concentration ratio mimicking extracellular matrix collagen-to-GAG ratio for biomimetic
-  mechanical compatibility
-- Nanoscale porous hydrogel structure that absorbs wound exudates to concentrate platelets and red blood
-  cells for biological sealing
+- Presence of tissue-surface amino groups (proteins, proteoglycans) to react with
+  photo-generated HA-NB aldehydes for Schiff-base adhesion
+- GelMA-to-HA-NB concentration ratio mimicking extracellular matrix collagen-to-GAG
+  ratio for biomimetic mechanical compatibility
+- Nanoscale porous hydrogel structure that absorbs wound exudates to concentrate platelets
+  and red blood cells for biological sealing
 problem_structure:
-  objects: A three-component photo-crosslinkable hydrogel system (GelMA, HA-NB, LAP) applied to wet, pulsing
-    arterial or cardiac tissue surfaces under blood flow.
-  unknown: The optimal hydrogel formulation and crosslinking kinetics that achieve rapid gelation, strong
-    wet-tissue adhesion, and burst-pressure resistance sufficient to stop arterial bleeding.
-  constraints: Gelation must complete before blood flow washes away unpolymerized material (sub-2-second
-    gel point). Adhesion must survive pulsing arterial pressure (60–160 mmHg systolic). The material must
-    be biocompatible for tissue regeneration. UV penetration depth limits applicability to accessible
-    wound geometries.
-  objective: Maximize burst pressure and adhesion strength while minimizing gelation time, subject to
-    biocompatibility and tissue-mimicking composition constraints.
-  regime: High-pressure arterial and cardiac wound sealing in vivo (pulsing pressures 60–160 mmHg, wound
-    sizes 4–6 mm), operating at the boundary between gelation kinetics and blood-flow washout timescales.
-  invariants: The Schiff-base (C=N) interfacial bond chemistry is conserved across concentrations. The
-    dual-network architecture (bulk GelMA + interfacial Schiff-base) is the structural invariant. The
-    concentration ratio between GelMA and HA-NB is held proportional (4:1) across low and high formulations.
+  objects: A three-component photo-crosslinkable hydrogel system (GelMA, HA-NB, LAP)
+    applied to wet, pulsing arterial or cardiac tissue surfaces under blood flow.
+  unknown: The optimal hydrogel formulation and crosslinking kinetics that achieve
+    rapid gelation, strong wet-tissue adhesion, and burst-pressure resistance sufficient
+    to stop arterial bleeding.
+  constraints: Gelation must complete before blood flow washes away unpolymerized
+    material (sub-2-second gel point). Adhesion must survive pulsing arterial pressure
+    (60–160 mmHg systolic). The material must be biocompatible for tissue regeneration.
+    UV penetration depth limits applicability to accessible wound geometries.
+  objective: Maximize burst pressure and adhesion strength while minimizing gelation
+    time, subject to biocompatibility and tissue-mimicking composition constraints.
+  regime: High-pressure arterial and cardiac wound sealing in vivo (pulsing pressures
+    60–160 mmHg, wound sizes 4–6 mm), operating at the boundary between gelation kinetics
+    and blood-flow washout timescales.
+  invariants: The Schiff-base (C=N) interfacial bond chemistry is conserved across
+    concentrations. The dual-network architecture (bulk GelMA + interfacial Schiff-base)
+    is the structural invariant. The concentration ratio between GelMA and HA-NB is
+    held proportional (4:1) across low and high formulations.
 failed_attempts:
 - approach: Cyanoacrylate (CA) adhesive for vascular anastomosis
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Cyanoacrylate solidifies immediately upon contact with water, making it cytotoxic and
-    unable to form a conformal bond on wet tissue surfaces, which are the exact conditions of arterial
-    and cardiac wounds.
+  why_it_failed: Cyanoacrylate solidifies immediately upon contact with water, making
+    it cytotoxic and unable to form a conformal bond on wet tissue surfaces, which
+    are the exact conditions of arterial and cardiac wounds.
   span: s:005
 - approach: HA-NB polymer alone (without GelMA) for tissue adhesion
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: HA-NB alone required more than 20 seconds to polymerize, far exceeding the timescale
-    of arterial blood flow, so unpolymerized material was washed away before any Schiff-base bonds could
-    form at the tissue interface.
+  why_it_failed: HA-NB alone required more than 20 seconds to polymerize, far exceeding
+    the timescale of arterial blood flow, so unpolymerized material was washed away
+    before any Schiff-base bonds could form at the tissue interface.
   span: s:007
-- approach: Existing hemostatic agents (fibrin glue, gelatin, collagen, oxidized cellulose, zeolites,
-    peptides, polymers)
+- approach: Existing hemostatic agents (fibrin glue, gelatin, collagen, oxidized cellulose,
+    zeolites, peptides, polymers)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These agents collectively failed for aortic and heart trauma due to slow hemostatic performance,
-    poor adhesion to wet tissue surfaces, and bonding mechanics that were either too weak or too inflexible
-    to withstand pulsing arterial pressure.
+  why_it_failed: These agents collectively failed for aortic and heart trauma due
+    to slow hemostatic performance, poor adhesion to wet tissue surfaces, and bonding
+    mechanics that were either too weak or too inflexible to withstand pulsing arterial
+    pressure.
   span: s:004
 operator_interface:
   requires:
-  - A substrate surface bearing reactive nucleophilic groups (e.g., primary amines) for interfacial covalent
-    bonding
-  - An external trigger field (e.g., UV) deliverable uniformly to the entire bonding interface
-  - At least two crosslinkable polymer species with non-overlapping reaction chemistries (one fast-gelling,
-    one interfacial)
+  - A substrate surface bearing reactive nucleophilic groups (e.g., primary amines)
+    for interfacial covalent bonding
+  - An external trigger field (e.g., UV) deliverable uniformly to the entire bonding
+    interface
+  - At least two crosslinkable polymer species with non-overlapping reaction chemistries
+    (one fast-gelling, one interfacial)
   produces:
-  - A dual covalent network (internal + interfacial) with burst strength exceeding the target operating
-    pressure
+  - A dual covalent network (internal + interfacial) with burst strength exceeding
+    the target operating pressure
   - Sub-second gelation kinetics competitive with adversarial fluid washout
   conflicts_with:
-  - Trigger field cannot penetrate to all interface regions (deep, irregular, or shadowed geometries)
-  - Substrate lacks reactive groups for interfacial covalent bonding (Schiff-base or equivalent chemistry
-    unavailable)
-  - Operating pressure exceeds the bulk cohesive strength of the denser network (failure shifts from adhesion
-    to gel rupture)
+  - Trigger field cannot penetrate to all interface regions (deep, irregular, or shadowed
+    geometries)
+  - Substrate lacks reactive groups for interfacial covalent bonding (Schiff-base
+    or equivalent chemistry unavailable)
+  - Operating pressure exceeds the bulk cohesive strength of the denser network (failure
+    shifts from adhesion to gel rupture)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: dual_network_kinetic_competition
-  abstract_form: 'Introduce a fast-triggered polymer network alongside a slower interfacial-bonding polymer
-    so that the fast network
+  abstract_form: 'Introduce a fast-triggered polymer network alongside a slower interfacial-bonding
+    polymer so that the fast network
 
-    achieves structural integrity before the adversarial environment destroys the unbound material, while
-    the slow
+    achieves structural integrity before the adversarial environment destroys the
+    unbound material, while the slow
 
     network simultaneously forms covalent bonds with the substrate interface.
 
     '
-  before_state: 'A single-component reactive system whose interfacial adhesion chemistry is sound but
-    whose gelation kinetics are
+  before_state: 'A single-component reactive system whose interfacial adhesion chemistry
+    is sound but whose gelation kinetics are
 
-    too slow relative to the adversarial flow rate; the material is washed away before bonds form.
+    too slow relative to the adversarial flow rate; the material is washed away before
+    bonds form.
 
     '
-  obstacle: 'Kinetic mismatch — the timescale for interfacial bond formation exceeds the timescale at
-    which the adversarial
+  obstacle: 'Kinetic mismatch — the timescale for interfacial bond formation exceeds
+    the timescale at which the adversarial
 
-    environment (flow, pressure) removes unbound material, making single-network adhesion impossible regardless
-    of
+    environment (flow, pressure) removes unbound material, making single-network adhesion
+    impossible regardless of
 
     bond strength.
 
     '
-  transformation: 'Add a second polymer species with a faster crosslinking pathway (triggered by the same
-    external stimulus) that
+  transformation: 'Add a second polymer species with a faster crosslinking pathway
+    (triggered by the same external stimulus) that
 
-    forms an internal network independently of the substrate, achieving gel point in << the washout timescale;
+    forms an internal network independently of the substrate, achieving gel point
+    in << the washout timescale;
 
-    the original polymer then continues to form interfacial covalent bonds within the now-stable matrix,
-    yielding
+    the original polymer then continues to form interfacial covalent bonds within
+    the now-stable matrix, yielding
 
     two simultaneous covalent networks with synergistic mechanical strength.
 
     '
-  invariant_exploited: 'Orthogonality of reaction chemistries — the fast network''s crosslinking pathway
-    (e.g., radical polymerization of
+  invariant_exploited: 'Orthogonality of reaction chemistries — the fast network''s
+    crosslinking pathway (e.g., radical polymerization of
 
-    methacrylate groups) proceeds without consuming the reactive functional groups (e.g., nitro-to-aldehyde
-    conversion)
+    methacrylate groups) proceeds without consuming the reactive functional groups
+    (e.g., nitro-to-aldehyde conversion)
 
-    required by the slow interfacial pathway, allowing both networks to form concurrently under a single
-    external trigger.
+    required by the slow interfacial pathway, allowing both networks to form concurrently
+    under a single external trigger.
 
     '
-  cost_paid: 'Requires UV irradiation at a specific wavelength and intensity; penetration depth is limited,
-    restricting applicability
+  cost_paid: 'Requires UV irradiation at a specific wavelength and intensity; penetration
+    depth is limited, restricting applicability
 
-    to geometries where the trigger field reaches all interface regions uniformly. Additionally, the bulk
-    mechanical
+    to geometries where the trigger field reaches all interface regions uniformly.
+    Additionally, the bulk mechanical
 
-    strength of the denser network becomes the ultimate failure ceiling (gel rupture rather than adhesion
-    failure),
+    strength of the denser network becomes the ultimate failure ceiling (gel rupture
+    rather than adhesion failure),
 
     capping maximum sustainable pressure.
 
     '
   preconditions:
-  - At least two polymer species with non-overlapping, trigger-compatible crosslinking chemistries must
-    be available
-  - The substrate surface must present reactive groups complementary to the slower interfacial chemistry
+  - At least two polymer species with non-overlapping, trigger-compatible crosslinking
+    chemistries must be available
+  - The substrate surface must present reactive groups complementary to the slower
+    interfacial chemistry
   - The external trigger must be deliverable uniformly across the entire bonding interface
-  - The fast network's gelation time must be strictly less than the adversarial washout timescale
+  - The fast network's gelation time must be strictly less than the adversarial washout
+    timescale
   failure_modes:
-  - Trigger field cannot penetrate deep or irregular wound geometries, leaving regions unpolymerized and
-    vulnerable to washout
-  - Substrate lacks reactive groups for interfacial covalent bonding, reducing the system to a purely
-    mechanical plug with no chemical adhesion
-  - Operating pressure exceeds the cohesive strength of the internal network, causing bulk gel rupture
-    before interfacial debonding
-  - Excessive concentration of the fast-gelling component may phase-separate or quench the slower interfacial
-    chemistry
+  - Trigger field cannot penetrate deep or irregular wound geometries, leaving regions
+    unpolymerized and vulnerable to washout
+  - Substrate lacks reactive groups for interfacial covalent bonding, reducing the
+    system to a purely mechanical plug with no chemical adhesion
+  - Operating pressure exceeds the cohesive strength of the internal network, causing
+    bulk gel rupture before interfacial debonding
+  - Excessive concentration of the fast-gelling component may phase-separate or quench
+    the slower interfacial chemistry
 sources:
 - id: PMC-6517429
-  title: A strongly adhesive hemostatic hydrogel for the repair of arterial and heart bleeds
+  title: A strongly adhesive hemostatic hydrogel for the repair of arterial and heart
+    bleeds
   url: https://doi.org/10.1038/s41467-019-10004-7
 solves:
 - P-a-strongly-adhesive-hemostatic-hydrogel-for-the-repair-o
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - kinetic-mismatch-adhesion-vs-adversarial-flow
 depends_on: []
