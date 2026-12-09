@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:47 UTC] `ARXIV-2203.10059` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a comprehensive experimental characterization study of a new material system (Pt/Co/Mn multilayers), reporting structural (XRR)
 - [2026-12-08 23:53 UTC] `ARXIV-2204.09811` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=renormalization_or_coarse_graining)
 - [2026-12-09 00:00 UTC] `ARXIV-1103.0489` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:12 UTC] `ARXIV-1105.5827` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-09 00:52 UTC] `ARXIV-2111.13395` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 00:57 UTC] `ARXIV-2012.02095` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 18, in <module>\nAssertionError: All current densities must be positive'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:00 UTC] `ARXIV-2007.06342` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
+- [2026-12-09 01:13 UTC] `ARXIV-2010.06600` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!

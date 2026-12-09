@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2403.18607",
+  "md_path": "streams/ai-solved-science/solved/2024-spikewhisper-temporal-spike-backdoor-attacks-on-federated-neuromorph-arxiv-2403.18607.md",
+  "md_sha256": "78a628dedd7e14230aa83e3a0ef2ef0ab99c5f5686102fb21827cbecc21e0d43",
+  "source_sha256": "184f62bdda0fbb8bc24a287dec5d1725d72de59c1b29f64353276a4a84a729c7",
+  "canonical_title": "Spikewhisper: Temporal Spike Backdoor Attacks on Federated Neuromorphic Learning over Low-power Devices",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:15:27.642207+00:00"
+}
