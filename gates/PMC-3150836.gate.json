@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3150836",
+  "md_path": "streams/biology-genetics/solved/2010-epigenetic-memory-in-induced-pluripotent-stem-cells-pmc-3150836.md",
+  "md_sha256": "e4ed9a4d63fe390a9388cb31ce01d6da9ed46f7d2c7b1a788137475d08f0eb38",
+  "source_sha256": "47a40f69d152249ff36e100119032ace71c8a2bcd326fcd1a55e61b36a750c22",
+  "canonical_title": "Epigenetic memory in induced pluripotent stem cells",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:10:21.886131+00:00"
+}
