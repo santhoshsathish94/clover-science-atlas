@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2859951",
   "md_path": "streams/medicine/solved/2009-identification-and-importance-of-brown-adipose-tissue-in-adult-human-pmc-2859951.md",
-  "md_sha256": "9ff1896a23e57e0b6b40d0852d7183e1a4f6be592d27cc26f8e62e463fef45eb",
+  "md_sha256": "aaf7785d10ba28a073b74ac56c2325d59efa25e33e1a3fb65169941eec2fa291",
   "source_sha256": "9207025762c2ccbc4f6c596b5d61d2167c2abe97d8eabf4a44994f75448793f2",
   "canonical_title": "Identification and Importance of Brown Adipose Tissue in Adult Humans",
   "canonical_year": 2009,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:15:03.332626+00:00"
+  "verified_at": "2026-12-09T02:28:54.439506+00:00"
 }
