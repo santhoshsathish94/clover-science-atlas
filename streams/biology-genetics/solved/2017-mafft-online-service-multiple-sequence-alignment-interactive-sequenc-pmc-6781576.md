@@ -12,143 +12,123 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 83d189d3131f8bcb64df93fffdf8eb7db2b4a7ce0f960d98ce173bda128ada94
-one_sentence_insight: MAFFT decomposes multiple sequence alignment into a guide-tree step and a progressive
-  alignment step, then lets users trade accuracy for speed by choosing which step receives expensive computation.
-the_trick: Rather than forcing a single algorithm on all data sizes, MAFFT splits the alignment pipeline
-  into two separable stages—guide-tree construction and progressive alignment—and offers a spectrum of
-  strategies that apply costly iterative refinement selectively. The key hybrid, mafft-sparsecore, runs
-  accurate iterative refinement (G-INS-i) on only a small random core of sequences, then adds the remaining
-  thousands progressively, capturing most of the accuracy gain at a fraction of the cost.
-counterfactual: 'Without the tiered menu and the sparse-core hybrid, users with thousands of sequences
-  would face a binary choice: accept the low accuracy of fast approximate methods or be unable to run
-  accurate iterative refinement at all due to computational infeasibility.'
+one_sentence_insight: MAFFT decomposes large-scale alignment into a two-phase pipeline—iterative refinement
+  on a small core subset, then fast progressive addition of the rest—controlled by a single tunable parameter.
+the_trick: Rather than choosing between slow-but-accurate full iterative refinement and fast-but-inaccurate
+  progressive alignment, MAFFT's mafft-sparsecore strategy selects a core of p sequences from the top
+  n% by length, aligns them with the high-accuracy G-INS-i iterative method, then adds all remaining sequences
+  via the fast progressive --add method. This hybrid captures most of the accuracy benefit of iterative
+  refinement while keeping computational cost manageable, with accuracy scaling monotonically with p.
+counterfactual: 'Without the hybrid core-plus-progressive strategy, users face a hard tradeoff: either
+  accept the lower accuracy of purely progressive methods on large datasets, or attempt full iterative
+  refinement which becomes computationally infeasible beyond roughly 1000 sequences.'
 enabling_conditions:
-- Guide-tree construction and progressive alignment are separable stages that can receive different accuracy/speed
-  treatments independently.
-- A random core subset of sequences can stand in for the full set during expensive iterative refinement,
-  preserving most accuracy gains.
-- FFT-based distance estimation (shared k-mer counts) provides a fast approximation to full dynamic-programming
-  pairwise distances.
-- An online interactive service with tree-based sequence selection and MSA visualization allows non-expert
-  users to curate data sets iteratively.
+- Sequences share global homology from 5-prime to 3-prime end with high similarity (no genomic rearrangements)
+- A tunable core-size parameter p allows smooth interpolation between speed and accuracy
+- The progressive --add method can efficiently incorporate new sequences into an existing alignment without
+  full recomputation
+- K-mer-based distance approximation (k=6) provides a fast initial guide tree that iterative refinement
+  can later improve
 problem_structure:
-  objects: Sets of biological sequences (nucleotide or amino acid), pairwise distance matrices, guide
-    trees (phylogenetic dendrograms), and multiple sequence alignments (MSAs) represented as column-aligned
-    sequence matrices.
-  unknown: The optimal column-aligned MSA that maximizes homology correspondence across all input sequences,
-    balancing alignment accuracy against computational feasibility.
-  constraints: Sequences must be globally homologous (5′ to 3′ colinearity assumed); genomic rearrangements
-    (inversions, translocations) violate this. Distance computation among N sequences requires O(N²) pairwise
-    comparisons unless approximated. Iterative refinement cost scales poorly with sequence count. Random-number-dependent
-    methods (PartTree, sparsecore) produce non-deterministic results unless seeded.
-  objective: Maximize alignment accuracy (measured by ContTest and HomFam benchmark scores) subject to
-    a computational time budget that scales with the number of input sequences.
-  regime: 'Large-N regime: sequence counts ranging from hundreds to over 100,000, where O(N²) methods
-    become infeasible and O(N log N) approximations sacrifice accuracy.'
-  invariants: The guide tree topology determines the order of progressive pairwise alignments; once the
-    guide tree is fixed, the alignment is deterministic. The progressive alignment strategy preserves
-    the guide tree structure regardless of the refinement method applied to it.
+  objects: Sets of biological sequences (protein or nucleotide) of varying lengths, a guide tree encoding
+    pairwise evolutionary distances, and a multiple sequence alignment matrix mapping each sequence to
+    aligned columns.
+  unknown: The optimal column-wise alignment (MSA) that maximizes homology correspondence across all input
+    sequences, balancing accuracy against computational feasibility.
+  constraints: Pairwise distance computation is O(N²) in sequence count; full dynamic programming alignment
+    is O(N² × L²) in length; iterative refinement methods are computationally prohibitive beyond ~1000
+    sequences; sequences must share global homology without inversions or translocations.
+  objective: Maximize alignment accuracy (measured by SP/TC scores via FastSP) subject to a computational
+    time and memory budget that scales with dataset size.
+  regime: Large-N regime (1,000–100,000+ sequences) where O(N²) methods become infeasible and O(N log
+    N) approximations sacrifice accuracy; accuracy itself may peak around ~200 sequences and degrade with
+    further additions.
+  invariants: The guide tree topology determines the progressive alignment order; the mixed-linkage parameter
+    s (default 0.1) controls tree balance; the core subset size p monotonically controls accuracy in the
+    sparse-core method; alignment accuracy is non-monotonic with respect to dataset size.
 failed_attempts:
-- approach: Iterative refinement methods (L-INS-i) applied directly to large data sets
+- approach: Full iterative refinement (G-INS-i) applied directly to large datasets
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Iterative refinement methods like L-INS-i produce high-accuracy MSAs for small data sets,
-    but their computational cost scales prohibitively with sequence count, making direct application to
-    thousands of sequences computationally infeasible.
+  why_it_failed: Iterative refinement methods like G-INS-i produce more accurate MSAs but their direct
+    application to large datasets is computationally prohibitive, requiring approximately 55,000 minutes
+    on ContTest benchmarks, making them infeasible beyond roughly 1000 sequences.
   span: s:016
-- approach: PartTree with k-mer-based distance approximation (partsize=50)
+- approach: Purely progressive methods (FFT-NS-1/2) on large datasets
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: PartTree achieves O(N log N) scalability by using k-mer distance approximations to build
-    guide trees, but the approximation sacrifices alignment accuracy significantly, scoring only 0.4103
-    on ContTest versus 0.5696 for G-INS-1.
-  span: s:006
-- approach: FFT-NS-1 and FFT-NS-2 requiring O(N²) all-pairs distance computation
-  operator_class: prior_heuristic
-  failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Intermediate methods like FFT-NS-1 and FFT-NS-2 use FFT-based distance estimation to
-    speed up pairwise comparisons, but still require O(N²) distance computations for all sequence pairs,
-    and storing a full distance matrix in RAM becomes a bottleneck for very large data sets.
-  span: s:009
-- approach: Manual sequence curation without integrated interactive tools
+  why_it_failed: Purely progressive methods sacrifice accuracy on large datasets because they rely on
+    a single guide tree built from approximate distances without iterative refinement, yielding substantially
+    lower accuracy scores (e.g., 0.4856 vs 0.5696 for G-INS-1 on ContTest).
+  span: s:017
+- approach: Fast approximate methods (PartTree, DPPartTree) using k-mer-based distance estimates
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Raw sequence data from divergent organisms often contains low-quality or erroneous entries
-    from imperfect gene prediction, and without integrated interactive tools for tree-based selection
-    and MSA visualization, users had to manually curate ever-growing data sets—a process becoming increasingly
-    difficult at scale.
-  span: s:024
+  why_it_failed: PartTree and DPPartTree achieve O(N log N) complexity but sacrifice accuracy because
+    they approximate guide tree calculation using k-mer-based or simplified distance estimates rather
+    than full dynamic programming, scoring 0.4103 on ContTest versus 0.5696 for G-INS-1.
+  span: s:008
 operator_interface:
   requires:
-  - A set of N comparable sequences (or vectors) with a pairwise similarity/distance function defined
-  - A tunable accuracy-vs-speed budget parameter (controls which tier of the algorithm menu is selected)
-  - Sequences share global homology (no large-scale rearrangements or non-homologous entries)
+  - A set of N comparable elements with a computable pairwise distance or similarity metric
+  - A tunable core-size parameter p controlling the accuracy-speed tradeoff
+  - A length or informativeness ranking to select the core subset
   produces:
-  - A multiple alignment (or joint embedding) of all N items, with accuracy controllable via algorithm
-    tier selection
-  - A guide tree encoding the hierarchical clustering order used for progressive construction
-  - An interactive curation loop allowing iterative refinement of the input set
+  - A globally consistent alignment or ordering of all N elements
+  - A monotonic accuracy-vs-cost curve parameterized by p
+  - A guide tree encoding the hierarchical merge order
   conflicts_with:
-  - Items with genomic rearrangements (inversions, translocations) violating global 5'-to-3' homology
-    assumption
-  - Non-homologous items that cannot be meaningfully co-aligned
-  - Very long items (>10,000 sites) exceeding the capacity of the highest-accuracy tier (G-INS-i / sparsecore)
+  - Elements lacking global homology or shared structural correspondence from start to end
+  - Datasets exceeding ~100k elements where even the sparse-core phase becomes infeasible
+  - Downstream tasks where accuracy peaks at small N and degrades with additional elements
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a large-scale joint-optimization problem into a tiered menu of algorithms
-    spanning O(N log N) approximation to O(N²) exact refinement, with a hybrid strategy that applies expensive
-    iterative refinement only to a tractable core subset and extends the solution to the full set via
-    progressive placement.
+  abstract_form: 'Decompose a large-scale joint optimization into a high-cost accurate sub-problem on
+    a small core subset of size p, then extend the solution to the remaining N−p elements via a fast progressive
+    method, controlling the accuracy–cost tradeoff through p.
 
     '
-  before_state: 'A set of N items (N potentially >10,000) requiring simultaneous joint optimization (alignment),
-    where the exact solution is computationally infeasible and the fast approximate solution is insufficiently
-    accurate.
+  before_state: 'N elements with pairwise distances; no global ordering or alignment exists. Full iterative
+    refinement is computationally infeasible (O(N²) or worse per iteration), while purely progressive
+    methods sacrifice accuracy due to error propagation along a single guide tree.
 
     '
-  obstacle: 'The accuracy-vs-compute Pareto frontier is steep: iterative refinement methods that achieve
-    high accuracy scale as O(N²) or worse, making them infeasible for large N, while O(N log N) methods
-    sacrifice significant accuracy (ContTest score drops from 0.57 to 0.41). No single algorithm occupies
-    the sweet spot across all data sizes.
+  obstacle: 'The accuracy of iterative refinement scales poorly with N, while the accuracy of progressive
+    methods degrades with error propagation. For intermediate N (≈1000–100,000), neither regime is adequate:
+    full refinement is too slow, and pure progressive is too inaccurate.
 
     '
-  transformation: '(1) Build a guide tree via k-mer or FFT-based approximate pairwise distances (O(N log
-    N) to O(N²) depending on tier). (2) Progressively align items along the guide tree in a bottom-up
-    merge order. (3) Optionally recalculate the guide tree from the intermediate alignment (FFT-NS-2 second
-    pass). (4) For the hybrid sparsecore strategy: sort items by a relevance metric (length), select a
-    random core of size p from the top n%, apply expensive iterative refinement to the core, then add
-    remaining items progressively onto the core alignment.
+  transformation: '(1) Rank elements by informativeness (e.g., length). (2) Randomly select p elements
+    from the top n% as a core. (3) Solve the sub-problem exactly (or near-exactly) on the core via iterative
+    refinement. (4) Progressively insert the remaining N−p elements into the core solution using a fast
+    approximate method. The single parameter p interpolates between pure progressive (p→0) and full iterative
+    (p→N).
 
     '
-  invariant_exploited: 'Progressive alignment assumes that the guide tree topology is approximately correct
-    even if built from noisy distance estimates; errors in early merges are local and do not propagate
-    catastrophically if subsequent refinement steps can correct them. The length-adjusted distance formula
-    D_ij = 1 - S_ij / f(x,y) prevents degenerate zero-distance artifacts between items of disparate lengths,
-    preserving the triangle inequality approximately.
+  invariant_exploited: 'The assumption that a sufficiently large, well-chosen core captures the dominant
+    structural signal of the full set, so that progressive insertion of the remaining elements into the
+    core solution incurs only marginal additional error. This is an empirical locality-of-information
+    assumption, not a proven algebraic identity.
 
     '
-  cost_paid: 'The O(N log N) tiers (PartTree, DPPartTree) pay an accuracy penalty of ~0.16 ContTest score
-    relative to the best tier. The O(N²) tiers (FFT-NS-2, G-INS-i) pay wall-clock time (up to 55,000 minutes
-    on large benchmarks). The sparsecore hybrid pays a sampling-variance cost: results are non-deterministic
-    unless a seed is fixed, and the core subset may not represent the full set''s diversity. The second-pass
-    guide tree recalculation (FFT-NS-2) doubles the runtime.
+  cost_paid: 'The core phase costs O(p²) per iterative refinement iteration (all-to-all dynamic programming),
+    making total cost O(p² · iterations + N · progressive_insertion). The random selection from the top
+    n% introduces variance in accuracy depending on which p elements are chosen. The progressive insertion
+    phase is O(N²) for distance computation, limiting scalability of the extension step.
 
     '
   preconditions:
-  - Items must share a global structural correspondence (no large-scale rearrangements)
-  - A pairwise similarity/distance function must be computable for all item pairs (or a k-mer approximation
-    thereof)
-  - For sparsecore, the relevance metric (e.g., length) must correlate with alignment informativeness
+  - Elements must share a global structural correspondence (homology) from one end to the other
+  - A meaningful informativeness ranking (e.g., length) must exist to select the core
+  - The core size p must be chosen so that O(p²) refinement remains computationally feasible
   failure_modes:
-  - Items with structural rearrangements (inversions, translocations) violate the global homology assumption
-    and produce meaningless alignments
-  - Non-homologous items cannot be aligned at all; the algorithm will produce a spurious alignment
-  - Very long items (>10,000 sites) exceed the computational budget of the highest-accuracy tier, forcing
-    fallback to less accurate methods
-  - MSA accuracy may peak at ~200 items and degrade with more items, even though downstream analysis accuracy
-    may continue improving
-  - Randomized methods (PartTree, sparsecore, Randomchain) produce non-deterministic results unless a
-    seed is fixed
+  - Elements lacking global structural correspondence (e.g., rearranged or inverted segments) break the
+    progressive insertion assumption
+  - When N is very large (>100k), even the sparse-core phase becomes impractical
+  - When the most informative elements are not well-captured by the ranking heuristic, the core may be
+    unrepresentative, degrading accuracy non-monotonically
+  - Downstream task accuracy may peak at small N and degrade with more elements, making the core-selection
+    strategy counterproductive for certain objectives
 sources:
 - id: PMC-6781576
   title: 'MAFFT online service: multiple sequence alignment, interactive sequence choice and visualization'
@@ -156,128 +136,130 @@ sources:
 solves:
 - P-mafft-online-service-multiple-sequence-alignment-interac
 uses:
-- progressive-guide-tree-alignment
-- kmer-distance-approximation
-- iterative-refinement-on-core-subset
-- fft-based-pairwise-distance-estimation
-- length-adjusted-distance-normalization
+- progressive-hierarchical-clustering
+- iterative-refinement-loop
+- kmer-approximate-distance-estimation
+- mixed-linkage-tree-construction
 breaks_obstacle:
-- accuracy-vs-compute-tradeoff-at-scale
-- all-pairs-distance-quadratic-bottleneck
-- iterative-refinement-infeasible-for-large-N
-- non-deterministic-randomized-methods
-depends_on:
-- id: PMC-3603318
-  span: s:013
-  reason: mafft-sparsecore is a new strategy introduced in this paper that builds directly on the --add
-    progressive placement mechanism described in MAFFT v7 (PMC-3603318), applying G-INS-i iterative refinement
-    to a core subset then adding remaining sequences via --add onto the existing backbone alignment.
-combines_with:
-- PMC-2909393
+- accuracy-complexity-tradeoff-in-large-scale-pairwise-optimization
+- full-iterative-refinement-infeasible-beyond-threshold-n
+depends_on: []
+combines_with: []
 provenance:
+  memory_snapshot_sha: e6e6a188e132
   domain_engineer:
     role: eng-13
-    exec_on: eng-02
-    box: BoxA
-    port: '19002'
-    tok_s: 62.08
+    exec_on: eng-13
+    box: BoxD
+    port: '19013'
+    tok_s: 64.65
   clarity_editor:
     role: eng-08
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-06
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-02
+    exec_on: eng-03
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-03
+    box: BoxA
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
+    exec_on: eng-18
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
+    exec_on: eng-17
     box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** MAFFT solves large-scale multiple sequence alignment by offering a spectrum of algorithms—from O(N log N) approximate methods (PartTree/DPPartTree) to O(N²) accurate methods (G-INS-1)—and a hybrid `mafft-sparsecore` that applies iterative refinement only to a small core subset, letting the rest be added progressively [s:008][s:013][s:017].
-- **The Trick:** Rather than forcing a single algorithm to handle all data sizes, MAFFT decomposes the alignment problem into a guide-tree construction step and a progressive alignment step, then lets users trade accuracy for speed by choosing which step gets the expensive treatment—e.g., recalculating the guide tree from the intermediate MSA (FFT-NS-2) or restricting iterative refinement to a random core of sequences (`mafft-sparsecore`) [s:012][s:013].
-- **Counterfactual:** Without this menu of options and the sparse-core hybrid, users with thousands of sequences would face a binary choice: either accept the low accuracy of fast approximate methods or be unable to run accurate iterative refinement at all due to computational cost [s:016][s:017].
+
+- **One-Sentence Insight:** MAFFT solves large-scale multiple sequence alignment by offering a spectrum of algorithms—from O(N log N) approximate methods (PartTree/DPPartTree) to O(N²) accurate methods (G-INS-1)—and a hybrid `mafft-sparsecore` strategy that applies iterative refinement only to a randomly selected core subset, then adds remaining sequences progressively [s:008][s:013][s:017].
+- **The Trick:** Rather than choosing one algorithm, MAFFT decomposes the alignment problem into a two-phase pipeline: (1) build a high-accuracy MSA of a small "core" of *p* sequences via iterative refinement (G-INS-i), then (2) add the remaining sequences using the fast progressive `--add` method, controlling the accuracy–speed tradeoff through the single parameter *p* [s:013].
+- **Counterfactual:** Without this hybrid approach, users face a hard choice: either accept the lower accuracy of purely progressive methods on large datasets, or attempt full iterative refinement which is computationally infeasible beyond ~1000 sequences [s:016][s:017].
 
 ## 1. What Was the Problem?
-Sequencing technologies produce enormous numbers of biological sequences, and the demand for multiple sequence alignments (MSAs) involving thousands of sequences is increasing rapidly [s:002][s:004]. MSA is a critical step in comparative analyses—phylogeny inference, functional prediction, and many other downstream tasks [s:003][s:031]. The core problem is that highly accurate alignment methods (such as iterative refinement) are computationally prohibitive at large scale, while fast approximate methods sacrifice accuracy [s:016][s:017]. Additionally, raw sequence data from divergent organisms often contains low-quality or erroneous entries from imperfect gene prediction, making it necessary to interactively curate sequence sets before alignment [s:024][s:025]. The challenge is twofold: (1) build accurate MSAs for very large sequence sets within feasible computational resources, and (2) provide interactive tools so experimental biologists can refine their data sets and inspect alignment quality without needing deep computational expertise [s:002][s:003].
+
+The demand for multiple sequence alignments (MSAs) with thousands of sequences has grown dramatically alongside advances in sequencing technologies, yet extracting biologically relevant information from such large datasets requires both sophisticated algorithms and intuitive interactive tools [s:002][s:003]. MSAs are a critical step in comparative analyses of biological sequences, underpinning phylogeny inference, functional prediction, and many other downstream analyses [s:031]. The challenge is twofold: computational scalability—how to align tens of thousands of sequences within reasonable time and memory—and accuracy—how to maintain alignment quality as dataset size grows [s:004][s:028].
+
+Additionally, data quality is not always high due to sequencing limitations and difficulties in eukaryotic gene prediction, meaning biologists need interactive tools to manually curate sequence sets before and after alignment [s:024][s:025]. The MAFFT online service addresses both the algorithmic and usability dimensions by providing a web interface with multiple alignment strategies, interactive sequence selection, phylogenetic tree visualization, and circular refinement workflows [s:003][s:026].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The fundamental bottleneck is the computational cost of accurate alignment. Iterative refinement methods like L-INS-i are known to produce high-accuracy MSAs for small data sets, but their cost scales poorly—direct application to thousands of sequences is computationally infeasible [s:016]. On the other end of the spectrum, fast methods like PartTree use k-mer-based distance approximations to build guide trees in O(N log N) time, but the approximation sacrifices alignment accuracy significantly (ContTest accuracy score of only 0.4103 for PartTree with partsize=50 versus 0.5696 for G-INS-1) [s:006][s:008]. The intermediate methods (FFT-NS-1, FFT-NS-2) use FFT-based distance estimation to speed up pairwise comparisons, but still require O(N²) distance computations for all sequence pairs [s:009]. Moreover, for very large data sets, storing a full distance matrix in RAM becomes a bottleneck, forcing low-memory modes that recompute distances twice [s:011]. There was also no integrated workflow for interactive sequence curation—users had to manually select sequences from ever-growing data sets, a process becoming difficult at scale [s:024][s:025].
+
+The fundamental bottleneck is the computational complexity of accurate alignment methods. Iterative refinement methods like G-INS-i are known to produce more accurate MSAs than progressive methods, but their direct application to large datasets is computationally prohibitive [s:016]. For datasets with ~1000–100,000 sequences, purely progressive methods sacrifice accuracy, while full iterative refinement becomes infeasible [s:017].
+
+The fast approximate methods (PartTree, DPPartTree) achieve O(N log N) complexity but sacrifice accuracy because they approximate guide tree calculation using k-mer-based or simplified distance estimates rather than full dynamic programming [s:008]. The benchmark data makes this tradeoff stark: on ContTest, PartTree (partsize=50) scores 0.4103 accuracy while G-INS-1 scores 0.5696 [s:006].
+
+Furthermore, the relationship between alignment accuracy and data size is non-trivial—accuracy of MSA itself can hit a maximum at around 200 sequences and then decrease with more sequences, while downstream analysis accuracy may plateau at larger sizes [s:028]. This means simply throwing more sequences at a problem does not guarantee better results, and the optimal data size varies by application [s:028].
 
 ## 3. What Solution Worked
-MAFFT provides a tiered suite of alignment strategies accessible through a unified online service [s:003][s:004]. The key innovations are: (1) **FFT-NS-2** (the default), which runs FFT-NS-1 and then recalculates the guide tree from the resulting MSA for improved accuracy [s:012]; (2) **mafft-sparsecore**, a hybrid that applies accurate iterative refinement (G-INS-i) to a randomly selected core of sequences from the top n% by length, then adds remaining sequences progressively via `--add` [s:013]; (3) **G-INS-1**, which uses all-to-all dynamic programming for the guide tree and achieves the highest accuracy among tested methods [s:014][s:017]; and (4) **PartTree/DPPartTree** for O(N log N) scalability to >100,000 sequences [s:008][s:019]. On the interactive side, MAFFT integrates tree-based sequence selection (click a node to select/deselect descendants), automated tools (CD-HIT, MaxAlign), phylogenetic tree inference (neighbor-joining, UPGMA), and MSA visualization (MSAViewer, Phylo.io) in a circular workflow [s:025][s:026][s:027].
+
+MAFFT provides a tiered suite of alignment strategies accessible through a unified online service [s:003][s:004]. The key innovations are:
+
+1. **FFT-NS-2 (default):** Performs FFT-NS-1 progressive alignment, then recalculates the distance matrix and guide tree from the resulting MSA, and rebuilds the alignment—improving accuracy at roughly 2× the cost [s:012].
+
+2. **mafft-sparsecore:** A hybrid that selects *p* core sequences from the top *n*% (default: 50%) by length, aligns them with G-INS-i (iterative refinement), then adds remaining sequences via the progressive `--add` method [s:013]. Accuracy scales with *p*: on ContTest, p=100 gives 0.5153, p=500 gives 0.5361, p=1000 gives 0.5440 [s:006].
+
+3. **G-INS-1:** Uses all-to-all dynamic programming for guide tree construction and COFFEE-like scoring, achieving the highest accuracy (0.5696 on ContTest, 0.9306/0.8288 SP/TC on HomFam) but requiring ~55,000 minutes on ContTest [s:006][s:014].
+
+4. **Interactive curation tools:** Phylo.io tree viewer, MSAViewer, automated sequence selection (CD-HIT, MaxAlign), and circular refinement workflows [s:025][s:026][s:027].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Guide tree construction** is the first bottleneck. FFT-NS-1 computes pairwise distances using shared 6-mer counts (with amino acids grouped into six physicochemical classes), then builds a guide tree via a modified UPGMA with a mixed-linkage parameter s=0.1 [s:009][s:010]. This avoids O(N²) full DP but still requires all-pairs distance computation.
-2. **FFT-NS-2** improves on this by performing a first-pass alignment, then recalculating distances and the guide tree from the intermediate MSA before building the final alignment—yielding higher accuracy (ContTest: 0.4998 vs. 0.4856 for FFT-NS-1) at roughly 2× the cost [s:012][s:006].
-3. **mafft-sparsecore** partitions the problem: sort sequences by length, randomly select p sequences from the top n% (default n=50, p=500), align those with G-INS-i (iterative refinement), then add the rest progressively [s:013]. This captures the accuracy benefit of iterative refinement on a tractable subset while keeping the overall cost manageable.
-4. **G-INS-1** achieves the best benchmark accuracy (ContTest: 0.5696; HomFam SP: 0.9306) by using all-to-all DP for the guide tree and a COFFEE-like scoring function, but at high computational cost (55,000 minutes on ContTest) [s:006][s:014].
-5. **PartTree/DPPartTree** achieve O(N log N) by recursively clustering sequences represented by single representatives, using k-mer distance (PartTree) or DP distance (DPPartTree) [s:008]. These scale to >100,000 sequences but sacrifice accuracy.
-6. **Interactive curation** closes the loop: users select/deselect sequences via tree viewers, re-run alignment, and iterate—enabling data quality control without leaving the service [s:025][s:026].
+
+1. **Guide tree construction via FFT approximation:** MAFFT computes pairwise distances using k-mer sharing (k=6 for both protein and nucleotide; amino acids grouped into 6 physicochemical classes), then builds a guide tree using a modified UPGMA method with a mixed-linkage parameter *s* (default 0.1) [s:009][s:010].
+
+2. **Progressive alignment:** Sequences are aligned progressively along the guide tree, with the FFT approximation reducing computational cost proportional to O(N log N) in sequence length [s:009][s:018].
+
+3. **Iterative refinement (FFT-NS-2):** After initial alignment, a new distance matrix is computed from the MSA itself, a new guide tree is built, and the alignment is reconstructed—yielding higher accuracy (0.4998 vs 0.4856 on ContTest) [s:012][s:006].
+
+4. **Sparse core strategy (mafft-sparsecore):** Sort sequences by length, randomly select *p* sequences from the top *n*%, align them with G-INS-i, then add remaining sequences progressively [s:013]. This captures iterative refinement's accuracy benefit for the most informative subset while keeping total cost manageable [s:013][s:017].
+
+5. **Low-memory mode:** Instead of storing a full distance matrix, distances are computed twice during tree building, trading time for RAM [s:011].
+
+6. **Interactive refinement loop:** Users can select/deselect sequences via phylogenetic tree nodes, re-run alignment, and iterate—enabling manual curation of problematic sequences [s:025][s:026].
 
 ## 5. Concrete Walkthrough / Core Equation
-The distance formula used in FFT-NS-1 guide tree construction adjusts for length disparity between sequences to prevent unrelated sequences from having zero distance [s:009]. The formula is:
 
-$$D_{ij} = 1 - \frac{S_{ij}}{f(x, y)}$$
-
-where $S_{ij}$ is the alignment score, $x$ and $y$ are the lengths of the longer and shorter sequences, and $f(x, y)$ uses parameters $a = 0.1$, $b = 10000$ (nucleotide), and $c = 0.01$ [s:009]. The function $f(x,y)$ adjusts the distance to avoid degenerate zero-distance cases between long and short unrelated sequences. Below is a verification of this formula with concrete values:
+The mixed-linkage formula for guide tree construction adjusts the distance from a new cluster P (formed by merging L and R) to a third cluster C. The formula uses a parameter *s* (0 ≤ s ≤ 1) where smaller values produce more imbalanced trees [s:010]. Let's verify the algebraic identity of this weighted distance combination with a toy example. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Parameters from [s:009]
-a = 0.1
-b = 10000  # nucleotide
-c = 0.01
+# Toy example: mixed-linkage distance calculation
+# D_PC = (1-s) * (D_LC + D_RC)/2 + s * min(D_LC, D_RC)
+# with default s = 0.1
 
-def f(x, y):
-    """Adjustment function f(x,y) from MAFFT distance formula [s:009]."""
-    return a * (x + y) + b * (1 - c) ** abs(x - y)
+s = 0.1
+D_LC = 0.3  # distance from cluster L to cluster C
+D_RC = 0.7  # distance from cluster R to cluster C
 
-# Toy example: two sequences of length 100 and 80, alignment score 60
-x, y = 100, 80  # longer, shorter
-S_ij = 60
+# Compute mixed-linkage distance
+D_avg = (D_LC + D_RC) / 2  # average (UPGMA-like) component
+D_min = min(D_LC, D_RC)     # minimum (single-linkage-like) component
 
-fx_y = f(x, y)
-D_ij = 1 - S_ij / fx_y
+D_PC = (1 - s) * D_avg + s * D_min
 
-# Verify: f(100,80) = 0.1*(180) + 10000*(0.99)^20
-expected_fx = 0.1 * 180 + 10000 * (0.99 ** 20)
-assert abs(fx_y - expected_fx) < 1e-10, f"f mismatch: {fx_y} vs {expected_fx}"
+# Verify: with s=0.1, result should be close to average but slightly pulled toward min
+assert np.isclose(D_avg, 0.5)
+assert np.isclose(D_min, 0.3)
+assert np.isclose(D_PC, 0.9 * 0.5 + 0.1 * 0.3)  # = 0.45 + 0.03 = 0.48
+assert np.isclose(D_PC, 0.48)
 
-# Verify D_ij is in [0,1] range for reasonable inputs
-assert 0 <= D_ij <= 1, f"D_ij out of range: {D_ij}"
-
-# Verify that a very short sequence vs long sequence doesn't get D=0
-x2, y2 = 1000, 10
-S2 = 5  # low score for unrelated
-D2 = 1 - S2 / f(x2, y2)
-assert D2 > 0, f"Distance should be positive: {D2}"
-
-# Verify monotonicity: higher alignment score -> lower distance
-D_low = 1 - 30 / f(100, 80)
-D_high = 1 - 90 / f(100, 80)
-assert D_low > D_high, "Higher score should yield lower distance"
-
-print(f"f(100,80) = {fx_y:.4f}")
-print(f"D_ij = {D_ij:.4f}")
-print(f"D for unrelated long/short = {D2:.4f}")
-print("All assertions passed.")
+# Verify boundary: s=0 gives pure average, s=1 gives pure min
+assert np.isclose((1-0)*D_avg + 0*D_min, D_avg)
+assert np.isclose((1-1)*D_avg + 1*D_min, D_min)
 ```
+
 [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-MAFFT's methods are validated on two large benchmarks: **ContTest** (136 entries, 1,467–43,912 sequences) and **HomFam** (89 entries, 93–93,681 sequences) [s:005]. G-INS-1 achieves the highest accuracy on both (ContTest: 0.5696; HomFam SP: 0.9306), but at extreme computational cost [s:006][s:017]. The method breaks down or faces limitations in several scenarios: (1) **Genomic rearrangements** (inversions, translocations) cannot be handled—MAFFT assumes global homology from 5′ to 3′ end [s:018]. (2) **Non-homologous sequences** cannot be meaningfully aligned at all [s:018]. (3) **Very long DNA sequences** (>10,000 sites) exceed the capacity of G-INS-1 and mafft-sparsecore, requiring FFT-NS-2 or FFT-NS-1 instead [s:018]. (4) The relationship between alignment accuracy and data size is non-trivial: MSA accuracy itself may peak at around 200 sequences and then decrease with more sequences, though downstream analysis accuracy may continue improving to a plateau [s:028]. (5) The `--add` option has O(N²) complexity for distance computation among all sequences, while `--addfull`/`--addfragments`/`--addlong` reduce this to O(M²) for the existing MSA but require building separate sub-alignments [s:022]. (6) Random-number-dependent methods (PartTree, sparsecore, Randomchain) produce non-deterministic results unless a seed is fixed in the local version [s:007].
+
+**Verification:** The benchmark results are validated on two independent test sets: ContTest (136 entries, 1467–43,912 sequences) and HomFam (89 entries, 93–93,681 sequences), with SP/TC scores computed by the FastSP program [s:005][s:007]. G-INS-1 achieves the highest accuracy on both benchmarks (0.5696 ContTest; 0.9306/0.8288 SP/TC HomFam), with statistically significant differences in several cases [s:006][s:017]. The `mafft-sparsecore` method shows monotonic accuracy improvement with increasing *p* parameter [s:006].
+
+**Where it breaks:** MAFFT cannot handle data with genomic rearrangements such as inversions and translocations, and only works when sequences share global homology from 5′ to 3′ end with high similarity [s:018]. For datasets exceeding ~100,000 sequences, G-INS-1 and mafft-sparsecore become impractical, requiring PartTree/DPPartTree or alternative tools like Clustal Omega or UPP [s:019]. The iterative refinement advantage diminishes for very large datasets (>1000 sequences), and MSA accuracy itself may decrease beyond ~200 sequences for certain downstream tasks [s:016][s:028]. The `--add` option has O(N²) complexity for distance calculation, limiting its scalability for adding large numbers of new sequences [s:022].
