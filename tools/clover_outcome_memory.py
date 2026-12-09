@@ -317,10 +317,11 @@ def format_r0_outcome_triad(stream: str, source_kind: str, min_n: int = 5) -> st
         best = rows[0]
         if best[2] > 0 and best[4] >= 0.75:
             worked_lines.append(f"  + WORKED ({best[2]}/{best[1]}, {int(round(best[4]*100))}%): {best[0]}")
-        worst = rows[-1]
-        if worst[3] >= 3 and worst[4] <= 0.88:
+        bad_cands = sorted([r for r in rows[1:] if r[3] >= 3 and r[4] <= best[4] - 0.10], key=lambda x: (-x[3], x[4]))
+        if bad_cands:
+            worst = bad_cands[0]
             ex_s = f" [e.g. `{worst[5][:75]}`]" if worst[5] else ""
-            failed_lines.append(f"  - DID NOT WORK ({worst[3]}/{worst[1]} failed, {int(round((1-worst[4])*100))}% fail): {worst[0]}{ex_s}")
+            failed_lines.append(f"  - DID NOT WORK ({worst[3]}/{worst[1]} failed, {int(round((worst[3]/worst[1])*100))}% fail): {worst[0]}{ex_s}")
     c.close()
     if not worked_lines and not failed_lines:
         return ""
