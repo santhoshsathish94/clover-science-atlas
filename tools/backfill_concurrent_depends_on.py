@@ -28,10 +28,10 @@ def run_backfill() -> dict[str, int]:
         if not sb or not tit:
             continue
         first_surname = sb.split(",")[0].strip().split()[-1]
-        if len(first_surname) < 5 or first_surname.lower() in {"smith","wang","zhang","chen","kumar","brown","jones"}:
+        if sb.strip().lower() in {"human","ai","unknown","authors"} or len(first_surname) < 6 or first_surname.lower() in {"smith","wang","zhang","chen","kumar","brown","jones","miller","wilson","taylor","martin"}:
             continue
         kw = [w.lower() for w in re.findall(r"[a-zA-Z]{6,}", tit) if w.lower() not in {"between","through","methods","models","analysis","systems","network","networks","learning","quantum"}]
-        if len(kw) >= 1:
+        if len(kw) >= 2:
             targets.append((tid, first_surname, yr, kw[:3], st))
 
     added_edges = 0
@@ -64,7 +64,7 @@ def run_backfill() -> dict[str, int]:
                 continue
             for sp in spans:
                 stxt = sp.get("text") or ""
-                if surname in stxt and any(k in stxt.lower() for k in dst_kws):
+                if surname in stxt and sum(1 for k in dst_kws if k in stxt.lower()) >= 2:
                     new_deps.append({"id": dst_id, "span": f"s:{int(sp['idx']):03d}"})
                     existing_deps.add(dst_id)
                     added_edges += 1
