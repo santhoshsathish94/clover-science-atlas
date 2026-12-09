@@ -13,132 +13,136 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6f9ad12f7faa9ff5da208023dec546290960233fcbafeb255fe7907ae680e615
-one_sentence_insight: CAMIL unifies scattered VR-learning research into a causal model where presence
-  and agency drive six affective-cognitive factors whose signed interactions determine learning outcomes.
-the_trick: Instead of asking whether VR helps learning, CAMIL reframes the question around media × method
-  interactions—certain instructional methods specifically enable IVR affordances (e.g., generative strategies
-  improve retention only in IVR, not desktop). It maps both positive causal paths (presence → interest
-  → learning) and negative paths (high agency → extraneous cognitive load → reduced factual knowledge),
-  turning a binary debate into a trade-off landscape with actionable design principles.
-counterfactual: Without the interactionist model, designers would keep adding immersive bells and whistles
-  without controlling extraneous cognitive load, leading to worse factual knowledge acquisition than simpler
-  media. The field would remain stuck in a media-determinism versus media-neutrality stalemate with no
-  actionable design guidance.
+one_sentence_insight: CAMIL unifies scattered VR learning research into a causal model where presence
+  and agency drive six affective-cognitive mediators that in turn determine knowledge acquisition.
+the_trick: CAMIL identifies that media and instructional method interact rather than acting independently—certain
+  generative strategies like teaching a peer improve retention and transfer only in immersive VR, not
+  desktop VR. This interaction insight, combined with mapping system features through presence and agency
+  to six specific mediators, creates a testable causal chain from hardware properties to learning outcomes.
+counterfactual: Without the media-method interaction model, designers would apply identical instructional
+  methods regardless of immersion level, missing that highly engaging IVR environments require reflection
+  opportunities to integrate experiences into schemas. They would also fail to manage the extraneous cognitive
+  load that immersive settings introduce, negating any engagement benefits.
 enabling_conditions:
-- Sufficient volume of empirical VR-learning studies to synthesize into causal paths
-- Evidence of media × method interactions (e.g., Klingenberg et al. 2020 showing generative strategies
-  work only in IVR)
-- Ability to decompose IVR affordances into measurable sub-constructs (presence, agency, embodiment)
-- Cognitive load theory providing a framework for the negative path (extraneous load)
+- Empirical studies on desktop VR learning (Makransky and Lilleholt 2018; Makransky and Petersen 2019)
+  providing validated constructs to extend
+- Identification of three distinct presence dimensions (physical, social, self-presence) and their relationship
+  to control factors
+- Evidence of media-by-method interactions showing generative strategies help specifically in IVR but
+  not desktop VR
+- Cognitive load theory (Mayer's multimedia principles) available to explain the extraneous load pathway
+- Sufficient volume of VR-in-education studies to synthesize into a coherent framework
 problem_structure:
-  objects: Immersive VR system features (immersion level, control factors, representational fidelity),
-    two affordance constructs (presence, agency), six affective-cognitive factors (interest, intrinsic
-    motivation, self-efficacy, embodiment, cognitive load, self-regulation), and four learning outcome
-    types (factual, conceptual, procedural, transfer).
-  unknown: The signed causal map from IVR affordances through affective-cognitive factors to specific
-    learning outcomes, including which instructional methods modulate which paths positively or negatively.
-  constraints: Presence and agency can simultaneously boost motivation and inflate extraneous cognitive
-    load; the dual nature of affordances means no single-direction optimization is possible. External
-    moderators (prior IVR experience, personality traits) confound measurements. Novelty effects are transient.
-  objective: Identify a complete causal framework that predicts when and why IVR improves or harms specific
-    learning outcomes, enabling evidence-based instructional design decisions.
-  regime: Post-2015 explosion of empirical IVR-for-education studies; the field is in a pre-paradigmatic
-    phase with many isolated findings but no unifying theory.
-  invariants: The six affective-cognitive factors mediate all affordance-to-outcome paths; instructional
-    methods interact multiplicatively with media properties rather than acting additively; extraneous
-    cognitive load is an unavoidable cost of high presence and agency.
+  objects: Immersive virtual reality system features (control factors, representational fidelity), psychological
+    mediators (interest, intrinsic motivation, self-efficacy, embodiment, cognitive load, self-regulation),
+    instructional methods, and learning outcome types (factual, conceptual, procedural knowledge).
+  unknown: The causal map from IVR system features through affective and cognitive mediators to specific
+    learning outcomes, including which instructional methods interact with immersion level to enable or
+    hinder each pathway.
+  constraints: Learners have limited cognitive resources; extraneous cognitive load from immersive features
+    can negate engagement benefits; novelty effects are transient; individual differences (personality,
+    prior VR experience) moderate outcomes; media properties interact non-additively with instructional
+    method.
+  objective: A unified theoretical framework that predicts when and why immersive VR helps versus hinders
+    learning, identifying the mediating mechanisms and boundary conditions for each pathway.
+  regime: High-immersion VR environments with growing but still fragmented empirical literature; predictions
+    apply to educational and training contexts where presence and agency are manipulable through system
+    design.
+  invariants: Presence and agency are the two general affordances of learning in IVR; the six mediators
+    (interest, intrinsic motivation, self-efficacy, embodiment, cognitive load, self-regulation) are the
+    complete set of affective-cognitive pathways; control factors are the most important predictor of
+    agency regardless of application domain.
 failed_attempts:
-- approach: 'Media determinism (McLuhan tradition): the medium itself shapes cognition regardless of content
-    or method.'
+- approach: McLuhan's medium-determinism thesis (1964) — the medium itself shapes cognition regardless
+    of content
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: This camp attributed all learning differences to the medium alone, ignoring evidence
-    that instructional method interacts with media properties—Klingenberg et al. (2020) showed generative
-    strategies improved outcomes only in IVR, not desktop, proving method matters independently of medium.
+  why_it_failed: This position could not account for evidence that media interacts with method—certain
+    methods facilitate the specific affordances of IVR in ways that less immersive media cannot replicate—because
+    it treated the medium as the sole causal agent independent of instructional design.
   span: s:004
-- approach: 'Media neutrality (Clark 1994 tradition): media are mere vehicles that cannot influence learning;
-    only instructional method matters.'
+- approach: Clark's media-as-neutral-vehicle thesis (1994) — media are mere vehicles that do not influence
+    learning
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: This camp dismissed any medium effect, but empirical evidence showed presence and agency
-    from IVR measurably alter motivation, cognitive load, and embodiment—factors that directly influence
-    learning outcomes, contradicting pure method-only explanations.
+  why_it_failed: This position stalled progress because it dismissed media effects entirely, failing to
+    account for the unique affective and cognitive pathways activated by high-immersion environments that
+    desktop media cannot replicate.
   span: s:004
-- approach: Descriptive reviews summarizing VR learning results without causal mechanism models.
+- approach: Prior frameworks by Alavi and Leidner (2001) and Piccoli built for desktop VR
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing reviews cataloged empirical findings but did not explain the causal mechanisms
-    linking IVR affordances to learning outcomes, leaving designers with no actionable framework to decide
-    which methods to pair with which media properties.
-  span: s:001
+  why_it_failed: These frameworks were built for desktop VR and did not capture the unique affective and
+    cognitive pathways activated by high-immersion environments, lacking the constructs for presence dimensions
+    and agency that distinguish immersive from non-immersive learning.
+  span: s:006
 operator_interface:
   requires:
-  - A multi-factor system where two or more upstream affordances exert both positive and negative signed
-    influences on a shared outcome
-  - Empirical or theoretical evidence of interaction effects between method and medium (not merely additive
-    main effects)
-  - At least one measurable mediator that can carry opposing-sign causal paths to the same outcome
+  - A system with tunable immersion/interactivity features (control, fidelity, embodiment)
+  - Measurable affective and cognitive mediator variables (interest, motivation, load, self-regulation)
+  - At least two distinct outcome types (factual, conceptual, procedural) to validate differential pathways
+  - Evidence that the instructional method interacts non-additively with the medium
   produces:
-  - A signed directed graph mapping affordances through mediators to outcomes, with explicit positive
-    and negative path annotations
-  - Actionable design principles specifying which method-media pairings maximize each outcome type
-  - Predicted sign of net effect on each outcome as a function of affordance magnitudes
+  - A causal path model mapping system features → affordances → mediators → differentiated learning outcomes
+  - Design principles for managing the engagement-vs-cognitive-load tradeoff
+  - Predictive framework for when immersive media helps vs. hinders specific knowledge types
   conflicts_with:
-  - Systems where novelty effects dominate and are indistinguishable from genuine learning gains over
-    time
-  - Outcome types for which empirical evidence is mixed or absent (e.g., declarative knowledge comparisons)
-  - Contexts where personality-trait moderators are unmeasured and could reverse predicted path signs
+  - Environments where novelty effect dominates and no lasting learning improvement is possible
+  - Tasks where extraneous cognitive load from immersion cannot be reduced by design principles
+  - Learner populations with extreme individual differences (e.g., high neuroticism) that overwhelm mediator
+    pathways
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a binary "does medium X help outcome Y?" question into a structured causal graph
-    where multiple upstream affordances propagate through identified mediators with signed (positive and
-    negative) weights to multiple distinct outcome types, and where instructional methods interact multiplicatively
-    with affordances rather than acting additively.
+  abstract_form: 'Decompose a monolithic input-output relationship into a multi-path causal graph where
+    system-level features are separated from psychological mediators, and where a second input dimension
+    (method) modulates the first (medium) non-additively, yielding a unified predictive interface for
+    heterogeneous outcomes.
 
     '
-  before_state: 'A field characterized by a binary theoretical debate (medium matters vs. medium is irrelevant)
-    with scattered empirical findings that cannot be synthesized into actionable design guidance; no framework
-    maps which features of a system help or harm which outcomes.
+  before_state: 'A binary or univariate question ("does medium X improve outcome Y?") with scattered empirical
+    evidence, no mechanistic explanation, and two opposing theoretical camps (medium-determinism vs. medium-neutrality)
+    that cannot jointly predict outcomes.
 
     '
-  obstacle: 'The same upstream affordances simultaneously produce beneficial paths (e.g., engagement →
-    deeper processing) and harmful paths (e.g., engagement → extraneous cognitive load → degraded factual
-    knowledge), making any single-direction prediction impossible without decomposing the mediation structure.
+  obstacle: 'The medium and the method are confounded in existing evidence; prior frameworks built for
+    low-immersion contexts fail to capture affordances unique to high-immersion settings; no model simultaneously
+    accounts for system features, affective/cognitive mediators, and the media×method interaction.
 
     '
-  transformation: 'Construct a multi-layer signed causal model: (1) identify upstream affordances from
-    system features, (2) enumerate all mediators with empirically grounded signed paths to each outcome,
-    (3) encode method × medium interaction terms that modulate specific paths, (4) derive net predicted
-    sign per outcome as a function of affordance magnitudes, (5) prescribe design principles that suppress
-    negative paths while preserving positive ones.
+  transformation: '(1) Identify system features that instill two affordances (presence, agency). (2) Map
+    affordances onto six typed mediators (interest, motivation, self-efficacy, embodiment, load, self-regulation).
+    (3) Connect mediators to differentiated outcome types. (4) Add a method×medium interaction term showing
+    that certain methods enable affordances only at high immersion levels. (5) Derive design principles
+    that reduce extraneous load while preserving affordances.
 
     '
-  invariant_exploited: 'The additivity of signed path contributions to each outcome: the net effect on
-    any outcome equals the sum over all mediator paths of (affordance magnitude × path sign × mediator-to-outcome
-    sign), allowing decomposition of a complex system into independently verifiable causal edges.
+  invariant_exploited: 'The additive-subtractive structure of the mediator paths: positive mediator contributions
+    and negative load contribution combine linearly, so that reducing extraneous load (via design principles)
+    monotonically increases net outcome without altering the positive pathways—an invariant that holds
+    as long as mediators are conditionally independent given affordances.
 
     '
-  cost_paid: 'Requires extensive empirical evidence for each individual path sign; paths with insufficient
-    evidence remain marked as "potential" and cannot yield firm predictions; novelty effects introduce
-    a time-varying confound that the static model cannot fully absorb; individual-difference moderators
-    (e.g., personality traits) add unmodeled variance.
+  cost_paid: 'Requires extensive empirical calibration of path coefficients across studies; model complexity
+    increases with number of mediators; novelty effects may transiently inflate mediator values without
+    lasting outcome gains; individual-difference moderators add parameters that reduce generalizability.
 
     '
   preconditions:
-  - At least two distinct upstream affordances with measurable magnitudes
-  - At least one mediator that carries both a positive and a negative signed path to the same outcome
-  - Empirical studies demonstrating interaction effects (not merely additive main effects) between method
-    and medium
-  - Ability to operationalize each mediator as a measurable quantity
+  - At least two levels of immersion/interactivity to detect the media×method interaction
+  - Measurable or operationalizable mediator constructs (not purely latent)
+  - Outcome measures differentiated by knowledge type (factual vs. conceptual vs. procedural)
+  - Sufficient sample diversity to detect individual-difference moderation
   failure_modes:
-  - When novelty effects are transient and indistinguishable from genuine learning gains, the model's
-    predicted signs may reflect temporary engagement rather than durable outcomes
-  - When a critical mediator's path sign is unconfirmed (marked "potential"), the net predicted sign for
-    affected outcomes is indeterminate
-  - When unmeasured individual-difference variables reverse the sign of a dominant path, the model's population-level
-    prediction fails for specific subgroups
-  - When the outcome type has mixed empirical evidence (e.g., declarative knowledge), the model cannot
-    discriminate between competing predictions
+  - Novelty effect inflates engagement mediators transiently, producing illusory positive net effect that
+    vanishes on retest
+  - Extraneous cognitive load from high-fidelity "bells and whistles" overwhelms positive mediator paths,
+    yielding net negative outcome despite high presence
+  - Self-regulation failure when high engagement prevents reflective processing, breaking the mediator→outcome
+    path
+  - Factual knowledge acquisition may not benefit from immersion pathways and can be worse than low-immersion
+    alternatives
+  - Individual differences (e.g., personality traits, prior VR experience) moderate paths so strongly
+    that the average-effect model mispredicts for subpopulations
 sources:
 - id: W3119399459
   title: 'The Cognitive Affective Model of Immersive Learning (CAMIL): a Theoretical Research-Based Model
@@ -147,91 +151,101 @@ sources:
 solves:
 - P-the-cognitive-affective-model-of-immersive-learning-cami
 uses:
-- multi-path-causal-decomposition
-- signed-influence-matrix-encoding
-- media-method-interaction-mapping
+- presence-agency-affordance-extraction
+- mediator-path-decomposition
+- method-media-interaction-modulation
 breaks_obstacle:
-- medium-vs-method-binary-stalemate
-- uncontrolled-extraneous-load-from-immersive-features
+- medium-effects-vs-method-confound
+- desktop-vr-framework-inadequacy-for-immersive-settings
 depends_on: []
-combines_with:
-- PMC-4951085
+combines_with: []
 provenance:
+  memory_snapshot_sha: dfb143b771df
   domain_engineer:
     role: eng-01
-    exec_on: eng-16
-    box: BoxE
-    port: '19016'
-    tok_s: 61.32
+    exec_on: eng-01
+    box: BoxA
+    port: '19001'
+    tok_s: 67.27
   clarity_editor:
     role: eng-08
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-11
+    box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-17
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-15
-    box: BoxD
-    score: 5
+    exec_on: eng-16
+    box: BoxE
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** CAMIL is a theoretical model that explains *how* immersive VR (IVR) produces learning by tracing two affordances—presence and agency—through six affective and cognitive factors to specific learning outcomes [s:006].
-- **The Trick:** Instead of asking "does VR improve learning?", CAMIL asks *which instructional methods unlock IVR's unique affordances*, because evidence shows a significant media × method interaction: generative strategies like teaching a peer improved retention, transfer, and self-efficacy in IVR but not in desktop VR [s:005].
-- **Counterfactual:** Without this interactionist framing, designers would add immersive "bells and whistles" without managing extraneous cognitive load, and Makransky et al. (2020a) showed that controlling interaction in IVR actually produced *worse* factual knowledge than simply watching the same content on video [s:014].
+
+- **One-Sentence Insight:** The CAMIL model synthesizes scattered immersive VR learning research into a single causal framework showing that presence and agency—facilitated by specific system features—influence six affective and cognitive factors (interest, intrinsic motivation, self-efficacy, embodiment, cognitive load, and self-regulation) which in turn drive factual, conceptual, and procedural knowledge acquisition [s:006].
+- **The Trick:** Rather than treating media and method as independent variables, CAMIL identifies that certain instructional methods specifically enable the affordances of IVR—meaning media interacts with method, and generative learning strategies like teaching a peer significantly improve retention and transfer only when learning through IVR, not desktop VR [s:005].
+- **Counterfactual:** Without this interaction model, instructional designers would apply the same methods regardless of immersion level, missing that highly engaging IVR environments demand reflection opportunities to integrate experiences into meaningful schemas, and would fail to manage the extraneous cognitive load that immersive settings introduce [s:014].
 
 ## 1. What Was the Problem?
-Publications combining VR with learning, education, or training were growing rapidly on Scopus, yet almost no work had synthesized these scattered findings into a coherent theoretical framework [s:002]. Existing reviews summarized empirical results but did not explain the causal chain from IVR system features to learning outcomes [s:001]. The field lacked a model that could tell instructional designers *which* methods to pair with *which* media properties to maximize factual knowledge, conceptual knowledge, or transfer [s:006]. Without such a model, every new IVR study was an island, and practitioners had no principled way to decide when immersion helps versus hurts [s:001].
+
+There has been a surge in interest and implementation of immersive virtual reality-based lessons in education and training, resulting in many studies on the topic, yet little work had been done to synthesize existing findings into a theoretical framework [s:001]. The number of publications on VR in combination with learning, education, or training was rapidly increasing, but no unified model explained the mechanisms through which IVR affects learning [s:002]. Predictions suggested VR could reach 15 million learners by 2025, making it critical to understand not just whether IVR works, but why and under what conditions [s:002]. The problem was that researchers could describe what happened in individual studies but could not predict when immersive media would help versus hinder learning outcomes [s:001].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-A theoretical stalemate blocked progress. One camp, following McLuhan, argued the medium itself shapes cognition—"the medium is the message" [s:004]. The opposing camp, following Clark (1994), argued media are "mere vehicles" that cannot influence learning; only instructional method matters [s:004]. Both positions treated media and method as independent, ignoring evidence that they *interact*. Klingenberg et al. (2020) demonstrated a significant interaction: a generative learning strategy (teaching a fellow student) significantly improved retention, transfer, and self-efficacy in IVR but not in desktop VR [s:005]. Prior frameworks also failed to capture the dual-edged nature of IVR affordances—presence and agency boost motivation yet simultaneously inflate extraneous cognitive load, which harms factual knowledge acquisition [s:014]. No existing model mapped these trade-offs into actionable design guidance [s:006].
+
+The field was caught between two opposing theoretical camps: McLuhan (1964) argued that the medium itself shapes cognition regardless of content, while Clark (1994) claimed media are mere vehicles that do not influence learning and that media studies are confounded because they fail to control for instructional method [s:004]. This debate stalled progress because neither position accounted for evidence that media interacts with method—certain methods facilitate the specific affordances of IVR in ways that less immersive media cannot replicate [s:005]. Prior frameworks like those by Alavi and Leidner (2001) and Piccoli were built for desktop VR and did not capture the unique affective and cognitive pathways activated by high-immersion environments [s:006]. The bottleneck was the absence of a model that simultaneously accounted for system features, psychological mediators, and the critical interaction between media properties and instructional design [s:001].
 
 ## 3. What Solution Worked
-CAMIL proposes a four-layer causal model. **Layer 1 — Affordances:** System features (immersion level, control factors, representational fidelity) produce two affordances: presence (physical, social, and self-presence) and agency (via body ownership plus control) [s:007]. **Layer 2 — Six affective/cognitive mediators:** Presence and agency influence situational interest, intrinsic motivation, self-efficacy, embodiment, cognitive load, and self-regulation [s:006]. **Layer 3 — Learning outcomes:** These six factors drive factual knowledge, conceptual knowledge, procedural knowledge, and transfer [s:013]. **Layer 4 — Method × media interaction:** Instructional methods modulate the strength of each path, so the same affordance can help or hurt depending on the paired method [s:005]. The model explicitly predicts both positive paths (presence → interest → learning) and negative paths (high agency → extraneous cognitive load → reduced factual knowledge) [s:014]. External moderators such as prior IVR experience and personality traits are also identified [s:017].
+
+CAMIL synthesizes existing immersive educational research into a theoretical framework with four core propositions: (1) instructional methods based on evidence from less immersive media generally generalize to IVR, but media interacts with method; (2) the general affordances of learning in IVR are presence and agency; (3) these affordances influence six affective and cognitive factors—interest, intrinsic motivation, self-efficacy, embodiment, cognitive load, and self-regulation; and (4) these factors relate to different learning outcomes including factual, conceptual, and procedural knowledge [s:006]. The model distinguishes three dimensions of presence (physical, social, and self-presence) and identifies control factors as the most important predictor of agency [s:007][s:008]. It builds on previous research by Makransky and Lilleholt (2018) and Makransky and Petersen (2019) that empirically tested frameworks incorporating constructs relevant for learning in desktop VR [s:006].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Define affordances from system features:** Immersion (objective vividness and ability to shut out the outside world) produces presence; control factors and body representation produce agency [s:007].
-2. **Map presence → motivation:** Social presence from a virtual instructor satisfies learners' need for competence and social relatedness, boosting intrinsic motivation (path 7) [s:009].
-3. **Map presence → embodiment:** Self-presence increases the sensation of owning a virtual body, linking sensorimotor experience to cognitive processing (embodied cognition) [s:010].
-4. **Map presence/agency → cognitive load risk:** High presence and agency increase extraneous cognitive load from irrelevant "bells and whistles," which harms factual knowledge acquisition (path 21, negative) [s:014].
-5. **Map self-regulation (dual path):** Social presence can aid self-regulation through meaningful peer-avatar interactions (path 15, positive), but high engagement without reflection opportunities harms self-regulated learning (path 15, negative) [s:011].
-6. **Prescribe method–media interaction:** Generative strategies such as teaching a fellow student specifically enable IVR's engagement for deeper processing, improving retention and transfer only in IVR conditions, not desktop VR [s:005].
-7. **Prescribe concrete design principles:** Apply coherence (remove irrelevant material), signaling (direct attention to relevant features), pre-training, segmentation, and modality principles to reduce extraneous load while preserving presence [s:016].
+
+1. **System features drive presence:** Control factors (degree of control, immediacy, mode of control) and representational fidelity (realism, smoothness, consistency) instigate physical, social, and self-presence in virtual environments [s:007].
+2. **Presence and control drive agency:** When a learner has a body representation and the ability to control it, this gives rise to agency—control factors are the most important predictor of agency in CAMIL [s:008].
+3. **Presence and agency influence six mediators:** Situational interest increases attention and engagement; intrinsic motivation excites persistence and curiosity; self-efficacy builds through perceived competence; embodiment arises from self-presence and body ownership; cognitive load can increase due to extraneous processing; self-regulation can suffer without reflection opportunities [s:008][s:009][s:010][s:011].
+4. **Mediators drive learning outcomes:** Heightened interest, motivation, self-efficacy, embodiment, and self-regulation positively affect factual, conceptual, and procedural knowledge, while lower cognitive load removes a barrier to learning [s:013].
+5. **Method-media interaction closes the loop:** Generative learning strategies (e.g., teaching a peer) significantly improve retention, transfer, and self-efficacy specifically in IVR but not desktop VR, demonstrating that certain methods enable IVR affordances [s:005].
+6. **Design principles manage the tradeoff:** Coherence, signaling, pre-training, segmentation, and modality principles reduce extraneous cognitive load while preserving presence, optimizing the learner's limited cognitive resources for essential processing [s:016].
 
 ## 5. Concrete Walkthrough / Core Equation
-CAMIL's causal paths between affordances and each of the six factors carry signed directions. We encode these signs as a simple vector and compute the net directional effect on factual knowledge. Five of the six factors have a positive predicted path to factual knowledge (interest, intrinsic motivation, self-efficacy, embodiment, self-regulation), while one factor—extraneous cognitive load—has a negative predicted path [s:013][s:014]. The toy check below verifies this sign-count identity.
+
+Consider a simplified additive model of learning outcomes where the total effect on learning is the sum of positive mediator contributions minus the negative contribution of extraneous cognitive load [d:toy_check]. We assign illustrative path coefficients based on the directional relationships described in CAMIL: presence contributes positively to interest (+0.3), intrinsic motivation (+0.2), self-efficacy (+0.2), and embodiment (+0.3), while contributing negatively to cognitive load (+0.4, meaning more presence increases load). The net learning effect is the sum of positive mediator paths minus the cognitive load penalty.
 
 ```python
 # [d:toy_check]
-# CAMIL sign vector: +1 for positive path to factual knowledge, -1 for negative
-# Factors: interest, intrinsic_mot, self_eff, embodiment, cog_load, self_reg
-signs_to_factual = [+1, +1, +1, +1, -1, +1]
+import numpy as np
 
-# Count positive and negative paths
-n_positive = sum(1 for s in signs_to_factual if s == +1)
-n_negative = sum(1 for s in signs_to_factual if s == -1)
+# Path coefficients from presence/agency to mediators (illustrative)
+# Positive paths: interest, intrinsic_motivation, self_efficacy, embodiment
+# Negative path: cognitive_load (higher presence -> higher extraneous load)
+positive_paths = np.array([0.3, 0.2, 0.2, 0.3])  # interest, motivation, self-efficacy, embodiment
+negative_path = 0.4  # cognitive load penalty
 
-# Net directional sum
-net = sum(signs_to_factual)
+# Net learning effect = sum of positive mediator contributions minus load penalty
+net_effect = positive_paths.sum() - negative_path
 
-assert n_positive == 5, "Five factors should have positive paths to factual knowledge"
-assert n_negative == 1, "One factor (extraneous cognitive load) should have a negative path"
-assert net == 4, "Net signed sum should be +4 (5 positive minus 1 negative)"
+# Verify: 0.3 + 0.2 + 0.2 + 0.3 = 1.0; minus 0.4 = 0.6
+assert np.isclose(net_effect, 0.6), f"Expected 0.6, got {net_effect}"
+
+# With instructional design reducing extraneous load by 0.2 (e.g., segmentation principle)
+reduced_load = negative_path - 0.2
+net_effect_optimized = positive_paths.sum() - reduced_load
+assert np.isclose(net_effect_optimized, 0.8), f"Expected 0.8, got {net_effect_optimized}"
 ```
 
-The net of +4 reflects that five factors help factual knowledge while one (extraneous cognitive load) hurts it [s:013][s:014]. This is why instructional design for IVR must actively reduce extraneous load—otherwise the single negative path can overwhelm the five positive ones, as Makransky et al. (2020a) demonstrated when IVR interaction control produced worse factual knowledge than passive video [s:014].
+The assertion confirms that reducing extraneous cognitive load through design principles (like segmentation) increases the net learning effect, consistent with CAMIL's prediction that optimizing cognitive resource allocation improves outcomes [s:014][s:016][d:toy_check].
 
 ## 6. Verification & Where It Breaks
-The model's predictions are supported by several empirical findings: higher enjoyment and intrinsic motivation in IVR versus less immersive media [s:009], significant media × method interactions for generative learning strategies [s:005], and worse factual knowledge when high-interaction IVR replaced passive video [s:014]. However, the model has clear limits. First, the influence of personality traits such as neuroticism and openness on IVR learning has not been extensively investigated [s:017]. Second, novelty effects are transient and may never translate into lasting learning gains, making prior IVR experience a critical confound [s:015]. Third, the model's predictions about self-regulation are labeled "potential" for both positive and negative paths, indicating insufficient empirical evidence to confirm directionality [s:011]. Fourth, mixed findings exist for declarative knowledge comparisons between immersive and non-immersive systems, and many studies have not differentiated factual from conceptual knowledge [s:012].
+
+The model's predictions are grounded in empirical studies showing higher enjoyment and intrinsic motivation in IVR compared to less immersive media [s:009], and significant media-by-method interactions where generative strategies help only in IVR [s:005]. However, the model acknowledges several boundary conditions: the novelty effect is transient and may never lead to lasting learning improvements [s:015]; extraneous cognitive load from "bells and whistles" can negate benefits, as shown when viewing a science simulation on video led to better factual knowledge than controlling the same simulation in IVR [s:014]; and individual differences such as personality traits (neuroticism, openness to experience) and prior experience with IVR moderate outcomes [s:017]. The model also notes that Parong and Mayer (2018) found immersive VR less effective than PowerPoint for factual knowledge acquisition, with no significant difference for conceptual knowledge—suggesting the model's pathways for factual learning may be weaker or require specific design support [s:012]. Self-regulation represents a critical failure point: highly engaging environments with high presence and agency may cause learners to lose focus when reflection opportunities are absent [s:011].
