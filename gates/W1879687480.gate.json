@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1879687480",
+  "md_path": "streams/economics/solved/2015-trade-induced-technical-change-the-impact-of-chinese-imports-on-inno-w1879687480.md",
+  "md_sha256": "ca4b1197791c56cb518fed634e17f3ffb78e75e5cc57f0b7d1715d467bf316ad",
+  "source_sha256": "661b0aa495ca61c3d44811473ea6e20c43011b41edf8949e4d9c19c3e5cb848a",
+  "canonical_title": "Trade Induced Technical Change? The Impact of Chinese Imports on Innovation, IT and Productivity",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T05:28:16.288573+00:00"
+}
