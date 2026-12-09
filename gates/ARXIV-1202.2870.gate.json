@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1202.2870",
+  "md_path": "streams/materials/solved/2012-emergence-of-superlattice-dirac-points-in-graphene-on-hexagonal-boro-arxiv-1202.2870.md",
+  "md_sha256": "00bbf0f5eecc6b0f71750cc42a4d3c7edd5ae9cf4c187764904c59e875dc4961",
+  "source_sha256": "346c3b7f40b76faab24d957d7b1eed482ea181cb7cecffe98c06cebcb41182d8",
+  "canonical_title": "Emergence of superlattice Dirac points in graphene on hexagonal boron nitride",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:06:58.250048+00:00"
+}
