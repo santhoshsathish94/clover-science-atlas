@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:29 UTC] `ARXIV-2210.10943` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:30 UTC] `ARXIV-2208.05841` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 63, in <module>\nAssertionError: Ratio mismatch: 8.5017385876752 vs 0.36787944117144233'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:35 UTC] `ARXIV-2301.03712` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 23:41 UTC] `ARXIV-2302.02685` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 00:32 UTC] `ARXIV-1111.5603` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 00:36 UTC] `ARXIV-1108.2586` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 19, in <module>\nAssertionError: Approximation should converge for large n0=100'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:37 UTC] `ARXIV-1204.3692` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=interferometric_differential_sensing)
+- [2026-12-09 00:41 UTC] `ARXIV-1205.1257` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
