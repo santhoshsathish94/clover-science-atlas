@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4399912888",
+  "md_path": "streams/physics/solved/2025-direct-neutrino-mass-measurement-based-on-259-days-of-katrin-data-w4399912888.md",
+  "md_sha256": "cfd43ec0f1ce89d878ee88fa7717b80be9cda1f6f1a6f2985aeaaab0d7348b67",
+  "source_sha256": "199fed6cae6fc1509bb45cde4d842c97da55e77b01799e8d2dba896707a607ef",
+  "canonical_title": "Direct neutrino-mass measurement based on 259 days of KATRIN data",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:05:49.182963+00:00"
+}
