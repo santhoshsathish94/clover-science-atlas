@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2097850098",
+  "md_path": "streams/physics/solved/1993-phases-of-n-2-theories-in-two-dimensions-w2097850098.md",
+  "md_sha256": "e5521b6323b35e795d80f7bb694eca2fa8f54e18f63d4d701c191afad54e262b",
+  "source_sha256": "957e0b482095337298f4274e487fde3a70ddb603544be8ced7191b8410be18ca",
+  "canonical_title": "Phases of N = 2 theories in two dimensions",
+  "canonical_year": 1993,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:51:45.744160+00:00"
+}
