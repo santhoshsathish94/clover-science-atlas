@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:57 UTC] `ARXIV-1812.01561` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:58 UTC] `PMC-7673673` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is explicitly framed as a "preliminary investigation" (s:002) that describes "strengths and limitations" (s:001, s:004) of an ecol
 - [2026-12-09 01:58 UTC] `W2201603632` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a mission overview and science-objectives review for the MMS constellation. It surveys the history of magnetic reconnection th
 - [2026-12-09 01:59 UTC] `PMC-5864935` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 02:04 UTC] `W3093432062` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The Global Carbon Budget 2020 is an annual community benchmark compilation that assembles and updates estimates of fossil-fuel emissions (EF
 - [2026-12-09 02:06 UTC] `PMC-3592464` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:09 UTC] `PMC-2909393` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 02:10 UTC] `PMC-5864935` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
