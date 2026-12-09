@@ -5,9 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:06 UTC] `ARXIV-2507.05331` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:06 UTC] `ARXIV-2305.00179` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review ("we provide a comprehensive review of the recent advances in ISAC systems") covering foundat
-- [2026-12-09 02:09 UTC] `ARXIV-2412.04802` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 02:09 UTC] `PMC-4392469` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("In this review, the major materials and technology advances within the last five years…", s:002).
 - [2026-12-09 02:12 UTC] `ARXIV-1410.7809` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:14 UTC] `ARXIV-2103.04286` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=residual_or_identity_reparameterization)
@@ -19,3 +16,6 @@
 - [2026-12-09 02:22 UTC] `ARXIV-2103.04286` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
 - [2026-12-09 02:24 UTC] `PMC-4996079` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:29 UTC] `ARXIV-1602.03602` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an overview/survey article. Span s:002 states "we provide an overview of UAV-aided wireless communications, by intro
+- [2026-12-09 02:29 UTC] `W3194620979` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is explicitly a JSAC Special Issue overview providing "a comprehensive review on the background, range of key applications and st
+- [2026-12-09 02:29 UTC] `W2020438216` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of microfluidic physics (s:001 "a review of the physics of small volumes"), surveying dimensionless numbers
+- [2026-12-09 02:30 UTC] `W2049176600` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review ("This review is intended to serve both, experts and newcomers in the field" [s:005]) surveyi

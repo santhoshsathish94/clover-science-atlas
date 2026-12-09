@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract strategic/incentive/identification bottleneck, exact mechanism/theorem that solved it, toy 2-player/2-variable walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:45 UTC] `ARXIV-1907.03643` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:3578999101010'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:48 UTC] `ARXIV-2008.08991` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-09 00:54 UTC] `ARXIV-1810.08243` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-09 00:59 UTC] `ARXIV-2408.03116` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
@@ -27,3 +26,4 @@ Extract strategic/incentive/identification bottleneck, exact mechanism/theorem t
 - [2026-12-09 02:29 UTC] `PMC-5911784` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a large-scale cost-of-illness estimate that updates prior burden figures using a prevalence-based accounting model. It compile
 - [2026-12-09 02:29 UTC] `W3121990263` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): Jorgenson (2001) is a survey/perspective piece synthesizing existing data on IT's contribution to U.S. economic growth in the 1990s. It does
 - [2026-12-09 02:29 UTC] `ARXIV-2303.10130` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:29 UTC] `PMC-7160643` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive empirical study mapping stock market volatility, systemic risk patterns, and policy responses during the early ph
