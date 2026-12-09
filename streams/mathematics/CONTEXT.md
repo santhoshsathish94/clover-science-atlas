@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:44 UTC] `ARXIV-1804.05785` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=causal_identification_or_iv)
 - [2026-12-09 02:46 UTC] `PMC-4368045` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:50 UTC] `W1993405207` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 02:51 UTC] `PMC-5609774` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:06 UTC] `PMC-7159271` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:6.4', 'ungrounded_number_in_claim:6.4', 'ungrounded_number_in_claim:4.2'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:06 UTC] `ARXIV-2305.12616` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:10 UTC] `PMC-8331176` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:10 UTC] `PMC-3144483` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 12, in <module>\nAssertionError: Subject 0: weight identity failed'] — avoid ungrounded glosses/untagged lines!
