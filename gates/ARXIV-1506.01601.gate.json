@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1506.01601",
+  "md_path": "streams/materials/solved/2015-epitaxial-growth-of-two-dimensional-stanene-arxiv-1506.01601.md",
+  "md_sha256": "b674fbe2f6a30d1c053505011924bbc8612475d560d26eb8f17307fb8cc7de74",
+  "source_sha256": "6214d2917630d49ec936c958c2ff1a574852ad7901dca4b5b8712dd75abfddae",
+  "canonical_title": "Epitaxial growth of two-dimensional stanene",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:35:52.695223+00:00"
+}
