@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13344643",
+  "md_path": "streams/physics/solved/2026-gate-10-monte-carlo-particle-transport-simulation-i-development-and-pmc-13344643.md",
+  "md_sha256": "0dbf5f468d83ec26611b75371bd53f44848f62e7fc545b58b8147a9016db452b",
+  "source_sha256": "52d0c02cd4e2da0f78b5fa3d4e0dcaea84e8ab64fe17d19410daaa518afbbb85",
+  "canonical_title": "GATE 10 Monte Carlo particle transport simulation: I. Development and new features",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:38:59.323056+00:00"
+}
