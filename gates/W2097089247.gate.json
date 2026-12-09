@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2097089247",
+  "md_path": "streams/ai-solved-science/solved/2000-text-classification-from-labeled-and-unlabeled-documents-using-em-w2097089247.md",
+  "md_sha256": "7049c2709d0ebb08af4e538b777e5954bc2582d092695f43bd51bc093aea260c",
+  "source_sha256": "ce354de65b7b2dc93868f7328f3c2729a7da9f041ca63ba96a1e90c287795e7c",
+  "canonical_title": "Text Classification from Labeled and Unlabeled Documents using EM",
+  "canonical_year": 2000,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:30:38.142097+00:00"
+}
