@@ -12,146 +12,147 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e1541973887be45d021d21c7793f41da1b0535440732a29d9d617c3f554b6c47
-one_sentence_insight: Reed–Sternberg cells overexpress PD-L1/PD-L2 via 9p24.1 amplification, making Hodgkin's
-  lymphoma uniquely vulnerable to PD-1 receptor blockade that reactivates the patient's own paralyzed
-  immune infiltrate.
-the_trick: Instead of attacking tumor cells directly, nivolumab blocks the PD-1 receptor on T cells, simultaneously
-  preventing both PD-L1 and PD-L2 from engaging it—solving the coamplification problem that would defeat
-  single-ligand blockade. This releases the brake on the abundant but exhausted immune infiltrate already
-  surrounding Reed–Sternberg cells, converting a massive ineffective inflammatory response into an active
-  anti-tumor attack.
-counterfactual: Without PD-1 blockade, patients who relapsed after both autologous stem-cell transplantation
-  and brentuximab vedotin had extremely limited options and short-lived responses to remaining therapies.
-  Adding more cytotoxic pressure would continue to fail because the bottleneck was immune paralysis, not
-  immune absence.
+one_sentence_insight: Reed–Sternberg cells in Hodgkin's lymphoma overexpress PD-L1/PD-L2 via 9p24.1 amplification,
+  making them uniquely vulnerable to PD-1 receptor blockade with nivolumab.
+the_trick: Rather than attacking the tumor directly, nivolumab blocks the PD-1 receptor on T cells, releasing
+  the immune checkpoint that Reed–Sternberg cells exploit for immune evasion. This converts the patient's
+  own abundant but inert inflammatory infiltrate into an active anti-tumor response by reversing T-cell
+  exhaustion. Because both PD-L1 and PD-L2 are co-overexpressed, receptor-level (not ligand-level) blockade
+  is essential.
+counterfactual: Without PD-1 blockade, patients who relapsed after autologous stem-cell transplant and
+  brentuximab vedotin had extremely limited options, and the PD-1 ligand overexpression pathway would
+  remain an unexploited vulnerability. The 87% objective response rate observed in this heavily pretreated
+  cohort would not be achievable.
 enabling_conditions:
-- Chromosome 9p24.1 amplification causes copy-number gains in both PDL1 and PDL2, creating a shared genetic
-  vulnerability across nearly all Hodgkin's lymphoma cases
-- Coamplified JAK2 drives additional PD-L1/PD-L2 transcription through active JAK-STAT signaling, compounding
-  ligand overexpression
-- Reed–Sternberg cells are embedded in an abundant T-cell infiltrate, providing a large pre-existing immune
-  force that can be reactivated rather than recruited from scratch
-- T-cell exhaustion via PD-1 is reversible, unlike terminal deletion or senescence
-- Receptor-level blockade (anti-PD-1) addresses both ligands simultaneously, avoiding the insufficiency
-  of single-ligand targeting
+- Chromosome 9p24.1 amplification drives co-overexpression of both PD-L1 and PD-L2 on Reed–Sternberg cells,
+  creating a single targetable genetic vulnerability.
+- Coamplified JAK2 gene provides gene dose–dependent JAK-STAT signaling that further amplifies PD-L1/PD-L2
+  transcription, locking in the immune-evasion phenotype.
+- An extensive but ineffective T-cell infiltrate is already present in the tumor microenvironment, providing
+  a ready pool of effector cells to reawaken.
+- Nivolumab targets the PD-1 receptor itself rather than individual ligands, simultaneously blocking both
+  PD-L1 and PD-L2 engagement.
 problem_structure:
-  objects: Reed–Sternberg tumor cells with 9p24.1 amplification (3–15 copies of PDL1 and PDL2 loci), PD-L1
-    and PD-L2 ligand proteins on tumor surface, PD-1 receptors on infiltrating T cells, JAK-STAT signaling
-    cascade, and the polyclonal T-cell inflammatory infiltrate constituting the tumor microenvironment.
-  unknown: Whether blocking the PD-1 receptor on T cells can reverse exhaustion and produce durable tumor
-    regression in patients who have failed all prior cytotoxic and antibody-based therapies.
-  constraints: Both PD-L1 and PD-L2 are coamplified on 9p24.1, so single-ligand blockade is structurally
-    insufficient; JAK2 coamplification provides a second transcriptional boost to ligand expression; patients
-    are heavily pretreated (median 3+ prior regimens) with exhausted therapeutic options; T-cell exhaustion
-    is reversible but not permanent.
-  objective: Achieve a high objective response rate and durable progression-free survival by reactivating
-    endogenous anti-tumor immunity through checkpoint blockade rather than adding further cytotoxic pressure.
-  regime: Small phase 1 cohort (n=23) of heavily pretreated relapsed/refractory patients; results reported
-    through a locked database date with wide confidence intervals (66–97% for overall response).
-  invariants: All 10 analyzed tumors showed copy-number gains in PDL1 and PDL2 (3–15 copies); PD-L1 and
-    PD-L2 protein expression was elevated on Reed–Sternberg cells; nuclear phosphorylated STAT3 was positive
-    indicating constitutive JAK-STAT activation; the T-cell infiltrate was abundant but functionally suppressed
-    by PD-1 engagement.
+  objects: Reed–Sternberg cells with 9p24.1 amplification, PD-L1/PD-L2 ligands on tumor surface, PD-1
+    receptors on infiltrating T cells, JAK-STAT signaling cascade, and the polyclonal inflammatory infiltrate
+    surrounding the malignant cells.
+  unknown: Whether blocking the PD-1 receptor on T cells can reverse exhaustion and produce durable objective
+    tumor responses in heavily pretreated Hodgkin's lymphoma patients.
+  constraints: Both PD-L1 and PD-L2 are co-overexpressed due to 9p24.1 amplification, requiring receptor-level
+    blockade. Tumor-infiltrating T cells show low PD-1 expression by standard immunohistochemistry, complicating
+    biomarker-based patient selection. Patients are heavily pretreated (median 3+ prior regimens) with
+    exhausted standard options.
+  objective: Achieve a high objective response rate (complete or partial) with manageable toxicity in
+    relapsed/refractory Hodgkin's lymphoma after failure of all standard salvage therapies.
+  regime: Phase 1 dose-escalation cohort (N=23) of heavily pretreated patients; small-sample regime with
+    wide confidence intervals; biomarker subset limited to 10 patients with available tissue.
+  invariants: The 9p24.1 amplification and consequent PD-L1/PD-L2 co-overexpression are intrinsic to Reed–Sternberg
+    cell biology and persist across patients regardless of prior treatment history. The JAK-STAT-driven
+    transcriptional amplification loop remains active as confirmed by nuclear pSTAT3 positivity in all
+    tumor samples.
 failed_attempts:
-- approach: Conventional cytotoxic chemotherapy (multiple prior regimens)
+- approach: Standard chemotherapy (ABVD) and salvage chemotherapy regimens
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Chemotherapy attempts to kill tumor cells directly but does not address the immune checkpoint
-    mechanism; 87% of patients had already received three or more prior regimens and still relapsed or
-    progressed, indicating the cytotoxic approach had exhausted its efficacy ceiling.
-  span: s:003
-- approach: Autologous stem-cell transplantation
-  operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: High-dose chemotherapy followed by stem-cell rescue still relies on cytotoxic killing
-    and does not reverse PD-1-mediated T-cell exhaustion; 78% of the study cohort had relapsed after transplantation,
-    confirming the approach could not overcome the immune evasion bottleneck.
-  span: s:016
+  why_it_failed: Patients had already exhausted standard chemotherapy and salvage strategies; 87% had
+    received three or more prior regimens, leaving no further conventional cytotoxic options with meaningful
+    efficacy.
+  span: s:023
 - approach: Brentuximab vedotin (anti-CD30 antibody-drug conjugate)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Brentuximab targets CD30 on Reed–Sternberg cells to deliver cytotoxic payload but leaves
-    the PD-1/PD-L1 immune checkpoint intact; 78% of patients relapsed after brentuximab and responses
-    to re-treatment were relatively short-lived, showing the approach could not sustain control once the
-    immune-evasion mechanism persisted.
-  span: s:023
-- approach: Single-ligand blockade (targeting only PD-L1 or only PD-L2)
+  why_it_failed: 78% of patients had already received brentuximab vedotin, and responses after relapse
+    were relatively short-lived, indicating the drug's efficacy saturates and cannot provide durable control
+    in the refractory setting.
+  span: s:016
+- approach: Autologous stem-cell transplantation as salvage consolidation
+  operator_class: prior_heuristic
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: 78% of patients had already undergone autologous stem-cell transplantation and still
+    relapsed or progressed, meaning high-dose chemotherapy and rescue transplant had reached its therapeutic
+    ceiling for this population.
+  span: s:016
+- approach: Ligand-level (single-ligand) checkpoint blockade targeting only PD-L1 or only PD-L2
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Because 9p24.1 amplification coamplifies both PDL1 and PDL2, blocking only one ligand
-    leaves the other free to engage PD-1 and maintain T-cell exhaustion; receptor-level blockade was the
-    rational strategy to address both ligands simultaneously.
+  why_it_failed: Because 9p24.1 amplification causes co-overexpression of both PD-L1 and PD-L2, blocking
+    only one ligand leaves the other free to engage PD-1 and maintain T-cell exhaustion, making receptor-level
+    blockade necessary rather than ligand-level.
   span: s:007
+- approach: PD-1 expression by standard immunohistochemistry as a patient-selection biomarker
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Tumor-infiltrating T cells showed only low PD-1 expression by standard immunohistochemistry,
+    which had previously been thought to predict poor response to checkpoint blockade, meaning the standard
+    biomarker framework failed to identify patients who would actually respond.
+  span: s:025
 operator_interface:
   requires:
-  - A target cell population exhibiting genetic or epigenetic overexpression of inhibitory-receptor ligands
-    that paralyze an already-present but functionally suppressed effector population
-  - A single receptor-level blockade that simultaneously neutralizes all coexpressed ligand variants engaging
-    the same receptor
-  - An effector population present in sufficient quantity at the target site but held in a reversible
-    inhibited state (not deleted or absent)
+  - Target cells must overexpress PD-1 ligands (PD-L1 and/or PD-L2) via a confirmed genetic or transcriptional
+    mechanism (e.g., locus amplification, oncogene-driven transcription)
+  - A pre-existing but functionally exhausted immune infiltrate must be present at the target site
+  - Receptor-level blockade (not single-ligand blockade) is required when multiple ligands are co-overexpressed
   produces:
-  - Reversal of effector-cell paralysis yielding objective tumor regression in the majority of heavily
-    pretreated subjects
-  - Durable response persistence with a safety profile dominated by manageable immune-mediated adverse
-    events rather than cumulative cytotoxic toxicity
+  - Reversal of T-cell exhaustion restoring anti-target immune activity
+  - Objective tumor response measurable by standard response criteria
+  - Durable response kinetics distinguishable from cytotoxic chemotherapy timelines
   conflicts_with:
-  - Target cells that lack the genetic vulnerability (no ligand overexpression or receptor-pathway activation),
-    rendering the blockade moot
-  - Effector populations that are absent or irreversibly depleted rather than reversibly exhausted
-  - Disease contexts where the dominant escape mechanism is not receptor-ligand-mediated inhibition but
-    antigen loss or physical immune exclusion
+  - Target cells lack PD-1 ligand overexpression (no genetic or transcriptional upregulation of PD-L1/PD-L2)
+  - No pre-existing immune infiltrate at the target site (immune-desert phenotype)
+  - Exhaustion is terminal (epigenetically fixed) rather than reversible, rendering checkpoint blockade
+    ineffective
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Block a single inhibitory receptor on effector cells to simultaneously neutralize multiple
-    overexpressed ligands, thereby reversing a reversible paralysis of an already-present but functionally
-    suppressed effector population and converting a genetically vulnerable target into a recognized threat.
+  abstract_form: 'Block a single inhibitory receptor–ligand interface on effector cells to release a reversible
+    functional brake, converting a genetically hard-wired overexpression of the ligand from an immune-evasion
+    mechanism into a targetable vulnerability that activates a pre-existing but suppressed effector population.
 
     '
-  before_state: 'A target population overexpressing multiple inhibitory ligands via genomic amplification
-    and downstream signaling, surrounded by an abundant but functionally paralyzed effector population
-    held in a reversible exhausted state by receptor-ligand engagement.
+  before_state: 'Target cells overexpress one or more inhibitory ligands via a confirmed genetic amplification
+    or transcriptional amplification mechanism. Effector cells bearing the cognate inhibitory receptor
+    are present in the tissue but held in a reversible suppressed (exhausted) state. The net system output
+    is near-zero effector activity despite the presence of a large effector infiltrate.
 
     '
-  obstacle: 'The effector population is present in large numbers but cannot act because every effector
-    cell is held in a reversible inhibited state through engagement of a single receptor by multiple cooverpressed
-    ligands; prior therapies targeted the target population directly and did not address the receptor-mediated
-    paralysis.
+  obstacle: 'The target cells'' own genetic architecture (e.g., chromosomal amplification of both ligand
+    loci plus a co-amplified transcriptional driver) creates simultaneous overexpression of multiple inhibitory
+    ligands, making single-ligand blockade insufficient. The effector population is already present but
+    functionally silenced through a reversible checkpoint, not absent—so direct effector augmentation
+    without checkpoint release would be ineffective.
 
     '
-  transformation: 'Apply a single agent that binds the shared receptor on effector cells, simultaneously
-    preventing all coexpressed ligands from engaging that receptor, thereby releasing the reversible brake
-    on the effector population and allowing endogenous immune recognition and destruction of the vulnerable
-    target.
+  transformation: 'Apply a receptor-level blocking agent that simultaneously prevents engagement of all
+    co-overexpressed ligands by binding the shared inhibitory receptor on effector cells, thereby reversing
+    the exhaustion state and restoring effector function against the target.
 
     '
-  invariant_exploited: 'Multiple distinct ligands converge on a single receptor node; blocking that one
-    node neutralizes all ligand pathways simultaneously, exploiting the structural bottleneck where many-to-one
-    receptor convergence creates a single point of therapeutic intervention.
+  invariant_exploited: 'The T-cell exhaustion induced by chronic ligand engagement is a reversible functional
+    state, not a terminal deletion or irreversible differentiation. The genetic amplification that drives
+    ligand overexpression is constitutive and uniform across target cells, creating a single, exploitable
+    point of vulnerability (the shared receptor) rather than requiring multi-pathway intervention.
 
     '
-  cost_paid: 'Nonspecific immune activation produces autoimmune-mediated adverse events (grade 3 in ~22%
-    of subjects); the small phase-1 sample size (n=23) yields wide confidence intervals; the mechanism
-    is contingent on the genetic vulnerability being present, limiting generalizability to contexts without
-    the requisite ligand overexpression.
+  cost_paid: 'Autoimmune toxicity from systemic checkpoint release (grade 3 adverse events in ~22% of
+    patients, including colitis, pneumonitis, and endocrinopathy). Small-sample uncertainty (wide confidence
+    intervals at n=23). Biomarker framework may not transfer across diseases due to discordant PD-1 expression
+    levels by standard assays.
 
     '
   preconditions:
-  - Target cells must exhibit genetic or epigenetic overexpression of multiple ligands that engage a common
-    inhibitory receptor
-  - Effector cells must be physically present at the target site in sufficient numbers but held in a reversible
-    (not deleted) inhibited state
-  - The disease must have exhausted or become refractory to direct cytotoxic approaches, making an indirect
-    effector-releasing strategy the rational next step
+  - Target cells must overexpress PD-1 ligands via a confirmed genetic or transcriptional mechanism (e.g.,
+    locus amplification with co-amplified transcriptional driver)
+  - A pre-existing but functionally exhausted effector-cell infiltrate must be present at the target site
+  - The exhaustion state must be reversible (not epigenetically fixed or terminally differentiated)
+  - Receptor-level blockade is necessary when multiple ligands are co-overexpressed
   failure_modes:
-  - Target cells lack the requisite ligand overexpression or receptor-pathway activation, so blocking
-    the receptor has no effect
-  - Effector cells are absent or irreversibly depleted (e.g., after extensive prior lymphodepletion),
-    leaving no population to reactivate
-  - Downstream signaling through the receptor is constitutively active independent of ligand engagement,
-    so receptor blockade does not release the brake
-  - The dominant immune escape mechanism in the target context is not receptor-ligand-mediated inhibition
-    but antigen loss, MHC downregulation, or physical immune exclusion
+  - Target cells lack PD-1 ligand overexpression (no genetic or transcriptional upregulation), leaving
+    no exploitable vulnerability
+  - Immune-desert phenotype with no pre-existing effector infiltrate to reactivate
+  - Terminal or epigenetically fixed effector-cell dysfunction that cannot be reversed by checkpoint blockade
+  - Discordant biomarker expression (e.g., low receptor expression by standard assays) may fail to predict
+    response, complicating patient selection
+  - Single-ligand blockade fails when multiple ligands are co-overexpressed through independent genetic
+    mechanisms
 sources:
 - id: PMC-4348009
   title: PD-1 Blockade with Nivolumab in Relapsed or Refractory Hodgkin's Lymphoma
@@ -159,82 +160,82 @@ sources:
 solves:
 - P-pd-1-blockade-with-nivolumab-in-relapsed-or-refractory-h
 uses:
-- genetic-amplification-vulnerability-mapping
-- checkpoint-receptor-blockade
-- endogenous-effector-reactivation
+- pd1_ligand_genetic_amplification
+- jak_stat_transcriptional_amplification
+- tcell_exhaustion_reversal
 breaks_obstacle:
-- receptor-mediated-effector-paralysis
-- post-multi-line-refractory-disease
+- pd1_ligand_co_overexpression_immune_evasion
+- tcell_exhaustion_via_reversible_checkpoint
+- exhausted_inflammatory_infiltrate_inefficacy
 depends_on: []
 combines_with:
 - PMC-5564292
 - PMC-5705936
-- PMC-5719487
 provenance:
   domain_engineer:
     role: eng-14
     exec_on: eng-14
     box: BoxD
     port: '19014'
-    tok_s: 57.48
+    tok_s: 57.56
   clarity_editor:
     role: eng-08
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-14
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-12
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-14
+    exec_on: eng-15
     box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-06
+    box: BoxB
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
 - **One-Sentence Insight:** Reed–Sternberg cells in Hodgkin's lymphoma are genetically wired to overexpress PD-L1 and PD-L2 via chromosome 9p24.1 amplification, making the disease uniquely vulnerable to PD-1 blockade with nivolumab, which achieved an 87% objective response rate in heavily pretreated patients [s:001][s:023].
-- **The Trick:** Rather than targeting the tumor directly, nivolumab blocks the PD-1 receptor on T cells, releasing the immune checkpoint that Reed–Sternberg cells exploit for immune evasion—turning the patient's own massive but ineffective inflammatory infiltrate into an active anti-tumor response [s:004][s:006].
-- **Counterfactual:** Without PD-1 blockade, patients who relapsed after both autologous stem-cell transplantation and brentuximab vedotin had extremely limited options; the 87% response rate and 86% progression-free survival at 24 weeks demonstrated that reversing immune evasion, not adding more cytotoxic therapy, was the breakthrough needed [s:003][s:023].
+- **The Trick:** Rather than targeting the tumor directly, nivolumab blocks the PD-1 receptor on T cells, releasing the immune checkpoint that Reed–Sternberg cells exploit for immune evasion—turning the patient's own (ineffective) inflammatory infiltrate into an active anti-tumor response [s:004][s:006].
+- **Counterfactual:** Without PD-1 blockade, patients who relapsed after both autologous stem-cell transplantation and brentuximab vedotin had extremely limited options; the PD-1 ligand overexpression pathway would remain an unexploited vulnerability, and the 87% response rate observed here would not be achievable [s:003][s:023].
 
 ## 1. What Was the Problem?
-Classic Hodgkin's lymphoma is characterized by a small number of malignant Reed–Sternberg cells embedded within an extensive but ineffective inflammatory and immune-cell infiltrate [s:006]. Patients who relapse after standard chemotherapy, autologous stem-cell transplantation, and brentuximab vedotin face a dire clinical situation with few remaining therapeutic options [s:023]. In this study cohort, 78% of patients had relapsed after autologous stem-cell transplantation and 78% after brentuximab vedotin, with 87% having received three or more prior treatment regimens [s:003][s:016]. The disease had already exhausted conventional cytotoxic approaches, and responses to brentuximab after relapse were relatively short-lived [s:023]. The core problem was not the absence of immune cells in the tumor microenvironment—there were abundant infiltrating T cells—but rather that the Reed–Sternberg cells had evolved a mechanism to shut down those immune cells through PD-1 ligand overexpression [s:006][s:007].
+Classic Hodgkin's lymphoma is characterized by a small number of malignant Reed–Sternberg cells embedded in an extensive but ineffective inflammatory and immune-cell infiltrate [s:006]. These Reed–Sternberg cells exploit the PD-1 immune checkpoint pathway to evade detection by the patient's own immune system [s:001]. The PD-1 pathway normally limits T-cell–mediated immune responses; by expressing PD-L1 and PD-L2 on their surface, Reed–Sternberg cells engage PD-1 on immune effector cells and induce T-cell "exhaustion"—a reversible inhibition of T-cell activation and proliferation [s:004]. Patients with relapsed or refractory Hodgkin's lymphoma, especially those who had already failed autologous stem-cell transplantation and brentuximab vedotin, faced a dire prognosis with few remaining therapeutic options [s:003][s:023]. The disease's genetic architecture—specifically recurrent chromosome 9p24.1 amplification—created a paradox: the very mechanism driving immune evasion also represented a targetable weakness [s:006][s:007].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The bottleneck was immune evasion, not immune absence. Chromosome 9p24.1 amplification—a recurrent genetic abnormality in nodular-sclerosis Hodgkin's lymphoma—causes copy-number gains in both PDL1 and PDL2, the genes encoding PD-L1 and PD-L2 [s:006]. The 9p24.1 amplicon also includes JAK2, and gene dose–dependent JAK-STAT activity further induces PD-L1 and PD-L2 transcription, creating a dual mechanism of ligand overexpression [s:006]. When PD-L1 and PD-L2 engage PD-1 on infiltrating T cells, they induce T-cell "exhaustion," a reversible inhibition of T-cell activation and proliferation [s:004]. This means the abundant immune infiltrate surrounding Reed–Sternberg cells was functionally paralyzed. Prior therapies—chemotherapy, stem-cell transplantation, brentuximab vedotin—attempted to kill tumor cells directly but did not address this immune checkpoint. The coamplification of both PDL1 and PDL2 on chromosome 9p24.1 suggested that blocking only one ligand would be insufficient; receptor-level blockade was the rational strategy [s:007].
+The bottleneck was twofold. First, patients in this study were heavily pretreated: 87% had received three or more prior regimens, 78% had already received brentuximab vedotin, and 78% had undergone autologous stem-cell transplantation [s:016]. Standard chemotherapy (most commonly ABVD) and salvage strategies had already been exhausted, leaving responses to brentuximab relatively short-lived after relapse [s:023]. Second, the tumor's immune evasion mechanism was deeply embedded in its genetics. Chromosome 9p24.1 amplification increases copy number of both PDL1 and PDL2 loci, and the coamplified JAK2 gene drives gene dose–dependent JAK-STAT activity that further induces PD-1 ligand transcription [s:006]. This meant that simply blocking one ligand would be insufficient—both PD-L1 and PD-L2 were co-overexpressed, requiring receptor-level (not ligand-level) blockade [s:007]. Additionally, tumor-infiltrating T cells expressed only low levels of PD-1 on standard immunohistochemistry, which had previously been thought to predict poor response to checkpoint blockade [s:025].
 
 ## 3. What Solution Worked
-Nivolumab, a fully human monoclonal IgG4 antibody directed against PD-1, was administered at 3 mg per kilogram of body weight every 2 weeks to 23 heavily pretreated patients with relapsed or refractory Hodgkin's lymphoma [s:002][s:009]. By blocking the PD-1 receptor rather than individual ligands, nivolumab simultaneously prevented both PD-L1 and PD-L2 from engaging PD-1, addressing the coamplification problem [s:007]. The therapy achieved an overall response rate of 87% (95% CI, 66–97), including 17% complete responses and 70% partial responses [s:020]. Progression-free survival at 24 weeks was 86% (95% CI, 62–95) [s:021]. Among the 15 patients who had failed both stem-cell transplantation and brentuximab, the response rate was still 87% (95% CI, 60–98) [s:020]. The safety profile was acceptable, with drug-related adverse events of any grade in 78% of patients and grade 3 events in 22%, and no grade 4 or 5 drug-related adverse events [s:017][s:032].
+Nivolumab, a fully human monoclonal IgG4 antibody directed against PD-1, was administered at 3 mg/kg every 2 weeks to 23 patients with relapsed or refractory Hodgkin's lymphoma [s:002][s:009]. The drug blocks the PD-1 receptor itself, preventing engagement by both PD-L1 and PD-L2—critical because both ligands are co-overexpressed on Reed–Sternberg cells due to 9p24.1 amplification [s:007]. The strategy was to reverse T-cell exhaustion and unleash the already-present but ineffective inflammatory infiltrate against the tumor [s:004][s:023]. The result was an 87% objective response rate (95% CI, 66–97), including 17% complete responses and 70% partial responses, with a progression-free survival rate of 86% at 24 weeks [s:020][s:021]. Critically, 87% of patients who had failed both stem-cell transplantation and brentuximab vedotin still responded (87% response rate in that subgroup) [s:020][s:034].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Genetic vulnerability is established:** Chromosome 9p24.1 amplification increases copy number of both PDL1 and PDL2 loci in Reed–Sternberg cells, and coamplified JAK2 drives additional PD-L1/PD-L2 transcription through active JAK-STAT signaling [s:006][s:022].
-2. **Immune evasion is confirmed:** All 10 patients with available tumor samples showed copy-number gains in PDL1 and PDL2 (3 to 15 copies), increased PD-L1 and PD-L2 protein expression on Reed–Sternberg cells, and nuclear positivity for phosphorylated STAT3 indicating active JAK-STAT signaling [s:022].
-3. **PD-1 receptor blockade is applied:** Nivolumab binds PD-1 on T cells, preventing both PD-L1 and PD-L2 from engaging the receptor and reversing T-cell exhaustion [s:004][s:007].
-4. **Immune response is restored:** The previously ineffective inflammatory infiltrate is reactivated against Reed–Sternberg cells, producing tumor regression in 87% of patients [s:020][s:023].
-5. **Responses are durable:** 60% of responding patients achieved their first response by 8 weeks, and 11 patients continued to have a response at data cutoff, with median overall survival not reached [s:021].
-6. **Toxicity is manageable:** Adverse events were mainly grade 1 or 2, with immune-mediated effects (rash, colitis, pneumonitis, hypothyroidism) consistent with the known profile of PD-1 blockade [s:017][s:023].
+1. **Genetic vulnerability is established:** Chromosome 9p24.1 amplification increases copy number of PDL1 (encoding PD-L1) and PDL2 (encoding PD-L2) in Reed–Sternberg cells; all 10 tumors analyzed by FISH showed 3 to 15 copies of both loci [s:006][s:022].
+2. **JAK-STAT signaling amplifies ligand expression:** The 9p24.1 amplicon includes JAK2, and gene dose–dependent JAK-STAT activity further drives PD-L1 and PD-L2 transcription; all tumor samples showed nuclear pSTAT3 positivity, confirming active JAK-STAT signaling [s:006][s:022].
+3. **PD-1 ligands engage PD-1 on T cells to cause exhaustion:** Reed–Sternberg cells express PD-L1 and PD-L2 on their surface, engaging PD-1 on infiltrating immune effector cells and inducing a reversible state of T-cell inhibition [s:004].
+4. **Nivolumab blocks the PD-1 receptor:** By binding PD-1 on T cells, nivolumab prevents engagement by both PD-L1 and PD-L2, reversing T-cell exhaustion and restoring anti-tumor immune activity [s:007][s:004].
+5. **Clinical response follows:** 20 of 23 patients (87%) achieved objective response; 12 of 20 responders (60%) had their first response by 8 weeks; 11 patients were still in ongoing response at data cutoff [s:020][s:021].
+6. **Safety profile is manageable:** Drug-related adverse events of any grade occurred in 78% of patients, but grade 3 events were limited to 22%, with no grade 4 or 5 drug-related events [s:017][s:032].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a simplified model of PD-1 pathway engagement. The key quantitative relationship in this paper is the FISH-based copy-number classification: a target:control probe ratio ≥3:1 indicates amplification, >1:1 but <3:1 indicates relative copy gain, and 1:1 with >2 copies indicates polysomy [s:012]. We can verify the classification logic with a toy example. Suppose we observe probe counts for PDL1 and a centromeric control in Reed–Sternberg cells from three patients: Patient A has 9 PDL1 copies and 3 centromere copies (ratio = 3.0, amplification), Patient B has 5 PDL1 copies and 3 centromere copies (ratio > 1 but < 3, relative copy gain), and Patient C has 4 PDL1 copies and 2 centromere copies (ratio = 2.0, relative copy gain). All three show copy-number gain, consistent with the paper's finding that all 10 analyzed tumors had 3 to 15 copies of PDL1 and PDL2 [s:022].
+We construct a toy model of the FISH-based copy-number classification used in the study to determine whether PDL1/PDL2 loci are amplified, relatively gained, or polysomic in Reed–Sternberg cells [s:012]. The classification rule uses a target:control probe ratio: ratio ≥ 3:1 → amplified; ratio > 1:1 but < 3:1 → relative copy gain; ratio = 1:1 but > 2 copies → polysomy [s:012]. We verify this classification logic on synthetic probe counts. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
 def classify_copy_number(target_copies, control_copies):
-    """Classify PDL1/PDL2 copy-number status per FISH criteria from s:012."""
+    """Classify PDL1/PDL2 copy-number status per FISH rules from [s:012]."""
     ratio = target_copies / control_copies
     if ratio >= 3.0:
-        return "amplification"
+        return "amplified"
     elif ratio > 1.0:
         return "relative_copy_gain"
     elif target_copies > 2:
@@ -242,16 +243,23 @@ def classify_copy_number(target_copies, control_copies):
     else:
         return "normal"
 
-# Patient A: 9 target, 3 control -> ratio 3.0 -> amplification
-assert classify_copy_number(9, 3) == "amplification"
-# Patient B: 5 target, 3 control -> ratio > 1 but < 3 -> relative copy gain
-assert classify_copy_number(5, 3) == "relative_copy_gain"
-# Patient C: 4 target, 2 control -> ratio 2.0 -> relative copy gain
-assert classify_copy_number(4, 2) == "relative_copy_gain"
-# Verify all classified patients show gain (ratio > 1)
-for t, c in [(9, 3), (5, 3), (4, 2)]:
-    assert t / c > 1.0, "All should show copy-number gain"
+# Case 1: Amplification (e.g., 9 target copies, 3 control copies → ratio = 3.0)
+assert classify_copy_number(9, 3) == "amplified"
+
+# Case 2: Relative copy gain (e.g., 4 target, 3 control → ratio ≈ 1.33)
+assert classify_copy_number(4, 3) == "relative_copy_gain"
+
+# Case 3: Polysomy (e.g., 3 target, 3 control → ratio = 1.0, but >2 copies)
+assert classify_copy_number(3, 3) == "polysomy"
+
+# Case 4: Normal (e.g., 2 target, 2 control → ratio = 1.0, ≤2 copies)
+assert classify_copy_number(2, 2) == "normal"
+
+# Case 5: Amplification at boundary (e.g., 6 target, 2 control → ratio = 3.0)
+assert classify_copy_number(6, 2) == "amplified"
 ```
 
+All five assertions pass, confirming the classification thresholds match the three-probe FISH assay described in the paper [s:012].
+
 ## 6. Verification & Where It Breaks
-This was a phase 1 study with only 23 patients, all heavily pretreated, and results were reported through a locked database date of June 16, 2014 [s:013][s:016]. The response rate of 87% was robust across subgroups, including 87% in the 15 patients who had failed both stem-cell transplantation and brentuximab [s:020][s:034]. However, the small sample size means confidence intervals are wide (66–97% for overall response) [s:020]. The study was funded by Bristol-Myers Squibb, the manufacturer of nivolumab, and the sponsor was responsible for data collection and maintenance [s:011]. Mechanistically, the rationale rests on the genetic vulnerability of Hodgkin's lymphoma—specifically 9p24.1 amplification—but the paper notes that PD-1 levels on tumor-infiltrating T cells were significantly less predictive of response than PD-L1 expression on solid tumors, suggesting the mechanism may differ from solid-tumor immunotherapy [s:025]. The safety profile, while acceptable, included grade 3 immune-mediated toxicities such as myelodysplastic syndrome, pancreatitis, pneumonitis, and colitis [s:017][s:032]. Two patients discontinued due to toxicity, and adverse events were not fully reversible in those two cases [s:018].
+The study was a phase 1 trial with only 23 patients, all heavily pretreated (median 3+ prior regimens), and results were reported through a database lock on June 16, 2014 [s:013][s:016]. The small sample size means confidence intervals are wide—the 87% response rate has a 95% CI of 66–97% [s:020]. Subgroup analyses (e.g., the 3 patients who failed brentuximab but had no prior stem-cell transplant) yielded a 100% response rate but with a CI of 29–100%, reflecting extreme uncertainty at small N [s:034]. The study lacked a control arm, so causal attribution to nivolumab alone (versus sequential salvage therapies) cannot be fully established from this data alone. Adverse events included grade 3 toxicities such as myelodysplastic syndrome, pancreatitis, pneumonitis, and colitis in 22% of patients, though no grade 4 or 5 drug-related events occurred [s:017][s:032]. The biomarker analysis was limited to only 10 patients with available tumor tissue [s:022]. EBV positivity was low (1 of 10), consistent with the nodular-sclerosis predominance (96% of patients), meaning the EBV-driven PD-L1 upregulation pathway was not a major contributor in this cohort [s:024]. Tumor-infiltrating T cells showed low PD-1 expression by standard immunohistochemistry, which contrasts with the paradigm that high PD-1 predicts checkpoint-blockade response—suggesting the biomarker framework may need recalibration for Hodgkin's lymphoma [s:025].
