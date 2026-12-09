@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4696912",
+  "md_path": "streams/neuroscience/solved/2015-mesolimbic-dopamine-signals-the-value-of-work-pmc-4696912.md",
+  "md_sha256": "92df59a63c10d3f279538d532542abd11a62fd319ab887d132bbb1d88ef49084",
+  "source_sha256": "36b8b9e2c2c194a66aa21d847b68009777d08d155c577dd6409a3e4f49b24b95",
+  "canonical_title": "Mesolimbic dopamine signals the value of work",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:55:37.174971+00:00"
+}
