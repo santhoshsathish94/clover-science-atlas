@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:58 UTC] `W2143451122` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:58 UTC] `PMC-10346235` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper's core contribution is the compilation of a large-scale IoT attack dataset (CICIoT2023) containing 33 attacks across 7 categories
 - [2026-12-09 03:00 UTC] `ARXIV-1904.08128` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:02 UTC] `W3043971245` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 Span s:001 identifies it as an overview ("Concept
 - [2026-12-09 03:10 UTC] `ARXIV-1908.07919` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:11 UTC] `ARXIV-1812.08008` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 03:11 UTC] `ARXIV-2404.00971` (`rejected_triage`): eng-11 rejected (SURVEY): The paper conducts a thematic analysis of 3,120 LLM-generated code samples to establish a taxonomy of code hallucinations (3 primary categor
