@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:04 UTC] `PMC-7477893` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a consensus-based clinical practice guideline update (AASLD). It synthesizes existing evidence into risk-factor screening reco
 - [2026-12-09 03:07 UTC] `PMC-9021021` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=empirical_bayes_shrinkage)
 - [2026-12-09 03:07 UTC] `PMC-7478957` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a secondary analysis of existing GBD 2017 data, producing descriptive epidemiological estimates (incidence, prevalence, deaths
 - [2026-12-09 03:07 UTC] `PMC-2804874` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=causal_identification_or_iv)
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 03:10 UTC] `PMC-3525527` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale systematic analysis / prevalence estimation study. It applies a Bayesian hierarchical model to 277 surveys to pro
 - [2026-12-09 03:12 UTC] `PMC-3322371` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-09 03:16 UTC] `PMC-7116650` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 03:17 UTC] `PMC-4374744` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
