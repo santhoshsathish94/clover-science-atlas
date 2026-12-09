@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:00 UTC] `ARXIV-1112.3144` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:01 UTC] `ARXIV-1402.4192` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 03:02 UTC] `ARXIV-0904.3602` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 03:07 UTC] `ARXIV-1812.09815` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-09 03:18 UTC] `W2061557594` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 03:18 UTC] `PMC-6368436` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=evolutionary_or_program_search)
 - [2026-12-09 03:21 UTC] `ARXIV-1403.0565` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=dimensional_confinement)
+- [2026-12-09 03:22 UTC] `PMC-5116078` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
