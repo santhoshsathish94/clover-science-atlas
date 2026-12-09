@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7377258",
+  "md_path": "streams/medicine/solved/2020-an-mrna-vaccine-against-sars-cov-2-preliminary-report-pmc-7377258.md",
+  "md_sha256": "1bba7ff557a9a17c6aaa549475c1da0a8710264b1f94c42dae34109f30d6a45f",
+  "source_sha256": "a424f2d8d5a420edf3b4f36e4ef243eff5e72d42a1fa67e16550c8c0a63a7c86",
+  "canonical_title": "An mRNA Vaccine against SARS-CoV-2 \u2014 Preliminary Report",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:01:35.447574+00:00"
+}
