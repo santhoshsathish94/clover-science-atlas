@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2205.15997",
+  "md_path": "streams/engineering/solved/2022-transfuser-imitation-with-transformer-based-sensor-fusion-for-autono-arxiv-2205.15997.md",
+  "md_sha256": "dc200483c637bd45dbc1a28e6eb33d90b1e8784333116990ac207e3aeda6c928",
+  "source_sha256": "e624a12f227625eaeea3294b7c4f351b4727113f7a57a950b730dbe251ee1047",
+  "canonical_title": "TransFuser: Imitation With Transformer-Based Sensor Fusion for Autonomous Driving",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:15:47.071137+00:00"
+}
