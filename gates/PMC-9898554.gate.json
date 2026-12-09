@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9898554",
+  "md_path": "streams/materials/solved/2023-learning-local-equivariant-representations-for-large-scale-atomistic-pmc-9898554.md",
+  "md_sha256": "5b312f85465b2c95aa7d543d79ba1f7fa95821ebbc2507a9dff01b1ab7c7ac8e",
+  "source_sha256": "fcf5bc3c1d9df5ccfcff679230b1f87198839e8e340c96093b60a5e25d72f9c2",
+  "canonical_title": "Learning local equivariant representations for large-scale atomistic dynamics",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:48:56.538471+00:00"
+}
