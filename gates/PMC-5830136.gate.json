@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5830136",
+  "md_path": "streams/chemistry/solved/2017-nondestructive-tissue-analysis-for-ex-vivo-and-in-vivo-cancer-diagno-pmc-5830136.md",
+  "md_sha256": "663881e4b4421e05f219e219fb81892bd0e363a5e5c79b1920320969e0484e69",
+  "source_sha256": "06d5f622562db6b1233add43314d6d30f12c6a88ef804c52ba732c3374ba8966",
+  "canonical_title": "Nondestructive tissue analysis for ex vivo and in vivo cancer diagnosis using a handheld mass spectrometry system",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:46:52.588192+00:00"
+}
