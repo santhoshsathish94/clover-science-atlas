@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1301.4947",
+  "md_path": "streams/materials/solved/2013-mobility-engineering-and-a-metal-insulator-transition-in-monolayer-m-arxiv-1301.4947.md",
+  "md_sha256": "3686d63c372febec688d292097ee82cc922a9c71f0e8f2a3b5156c0cde55ec43",
+  "source_sha256": "38a25fac1ff266de7f663194a326d5825cceb6d9b1c35816c038dfaee7ae6aa5",
+  "canonical_title": "Mobility engineering and a metal\u2013insulator transition in monolayer MoS2",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:35:38.270128+00:00"
+}
