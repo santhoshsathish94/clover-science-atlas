@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1503.05133",
+  "md_path": "streams/mathematics/solved/2015-constant-composition-distribution-matching-arxiv-1503.05133.md",
+  "md_sha256": "905b1225f9529b7b227f77160ae62af9367075d5034a39b9be7b1060c93a6f68",
+  "source_sha256": "717c3fe0b33be993db3eda7cc1cbfa67b61bbebdc003d7227ba2c937abb84cd0",
+  "canonical_title": "Constant Composition Distribution Matching",
+  "canonical_year": 2015,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:25:41.657507+00:00"
+}
