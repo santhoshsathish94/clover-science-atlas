@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2110339627",
+  "md_path": "streams/mathematics/solved/2015-a-toolbox-for-nonlinear-regression-in-r-the-package-nlstools-w2110339627.md",
+  "md_sha256": "290629b5f24c606b558bab1d61a2bd51a4c2bebd14e2c886e08a01e410af3619",
+  "source_sha256": "9cc846ad790a10ff02806dfa7c1c912c96cdf99b783e67762c731c200d8fa94b",
+  "canonical_title": "A Toolbox for Nonlinear Regression in R: The Package nlstools",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:47:27.655779+00:00"
+}
