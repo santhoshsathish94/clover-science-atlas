@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2605537144",
+  "md_path": "streams/economics/solved/2021-the-transmission-of-monetary-policy-shocks-w2605537144.md",
+  "md_sha256": "b20af900f2be786f7bcdef6e27f1659d88dcd3260f10bca3e54405c50c2b2cbf",
+  "source_sha256": "80196f0acf7b9fb1ca50bfad97fc4944ac2b6856566960901b503848e91ed99b",
+  "canonical_title": "The Transmission of Monetary Policy Shocks",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:57:05.559090+00:00"
+}
