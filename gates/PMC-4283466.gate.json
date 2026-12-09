@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4283466",
+  "md_path": "streams/materials/solved/2015-shelxt-integrated-space-group-and-crystal-structure-determination-pmc-4283466.md",
+  "md_sha256": "78d1312c261730353dc15a79275eb9e3bfb161262b90c44630cd76fa7b276ce1",
+  "source_sha256": "09e30af6f76fe2137079ec4c9e6bd0332c2908d531f517b11ac129d1ff16c012",
+  "canonical_title": "SHELXT \u2013 Integrated space-group and crystal-structure determination",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:57:54.697680+00:00"
+}
