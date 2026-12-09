@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:36 UTC] `ARXIV-2104.09864` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 01:50 UTC] `W2118020653` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("This survey discusses the main approaches to text categorization that fall within the machine learning pa
 - [2026-12-09 01:51 UTC] `W2152761983` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is an empirical comparison of existing voting classification algorithms (Bagging, AdaBoost, Arc-x4, Arcing-Consensus) applied to d
 - [2026-12-09 01:52 UTC] `ARXIV-1606.03490` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a critical survey and position piece that taxonomizes the diverse and often discordant motivations for model interpretability a
@@ -27,3 +26,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-09 02:02 UTC] `PMC-9281254` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey/review article. The title itself declares "state of the art, current trends and challenges," and spans s:00
 - [2026-12-09 02:02 UTC] `PMC-12003158` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:02 UTC] `W2158847908` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:04 UTC] `PMC-4890616` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4890616",
+  "md_path": "streams/ai-solved-science/solved/2016-deep-convolutional-neural-networks-for-computer-aided-detection-cnn-pmc-4890616.md",
+  "md_sha256": "c772967f4573221cbbc54a96addcf13cc596d2088fa6e658b7736c67fdd986af",
+  "source_sha256": "3d9ba070cb1fd0f3dbdbd36b6a31c45024d1394a56dbea3ff417d27660072632",
+  "canonical_title": "Deep Convolutional Neural Networks for Computer-Aided Detection: CNN Architectures, Dataset Characteristics and Transfer Learning",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:04:03.047369+00:00"
+}
