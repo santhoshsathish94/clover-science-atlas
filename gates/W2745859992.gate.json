@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2745859992",
+  "md_path": "streams/computer-science/solved/2018-vins-mono-a-robust-and-versatile-monocular-visual-inertial-state-est-w2745859992.md",
+  "md_sha256": "cd7e53ccd83f3c66145ba8bd57e8f56e2d6fdcdcdc8a79e18e0d5a92fcd621c9",
+  "source_sha256": "b237a8dcd9fc57b57c4e5f210d7a58a731f01ddef3b49500179ac565715a3aac",
+  "canonical_title": "VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:18:19.222632+00:00"
+}
