@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1512.02962",
+  "md_path": "streams/materials/solved/2016-hexagonal-boron-nitride-is-an-indirect-bandgap-semiconductor-arxiv-1512.02962.md",
+  "md_sha256": "55c245e33e51c4620c797297ef50799b5316d690b2224a90a87af2f9f7bd4388",
+  "source_sha256": "88b96e04a4755225b5188050257a2a1f2ff79b77398adc53286b698c7940c466",
+  "canonical_title": "Hexagonal boron nitride is an indirect bandgap semiconductor",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:16:19.635123+00:00"
+}
