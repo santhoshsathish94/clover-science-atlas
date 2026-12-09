@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2602.09490",
+  "md_path": "streams/economics/solved/2026-robust-trust-arxiv-2602.09490.md",
+  "md_sha256": "da11435537c73c319f1d8543a509b9732512be560697cc76dff00db4553490ee",
+  "source_sha256": "3ec39f5e6ed175ec87c64bdabe53e8fec4724f321f204eeb2cca93c74f71bad8",
+  "canonical_title": "Robust Trust",
+  "canonical_year": 2026,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:30:08.360079+00:00"
+}
