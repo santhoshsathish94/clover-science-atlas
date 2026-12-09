@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, experimental verification tier, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:56 UTC] `PMC-2669898` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:57 UTC] `PMC-2852113` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 01:58 UTC] `PMC-2238936` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper describes miRBase, a database and nomenclature system for microRNA genomics. Spans s:004–s:008 detail naming conventions, registry
 - [2026-12-09 01:58 UTC] `PMC-3471149` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -27,3 +26,4 @@ Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, exp
 - [2026-12-09 02:07 UTC] `PMC-3712628` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:08 UTC] `PMC-4702930` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:09 UTC] `PMC-10821893` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is fundamentally a descriptive, organ-by-organ survey of mitophagy flux in young vs. old mito-QC reporter mice, coupled with trans
+- [2026-12-09 02:09 UTC] `PMC-2852113` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
