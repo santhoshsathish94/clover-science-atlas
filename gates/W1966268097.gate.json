@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1966268097",
+  "md_path": "streams/economics/solved/1987-expected-stock-returns-and-volatility-w1966268097.md",
+  "md_sha256": "934e38f02567a2f071b304e98f05db1114ab752f6d2ebc1cb956c4326ff06bb7",
+  "source_sha256": "21caedbd5aad2b82fbb5eea710f859c9734daed4e3ff768231922eb228e7a6d7",
+  "canonical_title": "Expected stock returns and volatility",
+  "canonical_year": 1987,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:00:14.941461+00:00"
+}
