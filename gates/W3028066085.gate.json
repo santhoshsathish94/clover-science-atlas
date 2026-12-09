@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3028066085",
+  "md_path": "streams/earth-climate/solved/2020-global-threat-of-arsenic-in-groundwater-w3028066085.md",
+  "md_sha256": "cdc25b8b249c68b4224230b2b0f27fb62a7c996e9bf18b4f05c4fc7a2b7f857c",
+  "source_sha256": "88d40f9ed71802108a2740331a51bace8a3cfc6559dc96cabc58cbd515294390",
+  "canonical_title": "Global threat of arsenic in groundwater",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:24:29.509394+00:00"
+}
