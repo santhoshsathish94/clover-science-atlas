@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2410.00903",
+  "md_path": "streams/mathematics/solved/2026-causal-inference-with-generative-artificial-intelligence-application-arxiv-2410.00903.md",
+  "md_sha256": "7bdbd67411af9536db3e5a57d4fe511b98d9c16aadf1c08affa09553a17f3040",
+  "source_sha256": "60133bcced416b2279aceb2730787baa6c15fcc808bfc1d4479ed92c1cf2eb6e",
+  "canonical_title": "Causal Inference with Generative Artificial Intelligence: Application to Texts as Treatments",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:47:13.054459+00:00"
+}
