@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1806.07928",
+  "md_path": "streams/economics/solved/2019-shift-share-designs-theory-and-inference-arxiv-1806.07928.md",
+  "md_sha256": "9f7c75b966e491878e1b21dc0525e335dfffd7b9d177c6a0834e6115f9f3d56b",
+  "source_sha256": "517eb8bee05bcaf35d4da9da488660923c9cf3e969d5cca863a28e6f189778c1",
+  "canonical_title": "Shift-Share Designs: Theory and Inference*",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:43:51.747071+00:00"
+}
