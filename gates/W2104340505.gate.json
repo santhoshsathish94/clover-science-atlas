@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2104340505",
+  "md_path": "streams/engineering/solved/1998-a-general-theory-of-phase-noise-in-electrical-oscillators-w2104340505.md",
+  "md_sha256": "f279d3882921bea823878d6eb328c615d29d1c06a19fc6ea9d7bba59e368971e",
+  "source_sha256": "e204c307a507f4d9e028883bb5d6dd04035a7e794479c24be00c5c0c1bee9b66",
+  "canonical_title": "A general theory of phase noise in electrical oscillators",
+  "canonical_year": 1998,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:51:34.680590+00:00"
+}
