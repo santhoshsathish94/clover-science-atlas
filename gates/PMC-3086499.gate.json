@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3086499",
+  "md_path": "streams/chemistry/solved/2011-intermolecular-atom-transfer-radical-addition-to-olefins-mediated-by-pmc-3086499.md",
+  "md_sha256": "25350469df6ff2592f85ab51f89f95c15b49f98bb2b9eae7d2e0ec386f744500",
+  "source_sha256": "5afd38e93e839ef4a9e3e2a8d90e16b4a67018171a3dd117a0985e53c756a3ef",
+  "canonical_title": "Intermolecular Atom Transfer Radical Addition to Olefins Mediated by Oxidative Quenching of Photoredox Catalysts",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:32:20.127799+00:00"
+}
