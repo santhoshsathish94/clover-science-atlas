@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:47 UTC] `W2101108516` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 01:48 UTC] `PMC-10499318` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper updates and compiles quantitative boundary indicators for nine Earth-system processes, concluding that six are transgressed. It do
 - [2026-12-09 01:49 UTC] `PMC-6327027` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an observational monitoring study that measures concentrations of 2-NBA and 3-NBA in PM2.5 samples collected at specific sites
 - [2026-12-09 01:50 UTC] `PMC-7329523` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a consensus-definition / terminology proposal, not a solved problem, discovery, mechanism, or method. Spans s:002 and s:006 exp
 - [2026-12-09 01:51 UTC] `PMC-4367969` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -19,3 +17,5 @@
 - [2026-12-09 01:57 UTC] `PMC-5893591` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.34', 'ungrounded_number_in_claim:0.17'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:57 UTC] `W3157632309` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 01:57 UTC] `ARXIV-1812.01561` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 01:58 UTC] `PMC-7673673` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is explicitly framed as a "preliminary investigation" (s:002) that describes "strengths and limitations" (s:001, s:004) of an ecol
+- [2026-12-09 01:58 UTC] `W2201603632` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a mission overview and science-objectives review for the MMS constellation. It surveys the history of magnetic reconnection th

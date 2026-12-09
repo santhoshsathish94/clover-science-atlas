@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:52 UTC] `PMC-6323945` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This is a periodic status report / resource update for the Gene Ontology, describing incremental developments (DOI packaging, ontology refac
 - [2026-12-09 01:52 UTC] `PMC-5996391` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:52 UTC] `PMC-5719487` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:53 UTC] `PMC-5161777` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale systematic estimation exercise that produces updated cause-of-death burden estimates for under-5 mortality across
@@ -19,3 +18,4 @@
 - [2026-12-09 01:57 UTC] `PMC-3006050` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The document is the ADA's annual "Standards of Medical Care" — a consensus guideline that compiles existing evidence into clinical practice
 - [2026-12-09 01:57 UTC] `PMC-4404207` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The HypnoLaus study is a population-based prevalence survey. It reports epidemiological rates of sleep-disordered breathing (AHI thresholds,
 - [2026-12-09 01:57 UTC] `PMC-4743929` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale descriptive data compilation: it aggregates nationally-representative CS rates from existing surveys (DHS, MICS)
+- [2026-12-09 01:58 UTC] `PMC-3146551` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
