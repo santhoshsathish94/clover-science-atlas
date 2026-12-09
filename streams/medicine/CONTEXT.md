@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:58 UTC] `PMC-5480242` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.10', 'ungrounded_number_in_claim:0.05', 'ungrounded_number_in_claim:0.0058'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:58 UTC] `PMC-2933358` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a molecular, biological, and epidemiological surveillance study that documents the prevalence, distribution, clonality, and pla
 - [2026-12-09 01:58 UTC] `PMC-7791137` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a cross-sectional and longitudinal observational study characterizing plasma Hsp90 levels in SSc patients versus healthy contro
 - [2026-12-09 01:58 UTC] `PMC-9670241` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a descriptive epidemiological burden estimate: it extracts existing GLOBOCAN 2020 incidence/mortality data, computes age-standa
@@ -19,3 +18,4 @@
 - [2026-12-09 02:00 UTC] `PMC-8314739` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports observational vaccine-effectiveness estimates using a test-negative case–control design, comparing the delta and alpha var
 - [2026-12-09 02:00 UTC] `PMC-6919336` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale pooled descriptive analysis of existing survey data (298 surveys, 146 countries) reporting prevalence estimates
 - [2026-12-09 02:00 UTC] `PMC-5754190` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 02:00 UTC] `PMC-8095372` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)

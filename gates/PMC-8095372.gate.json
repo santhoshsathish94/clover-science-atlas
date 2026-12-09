@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8095372",
+  "md_path": "streams/medicine/solved/2021-thrombotic-thrombocytopenia-after-chadox1-ncov-19-vaccination-pmc-8095372.md",
+  "md_sha256": "1bbc10a007e1577c01d8a8fe2062df49fc7ca7d0726130d9b93cf48ac514e2e1",
+  "source_sha256": "8e93eaab21bb7944940040de40dde158b6e70083b800b650a748b63e06354daa",
+  "canonical_title": "Thrombotic Thrombocytopenia after ChAdOx1 nCov-19 Vaccination",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:00:35.712692+00:00"
+}
