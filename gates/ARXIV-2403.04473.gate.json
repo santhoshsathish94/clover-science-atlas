@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2403.04473",
+  "md_path": "streams/computer-science/solved/2026-textmonkey-an-ocr-free-large-multimodal-model-for-understanding-docu-arxiv-2403.04473.md",
+  "md_sha256": "857b83d91879be2008dca14f1d4a4d2fdec9283d01357a7ac94e0d66fe0e1ae6",
+  "source_sha256": "7a3e0dbb0deb9e8c3cfcd23f9fc1bd3d4a8411bc134067b465ce667378b8e578",
+  "canonical_title": "TextMonkey: An OCR-Free Large Multimodal Model for Understanding Document",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:19:50.679726+00:00"
+}
