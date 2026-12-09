@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7159912",
+  "md_path": "streams/ai-solved-science/solved/2020-ai-feynman-a-physics-inspired-method-for-symbolic-regression-pmc-7159912.md",
+  "md_sha256": "f1f187e4c62785c5145010a6c0e7d9a577f2dd2bb0827bf11afe609700a781d3",
+  "source_sha256": "c34e8a3eb32a822c171b2fa26b5c55f77e2c505664352e79c1a75cd4b84a1f71",
+  "canonical_title": "AI Feynman: A physics-inspired method for symbolic regression",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:10:42.328156+00:00"
+}
