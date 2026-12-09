@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4082806",
+  "md_path": "streams/neuroscience/solved/2014-intrinsic-and-task-evoked-network-architectures-of-the-human-brain-pmc-4082806.md",
+  "md_sha256": "d418cce9297da2a8192a940307d5f2539a00ef088227ba11d259f5b8c0c7d3ee",
+  "source_sha256": "e70b07caa7c7977e1455e98ed5282146bff9d5fb222dcff9867ef44410497bad",
+  "canonical_title": "Intrinsic and Task-Evoked Network Architectures of the Human Brain",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:29:36.219606+00:00"
+}
