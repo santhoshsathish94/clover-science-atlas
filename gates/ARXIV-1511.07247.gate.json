@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1511.07247",
+  "md_path": "streams/computer-science/solved/2016-netvlad-cnn-architecture-for-weakly-supervised-place-recognition-arxiv-1511.07247.md",
+  "md_sha256": "720145ca9e77c73ebb5f8d2ef06d87f1d5a3809e35e371e1c8aa75217bdad8a8",
+  "source_sha256": "5097381eadea182092a7a94837cdef954d779d6b364d61ac0a569bdded519a43",
+  "canonical_title": "NetVLAD: CNN Architecture for Weakly Supervised Place Recognition",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:48:51.076648+00:00"
+}
