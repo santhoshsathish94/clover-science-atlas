@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:56 UTC] `W3048081097` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a holistic top-down vision and survey of 6G wireless systems. Span s:001 states "This article aims to provide a holi
-- [2026-12-09 02:57 UTC] `W2976566279` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a comprehensive survey/tutorial that catalogs 6G applications, requirements, candidate technologies, challenges, and research d
 - [2026-12-09 02:57 UTC] `W2014366918` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of advanced control techniques for microgrids, covering decentralized, distributed, and hierarchical contro
 - [2026-12-09 02:57 UTC] `PMC-8482768` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review ("state of the art overview and future prospects") covering synthesis, surface chemistry, dop
 - [2026-12-09 02:57 UTC] `W1570385038` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a forward-looking perspective/vision article that surveys emerging trends (Industry 4.0, CPS, Mass Customization, collaborative
@@ -27,3 +25,5 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 03:01 UTC] `W2158893758` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-09 03:01 UTC] `W2120225005` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review and classification article. The abstract (s:003) states the authors "describe a variety of platforms, as we
 - [2026-12-09 03:01 UTC] `ARXIV-1604.02517` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
+- [2026-12-09 03:01 UTC] `W2887614386` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an "Invited Review" (s:002) that summarizes existing cathode materials (manganese oxides, vanadium compounds, Prussi
+- [2026-12-09 03:01 UTC] `ARXIV-0802.3922` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
