@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7095016",
+  "md_path": "streams/medicine/solved/2003-angiotensin-converting-enzyme-2-is-a-functional-receptor-for-the-sar-pmc-7095016.md",
+  "md_sha256": "415ff4cff43484b7ea94c3b67493bf63da442a24485709d9891bcc61ff0ece8c",
+  "source_sha256": "afcc6a85f9e7e7ebf665019e48527840743ffd5442f388314d2b4e9e89fefc5d",
+  "canonical_title": "Angiotensin-converting enzyme 2 is a functional receptor for the SARS coronavirus",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:41:40.079586+00:00"
+}
