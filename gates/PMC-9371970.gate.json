@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9371970",
+  "md_path": "streams/chemistry/solved/2022-deep-visual-proteomics-defines-single-cell-identity-and-heterogeneit-pmc-9371970.md",
+  "md_sha256": "f1d8910c7423f792ec4c992ca467063d6daeb8fd885cc0622d839f208d08c41b",
+  "source_sha256": "c7f12c503192680d1094466c6350312848d819a66afbcbe7313b07ca0d03d025",
+  "canonical_title": "Deep Visual Proteomics defines single-cell identity and heterogeneity",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:59:39.346319+00:00"
+}
