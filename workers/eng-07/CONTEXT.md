@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:27 UTC] `W4319591135` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 02:28 UTC] `PMC-8872717` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale global reconnaissance survey: it monitors 1,052 sampling sites across 258 rivers in 104 countries, reports cumula
 - [2026-12-09 02:28 UTC] `PMC-2909393` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:29 UTC] `W2079299474` (`rejected_triage`): eng-11 rejected (SURVEY): The paper self-identifies as "a tutorial about the SAR principles and theory, followed by an overview of established techniques" (s:001). It
 - [2026-12-09 02:29 UTC] `PMC-7616803` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a periodic monitoring report that compiles 43 indicators across five domains to track trends in climate–health interactions (s:
@@ -27,3 +25,5 @@ frequency and intensity, compiles a meta-analysis of
 - [2026-12-09 02:38 UTC] `W3190581971` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:40 UTC] `PMC-7175860` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a broad descriptive survey/review of the early SARS-CoV-2 pandemic. Spans s:002–s:008 provide epidemiological statistics (case
 - [2026-12-09 02:40 UTC] `W2106963750` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:40 UTC] `W2915336810` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is an annual data compilation and reconciliation exercise: it aggregates fossil CO₂ emissions, land-use change emissions, atmosphe
+- [2026-12-09 02:40 UTC] `PMC-4644081` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a projection/assessment study, not a solved problem, discovery of a new mechanism, or a novel method. It applies existing tools

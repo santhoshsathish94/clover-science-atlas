@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2039609754",
+  "md_path": "streams/physics/solved/1998-gauge-theory-correlators-from-non-critical-string-theory-w2039609754.md",
+  "md_sha256": "44c1a11aa7f448766704f7b2e11b3c302f127a832e081f2c2c297d2d20f32873",
+  "source_sha256": "7cabb37df581fccd076c7a5ffe08ebd5b5691a0e3cbd861a35d14b87f02d934f",
+  "canonical_title": "Gauge theory correlators from non-critical string theory",
+  "canonical_year": 1998,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:41:06.746545+00:00"
+}
