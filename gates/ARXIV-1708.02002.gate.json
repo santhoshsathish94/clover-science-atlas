@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1708.02002",
+  "md_path": "streams/computer-science/solved/2018-focal-loss-for-dense-object-detection-arxiv-1708.02002.md",
+  "md_sha256": "62b2356b543f81439e968fea7997d43d3bbdba5ae0cbaee50b929fa88e67917e",
+  "source_sha256": "19f1917d0e46b55022a4c334ee046f4b3c97ab51d350aabd465f3908a63c46b5",
+  "canonical_title": "Focal Loss for Dense Object Detection",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:26:42.135516+00:00"
+}
