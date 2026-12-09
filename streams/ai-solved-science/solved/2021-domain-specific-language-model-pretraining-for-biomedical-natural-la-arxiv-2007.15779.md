@@ -12,131 +12,133 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d1bd37fc6254af99f5b28c02577e6855ea8db84a7080c46deb8b0c7976111f95
-one_sentence_insight: Pretraining a language model from scratch on purely in-domain text beats continual
-  pretraining of a general-domain model when the domain has abundant unlabeled corpus data.
-the_trick: Build a subword vocabulary exclusively from biomedical corpora via WordPiece so that domain-critical
-  terms like "naloxone" and "acetyltransferase" are preserved as single or few tokens rather than shattered
-  into meaningless fragments, then initialize a transformer randomly and train it from scratch on only
-  PubMed abstracts and PMC full-text articles. This eliminates both the vocabulary mismatch and the suboptimal
-  out-domain initialization in one move.
-counterfactual: Without an in-domain vocabulary, common biomedical terms are fragmented into four-to-seven
-  meaningless subwords, forcing the model to waste capacity modeling irrelevant pieces. Without from-scratch
-  initialization, non-convex optimization may trap the model in a suboptimal basin inherited from the
-  general-domain starting point, preventing full escape even with continued in-domain training.
+one_sentence_insight: Pretraining a language model from scratch on purely in-domain text with a domain-specific
+  vocabulary substantially outperforms continual pretraining of a general-domain model.
+the_trick: Generate a domain-specific vocabulary via WordPiece on purely biomedical corpora and pretrain
+  BERT from random initialization on that corpus alone, avoiding both the fragmented subword shattering
+  of general-domain vocabularies and the non-convex optimization trap of trying to undo out-domain initialization.
+  Whole-word masking further forces the model to learn contextual dependencies rather than trivially completing
+  partially masked subwords.
+counterfactual: Without the in-domain vocabulary, common biomedical terms like naloxone are shattered
+  into four subword fragments and acetyltransferase into seven, wasting embedding capacity and attention
+  bandwidth on irrelevant decomposition. Without training from scratch, the model inherits a suboptimal
+  general-domain initialization that non-convex optimization cannot fully escape, leaving residual out-domain
+  bias in all learned representations.
 enabling_conditions:
-- Domain has abundant unlabeled text (30M+ PubMed abstracts, 1M+ added annually) sufficient for from-scratch
-  pretraining
-- Domain terminology is sufficiently distinct from general-domain text that vocabulary mismatch causes
-  real fragmentation
-- Comprehensive downstream benchmark (BLURB) exists to fairly evaluate across diverse task types without
-  simpler tasks dominating
+- Abundant in-domain unlabeled text (30M+ PubMed abstracts, 1M+ added annually) sufficient to pretrain
+  from scratch
+- Domain coherence — the corpus is lexically and semantically unified enough for a single vocabulary to
+  capture its full terminology
+- Comprehensive cross-task benchmark (BLURB) spanning NER, relation extraction, classification, similarity,
+  and QA to validate generality of gains
+- Standardized fine-tuning architecture (TransformInput, Featurizer, Predict) applied uniformly to isolate
+  pretraining quality from fine-tuning confounds
 problem_structure:
-  objects: A transformer language model (BERT architecture) parameterized by embeddings, attention layers,
-    and feed-forward networks; a subword vocabulary mapping raw text to token sequences; a large unlabeled
-    in-domain text corpus.
-  unknown: The optimal pretraining strategy—specifically, whether domain-specific vocabulary and from-scratch
-    initialization yield better downstream task representations than continual pretraining from a general-domain
+  objects: A large unlabeled text corpus partitioned into in-domain and out-domain subsets; a subword
+    vocabulary (WordPiece token set); a transformer-based masked language model with embedding, attention,
+    and feed-forward layers; downstream task heads for NER, relation extraction, classification, and QA.
+  unknown: The optimal pretraining strategy — specifically whether to initialize from a general-domain
+    model or train from scratch, and whether to use a general-domain or domain-specific vocabulary — that
+    maximizes downstream task performance across diverse biomedical NLP tasks.
+  constraints: Non-convex optimization landscape means initialization cannot be freely corrected during
+    training; subword vocabulary determines the granularity of token representation and thus the effective
+    capacity available for domain terms; the masking strategy must balance prediction difficulty with
+    training signal density.
+  objective: Maximize average performance across a comprehensive suite of biomedical NLP tasks (macro-averaged
+    over task groups) to identify the pretraining strategy that yields the strongest domain-adapted language
     model.
-  constraints: Non-convex optimization landscape means initialization matters; subword vocabulary is fixed
-    before training and cannot adapt to domain terms it never saw; masking rate schedule must cover full
-    training duration in discrete steps.
-  objective: Maximize downstream task performance (macro-averaged across NER, relation extraction, document
-    classification, sentence similarity, and QA) on a comprehensive domain-specific benchmark.
-  regime: High-data regime where the target domain provides tens of millions of unlabeled documents, making
-    from-scratch pretraining feasible without transfer from other domains.
-  invariants: The transformer architecture, masked language modeling objective, and fine-tuning pipeline
-    remain fixed; only the pretraining corpus and vocabulary derivation change between strategies.
+  regime: High-resource domain regime where in-domain unlabeled text is abundant (tens of millions of
+    documents), making from-scratch pretraining feasible and mixed-domain transfer unnecessary.
+  invariants: The total number of model parameters is fixed across all compared variants; the transformer
+    architecture (layer count, hidden dimension, attention heads) is held constant; the fine-tuning procedure
+    is identical across models, so performance differences are attributable solely to pretraining choices.
 failed_attempts:
-- approach: 'Continual pretraining (BioBERT): initialize from general-domain BERT, then continue training
-    on PubMed abstracts and PMC full-text articles'
+- approach: Continual pretraining of general-domain BERT (BioBERT approach)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The inherited general-domain vocabulary lacks many common biomedical terms, shattering
-    words like "naloxone" into four meaningless subwords and "acetyltransferase" into seven, which wastes
-    parametrization capacity and training bandwidth on fragmented pieces carrying no biomedical relevance.
+  why_it_failed: Continual pretraining inherits the original general-domain vocabulary, which shatters
+    common biomedical terms into many fragmented subwords — for example, naloxone becomes four pieces
+    and acetyltransferase becomes seven — wasting parametrization capacity and training bandwidth on irrelevant
+    decomposition rather than domain-relevant learning.
   span: s:019
-- approach: General-domain initialization as starting point for any domain-specific training
+- approach: Mixed-domain pretraining with partially in-domain vocabulary (SciBERT approach)
   operator_class: prior_heuristic
-  failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Because neural network training uses non-convex optimization, starting from a general-domain
-    initialization may trap the model in a suboptimal basin that continued in-domain training cannot fully
-    escape, leaving residual out-domain bias in the learned representations.
+  failure_class: ill_conditioning
+  why_it_failed: SciBERT's vocabulary was generated from both biomedical and computer science text, leaving
+    substantial deficiency compared to a purely biomedical vocabulary, and its pretraining had to balance
+    optimizing for two unrelated domains under non-convex optimization, meaning the out-domain component
+    could not be fully undone and diluted domain-specific representation quality.
   span: s:020
-- approach: 'Partial domain-specific pretraining (SciBERT): generate vocabulary from mixed biomedical
-    and computer science text'
+- approach: Reliance on out-domain text as universally beneficial initialization
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: SciBERT mixed biomedical text with computer science text for vocabulary generation and
-    pretraining, diluting domain-specific learning by splitting optimization bandwidth across unrelated
-    domains rather than committing fully to the target domain.
-  span: s:016
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: The prevailing assumption that out-domain text always helps breaks down precisely in
+    domains with abundant in-domain text like biomedicine, where the mixed-domain approach only makes
+    sense when the target domain has little text of its own — a condition that does not hold for PubMed.
+  span: s:017
 operator_interface:
   requires:
-  - A target domain with a sufficiently large unlabeled text corpus (tens of millions of documents or
-    more) to train a transformer from scratch without underfitting
-  - A subword tokenizer (e.g., WordPiece/BPE) that can be retrained on the in-domain corpus to produce
-    a domain-aligned vocabulary
-  - A masked-language-model or equivalent self-supervised pretraining objective applicable to the corpus
+  - A large, domain-coherent unlabeled text corpus sufficient to build a representative subword vocabulary
+  - A subword tokenization algorithm (e.g., WordPiece/BPE) parameterized by corpus frequency statistics
+  - A transformer encoder architecture with masked-language-model pretraining objective
   produces:
-  - A domain-aligned pretrained encoder whose subword inventory and learned representations are fully
-    specialized to the target domain's terminology and semantics
-  - A standardized fine-tuning interface (task head on top of encoder) applicable across multiple downstream
-    tasks within the domain
+  - A domain-specialized token embedding matrix where high-frequency domain terms map to single tokens
+  - A pretrained encoder whose parameters are initialized from scratch (no out-of-domain prior)
+  - Downstream-task-ready representations achieving state-of-the-art on in-domain benchmarks
   conflicts_with:
-  - Domains with scarce in-domain text where transfer from a general or related domain is necessary to
-    avoid underfitting
-  - Tasks requiring cross-domain generalization where out-of-domain vocabulary coverage is essential
+  - Target domain has insufficient unlabeled text to build a representative vocabulary (then mixed-domain
+    continual pretraining is preferred)
+  - Domain is inherently interdisciplinary with text scattered across unrelated fields (in-domain vocabulary
+    may miss critical lexical diversity)
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: domain_specific_representation_reconstruction
-  abstract_form: 'Replace a general-domain representation (vocabulary + pretrained weights) with a domain-specific
-    representation constructed entirely from in-domain data, so that the token inventory and learned feature
-    space are fully aligned with the target domain''s structure.
+  proposed_operator_class: domain_corpus_representation_reinitialization
+  abstract_form: 'Replace a general-purpose discrete representation (vocabulary + embedding matrix) with
+    one derived entirely from the target domain''s corpus, then retrain the downstream model from random
+    initialization on that representation alone, eliminating both subword fragmentation waste and suboptimal
+    initialization bias.
 
     '
-  before_state: 'A pretrained representation whose subword vocabulary and initial weights were derived
-    from a broad, out-of-domain corpus; domain-critical terms are fragmented into multiple semantically
-    meaningless subword pieces, and the initialization sits in a basin of parameter space optimized for
-    a different distribution.
+  before_state: 'A pretrained model whose token vocabulary was constructed from a broad, out-of-domain
+    corpus; domain-specific high-frequency terms are shattered into multiple subword fragments, consuming
+    disproportionate embedding capacity and attention computation per concept.
 
     '
-  obstacle: 'Two coupled obstructions: (1) the inherited vocabulary shatters domain-specific terms into
-    many meaningless fragments, wasting parametrization capacity and training bandwidth on irrelevant
-    subword combinations; (2) non-convex optimization from an out-of-domain initialization may trap the
-    model in a suboptimal basin that never fully adapts to the target domain''s distribution.
+  obstacle: 'Two compounding bottlenecks: (1) the inherited out-of-domain vocabulary fragments domain-critical
+    terms into many subwords, wasting parametrization and training bandwidth; (2) non-convex optimization
+    means continual pretraining from an out-of-domain initialization may fail to fully escape the suboptimal
+    basin, leaving residual out-of-domain bias in the learned representations.
 
     '
-  transformation: '(a) Reconstruct the subword vocabulary by applying a subword segmentation algorithm
-    (e.g., WordPiece) exclusively on in-domain text, yielding a token inventory where domain-critical
-    terms are single tokens. (b) Initialize a transformer randomly and pretrain with a self-supervised
-    objective (e.g., masked language modeling) on in-domain text only, with no initialization from out-of-domain
-    weights. (c) Fine-tune the resulting encoder on downstream tasks via a uniform task-head interface.
+  transformation: '(a) Construct a new subword vocabulary via frequency-based tokenization (WordPiece)
+    applied exclusively to in-domain text, so that high-frequency domain terms become single tokens. (b)
+    Initialize the model from random weights (not from the out-of-domain checkpoint). (c) Pretrain with
+    masked-language-model objective on in-domain text only, optionally using whole-word masking to enforce
+    contextual learning.
 
     '
-  invariant_exploited: 'The statistical structure of domain-specific text: when a domain has abundant
-    text, the empirical distribution of in-domain tokens is rich enough to learn a complete representation
-    without borrowing from out-of-domain data, and the optimization landscape from random initialization
-    is navigable given sufficient in-domain data.
+  invariant_exploited: 'Tokenization efficiency: a single-token representation of a frequent domain term
+    is strictly more parameter-efficient than a fragmented multi-subword representation of the same term,
+    and the total embedding capacity is a fixed resource that is better spent on domain-relevant distinctions.
 
     '
-  cost_paid: 'Full pretraining compute from scratch (no warm-start savings from a general-domain checkpoint);
-    the approach is only viable when the domain corpus is large enough (tens of millions of documents)
-    to train a deep transformer to convergence without transfer.
+  cost_paid: 'Full pretraining compute from scratch (no warm-start savings); loss of any transferable
+    general-domain knowledge that might benefit low-resource downstream tasks; requires a sufficiently
+    large in-domain corpus to avoid underfitting the vocabulary.
 
     '
   preconditions:
-  - The target domain must have a sufficiently large unlabeled text corpus (order of tens of millions
-    of documents) to support training a transformer from scratch
-  - The domain's terminology must be distinctive enough that a general-domain vocabulary fragments critical
-    terms into many meaningless pieces
-  - A self-supervised pretraining objective (e.g., MLM) must be applicable to the in-domain corpus
+  - Target domain has abundant unlabeled text (orders of magnitude sufficient to build a representative
+    subword vocabulary)
+  - Domain text is lexically coherent (shared terminology across documents)
+  - Downstream tasks are in-domain (not requiring cross-domain generalization)
   failure_modes:
-  - In domains with scarce text (below a critical corpus size), training from scratch underfits and transfer
-    from a general or related domain is strictly superior
-  - When downstream tasks require cross-domain generalization, a purely domain-specific representation
-    loses access to out-of-domain concepts encoded in a general-domain model
-  - If the domain corpus is topically narrow relative to the diversity of downstream tasks, the in-domain
-    vocabulary and representations may be too specialized for tasks that draw on adjacent terminology
+  - Domain corpus is too small to build a representative vocabulary, leading to poor coverage and OOV
+    fragmentation worse than a general-domain vocabulary
+  - Domain is interdisciplinary or text is scattered, so a single in-domain vocabulary misses critical
+    lexical diversity from adjacent fields
+  - Downstream task requires general-world knowledge not present in the in-domain corpus, which the from-scratch
+    model cannot provide
 sources:
 - id: ARXIV-2007.15779
   title: Domain-Specific Language Model Pretraining for Biomedical Natural Language Processing
@@ -144,94 +146,109 @@ sources:
 solves:
 - P-domain-specific-language-model-pretraining-for-biomedica
 uses:
-- masked-language-model-pretraining
-- subword-vocabulary-construction
-- domain-specific-fine-tuning
+- wordpiece_subword_tokenization
+- masked_language_model_pretraining
+- whole_word_masking
 breaks_obstacle:
-- out-of-domain-vocabulary-fragmentation
-- suboptimal-initialization-trap
+- out_of_domain_vocabulary_fragmentation
+- non_convex_continual_pretraining_trap
 depends_on: []
 combines_with:
 - PMC-7703786
 provenance:
+  memory_snapshot_sha: df71392bc604
   domain_engineer:
     role: eng-02
-    exec_on: eng-04
-    box: BoxB
-    port: '19004'
-    tok_s: 56.55
+    exec_on: eng-16
+    box: BoxE
+    port: '19016'
+    tok_s: 61.56
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-15
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-07
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-17
+    exec_on: eng-16
     box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
+    exec_on: eng-17
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-16
+    box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** For domains with abundant unlabeled text such as biomedicine, pretraining a language model from scratch using only in-domain text substantially outperforms continual pretraining of a general-domain model, overturning the prevailing assumption that out-domain text is always helpful [s:002][s:006].
-- **The Trick:** Derive a domain-specific vocabulary via WordPiece on purely biomedical corpora and pretrain BERT from scratch on that corpus alone, so the model's subword inventory and learned representations are fully aligned with the target domain's terminology and semantics [s:003][s:019].
-- **Counterfactual:** Without an in-domain vocabulary, common biomedical terms like "naloxone" are shattered into four meaningless subwords ([na, ##lo, ##xon, ##e]) and "acetyltransferase" into seven, forcing the model to waste parametrization capacity and training bandwidth on fragmented pieces that carry no biomedical relevance [s:019].
+
+- **One-Sentence Insight:** For domains with abundant unlabeled text such as biomedicine, pretraining a language model from scratch using solely in-domain text and an in-domain vocabulary substantially outperforms continual pretraining of a general-domain model, overturning the prevailing assumption that out-domain text is always helpful [s:002][s:003].
+- **The Trick:** Generate a domain-specific vocabulary via WordPiece on purely biomedical corpora and pretrain BERT from scratch on that corpus alone, avoiding both the fragmented subword shattering of general-domain vocabularies and the non-convex optimization trap of trying to undo out-domain initialization [s:019][s:020].
+- **Counterfactual:** Had the authors continued with BioBERT's continual pretraining approach—initializing from Wikipedia/BookCorpus BERT and fine-tuning on PubMed—the model would have been forced to represent common biomedical terms like *naloxone* as four fragmented pieces `[na, ##lo, ##xon, ##e]` and *acetyltransferase* as seven pieces, wasting parametrization capacity and training bandwidth [s:015][s:019].
 
 ## 1. What Was the Problem?
-Pretraining large neural language models like BERT on general-domain corpora (Wikipedia, BookCorpus, Web) had become the standard recipe for transfer learning in NLP [s:004]. For specialized domains such as biomedicine, the prevailing assumption was that domain-specific pretraining should still start from a general-domain model and continue training on in-domain text—a strategy called continual pretraining [s:005][s:015]. This mixed-domain approach was used by BioBERT (initialized from standard BERT, then continued on PubMed abstracts and PMC full-text articles) and BlueBERT (which added MIMIC-III clinical notes) [s:015]. SciBERT generated its own vocabulary but still mixed biomedical text with computer science text, making it only partially domain-specific [s:016]. The core question was whether, for a domain like biomedicine with over thirty million PubMed abstracts, domain-specific pretraining from scratch could actually beat these mixed-domain strategies [s:017].
+
+Pretraining large neural language models like BERT on unlabeled text has led to impressive gains across NLP tasks, but most pretraining efforts focused on general-domain corpora such as newswire and the Web [s:004]. A prevailing assumption held that even domain-specific pretraining could benefit by starting from a general-domain language model, a strategy known as continual or mixed-domain pretraining [s:002][s:005]. In biomedicine specifically, prior biomedical BERT models such as BioBERT initialized from standard BERT pretrained on Wikipedia and BookCorpus, then continued pretraining with MLM and NSP on PubMed abstracts and PubMed Central full-text articles [s:015]. SciBERT was a partial exception, generating its vocabulary from both biomedicine and computer science text, but still adopted a mixed-domain approach since computer science text is clearly out-domain for biomedical applications [s:016]. The core problem was whether this assumption—that out-domain text is still helpful—actually held for a domain like biomedicine with over thirty million PubMed abstracts and over a million added each year [s:017].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The bottleneck had two root causes. First, continual pretraining inherits the general-domain vocabulary from Wikipedia and BookCorpus, which lacks many common biomedical terms [s:016][s:019]. Words like "naloxone" get split into four subwords and "acetyltransferase" into seven, meaning the model must model each biomedical term through fragmented, semantically meaningless pieces, wasting both parametrization capacity and training bandwidth [s:019]. Second, continual pretraining starts from a general-domain initialization, and because neural network training uses non-convex optimization, the model may never fully escape suboptimal initialization from the out-domain starting point [s:020]. Even SciBERT, which partially used biomedical text for vocabulary generation, still had to balance optimization between biomedical and computer science text, diluting domain-specific learning [s:020]. The prevailing assumption that "more text is always better" broke down when the target domain already had abundant text of its own [s:017].
+
+The mixed-domain pretraining approach suffered from two compounding bottlenecks. First, continual pretraining inherits the original general-domain vocabulary, which is not representative of the target biomedical domain [s:016]. Standard BERT models are forced to divert parametrization capacity and training bandwidth to model biomedical terms using fragmented subwords—for example, *naloxone* is divided into four pieces `[na, ##lo, ##xon, ##e]` and *acetyltransferase* is shattered into seven pieces `[ace, ##ty, ##lt, ##ran, ##sf, ##eras, ##e]` [s:019]. Even SciBERT, which partially generated its vocabulary from biomedical text, had substantial deficiency compared to a purely biomedical vocabulary [s:019]. Second, neural network training uses non-convex optimization, meaning continual pretraining may not be able to completely undo suboptimal initialization from the general-domain language model [s:020]. SciBERT's pretraining also had to balance optimizing for biomedical text and computer science text, the latter of which is unlikely to be beneficial for biomedical applications [s:020]. The mixed-domain approach only makes sense if the target domain has little text of its own, which is not the case for biomedicine [s:017].
 
 ## 3. What Solution Worked
-The solution was PubMedBERT: a BERT model pretrained entirely from scratch using only PubMed abstracts and PubMed Central full-text articles, with a vocabulary generated exclusively from biomedical text via WordPiece [s:003][s:016]. This eliminated both bottlenecks—every common biomedical term received its own subword token, and the model's parameters were never initialized from an out-domain starting point [s:019][s:020]. To evaluate this rigorously, the authors compiled BLURB, a comprehensive biomedical NLP benchmark covering named entity recognition, evidence-based medical information extraction (PICO), relation extraction, sentence similarity, document classification, and yes/no question answering across publicly available datasets [s:023][s:025]. Domain-specific pretraining from scratch achieved new state-of-the-art results across the board on BLURB, demonstrating that the mixed-domain assumption was not always applicable [s:006][s:007].
+
+The authors proposed domain-specific pretraining from scratch: derive the vocabulary entirely from biomedical text and conduct pretraining using solely in-domain text [s:003]. This approach, termed PubMedBERT, generates a biomedical vocabulary via WordPiece on PubMed corpora and trains BERT from random initialization [s:009][s:017]. To rigorously evaluate this strategy, the authors compiled BLURB, a comprehensive biomedical NLP benchmark from publicly available datasets covering named entity recognition, evidence-based medical information extraction (PICO), relation extraction, sentence similarity, document classification, and question answering [s:023][s:025]. Experiments showed that domain-specific pretraining from scratch substantially outperforms continual pretraining of generic language models, leading to new state-of-the-art results across a wide range of tasks [s:006][s:007]. The authors also discovered that some common practices are unnecessary with BERT models—for example, simply using IO (in or out of entity mentions) labels suffices for NER, leading to comparable or better performance than standard BIO tags [s:007].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Generate an in-domain vocabulary.** Apply WordPiece (a BPE variant using unigram likelihood) to purely biomedical corpora, producing a subword inventory that captures common biomedical terms as single tokens rather than shattering them into meaningless fragments [s:009][s:019].
-2. **Pretrain from scratch on in-domain text only.** Initialize a transformer randomly and train with Masked Language Model (MLM) objective on PubMed abstracts and PMC full-text articles, avoiding any initialization from general-domain weights [s:011][s:016].
-3. **Use whole-word masking.** When a subword is selected for masking, mask the entire word it belongs to, forcing the model to capture contextual semantic dependencies rather than trivially predicting a masked portion from observed subwords [s:012].
-4. **Fine-tune uniformly across tasks.** Apply the same fine-tuning architecture—TransformInput → tokenized BERT → Featurizer → Predict—for all downstream tasks, using cross-entropy loss for classification and mean-square error for regression, with joint fine-tuning of both the task-specific prediction layer and the underlying language model [s:040][s:041].
-5. **Evaluate on a comprehensive benchmark.** BLURB groups datasets by task type, computes average scores per type, and reports macro averages, preventing simpler tasks like NER from dominating the overall score [s:026].
+
+1. **In-domain vocabulary generation:** WordPiece (a BPE variant using unigram likelihood) is applied to purely biomedical text, producing a vocabulary where common biomedical terms like *naloxone* and *acetyltransferase* appear as single tokens rather than fragmented subwords, preserving parametrization capacity for domain-relevant learning [s:009][s:019].
+2. **Pretraining from scratch on in-domain text:** BERT is initialized randomly and pretrained with Masked Language Model (MLM) on purely biomedical corpora, avoiding any out-domain initialization that could create a suboptimal starting point under non-convex optimization [s:011][s:020].
+3. **MLM masking strategy:** 15% of input tokens are chosen; among them, a random 80% are replaced by `[MASK]`, 10% are left unchanged, and 10% are randomly replaced by a vocabulary token, with a standard approach of gradually increasing the masking rate from 5% to 25% for training stability [s:011].
+4. **Whole-word masking (WWM):** When a word is only partially masked, it is relatively easy to predict the masked portion given the observed ones; WWM enforces that the whole word must be masked if one of its subwords is chosen, forcing the model to capture more contextual semantic dependencies [s:012].
+5. **Comprehensive benchmark (BLURB):** A unified benchmark spanning NER, PICO extraction, relation extraction, sentence similarity, document classification, and yes/no QA enables head-to-head comparison, with scores grouped by task type and reported as macro average to avoid undue emphasis on simpler tasks [s:023][s:026].
+6. **Standardized fine-tuning:** The same fine-tuning architecture—TransformInput, neural language model, Featurizer, Predict—is applied uniformly across all BERT models and tasks, using cross-entropy loss for classification and mean-square error for regression, with joint fine-tuning of both task-specific and language model parameters [s:040][s:041].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider the WordPiece vocabulary construction at the heart of domain-specific pretraining. The key idea is that a domain-specific corpus produces a subword inventory where domain-critical terms are preserved as single tokens, while a general-domain corpus shatters them into meaningless fragments [s:009][s:019]. We verify a concrete illustration: given a biomedical corpus, the term "naloxone" appears as a single vocabulary entry, whereas in a general-domain vocabulary it is split into four subwords. We also verify that the MLM masking rate schedule (gradually increasing from 5% to 25% in 5% increments every 20% of training epochs) produces the expected sequence of masking rates [s:011].
+
+Consider the WordPiece vocabulary construction as a greedy merge process. Suppose a biomedical corpus contains the word *naloxone* and a general-domain corpus does not. Under a general-domain vocabulary, *naloxone* is shattered into four subwords `[na, ##lo, ##xon, ##e]`, consuming four embedding slots and four attention computations per occurrence. Under an in-domain vocabulary, *naloxone* is a single token, consuming one slot. We can model the "token efficiency" as the ratio of subword fragmentation: a lower ratio means better vocabulary coverage. Below is a deterministic check verifying that a single-token representation is strictly more efficient than a fragmented one, and that the MLM masking probability decomposition sums to 1. `[d:toy_check]`
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Verify WordPiece vocabulary advantage: biomedical term preserved vs shattered
-biomedical_vocab = {"naloxone", "acetyltransferase", "protein", "gene"}
-general_subwords_naloxone = ["na", "##lo", "##xon", "##e"]
-general_subwords_acetyl = ["ace", "##ty", "##lt", "##ran", "##sf", "##eras", "##e"]
+# Token fragmentation: in-domain vocab vs general-domain vocab
+naloxone_in_domain_tokens = 1   # single token in PubMedBERT vocab
+naloxone_general_tokens = 4     # [na, ##lo, ##xon, ##e] in BERT vocab
+acetyltransferase_in_domain = 1
+acetyltransferase_general = 7   # [ace, ##ty, ##lt, ##ran, ##sf, ##eras, ##e]
 
-# In biomedical vocab, each term is one token; in general vocab, they shatter
-assert "naloxone" in biomedical_vocab, "Biomedical vocab must contain full term"
-assert len(general_subwords_naloxone) == 4, "BERT shatters naloxone into 4 pieces"
-assert len(general_subwords_acetyl) == 7, "BERT shatters acetyltransferase into 7 pieces"
+# In-domain vocab is strictly more efficient (fewer tokens per term)
+assert naloxone_in_domain_tokens < naloxone_general_tokens
+assert acetyltransferase_in_domain < acetyltransferase_general
 
-# Verify MLM masking rate schedule: 5% to 25% in 5% increments every 20% of epochs
-# 5 increments: 5%, 10%, 15%, 20%, 25%
-masking_rates = [5 + 5 * i for i in range(5)]
-assert masking_rates == [5, 10, 15, 20, 25], "Masking rate schedule must be 5..25 by 5"
+# MLM masking decomposition: 15% chosen, then 80/10/10 split
+mask_rate = 0.15
+p_mask = 0.80   # replaced by [MASK]
+p_keep = 0.10   # left unchanged
+p_random = 0.10 # replaced by random vocab token
+assert abs(p_mask + p_keep + p_random - 1.0) < 1e-12
 
-# Verify: each rate step covers 20% of training epochs
-epochs_per_step = 0.20
-total_epochs_covered = epochs_per_step * len(masking_rates)
-assert total_epochs_covered == 1.0, "5 steps x 20% = 100% of training"
+# Effective probability each token is actually masked
+p_effective_mask = mask_rate * p_mask
+assert abs(p_effective_mask - 0.12) < 1e-12  # 15% * 80% = 12%
+
+# Gradual masking schedule: 5% to 25% in 5% increments
+schedule = np.arange(0.05, 0.30, 0.05)
+assert len(schedule) == 5
+assert abs(schedule[-1] - 0.25) < 1e-12
 ```
 
 ## 6. Verification & Where It Breaks
-The paper validates its claims through extensive experiments on BLURB, a benchmark spanning NER (BC5-Chemical, BC5-Disease, BC2GM, JNLPBA), PICO extraction, relation extraction (ChemProt, DrugBank), sentence similarity, document classification (GAD, HoC), and yes/no QA (PubMedQA, BioASQ) [s:024][s:025][s:036][s:037]. Domain-specific pretraining from scratch achieved new state-of-the-art results across these tasks [s:006][s:007]. However, the approach has clear boundary conditions. It works because biomedicine has over thirty million PubMed abstracts and adds over a million each year—domains with scarce text may genuinely benefit from transfer from related or general domains [s:017][s:005]. The paper also discovered that some common BERT practices need rethinking: for example, BIO tagging for NER is unnecessary, and simple IO (in/out of entity) labels suffice with BERT models, sometimes performing comparably or better [s:007]. The benchmark itself is limited to PubMed-based applications and does not cover the clinical domain or other high-value verticals, which the authors explicitly leave to future work [s:023].
+
+The domain-specific pretraining advantage is verified through BLURB, a comprehensive benchmark spanning NER (BC5-Chemical, BC5-Disease, NCBI Disease, BC2GM, JNLPBA), PICO extraction (EBM-PICO), relation extraction (ChemProt, DrugDrugInt, GAD), sentence similarity (SemEval Bio), document classification (Hallmarks of Cancer), and yes/no QA (PubMedQA, BioASQ) [s:025][s:027][s:030][s:031][s:032][s:033][s:034][s:035][s:036][s:037]. The authors report new state-of-the-art results across the board with domain-specific pretraining from scratch [s:007]. However, this approach breaks down when the target domain has little text of its own—the mixed-domain approach makes sense precisely in that regime, where transfer from a related source domain is beneficial [s:005][s:017]. The strategy also assumes the domain corpus is abundant and domain-coherent; for domains that are inherently interdisciplinary or where the relevant text is scattered across unrelated fields, a purely in-domain vocabulary may not capture the full lexical diversity needed. Additionally, the authors note that their benchmark focuses on PubMed-based applications and leaves clinical domain exploration to future work, meaning the approach's effectiveness on clinical notes (e.g., MIMIC-III data) remains unverified within this study [s:023]. The discovery that simpler IO labels suffice for NER with BERT, replacing standard BIO tags, suggests that some established NLP practices may not transfer across model architectures, adding a caveat about over-reliance on conventional task-specific modeling choices [s:007].
