@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4314252",
+  "md_path": "streams/earth-climate/solved/2014-use-of-satellite-observations-for-long-term-exposure-assessment-of-g-pmc-4314252.md",
+  "md_sha256": "6c8a6d0d46db6a2f38ea6487718c419d2081513e3b7f6280ba59358deebcc0b8",
+  "source_sha256": "65485f3264a159f36d0077e2a5bd268abb4f24c542399f3c6cbd818d3362d614",
+  "canonical_title": "Use of Satellite Observations for Long-Term Exposure Assessment of Global Concentrations of Fine Particulate Matter",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:15:10.117633+00:00"
+}
