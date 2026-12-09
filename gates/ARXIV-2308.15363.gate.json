@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2308.15363",
+  "md_path": "streams/ai-solved-science/solved/2024-text-to-sql-empowered-by-large-language-models-a-benchmark-evaluatio-arxiv-2308.15363.md",
+  "md_sha256": "3e039a0feb86af279492a6d73cc58afaa4535d6a4f233abf2d313d74d2c4ed74",
+  "source_sha256": "49cbc2baa6439ac7c16fe1b2dbe72d38031011c062a7715110e4da9f3bf767a7",
+  "canonical_title": "Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:00:43.960800+00:00"
+}
