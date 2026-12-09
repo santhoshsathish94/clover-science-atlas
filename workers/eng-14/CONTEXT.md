@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:51 UTC] `PMC-2820383` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 01:51 UTC] `PMC-5408159` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The document is an annual statistical report compiling nationally representative data on heart disease, stroke, and risk factors. Spans s:00
 - [2026-12-09 01:51 UTC] `PMC-3079639` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 01:51 UTC] `PMC-7025157` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a worldwide burden estimation exercise: it compiles incidence and mortality figures for cervical cancer in 2018 from the GLOBOC
 - [2026-12-09 01:51 UTC] `W2132260239` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +25,5 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 01:53 UTC] `PMC-11090185` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): Baveno VII is a multi-stakeholder consensus document that updates and renews diagnostic and therapeutic recommendations for portal hypertens
 - [2026-12-09 01:54 UTC] `PMC-5564292` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:54 UTC] `PMC-3522098` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 01:57 UTC] `PMC-4398023` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 01:57 UTC] `PMC-7658227` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=residual_or_identity_reparameterization)
