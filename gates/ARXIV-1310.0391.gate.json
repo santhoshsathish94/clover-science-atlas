@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1310.0391",
+  "md_path": "streams/physics/solved/2014-discovery-of-a-three-dimensional-topological-dirac-semimetal-na-3-bi-arxiv-1310.0391.md",
+  "md_sha256": "3d1cd610ab98f80c1be57fe2bfa1bf750b601eb3ae3aa78f2421f66f1a769952",
+  "source_sha256": "ef0f9c9b5276a5cf6c751bd5d661692986ca71dd344e0fe47688fee37afcdcba",
+  "canonical_title": "Discovery of a Three-Dimensional Topological Dirac Semimetal, Na 3 Bi",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:08:49.392136+00:00"
+}

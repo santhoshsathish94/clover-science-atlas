@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:46 UTC] `ARXIV-2506.21303` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 01:51 UTC] `PMC-6435756` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:53 UTC] `W1889142700` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:54 UTC] `W2034012235` (`rejected_triage`): eng-11 rejected (SURVEY): The paper explicitly describes itself as a review ("The phenomenon of Bose-Einstein condensation of dilute gases in traps is reviewed from a
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 02:06 UTC] `W2142220522` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.05', 'ungrounded_number_in_claim:0.051'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:08 UTC] `W2095293504` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 13, in <module>\nAssertionError: Expected 2.0, got 4.0'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:08 UTC] `W2060003036` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
+- [2026-12-09 02:08 UTC] `ARXIV-1310.0391` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
