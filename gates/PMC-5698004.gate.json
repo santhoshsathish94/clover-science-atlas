@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5698004",
+  "md_path": "streams/medicine/solved/2013-nivolumab-plus-ipilimumab-in-advanced-melanoma-pmc-5698004.md",
+  "md_sha256": "06c5351af17b827a61c52cee1586348312f10a4fc0d9410d2ce0b46a4e92a7e8",
+  "source_sha256": "eb0683f7eed205374a9d0c063d4db0fb103814bd3661f685fbbf15e0afa8dc51",
+  "canonical_title": "Nivolumab plus Ipilimumab in Advanced Melanoma",
+  "canonical_year": 2013,
+  "epistemic_status": "clinical_consensus",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:12:01.055004+00:00"
+}
