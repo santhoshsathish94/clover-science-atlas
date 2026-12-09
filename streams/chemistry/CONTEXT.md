@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:17 UTC] `ARXIV-2512.06624` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 00:24 UTC] `ARXIV-2610.18653` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 26, in <module>\nAssertionError: Hill relation failed: tau(L)=11.305274, 1/J=1
 - [2026-12-09 00:24 UTC] `ARXIV-1806.11292` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 00:28 UTC] `ARXIV-1909.09180` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of theoretical and computational approaches to nonequilibrium free energy transduction in molecular machine
@@ -19,3 +18,4 @@
 - [2026-12-09 01:09 UTC] `ARXIV-1606.03908` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 01:19 UTC] `ARXIV-1706.07534` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:19 UTC] `ARXIV-1105.2263` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("We review the differences…" [s:002], "This paper describes the differences…" [s:003]). It summarises know
+- [2026-12-09 01:28 UTC] `ARXIV-2311.05886` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)

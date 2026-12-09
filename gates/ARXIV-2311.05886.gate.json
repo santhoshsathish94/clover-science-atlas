@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2311.05886",
+  "md_path": "streams/chemistry/solved/2023-anisotropy-of-shear-relaxation-in-primitive-chain-network-simulation-arxiv-2311.05886.md",
+  "md_sha256": "a6b870dc1fbcd840bc0acdcc1e958cc9190874cef81a2836e29c3c0bb704ee8a",
+  "source_sha256": "b6d81b27246beb7d74950d082fb9334720ffbe8d2bb12fb0d77e57abac44973f",
+  "canonical_title": "Anisotropy of shear relaxation in primitive chain network simulations for entangled polymers confined between flat walls",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:28:11.411112+00:00"
+}
