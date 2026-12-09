@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1502.00956",
+  "md_path": "streams/computer-science/solved/2015-orb-slam-a-versatile-and-accurate-monocular-slam-system-arxiv-1502.00956.md",
+  "md_sha256": "cecc50afdc6215e2ac709cbbda36916fc0dbc3c8193ddd06d1e2fbfa81e45386",
+  "source_sha256": "587c93796c32dbdd337e9565e102450a3851c9f26317ea729a856157faa8c9f6",
+  "canonical_title": "ORB-SLAM: A Versatile and Accurate Monocular SLAM System",
+  "canonical_year": 2015,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:02:04.366328+00:00"
+}
