@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6420413",
+  "md_path": "streams/computer-science/solved/2019-psychopy2-experiments-in-behavior-made-easy-pmc-6420413.md",
+  "md_sha256": "95a292af64b70452dccd53cae8a1e75d80497d7680c764698689b984c4f5064d",
+  "source_sha256": "75666a73d0e7711cc0dc992f3fc3268e36bd36f0ba948a8d49b99cd64306da31",
+  "canonical_title": "PsychoPy2: Experiments in behavior made easy",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:25:41.893105+00:00"
+}
