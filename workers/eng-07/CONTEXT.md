@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:48 UTC] `W2485420366` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 02:49 UTC] `PMC-9368568` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of grey literature (reports, policy documents, news) examining the impacts of the Russia-Ukraine war on glo
 - [2026-12-09 02:49 UTC] `PMC-10447232` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper proposes a four-layer typology (worldviews, broad values, specific values, value indicators) for classifying nature's values. This
 - [2026-12-09 02:49 UTC] `PMC-3701261` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a synthesis/integration of plenary presentations from the 2011 International Conference of Mercury as a Global Pollu
 - [2026-12-09 02:50 UTC] `PMC-6347714` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a comprehensive observational measurement campaign that quantifies Antarctic Ice Sheet mass balance over four decades using the
@@ -27,3 +25,5 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 02:54 UTC] `W2883478268` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:57 UTC] `PMC-6329973` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 03:00 UTC] `PMC-4878690` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 03:01 UTC] `PMC-3114826` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a cross-sectional biomonitoring survey of 163 chemical analytes in 268 pregnant women from NHANES 2003–2004. It reports descrip
+- [2026-12-09 03:02 UTC] `PMC-9269371` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a pilot single-centre observational prospective study that applies an already-established technique (Raman Microspectroscopy, e
