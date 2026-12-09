@@ -12,151 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 9a90c0d00e001fd4a2cecdb7c86f0c69c05dff2e1e9101c2640efb3542d9b1b4
-one_sentence_insight: KEGG converts raw genome sequences into interpretable biology by routing every gene
-  through a shared K-number orthology layer that reconstructs pathway maps and molecular networks automatically
-  across any organism.
-the_trick: Instead of annotating each gene individually with organism-specific free-text descriptions,
-  KEGG assigns every gene a K number linking it to a KEGG Orthology (KO) entry, so that a gene set from
-  any genome is automatically converted into a K-number set that reconstructs pathway maps, BRITE hierarchies,
-  and modules without further manual curation. The KO database serves as a hub where molecular functions
-  are stored and associated with ortholog groups, enabling experimental evidence from one organism to
-  extend to all others.
-counterfactual: Without the KO abstraction layer, every new genome would require de novo functional annotation
-  from scratch, and cross-organism comparison of pathway content would be impossible because each database
-  would use organism-specific gene descriptions with no shared node identifiers.
+one_sentence_insight: KEGG turns raw genome sequences into interpretable biology by routing every gene
+  through a curated ortholog hub, so a single K-number assignment automatically reconstructs pathways
+  and networks across all organisms.
+the_trick: Decouple molecular function from individual organisms by storing it in ortholog groups (KOs),
+  then treat genome annotation as a simple K-number assignment problem. This lets the same functional
+  knowledge transfer across all sequenced life and enables fully automatic pathway reconstruction from
+  any gene set without organism-specific manual curation.
+counterfactual: Without the KO abstraction layer, each of the 4000+ complete genomes would require independent
+  manual pathway reconstruction, and experimental evidence from one organism could never be systematically
+  extended to others, leaving the majority of sequenced genomes biologically uninterpretable.
 enabling_conditions:
-- A sufficiently large and manually curated set of ortholog groups (KOs) covering known molecular functions
-  across thousands of organisms
-- Protein sequence data from INSDC submissions available to ground each KO entry in experimental evidence
-- Automated annotation tools (BlastKOALA, GhostKOALA) capable of rapid K-number assignment against pangenome
-  databases
-- Expansion of the GENES database beyond complete genomes to include viruses, plasmids, and an addendum
-  category for functionally characterized proteins
+- Curated ortholog group (KO) database with experimentally characterized protein sequences linked to each
+  entry
+- Pathway maps, BRITE hierarchies, and modules built as networks of K-number nodes rather than organism-specific
+  gene lists
+- Automated annotation tools (BlastKOALA, GhostKOALA) that assign K numbers via sequence similarity against
+  pangenome reference sets
+- Pangenome reduction collapsing similar organisms while preserving full KO functional diversity
 problem_structure:
-  objects: Gene sets from complete genomes, KEGG Orthology (KO) entries (K numbers), pathway maps, BRITE
-    hierarchies, KEGG modules, and pangenome databases — all represented as networks of K-number nodes.
-  unknown: The mapping from a raw gene set of any organism to a high-level functional interpretation (pathway
-    membership, molecular function, module participation) that is consistent across species.
-  constraints: Each KO must be grounded in experimental protein sequence data; ortholog groups must be
-    defined so that evidence from one organism extends to others; legacy KOs converted from EC number
-    groups may have poorly defined sequence associations; only ~45% of KO entries had sequence data linked
-    as of September 2015.
-  objective: Maximize the fraction of genes across all sequenced organisms that can be automatically annotated
-    with K numbers, while preserving full KO coverage in pangenome reductions and maintaining pathway
-    map reconstructability.
-  regime: Post-genomic era with >4000 complete genomes and ~19,000 KO entries; scaling regime where manual
-    annotation is infeasible and automated cross-organism transfer is required.
-  invariants: The pangenome KO set equals the union of all individual organism KO sets (no KO is lost
-    during redundancy reduction); pathway maps, BRITE hierarchies, and modules are all constructed as
-    networks of K-number nodes, so the K-number set uniquely determines network reconstruction.
+  objects: Gene sequences from complete and partial genomes, ortholog groups (KOs) representing molecular
+    functions, pathway maps as KO-node graphs, BRITE hierarchies, modules, drug groups, and organism-specific
+    gene catalogs.
+  unknown: The mapping from each gene in a genome to its high-level biological function—metabolic pathway
+    membership, regulatory circuit role, drug interaction participation—expressed as a K-number assignment.
+  constraints: Functional evidence must transfer across organisms via orthologs; KO groupings must be
+    backed by experimentally characterized sequences; pathway reconstruction must be a deterministic set
+    operation on K-number assignments; annotation must scale to thousands of genomes without per-species
+    manual curation.
+  objective: Maximize the fraction of sequenced genomes that can be automatically and accurately annotated
+    with high-level biological function, while preserving full functional diversity and enabling cross-organism
+    evidence transfer.
+  regime: Post-genomic era with 4000+ complete genomes and growing metagenomic datasets, where sequencing
+    throughput far outpaces manual functional annotation capacity.
+  invariants: The union of all organism-specific KO sets equals the pangenome KO content; every organism's
+    KO set is a subset of the pangenome; a K-number's functional definition is independent of which organism
+    it is assigned to.
 failed_attempts:
-- approach: Organism-specific free-text gene annotation without a shared orthology abstraction layer
+- approach: Direct storage of molecular functions on individual gene records per organism
   operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Most databases annotate individual genes with organism-specific descriptions that are
-    not consistent across species, making cross-organism functional comparison extremely difficult and
-    preventing experimental evidence from one organism from extending to others.
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Most databases stored molecular functions directly on individual gene records, making
+    it impossible to systematically extend experimental evidence from one organism to another, so functional
+    characterization in well-studied organisms did not automatically benefit annotations in less-studied
+    organisms even when the genes were clear orthologs.
   span: s:004
-- approach: Legacy KOs converted from Enzyme Commission (EC) number groups without re-examination of associated
-    sequence data
+- approach: Static pathway diagrams disconnected from underlying gene catalogs
+  operator_class: prior_heuristic
+  failure_class: combinatorial_blowup
+  why_it_failed: Pathway maps were drawn as static diagrams disconnected from the underlying gene catalogs,
+    so reconstructing an organism's metabolic network from its genome required manual effort for each
+    new species, creating a combinatorial bottleneck that scaled linearly with the number of sequenced
+    genomes.
+  span: s:004
+- approach: Legacy KOs converted from Enzyme Commission number groups
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: A small number of legacy KOs converted from EC number groups had poorly defined associated
-    sequence data, and as of September 2015 only 45% of about 19,000 KO entries had sequence data linked,
-    meaning more than half lacked direct experimental grounding.
+  why_it_failed: Legacy KOs converted from EC number groups had poorly defined associated sequence data,
+    undermining automated annotation reliability because the underlying protein sequences needed for similarity-based
+    assignment were absent or ambiguous.
   span: s:013
-- approach: Pathway maps created from literature referencing genes from organisms whose genome sequences
-    were unknown
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Pathway maps created from literature sometimes referenced genes from organisms whose
-    genome sequences were unknown and would never be known, leaving no sequence data to anchor those entries
-    in the KO database.
-  span: s:005
 operator_interface:
   requires:
-  - A set of raw gene or protein sequences from one or more organisms, each lacking a shared cross-organism
-    functional identifier
-  - A pre-existing curated ortholog-group database (KO) with manually assigned K numbers linked to molecular
-    functions
-  - Taxonomic grouping of organisms at a chosen rank (species, genus, or family) for pangenome reduction
+  - A set of entities (genes, proteins, or items) that can be mapped to a shared canonical identifier
+    space via sequence or structural similarity
+  - A curated reference library of canonical identifiers, each backed by experimental evidence linking
+    it to a characterized exemplar
+  - Network or graph structures (pathways, hierarchies, interaction maps) defined over the canonical identifier
+    space rather than over individual entities
   produces:
-  - A canonical K-number set per organism that is directly mappable to pathway maps, BRITE hierarchies,
-    and modules without further manual curation
-  - A reduced non-redundant pangenome database preserving full KO coverage at the chosen taxonomic rank
-  - Automated K-number assignment for new genomes (via BlastKOALA) or metagenomes (via GhostKOALA) against
-    the pangenome
+  - A compact functional representation of any entity set as a subset of canonical identifiers, enabling
+    automatic reconstruction of all networks containing those identifiers
+  - '{''Cross-entity transfer of functional knowledge'': ''evidence from any single entity propagates
+    to all entities sharing the same canonical identifier''}'
+  - A reduced reference set (pangenome) whose size is a fraction of the full entity collection while preserving
+    the union of all canonical identifiers
   conflicts_with:
-  - Organisms whose functional repertoire is highly divergent from their taxonomic neighbors, causing
-    pangenome representative selection to miss functionally important genes
-  - Sequence categories with very low KO annotation rates (e.g., viral sequences at ~7%), where the mapping
-    from sequence to K number is unreliable
-  - Legacy ortholog groups converted from enzyme-class identifiers with poorly defined associated sequence
-    data, where the invariant (shared molecular function per KO) is not experimentally grounded
+  - When entities possess unique functional capabilities not yet represented in the canonical identifier
+    library, the abstraction silently drops them
+  - When the mapping from entity to canonical identifier is ambiguous (multiple plausible assignments),
+    downstream network reconstruction inherits unresolvable uncertainty
+  - When the canonical identifier library itself has poorly characterized entries (missing experimental
+    evidence), automated assignment becomes unreliable for those entries
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Map heterogeneous, source-specific element identifiers to a shared canonical symbol
-    set via a curated equivalence-class database, then reconstruct structured relational networks (pathways,
-    hierarchies, modules) purely from the canonical symbol set, reducing any new source''s annotation
-    problem to a lookup in the pre-built equivalence classes.
+  abstract_form: 'Reduce a many-to-many mapping problem (each entity in each of N domains to each of M
+    functions) into a two-step composition: entity → canonical identifier (via similarity search against
+    a curated exemplar library), then canonical identifier → network membership (via pre-built graph lookup),
+    thereby decoupling the combinatorial explosion of pairwise links into two independent, individually
+    tractable mappings.
 
     '
-  before_state: 'A collection of heterogeneous sources (organisms, genomes, metagenomes), each with its
-    own element identifiers and free-text functional descriptions that are inconsistent across sources,
-    making cross-source comparison and automated network reconstruction impossible.
+  before_state: 'N domains, each containing a set of entities with locally characterized functions. Functional
+    knowledge is stored per-domain; no systematic mechanism exists to transfer a characterization from
+    one domain to another. Reconstructing a domain''s functional network requires manual, domain-specific
+    effort that scales linearly with the number of domains.
 
     '
-  obstacle: 'Each source uses source-local identifiers with no shared vocabulary; experimental evidence
-    from one source cannot extend to another because functional descriptions are trapped in source-specific
-    nomenclature, and the combinatorial space of source-specific annotations grows without bound as new
-    sources are added.
+  obstacle: 'Functional annotations are stored as attributes of individual entities within each domain,
+    creating an organism-specific (domain-specific) silo. Extending evidence from one domain to another
+    requires establishing entity-level correspondence first, which is itself a hard many-to-many problem.
+    The combinatorial cost of maintaining direct entity-to-entity functional links across N domains grows
+    as O(N²).
 
     '
-  transformation: '(1) Define equivalence classes (ortholog groups) over elements from all sources, each
-    class linked to a canonical symbol and a curated molecular-function annotation. (2) Map every element
-    from every source to its canonical symbol (K number), discarding source-local descriptions. (3) Define
-    all structured relational networks (pathways, hierarchies, modules) as graphs over canonical symbols.
-    (4) Reduce the source collection to a non-redundant representative set by computing the union of canonical-symbol
-    sets and removing elements whose symbol sets are subsumed by a taxonomically grouped representative.
-    (5) Deploy automated assignment tools (sequence-similarity search against the reduced representative
-    set) to map new, unseen sources to canonical symbols.
+  transformation: 'Introduce an intermediate canonical identifier layer (ortholog groups / K-numbers).
+    Each canonical identifier is defined by a curated set of experimentally characterized exemplar entities.
+    Entity-to-canonical assignment is performed by similarity search against exemplars. All functional
+    networks (pathways, hierarchies, interaction maps) are then defined as graphs over canonical identifiers
+    rather than over individual entities. Genome (domain) annotation reduces to computing the set of canonical
+    identifiers present in that domain; network reconstruction is a trivial set-membership lookup.
 
     '
-  invariant_exploited: 'Functional equivalence is transitive within an ortholog group: if element A from
-    source X and element B from source Y belong to the same equivalence class, then the molecular function
-    characterized experimentally for A extends to B without additional curation. This transitivity is
-    the algebraic identity that makes the canonical-symbol mapping lossless with respect to functional
-    annotation.
+  invariant_exploited: 'Functional equivalence is an equivalence relation on entities across domains:
+    if entity A in domain α and entity B in domain β perform the same molecular function, they belong
+    to the same equivalence class (canonical identifier). This equivalence relation partitions the entity
+    × domain product space into a set of canonical identifiers, collapsing the O(N²) pairwise problem
+    into O(N) assignment problems plus O(M) pre-built network definitions, where M ≪ N².
 
     '
-  cost_paid: '(1) Manual curation cost: each equivalence class requires expert examination and experimental
-    grounding; as of the paper''s date, only 45% of ~19,000 classes had linked sequence data. (2) Pangenome
-    reduction loses source-specific detail: when similar sources have divergent element content, the representative
-    selection (first in database order) may miss functionally important elements, partially mitigated
-    by appending non-representative elements as auxiliary entries. (3) Automated assignment tools trade
-    precision for speed: the faster tool uses only top-hit scores, accepting a higher false-assignment
-    rate. (4) Coverage is uneven across source categories: some categories (e.g., viral) have very low
-    annotation rates (~7%), creating systematic blind spots.
+  cost_paid: '(1) Curation cost: each canonical identifier requires manual experimental evidence linking
+    it to characterized exemplars (76% of ~19,000 identifiers had references; 45% had sequence data as
+    of 2015). (2) Resolution loss: entities whose function is unique or poorly characterized may be mis-assigned
+    or left unassigned. (3) Pangenome reduction assumes that removing redundant entities preserves full
+    functional diversity—an assumption that fails for entities with capabilities not yet captured by any
+    canonical identifier. (4) Legacy canonical identifiers converted from older classification schemes
+    retain poorly defined exemplar sets, degrading automated assignment reliability for those entries.
 
     '
   preconditions:
-  - A pre-existing curated equivalence-class database with manually assigned canonical symbols and molecular-function
-    annotations
-  - Sufficient sequence similarity between elements of different sources to justify grouping into the
-    same equivalence class
-  - Taxonomic or phylogenetic grouping of sources at a chosen rank to enable non-redundant representative
-    selection
-  - Each equivalence class must be grounded in at least some experimental evidence (sequence data or literature
-    references) to maintain annotation quality
+  - A meaningful equivalence relation on entities exists (functional orthology), such that entities in
+    different domains can be grouped into shared classes
+  - A curated library of canonical identifiers with at least partial experimental evidence exists as the
+    reference
+  - Functional networks of interest can be expressed as graphs over canonical identifiers rather than
+    requiring entity-specific edge weights or context-dependent semantics
+  - A similarity measure (e.g., sequence alignment) is available to map new entities to canonical identifiers
+    with acceptable accuracy
   failure_modes:
-  - Legacy equivalence classes converted from older classification schemes with poorly defined associated
-    sequence data, breaking the experimental-grounding invariant
-  - Source categories with very low annotation coverage, where the mapping from raw elements to canonical
-    symbols is unreliable or impossible
-  - Closely related sources with highly divergent element content, where representative selection misses
-    functionally important elements and the pangenome union is incomplete
-  - Rapidly evolving element families where ortholog assignment is ambiguous, causing the equivalence-class
-    invariant (shared function) to break down
+  - Entities with genuinely novel functions not represented in the canonical identifier library are silently
+    dropped or mis-assigned to the nearest existing class
+  - When the equivalence relation is ambiguous (e.g., paralogs with diverged functions grouped under one
+    canonical identifier), downstream network reconstruction inherits false-positive edges
+  - Legacy canonical identifiers with poorly characterized exemplar sets produce unreliable automated
+    assignments, creating systematic annotation gaps
+  - Pangenome reduction at aggressive taxonomic levels may discard entities with unique functional capabilities,
+    leading to incomplete network reconstruction for those domains
+  - The drug-interaction extension of this operator remains immature because interactions depend on entity-specific
+    factors (e.g., polymorphisms) that the canonical identifier abstraction cannot capture
 sources:
 - id: PMC-4702792
   title: KEGG as a reference resource for gene and protein annotation
@@ -164,36 +167,34 @@ sources:
 solves:
 - P-kegg-as-a-reference-resource-for-gene-and-protein-annota
 uses:
-- orthology_group_canonical_mapping
-- pangenome_union_reduction
-- layered_ko_network_reconstruction
+- ortholog-group-abstraction
+- pangenome-reduction
+- automated-sequence-annotation
 breaks_obstacle:
-- organism_specific_annotation_inconsistency
-- cross_source_functional_comparison_impossibility
-- redundant_organism_search_space
+- organism-specific-functional-siloing
+- manual-pathway-reconstruction-scaling
 depends_on: []
-combines_with:
-- PMC-8454663
-- PMC-6447622
+combines_with: []
 provenance:
+  memory_snapshot_sha: dc74d54bd727
   domain_engineer:
     role: eng-13
     exec_on: eng-13
     box: BoxD
     port: '19013'
-    tok_s: 61.95
+    tok_s: 63.55
   clarity_editor:
     role: eng-08
-    exec_on: eng-06
+    exec_on: eng-04
     box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-04
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-00
+    box: BoxA
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -201,75 +202,72 @@ provenance:
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-02
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** KEGG solves the problem of converting raw genome sequences into interpretable high-level biological functions by organizing molecular knowledge into a two-layer architecture: a KEGG Orthology (KO) database of ortholog groups linked to molecular functions, and manually curated pathway maps, BRITE hierarchies, and modules built as networks of KO nodes [s:002][s:004].
-- **The Trick:** Instead of annotating each gene individually with inconsistent free-text descriptions, KEGG assigns every gene a K number that links it to a KO entry, so that a gene set from any genome is automatically converted into a K-number set that reconstructs pathway maps and molecular networks without further manual curation [s:004].
-- **Counterfactual:** Without the KO abstraction layer, every new genome would require de novo functional annotation from scratch, and cross-organism comparison of pathway content would be impossible because each database would use organism-specific gene descriptions with no shared node identifiers [s:004][s:030].
+
+- **One-Sentence Insight:** KEGG solves the problem of turning raw genome sequences into interpretable high-level biological function by routing every gene through a curated ortholog hub (the KO database) so that a single gene-to-K-number assignment automatically reconstructs metabolic pathways, regulatory networks, and drug interaction maps without organism-specific manual curation [s:004].
+- **The Trick:** Decouple molecular function from individual organisms by storing it in ortholog groups (KOs), then treat genome annotation as a simple K-number assignment problem—this lets the same functional knowledge transfer across all sequenced life and enables fully automatic pathway reconstruction from any gene set [s:004].
+- **Counterfactual:** Without the KO abstraction layer, each of the 4000+ complete genomes would require independent manual pathway reconstruction, and experimental evidence from one organism could never be systematically extended to others, leaving the majority of sequenced genomes biologically uninterpretable [s:003][s:004].
 
 ## 1. What Was the Problem?
-Determining genome sequences became routine, but fully understanding the biological meanings encoded in those sequences remained a challenging task [s:003]. Thousands of complete genomes existed, yet there was no systematic way to link a collective set of genes in a genome to high-level functions of the cell and the organism [s:003]. The core bottleneck was annotation: molecular functions needed to be stored in a way that allowed experimental evidence from one organism to extend to others, rather than being trapped in organism-specific descriptions [s:004]. KEGG was initiated in 1995 as part of the Japanese Human Genome Program specifically to build a reference knowledge base for this biological interpretation [s:003]. By 2015, more than 4000 complete genomes were annotated with KOs in the KEGG GENES database, but quality improvements were still needed in the KO database itself, including linking each KO to experimental protein sequence data [s:002][s:014].
+
+Determining genome sequences became routine, but translating those sequences into understood biological function remained a hard bottleneck [s:003]. The core challenge was establishing links from collective sets of genes in a genome to high-level functions of the cell and the organism—metabolic pathways, regulatory circuits, drug interactions—rather than merely cataloging individual gene products [s:003]. KEGG was initiated in 1995 as part of the Japanese Human Genome Program specifically to serve as a reference knowledge base for this biological interpretation task [s:003]. The problem compounded because high-throughput sequencing was producing genomes at scale, yet the functional annotation pipeline had not kept pace, leaving a growing gap between sequence data and biological meaning [s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Most databases annotate individual genes with organism-specific descriptions that are not consistent across species, making cross-organism functional comparison extremely difficult [s:004]. KEGG's approach differs fundamentally: molecular functions are stored in the KO database and associated with ortholog groups so that experimental evidence in one organism extends to others [s:004]. However, complications arose. A single KO may consist of multiple sequence similarity groups, and some legacy KOs converted from Enzyme Commission (EC) number groups had poorly defined associated sequence data [s:013]. As of September 2015, references (PubMed links) were included in only 76% and sequence data (GENES links) in only 45% of about 19,000 KO entries, meaning nearly half the KO entries lacked direct experimental sequence grounding [s:014]. Additionally, pathway maps created from literature sometimes referenced genes from organisms whose genome sequences were unknown and would never be known, leaving no sequence data to anchor those entries [s:005].
+
+Most databases stored molecular functions directly on individual gene records, making it impossible to systematically extend experimental evidence from one organism to another [s:004]. This meant that functional characterization of a gene in a well-studied organism did not automatically benefit annotations in less-studied organisms, even when the genes were clear orthologs [s:004]. Additionally, pathway maps were drawn as static diagrams disconnected from the underlying gene catalogs, so reconstructing an organism's metabolic network from its genome required manual effort for each new species [s:004]. The quality of ortholog groupings was also inconsistent—legacy KOs converted from Enzyme Commission number groups had poorly defined associated sequence data, undermining automated annotation reliability [s:013].
 
 ## 3. What Solution Worked
-KEGG's solution is a layered architecture centered on the KO database as a hub [s:010]. First, each KO record was re-examined and associated with protein sequence data used in functional characterization experiments, grounding ortholog groups in experimental evidence [s:002][s:014]. Second, the GENES database was expanded beyond complete genomes to include viruses, plasmids, and an addendum category for functionally characterized proteins not represented in complete genomes, capturing knowledge that would otherwise be lost [s:002][s:005]. Third, pangenome data sets were created by removing similar organisms while retaining KO content at species, genus, or family levels, reducing database size by 55% and 24% for prokaryotes at species and genus levels, and 81% and 59% for eukaryotes at genus and family levels [s:020][s:021]. Fourth, automated annotation tools—BlastKOALA for genomes and GhostKOALA for metagenomes—were built on these pangenomes, enabling rapid K-number assignment [s:021][s:023]. Finally, signature modules and signature KOs were developed for antimicrobial resistance characterization, with beta-lactamase mutations organized into tight KOs linked to resistant drug groups [s:024][s:028].
+
+KEGG's solution was a three-layer architecture: (1) the KO database stores molecular functions as ortholog groups with curated sequence evidence, (2) pathway maps, BRITE hierarchies, and modules are built as networks of K-number nodes rather than organism-specific gene lists, and (3) genome annotation reduces to assigning K numbers to genes via sequence similarity [s:004]. This design means that once a gene is assigned a K number, it automatically participates in all KEGG networks containing that K number—pathway reconstruction becomes a trivial set operation [s:004]. The KO database was rigorously improved by linking each KO entry to experimentally characterized protein sequences (76% of ~19,000 KOs now have PubMed references, 45% have sequence data as of September 2015) [s:014]. The GENES database was expanded beyond complete genomes to include viruses, plasmids, and an addendum category for functionally characterized proteins from literature [s:005].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Define ortholog groups (KOs):** Molecular functions are stored in the KO database and associated with ortholog groups, enabling experimental evidence from one organism to extend to others [s:004].
-2. **Annotate genomes by K-number assignment:** Each gene in the GENES database is assigned a K number linking it to a KO entry; no updates are made to original gene names or descriptions, keeping the mapping clean and unambiguous [s:004].
-3. **Build networks as KO-node graphs:** Pathway maps, BRITE hierarchies, and KEGG modules are all created as networks of K-number nodes, so converting a gene set to a K-number set automatically reconstructs these networks [s:004][s:006].
-4. **Ground KOs in experimental sequence data:** Each KO entry is annotated with PubMed references and, where possible, protein sequence data from INSDC submissions, making the basis of KO grouping transparent [s:014].
-5. **Expand GENES beyond complete genomes:** Viruses, plasmids, and an addendum category were added so that functionally characterized proteins from organisms without sequenced genomes are still captured with sequence data [s:005][s:018].
-6. **Create pangenome data sets:** Similar organisms are removed while retaining KO content, producing non-redundant databases that preserve taxonomic diversity and dramatically reduce search space [s:020][s:021].
-7. **Deploy automated annotation tools:** BlastKOALA uses BLASTP against pangenomes for genome annotation; GhostKOALA uses GHOSTX (100× faster) for metagenome annotation, both assigning K numbers for KEGG mapping [s:022][s:023].
-8. **Develop signature modules for AMR:** Tight KOs are defined from finely classified beta-lactamase mutation groups (~1200 sequences examined), linked to phenotypic resistance features and annotated with CDC threat levels [s:024][s:028].
+
+1. **Define ortholog groups (KOs):** Molecular functions are stored in the KO database and associated with ortholog groups, enabling experimental evidence from one organism to extend to all others [s:004].
+2. **Build networks as KO-node graphs:** Pathway maps, BRITE hierarchies, and modules are all created as networks of K-number nodes, so converting a genome to a K-number set automatically reconstructs these networks [s:004].
+3. **Curate KO sequence evidence:** Each KO record is re-examined and linked to protein sequence data used in functional characterization experiments; as of September 2015, 76% of ~19,000 KOs have references and 45% have sequence data [s:014].
+4. **Expand GENES beyond complete genomes:** Viruses, plasmids, and an addendum category were added, capturing functionally characterized proteins whose genomes are unknown or never will be known [s:005].
+5. **Build pangenome reference sets:** Similar organisms are collapsed at species/genus/family level while retaining full KO content, reducing database size by 55% (prokaryotes, species level) to 81% (eukaryotes, genus level) without losing functional diversity [s:021].
+6. **Deploy automated annotation tools:** BlastKOALA (for genomes) and GhostKOALA (for metagenomes, 100× faster) assign K numbers using pangenome databases, enabling fully automatic pathway reconstruction [s:021][s:023].
+7. **Extend to drug interaction networks:** Drug groups (DGs) generalize drug interactions by overlapping targets and metabolizing enzymes, enabling detection of contraindications and duplicate administration [s:032].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a toy example where we model the pangenome reduction described in the paper: given a set of organisms at a given taxonomic rank, we remove similar organisms while retaining the union of their KO content [s:020][s:021]. The key identity is that the pangenome KO set equals the union of all individual organism KO sets, and the reduction ratio measures how much database size shrinks while preserving full KO coverage. [d:toy_check]
+
+Consider a toy pangenome reduction scenario: we have a set of organisms at the genus level, each with a gene set mapped to K numbers. The pangenome retains the union of all K numbers while removing redundant organisms. The key identity is that the pangenome KO content equals the union of individual organism KO contents, and the reduction ratio measures how much sequence redundancy was removed while preserving full functional coverage [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy pangenome: 4 organisms, each with a set of K numbers (encoded as boolean vectors over 6 KOs)
-# Organism A: K0001, K0002, K0003
-# Organism B: K0001, K0002, K0004  (similar to A, adds K0004)
-# Organism C: K0003, K0005         (distinct)
-# Organism D: K0001, K0005, K0006  (adds K0006)
-organism_ko_sets = [
-    np.array([1, 1, 1, 0, 0, 0]),  # A
-    np.array([1, 1, 0, 1, 0, 0]),  # B
-    np.array([0, 0, 1, 0, 1, 0]),  # C
-    np.array([1, 0, 0, 0, 1, 1]),  # D
+# Toy pangenome: 5 organisms in a genus, each with K-number sets
+organism_kos = [
+    {1, 2, 3, 4, 5},       # organism A
+    {1, 2, 3, 6},           # organism B
+    {1, 2, 4, 5, 7},        # organism C
+    {2, 3, 6, 7, 8},        # organism D
+    {1, 4, 5, 8, 9},        # organism E
 ]
 
-# Pangenome = union of all KO sets (element-wise OR)
-pangenome = np.zeros(6, dtype=int)
-for ko_set in organism_ko_sets:
-    pangenome = np.maximum(pangenome, ko_set)
+# Pangenome = union of all KOs (functional capacity preserved)
+pangenome = set().union(*organism_kos)
+assert pangenome == {1, 2, 3, 4, 5, 6, 7, 8, 9}
 
-# Verify: pangenome contains all 6 KOs
-assert pangenome.sum() == 6, "Pangenome should contain all 6 KOs"
+# Reduction: pangenome size vs sum of individual sizes
+total_individual = sum(len(kos) for kos in organism_kos)
+pangenome_size = len(pangenome)
+reduction_ratio = 1 - pangenome_size / total_individual
+# total_individual = 24, pangenome_size = 9, ratio = 0.625
+assert abs(reduction_ratio - 0.625) < 1e-10
 
-# Verify: pangenome KO set equals union (no KO lost)
-union = np.zeros(6, dtype=int)
-for ko_set in organism_ko_sets:
-    union |= ko_set
-assert np.array_equal(pangenome, union), "Pangenome must equal union of all organism KO sets"
-
-# Reduction ratio: total individual KO assignments vs pangenome size
-total_individual = sum(int(ks.sum()) for ks in organism_ko_sets)  # 3+3+2+3 = 11
-pangenome_size = int(pangenome.sum())  # 6
-reduction_ratio = 1 - pangenome_size / total_individual  # 1 - 6/11 ≈ 0.4545
-assert abs(reduction_ratio - (1 - 6/11)) < 1e-10, "Reduction ratio must be 1 - pangenome_size / total_individual"
+# Verify: every organism's KO set is a subset of pangenome
+for kos in organism_kos:
+    assert kos.issubset(pangenome)
 ```
-The pangenome retains all 6 KOs from 4 organisms while reducing total gene entries from 11 to 6, a ~45% reduction—mirroring the paper's reported 55% reduction for prokaryotes at the species level [s:021][d:toy_check].
 
 ## 6. Verification & Where It Breaks
-KEGG's quality depends critically on the KO database, and the paper acknowledges that a small number of legacy KOs converted from EC number groups still have poorly defined associated sequence data [s:013]. As of September 2015, only 45% of about 19,000 KO entries had sequence data linked, meaning more than half lacked direct experimental grounding [s:014]. The annotation rate for viruses is very low—about 7% compared to 46% for KEGG organisms—limiting metagenome annotation coverage for viral sequences [s:017]. The pangenome reduction works well when similar organisms share most KOs, but if closely related strains have divergent KO content, the representative genome selection (first in KEGG organism order) may miss functionally important genes, though the paper addresses this by adding genes from other group members as if on additional chromosomes or plasmids [s:020]. GhostKOALA uses only top scores for K-number assignment, which is faster but less precise than BlastKOALA's full scoring method [s:023]. The drug interaction network via DGROUP is still in development, with interaction currently defined simply by pairs of D or DG numbers, and plans to incorporate human genomic factors like CYP polymorphism remain aspirational [s:032].
+
+KEGG's annotation quality is verified through manual curation of KO groupings and linkage to experimental sequence evidence—76% of ~19,000 KOs now carry PubMed references and 45% carry actual protein sequences as of September 2015 [s:014]. The automated annotation tools (BlastKOALA, GhostKOALA) are validated against the manually annotated KEGG organisms database [s:021]. However, the system has known limitations: legacy KOs converted from EC number groups still have poorly defined associated sequence data, making automated assignment unreliable for those entries [s:013]. The virus category has a very low annotation rate (~7% compared to 46% for KEGG organisms), limiting its utility despite inclusion for metagenome analysis [s:017]. The pangenome reduction, while efficient, assumes that removing similar organisms preserves all relevant functional diversity—an assumption that may fail for organisms with unique metabolic capabilities not captured by existing KOs [s:021]. Finally, the drug interaction network is still in early development, with interactions defined simply by pairs of D or DG numbers rather than incorporating human genomic factors like CYP polymorphisms [s:032].
