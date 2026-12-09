@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7704697",
+  "md_path": "streams/biology-genetics/solved/2020-a-molecular-cell-atlas-of-the-human-lung-from-single-cell-rna-sequen-pmc-7704697.md",
+  "md_sha256": "fc16faad5a6c7467cfbe9b4232561ce66415685c3819c5eea9412bd985343aa1",
+  "source_sha256": "fbd16b97f295641728f17c817f5a37f36fdf5d891d2a2a172f31e048ff544066",
+  "canonical_title": "A molecular cell atlas of the human lung from single-cell RNA sequencing",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:25:50.364826+00:00"
+}
