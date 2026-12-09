@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2570780803",
+  "md_path": "streams/engineering/solved/2017-nanoscale-nucleation-and-growth-of-electrodeposited-lithium-metal-w2570780803.md",
+  "md_sha256": "09d1ebf7d694558064841e2e482a7bed92170710db45af43a150f19cb924569c",
+  "source_sha256": "1b6f57aaa099f9d50f766aa9f42c03d48235ac7bba6dd0bc548b586c4a632b4a",
+  "canonical_title": "Nanoscale Nucleation and Growth of Electrodeposited Lithium Metal",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:05:51.647345+00:00"
+}
