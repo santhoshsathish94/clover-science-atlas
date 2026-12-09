@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4100796",
+  "md_path": "streams/chemistry/solved/2014-stimuli-responsive-systems-constructed-using-cucurbit-n-uril-type-mo-pmc-4100796.md",
+  "md_sha256": "a3915d2968b8a8b406161ca4037bb6f40fa8a3036d11c837a557fe5d3a27540c",
+  "source_sha256": "ce02610e33ebd351b51c027f6e4a8f7a6a91ce11b6b4c06a4a7727463b77a6c3",
+  "canonical_title": "Stimuli Responsive Systems Constructed Using Cucurbit[n]uril-Type Molecular Containers",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:36:00.031337+00:00"
+}
