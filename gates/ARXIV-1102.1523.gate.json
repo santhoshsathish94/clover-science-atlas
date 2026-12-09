@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1102.1523",
+  "md_path": "streams/computer-science/solved/2011-the-numpy-array-a-structure-for-efficient-numerical-computation-arxiv-1102.1523.md",
+  "md_sha256": "c75d9fb238517371b1975a1e8af72cdc8bfbea7a8d7aa362860cca3e64999c2d",
+  "source_sha256": "323f09bc489ce0d03cdabca656d789035bebae0956de8d7a4ec5e89944f7ba19",
+  "canonical_title": "The NumPy Array: A Structure for Efficient Numerical Computation",
+  "canonical_year": 2011,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:17:46.776042+00:00"
+}
