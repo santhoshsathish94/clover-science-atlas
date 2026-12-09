@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:47 UTC] `PMC-7095448` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper's core contribution is a taxonomic classification and naming decision by the ICTV Coronaviridae Study Group: placing 2019-nCoV as
 - [2026-12-09 01:47 UTC] `PMC-7569573` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The spans collectively describe the WHO's pandemic declaration (s:001), early epidemiological observations, and clinical case reports of unc
 - [2026-12-09 01:48 UTC] `PMC-2206446` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:48 UTC] `PMC-3645500` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 01:49 UTC] `PMC-3200068` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-09 01:49 UTC] `PMC-5879496` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): CONCORD-3 is a large-scale descriptive surveillance study that compiles five-year net survival estimates from 322 population-based registrie
 - [2026-12-09 01:49 UTC] `PMC-5705936` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 01:49 UTC] `W3016555942` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
