@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2109718988",
+  "md_path": "streams/economics/solved/2011-margin-based-asset-pricing-and-deviations-from-the-law-of-one-price-w2109718988.md",
+  "md_sha256": "d9e5747623b263ac537b589f05f0219159c68fdc2902b9e163c7a0208ae9e668",
+  "source_sha256": "9182438d94319a4a2597f2f81846ab3040e7ddb0f92a237470b762758fdfc96f",
+  "canonical_title": "Margin-based Asset Pricing and Deviations from the Law of One Price",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:19:36.419858+00:00"
+}
