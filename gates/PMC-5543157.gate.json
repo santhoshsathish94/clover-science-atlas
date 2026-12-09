@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5543157",
+  "md_path": "streams/materials/solved/2017-broadband-achromatic-optical-metasurface-devices-pmc-5543157.md",
+  "md_sha256": "0137bccad74035e412bb3c967ea14273b06b652bef8c82ab441c04f36c37f326",
+  "source_sha256": "d8efeec0b1b68162ec0a266ce58c5f9e723a6bc6f3c6d2b60b673692d3c0ee56",
+  "canonical_title": "Broadband achromatic optical metasurface devices",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:35:31.168240+00:00"
+}
