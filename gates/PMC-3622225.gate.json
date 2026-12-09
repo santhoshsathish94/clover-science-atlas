@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3622225",
   "md_path": "streams/medicine/solved/2013-tracking-pathophysiological-processes-in-alzheimer-s-disease-an-upda-pmc-3622225.md",
-  "md_sha256": "1733e849d79314e2c4fe6b2b48c5385f7ab912eb60af8863f5697694733ef366",
+  "md_sha256": "dcde6e1b02decde011d94e93c1b8570d3cf52dfaa20d7e2ce984c2963c4fadc5",
   "source_sha256": "c9d5306e658160831839af68a17dd9085d573a1752e4d3e240183b329294450c",
   "canonical_title": "Tracking pathophysiological processes in Alzheimer's disease: an updated hypothetical model of dynamic biomarkers",
   "canonical_year": 2013,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:35:55.878808+00:00"
+  "verified_at": "2026-12-09T04:32:26.902649+00:00"
 }
