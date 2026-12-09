@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:01 UTC] `PMC-6555805` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
-- [2026-12-09 03:01 UTC] `W2999340876` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is explicitly self-identified as a "Perspective" (s:002: "In this Perspective, we discuss several important design considerations…
 - [2026-12-09 03:01 UTC] `W2158893758` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-09 03:01 UTC] `W2120225005` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review and classification article. The abstract (s:003) states the authors "describe a variety of platforms, as we
 - [2026-12-09 03:01 UTC] `ARXIV-1604.02517` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
@@ -19,3 +17,5 @@
 - [2026-12-09 03:04 UTC] `ARXIV-2504.19091` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly titled "A Tutorial on MIMO-OFDM ISAC" and its spans confirm it is a survey/tutorial. Span s:003 introduces ISAC as a
 - [2026-12-09 03:06 UTC] `PMC-7769170` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 03:07 UTC] `PMC-8335790` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
+- [2026-12-09 03:07 UTC] `W4220831070` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "Comprehensive Review" (title, s:001) conducting a Systematic Literature Review (SLR) of digital twin technology (
+- [2026-12-09 03:07 UTC] `ARXIV-1112.3810` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1112.3810",
+  "md_path": "streams/engineering/solved/2013-energy-and-spectral-efficiency-of-very-large-multiuser-mimo-systems-arxiv-1112.3810.md",
+  "md_sha256": "55cef8cb78a011ffc26b4112118cc6c5ed54894afeff7c5ddbe815e06b583aa8",
+  "source_sha256": "fe5b60344266bda9c1578ad44107f51a9a7ade3ed3a3e7d593dc55acdd3be8d2",
+  "canonical_title": "Energy and Spectral Efficiency of Very Large Multiuser MIMO Systems",
+  "canonical_year": 2013,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:07:26.768283+00:00"
+}
