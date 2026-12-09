@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4468859",
+  "md_path": "streams/chemistry/solved/2015-biomimetic-mineralization-of-metal-organic-frameworks-as-protective-pmc-4468859.md",
+  "md_sha256": "3ef264293a210ff70803242f3981a2339485951e29ff61dfb938bf4bebde9cc8",
+  "source_sha256": "4e0d721ff4d1b28b609c72f4c18059d8db0488dad7a628e6f0cee03c46a80759",
+  "canonical_title": "Biomimetic mineralization of metal-organic frameworks as protective coatings for biomacromolecules",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:15:57.242093+00:00"
+}
