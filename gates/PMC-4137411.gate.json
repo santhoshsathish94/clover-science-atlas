@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4137411",
+  "md_path": "streams/neuroscience/solved/2014-most-genetic-risk-for-autism-resides-with-common-variation-pmc-4137411.md",
+  "md_sha256": "2482bb7161ff80afc766254286443c9fc2056df9e933189b40ea80ba8de934e2",
+  "source_sha256": "88189bec70d189b9836f4f3d9bd9a0e981230a9cf066a7ee8d030ac9207af48a",
+  "canonical_title": "Most genetic risk for autism resides with common variation",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:11:03.644479+00:00"
+}
