@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:57 UTC] `ARXIV-2012.02095` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 18, in <module>\nAssertionError: All current densities must be positive'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:00 UTC] `ARXIV-2007.06342` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 01:13 UTC] `ARXIV-2010.06600` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:15 UTC] `ARXIV-1908.06204` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a review" (s:003) that surveys low-frequency noise phenomena across quasi-2D and quasi-1D van der
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-09 01:41 UTC] `ARXIV-1401.4117` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 01:41 UTC] `ARXIV-1908.08269` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:43 UTC] `ARXIV-2410.12771` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 01:52 UTC] `PMC-4494665` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a broad review of hydrogel materials for regenerative medicine. Span s:001 explicitly frames the work as discussing "properties

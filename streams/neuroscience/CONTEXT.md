@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:48 UTC] `PMC-12011386` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a population-based surveillance report from the ADDM Network, presenting prevalence estimates, demographic breakdowns, and iden
 - [2026-12-09 01:49 UTC] `PMC-4159618` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports two Phase 3 randomized controlled trials of bapineuzumab that both failed to meet their primary endpoints (no significant
 - [2026-12-09 01:49 UTC] `PMC-3021798` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale case-control association study that reports a higher global burden of rare genic CNVs in ASD cases versus control
 - [2026-12-09 01:49 UTC] `PMC-3480225` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:51 UTC] `PMC-3613847` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale exome sequencing cohort study (175 trios) that reports observed de novo mutation rates, their distribution, and e
 - [2026-12-09 01:51 UTC] `PMC-7801665` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:52 UTC] `PMC-4961028` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=spectral_or_eigen_relaxation)
+- [2026-12-09 01:52 UTC] `PMC-6564662` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a comprehensive descriptive anatomical mapping study. It uses combined [3H]proline and HRP tracer injections to chart the cort
