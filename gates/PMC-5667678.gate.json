@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5667678",
+  "md_path": "streams/biology-genetics/solved/2017-defining-a-cancer-dependency-map-pmc-5667678.md",
+  "md_sha256": "448ead49310a612cfd2f7a28dbde68cc6d80795452ac5284ffa77ec6589b8ebd",
+  "source_sha256": "e858eedbdd2ecc32baa9ae171f8d138221eff90d109f915ccb42e9f2449dcca4",
+  "canonical_title": "Defining a Cancer Dependency Map",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:40:54.999553+00:00"
+}
