@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12804084",
+  "md_path": "streams/computer-science/solved/2026-training-large-language-models-on-narrow-tasks-can-lead-to-broad-mis-pmc-12804084.md",
+  "md_sha256": "300b516e568538e861adaeeeb76af60e32660391bb4b663dec762ea1d914d814",
+  "source_sha256": "b698f9caeb11ee991d7dc72722473f1f1e8a1dd831711be0c43a616f5ff61b5a",
+  "canonical_title": "Training large language models on narrow tasks can lead to broad misalignment",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:15:20.715118+00:00"
+}
