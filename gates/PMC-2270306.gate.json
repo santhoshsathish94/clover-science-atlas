@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2270306",
+  "md_path": "streams/medicine/solved/2008-social-contacts-and-mixing-patterns-relevant-to-the-spread-of-infect-pmc-2270306.md",
+  "md_sha256": "9ad91386256f973f7b8b2bf0b75cd25db3cc860e718a8754ce20bc5df18eca36",
+  "source_sha256": "3256a0c0ab0b6f4a657484f6bf1b327c4706bf08bbee47db068f25218e128c0c",
+  "canonical_title": "Social Contacts and Mixing Patterns Relevant to the Spread of Infectious Diseases",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:35:05.612275+00:00"
+}
