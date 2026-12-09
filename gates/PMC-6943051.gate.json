@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6943051",
+  "md_path": "streams/biology-genetics/solved/2019-mirdb-an-online-database-for-prediction-of-functional-microrna-targe-pmc-6943051.md",
+  "md_sha256": "212e810030b1af59a0bc0eb36b3624c0ba4439087f84b391625ca497de01e63f",
+  "source_sha256": "44da41aa7b5397cef7cd69a889f2055c5551afe48d21698ea77fc92f34870bf2",
+  "canonical_title": "miRDB: an online database for prediction of functional microRNA targets",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:29:20.925484+00:00"
+}
