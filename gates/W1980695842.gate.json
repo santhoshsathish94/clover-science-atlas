@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1980695842",
+  "md_path": "streams/engineering/solved/2005-carbon-nanotubes-as-intracellular-protein-transporters-generality-an-w1980695842.md",
+  "md_sha256": "45d02a92fd4e6d82da3c66b96201fad5d6422736a20863b4cbaa0dbfb88364c8",
+  "source_sha256": "557634f94aabb52997aacf18f0d0ad3f9feebeb3df40a895007711c9b10631a8",
+  "canonical_title": "Carbon Nanotubes as Intracellular Protein Transporters: Generality and Biological Functionality",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:40:12.426229+00:00"
+}
