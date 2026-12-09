@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1002.0946",
+  "md_path": "streams/physics/solved/2010-quantized-anomalous-hall-effect-in-magnetic-topological-insulators-arxiv-1002.0946.md",
+  "md_sha256": "be4a4b45ca2556ba5ec98fb6c7c896b5884e90ac873195d892dcc6aa2125bd13",
+  "source_sha256": "071233590e018309d4d7e0fd634092c7eaef5aec6ee7793e522386e737178bda",
+  "canonical_title": "Quantized Anomalous Hall Effect in Magnetic Topological Insulators",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:57:29.403679+00:00"
+}
