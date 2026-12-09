@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2024989408",
+  "md_path": "streams/engineering/solved/2011-evaluation-of-lithium-ion-battery-equivalent-circuit-models-for-stat-w2024989408.md",
+  "md_sha256": "37655bd680d2e51f6cbdf831d276d4b561df44f7f8dbeea36c2188d3d954a727",
+  "source_sha256": "3391d7a5b13bac7f895b25713e51ea1c68785a8bd0d1a17328ecac42dde38a49",
+  "canonical_title": "Evaluation of Lithium-Ion Battery Equivalent Circuit Models for State of Charge Estimation by an Experimental Approach",
+  "canonical_year": 2011,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:45:38.085758+00:00"
+}
