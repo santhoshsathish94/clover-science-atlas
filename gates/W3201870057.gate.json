@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3201870057",
   "md_path": "streams/engineering/solved/2023-training-spiking-neural-networks-using-lessons-from-deep-learning-w3201870057.md",
-  "md_sha256": "d1b26ef0f32f153df01d74250241e71ed2e0ca055f041e63eef4fad097f8eb08",
+  "md_sha256": "0acab1ef53e1c86b7ee7ddf38671b7a4c1b03d887899072a0820e3b37af0cb94",
   "source_sha256": "9ebb05e2da0753f8353c443fe16bc64128fcca73197b55dccf06a55724a125a7",
   "canonical_title": "Training Spiking Neural Networks Using Lessons From Deep Learning",
   "canonical_year": 2023,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:42:30.533499+00:00"
+  "verified_at": "2026-12-09T04:36:37.447252+00:00"
 }
