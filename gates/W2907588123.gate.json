@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2907588123",
   "md_path": "streams/engineering/solved/2019-high-electronic-conductivity-as-the-origin-of-lithium-dendrite-forma-w2907588123.md",
-  "md_sha256": "b4275790cafde340c9d9be07085a6152faad1cdf5028062e605f55ca62f8f4fa",
+  "md_sha256": "47a89673b3666837a241e3fdd696a98b4a3b26db8a2b7656e34b47b2c3bd8694",
   "source_sha256": "80b7dcd5e66681abd4799da603bc092fcda80c9e5a3b9d4c55d9ff4fac76cccf",
   "canonical_title": "High electronic conductivity as the origin of lithium dendrite formation within solid electrolytes",
   "canonical_year": 2019,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:35:56.800701+00:00"
+  "verified_at": "2026-12-09T07:00:40.185622+00:00"
 }
