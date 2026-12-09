@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4744761",
+  "md_path": "streams/earth-climate/solved/2015-quantifying-renewable-groundwater-stress-with-grace-pmc-4744761.md",
+  "md_sha256": "d9fad1f69e8466c4b95c888e8d1a0fd7ace4a3648c7387660d2a6be670cf8365",
+  "source_sha256": "27035ec404f5f90d27e549b36048102d4bb74b4e9ef4eaa02adfdac0c4d6d7a6",
+  "canonical_title": "Quantifying renewable groundwater stress with GRACE",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:35:10.461363+00:00"
+}
