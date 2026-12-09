@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12179260",
+  "md_path": "streams/ai-solved-science/solved/2025-ai-tutoring-outperforms-in-class-active-learning-an-rct-introducing-pmc-12179260.md",
+  "md_sha256": "5cc405d8ddaf3d31f5caa5928a61b0500ee8fcbbb58aeee7ea0281a7d726e6c2",
+  "source_sha256": "f955937d518f26db7ffc89559f0299433a4d87f50cac483ba9069dc8b50c16c0",
+  "canonical_title": "AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:45:43.878566+00:00"
+}
