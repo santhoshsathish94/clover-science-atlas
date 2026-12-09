@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1601.07661",
+  "md_path": "streams/computer-science/solved/2016-dehazenet-an-end-to-end-system-for-single-image-haze-removal-arxiv-1601.07661.md",
+  "md_sha256": "053c8e9e5390f10313b6cd72a7d7a375066d31f13d37931e0c01cf272dd0844e",
+  "source_sha256": "4e7f67c5557b1a4ae4a4c315f05ae70f5c533907b5e83dcaa1918d8e2b1c84f5",
+  "canonical_title": "DehazeNet: An End-to-End System for Single Image Haze Removal",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:04:41.119857+00:00"
+}
