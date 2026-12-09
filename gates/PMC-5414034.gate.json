@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5414034",
+  "md_path": "streams/engineering/solved/2017-wearable-smart-sensor-systems-integrated-on-soft-contact-lenses-for-pmc-5414034.md",
+  "md_sha256": "68fb3fe9d21eea96d61d774396b52c0f5979027f41f81a73f6c85690164284af",
+  "source_sha256": "0c5ba43a6def04c2d055b5d817be338e5fed77350441435eb4e45df5043ffb76",
+  "canonical_title": "Wearable smart sensor systems integrated on soft contact lenses for wireless ocular diagnostics",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:40:17.933029+00:00"
+}
