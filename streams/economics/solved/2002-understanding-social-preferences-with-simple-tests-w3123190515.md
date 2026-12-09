@@ -12,122 +12,128 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ca4fe42860a35540a303dd0d39cac8428229fed57f69fda4629efc6916e1b7c1
-one_sentence_insight: People are far more motivated to increase total social welfare—especially helping
-  the worst-off—than to reduce payoff differences between themselves and others.
-the_trick: Design a wide array of 29 simple games (467 participants, 1697 decisions) that deliberately
-  break the confound between inequality reduction and Pareto-improving sacrifice, which had been universal
-  in prior experiments. By including games where inequality-increasing sacrifice is possible and where
-  reciprocity cannot be aroused (dictator games), the design isolates which social preferences actually
-  drive behavior.
-counterfactual: Without this design, difference-aversion models would have continued to appear validated
-  simply because every prior game made inequality reduction the only available way to depart from self-interest,
-  making it impossible to distinguish genuine inequality aversion from social-welfare concern or reciprocity.
+one_sentence_insight: People are far more motivated to increase total welfare—especially helping the worst-off—than
+  to reduce payoff gaps between themselves and others.
+the_trick: Design 29 games that systematically separate inequality reduction from efficiency gains and
+  from reciprocity motives, so that competing social-preference models make different observable predictions.
+  Embed all candidate models (self-interest, competitive, difference-aversion, social-welfare) as special
+  cases of a single three-parameter utility function, then test in games where those cases diverge.
+counterfactual: Without disentangled game design, inequality reduction and helpful sacrifice remain confounded
+  in every observed departure from self-interest, so difference-aversion models would continue to fit
+  well purely as an artifact of the restricted menu of games rather than reflecting true preferences.
 enabling_conditions:
-- Experimental games that allow both inequality-reducing and inequality-increasing sacrifice, breaking
-  the confound present in all prior designs
-- Dictator games with no strategic interaction, eliminating reciprocity as a confound and isolating pure
-  distributional preferences
-- A simple linear two-person utility model with separable parameters for behind-advantage status and misbehavior,
-  enabling clean model comparison
-- Large sample across 29 games and 14 sessions providing enough variation to statistically discriminate
-  between competing preference models
+- Seven dictator games that isolate distributional preferences by removing strategic interaction and reciprocity
+- Twenty response games that vary whether helping is efficient, inequality-reducing, or both
+- A single three-parameter utility function (rho, sigma, theta) that nests all competing models as special
+  cases
+- Large sample (467 participants, 1697 decisions) enabling statistical discrimination between models
+- Use of the strategy method to elicit complete contingent plans across all game variants
 problem_structure:
-  objects: Two-person strategic games with monetary payoff vectors (π_A, π_B), a linear utility function
-    over payoffs parameterized by weights on own-payoff, behind-status, ahead-status, and misbehavior
-    indicators, and a set of 29 game structures varying in efficiency, distribution, and strategic interaction.
-  unknown: The true parameter ranges (ρ, σ, θ) governing each subject's social preferences—specifically
-    whether ρ ≥ σ > 0 (social-welfare) or σ < 0 (difference-aversion) best explains observed choices.
-  constraints: Every prior game confounded inequality aversion with social-welfare concern and reciprocity;
-    only games where Pareto-improving sacrifice also reduces inequality were available, making the two
-    models observationally equivalent in existing data.
-  objective: Identify which family of social-preference models (difference-aversion vs. social-welfare
-    vs. reciprocity) best fits observed behavior across a maximally diverse set of simple games, using
-    likelihood-based model comparison.
-  regime: Finite-sample experimental regime with 467 participants making 1697 decisions across 29 two-person
-    games; no asymptotic assumptions, relying on statistical significance of model-fit comparisons.
-  invariants: The linear utility specification U_B = w_A·π_A + w_B·π_B with w_A + w_B = 1 holds across
-    all games; Pareto-improving moves are always preferred under social-welfare preferences by construction;
-    reciprocity enters only through the misbehavior indicator q.
+  objects: 'Finite strategic games with two players, each offering a menu of payoff allocations (pi_A,
+    pi_B). Games vary along three binary axes: whether helping is efficient (Pareto-improving), whether
+    helping reduces or increases inequality, and whether reciprocity motives are activated by prior moves.'
+  unknown: The true social-preference parameters (rho, sigma, theta) governing each subject's utility,
+    and which model class—self-interest, competitive, difference-aversion, or social-welfare—best explains
+    observed choice distributions across the full game menu.
+  constraints: In standard ultimatum and bargaining games, any departure from self-interest simultaneously
+    reduces inequality and helps the other player, making the two motivations observationally equivalent.
+    Reciprocity motives can masquerade as distributional concern when punishment coincides with inequality
+    reduction. The linear utility form and strategy method impose structural assumptions on elicited preferences.
+  objective: Identify which social-preference model class best predicts observed choices across a maximally
+    varied set of games, by finding games where model predictions diverge and testing which predictions
+    subjects actually follow.
+  regime: Finite-sample experimental regime with 467 participants across 14 sessions in two cities; statistical
+    power sufficient to discriminate between nested model classes at conventional significance levels
+    but not designed for asymptotic identification.
+  invariants: Each subject faces the same set of 29 games with fixed payoff structures; the ordering of
+    model predictions (social-welfare vs. difference-aversion vs. competitive) is invariant to payoff
+    scaling within each game; the confound between inequality reduction and efficiency gains is structurally
+    baked into any game where only two players split a fixed or variable sum.
 failed_attempts:
-- approach: Difference-aversion models (e.g., Fehr-Schmidt) fitted to existing experimental games
+- approach: Calibrating difference-aversion models on ultimatum and bargaining games where inequality
+    reduction and efficiency gains are confounded.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Every existing experiment confounded inequality aversion with social-welfare concern
-    and reciprocity, because the games studied only allowed efficient helpful sacrifice that decreased
-    inequality and only tested behavior when no motive for retaliation was aroused, making difference-aversion
-    predictions indistinguishable from alternative explanations.
+  why_it_failed: In ultimatum and bargaining games, any helpful sacrifice also reduces inequality, so
+    difference-aversion predictions coincide with the only observable departures from self-interest; the
+    tight fit reflects the restricted menu of games rather than evidence about true social preferences.
   span: s:009
-- approach: Ultimatum-game rejection interpretations as evidence of inequality aversion
+- approach: Attributing all non-selfish behavior in two-player games to inequality aversion without testing
+    reciprocity as a separate motive.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: When subjects rejected unfair offers in ultimatum games, it was impossible to tell whether
-    they were truly averse to inequality or were motivated by reciprocity, since both forces predict the
-    same behavior in that game structure.
+  why_it_failed: Inequality-reducing sacrifices could be attributed to retaliation or reciprocity rather
+    than pure distributional concern, but prior game designs could not separate these two motivations
+    because punishment and inequality reduction were always bundled together.
   span: s:009
+- approach: Treating the tight fit of difference-aversion models to existing data as definitive evidence
+    for those models over social-welfare models.
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: The fit may merely reflect the fact that in many games studied, difference-aversion predictions
+    happen to be the only way subjects can depart from self-interest, and to be the same as reciprocity
+    predictions, making the menu of games manifestly misleading for model comparison.
+  span: s:014
 operator_interface:
   requires:
-  - A set of decision environments where at least one environment permits Pareto-improving actions that
-    increase inequality (breaking the confound)
-  - A linear or parametric utility family with separable weights on own-payoff, others-payoff, and a reciprocity
-    indicator
-  - Environments with no strategic interaction (dictator-type) to isolate distributional preferences from
-    reciprocity
+  - A set of decision environments where candidate models make divergent observable predictions (i.e.,
+    the prediction menu is not degenerate)
+  - A parametric utility family that nests competing hypotheses as special cases
+  - Ability to independently vary efficiency and distributional consequences of each available action
   produces:
-  - A parameterized preference model whose weights are identified by comparative fit across a diverse
-    game set rather than a single confounded game
-  - A clear separation between distributional-preference parameters and reciprocity parameters
+  - A ranked ordering of competing preference models by explanatory power over observed choices
+  - Identified parameter regions (e.g., ρ > σ > 0) that characterize the dominant behavioral type
+  - Quantified proportion of subjects consistent with each nested model
   conflicts_with:
-  - Environments where all available actions simultaneously reduce inequality and increase total surplus
-    (confound persists)
-  - Settings where Pareto-damaging behavior dominates and the model assumes strict Pareto-improvement
-    preference
+  - Environments where all available actions simultaneously reduce inequality and increase efficiency
+    (confounded menu)
+  - Domains requiring explanation of Pareto-damaging behavior without a reciprocity extension
 operator_card:
-  operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Design a diverse set of simple strategic environments that orthogonally vary which behavioral
-    predictions are available, then fit a linear utility model with separable distributional and reciprocity
-    parameters to identify which motivational forces actually drive observed choices.
+  operator_class: problem_reduction_or_unified_interface
+  abstract_form: 'Design a maximally diverse set of decision environments that systematically vary which
+    competing hypotheses predict different observable outcomes, embed all hypotheses as nested special
+    cases of a single parametric model, and identify the dominant hypothesis by comparing fit across the
+    disentangled menu.
 
     '
-  before_state: 'A population of agents whose choices in existing environments are consistent with multiple
-    competing motivational models, because every available action simultaneously reduces inequality and
-    increases surplus, making the two motives observationally equivalent.
+  before_state: 'Multiple competing models of an agent''s decision-making all fit existing observational
+    data equally well because the available decision environments confound the predictions of each model—every
+    observable departure from baseline behavior is simultaneously consistent with all hypotheses.
 
     '
-  obstacle: 'All existing decision environments confound two distinct motivational forces—inequality reduction
-    and surplus maximization—because the only available departures from self-interest happen to decrease
-    inequality, so no single environment can discriminate between competing explanations.
+  obstacle: 'The prediction menu is degenerate: in the restricted set of available decision environments,
+    the observable consequences of competing hypotheses coincide, making it impossible to discriminate
+    between them regardless of sample size or statistical power.
 
     '
-  transformation: 'Construct a wide array of simple games (spanning both cooperative and strategic settings)
-    that deliberately include environments where inequality-increasing sacrifice is possible and environments
-    with no strategic interaction, then parameterize a linear utility function with separate weights for
-    helping-behind, helping-ahead, and reciprocity, and compare model fit across the full game set.
+  transformation: '(1) Construct a wide set of decision environments that orthogonally vary the structural
+    features along which competing models diverge. (2) Embed all competing models as nested parameter
+    regions of a single utility function. (3) Test each model''s predictions in the environments where
+    they diverge. (4) Rank models by explanatory power across the disentangled menu.
 
     '
-  invariant_exploited: 'The algebraic structure of a linear utility function with indicator-conditioned
-    weights allows each motivational parameter to be isolated by selecting environments where specific
-    parameters are the only ones that can explain departures from self-interest.
+  invariant_exploited: 'When two hypotheses make identical predictions across all available observations,
+    no amount of data can distinguish them; only by expanding the observation space to include environments
+    where predictions diverge does the identifiability problem become tractable.
 
     '
-  cost_paid: 'Requires a large number of distinct experimental environments (29 games, 467 participants)
-    to achieve statistical discrimination between models; individual games remain underpowered, and the
-    simple linear parameterization of reciprocity is acknowledged as crude.
+  cost_paid: 'Requires substantially more decision environments (29 games vs. the 1–2 typically used),
+    larger participant pools (467 participants), and a richer parametric model with more free parameters;
+    some environments may be ecologically unrealistic or costly to implement.
 
     '
   preconditions:
-  - At least one environment must permit Pareto-improving actions that increase inequality (otherwise
-    the confound is unbroken)
-  - At least one environment must lack strategic interaction (otherwise reciprocity cannot be separated
-    from distributional preference)
-  - The utility family must be linear enough that parameter ranges map cleanly onto distinct behavioral
-    predictions
+  - Competing hypotheses must be formalizable within a common parametric family (nesting property)
+  - At least two hypotheses must make distinguishable predictions in at least one environment in the expanded
+    menu
+  - Decision environments must be independently constructible with controlled payoff structures
   failure_modes:
-  - When all available actions are Pareto-improving and inequality-reducing simultaneously, the design
-    cannot discriminate between social-welfare and difference-aversion motives
-  - When Pareto-damaging behavior is common, the model's assumption that agents always prefer Pareto improvements
-    fails, and reciprocity alone cannot fully explain the pattern
-  - When the population is heterogeneous with a minority exhibiting a different preference structure,
-    aggregate fit comparisons may mask the minority model
+  - If the expanded menu still fails to include environments where models diverge, the identifiability
+    problem persists
+  - If a dominant hypothesis cannot explain certain observed behaviors (e.g., Pareto-damaging rejections),
+    a complementary mechanism (e.g., reciprocity) must be added
+  - If the parametric family is too restrictive, the true behavioral type may lie outside all nested special
+    cases, leading to misidentification
 sources:
 - id: W3123190515
   title: Understanding Social Preferences with Simple Tests
@@ -135,98 +141,103 @@ sources:
 solves:
 - P-understanding-social-preferences-with-simple-tests
 uses:
-- confound-breaking-experimental-design
-- linear-utility-parameterization
-- multi-game-comparative-fit
+- disentangled-multi-game-discriminant-design
+- nested-utility-parameter-space
 breaks_obstacle:
-- confounded-inequality-reduction-vs-social-welfare
-- retaliation-motive-entangled-with-distributional-preference
+- confounded-prediction-menu
 depends_on: []
 combines_with:
-- ARXIV-2511.11157
+- W3123807625
 provenance:
+  memory_snapshot_sha: c3058275c288
   domain_engineer:
     role: eng-03
-    exec_on: eng-03
-    box: BoxA
-    port: '19003'
-    tok_s: 55.31
+    exec_on: eng-04
+    box: BoxB
+    port: '19004'
+    tok_s: 57.94
   clarity_editor:
     role: eng-08
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-04
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-13
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-11
-    box: BoxC
+    exec_on: eng-07
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-17
+    exec_on: eng-16
     box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** People are far more motivated to increase total social welfare—especially helping the worst-off—than to reduce payoff differences between themselves and others, a finding that overturns the dominant "difference-aversion" models of social preferences. [s:002]
-- **The Trick:** Design a wide array of simple games (29 games, 467 participants, 1697 decisions) that deliberately break the confound between inequality reduction and Pareto-improving sacrifice, which had been universal in prior experiments. [s:009]
-- **Counterfactual:** Without this design, difference-aversion models would have continued to appear validated simply because every prior game made inequality reduction the only available way to depart from self-interest. [s:009]
+
+- **One-Sentence Insight:** People are far more motivated to increase total social welfare—especially helping the worst-off—than to reduce payoff differences between themselves and others, a finding that overturns the dominant "difference-aversion" models of social preferences. [s:002] [s:008]
+- **The Trick:** Design a wide array of simple games (29 games, 467 participants, 1697 decisions) that deliberately separate inequality reduction from efficiency gains and from reciprocity motives, so that competing models of social preference make *different* predictions and can be directly compared. [s:009] [s:028]
+- **Counterfactual:** Without this disentangled design, the tight fit of difference-aversion models to ultimatum-game data would persist unchallenged, because in those games inequality reduction and helpful sacrifice are confounded—every way to help also reduces inequality. [s:009] [s:010]
 
 ## 1. What Was the Problem?
-Economic experiments consistently showed people departing from self-interest, inspiring formal models of "social preferences." [s:002] Two competing families of models emerged: "difference-aversion models" assumed players are motivated to reduce differences between their payoffs and others' payoffs, while "social-welfare models" assumed people like to increase social surplus, caring especially about helping those who are worst off. [s:008] The critical problem was that every existing experiment confounded these two motivations: the games studied only allowed efficient helpful sacrifice that decreased inequality, and only when a motive for retaliation was not aroused. [s:009] This meant the tight fit of difference-aversion models might merely reflect the fact that in many games studied, their predictions happened to be the only way subjects could depart from self-interest, and to be the same as predictions of reciprocity. [s:009] Researchers needed a more discerning examination that could separate these competing explanations. [s:009]
+
+Economic experiments consistently showed people sacrificing money to punish unfair behavior or share with strangers, yet researchers lacked a clear model of *why*. [s:008] Two competing families of "social preference" models existed: difference-aversion models (people hate payoff gaps) and social-welfare models (people want to increase total surplus, especially for the worst-off). [s:008] The problem was that existing experimental games could not tell these models apart, because in most games studied—especially ultimatum games—the only way to depart from self-interest was simultaneously to reduce inequality *and* to help the other person. [s:009] This confound meant that even if difference-aversion models fit the data, the fit might be an artifact of the restricted menu of games rather than evidence about true preferences. [s:009] Charness and Rabin needed a richer set of games where these motivations pull in opposite directions. [s:009]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The bottleneck was experimental design, not theory. [s:009] Nearly all prior games confounded two things: they only allowed inequality-reducing sacrifice (not inequality-increasing sacrifice), and they only tested behavior when no motive for retaliation was aroused. [s:009] This meant that when subjects rejected unfair offers in ultimatum games, it was impossible to tell whether they were truly averse to inequality or were motivated by reciprocity. [s:009] The tight fit of difference-aversion models may merely reflect the fact that in many of the games studied, their predictions happened both to be the only way that subjects can depart from self-interest, and to be the same as the predictions of reciprocity. [s:009] Without games that disentangle these forces, the field could not distinguish between genuine inequality aversion and other motivations like social-welfare concern or reciprocity. [s:009]
+
+The bottleneck was experimental design, not theory. [s:009] Nearly all prior tests relied on ultimatum and bargaining games where two confounds were "nearly universal": (1) any efficient helpful sacrifice also decreased inequality, and (2) any inequality-reducing sacrifice could be attributed to retaliation rather than pure distributional concern. [s:009] Because these confounds were baked into the games, difference-aversion models appeared to fit well—but only because their predictions happened to coincide with the only observable departures from self-interest. [s:009] The tight fit "may merely reflect the fact that in many of the games studied their predictions happen both to be the only way that subjects can depart from self-interest, and to be the same as the predictions of reciprocity." [s:009] Researchers were stuck calibrating models on a "manifestly misleading, menu of games" that could not discriminate between competing explanations. [s:014]
 
 ## 3. What Solution Worked
-The authors designed a simple linear two-person model of preferences where Player B's utility is a weighted sum of her own payoff and A's payoff, with weights depending on whether A is ahead or behind and whether A has misbehaved. [s:015] The key formula is U_B = (ρ·r + σ·s + θ·q)·π_A + (1 − ρ·r − σ·s − θ·q)·π_B, where r = 1 if B is behind, s = 1 if B is ahead, and q = −1 if A misbehaved. [s:015] Social-welfare preferences correspond to 1 ≥ ρ ≥ σ > 0, meaning people always prefer Pareto improvements but care more about helping those who are behind. [s:018] Difference-aversion models correspond to σ < 0, meaning people dislike being ahead of others. [s:017] Reciprocity is captured by θ > 0, which reduces both ρ and σ when A has misbehaved. [s:020] The experimental design then used 29 games across 14 sessions with 467 participants to test which parameter ranges best explain observed behavior. [s:009]
+
+Charness and Rabin designed 29 games across 14 sessions (319 Barcelona participants, 148 Berkeley participants) that systematically varied whether helping was efficient, whether it increased or decreased inequality, and whether reciprocity motives were activated. [s:009] [s:022] They formalized a three-parameter utility model: $U_B = (\rho \cdot r + \sigma \cdot s + \theta \cdot q) \cdot \pi_A + (1 - \rho \cdot r - \sigma \cdot s - \theta \cdot q) \cdot \pi_B$, where $\rho$ governs concern when behind, $\sigma$ when ahead, and $\theta$ captures reciprocity. [s:015] Social-welfare preferences correspond to $1 \geq \rho \geq \sigma > 0$, meaning people always prefer Pareto improvements but care more about helping those who are worse off. [s:018] The key empirical finding: social-welfare preferences explained behavior in dictator games significantly better than difference-aversion or competitive preferences, with about half of subjects making inequality-increasing sacrifices when those sacrifices were efficient and inexpensive. [s:010] [s:034] [s:037]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Break the confound by designing games where inequality-increasing sacrifice is possible.** About half of subjects made inequality-increasing sacrifices when these were efficient and inexpensive, which social-welfare preferences predict but difference aversion cannot explain. [s:010] [s:011]
-2. **Isolate distributional preferences from reciprocity using seven dictator games.** In these games, no strategic interaction exists, so reciprocity cannot be aroused. Social-welfare preferences far outperformed all other models in explaining behavior here. [s:034]
-3. **Test reciprocity through response games where B's choice follows A's move.** Subjects withdraw willingness to sacrifice when others are unwilling to sacrifice, and sometimes punish unfair behavior, confirming reciprocity as a distinct force. [s:002]
-4. **Compare model fit across all games.** Social-welfare preferences explained behavior significantly better than difference aversion or competitive preferences, with comparisons significant at p ≈ .00 when treating observations as independent. [s:037]
-5. **Show that Pareto-damaging behavior is rare and not strongly linked to inequality reduction.** B's engaged in Pareto-damaging behavior only 17 percent of the time, and were actually less likely to cause Pareto damage when it decreased inequality than when it increased inequality. [s:041]
+
+1. **Disentangle the confounds by game design.** Seven dictator games isolated distributional preferences from reciprocity by removing any strategic interaction, while 20 response games varied whether Player A's entry helped or hurt Player B and whether helping was compatible with different social-preference models. [s:028] [s:029]
+2. **Embed all competing models in one utility function.** The parameters $\rho$, $\sigma$, and $\theta$ nest self-interest ($\rho = \sigma = 0$), competitive preferences ($\sigma \leq \rho \leq 0$), difference aversion, and social-welfare preferences ($1 \geq \rho \geq \sigma > 0$) as special cases, enabling direct comparison. [s:015] [s:017] [s:018]
+3. **Test predictions where models diverge.** In Berk29, where B chooses between (750,400) and (400,400), about one-third of subjects exhibited difference aversion—the strongest such evidence in the data—but in Berk23, where rejecting (800,200) for (0,0) required Pareto damage, 0 of 36 B's chose to reject. [s:035]
+4. **Show social welfare dominates.** Across all dictator games, social-welfare preferences explained a significantly higher proportion of choices than difference aversion or competitive preferences, with comparisons significant at approximately $p \approx .00$. [s:037] [s:034]
+5. **Demonstrate reciprocity as a separate force.** Subjects withdrew willingness to sacrifice when others were unwilling to sacrifice, and sometimes punished unfair behavior—behavior that pure distributional models cannot capture but the $\theta$ parameter does. [s:002] [s:020]
+6. **Confirm inequality-increasing sacrifice exists.** In Table IV, B's were less likely to cause Pareto damage when it decreased inequality than when it increased inequality, directly contradicting the strong link implied by difference-aversion models. [s:041]
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a toy example with two players. [d:toy_check] Player B faces a choice between (π_A, π_B) = (800, 200) and (400, 400). Here B is behind in the first option (π_B < π_A, so s = 1, r = 0) and tied in the second (r = 0, s = 0). Under social-welfare preferences (ρ = 0.5, σ = 0.3, θ = 0), B's utility for option 1 is 0.3·800 + 0.7·200 = 380, and for option 2 is 0·800 + 1·400 = 400, so B prefers the equal split. Under difference aversion (ρ = −0.2, σ = −0.5, θ = 0), B's utility for option 1 is −0.5·800 + 1.5·200 = −100, and for option 2 is 1·400 = 400, so B also prefers equality here—but the models diverge when B is ahead and must sacrifice to reduce inequality. [d:toy_check]
+
+Consider the core utility function from [s:015]: $U_B = (\rho \cdot r + \sigma \cdot s + \theta \cdot q) \cdot \pi_A + (1 - \rho \cdot r - \sigma \cdot s - \theta \cdot q) \cdot \pi_B$. [d:toy_check] Let's instantiate a social-welfare preference case where $\rho = 0.7$, $\sigma = 0.3$, $\theta = 0$, and Player B is behind ($\pi_B < \pi_A$), so $r = 1$ and $s = 0$. [d:toy_check] With $\pi_A = 800$ and $\pi_B = 200$, B's utility weight on A's payoff is $\rho \cdot r + \sigma \cdot s = 0.7$, meaning B values A's payoff at 70% of their own. [d:toy_check] Now flip to the case where B is ahead ($\pi_B > \pi_A$), so $r = 0$ and $s = 1$, giving weight $\sigma = 0.3$—B still cares about A but less. [d:toy_check] This asymmetry ($\rho > \sigma$) captures the paper's finding that people are "particularly keen to help the person who is worst off." [s:018] [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-def utility_B(pi_A, pi_B, rho, sigma, theta, q):
-    r = 1 if pi_B > pi_A else 0
-    s = 1 if pi_B < pi_A else 0
-    weight_A = rho * r + sigma * s + theta * q
-    weight_B = 1 - weight_A
-    return weight_A * pi_A + weight_B * pi_B
+# Parameters from Charness-Rabin social-welfare case: 1 >= rho >= sigma > 0
+rho, sigma, theta = 0.7, 0.3, 0.0
 
-# Social-welfare: 1 >= rho >= sigma > 0
-rho_sw, sigma_sw, theta_sw = 0.5, 0.3, 0.0
-# B is behind: (800, 200) vs tied (400, 400)
-u1_sw = utility_B(800, 200, rho_sw, sigma_sw, theta_sw, 0)
-u2_sw = utility_B(400, 400, rho_sw, sigma_sw, theta_sw, 0)
-assert u1_sw == 0.3*800 + 0.7*200  # = 380
-assert u2_sw == 400.0
-assert u2_sw > u1_sw  # prefers equal split
+# Case 1: B is behind (pi_B < pi_A), so r=1, s=0, q=0
+pi_A, pi_B = 800, 200
+r, s, q = 1, 0, 0
+weight_on_A_behind = rho * r + sigma * s + theta * q
+U_B_behind = weight_on_A_behind * pi_A + (1 - weight_on_A_behind) * pi_B
 
-# B is ahead: (200, 800) vs (400, 400) — sacrifice to reduce inequality
-u3_sw = utility_B(200, 800, rho_sw, sigma_sw, theta_sw, 0)
-u4_sw = utility_B(400, 400, rho_sw, sigma_sw, theta_sw, 0)
-assert u3_sw == 0.5*200 + 0.5*800  # = 500
-assert u4_sw == 0.3*400 + 0.7*400  # = 400
-assert u3_sw > u4_sw  # social-welfare: keep advantage (Pareto-efficient)
+# Case 2: B is ahead (pi_B > pi_A), so r=0, s=1, q=0
+r, s, q = 0, 1, 0
+weight_on_A_ahead = rho * r + sigma * s + theta * q
+U_B_ahead = weight_on_A_ahead * pi_A + (1 - weight_on_A_ahead) * pi_B
+
+# Verify: weight on A is higher when B is behind (rho=0.7) than ahead (sigma=0.3)
+assert weight_on_A_behind == 0.7, "Weight behind must equal rho"
+assert weight_on_A_ahead == 0.3, "Weight ahead must equal sigma"
+assert weight_on_A_behind > weight_on_A_ahead, "Social-welfare: more concern when behind"
+# Verify utility computation for Case 1
+assert U_B_behind == 0.7 * 800 + 0.3 * 200, "Utility formula check"
 ```
 [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The paper's evidence is strong but not definitive. [s:014] The authors explicitly state they do not believe the paper establishes definitively that previous interpretations of non-self-interested behavior have been wrong. [s:014] Some subjects do exhibit difference-averse behavior in certain circumstances, and Fehr and Schmidt argued that only 40 percent of subjects need be difference-averse to explain the phenomena they explain, which is arguably consistent with the data. [s:016] The model also cannot explain Pareto-damaging behavior such as rejections in the ultimatum game, since social-welfare preferences assume people always prefer Pareto improvements. [s:018] Reciprocity (θ > 0) is the natural alternative explanation for such behavior, but the paper's simple parameterization of reciprocity is acknowledged as crude. [s:020] The authors note that their analysis clarifies confounds in previous research rather than conclusively disproving difference-aversion models. [s:014] The broader claim is that once we examine a wider array of simpler, more diagnostic games, social-welfare preferences provide a better fit than difference-aversion models. [s:013]
+
+The social-welfare model's explanatory power is strongest in dictator games where reciprocity is absent and $\theta = 0$ can be imposed. [s:032] [s:034] Across all B behavior in two-player games, social-welfare preferences explained 87% of choices (equal-weighted per game), compared to 73% for difference aversion and 67% for competitive preferences. [s:042] However, the model cannot explain Pareto-damaging behavior such as rejections in the ultimatum game, because social-welfare preferences assume people always prefer Pareto improvements. [s:018] The authors acknowledge this limitation and note that reciprocity (the $\theta$ parameter) is the natural alternative explanation for such behavior. [s:018] [s:020] The paper also cautions that it does not definitively disprove difference-aversion models—some subjects may exhibit difference aversion in certain circumstances, and Fehr and Schmidt argued that only 40% of subjects need be difference-averse to explain their phenomena. [s:016] The model's reliance on a linear utility form and the strategy method (rather than direct response) are further limitations the authors flag. [s:028] [s:030]
