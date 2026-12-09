@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2946582523",
+  "md_path": "streams/physics/solved/2021-how-to-factor-2048-bit-rsa-integers-in-8-hours-using-20-million-nois-w2946582523.md",
+  "md_sha256": "264e83a2be034da9c1bdaea0183c66a3753de47a9cc34c8ab9b2651e648752bc",
+  "source_sha256": "5be257117a33993459a28406d6ddc908a7588faf1da7cfe72f6ea5068039acdd",
+  "canonical_title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits",
+  "canonical_year": 2021,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:23:28.918908+00:00"
+}
