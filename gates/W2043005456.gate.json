@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2043005456",
+  "md_path": "streams/ai-solved-science/solved/1993-multilayer-feedforward-networks-with-a-nonpolynomial-activation-func-w2043005456.md",
+  "md_sha256": "b4904aee9a9b8a9ff9a24c535dcce0328e9b32f8e5afdc0a14f2e24ea19060c3",
+  "source_sha256": "cda3a7933049dd14ebeafe5b92c213c5c33ace3617b30ab1d9af2dbea80116a6",
+  "canonical_title": "Multilayer feedforward networks with a nonpolynomial activation function can approximate any function",
+  "canonical_year": 1993,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:19:20.048307+00:00"
+}
