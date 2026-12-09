@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1603.04779",
+  "md_path": "streams/ai-solved-science/solved/2018-adaptive-batch-normalization-for-practical-domain-adaptation-arxiv-1603.04779.md",
+  "md_sha256": "b74d56d8557e1aa6d45d5ab88b46cf5690c3dc9212554ad726b6440f9e19a502",
+  "source_sha256": "64996ceb54391d93e44afc2e3ac359b8bb34d455e84043f378b267ed453b7188",
+  "canonical_title": "Adaptive Batch Normalization for practical domain adaptation",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:18:34.315080+00:00"
+}
