@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1550186202",
   "md_path": "streams/physics/solved/2001-phonons-and-related-crystal-properties-from-density-functional-pertu-w1550186202.md",
-  "md_sha256": "964acf074a0ba03bb8dc646de0f1105c3d010c884174fdab87414f18bf2b3da1",
+  "md_sha256": "2a957b0f287552f9597a87d2c4e335c92d305642ff849a36efaaa4312f0349bb",
   "source_sha256": "e3a82b669fc92e6a13ef7405a5d084ace4ad472a6f794861a442594e45c78124",
   "canonical_title": "Phonons and related crystal properties from density-functional perturbation theory",
   "canonical_year": 2001,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:09:48.588205+00:00"
+  "verified_at": "2026-12-09T08:51:45.848806+00:00"
 }
