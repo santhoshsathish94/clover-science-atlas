@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4320685",
+  "md_path": "streams/biology-genetics/solved/2014-guide-seq-enables-genome-wide-profiling-of-off-target-cleavage-by-cr-pmc-4320685.md",
+  "md_sha256": "03d1bc3c900fa2c9b2d277f96b01c1e1a32bdb8852a4f3ad6e0415325d2fc8c4",
+  "source_sha256": "5a962e9321883528057843eee809e2050b58dc0c9fce1456b93ef0c64a403940",
+  "canonical_title": "GUIDE-seq enables genome-wide profiling of off-target cleavage by CRISPR-Cas nucleases",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:38:38.650142+00:00"
+}
