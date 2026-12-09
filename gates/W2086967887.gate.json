@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2086967887",
+  "md_path": "streams/economics/solved/1988-indivisible-labor-lotteries-and-equilibrium-w2086967887.md",
+  "md_sha256": "df041d373ca63f6f57397c232aece1ec6760916299b19ef4c8e5a6eefc869670",
+  "source_sha256": "e291abb270a75f7340e9acb8702cd52944d04766d8dcf2a770f94dedbc764a0b",
+  "canonical_title": "Indivisible labor, lotteries and equilibrium",
+  "canonical_year": 1988,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:24:55.430556+00:00"
+}
