@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2768582",
+  "md_path": "streams/neuroscience/solved/2009-a-serotonin-dependent-mechanism-explains-the-leptin-regulation-of-bo-pmc-2768582.md",
+  "md_sha256": "e8ac9f316e4ad44f36a4d361e21601dfe50f823aff3dff78ccdebe2dbb3c58af",
+  "source_sha256": "68dd1091629ed639e70496c911e9c8d5b30342b66bfd59c3871d7153d3c78c88",
+  "canonical_title": "A Serotonin-Dependent Mechanism Explains the Leptin Regulation of Bone Mass, Appetite, and Energy Expenditure",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:24:52.433553+00:00"
+}
