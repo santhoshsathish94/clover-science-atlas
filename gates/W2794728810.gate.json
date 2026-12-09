@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2794728810",
   "md_path": "streams/earth-climate/solved/2018-observed-fingerprint-of-a-weakening-atlantic-ocean-overturning-circu-w2794728810.md",
-  "md_sha256": "fd6b9bd380fcfc8b04502f130e0cb4f31f8edf4ee0829bcd01ca0759e4e9bfe5",
+  "md_sha256": "b81345834bfdead08fdc8abdf8646db1abe326b7716710eaedb7b63ade341c45",
   "source_sha256": "9adffce951de33e87d1dc97e3590385eb557bdc35d3933d988eaf1f90a0fb5cd",
   "canonical_title": "Observed fingerprint of a weakening Atlantic Ocean overturning circulation",
   "canonical_year": 2018,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:32:48.789450+00:00"
+  "verified_at": "2026-12-09T06:54:43.169971+00:00"
 }

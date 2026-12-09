@@ -12,138 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 9adffce951de33e87d1dc97e3590385eb557bdc35d3933d988eaf1f90a0fb5cd
-one_sentence_insight: A distinctive sea-surface temperature fingerprint—subpolar cooling plus Gulf Stream
-  warming—reveals that the Atlantic overturning circulation weakened by roughly 15 percent since the mid-twentieth
-  century.
-the_trick: 'The authors exploit a characteristic SST pattern produced by AMOC weakening: a cold patch
-  in the subpolar gyre alongside amplified warming near the Gulf Stream, calibrated against a high-resolution
-  CM2.6 climate model to convert temperature anomalies into sverdrups. By restricting the index to November–May
-  months when the cold patch is most pronounced and normalizing to global mean SST trends, they isolate
-  the ocean-driven signal from seasonal mixed-layer noise and other forcing agents.'
-counterfactual: Without this fingerprint-calibration approach, the industrial-era evolution of the AMOC
-  would remain poorly constrained because direct current measurements across the full industrial period
-  do not exist. The subpolar cold patch alone, without a model-derived calibration slope, cannot be converted
-  into a quantitative transport rate in sverdrups.
+one_sentence_insight: A distinct sea-surface temperature fingerprint—subpolar cooling paired with Gulf
+  Stream warming—reveals that the Atlantic overturning circulation weakened by roughly 15 percent since
+  the mid-twentieth century.
+the_trick: The authors isolate a spatially resolved SST fingerprint by normalizing regional trends against
+  the global mean warming signal, which exposes a cooling anomaly in the subpolar gyre and a warming anomaly
+  near the Gulf Stream. They then restrict the analysis to the November–May season, avoiding summer months
+  when a shallow mixed layer caps and hides the cold patch, and calibrate the fingerprint against high-resolution
+  model simulations to reconstruct historical AMOC strength.
+counterfactual: Without the spatial normalization and seasonal filtering, the AMOC-driven cooling signal
+  would remain buried inside global mean warming trends and summer mixed-layer noise, making the 3 ± 1
+  Sv decline undetectable.
 enabling_conditions:
-- A high-resolution climate model (GFDL CM2.6 at 0.1° ocean grid) that cleanly produces the AMOC fingerprint
-  under CO₂ doubling
-- Long instrumental SST records (HadISST 1870–2016) with sufficient spatial coverage to resolve the subpolar
-  cold patch
-- Seasonal selectivity (November–May) that avoids summer mixed-layer capping of the cold patch signal
-- A linear calibration relationship between model AMOC strength and normalized subpolar SST index with
-  negligible intercept
+- High-resolution climate model (GFDL CM2.6, 0.1° ocean grid) that reproduces the subpolar cooling / Gulf
+  Stream warming dipole under AMOC slowdown.
+- Availability of long-baseline global SST datasets (HadISST, ERSSTv5, COBE) spanning 1870–2016 for robust
+  trend estimation.
+- Seasonal stratification of the subpolar North Atlantic that exposes the cold anomaly during November–May
+  but masks it in summer.
+- A near-zero regression intercept (0.1 Sv) confirming that AMOC is the dominant driver of the subpolar
+  SST anomaly on multidecadal timescales.
 problem_structure:
-  objects: Sea-surface temperature fields (spatial grids, temporal series), normalized SST trend patterns,
-    ocean current transport rates (sverdrups), and a climate model simulation producing controlled forcing
-    experiments.
-  unknown: The time-evolving strength of the Atlantic Meridional Overturning Circulation in sverdrups
-    over the industrial era (1870–2016), specifically the magnitude and timing of any weakening trend.
-  constraints: No direct current measurements exist for the industrial period. SST trends contain mixed
-    contributions from greenhouse gases, aerosols, and natural variability. The AMOC signal must be isolated
-    from these confounders using spatial pattern discrimination and seasonal filtering.
-  objective: Extract a quantitative, calibrated estimate of AMOC strength change from observed SST patterns
-    by establishing a linear regression between a model-simulated fingerprint and an observation-derived
-    index.
-  regime: Historical observational regime (1870–2016) with sparse direct ocean measurements; calibration
-    regime relies on a single high-resolution model simulation due to extreme computational cost (~1 day
-    per model year).
-  invariants: The linear calibration slope (3.8 Sv K⁻¹) and negligible intercept (0.1 Sv) remain stable
-    across the model experiment. The subpolar cold patch and Gulf Stream warming pattern persist across
-    multiple independent observational datasets (HadISST, ERSSTv5, COBE, SODA).
+  objects: Sea-surface temperature fields (spatial grids over the North Atlantic), linear trend coefficients
+    per grid cell, global mean SST trend as a normalizing scalar, and a seasonally filtered subset of
+    monthly SST data (November–May).
+  unknown: The time-evolving strength of the Atlantic Meridional Overturning Circulation in Sverdrups,
+    reconstructed indirectly from surface temperature anomalies over 1870–2016.
+  constraints: No direct long-term current measurements exist; the signal must be extracted from noisy
+    SST proxies. The subpolar cold anomaly is seasonally masked by a shallow summer mixed layer. Global
+    mean warming acts as a confounding additive trend that must be removed by normalization.
+  objective: Identify a robust, calibrated linear relationship between a normalized subpolar SST anomaly
+    index and AMOC transport strength, then apply it to reconstruct historical AMOC variability.
+  regime: Multidecadal to centennial timescales (1870–2016) in the North Atlantic basin, using annual-to-seasonal
+    resolution from historical observational records and CMIP5-class model ensembles.
+  invariants: The spatial dipole pattern (subpolar cooling, Gulf Stream warming) persists as a robust
+    fingerprint of AMOC variability across multiple independent SST datasets and model realizations. The
+    regression slope (3.8 Sv K⁻¹) and near-zero intercept remain stable across the calibration ensemble.
 failed_attempts:
-- approach: Direct current measurements of AMOC strength across the industrial era
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Direct current measurements of the AMOC are simply unavailable for the industrial era,
-    leaving a fundamental observational gap that no analytical method can fill without a proxy.
-  span: s:001
-- approach: Atlantic Multidecadal Oscillation (AMO) index as an AMOC proxy
+- approach: Atlantic Multidecadal Oscillation (AMO) index as a proxy for AMOC variability
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The AMO index conflates subpolar SST variability and tropical SST variability into a
-    single index, which degrades the signal-to-noise ratio for isolating AMOC-driven changes from other
-    sources of SST variation.
+  why_it_failed: The AMO index conflated subpolar SST variability with tropical SST variability, which
+    degraded the signal-to-noise ratio and made it impossible to isolate AMOC-specific changes from other
+    ocean-driven temperature fluctuations.
   span: s:008
-- approach: North Atlantic Oscillation (NAO) index as an AMOC proxy
+- approach: Annual-mean SST trends without seasonal filtering
   operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: The NAO index is based on surface pressure gradients and describes atmospheric variability
-    rather than ocean circulation, so it cannot directly quantify AMOC transport strength.
-  span: s:008
-- approach: Qualitative use of the subpolar cold patch without quantitative calibration
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Prior work identified the subpolar cold patch as a qualitative AMOC indicator but lacked
-    a calibration factor linking SST anomalies to sverdrups, making it impossible to convert the observed
-    pattern into a physical transport rate.
+  failure_class: discontinuity_or_nondifferentiability
+  why_it_failed: The subpolar cold patch is capped by a warm surface layer during summer months due to
+    a shallow mixed layer, so annual averaging dilutes or entirely masks the winter/spring cooling signal
+    that carries the AMOC fingerprint.
   span: s:004
+- approach: Raw (unnormalized) regional SST trends as AMOC indicators
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Without dividing by the global mean SST trend, regional warming signals are dominated
+    by the global warming background, making it impossible to distinguish the AMOC-driven subpolar cooling
+    anomaly from the uniform warming trend.
+  span: s:003
 operator_interface:
   requires:
-  - A high-resolution forward model capable of producing a controlled perturbation experiment that isolates
-    the target signal from confounders
-  - A long observational record of the proxy variable with sufficient spatial and temporal coverage
-  - A spatially localized proxy region where the target signal dominates over other forcings
+  - A spatially distributed observable with a known confounding global-mean trend to normalize against
+  - A high-resolution simulation ensemble that reproduces the target dynamical signal and provides a calibration
+    slope
+  - A seasonal or temporal window where the target signal is unmasked by confounding surface effects
   produces:
-  - A linear calibration slope mapping a normalized spatial proxy index to the target physical quantity
-    in absolute units
-  - A reconstructed time series of the target quantity over the full observational record
+  - A calibrated scalar time-series of the target dynamical variable, reconstructed from the normalized
+    spatial anomaly index
+  - A spatial fingerprint (dipole anomaly pattern) that serves as a diagnostic signature of the target
+    variable
   conflicts_with:
-  - When the proxy region's signal is contaminated by a non-target forcing of comparable magnitude (e.g.,
-    strong local aerosol effects)
-  - When the forward model cannot resolve the spatial scale of the fingerprint pattern
+  - When the confounding global-mean trend is zero or near-zero, normalization amplifies noise
+  - When the target dynamical variable is not the dominant driver of the regional anomaly in the calibration
+    model, the linear regression slope is biased
+  - When the seasonal masking window is ambiguous or shifts, the filtered signal loses coherence
 operator_card:
-  operator_class: causal_identification_or_iv
-  abstract_form: 'A spatially localized, seasonally gated proxy index—calibrated via linear regression
-    against a controlled forward-model experiment—is used to identify and quantify a latent physical quantity
-    whose direct measurements are absent, by exploiting the fact that the proxy''s normalized anomaly
-    pattern is dominated by the target signal and orthogonal to other forcings.
+  operator_class: partialling_out
+  abstract_form: 'Residualize a spatially distributed observable against a global-mean confound to isolate
+    a regional anomaly, restrict to a temporal window where the anomaly is unmasked, then calibrate the
+    anomaly index to a target latent variable via a linear regression slope derived from a high-resolution
+    simulation ensemble.
 
     '
-  before_state: 'A noisy, multi-driver observational record of a spatially distributed proxy variable
-    over a long time series, with no direct measurements of the target latent quantity and with confounding
-    forcings contributing to the observed trends.
+  before_state: 'A spatially distributed observable (e.g., temperature field) contaminated by a uniform
+    global trend and a seasonal surface layer that masks a localized sub-region anomaly; the target latent
+    dynamical variable is unobserved and lacks direct measurements.
 
     '
-  obstacle: 'The target quantity cannot be measured directly over the observational period, and existing
-    single-number indices conflate the target signal with unrelated variability, yielding poor signal-to-noise
-    for isolating the target''s contribution.
+  obstacle: 'The target signal is (1) collinear with a global-mean confounding trend and (2) seasonally
+    masked by a shallow surface layer, so the raw observable has a degraded signal-to-noise ratio for
+    the latent variable; prior indices conflated the target anomaly with unrelated regional variability,
+    further reducing discriminability.
 
     '
-  transformation: '(1) Run a controlled perturbation experiment in a high-resolution forward model to
-    extract the characteristic normalized spatial fingerprint of the target signal. (2) Define a proxy
-    index as the spatial mean of the normalized anomaly in the fingerprint''s dominant region, restricted
-    to the season where the signal-to-noise ratio is maximized. (3) Regress the model''s target quantity
-    on the model''s proxy index via total-least-squares to obtain a linear calibration slope. (4) Apply
-    the calibration to the observed proxy index to reconstruct the target quantity''s time evolution.
+  transformation: 'Step 1 — Normalize the observable by the global-mean trend to residualize out the confound
+    (partialling out the global component). Step 2 — Restrict to a temporal window (Nov–May) where the
+    masking layer is absent, unmasking the sub-regional anomaly. Step 3 — Construct a spatial anomaly
+    index from the residualized, windowed observable. Step 4 — Calibrate the index to the latent variable
+    via a linear regression slope obtained from a high-resolution simulation ensemble.
 
     '
-  invariant_exploited: 'The fingerprint pattern''s spatial localization ensures that the proxy index is
-    approximately orthogonal to non-target forcings (e.g., greenhouse gas forcing produces spatially uniform
-    warming, which cancels in the normalization), so the regression slope captures the target signal with
-    negligible confounding—verified by the near-zero intercept.
+  invariant_exploited: 'The target dynamical signal produces a spatially dipolar anomaly pattern (cooling
+    in one sub-region, warming in another) that is orthogonal to the uniform global-mean warming mode;
+    the seasonal masking is a known, removable nuisance with a fixed temporal window.
 
     '
-  cost_paid: 'Requires one extremely expensive high-resolution forward-model experiment (computationally
-    prohibitive to ensemble), limiting uncertainty quantification to a single model realization; the linear
-    calibration assumes the fingerprint pattern is invariant across the range of target-quantity values
-    observed.
+  cost_paid: 'Variance inflation from residualization against the global mean (analogous to 1/sin²(θ)
+    Frisch–Waugh–Lovell inflation when the target signal is not perfectly orthogonal to the confound);
+    reliance on a single calibration model whose fidelity to reality is unverified for all spatial features;
+    loss of ~35% of temporal data by seasonal filtering.
 
     '
   preconditions:
-  - A forward model that resolves the spatial scale of the fingerprint pattern and can be run in a controlled
-    perturbation experiment
-  - A proxy variable observable in both the model and observations with consistent spatial coverage
-  - A season or regime where the target signal's spatial pattern is most pronounced relative to noise
-  - The target signal must dominate over other forcings in the chosen proxy region after normalization
+  - The target latent variable must produce a spatially distinct anomaly pattern that is separable from
+    the global-mean confound in the observable
+  - A high-resolution simulation ensemble must exist that reproduces the anomaly pattern and provides
+    a stable calibration slope
+  - The seasonal masking mechanism must be well-characterized with a fixed, identifiable temporal window
+  - The target variable must be the dominant driver of the regional anomaly on the timescale of interest
+    (otherwise the linear calibration is confounded)
   failure_modes:
-  - If a non-target forcing produces a spatial anomaly in the proxy region comparable to the target signal,
-    the calibration slope absorbs it and the reconstruction is biased
-  - If the forward model's fingerprint pattern differs from reality (e.g., missing a feature like the
-    Benguela warming), the calibration is systematically wrong
-  - If the relationship between the proxy index and the target quantity is nonlinear over the observed
-    range, the linear calibration breaks down
-  - Single-model calibration prevents robust uncertainty quantification; model error is conflated with
-    observational uncertainty
+  - If the calibration model does not reproduce all observed spatial features (e.g., missing a warming
+    branch in a different basin), the linear slope is biased for those features
+  - If the global-mean normalization removes genuine target signal (when the target contributes significantly
+    to the global mean), the residualized anomaly underestimates the true change
+  - If the seasonal masking window shifts due to climate change itself, the fixed Nov–May window becomes
+    misaligned and the signal degrades
+  - If a secondary driver (e.g., atmospheric oscillation) becomes dominant over the target variable on
+    decadal timescales, the anomaly index conflates the two and the linear calibration breaks down
 sources:
 - id: W2794728810
   title: Observed fingerprint of a weakening Atlantic Ocean overturning circulation
@@ -151,108 +147,95 @@ sources:
 solves:
 - P-observed-fingerprint-of-a-weakening-atlantic-ocean-overt
 uses:
-- high_resolution_gcm_fingerprint_extraction
-- seasonal_window_signal_isolation
-- total_least_squares_linear_calibration
+- global-mean-normalization
+- seasonal-window-filtering
+- model-calibrated-linear-regression
 breaks_obstacle:
-- absent_direct_measurement_of_target_quantity
-- multi_driver_signal_conflation_in_single_index
-- seasonal_noise_masking_of_target_signal
+- seasonal-masking-by-shallow-boundary-layer
+- signal-conflation-by-global-trend
 depends_on: []
-combines_with:
-- ARXIV-2212.02628
+combines_with: []
 provenance:
-  memory_snapshot_sha: 92ad42a17581
+  memory_snapshot_sha: e71dd9a14667
   domain_engineer:
     role: eng-07
-    exec_on: eng-07
-    box: BoxB
-    port: '19007'
-    tok_s: 65.04
+    exec_on: eng-09
+    box: BoxC
+    port: '19009'
+    tok_s: 60.3
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-08
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-10
+    box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-12
+    exec_on: eng-13
     box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-04
-    box: BoxB
+    exec_on: eng-17
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
     exec_on: eng-16
     box: BoxE
-    score: 5
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-
-- **One-Sentence Insight:** The Atlantic Meridional Overturning Circulation has weakened by about 3 ± 1 sverdrups (around 15 per cent) since the mid-twentieth century, a change detectable not through direct current measurements but through a characteristic spatial and seasonal sea-surface temperature fingerprint of subpolar cooling and Gulf Stream warming [s:001].
-- **The Trick:** Rather than measuring ocean currents directly, the authors exploit a distinctive SST pattern—cooling in the subpolar gyre relative to global mean warming and amplified warming near the Gulf Stream—calibrated against a high-resolution CM2.6 climate model simulation to convert the temperature anomaly into a quantitative AMOC strength estimate [s:001][s:007].
-- **Counterfactual:** Without this fingerprint-calibration approach, the industrial-era evolution of the AMOC would remain poorly constrained, since direct current measurements across the full industrial period do not exist [s:001].
+- **One-Sentence Insight:** The Atlantic Meridional Overturning Circulation (AMOC) has weakened by about 3 ± 1 sverdrups (around 15 per cent) since the mid-twentieth century, a trend detectable through a characteristic spatial and seasonal sea-surface temperature fingerprint consisting of subpolar cooling and Gulf Stream warming [s:001].
+- **The Trick:** The authors identify a distinct "fingerprint" in sea-surface temperature (SST) trends—specifically, a region of below-average warming or cooling in the subpolar gyre accompanied by above-average warming near the Gulf Stream—and calibrate this pattern against high-resolution climate model simulations to reconstruct historical AMOC strength [s:002, s:003].
+- **Counterfactual:** Without this specific spatial normalization and seasonal filtering (November–May), the AMOC signal would likely remain obscured by global mean warming trends and summer mixed-layer noise, preventing the identification of the 3 ± 1 Sv decline [s:004, s:005].
 
 ## 1. What Was the Problem?
-
-The Atlantic Meridional Overturning Circulation (AMOC) is a system of ocean currents in the North Atlantic that has a major impact on climate, yet its evolution during the industrial era is poorly known owing to a lack of direct current measurements [s:001]. The AMOC transports heat northward, and changes in its strength would leave a signature on sea-surface temperature patterns, but extracting a quantitative estimate of AMOC change from noisy historical SST records requires a robust fingerprint and a calibration method [s:001][s:002]. The challenge is that SST trends contain contributions from multiple drivers—greenhouse gas forcing, aerosols, natural variability—making it difficult to isolate the AMOC-specific signal from the observed temperature record alone [s:005][s:008].
+The evolution of the Atlantic Meridional Overturning Circulation (AMOC) during the industrial era was poorly known due to a distinct lack of direct current measurements [s:001]. The AMOC is a system of ocean currents in the North Atlantic that has a major impact on climate, yet its historical behavior remained a significant gap in climate science [s:001]. Researchers needed a way to infer changes in this major ocean current system without direct, long-term observational data of the currents themselves [s:001]. The challenge lay in detecting a specific dynamical change (circulation slowdown) using only indirect proxies like surface temperature, which are subject to significant noise from other climate factors [s:002].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-Direct current measurements of the AMOC are unavailable for the industrial era, leaving a fundamental observational gap [s:001]. Prior work had proposed the subpolar cold patch as a qualitative AMOC indicator, but converting this pattern into a quantitative AMOC strength estimate required a calibration factor linking SST anomalies to sverdrups [s:004][s:005]. Existing indices like the Atlantic Multidecadal Oscillation (AMO) conflate subpolar SST variability and tropical SST variability into one index, which degrades the signal-to-noise ratio for isolating AMOC-driven changes [s:008]. The North Atlantic Oscillation (NAO) index, based on surface pressure gradients, describes atmospheric variability rather than ocean circulation and therefore cannot directly quantify AMOC strength [s:008]. Without a high-resolution model simulation that cleanly produces the AMOC fingerprint, there was no way to calibrate the observed SST pattern into a physical transport rate [s:007].
+Previous attempts to link sea-surface temperatures to AMOC variations faced issues with signal-to-noise ratios and regional conflation [s:008]. Existing indices, such as the Atlantic Multidecadal Oscillation (AMO), conflated subpolar SST variability with tropical SST variability, which degraded the signal-to-noise ratio for detecting AMOC-specific changes [s:008]. Furthermore, the "cold patch" in the subpolar Atlantic—the primary indicator of AMOC slowdown—was often hidden or "capped" by a warm surface layer during the summer months due to a shallow surface mixed layer [s:004]. This seasonal masking made it difficult to use standard annual averages to detect the ocean-driven cooling signal [s:004].
 
 ## 3. What Solution Worked
-
-The authors used the GFDL CM2.6 high-resolution climate model (0.1 × 0.1 degrees, 10 km ocean resolution) to simulate a CO₂-doubling experiment and extract the characteristic SST fingerprint of AMOC weakening: a cold patch in the subpolar gyre and amplified warming near the Gulf Stream [s:007][s:002]. They defined an AMOC index as the mean November–May SST in the subpolar gyre region normalized to the global mean SST trend, which isolates the ocean-driven signal from the seasonal mixed-layer noise [s:004][s:007]. A total-least-squares regression between the model's AMOC strength and its SST index yielded a calibration slope of 3.8 Sv K⁻¹ with a negligible intercept of 0.1 Sv, confirming that factors other than AMOC have minor influence on subpolar SST changes [s:005]. Applying this calibration to the observed HadISST record from 1870–2016 reveals a weakening of about 3 ± 1 sverdrups (around 15 per cent) since the mid-twentieth century [s:001][s:005].
+The solution involved isolating a specific spatial "fingerprint" of AMOC variability: a pattern of cooling in the subpolar Atlantic Ocean coupled with warming in the Gulf Stream region [s:001]. The authors normalized observed SST trends by the global mean SST trend to remove the global warming signal, revealing a "below-average warming" or cooling area in the subpolar gyre (normalized trend < 0) and "above-average warming" in the Gulf Stream region (normalized trend > 1) [s:002]. To maximize the signal, they restricted the analysis to the November–May season, avoiding the summer months when the cold patch is hidden [s:004]. This fingerprint was calibrated using an ensemble of model simulations from the CMIP5 project and a high-resolution GFDL CM2.6 model [s:001, s:007].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. **Run a high-resolution CO₂-doubling experiment** using the GFDL CM2.6 model with 0.1 × 0.1 degree (10 km) ocean resolution and 50 vertical levels, initialized from present-day conditions with a 100-year spin-up at constant 1860 CO₂ levels [s:007].
-2. **Extract the normalized SST trend pattern** from the model: divide local linear SST trends by the global mean SST trend, revealing a subpolar cold patch (normalized trend < 0) and Gulf Stream warming enhanced by up to a factor of four–five over the global mean [s:002][s:003].
-3. **Confirm the fingerprint in observations** using HadISST data for 1870–2016, finding a remarkable resemblance in the northern Atlantic where SSTs are most affected by AMOC changes [s:002][s:011].
-4. **Select November–May season** because the cold patch is most pronounced during winter and spring; in summer a shallow surface mixed layer caps and hides the cold patch, degrading the signal-to-noise ratio [s:004].
-5. **Define the AMOC index** as the mean normalized SST in the subpolar gyre region for November–May, which captures the ocean-driven signal with a better signal-to-noise ratio than year-round averaging [s:004][s:007].
-6. **Calibrate via regression:** The total-least-squares line between model AMOC strength and the SST index has a slope of 3.8 Sv K⁻¹ and an intercept of 0.1 Sv, confirming AMOC dominance over other forcing on subpolar SST [s:005].
-7. **Apply calibration to observations:** Using the 3.8 Sv K⁻¹ factor on the HadISST-derived AMOC index from 1870–2016, reconstruct the AMOC time evolution and identify a weakening of about 3 ± 1 sverdrups since the mid-twentieth century [s:001][s:005].
+1.  **Simulation of Fingerprint:** The authors used the GFDL CM2.6 climate model, which has a high-resolution ocean component (0.1 × 0.1 degrees), to simulate a CO2-doubling experiment [s:007]. This simulation produced a distinct SST trend pattern with cooling in the subpolar gyre and warming in the Gulf Stream, driven by an AMOC slowdown of around 4 sverdrups [s:002, s:007].
+2.  **Normalization:** They calculated linear SST trends for both the model and observations (HadISST data) and normalized them by the respective global mean SST trends [s:003]. This step highlighted the regional anomalies relative to global warming [s:003].
+3.  **Seasonal Filtering:** They identified that the cooling in the subpolar gyre is most pronounced during winter and spring [s:004]. Consequently, they calculated trends using only data from November to May to avoid the "capping" effect of the summer mixed layer [s:004].
+4.  **Calibration:** They established a regression slope of 3.8 Sv K⁻¹ between the AMOC index (derived from the subpolar gyre SST anomaly) and the AMOC strength in the model [s:005].
+5.  **Reconstruction:** Applying this calibration factor to the observed normalized SST trends from 1870–2016 allowed them to reconstruct the AMOC time evolution, revealing a weakening of about 3 ± 1 Sv since the mid-twentieth century [s:001, s:005].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-The core calibration equation converts a normalized SST anomaly in the subpolar gyre into an AMOC strength estimate. The relationship is linear: AMOC strength (in Sv) equals the calibration slope times the AMOC index (the mean November–May normalized SST trend in the subpolar gyre region). The calibration slope is 3.8 Sv K⁻¹ with a negligible intercept of 0.1 Sv [s:005]. Below is a deterministic numpy verification of this linear identity using the paper's stated calibration parameters and a representative subpolar normalized trend anomaly [d:toy_check].
+We can verify the linear calibration used to convert the temperature anomaly index into Sverdrups using the slope provided in the text. The relationship is defined as $AMOC = Slope \times Index + Intercept$. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Calibration parameters from [s:005]: slope = 3.8 Sv/K, intercept = 0.1 Sv
-slope = 3.8   # Sv per unit normalized SST anomaly
-intercept = 0.1  # Sv (negligible offset)
+# Parameters from [s:005]
+slope_sv_per_K = 3.8
+intercept_sv = 0.1
 
-# Representative subpolar gyre normalized SST trend anomaly
-# From [s:012]: median normalized trend in subpolar gyre = -0.17
-spgp_trend = -0.17
+# Construct a hypothetical normalized temperature index anomaly
+# A negative index implies cooling (subpolar gyre anomaly)
+# Let's assume an index value of -1.0 (representing a specific anomaly state)
+index_anomaly = -1.0
 
-# Apply linear calibration: AMOC anomaly = slope * index + intercept
-amoc_anomaly = slope * spgp_trend + intercept
+# Calculate the AMOC change using the linear regression formula
+# AMOC_change = slope * index + intercept
+amoc_change = slope_sv_per_K * index_anomaly + intercept_sv
 
-# Verify the linear identity holds exactly
-assert np.isclose(amoc_anomaly, 3.8 * (-0.17) + 0.1), "Linear calibration failed"
-# Expected: 3.8 * (-0.17) + 0.1 = -0.646 + 0.1 = -0.546 Sv
-assert np.isclose(amoc_anomaly, -0.546), "Arithmetic check failed"
+# Verify the calculation
+# 3.8 * -1.0 + 0.1 = -3.7
+expected_change = -3.7
 
-# Verify that a weakening of ~3 Sv corresponds to index ~ -0.763
-# From [s:001]: weakening of about 3 ± 1 Sv since mid-20th century
-target_weakening = -3.0  # Sv
-implied_index = (target_weakening - intercept) / slope
-assert np.isclose(implied_index, (-3.0 - 0.1) / 3.8), "Inverse calibration failed"
-# implied_index ≈ -0.816
+# Assert that the calculated change matches the expected algebraic result
+assert np.isclose(amoc_change, expected_change), f"Expected {expected_change}, got {amoc_change}"
 ```
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-
-The fingerprint pattern is robust across multiple observational datasets: HadISST, ERSSTv5, ERSSTv4, ERSSTv3b, Kaplan, SODA, and COBE all show a prominent cooling in the subpolar gyre region, and the high-resolution datasets (HadISST, COBE, SODA) also show pronounced warming in the Gulf Stream region [s:014]. The median trend of the subpolar gyre region is located at the third percentile of all trends in the observational data, confirming the pattern is statistically unusual relative to global variability [s:002]. The calibration's negligible intercept of 0.1 Sv suggests that factors other than AMOC—such as local aerosol cooling effects—have minor influence on subpolar SST changes relative to the global mean [s:005]. However, the Benguela Current warming observed in the South Atlantic is not reproduced in the CM2.6 simulations, possibly related to the model's representation of the AMOC or wind-driven circulation in the South Atlantic [s:003]. The method relies on a single high-resolution model (CM2.6) due to the extremely high computational cost of approximately one day per one year of simulation, limiting ensemble-based uncertainty quantification [s:007]. The AMOC index's correlation with the AMO index reflects shared subpolar SST data, but the AMOC index retains the long-term climatic trend that the AMO index lacks [s:008][s:017].
+The study verified the fingerprint using multiple datasets including HadISST, ERSSTv5, and COBE, all of which showed the prominent cooling in the subpolar gyre [s:014]. The method relies on the assumption that the AMOC is the dominant factor controlling the SST anomaly in the subpolar Atlantic on long timescales, supported by a very small regression intercept (0.1 Sv) [s:005]. However, the fingerprint does not capture all observed features; specifically, strong warming along the Benguela Current observed in reality was not seen in the CM2.6 simulations [s:003]. This omission suggests the model might not fully represent the AMOC or wind-driven circulation in the South Atlantic [s:003]. Additionally, the method distinguishes itself from the NAO index, which shows a peak negative correlation with the AMOC index when the AMOC leads by three years [s:018].
