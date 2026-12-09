@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0903.2143",
+  "md_path": "streams/materials/solved/2009-electronic-and-magnetic-phase-diagram-of-fe1-01se-with-superconducti-arxiv-0903.2143.md",
+  "md_sha256": "faecc93603b8d1c0fe44c3d86f64e527b5b672aa67df67abfa13b8764ad8be0d",
+  "source_sha256": "e73ab080d6afed41ccba4819e3d60dc86ea48a93fe27c4da5f24508f00e90fb8",
+  "canonical_title": "Electronic and magnetic phase diagram of \u03b2-Fe1.01Se with superconductivity at 36.7 K under pressure",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:44:26.119203+00:00"
+}
