@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7164518",
+  "md_path": "streams/medicine/solved/2020-crystal-structure-of-sars-cov-2-main-protease-provides-a-basis-for-d-pmc-7164518.md",
+  "md_sha256": "f5fa9dab66e2777080451aef6232c1b7d78ff60b43085d276d33ded8b1661fe1",
+  "source_sha256": "4a723a2585411cd390c049507b4d2fccacbadb9275fb04b1547dca449f9fa010",
+  "canonical_title": "Crystal structure of SARS-CoV-2 main protease provides a basis for design of improved \u03b1-ketoamide inhibitors",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:08:28.159302+00:00"
+}
