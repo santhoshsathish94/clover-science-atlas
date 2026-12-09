@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1903.06513",
+  "md_path": "streams/materials/solved/2019-superconductors-orbital-magnets-and-correlated-states-in-magic-angle-arxiv-1903.06513.md",
+  "md_sha256": "3d185ef5656d9c01974b5d37ad14e7f5c54ba18f0b97f38820916a037dc5beff",
+  "source_sha256": "ecadbb504e8c4717fc66b2f6372a5dda245d2446b85940eaf71f5ceea18795ce",
+  "canonical_title": "Superconductors, orbital magnets and correlated states in magic-angle bilayer graphene",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:49:32.645744+00:00"
+}
