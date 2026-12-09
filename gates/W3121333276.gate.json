@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3121333276",
+  "md_path": "streams/economics/solved/2015-measuring-skill-in-the-mutual-fund-industry-w3121333276.md",
+  "md_sha256": "eb988110637037b39067700918343a9d6c265bba3b05c648636f6db72af790a0",
+  "source_sha256": "cc5c11cbb3f08664be03dc78ee3d78bea93f7c2fc836840a9e2009e104b2f9a5",
+  "canonical_title": "Measuring skill in the mutual fund industry",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:43:19.058570+00:00"
+}
