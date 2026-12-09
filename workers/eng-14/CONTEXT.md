@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:57 UTC] `PMC-4404207` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The HypnoLaus study is a population-based prevalence survey. It reports epidemiological rates of sleep-disordered breathing (AHI thresholds,
 - [2026-12-09 01:57 UTC] `PMC-4743929` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale descriptive data compilation: it aggregates nationally-representative CS rates from existing surveys (DHS, MICS)
 - [2026-12-09 01:58 UTC] `PMC-3146551` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:58 UTC] `PMC-3770474` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 01:59 UTC] `PMC-5210516` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper describes the expansion and model-centric curation of CARD, a manually curated database resource for antimicrobial resistance refe
 - [2026-12-09 01:59 UTC] `PMC-12936402` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a periodic nomenclature update report from the WHO Nomenclature Committee for Factors of the HLA System. It documents additions
 - [2026-12-09 02:00 UTC] `PMC-5635424` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.307', 'ungrounded_number_in_claim:0.439'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 02:00 UTC] `PMC-7615769` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale pooled descriptive analysis (3663 studies, 222 million participants) reporting trends in underweight and obesity

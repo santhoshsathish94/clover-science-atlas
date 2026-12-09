@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4782964",
+  "md_path": "streams/neuroscience/solved/2016-the-maternal-interleukin-17a-pathway-in-mice-promotes-autism-like-ph-pmc-4782964.md",
+  "md_sha256": "099b98e9aaa87b14166ab7c82655c27bfeb79ac689bfbeeec536a875246e2986",
+  "source_sha256": "9418b9350d5cf628716015c31932027a560443a1d398f51571bb94af5fa82c4b",
+  "canonical_title": "The maternal interleukin-17a pathway in mice promotes autism-like phenotypes in offspring",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:00:18.189801+00:00"
+}
