@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12618242",
+  "md_path": "streams/ai-solved-science/solved/2025-a-multimodal-whole-slide-foundation-model-for-pathology-pmc-12618242.md",
+  "md_sha256": "37e7643155f522ef6db6eb010ac9cc898a32ebd6840fcfe966890f7979bc4c10",
+  "source_sha256": "002832d88708f96f671abb44e57dece4dac37927d0c9b493b243c87502113489",
+  "canonical_title": "A multimodal whole-slide foundation model for pathology",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:55:51.507599+00:00"
+}
