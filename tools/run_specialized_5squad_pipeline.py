@@ -28,11 +28,12 @@ TELEMETRY_JSONL = Path("/mnt/nvme1/atlas-graph/atlas_telemetry.jsonl")
 SSH_KEY = "/opt/clover-atlas/gpu_fleet_ed25519"
 
 BOXES = [
-    {"box": "BoxA", "host": "151.237.25.16", "ssh_port": 22887, "base_eng": 0,  "local_port_base": 19000},
-    {"box": "BoxB", "host": "151.237.25.16", "ssh_port": 26971, "base_eng": 4,  "local_port_base": 19004},
+    {"box": "BoxA", "host": "151.237.25.16",  "ssh_port": 22887, "base_eng": 0,  "local_port_base": 19000},
+    {"box": "BoxB", "host": "151.237.25.16",  "ssh_port": 26971, "base_eng": 4,  "local_port_base": 19004},
     {"box": "BoxC", "host": "137.175.22.196", "ssh_port": 19751, "base_eng": 8,  "local_port_base": 19008},
-    {"box": "BoxD", "host": "151.237.25.16", "ssh_port": 27101, "base_eng": 12, "local_port_base": 19012},
-    {"box": "BoxE", "host": "70.53.222.28",  "ssh_port": 53142, "base_eng": 16, "local_port_base": 19016},
+    {"box": "BoxD", "host": "151.237.25.16",  "ssh_port": 27101, "base_eng": 12, "local_port_base": 19012},
+    {"box": "BoxE", "host": "70.53.222.28",   "ssh_port": 53142, "base_eng": 16, "local_port_base": 19016},
+    {"box": "BoxF", "host": "38.34.175.110",  "ssh_port": 13377, "base_eng": 20, "local_port_base": 19020},
 ]
 
 STREAM_TO_PRIMARY_ENG = {
@@ -67,14 +68,14 @@ class FleetManager:
             host, sport, lbase = b["host"], b["ssh_port"], b["local_port_base"]
             try:
                 _raw_gk = subprocess.check_output(
-                    ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=10", f"root@{host}", "cat /workspace/gw_key 2>/dev/null || true"],
+                    ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=15", "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/clover_cm_%h_%p", "-o", "ControlPersist=600", f"root@{host}", "cat /workspace/gw_key 2>/dev/null || true"],
                     text=True,
                 ).strip().splitlines()
                 gw_key = next((ln.strip() for ln in reversed(_raw_gk) if re.fullmatch(r"[0-9a-fA-F]{16,128}", ln.strip())), "")
             except Exception:
                 gw_key = ""
             subprocess.run(["pkill", "-f", f"127.0.0.1:{lbase}:127.0.0.1:8791"], check=False)
-            fwd_args = ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=2", "-N"]
+            fwd_args = ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ExitOnForwardFailure=yes", "-o", "ConnectTimeout=15", "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/clover_cm_%h_%p", "-o", "ControlPersist=600", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3", "-N"]
             for g in range(4):
                 fwd_args.extend(["-L", f"127.0.0.1:{lbase + g}:127.0.0.1:{8791 + g}"])
             fwd_args.append(f"root@{host}")
@@ -93,7 +94,17 @@ class FleetManager:
                     "sys_prompt": ctx_p.read_text(encoding="utf-8") if ctx_p.is_file() else "You are a specialized Clover Science Atlas Engineer.",
                 }
                 self.eng_locks[eid] = threading.Lock()
-        time.sleep(2.5)
+        for _ in range(28):
+            ready_cnt = 0
+            for _eid, _inf in self.eng_info.items():
+                try:
+                    if requests.get(f"{_inf['local_url']}/health", timeout=0.4).status_code == 200:
+                        ready_cnt += 1
+                except Exception:
+                    pass
+            if ready_cnt >= len(self.eng_info):
+                break
+            time.sleep(0.5)
 
     def close_tunnels(self) -> None:
         for p in self._tunnels:

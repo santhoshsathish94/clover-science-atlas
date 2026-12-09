@@ -39,6 +39,7 @@ FLEET_BOXES = [
     {"box": "BoxC", "host": "137.175.22.196", "ssh_port": 19751, "lb_local": 18792, "worker_base": 19008},
     {"box": "BoxD", "host": "151.237.25.16",  "ssh_port": 27101, "lb_local": 18793, "worker_base": 19012},
     {"box": "BoxE", "host": "70.53.222.28",   "ssh_port": 53142, "lb_local": 18794, "worker_base": 19016},
+    {"box": "BoxF", "host": "38.34.175.110",  "ssh_port": 13377, "lb_local": 18795, "worker_base": 19020},
 ]
 
 
@@ -68,7 +69,7 @@ class FleetCoordinator:
             cmd = [
                 "ssh", "-n", "-i", SSH_KEY, "-p", str(b["ssh_port"]),
                 "-o", "StrictHostKeyChecking=no", "-o", "ExitOnForwardFailure=yes",
-                "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=2",
+                "-o", "ConnectTimeout=15", "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/clover_cm_%h_%p", "-o", "ControlPersist=600", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3",
                 "-N", "-L", f"127.0.0.1:{b['lb_local']}:127.0.0.1:8790",
                 f"root@{b['host']}",
             ]
@@ -107,7 +108,7 @@ class FleetCoordinator:
                 return r.json() if r.status_code == 200 else None
             except Exception:
                 return None
-        with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=24) as ex:
             res = list(ex.map(_fetch_one, ports))
         for wp, d in zip(ports, res):
             if d:
@@ -133,7 +134,7 @@ class FleetCoordinator:
             if not tools_unused_sample:
                 tools_unused_sample = list(uvu.get("tools_unused") or [])
         self.cached_clover_ledgers = {
-            "workers_reporting": f"{active_20}/20",
+            "workers_reporting": f"{active_20}/24",
             "qwen4_total_calls": tot_calls,
             "qwen4_prompt_tokens": tot_prompt_toks,
             "qwen4_completion_tokens": tot_comp_toks,

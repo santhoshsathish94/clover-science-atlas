@@ -1067,7 +1067,7 @@ def main() -> None:
     fleet = P.FleetManager()
     fleet.setup_tunnels_and_keys()
     healthy = fleet.healthy_engineers()
-    print(f"[async-team] Healthy GPUs: {len(healthy)}/20 -> {healthy}", flush=True)
+    print(f"[async-team] Healthy GPUs: {len(healthy)}/24 -> {healthy}", flush=True)
     state = TeamState(fleet, max_trusted=args.max_trusted)
     run_live_planted_canary_check(state, tag="startup")
     state.write_status_snapshot()
@@ -1124,7 +1124,7 @@ def main() -> None:
             time.sleep(20)
 
     threads: list[threading.Thread] = []
-    for w_i in range(28):
+    for w_i in range(34):
         t = threading.Thread(target=fair_work_stealing_loop, args=(w_i,), name=f"pipe-{w_i:02d}", daemon=True)
         t.start()
         threads.append(t)
