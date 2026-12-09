@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6697221",
+  "md_path": "streams/economics/solved/2019-committed-emissions-from-existing-energy-infrastructure-jeopardize-1-pmc-6697221.md",
+  "md_sha256": "74f89f0a3bb3c57c18316aff2ecee4ce305695a98902f21906e4dbe2b1aef0d9",
+  "source_sha256": "af2b2517f982bd324cf712ffd09c5134f4199a5b73bc706f48bd41a0d1aedcc4",
+  "canonical_title": "Committed emissions from existing energy infrastructure jeopardize 1.5 \u00b0C climate target",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:27:35.500567+00:00"
+}
