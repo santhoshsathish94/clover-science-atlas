@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2101602574",
+  "md_path": "streams/ai-solved-science/solved/1986-explanation-based-learning-an-alternative-view-w2101602574.md",
+  "md_sha256": "ee020b12ba8ad4c12edf1000bc49a5f7d51577d70911557e76e2ec3a7b33c451",
+  "source_sha256": "107d2a663fde70f22e34b9e644534dde989943e16ca4626417aa80c7944a4efd",
+  "canonical_title": "Explanation-Based Learning: An Alternative View",
+  "canonical_year": 1986,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:39:25.274810+00:00"
+}
