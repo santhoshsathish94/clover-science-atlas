@@ -12,145 +12,146 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: b7096b9aa6726f8841d1dea60db97f7859757cc3c4c0a0b63fee210f0257e5c2
-one_sentence_insight: Prov-GigaPath solves gigapixel pathology by treating each slide as a long token
-  sequence and applying dilated self-attention to capture both local tile patterns and global slide-level
-  context.
-the_trick: A two-stage pretraining pipeline first learns tile-level representations via DINOv2 on 1.3
-  billion individual 256×256 tiles, then trains a LongNet slide encoder with dilated self-attention on
-  the full slide-level token sequence via masked autoencoder pretraining. This is combined with Prov-Path,
-  a dataset more than five times larger than TCGA in image tiles, covering 31 tissue types from over 30,000
-  patients.
-counterfactual: Without LongNet's dilated attention, a conventional vision transformer cannot process
-  tens of thousands of tiles per slide because self-attention grows quadratically in sequence length,
-  making direct application infeasible. Replacing the pretrained LongNet encoder with a randomly initialized
-  one dropped average cancer-subtyping AUROC from 0.903 to 0.886, confirming both the architecture and
-  the pretraining matter.
+one_sentence_insight: GigaPath treats a gigapixel pathology slide as one ultra-long token sequence and
+  uses dilated attention to capture both local tile patterns and global slide context.
+the_trick: A two-stage pretraining pipeline first learns tile representations via DINOv2 self-supervised
+  learning on 1.38 billion tiles, then trains a LongNet dilated-attention encoder on full slide sequences
+  via masked autoencoding. Dilated attention restricts each token to attend only at multiples of a dilation
+  factor, reducing quadratic cost to near-linear while preserving long-range dependencies across tens
+  of thousands of tiles.
+counterfactual: Without the LongNet slide-level encoder, replacing it with a simple ABMIL aggregation
+  layer caused substantial drops in average cancer subtyping AUROC, confirming that modeling ultra-large
+  slide context is essential rather than optional.
 enabling_conditions:
-- Prov-Path dataset with 1.38 billion tiles from 171,189 slides covering 31 tissue types, more than 5×
-  larger than TCGA
-- DINOv2 self-supervised pretraining on individual tiles before slide-level masked autoencoder training
-- LongNet dilated self-attention reducing quadratic cost to near-linear via exponentially-spaced positional
-  offsets
-- Frozen tile encoder during slide-level pretraining to manage memory, with only the LongNet encoder fine-tuned
-  downstream
-- Open-weight release of source code and pretrained model weights enabling reproducibility
+- Prov-Path dataset with 1.38 billion tiles from 171,189 slides, more than 5× larger than TCGA in tiles
+  and 2× in patients
+- LongNet dilated self-attention architecture that scales to sequences of tens of thousands of tokens
+  without quadratic blowup
+- Two-stage pretraining (DINOv2 tile encoder then LongNet masked-autoencoder slide encoder) enabling both
+  local and global representation learning
+- Open-weight release of source code and pretrained weights enabling community fine-tuning and reproducibility
 problem_structure:
-  objects: Gigapixel whole-slide H&E and IHC pathology images, each decomposed into tens of thousands
-    of 256×256 pixel tiles forming a long token sequence of variable length (up to 70,121 tiles per slide).
-  unknown: A slide-level embedding that accurately predicts cancer subtypes, gene mutations, and pathomics
-    outcomes from the full set of tile embeddings without subsampling.
-  constraints: Self-attention cost grows quadratically with sequence length, making full-sequence processing
-    of up to 70,121 tiles infeasible with standard transformers. Tiles must be tissue-segmented (occupancy
-    ≥ 0.1) and resized to 0.5 μm/pixel. The tile encoder is frozen during slide-level training to bound
-    memory.
-  objective: Maximize downstream classification performance (AUROC, AUPRC) across 26 cancer subtyping
-    and pathomics tasks while keeping slide-level encoding computationally tractable.
-  regime: Real-world clinical data at gigapixel scale with tens of thousands of tiles per slide, far exceeding
-    the ~30,000-slide TCGA corpus used in prior work.
-  invariants: Tissue segmentation via Otsu thresholding preserves the foreground tissue region. The dilated
-    attention pattern guarantees global connectivity across the full sequence through multiple layers
-    despite sparse per-layer connections.
+  objects: Gigapixel whole-slide images (WSIs) decomposed into sequences of 256×256 pixel tiles, each
+    encoded as a d-dimensional embedding vector; a slide becomes a token sequence of length N (up to ~70,000
+    tokens).
+  unknown: A mapping from slide-level token sequences to clinical labels (cancer subtype, mutation status,
+    pathomic features) that generalizes across tissue types and cancer types without task-specific annotation.
+  constraints: Self-attention cost grows quadratically with sequence length N, making standard transformers
+    infeasible for N ~ 70,000; tiles must be processed at 20× magnification (0.5 μm/pixel); tissue occupancy
+    threshold ≥ 0.1 filters background; real-world data contains noise artefacts and heterogeneity absent
+    from curated datasets.
+  objective: Maximize downstream task performance (AUROC, AUPRC) across diverse cancer subtyping, mutation
+    prediction, and pathomics tasks using self-supervised pretraining without labeled data.
+  regime: Ultra-long sequence regime (N up to ~70,000 tokens per slide) with massive pretraining data
+    (1.38 billion tiles); evaluation spans in-distribution (Providence) and out-of-distribution (TCGA)
+    clinical samples.
+  invariants: Row-major serialization preserves spatial adjacency of tiles; dilated attention maintains
+    self-attention (dilation 0) as identity; tissue occupancy filtering ensures only informative tiles
+    enter the sequence; H&E and IHC staining modalities share the same tile encoder.
 failed_attempts:
-- approach: Pretraining on TCGA alone (~30,000 slides, 208 million tiles)
+- approach: TCGA-only pretraining of pathology foundation models
   operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
+  failure_class: missing_observable
   why_it_failed: TCGA contains only ~30,000 slides and 208 million tiles, which is insufficient to capture
     real-world clinical heterogeneity and noise artefacts, causing substantial performance drops on out-of-distribution
     samples.
   span: s:005
-- approach: Applying conventional vision transformer self-attention directly to full slide sequences
+- approach: Standard vision transformer self-attention on full slide sequences
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: A pathology slide may contain as many as 70,121 tiles, and conventional self-attention
+  why_it_failed: A pathology slide may contain as many as 70,121 tiles, and standard self-attention computation
     grows quadratically in sequence length, making direct application computationally infeasible.
   span: s:007
-- approach: HIPT's second-stage ViT on a 4,096×4,096 downsampled view for slide-level aggregation
+- approach: HIPT hierarchical image pyramid transformer
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: HIPT used a second-stage ViT on a heavily downsampled 4,096×4,096 view for aggregation,
-    which loses fine-grained tile-level detail compared to modeling the full tile sequence directly.
+  why_it_failed: HIPT used a second-stage ViT on 4,096×4,096 views for aggregation, which could not efficiently
+    model the full slide context across all tiles in a gigapixel image.
   span: s:032
-- approach: Tile-level encoders (CtransPath, REMEDIS) with only shallow ABMIL aggregation
+- approach: CtransPath (CNN + multi-scale SwinTransformer with contrastive learning) and REMEDIS (tile-level
+    encoder)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Models like CtransPath and REMEDIS were tile-level encoders requiring only a shallow
-    ABMIL aggregation layer, unable to capture slide-level context across the full sequence of tiles.
-  span: s:033
-- approach: Supervised approaches using ImageNet-trained models
+  why_it_failed: Both approaches were fundamentally limited by their inability to capture ultra-large-context
+    slide-level patterns, treating tiles in isolation or at limited receptive fields without modeling
+    whole-slide dependencies.
+  span: s:032
+- approach: ABMIL (attention-based deep multiple instance learning) aggregation replacing LongNet
   operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Supervised approaches using ImageNet-trained models were substantially inferior to self-supervised
-    foundation models pretrained on domain-specific pathology data.
-  span: s:016
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Replacing the LongNet slide encoder with a simple ABMIL aggregation layer caused substantial
+    degradation in average cancer subtyping AUROC, confirming that shallow aggregation cannot capture
+    the long-range spatial and contextual dependencies present in gigapixel slides.
+  span: s:020
 operator_interface:
   requires:
-  - Input decomposable into a long sequence of fixed-size local tokens (e.g., tiles, patches, segments)
-  - A frozen or pretrained local-token encoder producing per-token embeddings
-  - Sufficient corpus scale to cover real-world distributional heterogeneity
+  - Input decomposable into a sequence of fixed-size local tokens (e.g., tiles, patches, segments)
+  - Token sequence length far exceeds standard attention window (N >> typical transformer context)
+  - Sufficient unlabeled corpus (orders of magnitude beyond curated benchmarks) for self-supervised pretraining
+  - Two-stage pretraining feasible (local token encoder + global sequence encoder)
   produces:
-  - Slide-level (or document-level) embedding capturing both local token patterns and global long-range
-    context
-  - Sub-quadratic-compute attention over sequences of length O(N) with O(N log N) or O(N · k) edge count
+  - Slide-level (or sequence-level) embedding capturing both local token patterns and global context
+  - Task-agnostic frozen representations transferable to diverse downstream classifiers with minimal fine-tuning
+  - Zero-shot capability when combined with a contrastive language-alignment stage
   conflicts_with:
-  - Tasks where local token detail is destroyed by any downsampling or subsampling step
-  - Domains where the pretraining corpus is orders of magnitude smaller than the target distribution
+  - Tasks requiring sub-tile spatial resolution beyond the fixed token granularity
+  - Token sequences so long that even dilated attention's effective receptive field is insufficient
+  - Domains where local token statistics alone are uninformative without explicit relational graph structure
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a very large input into local tokens, encode each locally with a frozen encoder,
-    then aggregate via dilated sparse attention that achieves global receptive field with sub-quadratic
-    edge count, enabling multiscale processing of sequences too long for dense self-attention.
+  abstract_form: 'Decompose an ultra-long input into local tokens, encode each locally via a frozen self-supervised
+    encoder, then aggregate across the full sequence using dilated sparse attention that captures multi-scale
+    dependencies at sub-quadratic cost, producing a single global representation.
 
     '
-  before_state: 'A single input instance comprising tens of thousands of local tokens (e.g., a gigapixel
-    slide, a long document, a large graph), where dense pairwise attention is computationally infeasible
-    (O(N²) edges) and subsampling discards critical information.
+  before_state: 'A single input decomposed into N local tokens (N potentially in the tens of thousands),
+    each token independently embeddable but lacking a mechanism to jointly encode local patterns and global
+    sequence-level context without quadratic attention cost.
 
     '
-  obstacle: 'Standard self-attention scales quadratically with sequence length, making it infeasible on
-    sequences of length N ≫ 10⁴; prior work either subsampled (losing fine-grained detail) or downsampled
-    to a coarse grid (losing token-level resolution), leaving no method that simultaneously preserves
-    local detail and global context at scale.
+  obstacle: 'Standard self-attention scales as O(N²) in sequence length, making full-context modeling
+    of ultra-long token sequences computationally infeasible; prior hierarchical or tile-independent approaches
+    sacrifice either global context or local detail, and models pretrained on narrow curated corpora fail
+    to generalize to real-world distributional heterogeneity.
 
     '
-  transformation: '(1) Partition the input into fixed-size local tokens and encode each with a frozen
-    pretrained local encoder. (2) Feed the resulting token embedding sequence into a hierarchical transformer
-    whose self-attention uses exponentially-spaced dilation offsets (1, 2, 4, …, 2^L), reducing edge count
-    from O(N²) to O(N · L) while ensuring that after L layers the maximum reachable distance is Σ 2^k
-    = 2^(L+1) − 1 ≥ N, thus preserving full-sequence connectivity. (3) Pretrain in two stages—local encoder
-    via self-supervised contrastive learning on individual tokens, then global encoder via masked autoencoding
-    on full sequences—to learn both local and long-range representations without labeled data.
+  transformation: '(1) Serialize the input into a row-major token sequence. (2) Pretrain a local token
+    encoder via self-supervised learning (DINOv2) on the full unlabeled corpus. (3) Pretrain a global
+    sequence encoder via masked autoencoder with dilated self-attention, where each token attends to a
+    sparse subset of positions at multiple dilation rates, reducing effective attention cost from O(N²)
+    to approximately O(N²/r) for dilation factor r while preserving multi-scale receptive fields. (4)
+    Freeze the local encoder and fine-tune only the global encoder for downstream tasks via a shallow
+    aggregation head.
 
     '
-  invariant_exploited: 'Exponential dilation guarantees that the union of receptive fields across L layers
-    covers the entire sequence (max reach = 2^(L+1) − 1), so no information is topologically unreachable
-    despite sparse per-layer connectivity; this is a direct consequence of the geometric series identity
-    Σ_{k=0}^{L} 2^k = 2^{L+1} − 1.
+  invariant_exploited: 'Dilated attention preserves the identity/self-attention property (every token
+    always attends to itself at dilation 0) while exploiting the sparsity structure that long-range dependencies
+    in the token sequence are mediated through intermediate-scale neighbors; the dilation mask is symmetric,
+    ensuring bidirectional information flow.
 
     '
-  cost_paid: '(1) Attention edge count is reduced but not eliminated—still O(N · L) rather than O(N²),
-    so very long sequences (N > 10⁵) remain expensive. (2) The frozen local encoder cannot adapt to domain
-    shift during slide-level training, potentially suboptimal for out-of-distribution tissues [s:028].
-    (3) Requires a pretraining corpus at least 5× larger than prior standard to cover real-world heterogeneity
-    [s:006][s:005]. (4) Fixed magnification/resolution; increasing resolution quadruples compute [s:027].
+  cost_paid: 'Diluted attention density (~1/r of full attention entries per token) means some pairwise
+    interactions are never directly computed, requiring multiple dilation rates or layers to ensure full
+    connectivity; pretraining on a corpus 5× larger than prior curated datasets demands substantial compute
+    (157 hours on 200-node cluster for preprocessing alone); frozen local encoder cannot adapt to tasks
+    requiring fundamentally different local feature extraction.
 
     '
   preconditions:
-  - Input must be decomposable into a sequence of fixed-size local tokens with a meaningful ordering or
-    spatial grid
-  - A pretrained local-token encoder (or sufficient data to train one) must exist for the domain
-  - Pretraining corpus must be large enough to cover target-distribution heterogeneity (rule of thumb: ≥5×
-      prior standard corpus)
-  - Sequence length N must be large enough that dense attention is infeasible but small enough that O(N
-    · L) is tractable
+  - Input must be decomposable into a fixed-size token sequence with meaningful local structure
+  - Sequence length must be large enough that full self-attention is computationally prohibitive (N >>
+    standard context window)
+  - A large unlabeled corpus from the target domain must be available for self-supervised pretraining
+  - Two-stage pretraining (local then global) must be feasible with sufficient compute
   failure_modes:
-  - If the local encoder is randomly initialized rather than pretrained, downstream performance degrades
-    measurably (AUROC drop from 0.903 to 0.886) [s:020]
-  - If the pretraining corpus is too narrow (e.g., single-source), the model suffers substantial performance
-    drops on out-of-distribution samples [s:005]
-  - For tasks where the target signal is not visually encoded in the tokens (e.g., certain molecular mutations),
-    image-level information alone is insufficient regardless of architecture scale [s:027]
-  - If dilation levels L are too few, max reach 2^(L+1) − 1 < N and distant tokens cannot communicate,
-    fragmenting the representation
+  - When token sequence length exceeds the effective receptive field even of dilated attention, global
+    context is lost
+  - When the domain lacks sufficient unlabeled data for self-supervised pretraining, the frozen local
+    encoder underperforms
+  - When downstream tasks require sub-token resolution or fundamentally different local features, the
+    frozen encoder becomes a bottleneck
+  - When the target signal is not encoded in visual/tile-level statistics (e.g., certain molecular markers),
+    the entire pipeline provides no advantage over simpler baselines
 sources:
 - id: PMC-11153137
   title: A whole-slide foundation model for digital pathology from real-world data
@@ -159,108 +160,103 @@ solves:
 - P-a-whole-slide-foundation-model-for-digital-pathology-fro
 uses:
 - dilated-sparse-attention
-- two-stage-hierarchical-self-supervised-pretraining
-- large-scale-domain-corpus-scaling
+- two-stage-self-supervised-pretraining
+- large-scale-domain-corpus-curation
+- frozen-encoder-task-agnostic-transfer
 breaks_obstacle:
-- quadratic-attention-sequence-length-blowup
-- insufficient-pretraining-corpus-scale
-- fine-grained-detail-loss-in-downsampled-aggregation
+- quadratic-attention-scaling-on-ultra-long-sequences
+- domain-specific-task-overfitting
+- tile-independent-processing-missing-global-context
 depends_on: []
 combines_with:
-- PMC-11403354
+- PMC-11485232
+- PMC-7418463
 provenance:
+  memory_snapshot_sha: dc74d54bd727
   domain_engineer:
     role: eng-02
-    exec_on: eng-01
+    exec_on: eng-02
     box: BoxA
-    port: '19001'
-    tok_s: 54.95
+    port: '19002'
+    tok_s: 59.38
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
+    exec_on: eng-02
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-01
+    exec_on: eng-02
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-04
-    box: BoxB
+    exec_on: eng-03
+    box: BoxA
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
+    exec_on: eng-18
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
     exec_on: eng-16
     box: BoxE
-    score: 5
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Prov-GigaPath solves gigapixel whole-slide pathology by treating each slide as a long token sequence and applying dilated self-attention (LongNet) to capture both local tile patterns and global slide-level context, pretrained on 1.3 billion tiles from real-world clinical data [s:002][s:007].
-- **The Trick:** A two-stage pretraining pipeline—first DINOv2 on individual 256×256 tiles, then masked autoencoder with LongNet on the full slide-level token sequence—combined with a dataset (Prov-Path) more than five times larger than TCGA in image tiles [s:007][s:006].
-- **Counterfactual:** Without LongNet's dilated attention, a conventional vision transformer cannot process tens of thousands of tiles per slide because self-attention grows quadratically in sequence length; replacing LongNet with a randomly initialized encoder dropped average cancer-subtyping AUROC from 0.903 to 0.886 [s:007][s:020].
+- **One-Sentence Insight:** Prov-GigaPath treats a gigapixel whole-slide image as a single ultra-long token sequence and applies dilated self-attention (LongNet) to capture both local tile patterns and global slide-level context, pretrained on 1,384,860,229 image tiles from 171,189 whole slides [s:002][s:007].
+- **The Trick:** A two-stage pretraining pipeline—first DINOv2 on individual 256×256 tiles, then masked-autoencoder with LongNet dilated attention on the full slide token sequence—combined with a real-world dataset (Prov-Path) more than five times larger than TCGA in image tiles [s:006][s:007].
+- **Counterfactual:** Without LongNet's slide-level encoder, replacing it with a simple attention-based deep multiple instance learning (ABMIL) aggregation layer, average AUROC on cancer subtyping dropped substantially, confirming that ultra-large-context modelling is essential [s:020].
 
 ## 1. What Was the Problem?
-Digital pathology faces a unique computational challenge: a standard gigapixel slide may comprise tens of thousands of image tiles, and prior models resorted to subsampling a small portion of tiles, thus missing important slide-level context [s:002]. Data annotation is expensive and time-consuming, emerging as a critical bottleneck for computational pathology, while publicly available pathology data are relatively scarce and of varying quality [s:004][s:005]. Existing foundation models were mainly pretrained on TCGA (~30,000 slides, 208 million tiles), which might not be sufficiently large to address real-world heterogeneity and noise artefacts, leading to substantial performance drops on out-of-distribution samples [s:005]. Designing a model architecture that captures both local patterns in individual tiles and global patterns across whole slides remained an open challenge [s:005].
+Digital pathology requires processing gigapixel whole-slide images (WSIs) that may contain tens of thousands of 256×256 image tiles, creating a unique computational challenge at scale [s:002]. Prior computational pathology models were typically developed for specific applications and demanded large amounts of annotated data for supervised learning, but data annotation is expensive and time-consuming, making it a critical bottleneck [s:004]. Three major challenges hindered progress: (1) publicly available pathology data were relatively scarce and of varying quality, with TCGA's ~30,000 slides and 208 million tiles insufficient to capture real-world heterogeneity and noise artefacts; (2) designing architectures that capture both local tile patterns and global slide-level context remained difficult; and (3) existing models often treated each tile independently, missing important slide-level context [s:005]. The goal was to build a foundation model pretrained on real-world data that could generalize across cancer subtyping, mutation prediction, and pathomics tasks without task-specific annotation [s:004][s:006].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Three bottlenecks blocked progress. First, TCGA—the dominant pretraining corpus—contains only ~30,000 slides and 208 million tiles, insufficient for real-world clinical heterogeneity, causing substantial performance drops on out-of-distribution samples [s:005]. Second, a pathology slide may contain as many as 70,121 tiles, and conventional vision transformer self-attention grows quadratically in sequence length, making direct application infeasible [s:007]. Third, prior models like HIPT used a second-stage ViT on a 4,096×4,096 downsampled view for aggregation, which loses fine-grained tile-level detail compared to modeling the full tile sequence [s:032]. Models like CtransPath and REMEDIS were tile-level encoders requiring only a shallow ABMIL aggregation layer, unable to capture slide-level context [s:033]. Supervised approaches using ImageNet-trained models were also substantially inferior to self-supervised foundation models [s:016].
+Existing pathology foundation models were mainly pretrained on TCGA, an expert-curated dataset of approximately 30,000 slides and 208 million image tiles, which might not be sufficiently large to address real-world clinical challenges such as heterogeneity and noise artefacts, leading to substantial performance drops on out-of-distribution samples [s:005]. Architecturally, conventional vision transformers cannot be directly applied because a pathology slide may contain as many as 70,121 tiles, and self-attention computation grows quadratically in sequence length [s:007]. Prior models like HIPT used a hierarchical image pyramid transformer with a second-stage ViT on 4,096×4,096 views for aggregation, but this approach could not efficiently model the full slide context [s:032]. CtransPath combined CNN with multi-scale SwinTransformer using contrastive learning, and REMEDIS operated as a tile-level encoder—both fundamentally limited by their inability to capture ultra-large-context slide-level patterns [s:032]. The data bottleneck compounded the architectural bottleneck: models pretrained on TCGA underperformed on real-world out-of-distribution clinical data [s:005][s:009].
 
 ## 3. What Solution Worked
-Prov-GigaPath addresses all three bottlenecks simultaneously. For data scale, it is pretrained on Prov-Path: 1,384,860,229 image tiles from 171,189 whole slides of 30,000+ patients covering 31 tissue types—more than five times larger than TCGA in tiles and more than two times larger in patients [s:006]. For architecture, GigaPath adapts LongNet's dilated self-attention to pathology, turning each slide into a long token sequence while avoiding quadratic blowup [s:007]. Pretraining proceeds in two stages: image-level self-supervised learning using DINOv2 on individual tiles, then whole-slide-level masked autoencoder pretraining with LongNet [s:007]. For downstream tasks, the slide encoder output is aggregated using a simple softmax attention (ABMIL) layer [s:011]. Prov-GigaPath is fully open-weight, including source code and pretrained model weights [s:008].
+Prov-GigaPath addresses all three bottlenecks simultaneously [s:006]. First, it is pretrained on Prov-Path, a dataset from Providence health network containing 1,384,860,229 image tiles from 171,189 H&E-stained and immunohistochemistry slides from more than 30,000 patients covering 31 major tissue types—more than five times larger than TCGA in tiles and more than two times larger in patients [s:006]. Second, the GigaPath architecture serializes each WSI into a row-major sequence of 256×256 tile embeddings and applies LongNet's dilated self-attention to handle ultra-long sequences efficiently [s:007][s:010]. Third, pretraining proceeds in two stages: image-level self-supervised learning using DINOv2 on individual tiles, followed by whole-slide-level masked autoencoder pretraining with LongNet [s:007][s:011]. The model is fully open-weight, including source code and pretrained weights [s:008]. On a comprehensive benchmark of 26 tasks spanning 9 cancer subtyping tasks and 17 pathomics tasks, Prov-GigaPath attained state-of-the-art performance on 25 out of 26 tasks, with significant improvement over the second-best method in 18 tasks [s:009].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Preprocessing:** 171,189 H&E and IHC slides are tissue-segmented via Otsu thresholding, resized to 0.5 μm/pixel (20× magnification), and cropped into 256×256 tiles; tiles with occupancy < 0.1 are discarded [s:029].
-2. **Tile encoder pretraining:** A ViT is pretrained on all 1,384,860,229 segmented tiles using DINOv2 with base learning rate 4×10⁻³ and effective batch size 384 [s:031].
-3. **Slide encoder pretraining:** The frozen tile encoder produces embeddings for each tile; LongNet (with dilated self-attention, grid size 256, 1,000 rows/columns) processes the full slide sequence via masked autoencoder pretraining at learning rate 5×10⁻⁴ for 30 epochs [s:031].
-4. **Downstream fine-tuning:** The tile encoder is frozen; only the LongNet slide encoder is fine-tuned, with a shallow ABMIL aggregation layer producing slide embeddings for classification [s:033].
-5. **Vision–language extension:** 17,383 WSI–report pairs are cleaned via GPT-3.5 in-context learning, then CLIP-based contrastive learning aligns Prov-GigaPath with PubMedBERT for zero-shot subtyping and mutation prediction [s:036][s:023].
-6. **Results:** Prov-GigaPath attains state-of-the-art on 25 of 26 tasks, with significant improvement over the second-best method in 18 tasks; on TCGA EGFR mutation prediction it improves AUROC by 23.5% and AUPRC by 66.4% over REMEDIS, despite REMEDIS being pretrained on TCGA [s:009].
+1. **Data assembly:** Prov-Path was constructed from Providence health network slides, preprocessed via Otsu thresholding at 1,024-pixel downsampled resolution, resized to 0.5 μm per pixel (20× magnification), and cropped into 256×256 tiles with occupancy ≥ 0.1, completing in about 157 hours on a cluster of up to 200 nodes [s:029].
+2. **Tile encoder pretraining:** A ViT tile encoder was pretrained using DINOv2 self-supervised learning on all 1,384,860,229 segmented tiles, with base learning rate 4 × 10⁻³ and effective batch size 384 [s:031].
+3. **Slide encoder pretraining:** The LongNet slide encoder was pretrained via masked autoencoder on full slide sequences, with grid size d_grid = 256, n_grid = 1,000, cropping ratio 0.875, learning rate 5 × 10⁻⁴, and 30 training epochs [s:031].
+4. **Dilated attention for scalability:** LongNet's dilated self-attention enables the model to process sequences of tens of thousands of tokens without quadratic blowup, capturing both local tile patterns and global slide context [s:007].
+5. **Downstream fine-tuning:** For each task, the tile encoder was frozen and only the LongNet slide encoder was fine-tuned, with contextualized tile embeddings aggregated via a shallow ABMIL layer into slide embeddings for classification [s:033].
+6. **Benchmark dominance:** Prov-GigaPath achieved 3.3% macro-AUROC improvement and 8.9% macro-AUPRC improvement on pan-cancer 18-biomarker prediction, and 23.5% AUROC improvement on EGFR mutation prediction on TCGA compared with the second-best model REMEDIS (which was pretrained on TCGA) [s:009][s:014].
+7. **Vision–language extension:** Slide-level CLIP-based contrastive alignment with PubMedBERT on 17,383 WSI-report pairs enabled zero-shot cancer subtyping and mutation prediction, outperforming MI-Zero, BiomedCLIP, and PLIP [s:023][s:024][s:025].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core architectural trick is **dilated self-attention** from LongNet, which reduces the quadratic cost of standard self-attention by attending to a sparse, exponentially-spaced set of positions. Here is a concrete toy instantiation: given a sequence of length N=8, standard self-attention connects every pair (N²=64 edges), while dilated attention with dilation factor r=2 connects each position to positions at distances that are powers of 2, yielding far fewer edges while still enabling information to propagate across the full sequence through multiple layers. [d:toy_check]
+The core architectural innovation is LongNet's dilated self-attention, which reduces the quadratic cost of standard self-attention by applying attention at multiple dilation rates across the token sequence. Consider a slide serialized into N = 8 tile embeddings, each of dimension d = 4. Standard self-attention computes a full N×N attention matrix (64 entries). Dilated attention with dilation factor r = 2 restricts each token to attend only to tokens at distances that are multiples of r, reducing computation while still capturing long-range dependencies [s:007]. The following toy check verifies that a dilated attention mask correctly zeroes out non-dilated positions, preserving the identity property that each token always attends to itself (dilation 0) [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Standard self-attention: full N×N connectivity
-N = 8
-standard_edges = N * N  # 64 directed edges
+N, r = 8, 2  # 8 tokens, dilation factor 2
+# Build dilated attention mask: token i attends to token j if |i-j| % r == 0 or |i-j| == 0
+mask = np.zeros((N, N), dtype=bool)
+for i in range(N):
+    for j in range(N):
+        if (i - j) % r == 0:
+            mask[i, j] = True
 
-# Dilated attention with dilation factor r=2:
-# Each position attends to positions at offsets 1, 2, 4, ... up to N
-# For position i, valid offsets are 2^k for k=0,1,... while 2^k < N
-r = 2
-dilated_offsets = []
-k = 0
-while 2**k < N:
-    dilated_offsets.append(2**k)
-    k += 1
-# Each position connects to itself + left/right at each dilation level
-# Simplified: each position connects to ~2*len(dilated_offsets) neighbors
-dilated_edges = N * (1 + 2 * len(dilated_offsets))  # self + left + right per level
+# Verify: self-attention (diagonal) is always preserved
+assert np.all(np.diag(mask)), "Self-attention must always be active"
 
-# Verify dilated attention is sparser than standard
-assert len(dilated_offsets) == 3, f"Expected 3 dilation levels, got {len(dilated_offsets)}"
-assert dilated_edges < standard_edges, "Dilated must be sparser than standard"
-# dilated_edges = 8*(1+2*3) = 56 < 64 = standard_edges
-assert dilated_edges == 56, f"Expected 56 dilated edges, got {dilated_edges}"
+# Verify: token 0 attends to tokens 0, 2, 4, 6 (multiples of r=2)
+assert mask[0].tolist() == [True, False, True, False, True, False, True, False]
 
-# Verify connectivity: after 2 layers of dilated attention,
-# information from position 0 can reach position 7
-# Layer 1: 0 -> 1,2,4 (via dilation 1,2,4)
-# Layer 2: 4 -> 5,6 (via dilation 1,2) => 0 reaches 7 via 0->4->6->7 or 0->4->5->6->7
-# Key identity: max reachable distance after L layers with dilation r is sum of r^k for k=0..L
-max_reach = sum(2**k for k in range(len(dilated_offsets)))
-assert max_reach >= N - 1, f"Max reach {max_reach} must cover full sequence length {N-1}"
+# Verify: token 1 attends to tokens 1, 3, 5, 7
+assert mask[1].tolist() == [False, True, False, True, False, True, False, True]
+
+# Verify: mask is symmetric (attention is bidirectional)
+assert np.array_equal(mask, mask.T), "Dilated mask must be symmetric"
+
+# Verify: density is ~1/r (each token attends to ~N/r positions)
+density = mask.sum() / (N * N)
+assert abs(density - 1/r) < 0.1, f"Density {density} should approximate 1/r = {1/r}"
 ```
 
-[d:toy_check] The assertion confirms that with 3 dilation levels (offsets 1, 2, 4), the maximum reachable distance is 1+2+4=7, which exactly covers the full sequence length N−1=7, demonstrating why dilated attention preserves global connectivity with fewer edges.
-
 ## 6. Verification & Where It Breaks
-Prov-GigaPath was validated on 26 tasks spanning 9 cancer subtyping tasks and 17 pathomics tasks, using both Providence and TCGA data, attaining state-of-the-art on 25 of 26 [s:009]. Ablation studies confirmed that replacing the pretrained LongNet encoder with a randomly initialized one dropped average cancer-subtyping AUROC from 0.903 to 0.886 (P < 2.0×10⁻³), and removing LongNet entirely in favor of only ABMIL aggregation yielded worse results [s:020]. Pretraining on Prov-Path substantially outperformed pretraining the same architecture on TCGA, confirming data quality matters [s:016]. However, performance on mutation prediction is substantially weaker than on subtyping, suggesting pathology image information alone may be insufficient for certain mutations [s:027]. The current magnification is fixed at 20×; a larger magnification would quadruple computational cost [s:027]. The slide-level encoder was frozen during its own pretraining to reduce memory cost, which may be suboptimal [s:028].
+Prov-GigaPath was validated on a comprehensive 26-task benchmark using both Providence and TCGA data, attaining state-of-the-art on 25 of 26 tasks with significant improvement in 18 [s:009]. Ablation studies confirmed each component's contribution: replacing the pretrained LongNet encoder with a randomly initialized one dropped average cancer subtyping AUROC from 0.903 to 0.886 (P < 2.0 × 10⁻³), and removing LongNet entirely in favor of ABMIL-only aggregation caused further degradation [s:020]. Pretraining on Prov-Path outperformed pretraining the same architecture on TCGA, confirming data quality matters [s:016]. DINOv2 pretraining outperformed SimCLR and masked autoencoder alternatives [s:016]. However, performance on mutation prediction was substantially lower than on subtyping, suggesting pathology image information alone may be insufficient for certain mutations [s:027]. The model currently operates at 20× magnification; a larger magnification would quadruple the number of tiles, potentially exceeding LongNet's effective context window [s:027]. The vision–language extension showed larger improvement on mutation prediction than subtyping, but zero-shot mutation prediction remains an early-stage capability [s:025].
