@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5864935",
+  "md_path": "streams/earth-climate/solved/2018-evidence-that-the-great-pacific-garbage-patch-is-rapidly-accumulatin-pmc-5864935.md",
+  "md_sha256": "1be2a53784ebaab4d21f4f8e1821956ec67aa0ace629246e0d8d487b64d864c1",
+  "source_sha256": "b72d0d26a64a61b419e8ae2e8f40597f72496cb598a610b7f035cbfab1101811",
+  "canonical_title": "Evidence that the Great Pacific Garbage Patch is rapidly accumulating plastic",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:59:21.474847+00:00"
+}
