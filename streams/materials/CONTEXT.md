@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:37 UTC] `ARXIV-1210.0462` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
 - [2026-12-09 00:39 UTC] `ARXIV-1208.6110` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 00:44 UTC] `ARXIV-2111.01886` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 00:52 UTC] `ARXIV-2111.13395` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:32 UTC] `ARXIV-1911.03703` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports a systematic ARPES and DFT study of the electronic band structure of EuIn₂As₂ across its magnetic phase transition. While
 - [2026-12-09 01:36 UTC] `ARXIV-0811.4412` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 01:36 UTC] `ARXIV-0802.2389` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
+- [2026-12-09 01:39 UTC] `ARXIV-1703.05892` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
