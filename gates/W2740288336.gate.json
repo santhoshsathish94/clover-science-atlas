@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2740288336",
+  "md_path": "streams/economics/solved/2017-does-bitcoin-hedge-global-uncertainty-evidence-from-wavelet-based-qu-w2740288336.md",
+  "md_sha256": "be2db0f3a64851982ffdf924c16dda8063309f5a7ba5d36e5252c2fdec604915",
+  "source_sha256": "0a27488dffc6dec7f8ad8bd5f0618280315ced8d737ed94684f81dce17293dfe",
+  "canonical_title": "Does Bitcoin hedge global uncertainty? Evidence from wavelet-based quantile-in-quantile regressions",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:12:50.893541+00:00"
+}
