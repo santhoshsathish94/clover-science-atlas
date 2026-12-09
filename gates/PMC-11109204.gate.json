@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11109204",
+  "md_path": "streams/engineering/solved/2024-physics-informed-neural-network-for-lithium-ion-battery-degradation-pmc-11109204.md",
+  "md_sha256": "689d095bf5f6f7fec97b75cb3faf0909b28002cbfac9de7f8e8ed09bfa0741ed",
+  "source_sha256": "64ce613eac87b5e8ede21c046f1174258c858f6e6736c19af520b81f56d17c25",
+  "canonical_title": "Physics-informed neural network for lithium-ion battery degradation stable modeling and prognosis",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:52:44.946832+00:00"
+}
