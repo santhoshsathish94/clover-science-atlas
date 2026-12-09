@@ -12,127 +12,131 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 0f2f0d2a2ea24f98c5b77c4d4b7c9323814a32f0860a19366ec92b4603223f6b
-one_sentence_insight: The inverse standard deviation of zero-temperature formation energies across randomized
-  supercell configurations reliably predicts which multi-metal carbide compositions form single-phase
-  crystals.
-the_trick: Instead of computing full thermodynamic entropy via expensive Monte Carlo or CALPHAD, generate
-  49 random 10-atom supercell configurations per composition, compute their DFT formation enthalpies,
-  and take the inverse of the standard deviation σ as a synthesizability proxy. A narrow energy spectrum
-  means low cost to access metastable configurations, which promotes configurational disorder at finite
-  temperature and single-phase stability.
-counterfactual: Without the EFA descriptor, screening 56 five-metal carbide compositions would have required
-  prohibitively expensive full free-energy calculations (Wang-Landau Monte Carlo or nested sampling) for
-  each candidate, or CALPHAD parameterizations that depend on existing experimental data—circular for
-  discovering entirely new compositions.
+one_sentence_insight: The inverse standard deviation of zero-temperature DFT formation enthalpies across
+  random supercell configurations predicts which five-metal carbide compositions form single-phase high-entropy
+  solids.
+the_trick: Instead of computing full finite-temperature free energies, the authors generate 49 random
+  10-atom-cell configurations per composition, compute only their zero-temperature DFT formation enthalpies,
+  and take the standard deviation σ of that energy spectrum. The descriptor EFA = 1/σ captures configurational
+  entropy propensity because a narrow energy spread means many metastable configurations are thermally
+  accessible, promoting single-phase disorder at synthesis temperature.
+counterfactual: Without EFA, screening 56 five-metal carbide compositions would require prohibitively
+  expensive Monte Carlo or nested-sampling entropy calculations, or depend on CALPHAD databases that lack
+  experimental thermodynamic data for these novel systems.
 enabling_conditions:
-- AFLOW-POCC algorithm can systematically enumerate unique symmetry-distinct configurations on a known
-  parent lattice (rock-salt Fm3̄m)
-- DFT with PBE functional and dense k-point meshes (≥8000 k-points per reciprocal atom) provides accurate
-  zero-temperature formation enthalpies for small supercells
-- The parent crystal structure (rock-salt) is known a priori, allowing configuration generation on a fixed
-  lattice
-- Spark-plasma sintering at 2200 °C under 30 MPa provides sufficient thermal activation for entropy-stabilized
-  phase formation during synthesis
+- Rock-salt parent lattice (Fm-3m,
+- AFLOW-POCC Hermite normal form superlattice generation enables systematic enumeration of distinct 10-atom-cell
+  configurations
+- VASP DFT with PBE-GGA and dense k-point meshes yields reliable zero-temperature formation enthalpies
+  at tractable cost
+- Eight candidate refractory metals (Hf, Nb, Mo, Ta, Ti, V, W, Zr) span a chemically coherent set with
+  compatible atomic radii and electronic structure
+- Ball milling and spark plasma sintering at 2200 °C provide a uniform experimental protocol enabling
+  fair XRD comparison across compositions
 problem_structure:
-  objects: N-metal carbide compositions drawn from a pool of 8 refractory metals (Hf, Nb, Mo, Ta, Ti,
-    V, W, Zr) plus carbon, each candidate represented as a set of 49 configurationally randomized 10-atom
-    supercells on the rock-salt lattice with DFT-computed formation enthalpies.
-  unknown: A binary classification map from each 56-member composition set to {single-phase, multi-phase},
-    or equivalently a continuous ranking of synthesizability.
-  constraints: 'All candidates share the same rock-salt parent structure (spacegroup Fm3̄m, #225) with
-    metal occupancy 0.2 and carbon occupancy 1.0; configurations must be symmetry-distinct; DFT energies
-    are zero-temperature only (no explicit vibrational or electronic entropy).'
-  objective: Maximize predictive accuracy of single-phase formation using a descriptor computable from
-    zero-temperature DFT energies alone, avoiding full free-energy integration.
-  regime: Zero-temperature DFT regime on small (10-atom) supercells; finite-temperature entropy effects
-    are inferred indirectly from the energy spectrum spread rather than computed explicitly.
-  invariants: The parent lattice symmetry (Fm3̄m) and stoichiometric constraint (5 metals at 0.2 occupancy,
-    C at 1.0) are fixed across all candidates; the EFA descriptor depends only on the distribution of
-    formation enthalpies, not on any single configuration's absolute energy.
+  objects: Five-metal carbide compositions drawn from eight candidate transition metals on a rock-salt
+    lattice, each represented by an ensemble of 49 random 10-atom-cell supercell configurations with associated
+    zero-temperature DFT formation enthalpies.
+  unknown: A scalar ranking (EFA = 1/σ) for each of 56 five-metal compositions that predicts whether the
+    composition will form a homogeneous single-phase high-entropy carbide at synthesis temperature.
+  constraints: 'Each configuration must be a distinct symmetry-inequivalent arrangement of five cations
+    on the rock-salt cation sublattice with carbon at full occupancy; formation enthalpies are zero-temperature
+    values; the parent lattice is fixed as rock-salt (Fm-3m, #225).'
+  objective: Maximize predictive accuracy of single-phase formation by finding a cheap, computable descriptor
+    that correlates with experimental phase homogeneity (measured via lattice distortion ε from Williamson–Hall
+    XRD analysis).
+  regime: Finite-temperature configurational disorder in equimolar or near-equimolar five-component refractory
+    metal carbides at synthesis temperatures near 2200 °C, screened computationally at T = 0 K.
+  invariants: 'The rock-salt parent lattice symmetry (Fm-3m, #225) and the number of configurations per
+    composition (49) are held fixed; the DFT functional (PBE-GGA) and computational parameters are uniform
+    across all compositions, ensuring EFA values are directly comparable.'
 failed_attempts:
-- approach: Wang-Landau Monte Carlo or nested sampling for full free-energy computation
+- approach: Monte Carlo with Wang-Landau sampling or nested sampling for full free-energy computation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Entropy is described as "a very difficult quantity to parameterize when searching through
-    the immense space of candidates" even with these efficient computational methods, making per-candidate
-    screening prohibitively expensive across 56 compositions.
+  why_it_failed: Configurational entropy requires sampling the full density of states above the ground
+    state, which scales exponentially with system size and composition complexity, making it computationally
+    infeasible for screening 56 distinct five-metal compositions.
   span: s:005
-- approach: CALPHAD (CALculation of PHAse Diagrams) thermodynamic modeling
+- approach: CALPHAD thermodynamic modeling
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: CALPHAD approaches are "dependent on the availability of sufficient experimental data,"
-    which is circular when the goal is discovering entirely new compositions with no prior experimental
-    measurements.
+  why_it_failed: CALPHAD depends critically on the availability of sufficient experimental thermodynamic
+    data, which does not exist for novel high-entropy carbide compositions that have never been synthesized
+    or characterized.
   span: s:005
 operator_interface:
   requires:
-  - A discrete combinatorial configuration space over a fixed lattice template with N >= 5 principal species
-    at known sublattice occupancies
-  - A fast scalar energy evaluator (e.g., DFT or surrogate) that can score individual configurations without
-    computing full free-energy surfaces
-  - Ability to enumerate or sample a representative set of randomized configurations on the target lattice
+  - A discrete set of candidate configurations sampled from a known parent lattice with known site-occupancy
+    probabilities
+  - A scalar energy functional (formation enthalpy or equivalent) computable per configuration at zero
+    temperature
+  - A combinatorial candidate space large enough that exhaustive entropy evaluation is infeasible
   produces:
-  - A scalar ranking score (inverse spectral spread) that orders candidate compositions by predicted single-phase
-    synthesizability
-  - A continuous descriptor in physical units (eV/atom)^-1 enabling threshold-based binary classification
+  - A scalar ranking descriptor (inverse spectral width) that orders candidates by propensity to form
+    homogeneous single-phase disordered structures at finite temperature
+  - A cheap surrogate for full free-energy or density-of-states computation, requiring only zero-temperature
+    energies
   conflicts_with:
-  - Systems where the ground-state energy is degenerate or ill-defined (e.g., competing polymorphs with
-    near-zero energy difference)
-  - Composition spaces where the number of distinct species is below the entropy-stabilization threshold
-    (N < 5), where configurational entropy is insufficient to stabilize a single phase regardless of spectral
-    spread
+  - Systems where the parent lattice assumption is invalid or where sublattice disorder on non-primary
+    sites dominates phase stability
+  - Systems where the energy landscape is multi-modal with distinct basins not captured by a single parent
+    lattice sampling
+  - Compositions where configurational entropy is not the dominant stabilizing mechanism (e.g., electronic
+    or magnetic ordering drives phase selection)
 operator_card:
-  operator_class: unclassified_novel
-  proposed_operator_class: inverse_spectral_spread_screening
-  abstract_form: 'Sample a finite ensemble of randomized configurations on a fixed lattice, compute a
-    scalar energy for each, and use the inverse of the ensemble''s standard deviation as a ranking score
-    that predicts which members of a combinatorial candidate space will form a homogeneous single-phase
-    outcome.
+  operator_class: probabilistic_method_or_concentration
+  abstract_form: 'Sample N random configurations from a combinatorial candidate space, compute a scalar
+    energy for each, and use the inverse of the energy distribution''s standard deviation as a cheap surrogate
+    for the propensity of the system to remain disordered at finite temperature.
 
     '
-  before_state: 'A large combinatorial space of N-component compositions on a shared lattice template,
-    with no fast way to determine which compositions will yield a single homogeneous phase versus multiphase
-    decomposition; full thermodynamic entropy computation is intractable for each candidate.
+  before_state: 'A large combinatorial space of M candidate compositions, each admitting exponentially
+    many microstates on a known parent lattice, with no tractable method to compute finite-temperature
+    free energies or configurational entropies.
 
     '
-  obstacle: 'The free-energy difference driving phase homogeneity depends on the full density of states
-    of a high-dimensional configuration space, which is exponentially expensive to compute exactly (via
-    Monte Carlo, nested sampling, or CALPHAD) and requires experimental calibration data that does not
-    exist for novel compositions.
+  obstacle: 'Exact configurational entropy requires sampling the full density of states above the ground
+    state, which scales exponentially with system size and composition complexity; experimental thermodynamic
+    databases are absent for novel compositions, blocking CALPHAD-style approaches.
 
     '
-  transformation: 'For each candidate composition, generate M random configurations on the lattice, compute
-    their zero-temperature formation energies, and take EFA = 1/σ where σ is the standard deviation of
-    the energy spectrum. Rank all candidates by EFA; high EFA (narrow spectrum) predicts single-phase
-    stability.
+  transformation: 'For each candidate composition, generate N random configurations on the parent lattice,
+    compute zero-temperature formation energies {H_i}, calculate σ = std({H_i}), and rank by EFA = 1/σ.
+    Narrow spectral width (high EFA) implies low energy cost to access metastable configurations, promoting
+    configurational randomness at synthesis temperature.
 
     '
-  invariant_exploited: 'A narrow energy spread across random configurations implies that many metastable
-    states are thermally accessible at low energy cost, which promotes configurational disorder and single-phase
-    stabilization at finite temperature—linking a zero-temperature spectral statistic to a finite-temperature
-    phase-stability outcome.
+  invariant_exploited: 'The width of the zero-temperature energy spectrum of random configurations serves
+    as a proxy for the density of accessible states near the ground state; a narrow spectrum implies a
+    high density of low-energy metastable states, which at finite temperature maps to entropic stabilization
+    of disorder—a concentration-of-measure argument linking spectral dispersion to configurational accessibility.
 
     '
-  cost_paid: 'M full energy evaluations per candidate (M = 49 in the source, each requiring DFT relaxation
-    with dense k-point grids); the 10-atom supercell is the minimum stoichiometric cell and may under-resolve
-    the true thermodynamic density of states, introducing a systematic finite-size approximation error.
+  cost_paid: 'N DFT single-point calculations per candidate composition (N = 49 in the source), plus combinatorial
+    enumeration of random supercell configurations; the descriptor is a zero-temperature proxy and does
+    not capture vibrational, electronic, or finite-temperature entropic contributions beyond the spectral-width
+    heuristic.
 
     '
   preconditions:
-  - All candidate compositions share a common lattice template and sublattice structure so that random
-    configurations are comparable
-  - The scalar energy evaluator is deterministic and reproducible across configurations of the same composition
-  - The number of principal species N is large enough that configurational entropy can compete with enthalpic
-    ordering tendencies
+  - A single parent lattice structure with known site symmetries and occupancy constraints must be identifiable
+    for all candidate compositions
+  - The scalar energy functional must be computable at zero temperature with controlled numerical error
+    (e.g., DFT with consistent settings)
+  - The number of sampled configurations N must be large enough for the standard deviation to converge
+    as a stable statistic
+  - Configurational entropy must be the dominant or a significant stabilizing mechanism for single-phase
+    formation
   failure_modes:
-  - Compositions with off-stoichiometry or vacancy-driven stabilization (e.g., sub-stoichiometric carbon)
-    are not captured because the descriptor assumes fixed sublattice occupancies
-  - Finite supercell size underestimates the true spectral spread, potentially mis-ranking compositions
-    whose energy distributions have long tails only visible at larger cell sizes
-  - The descriptor is a zero-temperature proxy; systems where vibrational or magnetic entropy dominates
-    phase stability will be mis-ranked
-  - Williamson-Hall lattice-distortion validation is only reliable for similarly processed samples, limiting
-    cross-lab reproducibility of the correlation
+  - If the parent lattice assumption is wrong (e.g., multiple competing parent structures exist), the
+    sampled configurations miss the true low-energy manifold and σ becomes uninformative
+  - If phase stability is driven by non-configurational mechanisms (electronic, magnetic, covalent bonding
+    order), the spectral width of random configurations does not capture the relevant physics
+  - The descriptor is a relative ranking tool, not an absolute predictor; it cannot distinguish between
+    compositions that are both marginally stable without experimental calibration
+  - Carbon or interstitial sublattice disorder, if significant, is not captured when only primary-site
+    occupancies are randomized
 sources:
 - id: PMC-6255778
   title: High-entropy high-hardness metal carbides discovered by entropy descriptors
@@ -141,99 +145,100 @@ solves:
 - P-high-entropy-high-hardness-metal-carbides-discovered-by-
 uses:
 - random-configuration-spectral-sampling
-- inverse-standard-deviation-as-synthesizability-proxy
-- combinatorial-space-ranking-via-cheap-descriptor
+- inverse-dispersion-as-stability-rank
 breaks_obstacle:
-- intractable-entropy-computation-in-large-composition-space
-- circular-dependency-on-experimental-data-for-novel-candidates
+- exponential-scaling-of-entropy-computation
+- missing-experimental-thermodynamic-database
 depends_on: []
-combines_with:
-- PMC-5988827
+combines_with: []
 provenance:
+  memory_snapshot_sha: d8965b8fe6b7
   domain_engineer:
     role: eng-06
-    exec_on: eng-06
-    box: BoxB
-    port: '19006'
-    tok_s: 49.25
+    exec_on: eng-15
+    box: BoxD
+    port: '19015'
+    tok_s: 52.51
   clarity_editor:
     role: eng-08
     exec_on: eng-14
     box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-13
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-15
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-13
+    box: BoxD
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** The standard deviation of the energy spectrum of configurationally randomized structures—termed the Entropy-Forming-Ability (EFA) descriptor—reliably predicts which five-metal carbide compositions will form homogeneous single-phase crystals versus multi-phase mixtures [s:006][s:008].
-- **The Trick:** Rather than computing full thermodynamic entropy via expensive Monte Carlo or CALPHAD, the authors compute only the zero-temperature energy spread σ of 49 randomly generated 10-atom supercell configurations per composition and take its inverse as a synthesizability proxy: narrow spectrum → high EFA → single phase likely [s:007][s:008][s:010].
-- **Counterfactual:** Without the EFA descriptor, screening 56 five-metal carbide compositions would have required brute-force Monte Carlo or nested-sampling entropy calculations, which are "a very difficult quantity to parameterize when searching through the immense space of candidates" [s:005].
+- **One-Sentence Insight:** The standard deviation σ of the energy spectrum of configurationally randomized carbide supercells, inverted as EFA = σ⁻¹, quantitatively predicts which five-metal compositions will form homogeneous high-entropy single phases at synthesis temperature [s:008][s:020].
+- **The Trick:** Rather than computing full free energies via Monte Carlo or CALPHAD, the authors compute only zero-temperature DFT formation enthalpies for 49 random 10-atom-cell configurations per composition and use their spectral width as a proxy for configurational entropy propensity [s:006][s:007].
+- **Counterfactual:** Without EFA, screening 56 five-metal carbide compositions would require prohibitively expensive Monte Carlo or nested-sampling entropy calculations, or depend on CALPHAD databases that lack sufficient experimental data for these novel systems [s:005].
 
 ## 1. What Was the Problem?
 
-High-entropy materials—crystalline single phases stabilized by configurational entropy with five or more principal elements—exhibit remarkable properties including yield stress >1 GPa, high hardness, and superconductivity [s:003]. However, the combinatorial space of possible compositions is enormous, making it extremely difficult to predict which combinations will actually form a homogeneous single phase versus decomposing into multiple secondary phases [s:002]. For refractory metal carbides specifically, known super-hard transition metal carbides have been studied since the 1930s, and compositions like Ta₄HfC₅ exhibit melting points near 4263 K [s:004]. The challenge was to computationally screen the space of five-metal carbides from eight refractory metals (Hf, Nb, Mo, Ta, Ti, V, W, Zr) plus carbon—yielding 56 possible compositions—and identify which ones would experimentally succeed [s:010].
+The combinatorial explosion of possible high-entropy materials makes it extremely difficult to predict which multi-component compositions will actually form a single-phase disordered crystal stabilized by configurational entropy [s:002]. For refractory metal carbides specifically, the space of possible five-metal combinations from eight candidate metals (Hf, Nb, Mo, Ta, Ti, V, W, Zr) yields 56 distinct compositions, each requiring expensive ab-initio evaluation to determine synthesizability [s:010]. Super-hard transition metal carbides are known since the 1930s to exhibit solid solution and high melting temperatures, with Ta₄HfC₅ reaching T_m ~ 4263 K, yet systematic computational discovery of new compositions remained blocked [s:004]. The challenge is both fundamental—entropy is difficult to parameterize computationally—and practical: experimental synthesis of wrong candidates wastes resources on multi-phase products [s:005][s:006].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-The fundamental bottleneck is entropy itself: it is "a very difficult quantity to parameterize when searching through the immense space of candidates" even with efficient computational methods like Wang-Landau Monte Carlo or nested sampling [s:005]. CALPHAD approaches have been applied successfully but are "dependent on the availability of sufficient experimental data," which is circular for discovering entirely new compositions [s:005]. Without a fast, data-free descriptor that captures whether a given N-metal composition will disorder or order, each candidate would require prohibitively expensive full free-energy calculations. The paper notes that for carbides, the metal carbide precursors have "very strong covalent/ionic bonds" and are enthalpy-stabilized, making the entropic stabilization even harder to predict from first principles alone [s:014].
+Entropy is a very difficult quantity to parameterize when searching through immense candidate spaces, even with efficient computational methods like Monte Carlo with Wang-Landau sampling or nested sampling formalisms [s:005]. CALPHAD has been applied successfully to some systems but depends critically on the availability of sufficient experimental thermodynamic data, which does not exist for novel high-entropy carbide compositions [s:005]. The hindrance is that configurational entropy requires sampling the full density of states above the ground state, which scales exponentially with system size and composition complexity [s:007]. Without a cheap, reliable descriptor that captures the underlying mechanism of single-phase formation propensity, high-throughput computational screening of the 56 five-metal carbide compositions was infeasible [s:006].
 
 ## 3. What Solution Worked
 
-The authors formulated the Entropy-Forming-Ability (EFA) descriptor, defined as the inverse of the standard deviation σ of the energy spectrum of configurationally randomized structures above the zero-temperature ground state [s:008]. For each of the 56 five-metal compositions, the AFLOW-POCC algorithm generated 49 distinct 10-atom-cell configurations using Hermite normal form superlattices, and DFT (PBE functional, ≥8000 k-points per reciprocal atom) computed each configuration's formation enthalpy [s:010][s:031]. The EFA is then EFA(N) ≡ {σ[spectrum(Hᵢ(N))]_{T=0}}⁻¹, measured in (eV/atom)⁻¹ [s:008]. Nine compositions were selected for experimental synthesis: three highest-EFA, two lowest-EFA, and four intermediate [s:010]. Experiment confirmed that the top six EFA compositions formed single rock-salt phases while the bottom three showed multiple secondary phases [s:017].
+The authors formulated the Entropy-Forming-Ability (EFA) descriptor, defined as EFA(N) ≡ {σ[spectrum(H_i(N))]_{T=0}}⁻¹, where σ is the standard deviation of formation enthalpies across 49 randomly generated 10-atom-cell configurations for each N-metal composition [s:008]. A narrow energy spectrum implies low energy cost for accessing metastable configurations, promoting randomness at finite temperature (high EFA), while a wide spectrum suggests strong preference for ordered phases (low EFA) [s:006][s:009]. The descriptor is measured in (eV/atom)⁻¹ and was computed for all 56 five-metal compositions using AFLOW-POCC Hermite normal form superlattice generation and VASP DFT with PBE functional [s:010][s:031]. Nine candidates spanning the full EFA range were selected for experimental synthesis via ball milling and spark plasma sintering at 2200 °C [s:010][s:036].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Generate configurations:** For each five-metal composition, AFLOW-POCC produces 49 unique 10-atom supercell configurations on the rock-salt lattice (spacegroup Fm3̄m, #225), with each metal at 0.2 occupancy and carbon at 1.0 occupancy [s:030].
-2. **Compute DFT energies:** Each configuration is fully relaxed using PBE/GGA with projector augmented-wave potentials and ≥8000 k-points per reciprocal atom [s:031].
-3. **Calculate EFA:** The standard deviation σ of the 49 formation enthalpies is computed; EFA = 1/σ [s:008]. A narrow energy spread means low cost to access metastable configurations, promoting configurational disorder at finite temperature [s:007].
-4. **Screen compositions:** All 56 compositions are ranked by EFA; the top candidates (e.g., MoNbTaVWC₅ at EFA = 125 (eV/atom)⁻¹) are predicted to form single phases [s:010].
-5. **Synthesize and validate:** Nine candidates are ball-milled and spark-plasma sintered at 2200 °C under 30 MPa [s:036]. XRD confirms six single-phase and three multi-phase results, matching EFA predictions [s:017].
-6. **Quantify homogeneity:** Williamson–Hall analysis of XRD peak broadening extracts lattice distortion ε, which correlates with EFA⁻¹ at Pearson r = 0.97 and Spearman ρ = 0.98 [s:020].
-7. **Mechanical enhancement confirmed:** Nanoindentation shows HfNbTaTiZrC₅ achieves 32 GPa hardness—almost 50% above the rule-of-mixtures prediction from binary precursors—demonstrating disorder-enhanced hardening [s:028].
+1. **Configuration generation:** AFLOW-POCC generates 49 distinct 10-atom-cell configurations per five-metal composition from the rock-salt parent lattice (Fm3̄m, #225), with each cation site having 0.2 occupancy probability for each of five metals and carbon at full occupancy [s:030].
+2. **DFT energy evaluation:** Each configuration's formation enthalpy is computed using VASP with PBE-GGA, projector augmented wave potentials, ≥8000 k-points per reciprocal atom, and plane-wave cutoff ≥1.4× constituent pseudopotential values [s:031].
+3. **EFA computation:** The standard deviation σ of the 49 formation enthalpies is calculated; EFA = 1/σ ranks compositions by propensity to form single-phase high-entropy carbides [s:008][s:009].
+4. **Experimental validation:** Nine compositions (3 highest EFA, 2 lowest EFA, 4 intermediate) are ball-milled and SPS-sintered at 2200 °C; XRD confirms six form single rock-salt phases while three show secondary phases [s:010][s:017].
+5. **Correlation quantification:** Williamson–Hall analysis of XRD peak broadening yields lattice distortion ε; the Pearson correlation of EFA⁻¹ with ε is 0.97 and Spearman rank correlation is 0.98, confirming EFA as a reliable synthesizability descriptor [s:020].
+6. **Mechanical enhancement:** Disorder-enhanced hardness reaches 32 GPa for HfNbTaTiZrC₅ (~50% above Rule-of-Mixtures prediction) and 33 GPa for HfTaTiWZrC₅, exceeding binary precursor values [s:028][s:022].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-Consider a toy system with 5 configurations whose formation enthalpies (in eV/atom) above the ground state are [0, 0.02, 0.05, 0.03, 0.01]. The EFA is the inverse of their standard deviation [s:008]. A narrow spread (small σ) gives a large EFA, predicting high propensity for single-phase formation [s:009]. We verify the formula EFA = 1/σ where σ = √(Σgᵢ(Hᵢ − H̄)²/Σgᵢ) with all degeneracies gᵢ = 1 [d:toy_check].
+Consider a toy system with three configurations having formation enthalpies H₁ = 0.10, H₂ = 0.20, H₃ = 0.30 eV/atom (shifted so ground state is at zero). The EFA descriptor is the inverse of their standard deviation [s:008]. We verify the formula EFA = 1/σ where σ = √(Σ(Hᵢ − H̄)²/n) [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy energy spectrum (5 configurations, degeneracy = 1 each)
-H = np.array([0.0, 0.02, 0.05, 0.03, 0.01])
-g = np.ones(len(H))  # equal degeneracy
+# Toy formation enthalpies (eV/atom) for 3 configurations
+H = np.array([0.10, 0.20, 0.30])
 
-# Compute weighted mean and standard deviation per Eq. 2
-H_mean = np.sum(g * H) / np.sum(g)
-sigma = np.sqrt(np.sum(g * (H - H_mean)**2) / np.sum(g))
+# Compute mean and standard deviation
+H_mean = np.mean(H)
+sigma = np.sqrt(np.sum((H - H_mean)**2) / len(H))
 
 # EFA is inverse of sigma
 EFA = 1.0 / sigma
 
-# Verify against exact values computed from the array above
-assert abs(sigma - 0.017204650534085254) < 1e-12, f"sigma mismatch: {sigma}"
-assert abs(EFA - 58.12381937190964) < 1e-10, f"EFA mismatch: {EFA}"
-print(f"Toy EFA = {EFA:.11f} (eV/atom)^-1, sigma = {sigma:.15f} eV/atom")
+# Verify: mean = 0.20, sigma = sqrt(((0.1)^2 + 0 + (0.1)^2)/3) = sqrt(0.02/3)
+expected_sigma = np.sqrt(0.02 / 3.0)
+expected_EFA = 1.0 / expected_sigma
+
+assert np.isclose(sigma, expected_sigma, rtol=1e-12), f"sigma mismatch: {sigma}"
+assert np.isclose(EFA, expected_EFA, rtol=1e-12), f"EFA mismatch: {EFA}"
+# EFA ≈ 12.12 (eV/atom)^-1 for this toy system
+print(f"Toy EFA = {EFA:.4f} (eV/atom)^-1")
 ```
 [d:toy_check]
 
 ## 6. Verification & Where It Breaks
 
-The EFA descriptor was validated experimentally: six of nine synthesized compositions formed single rock-salt phases, and the three multi-phase failures all had the lowest EFA values (37–38 (eV/atom)⁻¹) [s:010][s:017]. The Pearson correlation of EFA⁻¹ with measured lattice distortion ε is 0.97, confirming the descriptor captures relative synthesizability [s:020]. However, the Williamson–Hall analysis "does not provide particularly accurate absolute values of ε" and is only effective for comparing similarly processed samples [s:020]. The descriptor also does not account for carbon stoichiometry variations—MoNbTaVWC₅ forms as a sub-stoichiometric MoNbTaVWC₅₋ₓ with beneficial carbon vacancies that provide additional entropy stabilization [s:021]. The computational models for Vickers hardness (Chen, Teter, Tian) "do not take into account phenomena such as plastic deformation, slip planes, and lattice defects," so they underestimate experimental hardness in disordered systems [s:034][s:024]. Finally, the 10-atom supercell size is the minimum needed for stoichiometry but may not fully capture the thermodynamic density of states—larger cells would give more accurate spectra [s:007][s:030].
+The EFA descriptor was validated experimentally: six of nine synthesized compositions formed single rock-salt phases, with the three lowest-EFA compositions (HfMoVWZrC₅ at 37 (eV/atom)⁻¹, HfMoTiWZrC₅ at 38 (eV/atom)⁻¹, and HfMoTaWZrC₅) showing multiple secondary phases in XRD [s:010][s:017]. The Pearson correlation of 0.97 between EFA⁻¹ and lattice distortion ε confirms quantitative predictive power [s:020]. However, the Williamson–Hall formalism does not provide particularly accurate absolute values of ε, only relative homogeneity comparisons between similarly processed samples [s:020]. The descriptor assumes the rock-salt parent lattice and does not account for carbon sublattice disorder or reciprocal systems like Ta_xHf_{1−x}C_{1−y} [s:014]. Additionally, computational hardness models (Chen, Teter, Tian) do not consider plastic deformation mechanisms in inhomogeneous systems and thus underestimate experimental values, meaning the mechanical enhancement from disorder is not captured by EFA alone [s:024][s:034].
