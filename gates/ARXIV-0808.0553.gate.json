@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0808.0553",
+  "md_path": "streams/physics/solved/2009-cold-streams-in-early-massive-hot-haloes-as-the-main-mode-of-galaxy-arxiv-0808.0553.md",
+  "md_sha256": "ecd4e34f73042841609ba8c15e97df7ceff18773f388de7ecd0057fd01d0cba5",
+  "source_sha256": "e1248d90f74b0ada12b3cafb54e781744484e980b0ab2e259a5744f4789c362c",
+  "canonical_title": "Cold streams in early massive hot haloes as the main mode of galaxy formation",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:15:46.902306+00:00"
+}
