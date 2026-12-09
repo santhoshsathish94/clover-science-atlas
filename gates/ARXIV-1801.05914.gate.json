@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1801.05914",
+  "md_path": "streams/mathematics/solved/2018-the-de-bruijn-newman-constant-is-non-negative-arxiv-1801.05914.md",
+  "md_sha256": "7f096739e875084b70b2cdfdcf5e052587c22c92568f5401b517834d69cd9bb0",
+  "source_sha256": "f077e6b757ef1fe680db92ad2f7a6329d4e740aeebe68e9efae11d060c75657b",
+  "canonical_title": "The De Bruijn-Newman constant is non-negative",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": []
+}

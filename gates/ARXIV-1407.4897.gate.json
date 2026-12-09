@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "ARXIV-1407.4897",
   "md_path": "streams/mathematics/solved/2014-variants-of-the-selberg-sieve-and-bounded-intervals-containing-many-arxiv-1407.4897.md",
-  "md_sha256": "8c1353d16b9bee0998a5a15dac94df363661884423740aa5ce7e4827e35f6873",
+  "md_sha256": "2f1d202fd55a08a4ea63310994a057a6ae451b40d8db4e1279cb2cc974f1253c",
   "source_sha256": "070ddeb64cd322f9d7d5bab272cd3e83d97fcea5ce64aff7ed5fbf3722b93f9a",
   "canonical_title": "Variants of the Selberg sieve, and bounded intervals containing many primes",
   "canonical_year": 2014,
-  "epistemic_status": "claimed_preprint",
+  "epistemic_status": "proved",
   "passed": true,
   "pillars": {
     "identity_verified": true,

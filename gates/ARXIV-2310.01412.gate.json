@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2310.01412",
   "md_path": "streams/engineering/solved/2024-drivegpt4-interpretable-end-to-end-autonomous-driving-via-large-lang-arxiv-2310.01412.md",
-  "md_sha256": "ee716f57cf5237c98b26f654460786f9959ad97ef842b3aebe5fc0079fc711d0",
+  "md_sha256": "a8e88d559b69f2f5e27bd5ffbb67bf8f50454d509c849c2fa96a2c66f8711109",
   "source_sha256": "3b98de8cd163e7e253f8e6520e4f479065b921d73fc5ad9bc4148295b8be60f5",
   "canonical_title": "DriveGPT4: Interpretable End-to-End Autonomous Driving Via Large Language Model",
   "canonical_year": 2024,

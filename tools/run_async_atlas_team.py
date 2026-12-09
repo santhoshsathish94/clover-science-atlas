@@ -982,10 +982,10 @@ def discovery_scout_loop(state: TeamState) -> None:
                     (f"{macro_ctx}\n\n" if macro_ctx else "") +
                     f"Focused Under-Explored Operator Family for This Cycle: `{focus_op}` (compare ONLY pairs from >=2 DISTINCT scientific streams; do NOT re-propose saturated H1 nuisance-orthogonalization!):\n{cards_summary}\n\n"
                     f"Current Candidate/Tested Hypotheses:\n{json.dumps(hyps, indent=2)}\n\n"
-                    "Propose up to 2 rigorous cross-stream `candidate_analogy` hypotheses ONLY where all 5 operator slots align (explicitly reject false surface analogies and NEVER repeat any `[math_falsified]` analogy listed above!). "
+                    "Propose EXACTLY 1 deeply verified cross-stream `candidate_analogy` hypothesis ONLY where all 5 operator slots align (explicitly reject false surface analogies and NEVER repeat any `[math_falsified]` analogy listed above!). "
                     "For EACH hypothesis, include ONE self-contained ```python\n# [d:xstream_test]\nimport numpy as np\n...\nassert ...\n``` falsification script using ONLY `numpy`/`sympy`/stdlib (NO `scipy`!) that tests both the invariant AND where it breaks."
                 )
-                scout_md, _ = call_role(state, "eng-19", [{"role": "user", "content": prompt}], session_id=f"scout_{cur_t}", max_tokens=1900, pool_candidates=["eng-19"])
+                scout_md, _ = call_role(state, "eng-19", [{"role": "user", "content": prompt}], session_id=f"scout_{cur_t}", max_tokens=2600, pool_candidates=["eng-19"])
                 with PG.rw_conn() as _sc_conn:
                     _s_seq = _sc_conn.cursor().execute("SELECT nextval('scout_snapshot_seq')").fetchone()[0]
                     _sc_conn.commit()
