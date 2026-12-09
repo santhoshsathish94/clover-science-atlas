@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2172143163",
+  "md_path": "streams/engineering/solved/2010-finite-time-consensus-problems-for-networks-of-dynamic-agents-w2172143163.md",
+  "md_sha256": "986a513f5d4780156b800ce98cd687fe0ab53dbf36227c7f363abb3f893e7ba3",
+  "source_sha256": "a76e62eb33d708f13432a68a76d255b673fe38b4b52e09efe42c7f4ebbb7d849",
+  "canonical_title": "Finite-Time Consensus Problems for Networks of Dynamic Agents",
+  "canonical_year": 2010,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:38:19.149836+00:00"
+}
