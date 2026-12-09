@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-10635526",
   "md_path": "streams/computer-science/solved/2023-srplot-a-free-online-platform-for-data-visualization-and-graphing-pmc-10635526.md",
-  "md_sha256": "4defc99e46ba3465ea35e57b59b0803a3d8a2734aa1c67da1bd66cb26dbfbf87",
+  "md_sha256": "2170cda528d12617c6ed0645ec20cb337436c0d5b9766086bd5446f065d2f957",
   "source_sha256": "cbf2f5e98913d42c1ce8780024634215d53f01d8f309800a9a185f1f07d09916",
   "canonical_title": "SRplot: A free online platform for data visualization and graphing",
   "canonical_year": 2023,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:34:11.716626+00:00"
+  "verified_at": "2026-12-09T06:55:25.381033+00:00"
 }

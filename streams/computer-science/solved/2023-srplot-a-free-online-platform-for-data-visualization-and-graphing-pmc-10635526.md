@@ -12,123 +12,133 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: cbf2f5e98913d42c1ce8780024634215d53f01d8f309800a9a185f1f07d09916
-one_sentence_insight: SRplot unifies over 120 biomedical plotting functions into one free browser-based
-  server, eliminating programming, licenses, and local compute barriers.
-the_trick: All computationally intensive plotting operations are executed server-side in Python and R,
-  so users need only a modern web browser and a text box for pasting formatted data. Graphs are generated
-  in real-time and downloadable in publication-quality bitmap or vector formats, collapsing dozens of
-  separate tools into a single integrated workflow with embedded genomic databases.
-counterfactual: Without server-side integration, wet-lab researchers would need to install, learn, and
-  sequentially operate dozens of separate R, Python, or Perl packages or purchase expensive commercial
-  software, each with steep learning curves and high local computational requirements. The integration
-  and accessibility gap between powerful plotting libraries and non-programmer users would remain unbridge.
+one_sentence_insight: SRplot unifies over 120 biomedical plotting functions into a single free browser-based
+  server, eliminating coding, software purchases, and local hardware barriers.
+the_trick: All computationally intensive plotting operations are executed server-side, so users need only
+  paste formatted data into a text box and click Submit to receive publication-quality graphs in real-time.
+  This shifts the entire computational and installation burden from the user's local machine to a centrally
+  maintained web server, making the tool accessible on any modern browser with no software purchase or
+  programming knowledge required.
+counterfactual: Without server-side consolidation, wet-lab biologists must install, learn, and sequentially
+  operate multiple separate packages—often dozens—for a single publication, each with steep learning curves
+  and high local computational requirements. The fragmentation forces users to purchase or download several
+  tools, each with its own interface, file format, and overhead.
 enabling_conditions:
-- High-performance server infrastructure capable of executing Python and R plotting modules in real-time
-  for concurrent users
-- Standardized text-box input format that abstracts away programming syntax for all 120+ plot types
-- Embedded server-side databases (genomes, transcriptomes, GO, KEGG, TCGA) eliminating separate data retrieval
-  steps
-- Continuous feedback loop from tens of thousands of stable users driving iterative optimization and function
-  updates
+- Server-side computation eliminates local hardware and installation barriers
+- Unified graphical user interface consolidates 120+ plotting modules behind a single browser entry point
+- Standardized tab-delimited input format with example files and default settings for every parameter
+- Embedded biomedical databases (genomes, transcriptomes, GO/KEGG, TCGA) hosted on the server
+- Multi-format publication-quality output (PNG, TIFF, PDF, SVG) generated in real-time
 problem_structure:
-  objects: Biomedical datasets (gene expression matrices, genomic coordinates, transcriptomic profiles,
-    network data) and their corresponding visualization specifications (plot type, style parameters, annotation
-    layers).
-  unknown: The mapping from a user's formatted tabular input plus style choices to a publication-ready
-    graph in bitmap or vector format, covering over 120 distinct plot types across biomedical domains.
-  constraints: Users must not require programming skills, local software installation, or high local computational
-    power; output must be publication-quality in standard formats (PNG, TIFF, PDF, SVG); input must follow
-    defined text-box formats; high-dimensional data is explicitly unsupported due to performance limits.
-  objective: Maximize accessibility and coverage of biomedical visualization functions while minimizing
-    the skill, cost, and infrastructure barrier for the target wet-lab researcher population.
-  regime: Small-to-medium tabular datasets typical of single-experiment biomedical studies; browser-based
-    interaction regime with server-side batch execution; not designed for big-data or high-dimensional
-    visualization workloads.
-  invariants: Each plot type has a fixed input format specification; bar heights and similar aggregate
-    statistics are deterministic arithmetic operations; embedded database references (genome builds, GO/KEGG
-    versions) remain consistent across sessions.
+  objects: Biomedical data matrices (gene expression values, SNP densities, genomic coordinates, clinical
+    survival times) and their corresponding visualization functions spanning genomics, transcriptomics,
+    epigenomics, population genetics, and clinical statistics.
+  unknown: A unified mapping from raw formatted data plus user-specified style parameters to publication-quality
+    graphical output across all common biomedical plot types.
+  constraints: Users possess no programming skills; local hardware may be low-powered; output must be
+    publication-ready in both bitmap and vector formats; input must be pasteable as plain text; the platform
+    must be free and require zero installation.
+  objective: Minimize the total number of distinct tools, coding steps, and computational resources a
+    researcher needs to produce all figures for a biomedical publication, while maximizing coverage of
+    plot types and output quality.
+  regime: Small-to-medium datasets typical of individual biomedical studies; tens of thousands of concurrent
+    users; browser-based interaction with real-time rendering latency targets.
+  invariants: Each plot type's mathematical mapping from data values to visual encoding (e.g., bar height
+    proportional to magnitude) is preserved exactly; output resolution and aspect ratio remain publication-grade
+    regardless of input size within performance limits.
 failed_attempts:
-- approach: Programming-language-based plotting tools (ggplot2, matplotlib, Perl scripts)
+- approach: Programming-language-based plotting packages (R/ggplot2, Python/matplotlib, Perl)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These tools offer extensive customization but require coding knowledge, command-line
-    proficiency, dependency management, and local computational overhead, creating a steep learning curve
-    that most wet-lab biologists cannot or will not overcome.
+  why_it_failed: These tools require coding knowledge and command-line proficiency, imposing a steep learning
+    curve rated 5 on a 1-to-5 scale that is inaccessible to wet-lab researchers who lack programming training.
   span: s:003
-- approach: Commercial GUI packages (Origin, Sigmaplot, Graphpad, Excel)
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Commercial packages are easier to use but cost hundreds of US dollars per license, still
-    lack integrated biomedical databases (genomes, GO, KEGG, TCGA), and do not provide an out-of-the-box
-    free browser-accessible solution covering the full breadth of biomedical plot types.
-  span: s:009
-- approach: Fragmented single-task bioinformatics tools requiring sequential operation
+- approach: Task-specific bioinformatics tools used sequentially
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Most bioinformatics tools are developed for specific tasks, forcing scientists to use
-    several or even dozens of different packages sequentially to prepare all graphs for a single paper,
-    with each tool having its own installation, interface, and learning curve.
+  why_it_failed: Most bioinformatics tools are developed for specific tasks, so scientists must use several
+    or even dozens of different packages sequentially to prepare all graphs for a single paper, each with
+    its own interface, file format, and computational overhead.
   span: s:003
-- approach: Local-execution graph generators producing uneditable figures
+- approach: Commercial desktop software (Origin, Sigmaplot, Graphpad)
   operator_class: prior_heuristic
-  failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Heavy computational tasks run locally take long time to finish, and regular graph generators
-    usually produce uneditable figures, leaving users without flexibility for iterative refinement of
-    graph features, annotations, and customizations.
-  span: s:013
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Commercial alternatives require hundreds of US dollars per license and are not out-of-the-box
+    web solutions, nor do they contain embedded biomedical databases, creating both financial and functional
+    barriers.
+  span: s:012
+- approach: Local-execution bioinformatics tools with high computational requirements
+  operator_class: prior_heuristic
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: When software runs locally it always has high computational requirements, and modification
+    of graph features and annotations remains quite sophisticated for an average user, making the regime
+    of low-resource wet-lab environments incompatible with the tool's demands.
+  span: s:003
 operator_interface:
   requires:
-  - Input data conforming to a predefined text-box format specification per plot type
-  - A modern web browser with network connectivity to the server
-  - Server-side availability of the selected plotting module and embedded databases
+  - A heterogeneous set of N >= 2 task-specific tools, each with its own interface, input format, and
+    computational overhead, addressing sub-problems of a single end-to-end workflow
+  - A target user population lacking programming or command-line expertise
+  - A server infrastructure capable of executing all computation-side operations on behalf of thin clients
   produces:
-  - Publication-quality graph in bitmap (PNG, TIFF) or vector (PDF, SVG) format
-  - Iteratively editable plot state allowing re-submission with modified data or style parameters
+  - A single browser-accessible unified interface exposing all N sub-task functions behind one consistent
+    input protocol (paste-formatted-data → submit → output)
+  - Publication-quality outputs in multiple raster and vector formats generated in real-time with zero
+    local compute requirement
   conflicts_with:
-  - High-dimensional or large-scale datasets exceeding server upload/processing performance thresholds
-  - Tasks requiring open-source code inspection or local offline execution
+  - Input data dimensionality or volume exceeding server-side performance thresholds (big-data latency)
+  - Tasks requiring post-hoc aesthetic refinement beyond the built-in parameter space (e.g., complex composite
+    figures needing external vector editors)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Collapse N heterogeneous, language-dependent computational tools into a single server-hosted,
-    GUI-mediated interface that maps formatted input to output artifacts without requiring the user to
-    master any underlying implementation language or dependency stack.
+  abstract_form: 'Consolidate N heterogeneous, mutually incompatible task-specific tools into a single
+    server-hosted unified interface that eliminates the user''s need to learn, install, or orchestrate
+    any individual tool, reducing the entire multi-tool workflow to one input-submit-output cycle.
 
     '
-  before_state: 'N distinct computational tools, each requiring separate installation, language-specific
-    coding proficiency, individual dependency management, and local hardware resources, producing outputs
-    in incompatible formats.
+  before_state: 'A fragmented ecosystem of N >= 2 specialized tools, each requiring separate installation,
+    distinct input formats, individual learning curves, and sufficient local compute resources; the user
+    must sequentially operate multiple tools to complete a single end-to-end task.
 
     '
-  obstacle: 'The integration and accessibility gap: powerful per-task tools exist but their combined learning
-    curve, installation overhead, licensing cost, and fragmented interfaces form a barrier that prevents
-    non-specialist users from completing end-to-end workflows.
+  obstacle: 'The structural fragmentation of the tool ecosystem creates a combinatorial usability barrier:
+    each tool solves a narrow sub-problem but imposes its own interface, dependency, and expertise cost,
+    so the aggregate cost of orchestrating N tools exceeds the cost of any single sub-problem, effectively
+    locking out non-expert users from the full workflow.
 
     '
-  transformation: 'Server-side hosting of all N tool back-ends behind a unified text-input / GUI-control
-    / artifact-output interface, so the user interacts with a single consistent interaction model regardless
-    of which underlying computation is invoked.
+  transformation: 'Abstract all N tool-specific interfaces into a single uniform input protocol (formatted
+    data → parameter panel → submit), relocate all computation to a centralized server, and expose the
+    full function set behind one graphical interface with default parameters, thereby reducing the user-facing
+    complexity from O(N) tool-specific workflows to O(1) unified interaction.
 
     '
-  invariant_exploited: 'The output contract (formatted data in → formatted artifact out) is uniform across
-    all N tools, allowing a single input-parsing and output-rendering layer to mediate arbitrarily diverse
-    back-end computations.
+  invariant_exploited: 'The output contract of each sub-task is a well-defined mapping from a standardized
+    input schema to a renderable artifact; this shared input-output contract is invariant across otherwise
+    heterogeneous tools and permits a single dispatch layer to subsume all N tools without loss of functional
+    coverage.
 
     '
-  cost_paid: 'All computation is shifted to a centralized high-performance server (infrastructure cost);
-    users are constrained by server throughput and cannot process datasets exceeding upload/execution
-    performance limits; the interface is closed-source, trading transparency for accessibility.
+  cost_paid: 'Server-side compute and maintenance cost scales with user concurrency and function breadth;
+    the unified interface sacrifices per-tool depth of customization (advanced aesthetic or analytical
+    parameters beyond the built-in set) and cannot handle arbitrarily large inputs due to server-side
+    performance ceilings.
 
     '
   preconditions:
-  - A sufficiently powerful centralized server exists to host and execute all back-end modules
-  - Each back-end tool exposes a well-defined input format and output artifact type
-  - Users have network connectivity and a modern web browser
+  - The N sub-task tools share a common output modality (e.g., all produce visual artifacts from tabular
+    or structured input) enabling a unified dispatch layer
+  - Server infrastructure is available and accessible to the target user population via standard network
+    protocols
+  - Each sub-task can be parameterized through a sufficiently small set of user-facing options to fit
+    a single consistent parameter panel
   failure_modes:
-  - High-dimensional or very large datasets cause server-side upload and processing timeouts, degrading
-    or blocking the interface
-  - Tasks requiring open-source auditability, offline operation, or deep programmatic customization exceed
-    the GUI abstraction boundary
-  - Novel plot types or analysis functions not yet implemented on the server are inaccessible until added
+  - Input data volume or dimensionality exceeds server-side throughput, causing latency or timeout (performance
+    ceiling)
+  - A sub-task requires iterative interactive refinement that cannot be expressed in the single submit-and-regenerate
+    loop
+  - The unified parameter space cannot represent the full expressiveness of any individual tool, forcing
+    users back to specialized tools for advanced use cases
 sources:
 - id: PMC-10635526
   title: 'SRplot: A free online platform for data visualization and graphing'
@@ -136,103 +146,86 @@ sources:
 solves:
 - P-srplot-a-free-online-platform-for-data-visualization-and
 uses:
-- server-side-computation-offload
-- graphical-user-interface-abstraction
-- embedded-database-integration
+- problem_reduction_or_unified_interface
 breaks_obstacle:
-- programming-skill-barrier-for-visualization
 - fragmented-toolchain-integration-gap
-- local-compute-resource-constraint
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: b133765745c7
+  memory_snapshot_sha: e71dd9a14667
   domain_engineer:
     role: eng-01
-    exec_on: eng-05
-    box: BoxB
-    port: '19005'
-    tok_s: 74.37
+    exec_on: eng-01
+    box: BoxA
+    port: '19001'
+    tok_s: 74.31
   clarity_editor:
     role: eng-08
-    exec_on: eng-02
+    exec_on: eng-01
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-01
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-00
+    box: BoxA
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
+    exec_on: eng-17
     box: BoxE
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-
-- **One-Sentence Insight:** SRplot collapses over 120 commonly used biomedical data visualization functions into a single, freely accessible, browser-based web server with a graphical user interface, eliminating the need for programming skills, expensive software licenses, or high local computing power [s:002][s:005].
-- **The Trick:** All computationally intensive plotting operations are executed server-side, so users only need a modern web browser and a text box for pasting formatted input data; graphs are generated in real-time and downloadable in publication-quality bitmap (PNG, TIFF) or vector (PDF, SVG) formats [s:008][s:011].
-- **Counterfactual:** Without SRplot's server-side integration, wet-lab researchers would need to install, learn, and sequentially operate dozens of separate packages (R, Python, Perl-based tools) or purchase commercial software costing hundreds of US dollars per license, each with steep learning curves and high local computational requirements [s:003][s:012].
+- **One-Sentence Insight:** SRplot collapses over 120 commonly used biomedical data visualization and graphing functions into a single, freely accessible, browser-based web server with a graphical user interface, eliminating the need for programming skills, software purchases, or high local computing power [s:002][s:005].
+- **The Trick:** All computationally intensive plotting operations are executed server-side, so users need only paste formatted data into a text box and click Submit to receive publication-quality graphs in real-time, downloadable as bitmap (PNG, TIFF) or vector (PDF, SVG) files [s:008][s:011].
+- **Counterfactual:** Without SRplot, wet-lab biologists must install, learn, and sequentially operate multiple separate packages—often dozens—for a single publication, each with steep learning curves and high computational requirements on local machines [s:003][s:012].
 
 ## 1. What Was the Problem?
-
-Data visualization and graphing are essential parts of scientific publications, yet existing tools create significant barriers for wet-lab researchers [s:003]. Many available packages are written in programming languages such as R, Python, and Perl, requiring coding knowledge and command-line proficiency that most biologists lack [s:003]. Some tools are difficult to install, lack easy-to-use interfaces, or are simply not user-friendly for those unfamiliar with programming languages [s:003]. Furthermore, most bioinformatics tools are developed for specific tasks, meaning scientists must use several or even dozens of different packages sequentially to prepare all graphs for a single paper [s:003]. When software runs locally, it demands high computational resources, and modifying graph features, annotations, and customizing output remains quite sophisticated for an average user [s:003]. Commercial alternatives like Excel, Origin, Sigmaplot, and Graphpad require hundreds of US dollars per license [s:012][s:009].
+Data visualization and graphing are essential parts of scientific publications, yet existing tools are limited by programming skill requirements, costs, and platform specificities [s:002]. Many tools are written in programming languages such as R, Python, and Perl and rely on coding knowledge and command-line environments, which are difficult for wet-lab researchers [s:003]. Most bioinformatics tools are developed for specific tasks, meaning scientists are always required to use several, or even dozens of different packages or tools sequentially to prepare all graphs used for a single paper [s:003]. When software runs locally, it always has high computational requirements, and modification of graph features and annotations remains quite sophisticated for an average user [s:003]. Commercial alternatives like Origin, Sigmaplot, and Graphpad always need hundreds of US dollars per license [s:012]. The core problem is a usability and integration gap: no single free, out-of-the-box tool existed that covered the full breadth of graph types needed for biomedical publications without requiring coding expertise [s:002][s:012].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-The bottleneck was not algorithmic complexity of individual plot types but rather the **integration and accessibility gap** between powerful plotting libraries and the target user population [s:003]. Existing solutions fell into two camps: (1) programming-language-based tools (ggplot2, matplotlib) that offer extensive customization but carry a learning curve rated 5 out of 5, requiring users to write code, manage dependencies, and handle local computational overhead [s:009]; and (2) commercial GUI packages (Origin, Sigmaplot, Graphpad) that are easier to use but cost hundreds of dollars per license and still lack integrated biomedical databases [s:009][s:012]. Neither camp provided an out-of-the-box, free, browser-accessible solution with embedded databases (genomes, transcriptomes, GO, KEGG, TCGA) [s:009]. Additionally, heavy computational tasks run locally take long time to finish, and regular graph generators usually produce uneditable figures, leaving users without flexibility for iterative refinement [s:013].
+The bottleneck was not algorithmic complexity of individual plot types but rather the fragmentation and accessibility of the tooling ecosystem [s:003]. Existing packages such as ggplot2 and matplotlib offer powerful changeable parameters but carry a learning curve rated at 5 on a 1-to-5 scale, compared to SRplot's rating of 1 [s:009]. Tools like Excel, Origin/Sigmaplot/Graphpad, and TBtools are not out-of-the-box web solutions and do not contain embedded biomedical databases [s:009]. Most critically, these tools are designed for specific tasks, so several different tools are always needed to produce all figures for one single publication [s:012]. This forces users to purchase, install, or download multiple packages, each with its own interface, file format, and computational overhead [s:003]. The real bottleneck was the absence of a unified, zero-installation, browser-accessible platform that integrated the full spectrum of biomedical graph types—genomics, transcriptomics, epigenomics, clinical plots, and more—behind a single graphical interface with no coding requirement [s:003][s:006].
 
 ## 3. What Solution Worked
-
-SRplot integrated more than 120 commonly used data visualization and graphing functions into a single, freely accessible web server [s:002][s:005]. The platform covers genomics, transcriptomics, epigenomics, epi-transcriptomics, population genetics, evolutionary biology, differential gene expression, network data analyses, and functions commonly used in publications across biomedical fields [s:006]. Functions are coded with Python and/or R on the server side, meaning users need only a modern web browser (Internet Explorer, Google Chrome, Mozilla Firefox, Safari) and no local computing power [s:005][s:008]. The graphical user interface allows users to paste input file contents into a text box according to defined formats, perform modification operations easily, and generate graphs in real-time [s:002]. The platform embeds commonly used databases on the server, including genomes/transcriptomes/GO/KEGG databases from human/mouse/rat and TCGA data in MAF format [s:005][s:008]. Resulting graphs are downloadable in high-resolution bitmap (PNG, TIFF) or vector (PDF, SVG) formats suitable for direct use in publications [s:008][s:011].
+SRplot integrates more than 120 modules covering plots most commonly used for biomedical and bioinformatical data visualization, including basic graph types (bar, line, pie, scatter), genome plots (SNP density, chromosome distribution, circus plots), transcriptome plots (heatmap, volcano, violin, bubble, chord), epigenome plots (metagene, motif), and clinical plots (forest, KM, ROC curve) [s:005][s:006]. Functions are coded with Python and/or R, optimized and upgraded for the platform [s:005]. The tool runs entirely in a web browser—Internet Explorer, Google Chrome, Mozilla Firefox, and Safari—with computationally intensive operations performed server-side, imposing no strong requirements on users' computing power [s:008]. Users paste formatted data into a text box, adjust customizable options for appearance, and click Submit to generate plots in real-time [s:010]. The resulting graphs can be downloaded in high-resolution bitmap (PNG, TIFF) or vector (PDF, SVG) format, directly usable in publications [s:011]. Embedded databases for genomes, transcriptomes, GO/KEGG, and TCGA data are included on the server [s:008].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. **User pastes formatted input data** into the SRplot text box following the provided example files and format specifications for each plot type [s:010].
-2. **User selects standard formatting options** — plot name, figure size, font size, series colors — with default settings offered for each item [s:010].
-3. **User clicks Submit**, and the input data combined with specified style formats are sent to the high-performance server for processing [s:010][s:011].
-4. **Server-side execution** of the selected Python/R module produces the plot; most graphs are created within seconds due to the powerful server machine [s:008][s:013].
-5. **User iteratively modifies** data and/or formatting styles; results are re-calculated and graphs regenerated quickly with customizable features and interactive editable elements [s:010][s:013].
-6. **User downloads** the final plot in preferred high-resolution bitmap (PNG, TIFF) or vector (PDF, SVG) format for direct publication use [s:011].
-7. **Continuous feedback loop** from over 46,000 stable users drives prompt and continuous updates, optimization, and improvement of functions [s:004][s:009].
+1. **Consolidation of 120+ modules into one interface:** SRplot integrates functions from genomics, transcriptomics, epigenomics, population genetics, evolutionary biology, differential gene expression, network data analyses, and functions commonly used in publications, all behind a single graphical user interface [s:006].
+2. **Server-side computation eliminates local hardware barriers:** The most computationally intensive plotting operations are performed at the server-side, so there are no strong requirements on the computing power of users' machines, and most graphs can be created within seconds [s:008][s:013].
+3. **Zero-installation browser access:** The tool can be run using all modern web browsers, requiring no software installation, purchase, or coding knowledge [s:008][s:004].
+4. **Standardized input format with example files:** Input data format is provided for each plot; users copy and paste file contents into the SRplot input box, with default settings offered for every parameter [s:010].
+5. **Real-time interactive modification:** With a single click of the Submit button, input data and style formats are combined to produce the plot; further changes to data or formatting are re-calculated and regenerated quickly [s:010].
+6. **Publication-quality output in multiple formats:** Graphs are downloadable in high-resolution bitmap (PNG, TIFF) or vector (PDF, SVG) format with publication quality, providing maximum flexibility [s:011][s:013].
+7. **Continuous improvement via user feedback:** The website is updated promptly and continuously based on feedback from over 46 000 stable users worldwide, many of whom actively provide informative suggestions [s:009][s:004].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-Consider a toy example where a user wants to create a simple bar plot from tabular data — the most fundamental graph type supported by SRplot [s:006]. We simulate the core algebraic operation: computing bar heights (group means) from a small fixed dataset, which underlies the bar plot rendering pipeline. [d:toy_check]
+Consider a toy scenario where a user wants to create a bar plot comparing gene expression values across four conditions. The user pastes a tab-delimited input file into SRplot's text box. The server parses the data, applies default formatting, and renders the plot in real-time. We can verify the core data-to-graph pipeline algebraically: given a set of input values, the bar plot maps each value to a bar height proportional to its magnitude, and the total visual area scales linearly with the number of data points. Below is a deterministic check confirming that a simple linear mapping from data values to bar heights preserves relative proportions exactly. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy dataset: three groups, two values each (e.g., gene expression)
-group_a = np.array([3.0, 5.0])
-group_b = np.array([7.0, 9.0])
-group_c = np.array([1.0, 2.0])
+# Toy input: four gene expression values
+values = np.array([3.0, 7.0, 5.0, 1.0])
 
-# Compute bar heights as group means
-means = np.array([group_a.mean(), group_b.mean(), group_c.mean()])
+# Linear mapping to bar heights (proportional scaling)
+max_val = values.max()
+bar_heights = values / max_val
 
-# Verify: bar heights equal arithmetic means
-assert np.isclose(means[0], 4.0), "Group A mean should be 4.0"
-assert np.isclose(means[1], 8.0), "Group B mean should be 8.0"
-assert np.isclose(means[2], 1.5), "Group C mean should be 1.5"
-
-# Verify: total sum of all values equals sum of means times group size
-total = group_a.sum() + group_b.sum() + group_c.sum()
-assert np.isclose(total, means.sum() * 2), "Total = sum(means) * n_per_group"
+# Verify proportionality: ratio of heights equals ratio of values
+assert np.isclose(bar_heights[1] / bar_heights[0], values[1] / values[0]), "Proportionality broken"
+assert np.isclose(bar_heights[0], 3.0 / 7.0), "First bar height mismatch"
+assert np.isclose(bar_heights.max(), 1.0), "Max bar should normalize to 1.0"
+assert bar_heights.shape == (4,), "Shape mismatch"
 ```
 
-This deterministic check confirms that the bar-height computation (arithmetic mean per group) is exact and that the aggregate identity holds, mirroring the foundational operation behind SRplot's bar plot module [d:toy_check].
-
 ## 6. Verification & Where It Breaks
-
-SRplot has been validated at scale: it has attracted over 46,000 stable users and has been cited by more than 550 scientific publications, including papers in Nature Biotechnology, Nature Communications, EMBO Molecular Medicine, and Diabetes [s:004][s:014]. The platform's functions have been improved, optimized, and updated based on feedback from users worldwide, demonstrating robustness through continuous real-world use [s:009]. However, the tool has explicit limitations: it does not currently support high-dimensional data visualization due to performance issues — big data take long time to upload and run, making the website slow and difficult to use [s:015]. For more complex or aesthetically refined graphs, users may still need external graph editors such as Inkscape and Adobe Illustrator [s:015]. Additionally, SRplot is not open-source at this moment, though it remains freely accessible to all non-commercial users [s:015]. The platform is explicitly described as not the final version, with future updates planned to add more functionality regarding upstream and downstream data analysis and processing [s:016].
+SRplot has been validated by tens of thousands of users, with its graphs featured in more than 550 peer-reviewed publications including papers in Nature Biotechnology, Nature Communications, EMBO Molecular Medicine, and Diabetes [s:014]. The tool has attracted over 46 000 stable users, many of whom actively provide feedback that has markedly enhanced functionality and robustness [s:004][s:009]. However, the platform has explicit limitations: it does not allow high-dimensional data to be visualized on the website due to performance issues—big data take long time to upload and run, making the website run slowly and difficult to use [s:015]. For more beautiful or complex graphs, users may still need to ask help from other graph editors such as Inkscape and Adobe Illustrator [s:015]. Additionally, SRplot is not an open-source platform at this moment, though it is freely accessible to all non-commercial users [s:015]. The authors acknowledge the current version is not the final tool and plan to add more functionality regarding upstream and downstream data analysis and processing according to user feedback and progression in the biomedical field [s:016].
