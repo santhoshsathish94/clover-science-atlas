@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:07 UTC] `PMC-3712628` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 02:08 UTC] `PMC-4702930` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:09 UTC] `PMC-10821893` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is fundamentally a descriptive, organ-by-organ survey of mitophagy flux in young vs. old mito-QC reporter mice, coupled with trans
 - [2026-12-09 02:09 UTC] `PMC-2852113` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 02:11 UTC] `PMC-3471149` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -19,3 +17,5 @@
 - [2026-12-09 02:15 UTC] `PMC-1434783` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a first-in-human dose-escalation safety/tolerability study of a curcuminoid formulation. It reports toxicity grading, serum det
 - [2026-12-09 02:16 UTC] `PMC-4344395` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 02:17 UTC] `PMC-10468394` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=amortized_neural_inference)
+- [2026-12-09 02:21 UTC] `PMC-5556182` (`quarantined`): Quarantined on ['blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 02:21 UTC] `PMC-2852113` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
