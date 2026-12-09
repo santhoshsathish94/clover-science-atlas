@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3548427",
+  "md_path": "streams/biology-genetics/solved/2012-rate-of-de-novo-mutations-and-the-importance-of-father-s-age-to-dise-pmc-3548427.md",
+  "md_sha256": "8935f8328fc47cd6b3a6c3ac386926d95d37aa42f33b01990084e53647993bd0",
+  "source_sha256": "8f967b97fd3ad9bd08a29265bc8319a945d2f1fc10a31df060f995a150aad576",
+  "canonical_title": "Rate of de novo mutations and the importance of father\u2019s age to disease risk",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:07:28.784081+00:00"
+}
