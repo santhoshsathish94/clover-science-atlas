@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7703786",
+  "md_path": "streams/medicine/solved/2019-biobert-a-pre-trained-biomedical-language-representation-model-for-b-pmc-7703786.md",
+  "md_sha256": "dccf651362e8b6bfa9355d9e66b4ba9ffcd526508d91836e22231b953dca71e3",
+  "source_sha256": "26d716264dd94438c0e621029979d4d538bd84e8e2993b4f8765abbca5e2f004",
+  "canonical_title": "BioBERT: a pre-trained biomedical language representation model for biomedical text mining",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:48:33.561273+00:00"
+}
