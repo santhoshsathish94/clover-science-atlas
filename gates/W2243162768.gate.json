@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2243162768",
+  "md_path": "streams/economics/solved/2012-debt-and-growth-new-evidence-for-the-euro-area-w2243162768.md",
+  "md_sha256": "131752f636a58ede85ac3cab968eb17641528c4b80536d86303a3394ed3d0803",
+  "source_sha256": "853dec4970aa9edf862e4056dcb89b107b11fe383ad6644d7836cc57c3ba0d2d",
+  "canonical_title": "Debt and growth: New evidence for the euro area",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:31:23.402062+00:00"
+}
