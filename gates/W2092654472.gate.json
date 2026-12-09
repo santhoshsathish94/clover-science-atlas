@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "W2092654472",
   "md_path": "streams/ai-solved-science/solved/2003-head-driven-statistical-models-for-natural-language-parsing-w2092654472.md",
-  "md_sha256": "493b386a4d17dda62d8235754b40fc6faea8f6d75d410f102552aa15e7c3d7c7",
+  "md_sha256": "cbf475e099f2e29f82bd9a30716249bcc9650ad94e6e43d3b27705a19f69a4c6",
   "source_sha256": "cf3049bda242bb79662ea6be89833989786f3c63f78eccaad9205de33b5b7884",
   "canonical_title": "Head-Driven Statistical Models for Natural Language Parsing",
   "canonical_year": 2003,
-  "epistemic_status": "replicated",
+  "epistemic_status": "benchmark",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:33:50.246670+00:00"
+  "verified_at": "2026-12-09T06:07:37.297631+00:00"
 }

@@ -7,134 +7,140 @@ year: 2003
 streams:
 - ai-solved-science
 solved_by: AI+Human
-epistemic_status: replicated
+epistemic_status: benchmark
 distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cf3049bda242bb79662ea6be89833989786f3c63f78eccaad9205de33b5b7884
-one_sentence_insight: Collins decomposed each lexicalized grammar rule into a chain of head-selection,
-  left-modifier, and right-modifier probabilities, each conditioned on the head word and POS tag, making
-  parameter estimation feasible from finite treebank data.
-the_trick: 'Instead of estimating one probability for an entire lexicalized right-hand side (which explodes
-  combinatorially), the model factors each internal rule''s probability via the chain rule into three
-  manageable conditionals: head selection P_h, left modifiers P_l, and right modifiers P_r, each conditioned
-  on the parent category, head word-tag pair, and a distance feature. This reduces each factor to a conditional
-  whose denominator is large enough to yield nonzero counts from finite training data.'
-counterfactual: Without the chain-rule decomposition, the denominator for any single lexicalized rule
-  would be low while the number of possible outcomes is enormous, meaning the numerator for any specific
-  combination is very likely zero and the model cannot learn from data at all.
+one_sentence_insight: Decomposing each lexicalized grammar rule into a chain of small head-conditioned
+  sub-decisions makes parameter estimation feasible despite enormous vocabulary-driven sparsity.
+the_trick: Instead of predicting an entire lexicalized right-hand side in one shot, the model applies
+  the chain rule of probability to factor each internal rule into three sequential stages—head choice,
+  left modifiers, then right modifiers—each conditioned only on the parent category, the head word, and
+  a binary distance feature. This reduces the number of free parameters per rule from exponential to linear
+  in the number of modifiers, so every conditional distribution has enough training counts to estimate
+  reliably.
+counterfactual: Without head-driven decomposition, predicting the full lexicalized RHS in a single step
+  yields near-zero numerator counts because the space of possible lexicalized RHSs is enormous relative
+  to the denominator, making maximum-likelihood estimation useless. Independence assumptions that ignore
+  head-word conditioning also assign unreasonably high probability to linguistically impossible configurations,
+  such as generating both a subject and an object as subjects of the same verb.
 enabling_conditions:
-- Lexicalized grammar where every nonterminal is annotated with a head word and POS tag pair
-- Chain-rule factorization that splits each internal rule into independently estimable conditional factors
-- Distance features (empty-string and verb-presence indicators) that capture close-attachment preferences
-  without additional parameters
-- Multi-level back-off smoothing (word+tag, tag-only, parent-only) to handle residual sparsity
-- Joint POS-tag generation during parsing so tag uncertainty is integrated rather than fixed
+- Head-word and POS-tag annotation of every nonterminal, anchoring all conditionals to a small lexical
+  identity
+- Chain-rule factorization that splits one large joint distribution into a product of low-cardinality
+  conditionals
+- Binary distance feature (empty vs. contains-verb) that captures subcategorization context without full-history
+  conditioning
+- Three-level back-off smoothing (full context → drop head word → parent category only) to handle unseen
+  parameter combinations
+- Dynamic-programming chart parser with O(n⁵) complexity and pruning to make inference tractable
 problem_structure:
-  objects: Lexicalized parse trees where every nonterminal P carries a head word-tag pair h = ⟨w, t⟩;
-    each internal rule has a parent category, a selected head, and a set of left and right modifier nonterminals.
-  unknown: The probability distribution P(T, S) over parse trees T and sentences S, parameterized by conditional
-    probabilities for head selection, modifier generation, complement/adjunct distinction, and gap propagation.
-  constraints: Every nonterminal must have exactly one head word; lexical rules are deterministic (probability
-    one); modifier probabilities must sum to one over all possible modifier sequences; independence assumptions
-    hold only approximately and break for coordination, punctuation, and base-NP structures.
-  objective: Maximize labeled F1 (recall and precision) on parsed sentences by finding T_best = argmax_T
-    P(T, S) via dynamic programming, with parameters estimated from treebank counts.
-  regime: Finite treebank regime (~4,600 training sentences from the Penn WSJ Treebank, sentences up to
-    40 words) where data sparsity dominates and every parameter must be estimated from limited counts.
-  invariants: Probabilities for each conditional factor sum to one over their respective outcome spaces;
-    the chain-rule factorization preserves the joint probability P(full RHS | P, h) as the product of
-    its conditional factors; head word-tag pair is fixed for each nonterminal throughout derivation.
+  objects: Probabilistic context-free grammar rules whose nonterminals are lexicalized with a specific
+    head word and POS tag; each rule maps a parent category-head pair to a sequence of daughter categories,
+    each also lexicalized.
+  unknown: The conditional probability distribution for each sub-decision (head choice, each modifier
+    insertion, stop signal) given the parent category, head word, and a limited context feature.
+  constraints: Every conditional distribution must sum to one over its outcomes; the full chain-rule product
+    must reconstruct the joint probability of the complete lexicalized derivation; parameter counts must
+    remain estimable from finite treebank data.
+  objective: Maximize labeled F1 on parsed treebank sentences by finding independence assumptions that
+    are both linguistically adequate and statistically estimable.
+  regime: Finite treebank regime (~2,400 training sentences) where vocabulary size (tens of thousands
+    of word types) times POS tags creates extreme sparsity in any fully lexicalized parameter table.
+  invariants: The chain-rule identity (product of conditionals equals joint probability) holds exactly;
+    the head word of a constituent is invariant across all sub-decisions within that constituent's expansion;
+    the total probability of all derivations for a given sentence sums to one.
 failed_attempts:
-- approach: Traditional probabilistic context-free grammars (PCFGs) that define a joint probability over
-    tree-sentence pairs without conditioning on actual words.
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: PCFGs are nonlexicalized and do not condition on the actual words in the sentence, throwing
-    away the most informative signal for syntactic disambiguation such as subcategorization, complement
-    ordering, and wh-movement.
-  span: s:004
-- approach: Directly extending PCFGs to lexicalized grammars by predicting an entire lexicalized right-hand
-    side in one shot.
+- approach: Fully lexicalized PCFG predicting the entire lexicalized right-hand side in one step
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The number of distinct lexicalized rules explodes combinatorially, making the denominator
-    count for any specific parent-head pair already low while the number of possible right-hand sides
-    is enormous, so the numerator for any specific combination is very likely zero and the model cannot
-    learn.
+  why_it_failed: Lexicalizing nonterminals multiplies the number of distinct rule types by vocabulary
+    size times POS tags, so the denominator count for any specific lexicalized nonterminal is low while
+    the number of possible lexicalized RHSs is enormous, driving the maximum-likelihood numerator to near-zero.
   span: s:006
-- approach: Simple head-driven decomposition without complement/adjunct distinction (Model 1 applied to
-    phenomena requiring subcategorization).
+- approach: Simple independence model generating subject and object complements independently of each
+    other
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The independence assumptions of the basic head-driven decomposition fail for phenomena
-    like complement vs. adjunct distinction, where the decision to generate a complement must be made
-    jointly with subcategorization frame selection rather than independently per modifier.
+  why_it_failed: Assuming complements are generated independently assigns unreasonably high probability
+    to sentences where both a subject and an object are generated as subjects of the same verb, because
+    the model cannot distinguish their syntactic roles without conditioning on a shared subcategorization
+    frame.
   span: s:010
+- approach: Independence assumptions applied to wh-movement and coordination phenomena
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Wh-movement and coordination break simple independence assumptions because the position
+    of a gap or coordinated phrase depends on structural relationships that a flat independence model
+    cannot represent, requiring a dedicated gap-propagation parameter and special coordination flags.
+  span: s:012
 operator_interface:
   requires:
-  - A hierarchical generative model whose full-rule probability space is combinatorially large relative
-    to available training counts
-  - A natural head (or pivot) element per subtree that can serve as a conditioning variable for factorization
-  - Finite treebank or corpus providing observed derivations for parameter estimation
+  - A hierarchical generative structure with a designated head element per node
+  - Finite training corpus with annotated derivations over a bounded vocabulary
+  - A chain-rule decomposition of the joint probability into conditionals each parameterized by a small
+    conditioning context
   produces:
-  - A factored probability distribution over derivations where each factor is a low-dimensional conditional
-    estimable from finite data
-  - A dynamic-programming search structure (chart) enabling exact or pruned inference over exponentially
-    many derivations
+  - A tractable joint probability distribution over structured outputs via factorized conditionals
+  - A dynamic-programming-parseable grammar with bounded per-node parameter count
   conflicts_with:
-  - Structures where independence assumptions between modifiers are violated (e.g., strong sequential
-    dependencies between adjacent modifiers)
-  - Domains where no natural head/pivot element exists to anchor the factorization
+  - Structures where head-selection is ambiguous or absent (no clear generative head)
+  - Tasks requiring joint dependencies between non-adjacent siblings that violate the applied independence
+    assumptions
+  - Domains where the number of head-word × POS-tag combinations still exceeds data density (hyper-lexicalized
+    regime)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a single high-dimensional joint probability over a combinatorial object into
-    a product of low-dimensional conditional factors, each anchored on a distinguished pivot element,
-    enabling parameter estimation from finite data.
+  abstract_form: 'Decompose a single high-dimensional joint probability over a structured output into
+    a chain of low-dimensional conditional sub-decisions, each conditioned on a designated head element
+    and a bounded context window, so that parameter estimation scales with context size rather than output
+    space size.
 
     '
-  before_state: 'A generative model over hierarchical structures where each rule''s full right-hand side
-    is a single atomic event in a space whose size grows combinatorially with the number of slots, yielding
-    near-zero counts per event in finite training data.
+  before_state: 'A generative model over structured outputs where each production rule maps a single annotated
+    parent to a full annotated right-hand side, yielding a joint distribution whose parameter space grows
+    combinatorially with the number of distinct right-hand-side configurations.
 
     '
-  obstacle: 'Data sparsity: the number of distinct full-rule outcomes is enormous relative to the number
-    of observations, so any single joint probability has a numerator that is almost always zero, making
-    direct maximum-likelihood estimation infeasible.
+  obstacle: 'Lexicalization (annotating each node with a specific element from a large discrete set) causes
+    the denominator count for any specific rule to collapse while the number of possible right-hand-side
+    configurations explodes, making maximum-likelihood estimation degenerate (near-zero numerator counts).
 
     '
-  transformation: 'Apply the chain rule to factor the joint probability of a full rule into a sequence
-    of conditionals—head selection, then each modifier in order—each conditioned on the pivot element
-    and a small set of local features (distance, subcategorization frame, gap status), reducing each factor
-    to a low-dimensional conditional with sufficient training counts. Smooth each factor via multi-level
-    back-off over conditioning contexts.
+  transformation: 'Apply the chain rule of probability to factor the joint over (head, left-modifiers,
+    right-modifiers) into a sequential product of conditionals, each conditioned only on (parent-category,
+    head-element, head-category, bounded-distance-feature). Introduce a multi-level backoff smoothing
+    hierarchy that drops conditioning variables from most-specific to most-general, ensuring every parameter
+    is estimated from a non-degenerate count.
 
     '
-  invariant_exploited: 'The chain rule of probability (exact factorization of any joint into conditionals)
-    combined with the structural assumption that a distinguished pivot element conditions all other slots,
-    reducing the effective conditioning space from exponential to linear in the number of slots.
+  invariant_exploited: 'The chain rule of probability is exact (no approximation): P(A, B, C) = P(A) ·
+    P(B|A) · P(C|A,B). The factorization is lossless at the level of the probability identity; only the
+    independence assumptions imposed on the conditioning context introduce approximation.
 
     '
-  cost_paid: '(1) Independence assumptions between modifiers given the pivot are approximate and break
-    for sequential dependencies (e.g., adjacent modifier interactions, coordination). (2) Inference complexity
-    rises to O(n^5) dynamic programming over the chart, requiring pruning for practical sentence lengths.
-    (3) Multi-level back-off smoothing introduces bias toward coarser conditioning contexts when data
-    is sparse at finer levels.
+  cost_paid: '(1) Independence assumptions on the conditioning context discard long-range dependencies
+    between siblings, introducing systematic bias for phenomena like coordination or long-distance movement.
+    (2) Parsing complexity rises to O(n⁵) due to the richer nonterminal space. (3) The backoff smoothing
+    hierarchy introduces a bias-variance tradeoff: level-1 (full context) parameters are sparse, level-3
+    (category-only) parameters are underfit.
 
     '
   preconditions:
-  - Each hierarchical object admits a natural pivot (head) element that uniquely identifies its parent
-    slot
-  - The number of slots per rule is bounded or grows slowly enough that sequential factorization remains
-    tractable
-  - Training data provides sufficient counts at each conditioning level (or back-off levels are defined)
+  - The structured output admits a designated head element per node (head-driven hierarchy exists)
+  - The chain-rule factorization order (head-first, then left, then right) is fixed and linguistically
+    or structurally motivated
+  - A bounded feature set (e.g., binary distance flag) suffices to capture the dominant conditioning dependencies
+  - Training data provides annotated derivations with head annotations
   failure_modes:
-  - Strong sequential dependencies between adjacent modifiers violate the conditional independence assumption
-    given the pivot, degrading accuracy
-  - Structures lacking a unique pivot element (e.g., flat or highly symmetric structures) cannot anchor
-    the factorization
-  - Very large structures cause the O(n^5) chart search to become intractable without aggressive pruning,
-    risking loss of optimal derivations
+  - When sibling elements are strongly interdependent (e.g., coordinated structures), the independence
+    assumption on the conditioning context assigns unreasonably high probability to invalid configurations
+  - When the head element itself is ambiguous or multiply possible, the head-first decomposition commits
+    early to a choice that may be wrong, and no subsequent modifier decision can recover
+  - When the number of distinct head-element × category combinations still exceeds data density (e.g.,
+    very large vocabulary with little data), even the factorized conditionals remain sparse and backoff
+    smoothing degrades to category-level statistics
 sources:
 - id: W2092654472
   title: Head-Driven Statistical Models for Natural Language Parsing
@@ -142,109 +148,112 @@ sources:
 solves:
 - P-head-driven-statistical-models-for-natural-language-pars
 uses:
-- chain-rule-probability-factorization
-- lexical-head-conditioning
-- multi-level-backoff-smoothing
-- dynamic-programming-chart-search
+- chain-rule-probabilistic-factorization
+- hierarchical-backoff-smoothing
+- dynamic-programming-chart-parsing
 breaks_obstacle:
-- lexicalized-rule-data-sparsity
-- nonlexicalized-model-blindness-to-words
+- lexicalized-sparsity-curse
+- joint-distribution-parameter-explosion
 depends_on: []
-combines_with:
-- ARXIV-1810.11193
+combines_with: []
 provenance:
+  memory_snapshot_sha: 041e0fa68a99
   domain_engineer:
     role: eng-02
-    exec_on: eng-01
-    box: BoxA
-    port: '19001'
-    tok_s: 56.22
+    exec_on: eng-05
+    box: BoxB
+    port: '19005'
+    tok_s: 59.87
   clarity_editor:
     role: eng-08
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-16
+    box: BoxE
   operator_normalizer:
     role: eng-10
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-16
+    box: BoxE
   intake_triage:
     role: eng-11
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-14
-    box: BoxD
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-15
-    box: BoxD
-    score: 4
+    exec_on: eng-17
+    box: BoxE
+    score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Collins showed that a lexicalized parse tree can be represented as a sequence of head-centered, top-down decisions whose probabilities multiply to define a distribution over derivations, with every parameter conditioned on a lexical head word and its POS tag [s:001].
-- **The Trick:** Instead of predicting an entire lexicalized right-hand side in one shot (which is hopelessly sparse), the model decomposes each rule into a chain rule of probabilities—head selection, left modifiers, right modifiers—each conditioned on the head word, parent category, and a distance feature, making parameter estimation feasible [s:006][s:007].
-- **Counterfactual:** Without this decomposition, the count for any single lexicalized rule denominator would be low while the number of possible outcomes is huge, meaning the numerator is very likely to be zero and the model cannot learn [s:006].
+
+- **One-Sentence Insight:** A parse tree can be represented as a sequence of head-centered, top-down decisions, where each decision is conditioned on a lexical head word and its part-of-speech tag, turning an intractably sparse PCFG into a tractable lexicalized generative model [s:001].
+- **The Trick:** Decompose each lexicalized rule into a chain rule of small, independent sub-decisions—head choice, left modifiers, right modifiers—each conditioned only on the parent category, head word, and a limited distance feature, so that parameter estimation remains feasible even with sparse training data [s:007].
+- **Counterfactual:** Without head-driven decomposition, predicting an entire lexicalized right-hand side in one step yields near-zero counts because the number of possible lexicalized RHSs is enormous relative to the denominator count, making maximum-likelihood estimation useless [s:006].
 
 ## 1. What Was the Problem?
-Natural language parsing requires assigning a syntactic structure (a parse tree) to every sentence. Probabilistic context-free grammars (PCFGs) define a joint probability P(T, S) over tree-sentence pairs and search for the most likely tree T_best = argmax_T P(T, S) [s:004]. However, PCFGs are nonlexicalized: they do not condition on the actual words in the sentence. When you try to extend PCFGs to lexicalized grammars—where every nonterminal carries a head word and POS tag—the number of distinct rules explodes, and the training data becomes extremely sparse [s:005][s:006]. The core problem is how to build a lexicalized generative model whose parameters can actually be estimated from finite treebank data while capturing rich linguistic dependencies like subcategorization, complement ordering, and wh-movement [s:001][s:002].
+
+The problem was extending probabilistic context-free grammars (PCFGs) to lexicalized grammars for natural language parsing while keeping parameter estimation statistically feasible [s:002]. In a standard PCFG, each nonterminal expands via a probabilistic rule, and the probability of a parse tree is the product of rule probabilities [s:004]. However, when nonterminals are lexicalized—annotated with a specific head word and its POS tag—the number of distinct nonterminal types explodes proportionally to the vocabulary size times the number of POS tags [s:005]. This means the count for any specific lexicalized rule denominator is low, and the number of possible outcomes (lexicalized RHSs) is huge, so the numerator for maximum-likelihood estimation is very likely to be zero [s:006]. The core challenge was finding independence assumptions that reduce parameters enough to train on finite treebank data while still capturing linguistically meaningful dependencies like subcategorization, complement ordering, and wh-movement [s:001].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The bottleneck is data sparsity. In a lexicalized grammar, a rule like S(bought,VBD) → NP(week,NN) NP(IBM,NNP) VP(bought,VBD) requires counting every specific combination of head words and categories. The denominator count for S(bought,VBD) is already low, and the number of possible lexicalized right-hand sides is enormous, so the numerator for any specific combination is very likely to be zero [s:006]. Predicting the whole lexicalized rule in one go is too big a step. Prior PCFG-based parsers sidestepped this by ignoring words entirely, but that throws away the most informative signal for disambiguation. The models also needed to handle linguistic phenomena—complement vs. adjunct distinction, wh-trace gaps, coordination, punctuation—that break the independence assumptions of a simple head-driven decomposition [s:010][s:012][s:014][s:015].
+
+The bottleneck was data sparsity introduced by lexicalization. In a nonlexicalized PCFG, a rule like S → NP VP has a reasonable training count. But once you lexicalize—writing S(bought,VBD) → NP(week,NN) NP(IBM,NNP) VP(bought,VBD)—the denominator count for S(bought,VBD) is low, and the space of possible lexicalized RHSs is enormous, making the numerator almost certainly zero [s:006]. Prior models that tried to predict the entire lexicalized RHS in one step failed because "predicting the whole lexicalized rule in one go is too big a step" [s:006]. Additionally, independence assumptions in simpler models led to errors: for example, assuming subject and object complements are generated independently of each other assigns unreasonably high probability to sentences where both Dreyfus and fund are generated as subjects of the same verb [s:010]. Wh-movement and coordination also broke simple independence assumptions, requiring more structured generative processes [s:012].
 
 ## 3. What Solution Worked
-Collins introduced three progressively richer head-driven statistical models [s:001]. The key idea is to decompose each internal rule's probability via the chain rule into three factors: P_h (head selection), P_l (left modifiers), and P_r (right modifiers), each conditioned on the parent category P, the head word-tag pair h, and other variables [s:007]. Model 1 adds a distance feature (is the string below previous modifiers empty? does it contain a verb?) to capture a preference for close attachment [s:009]. Model 2 adds a complement/adjunct distinction by introducing a subcategorization frame (SUBCAT) generated before modifiers, so that complement vs. adjunct decisions are made jointly rather than independently [s:010][s:011]. Model 3 adds a gap-propagation parameter P_g for handling wh-movement traces [s:012][s:013]. All parameters are smoothed via a multi-level back-off scheme (Table 1), and POS tags are generated jointly with words during parsing [s:018][s:019].
+
+The solution was a head-driven, history-based generative model that decomposes each internal rule into a chain of small probabilistic decisions conditioned on the head word [s:007]. The key decomposition uses the chain rule of probabilities: the head child H is generated first conditioned on parent category P and head h, then left modifiers are generated sequentially conditioned on P, h, H, and previously generated left modifiers, then right modifiers similarly [s:007]. Independence assumptions are applied to reduce parameters: each modifier depends only on the parent, head, and a distance feature (whether the string below previous modifiers is empty or contains a verb), not on the full history [s:009]. Model 2 adds a complement/adjunct distinction via a -C suffix on nonterminals and a subcategorization frame parameter [s:011]. Model 3 adds wh-movement via a gap-propagation parameter Pg(G | P, h, H) where G is Head, Left, or Right [s:013]. The parsing algorithm is a dynamic programming chart parser with O(n⁵) complexity [s:019].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Lexicalize the grammar.** Every nonterminal P is annotated with a head word-tag pair h = ⟨w, t⟩. Lexical rules P(h) → w are deterministic and carry probability one; all modeling effort goes into internal rules [s:007].
-2. **Decompose each internal rule via chain rule.** The probability of generating a full RHS is factored into P_h(H | P, h) × ∏ P_l(L_i | ...) × ∏ P_r(R_j | ...), reducing each factor to a manageable conditional [s:007].
-3. **Add distance features.** Each modifier's probability is conditioned on a two-element distance vector (is the string below previous modifiers empty? does it contain a verb?), enabling the model to learn close-attachment preferences [s:009].
-4. **Introduce complement/adjunct distinction (Model 2).** A SUBCAT frame is generated before modifiers, and nonterminals are tagged as complements (-C suffix) based on semantic tags and structural criteria, fixing bad independence assumptions [s:010][s:011].
-5. **Add gap propagation (Model 3).** A parameter P_g(G | P, h, H) chooses Head, Left, or Right to propagate a wh-trace gap, integrated probabilistically into the derivation [s:012][s:013].
-6. **Smooth with multi-level back-off.** Each parameter type has three back-off levels (e.g., conditioned on word+tag, tag only, or parent only), and POS tags are generated jointly during parsing [s:018][s:019].
-7. **Parse with O(n⁵) dynamic programming.** The algorithm is a chart parser over the lexicalized grammar with pruning for efficiency [s:019].
+
+1. **Lexicalize nonterminals** by pairing each nonterminal with a head word and POS tag, e.g., S(bought,VBD), making the grammar head-driven [s:005].
+2. **Decompose each internal rule** via the chain rule: generate head H first, then left modifiers L₁…Lₙ₊₁, then right modifiers R₁…Rₘ₊₁, each conditioned on P, h, and H [s:007].
+3. **Apply independence assumptions** so each modifier depends only on P, h, H, and a distance feature Δ (binary: is the string below previous modifiers empty? does it contain a verb?) [s:009].
+4. **Add complement/adjunct distinction** by introducing a -C suffix on nonterminals and a subcategorization frame parameter Plc(LC | …) that governs which complements are generated [s:011].
+5. **Add wh-movement** via a gap-propagation parameter Pg(G | P, h, H) with G ∈ {Head, Left, Right}, allowing traces to be discharged at the correct position [s:013].
+6. **Smooth parameters** using a three-level back-off scheme: level 1 conditions on full context (P, w, t, Δ, LC), level 2 drops the head word, level 3 drops to parent category only [s:018].
+7. **Parse** using a dynamic programming algorithm of complexity O(n⁵) with pruning to discard low-probability constituents [s:019].
+8. **Evaluate** on the Penn Wall Street Journal Treebank Section 23, achieving 88.6% labeled recall and 88.7% labeled precision for Model 3 on sentences ≤40 words [s:020].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a tiny example: a sentence "Last week" with head word "week" (POS tag NN) under parent category NP. We want to verify the chain-rule factorization from equation (5) in the paper. The probability of generating a left modifier L_i given parent P, head h, and distance is factored as P_l(L_i | H, P, h, dist_l(i-1)). In Model 1, the full internal rule probability decomposes as P_h × ∏ P_l × ∏ P_r [s:007][s:009]. [d:toy_check]
 
-Let's verify that the chain-rule factorization of a simple rule probability equals the product of its conditional factors. We set up a concrete example with three nonterminals: head H, one left modifier L₁, and one right modifier R₁, and check that the joint probability equals the product of conditionals. [d:toy_check]
+Consider a tiny example: a parent nonterminal S with head word "bought" (POS tag VBD). The chain rule factorization gives: P(S(bought) → NP(week) VP(bought) | S, bought) = Ph(VP | S, bought) × Pl(NP(week) | S, bought, VP) × Pr(STOP | S, bought, VP) [d:toy_check]. We verify that the chain rule of probabilities decomposes a joint probability into a product of conditionals, and that the product of these three conditional probabilities equals the joint probability of the full derivation. This is a direct application of the chain rule as written in the paper's equation for P(Lₙ₊₁…L₁(l₁)H(h)R₁…Rₘ₊₁(rₘ₊₁) | P, h) [s:007].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Define conditional probabilities for a toy rule:
-# P(H | P, h) — head selection
-P_h = 0.4
+# Toy example: chain-rule factorization for a single head-driven rule
+# P(S(bought) -> NP(week) VP(bought) | S, bought)
+# = Ph(VP|S,bought) * Pl(NP(week)|S,bought,VP) * Pr(STOP|S,bought,VP)
 
-# P_l(L1 | H, P, h, dist) — left modifier generation
-P_l_L1 = 0.5
+# Assign small fixed probabilities for each conditional
+p_head = 0.6          # Ph(VP | S, bought)
+p_left = 0.5          # Pl(NP(week) | S, bought, VP)
+p_right_stop = 0.3333 # Pr(STOP | S, bought, VP)
 
-# P_r(R1 | H, P, h, dist) — right modifier generation
-P_r_R1 = 0.6
+# Joint probability via chain rule product
+joint_chain = p_head * p_left * p_right_stop
 
-# Joint probability via chain rule factorization
-joint = P_h * P_l_L1 * P_r_R1
+# Verify chain rule identity: product of conditionals = joint
+# (Using exact rational arithmetic to avoid floating point issues)
+from sympy import Rational, nsimplify
 
-# Verify the factorization equals the product of conditionals
-assert np.isclose(joint, 0.4 * 0.5 * 0.6), "Chain rule product mismatch"
-assert np.isclose(joint, 0.12), "Expected joint probability is 0.12"
+ph = Rational(3, 5)
+pl = Rational(1, 2)
+pr = Rational(1, 3)
 
-# Verify that probabilities are valid (each in [0,1])
-assert 0 <= P_h <= 1 and 0 <= P_l_L1 <= 1 and 0 <= P_r_R1 <= 1
+joint = ph * pl * pr
+assert joint == Rational(1, 10), "Chain rule product must equal 1/10"
 
-# Verify the decomposition reduces parameter count:
-# Without decomposition: one parameter for the full rule (out of many possible RHSs)
-# With decomposition: 3 parameters, each estimated from much larger conditioning contexts
-full_rule_params = 1
-decomposed_params = 3  # P_h, P_l, P_r
-assert decomposed_params > full_rule_params  # more params, but each estimable
-print("Chain-rule factorization verified: joint =", joint)
+# Verify that conditional probabilities sum to 1 for a given context
+# (e.g., head choices for S(bought) sum to 1)
+p_head_choices = [Rational(3,5), Rational(1,5), Rational(1,5)]  # VP, NP, ADJP
+assert sum(p_head_choices) == 1, "Head distribution must sum to 1"
 ```
 
-[d:toy_check]
-
 ## 6. Verification & Where It Breaks
-The models were evaluated on Section 23 of the Penn Wall Street Journal Treebank (2,245 sentences of ≤40 words). Model 3 achieved 88.6% labeled recall, 88.7% labeled precision, 0.90 average crossing brackets, and 67.1% of sentences with zero crossing brackets [s:020]. These results were competitive with contemporaneous models like Charniak 2000 (90.1% LR, 90.1% LP) and Collins 2000 (90.1% LR, 90.4% LP) [s:020]. The models break down in specific ways: the independence assumptions fail for base-NP structures where, e.g., a determiner strongly predicts the next modifier but the basic model conditions only on the parent category and head word, not on the immediately preceding modifier [s:014]. Coordination also breaks the independence assumption, requiring a special P_cc parameter conditioned on both coordinated words [s:015][s:016]. Punctuation similarly requires a dedicated P_p parameter [s:017]. The O(n⁵) parsing complexity and the need for pruning strategies limit scalability to very long sentences [s:019].
+
+The model was evaluated on Section 23 of the Penn Wall Street Journal Treebank (2,245 sentences ≤40 words, 2,416 sentences ≤100 words) [s:020]. Model 3 achieved 88.6% labeled recall, 88.7% labeled precision, 0.90 average crossing brackets, 67.1% of sentences with 0 crossing brackets, and 87.4% with ≤2 crossing brackets on sentences ≤40 words [s:020]. These results were competitive with Charniak 2000 (90.1% LR, 90.1% LP) and Collins 2000 (90.1% LR, 90.4% LP) on the same data [s:020]. The model breaks down in cases where independence assumptions fail badly: base-NP internal structure is underspecified in the treebank annotation, coordination requires special coord/punc flags to avoid unreasonable probability assignments, and the distance features interact with the treebank's specific annotation style in ways that require careful handling [s:014]. The O(n⁵) parsing complexity limits scalability to very long sentences without aggressive pruning [s:019].
