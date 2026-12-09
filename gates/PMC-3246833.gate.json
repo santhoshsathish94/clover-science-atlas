@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3246833",
+  "md_path": "streams/chemistry/solved/2011-shelxle-a-qt-graphical-user-interface-for-shelxl-pmc-3246833.md",
+  "md_sha256": "0cc1b22c3d8a7dde99b8e18fb78ee90cf11314dacb66c14b969cf99cd0319361",
+  "source_sha256": "a2e1d596f769566be962df8a3f0c1e0da9068169202a6b64fdcf549c89e585aa",
+  "canonical_title": "ShelXle: a Qt graphical user interface for SHELXL",
+  "canonical_year": 2011,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:16:14.583412+00:00"
+}
