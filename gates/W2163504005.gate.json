@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2163504005",
+  "md_path": "streams/economics/solved/2003-a-risk-factor-model-foundation-for-ratings-based-bank-capital-rules-w2163504005.md",
+  "md_sha256": "ab6b0cd45a70e81a9c471fc3251a79ff5294baaaa9cb1e487eac03d6a583fa6d",
+  "source_sha256": "22d80f12a77da55d6c529eb9f801f179f7a83259cb5c758fa4e17a412334c337",
+  "canonical_title": "A risk-factor model foundation for ratings-based bank capital rules",
+  "canonical_year": 2003,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:43:36.054344+00:00"
+}
