@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10700131",
+  "md_path": "streams/materials/solved/2023-scaling-deep-learning-for-materials-discovery-pmc-10700131.md",
+  "md_sha256": "23458844d2e4e007157884259c6d0b3234e8e27a631b221dd76a5987adcb7753",
+  "source_sha256": "ef037fa6505c0b64a8149566652e01763969dc1644275391ecf3cb197fdb8b64",
+  "canonical_title": "Scaling deep learning for materials discovery",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:03:03.602822+00:00"
+}
