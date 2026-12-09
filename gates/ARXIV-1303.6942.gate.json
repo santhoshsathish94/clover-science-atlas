@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1303.6942",
+  "md_path": "streams/materials/solved/2013-massive-dirac-fermions-and-hofstadter-butterfly-in-a-van-der-waals-h-arxiv-1303.6942.md",
+  "md_sha256": "0e5a3ab6a23d54624283d9b76c06b3338ba694521d1ab7eb26941a8e606fb724",
+  "source_sha256": "2847e4697d4ecd0f84b8803fbb9b30b2ebdc832bf9f9a1d6d5377d2f0478d629",
+  "canonical_title": "Massive Dirac Fermions and Hofstadter Butterfly in a van der Waals Heterostructure",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:19:26.437482+00:00"
+}
