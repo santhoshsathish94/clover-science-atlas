@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4692656",
   "md_path": "streams/medicine/solved/2015-an-integrated-approach-to-correction-for-off-resonance-effects-and-s-pmc-4692656.md",
-  "md_sha256": "67d57689fc4efea79119125f72d7078810626644e0d6481cbcce53632a9d9529",
+  "md_sha256": "3ab887caa6698a8c45873491e6de254f6624d772b402b63b1ff957f8ca66db37",
   "source_sha256": "da2de7cf1761a736b6352ff7d814b7bade7fe4bb2fa739aefed0d07f84745a1b",
   "canonical_title": "An integrated approach to correction for off-resonance effects and subject movement in diffusion MR imaging",
   "canonical_year": 2015,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:37:34.509239+00:00"
+  "verified_at": "2026-12-09T06:10:59.839150+00:00"
 }
