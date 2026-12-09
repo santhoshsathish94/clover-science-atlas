@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2503.07885",
+  "md_path": "streams/ai-solved-science/solved/2026-safety-guardrails-for-llm-enabled-robots-arxiv-2503.07885.md",
+  "md_sha256": "421af0d1789c4356f3b74284b7da80e37f546cbb0a25be64b7c442b1a6c51416",
+  "source_sha256": "99f54a7849f3deb30f1e8187faf72312e1dab31373c8c21776b7b20f1ae2cbf1",
+  "canonical_title": "Safety Guardrails for LLM-Enabled Robots",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:19:47.743772+00:00"
+}
