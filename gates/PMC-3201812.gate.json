@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3201812",
+  "md_path": "streams/medicine/solved/2009-recurring-mutations-found-by-sequencing-an-acute-myeloid-leukemia-ge-pmc-3201812.md",
+  "md_sha256": "a0a025856861e9c29a68a656caad8e5245c63c129444177d330812bd6824bf9c",
+  "source_sha256": "b00cbb06c4a86cf34cd8fa785b8e3c9ea7f9c1958caa6f67fc75d514f4b94e84",
+  "canonical_title": "Recurring Mutations Found by Sequencing an Acute Myeloid Leukemia Genome",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:14:57.721120+00:00"
+}
