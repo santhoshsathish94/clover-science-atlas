@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7119119",
+  "md_path": "streams/medicine/solved/2007-2007-guideline-for-isolation-precautions-preventing-transmission-of-pmc-7119119.md",
+  "md_sha256": "426554510790c2982fd4896bbf9565cea6ae07ac86742cfbacb5bd2542230e58",
+  "source_sha256": "ba178f4484afa8e345b4fe85bcb4c72d8126add8b5b8628f34fba5df854babe5",
+  "canonical_title": "2007 Guideline for Isolation Precautions: Preventing Transmission of Infectious Agents in Health Care Settings",
+  "canonical_year": 2007,
+  "epistemic_status": "clinical_consensus",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:32:05.493627+00:00"
+}
