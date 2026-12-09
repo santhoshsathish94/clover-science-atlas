@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3859166",
+  "md_path": "streams/mathematics/solved/2013-large-covariance-estimation-by-thresholding-principal-orthogonal-com-pmc-3859166.md",
+  "md_sha256": "e98f1d82db4376c08caa5045453c880190690558ccfb4925168f160543d94581",
+  "source_sha256": "54372c50e50a42034fd042f36381887db9d658aaf1c2dec62df4c726853feeed",
+  "canonical_title": "Large Covariance Estimation by Thresholding Principal Orthogonal Complements",
+  "canonical_year": 2013,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:18:52.609714+00:00"
+}
