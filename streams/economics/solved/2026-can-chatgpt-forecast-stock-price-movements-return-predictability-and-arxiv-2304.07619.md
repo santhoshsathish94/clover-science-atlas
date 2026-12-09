@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2304.07619
 kind: solved_problem
-title: Can ChatGPT forecast stock price movements? Return predictability and large language models
+title: Can ChatGPT forecast stock price movements? Return predictability and large
+  language models
 year: 2026
 streams:
 - economics
@@ -12,185 +13,203 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: e7ac91401c02d726956eb4d384e4d3ca34adff8a56eb201f6713cb9e9cd74777
-one_sentence_insight: GPT-4, with zero financial training, predicts stock price reaction direction at
-  ~90% accuracy and forecasts subsequent price drift, revealing emergent financial reasoning from language
-  pretraining alone.
-the_trick: The authors prompt GPT-4 to role-play as a financial expert and classify each news headline
-  as "YES," "NO," or "UNKNOWN" for the firm's short-term stock impact, then evaluate strictly on post-knowledge-cutoff
-  headlines (October 2021 onward) to eliminate look-ahead bias. This zero-shot setup lets them use the
-  model's assessments as an independent instrument for the "true" economic content of news, compare it
-  against actual market reactions, and measure subsequent price drift—without any supervised fine-tuning
-  that would confound reasoning with memorization.
-counterfactual: Without zero-shot prompting on out-of-sample data, any measured predictive power could
-  reflect memorized historical return patterns rather than genuine semantic reasoning about economic implications.
-  Prior supervised methods that require labeled training data and domain-specific fine-tuning cannot disentangle
-  true financial reasoning from pattern-matching on past outcomes.
+one_sentence_insight: GPT-4, with zero financial training, predicts stock price reaction
+  direction at ~90% accuracy and forecasts subsequent price drift, revealing emergent
+  financial reasoning from language pretraining alone.
+the_trick: The authors prompt GPT-4 to role-play as a financial expert and classify
+  each news headline as "YES," "NO," or "UNKNOWN" for the firm's short-term stock
+  impact, then evaluate strictly on post-knowledge-cutoff headlines (October 2021
+  onward) to eliminate look-ahead bias. This zero-shot setup lets them use the model's
+  assessments as an independent instrument for the "true" economic content of news,
+  compare it against actual market reactions, and measure subsequent price drift—without
+  any supervised fine-tuning that would confound reasoning with memorization.
+counterfactual: Without zero-shot prompting on out-of-sample data, any measured predictive
+  power could reflect memorized historical return patterns rather than genuine semantic
+  reasoning about economic implications. Prior supervised methods that require labeled
+  training data and domain-specific fine-tuning cannot disentangle true financial
+  reasoning from pattern-matching on past outcomes.
 enabling_conditions:
-- GPT-4's model complexity exceeds a critical threshold k* above which LLM signals become profitable for
-  return prediction (GPT-4 Sharpe 2.97 vs GPT-3.5 1.66 vs DistilBART-MNLI 1.26)
-- Strict temporal separation between GPT-4's training data cutoff (September 2021) and the evaluation
-  sample (October 2021–May 2024) eliminates look-ahead bias
-- RavenPack relevance filtering (score 100) and Damerau-Levenshtein deduplication (threshold 0.6) ensure
-  only genuinely novel information enters the analysis
+- GPT-4's model complexity exceeds a critical threshold k* above which LLM signals
+  become profitable for return prediction (GPT-4 Sharpe 2.97 vs GPT-3.5 1.66 vs DistilBART-MNLI
+  1.26)
+- Strict temporal separation between GPT-4's training data cutoff (September 2021)
+  and the evaluation sample (October 2021–May 2024) eliminates look-ahead bias
+- RavenPack relevance filtering (score 100) and Damerau-Levenshtein deduplication
+  (threshold 0.6) ensure only genuinely novel information enters the analysis
 - Temperature set to 0 for deterministic, reproducible classification outputs
-- Large sample of 159,137 firm-headline-date observations across 4,123 unique companies provides statistical
-  power
+- Large sample of 159,137 firm-headline-date observations across 4,123 unique companies
+  provides statistical power
 problem_structure:
-  objects: News headlines (text), firm-level stock returns (time series), LLM classification outputs (categorical
-    YES/NO/UNKNOWN), precision-weighted agent beliefs (scalars), and equilibrium prices (scalars) in a
-    theoretical model with information-processing capacity constraints.
-  unknown: The directional sign of each stock's short-term price reaction to a given headline, and the
-    subsequent price drift that reveals whether the market fully incorporated the news or underreacted.
-  constraints: All evaluation data must be strictly post-knowledge-cutoff to prevent memorization. Only
-    headlines with RavenPack relevance score 100 and no "stock-gain"/"stock-loss" labels are eligible.
-    Duplicate headlines (Damerau-Levenshtein similarity > 0.6) are removed. The theoretical model imposes
-    information-processing capacity limits and limits to arbitrage (noise trader risk) that prevent instantaneous
-    price correction.
-  objective: Maximize the accuracy and profitability of predicting the direction and magnitude of stock
-    price reactions to news, measured by daily portfolio hit rate, Sharpe ratio of a long-short strategy,
-    and the persistence of post-news price drift.
-  regime: Large-sample regime (159,137 observations, 4,123 firms) over a 31-month out-of-sample window
-    (October 2021–May 2024). The theoretical model operates in a regime where LLM sophistication k exceeds
-    a critical threshold k*, and news complexity c varies across headlines.
-  invariants: 'The precision-weighted average formula for equilibrium price holds: p = sum(tau_i * s_i)
-    / sum(tau_i). As LLM adoption rises, the gap between LLM assessments and market prices shrinks monotonically,
-    causing strategy returns to decline—a self-eroding mechanism invariant to the specific LLM used.'
+  objects: News headlines (text), firm-level stock returns (time series), LLM classification
+    outputs (categorical YES/NO/UNKNOWN), precision-weighted agent beliefs (scalars),
+    and equilibrium prices (scalars) in a theoretical model with information-processing
+    capacity constraints.
+  unknown: The directional sign of each stock's short-term price reaction to a given
+    headline, and the subsequent price drift that reveals whether the market fully
+    incorporated the news or underreacted.
+  constraints: All evaluation data must be strictly post-knowledge-cutoff to prevent
+    memorization. Only headlines with RavenPack relevance score 100 and no "stock-gain"/"stock-loss"
+    labels are eligible. Duplicate headlines (Damerau-Levenshtein similarity > 0.6)
+    are removed. The theoretical model imposes information-processing capacity limits
+    and limits to arbitrage (noise trader risk) that prevent instantaneous price correction.
+  objective: Maximize the accuracy and profitability of predicting the direction and
+    magnitude of stock price reactions to news, measured by daily portfolio hit rate,
+    Sharpe ratio of a long-short strategy, and the persistence of post-news price
+    drift.
+  regime: Large-sample regime (159,137 observations, 4,123 firms) over a 31-month
+    out-of-sample window (October 2021–May 2024). The theoretical model operates in
+    a regime where LLM sophistication k exceeds a critical threshold k*, and news
+    complexity c varies across headlines.
+  invariants: 'The precision-weighted average formula for equilibrium price holds:
+    p = sum(tau_i * s_i) / sum(tau_i). As LLM adoption rises, the gap between LLM
+    assessments and market prices shrinks monotonically, causing strategy returns
+    to decline—a self-eroding mechanism invariant to the specific LLM used.'
 failed_attempts:
-- approach: Supervised machine learning with labeled training data and domain-specific fine-tuning
+- approach: Supervised machine learning with labeled training data and domain-specific
+    fine-tuning
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Supervised methods trained on actual return outcomes conflate a model's genuine reasoning
-    ability with its capacity to memorize historical return patterns, making it impossible to determine
-    whether the model truly reasons about financial implications or merely fits patterns in past data.
+  why_it_failed: Supervised methods trained on actual return outcomes conflate a model's
+    genuine reasoning ability with its capacity to memorize historical return patterns,
+    making it impossible to determine whether the model truly reasons about financial
+    implications or merely fits patterns in past data.
   span: s:006
 - approach: Embedding-based supervised learning with rolling 6-month training windows
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These models collapse when training data becomes limited—for intraday news with only
-    26,109 observations, OpenAI embeddings achieve a Sharpe ratio of only 1.71 compared to 2.53 for overnight
-    news with 105,742 observations, demonstrating a sharp degradation in the small-sample regime.
+  why_it_failed: These models collapse when training data becomes limited—for intraday
+    news with only 26,109 observations, OpenAI embeddings achieve a Sharpe ratio of
+    only 1.71 compared to 2.53 for overnight news with 105,742 observations, demonstrating
+    a sharp degradation in the small-sample regime.
   span: s:013
-- approach: Simpler language models (GPT-1, GPT-2, Llama2-7b) used off-the-shelf for stock assessment
+- approach: Simpler language models (GPT-1, GPT-2, Llama2-7b) used off-the-shelf for
+    stock assessment
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Basic models below the critical quality threshold k* exhibit low hit rates and no significant
-    predictability for subsequent return drift, with negative Sharpe ratios, indicating that basic pattern
-    matching is insufficient for genuine financial reasoning about economic implications.
+  why_it_failed: Basic models below the critical quality threshold k* exhibit low
+    hit rates and no significant predictability for subsequent return drift, with
+    negative Sharpe ratios, indicating that basic pattern matching is insufficient
+    for genuine financial reasoning about economic implications.
   span: s:011
 operator_interface:
   requires:
-  - A sufficiently large general-purpose sequence model whose emergent reasoning capacity exceeds a critical
-    quality threshold k*
-  - A temporal holdout period strictly after the model's training-data cutoff to guarantee zero look-ahead
-    contamination
-  - A stream of exogenous information events (news, disclosures) with known timestamps and associated
-    observable outcomes
+  - A sufficiently large general-purpose sequence model whose emergent reasoning capacity
+    exceeds a critical quality threshold k*
+  - A temporal holdout period strictly after the model's training-data cutoff to guarantee
+    zero look-ahead contamination
+  - A stream of exogenous information events (news, disclosures) with known timestamps
+    and associated observable outcomes
   produces:
-  - A directional signal (positive / negative / neutral) about the short-term impact of each event on
-    the target variable
-  - A precision-weighted equilibrium price that shifts toward fundamentals as the signal is adopted by
-    market participants
+  - A directional signal (positive / negative / neutral) about the short-term impact
+    of each event on the target variable
+  - A precision-weighted equilibrium price that shifts toward fundamentals as the
+    signal is adopted by market participants
   - A self-eroding predictability gap that shrinks as adoption rate increases
   conflicts_with:
-  - When model quality falls below the critical threshold k*, signal-to-noise ratio is too low for profitable
-    prediction (negative Sharpe)
+  - When model quality falls below the critical threshold k*, signal-to-noise ratio
+    is too low for profitable prediction (negative Sharpe)
   - When transaction costs exceed the exploitable mispricing, the strategy is infeasible
-  - When the signal is widely adopted, the self-eroding mechanism eliminates the very predictability it
-    initially exploited
+  - When the signal is widely adopted, the self-eroding mechanism eliminates the very
+    predictability it initially exploited
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: emergent_reasoning_threshold_extraction
-  abstract_form: 'A sufficiently complex general-purpose inference engine, applied zero-shot via role-play
-    prompting on a stream of
+  abstract_form: 'A sufficiently complex general-purpose inference engine, applied
+    zero-shot via role-play prompting on a stream of
 
-    exogenous information events, produces directional assessments whose predictive accuracy exceeds a
-    critical model-quality
+    exogenous information events, produces directional assessments whose predictive
+    accuracy exceeds a critical model-quality
 
-    threshold k*, generating a precision-weighted signal that shifts aggregate beliefs toward fundamentals
-    but self-erodes
+    threshold k*, generating a precision-weighted signal that shifts aggregate beliefs
+    toward fundamentals but self-erodes
 
     as adoption widens.
 
     '
-  before_state: 'A market or decision environment where agents hold heterogeneous, noisy beliefs about
-    the fundamental value implied by
+  before_state: 'A market or decision environment where agents hold heterogeneous,
+    noisy beliefs about the fundamental value implied by
 
-    incoming information events; no model exists that can independently assess the true semantic content
-    of those events
+    incoming information events; no model exists that can independently assess the
+    true semantic content of those events
 
     without domain-specific supervised training.
 
     '
-  obstacle: 'Supervised methods conflate genuine reasoning with memorization of historical outcome patterns,
-    making it impossible to
+  obstacle: 'Supervised methods conflate genuine reasoning with memorization of historical
+    outcome patterns, making it impossible to
 
-    distinguish true semantic understanding from overfitting; additionally, a mismatch in information-processing
-    speeds
+    distinguish true semantic understanding from overfitting; additionally, a mismatch
+    in information-processing speeds
 
-    between the most accurate assessor and the marginal agent creates systematic underreaction that persists
-    until
+    between the most accurate assessor and the marginal agent creates systematic underreaction
+    that persists until
 
     arbitrageurs close the gap.
 
     '
-  transformation: 'Apply a large-scale autoregressive sequence model (quality > k*) with a minimal role-play
-    prompt to each information
+  transformation: 'Apply a large-scale autoregressive sequence model (quality > k*)
+    with a minimal role-play prompt to each information
 
-    event, extracting a categorical directional assessment without any domain-specific fine-tuning; validate
-    on a strict
+    event, extracting a categorical directional assessment without any domain-specific
+    fine-tuning; validate on a strict
 
-    post-training-cutoff temporal holdout to eliminate look-ahead bias; embed the resulting signal into
-    a precision-weighted
+    post-training-cutoff temporal holdout to eliminate look-ahead bias; embed the
+    resulting signal into a precision-weighted
 
-    aggregate price formation model where the signal upgrades the information precision of inattentive
-    agents, pulling
+    aggregate price formation model where the signal upgrades the information precision
+    of inattentive agents, pulling
 
     equilibrium prices toward fundamentals.
 
     '
-  invariant_exploited: 'The monotone relationship between model complexity and assessment accuracy above
-    a critical threshold k*: below k*
+  invariant_exploited: 'The monotone relationship between model complexity and assessment
+    accuracy above a critical threshold k*: below k*
 
-    the signal is too noisy to be exploitable, but above k* the model''s emergent reasoning produces assessments
-    that are
+    the signal is too noisy to be exploitable, but above k* the model''s emergent
+    reasoning produces assessments that are
 
-    systematically more accurate than the marginal agent''s, creating a persistent (though self-eroding)
-    precision advantage
+    systematically more accurate than the marginal agent''s, creating a persistent
+    (though self-eroding) precision advantage
 
-    that the precision-weighted aggregation mechanism amplifies into a predictable price shift.
+    that the precision-weighted aggregation mechanism amplifies into a predictable
+    price shift.
 
     '
-  cost_paid: '(1) Very large model inference cost per event (GPT-4 scale); (2) temporal holdout restricts
-    evaluation to post-cutoff
+  cost_paid: '(1) Very large model inference cost per event (GPT-4 scale); (2) temporal
+    holdout restricts evaluation to post-cutoff
 
-    data, limiting sample size; (3) the self-eroding mechanism means the exploitable gap decays over time
-    as adoption
+    data, limiting sample size; (3) the self-eroding mechanism means the exploitable
+    gap decays over time as adoption
 
-    increases (Sharpe ratio declined from 6.54 to 1.22 over the observation period); (4) transaction costs
-    and short-sale
+    increases (Sharpe ratio declined from 6.54 to 1.22 over the observation period);
+    (4) transaction costs and short-sale
 
-    constraints cap realizable returns, especially for smaller or negatively-signalized targets.
+    constraints cap realizable returns, especially for smaller or negatively-signalized
+    targets.
 
     '
   preconditions:
-  - Model quality (parameter count, training scale) must exceed a critical threshold k* below which assessments
-    are uninformative
-  - A strict temporal boundary between model training data and evaluation data must exist to rule out
-    memorization
-  - Information events must arrive at a frequency and diversity sufficient to construct diversified portfolios
-  - At least some market participants must be inattentive or slow to process the information (information-processing
-    speed mismatch)
+  - Model quality (parameter count, training scale) must exceed a critical threshold
+    k* below which assessments are uninformative
+  - A strict temporal boundary between model training data and evaluation data must
+    exist to rule out memorization
+  - Information events must arrive at a frequency and diversity sufficient to construct
+    diversified portfolios
+  - At least some market participants must be inattentive or slow to process the information
+    (information-processing speed mismatch)
   failure_modes:
-  - Model quality below k* yields negative predictive power (observed for GPT-1, GPT-2, Llama2-7b)
-  - Widespread adoption of the same model class closes the precision gap, eroding returns to zero (self-eroding
-    equilibrium)
-  - High transaction costs or regulatory short-sale constraints prevent exploitation of the signal, especially
-    for negative assessments on smaller targets
-  - If the model's training data inadvertently includes evaluation-period information (no clean temporal
-    cutoff), results are contaminated by look-ahead bias
+  - Model quality below k* yields negative predictive power (observed for GPT-1, GPT-2,
+    Llama2-7b)
+  - Widespread adoption of the same model class closes the precision gap, eroding
+    returns to zero (self-eroding equilibrium)
+  - High transaction costs or regulatory short-sale constraints prevent exploitation
+    of the signal, especially for negative assessments on smaller targets
+  - If the model's training data inadvertently includes evaluation-period information
+    (no clean temporal cutoff), results are contaminated by look-ahead bias
 sources:
 - id: ARXIV-2304.07619
-  title: Can ChatGPT forecast stock price movements? Return predictability and large language models
+  title: Can ChatGPT forecast stock price movements? Return predictability and large
+    language models
   url: https://doi.org/10.1016/j.jfineco.2026.104335
 solves:
 - P-can-chatgpt-forecast-stock-price-movements-return-predic
@@ -201,7 +220,19 @@ uses:
 breaks_obstacle:
 - supervised-label-dependency-conflates-reasoning-with-memorization
 - information-processing-speed-mismatch-produces-systematic-underreaction
-depends_on: []
+depends_on:
+- id: W2149530077
+  span: s:043
+- id: ARXIV-2403.17515
+  span: s:043
+- id: ARXIV-2303.10130
+  span: s:042
+- id: ARXIV-2002.07147
+  span: s:043
+- id: ARXIV-2510.20606
+  span: s:042
+- id: ARXIV-2006.01022
+  span: s:042
 combines_with:
 - W3121401171
 provenance:

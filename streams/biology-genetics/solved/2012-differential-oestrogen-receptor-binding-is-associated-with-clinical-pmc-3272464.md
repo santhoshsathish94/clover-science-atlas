@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3272464
 kind: solved_problem
-title: Differential oestrogen receptor binding is associated with clinical outcome in breast cancer
+title: Differential oestrogen receptor binding is associated with clinical outcome
+  in breast cancer
 year: 2012
 streams:
 - biology-genetics
@@ -12,152 +13,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 58c61dce0d22b1110a2ae4392629240f67df4f72797aba2764f59f283a825aec
-one_sentence_insight: Which distal cis-regulatory elements ER occupies in primary tumours—not gene expression
-  alone—discriminates good from poor clinical outcomes and is reprogrammed by FoxA1 pioneer-factor activity.
-the_trick: The authors performed ER ChIP-seq directly in frozen primary tumours stratified by clinical
-  outcome, then applied Differential Binding Analysis (DBA) to separate 1,791 outcome-discriminating ER
-  binding events from a conserved core of 484 events shared across all ER+ tumours. This revealed that
-  the same differential binding signature appeared in tamoxifen-resistant cell lines and could be induced
-  by mitogen treatment at FoxA1-pre-bound sites, linking cistrome plasticity to endocrine resistance.
-counterfactual: Without mapping ER binding in primary tissue, one would miss the plasticity of ER cistromes
-  entirely, because cell-line maps (especially MCF-7) capture only an intermediate profile that overlaps
-  79.8% of poor-outcome events but only 30.2% of good-outcome events. The specific FoxA1-mediated reprogramming
-  events driving resistance would remain invisible.
+one_sentence_insight: Which distal cis-regulatory elements ER occupies in primary
+  tumours—not gene expression alone—discriminates good from poor clinical outcomes
+  and is reprogrammed by FoxA1 pioneer-factor activity.
+the_trick: The authors performed ER ChIP-seq directly in frozen primary tumours stratified
+  by clinical outcome, then applied Differential Binding Analysis (DBA) to separate
+  1,791 outcome-discriminating ER binding events from a conserved core of 484 events
+  shared across all ER+ tumours. This revealed that the same differential binding
+  signature appeared in tamoxifen-resistant cell lines and could be induced by mitogen
+  treatment at FoxA1-pre-bound sites, linking cistrome plasticity to endocrine resistance.
+counterfactual: Without mapping ER binding in primary tissue, one would miss the plasticity
+  of ER cistromes entirely, because cell-line maps (especially MCF-7) capture only
+  an intermediate profile that overlaps 79.8% of poor-outcome events but only 30.2%
+  of good-outcome events. The specific FoxA1-mediated reprogramming events driving
+  resistance would remain invisible.
 enabling_conditions:
-- Frozen primary tumour tissue available for cross-linked ChIP-seq with sufficient ER protein for peak
-  calling
-- Clinical outcome stratification (good vs poor/metastatic) enabling differential binding analysis across
-  patient groups
-- Dual peak-calling algorithms (MACS and SWEMBL) to minimise caller-specific bias in ER binding event
-  identification
-- Independent validation cohort with distant metastases-free survival endpoint to test gene-expression
-  predictors derived from differential ER events
-- Tamoxifen-resistant cell line models (TAM-R, BT-474) to recapitulate the poor-outcome differential binding
-  profile experimentally
+- Frozen primary tumour tissue available for cross-linked ChIP-seq with sufficient
+  ER protein for peak calling
+- Clinical outcome stratification (good vs poor/metastatic) enabling differential
+  binding analysis across patient groups
+- Dual peak-calling algorithms (MACS and SWEMBL) to minimise caller-specific bias
+  in ER binding event identification
+- Independent validation cohort with distant metastases-free survival endpoint to
+  test gene-expression predictors derived from differential ER events
+- Tamoxifen-resistant cell line models (TAM-R, BT-474) to recapitulate the poor-outcome
+  differential binding profile experimentally
 problem_structure:
-  objects: Genome-wide ER binding profiles (cistromes) across primary breast tumours, represented as sets
-    of genomic peaks (cis-regulatory elements) with associated read counts, stratified by clinical outcome
-    (good vs poor/metastatic).
-  unknown: The set of genomic regions whose ER occupancy statistically distinguishes good-outcome from
-    poor-outcome tumours, and the regulatory mechanisms (e.g., FoxA1 pioneer-factor activity) that reprogram
-    ER cistromes toward resistance-associated profiles.
-  constraints: ER binding must be measured in primary tissue (not cell lines) to capture in vivo cistrome
-    plasticity. Differential binding events must be normalised for global signal differences between samples.
-    The conserved core of ER binding (present in ≥75% of ER+ tumours) must be separated from outcome-discriminating
-    differential events.
-  objective: Identify differential ER binding events that predict clinical outcome, validate them in independent
-    cohorts, and mechanistically link them to FoxA1-mediated cistrome reprogramming driving endocrine
-    resistance.
-  regime: Small discovery cohort (8 good + 7 poor primary tumours) with independent validation cohort;
-    frozen tissue ChIP-seq with limited replicates; cell-line models as supplementary validation of clinical
-    differential binding signatures.
-  invariants: A conserved core of 484 ER binding events is present in ≥75% of all ER+ tumours and absent
-    from ER− tumours, representing the invariant ER cistrome shared across clinical outcomes. ER− tumours
-    show no ER ChIP signal, confirming antibody specificity and biological absence.
+  objects: Genome-wide ER binding profiles (cistromes) across primary breast tumours,
+    represented as sets of genomic peaks (cis-regulatory elements) with associated
+    read counts, stratified by clinical outcome (good vs poor/metastatic).
+  unknown: The set of genomic regions whose ER occupancy statistically distinguishes
+    good-outcome from poor-outcome tumours, and the regulatory mechanisms (e.g., FoxA1
+    pioneer-factor activity) that reprogram ER cistromes toward resistance-associated
+    profiles.
+  constraints: ER binding must be measured in primary tissue (not cell lines) to capture
+    in vivo cistrome plasticity. Differential binding events must be normalised for
+    global signal differences between samples. The conserved core of ER binding (present
+    in ≥75% of ER+ tumours) must be separated from outcome-discriminating differential
+    events.
+  objective: Identify differential ER binding events that predict clinical outcome,
+    validate them in independent cohorts, and mechanistically link them to FoxA1-mediated
+    cistrome reprogramming driving endocrine resistance.
+  regime: Small discovery cohort (8 good + 7 poor primary tumours) with independent
+    validation cohort; frozen tissue ChIP-seq with limited replicates; cell-line models
+    as supplementary validation of clinical differential binding signatures.
+  invariants: A conserved core of 484 ER binding events is present in ≥75% of all
+    ER+ tumours and absent from ER− tumours, representing the invariant ER cistrome
+    shared across clinical outcomes. ER− tumours show no ER ChIP signal, confirming
+    antibody specificity and biological absence.
 failed_attempts:
-- approach: Genome-wide ER ChIP-seq restricted to breast cancer cell lines (predominantly MCF-7)
+- approach: Genome-wide ER ChIP-seq restricted to breast cancer cell lines (predominantly
+    MCF-7)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Cell-line ER cistromes, especially MCF-7, represent an intermediate binding profile that
-    does not faithfully capture either good-outcome or poor-outcome primary tumours—79.8% of poor/met
-    ER binding events overlapped with MCF-7 but only 30.2% of good-outcome events did—systematically missing
-    the differential binding events that distinguish clinical outcomes.
+  why_it_failed: Cell-line ER cistromes, especially MCF-7, represent an intermediate
+    binding profile that does not faithfully capture either good-outcome or poor-outcome
+    primary tumours—79.8% of poor/met ER binding events overlapped with MCF-7 but
+    only 30.2% of good-outcome events did—systematically missing the differential
+    binding events that distinguish clinical outcomes.
   span: s:002
 - approach: Gene expression profiling as a proxy for ER regulatory activity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Gene expression captures downstream transcriptional consequences rather than the primary
-    regulatory events (ER binding at distal cis-regulatory elements) that govern those expression programs,
-    making it impossible to identify the specific cistrome-level mechanisms driving outcome differences.
+  why_it_failed: Gene expression captures downstream transcriptional consequences
+    rather than the primary regulatory events (ER binding at distal cis-regulatory
+    elements) that govern those expression programs, making it impossible to identify
+    the specific cistrome-level mechanisms driving outcome differences.
   span: s:014
 - approach: Therapeutic stratification using coarse receptor-status bins (ER+/PR+/HER2−)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Coarse receptor-status bins cannot distinguish patients with fundamentally different
-    ER cistrome architectures and regulatory programs, leaving the molecular basis of endocrine resistance
-    opaque and preventing functional regulatory signature-based stratification.
+  why_it_failed: Coarse receptor-status bins cannot distinguish patients with fundamentally
+    different ER cistrome architectures and regulatory programs, leaving the molecular
+    basis of endocrine resistance opaque and preventing functional regulatory signature-based
+    stratification.
   span: s:003
 operator_interface:
   requires:
-  - Genome-wide binding profiles (ChIP-seq or equivalent) from multiple samples stratified by a binary
-    clinical-outcome label
+  - Genome-wide binding profiles (ChIP-seq or equivalent) from multiple samples stratified
+    by a binary clinical-outcome label
   - Frozen or cross-linkable primary tissue preserving in-vivo protein–DNA occupancy
-  - A conserved-core baseline (binding events present in ≥ threshold fraction of one class and absent
-    from the other) to anchor differential testing
-  - Normalisation metadata (total mapped reads per sample) to correct global signal differences before
-    fold-change computation
+  - A conserved-core baseline (binding events present in ≥ threshold fraction of one
+    class and absent from the other) to anchor differential testing
+  - Normalisation metadata (total mapped reads per sample) to correct global signal
+    differences before fold-change computation
   produces:
-  - A set of outcome-discriminating genomic regions (differential binding events) separable into class-enriched
-    subsets
-  - Gene-expression predictors derived from genes within a fixed distance of differential events, validated
-    on an independent cohort
-  - A mechanistic link between differential binding events and pioneer-factor motif enrichment at reprogrammed
-    loci
+  - A set of outcome-discriminating genomic regions (differential binding events)
+    separable into class-enriched subsets
+  - Gene-expression predictors derived from genes within a fixed distance of differential
+    events, validated on an independent cohort
+  - A mechanistic link between differential binding events and pioneer-factor motif
+    enrichment at reprogrammed loci
   conflicts_with:
   - Samples lacking clinical-outcome stratification (no binary label → DBA undefined)
-  - Tissue types where cross-linking efficiency is too low to preserve in-vivo occupancy (e.g., fresh
-    dissociated cells without immediate fixation)
-  - Cohorts too small to achieve statistical power after multiple-testing correction across genome-wide
-    peaks
+  - Tissue types where cross-linking efficiency is too low to preserve in-vivo occupancy
+    (e.g., fresh dissociated cells without immediate fixation)
+  - Cohorts too small to achieve statistical power after multiple-testing correction
+    across genome-wide peaks
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a heterogeneous multi-sample binding-profile dataset to a minimal set of outcome-discriminating
-    loci by (1) extracting a conserved core present across one class and absent from the other, (2) normalising
-    global signal differences, and (3) applying differential binding analysis to isolate class-specific
+  abstract_form: 'Reduce a heterogeneous multi-sample binding-profile dataset to a
+    minimal set of outcome-discriminating loci by (1) extracting a conserved core
+    present across one class and absent from the other, (2) normalising global signal
+    differences, and (3) applying differential binding analysis to isolate class-specific
     loci whose neighbourhood genes yield a validated predictive signature.
 
     '
-  before_state: 'A collection of genome-wide binding profiles from samples stratified by a binary outcome,
-    where each profile is a noisy, library-size-confounded vector of read counts across candidate loci,
-    and no prior map distinguishes which loci carry outcome-relevant signal versus constitutive background.
+  before_state: 'A collection of genome-wide binding profiles from samples stratified
+    by a binary outcome, where each profile is a noisy, library-size-confounded vector
+    of read counts across candidate loci, and no prior map distinguishes which loci
+    carry outcome-relevant signal versus constitutive background.
 
     '
-  obstacle: 'Existing reference profiles are drawn from a non-representative subpopulation (established
-    cell lines) whose binding landscape is an intermediate mixture that systematically misses the differential
-    events separating the two outcome classes; additionally, downstream expression readouts conflate primary
-    regulatory events with secondary cascades, making it impossible to identify which binding events are
-    causal drivers versus consequences.
+  obstacle: 'Existing reference profiles are drawn from a non-representative subpopulation
+    (established cell lines) whose binding landscape is an intermediate mixture that
+    systematically misses the differential events separating the two outcome classes;
+    additionally, downstream expression readouts conflate primary regulatory events
+    with secondary cascades, making it impossible to identify which binding events
+    are causal drivers versus consequences.
 
     '
-  transformation: '(1) Identify a conserved core of loci bound in ≥ threshold fraction of class-A samples
-    and absent from class-B controls, establishing a shared baseline. (2) Normalise each sample''s read
-    counts by total mapped reads to remove global signal confounds. (3) Apply differential binding analysis
-    (DBA) to compute per-locus fold-changes between classes, yielding two disjoint sets of outcome-enriched
-    loci. (4) Map loci to nearby genes and build expression predictors validated on an independent cohort.
-    (5) Recapitulate the differential signature in an orthogonal model system (resistant vs. sensitive
-    lines) and trace reprogramming to a pioneer-factor motif class.
+  transformation: '(1) Identify a conserved core of loci bound in ≥ threshold fraction
+    of class-A samples and absent from class-B controls, establishing a shared baseline.
+    (2) Normalise each sample''s read counts by total mapped reads to remove global
+    signal confounds. (3) Apply differential binding analysis (DBA) to compute per-locus
+    fold-changes between classes, yielding two disjoint sets of outcome-enriched loci.
+    (4) Map loci to nearby genes and build expression predictors validated on an independent
+    cohort. (5) Recapitulate the differential signature in an orthogonal model system
+    (resistant vs. sensitive lines) and trace reprogramming to a pioneer-factor motif
+    class.
 
     '
-  invariant_exploited: 'The conserved core (loci bound in all class-A samples and none of class-B) is
-    invariant across the outcome axis and therefore serves as a stable internal reference; differential
-    events are defined relative to this invariant baseline, making the comparison robust to sample-specific
-    global signal variation after normalisation.
+  invariant_exploited: 'The conserved core (loci bound in all class-A samples and
+    none of class-B) is invariant across the outcome axis and therefore serves as
+    a stable internal reference; differential events are defined relative to this
+    invariant baseline, making the comparison robust to sample-specific global signal
+    variation after normalisation.
 
     '
-  cost_paid: 'Requires primary-tissue ChIP-seq (technically demanding, low cell input, cross-linking artefacts);
-    small discovery cohort (8 + 7 samples) inflates false-discovery risk; 20 kb gene-assignment window
-    is a fixed heuristic that may mis-assign regulatory targets; mitogen reprogramming uses an acute 90-min
-    cocktail that may not reflect chronic tumour microenvironment signalling.
+  cost_paid: 'Requires primary-tissue ChIP-seq (technically demanding, low cell input,
+    cross-linking artefacts); small discovery cohort (8 + 7 samples) inflates false-discovery
+    risk; 20 kb gene-assignment window is a fixed heuristic that may mis-assign regulatory
+    targets; mitogen reprogramming uses an acute 90-min cocktail that may not reflect
+    chronic tumour microenvironment signalling.
 
     '
   preconditions:
-  - At least two biologically distinct outcome classes with sufficient sample size for statistical testing
-  - Genome-wide binding assay with reproducible peak calling (dual-algorithm consensus recommended)
+  - At least two biologically distinct outcome classes with sufficient sample size
+    for statistical testing
+  - Genome-wide binding assay with reproducible peak calling (dual-algorithm consensus
+    recommended)
   - A negative-control class (e.g., receptor-null) to define the conserved core boundary
   - An independent validation cohort with clinical endpoint data for predictor testing
   failure_modes:
-  - If the reference cell line's binding profile is too dissimilar from both outcome classes, the intermediate-mixture
-    bias becomes unquantifiable and differential events cannot be reliably mapped to clinical subtypes
-  - If global signal normalisation fails (e.g., extreme library-size imbalance or antibody-affinity differences
-    between samples), fold-changes become artefactually inflated at all loci
-  - If the pioneer factor mediating reprogramming is not expressed in the relevant tissue context, the
-    mechanistic link between differential binding and clinical outcome remains correlational without a
-    causal mediator
-  - If the outcome classes are not cleanly separable (continuous rather than binary outcome), the DBA
-    framework's binary enrichment/depletion dichotomy loses power
+  - If the reference cell line's binding profile is too dissimilar from both outcome
+    classes, the intermediate-mixture bias becomes unquantifiable and differential
+    events cannot be reliably mapped to clinical subtypes
+  - If global signal normalisation fails (e.g., extreme library-size imbalance or
+    antibody-affinity differences between samples), fold-changes become artefactually
+    inflated at all loci
+  - If the pioneer factor mediating reprogramming is not expressed in the relevant
+    tissue context, the mechanistic link between differential binding and clinical
+    outcome remains correlational without a causal mediator
+  - If the outcome classes are not cleanly separable (continuous rather than binary
+    outcome), the DBA framework's binary enrichment/depletion dichotomy loses power
 sources:
 - id: PMC-3272464
-  title: Differential oestrogen receptor binding is associated with clinical outcome in breast cancer
+  title: Differential oestrogen receptor binding is associated with clinical outcome
+    in breast cancer
   url: https://doi.org/10.1038/nature10730
 solves:
 - P-differential-oestrogen-receptor-binding-is-associated-wi
@@ -168,7 +191,15 @@ uses:
 breaks_obstacle:
 - cell-line-cistrome-representativeness-bias
 - downstream-expression-proxy-blindness
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:016
+- id: PMC-2723002
+  span: s:016
+- id: PMC-2852113
+  span: s:016
+- id: W2168909179
+  span: s:016
 combines_with:
 - PMC-3471149
 provenance:

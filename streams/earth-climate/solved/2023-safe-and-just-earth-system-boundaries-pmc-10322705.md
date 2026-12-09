@@ -12,131 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 5ff26c546a694ec024762d71839f3f4ec7d9e973b1bba111c9009e9aa439a755
-one_sentence_insight: Justice-based harm thresholds constrain Earth system boundaries more tightly than
-  safety-based tipping-point thresholds in climate and aerosol domains.
-the_trick: Define two parallel boundaries—safe (Earth-system stability) and just (no significant harm
-  to humans)—in the same biophysical units, then adopt whichever is stricter as the integrated boundary.
-  This dual-boundary construction exposes domains where human harm arrives well before planetary destabilization,
-  making the justice constraint the binding one.
-counterfactual: Without the justice overlay, boundaries like 1.0 °C warming would appear sufficient for
-  Earth-system safety, yet tens of millions of people are already exposed to wet-bulb temperature extremes
-  at that level, violating inter- and intragenerational justice.
+one_sentence_insight: Justice-based harm thresholds constrain Earth system boundaries
+  more tightly than safety-based tipping-point thresholds in climate and aerosol domains.
+the_trick: Define two parallel boundaries—safe (Earth-system stability) and just (no
+  significant harm to humans)—in the same biophysical units, then adopt whichever
+  is stricter as the integrated boundary. This dual-boundary construction exposes
+  domains where human harm arrives well before planetary destabilization, making the
+  justice constraint the binding one.
+counterfactual: Without the justice overlay, boundaries like 1.0 °C warming would
+  appear sufficient for Earth-system safety, yet tens of millions of people are already
+  exposed to wet-bulb temperature extremes at that level, violating inter- and intragenerational
+  justice.
 enabling_conditions:
-- Both safe and just boundaries must be expressible in comparable biophysical units for direct comparison.
-- Three justice criteria (interspecies, intergenerational, intragenerational) must be operationalizable
-  with health standards and exposure data.
-- Subglobal boundaries must be defined to capture spatially widespread transgressions affecting vulnerable
-  communities.
-- Expert judgement and multiple likelihood levels are used to mitigate subjectivity in boundary nomination.
+- Both safe and just boundaries must be expressible in comparable biophysical units
+  for direct comparison.
+- Three justice criteria (interspecies, intergenerational, intragenerational) must
+  be operationalizable with health standards and exposure data.
+- Subglobal boundaries must be defined to capture spatially widespread transgressions
+  affecting vulnerable communities.
+- Expert judgement and multiple likelihood levels are used to mitigate subjectivity
+  in boundary nomination.
 problem_structure:
-  objects: Earth system domains (climate, biosphere integrity, fresh water, nutrients, aerosols) each
-    characterized by biophysical control variables at global and subglobal scales.
-  unknown: The integrated Earth system boundary for each domain—the stricter of the safe (tipping-point)
-    and just (no-significant-harm) thresholds—plus the spatial map of current transgressions.
-  constraints: Safe boundaries must reflect tipping-point likelihoods, biosphere function evidence, and
-    palaeoclimate variability. Just boundaries must reflect WHO health standards, exposure data, and three
-    justice criteria. Both must be expressed in the same biophysical units per domain.
-  objective: Identify the tightest boundary per domain that simultaneously preserves Earth system stability
-    and prevents significant harm to humans, then map where these boundaries are already transgressed.
-  regime: Holocene-to-Anthropocene transition regime where human forcing has pushed the Earth system outside
-    its 12,000-year stable envelope; boundaries apply at both global and subglobal (regional, per-river,
-    per-basin) scales.
-  invariants: The stricter-of-two selection rule is invariant across domains. Justice criteria (interspecies,
-    intergenerational, intragenerational) are applied uniformly. Safe boundaries already satisfy justice
-    where they are stricter (surface water, groundwater, biosphere, nutrients).
+  objects: Earth system domains (climate, biosphere integrity, fresh water, nutrients,
+    aerosols) each characterized by biophysical control variables at global and subglobal
+    scales.
+  unknown: The integrated Earth system boundary for each domain—the stricter of the
+    safe (tipping-point) and just (no-significant-harm) thresholds—plus the spatial
+    map of current transgressions.
+  constraints: Safe boundaries must reflect tipping-point likelihoods, biosphere function
+    evidence, and palaeoclimate variability. Just boundaries must reflect WHO health
+    standards, exposure data, and three justice criteria. Both must be expressed in
+    the same biophysical units per domain.
+  objective: Identify the tightest boundary per domain that simultaneously preserves
+    Earth system stability and prevents significant harm to humans, then map where
+    these boundaries are already transgressed.
+  regime: Holocene-to-Anthropocene transition regime where human forcing has pushed
+    the Earth system outside its 12,000-year stable envelope; boundaries apply at
+    both global and subglobal (regional, per-river, per-basin) scales.
+  invariants: The stricter-of-two selection rule is invariant across domains. Justice
+    criteria (interspecies, intergenerational, intragenerational) are applied uniformly.
+    Safe boundaries already satisfy justice where they are stricter (surface water,
+    groundwater, biosphere, nutrients).
 failed_attempts:
 - approach: Planetary Boundaries framework (safe biophysical limits only)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The framework identified safe biophysical boundaries but never defined just boundaries
-    for avoiding significant harm using the same units, leaving a gap between safety thresholds and human
-    harm thresholds that could not be bridged without a new observable dimension.
+  why_it_failed: The framework identified safe biophysical boundaries but never defined
+    just boundaries for avoiding significant harm using the same units, leaving a
+    gap between safety thresholds and human harm thresholds that could not be bridged
+    without a new observable dimension.
   span: s:011
 - approach: Agenda 2030 and doughnut economics social goals
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Social goals were not quantified in comparable biophysical units and examined only consequences
-    of human activities on the Earth system, not harm to humans from Earth system change, making direct
-    comparison with tipping-point thresholds impossible.
+  why_it_failed: Social goals were not quantified in comparable biophysical units
+    and examined only consequences of human activities on the Earth system, not harm
+    to humans from Earth system change, making direct comparison with tipping-point
+    thresholds impossible.
   span: s:011
 - approach: Global-scale-only boundary assessment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior frameworks lacked subglobal boundaries for most domains, making them unable to
-    capture the spatially widespread transgressions affecting vulnerable communities where local violations
-    matter most.
+  why_it_failed: Prior frameworks lacked subglobal boundaries for most domains, making
+    them unable to capture the spatially widespread transgressions affecting vulnerable
+    communities where local violations matter most.
   span: s:011
 - approach: Treating Earth system resilience and human well-being independently
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The interdependencies between Earth system resilience and human well-being were generally
-    under-recognized and treated independently, so no integrated framework existed that simultaneously
-    quantified tipping-point risks and minimum harm thresholds.
+  why_it_failed: The interdependencies between Earth system resilience and human well-being
+    were generally under-recognized and treated independently, so no integrated framework
+    existed that simultaneously quantified tipping-point risks and minimum harm thresholds.
   span: s:002
 operator_interface:
   requires:
   - A domain with quantifiable biophysical thresholds expressible in comparable units
-  - Independent evidence streams for system-stability limits and human-harm limits in the same domain
+  - Independent evidence streams for system-stability limits and human-harm limits
+    in the same domain
   - Spatial resolution sufficient to evaluate both global and subglobal transgressions
-  - At least two orthogonal normative criteria (e.g., safety, justice) applicable to the same domain
+  - At least two orthogonal normative criteria (e.g., safety, justice) applicable
+    to the same domain
   produces:
-  - A single integrated boundary per domain set to the stricter of the safety or justice threshold
-  - Spatially resolved transgression maps identifying where and how many boundaries are crossed
-  - A verdict per domain indicating whether safety alone suffices or justice is the binding constraint
+  - A single integrated boundary per domain set to the stricter of the safety or justice
+    threshold
+  - Spatially resolved transgression maps identifying where and how many boundaries
+    are crossed
+  - A verdict per domain indicating whether safety alone suffices or justice is the
+    binding constraint
   conflicts_with:
-  - Domains where human-harm thresholds cannot be expressed in the same biophysical units as system-stability
-    thresholds
-  - Domains with insufficient subglobal data to resolve local transgressions (e.g., green water)
-  - Contexts requiring distributional fairness or minimum-access guarantees beyond the NSH threshold
+  - Domains where human-harm thresholds cannot be expressed in the same biophysical
+    units as system-stability thresholds
+  - Domains with insufficient subglobal data to resolve local transgressions (e.g.,
+    green water)
+  - Contexts requiring distributional fairness or minimum-access guarantees beyond
+    the NSH threshold
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Define two independent constraint functions over the same domain in comparable units,
-    evaluate each against orthogonal normative criteria, and adopt the pointwise minimum as the integrated
-    binding constraint.
+  abstract_form: 'Define two independent constraint functions over the same domain
+    in comparable units, evaluate each against orthogonal normative criteria, and
+    adopt the pointwise minimum as the integrated binding constraint.
 
     '
-  before_state: 'A system with two or more independent constraint families (e.g., stability thresholds,
-    harm thresholds) expressed in incompatible units or scales, with no mechanism to compare or combine
-    them into a single actionable boundary.
+  before_state: 'A system with two or more independent constraint families (e.g.,
+    stability thresholds, harm thresholds) expressed in incompatible units or scales,
+    with no mechanism to compare or combine them into a single actionable boundary.
 
     '
-  obstacle: 'The constraint families are incommensurable—they lack a shared unit or scale—so no direct
-    comparison or selection is possible, and each family alone under-constrains the system in its respective
-    domain.
+  obstacle: 'The constraint families are incommensurable—they lack a shared unit or
+    scale—so no direct comparison or selection is possible, and each family alone
+    under-constrains the system in its respective domain.
 
     '
-  transformation: '(1) Express each constraint family in a common normalized representation. (2) Apply
-    orthogonal normative screening criteria to each family independently. (3) Select the pointwise minimum
-    (stricter) of the two normalized constraints as the integrated boundary. (4) Decompose to subglobal
-    resolution to capture spatially localized transgressions missed at aggregate scale.
+  transformation: '(1) Express each constraint family in a common normalized representation.
+    (2) Apply orthogonal normative screening criteria to each family independently.
+    (3) Select the pointwise minimum (stricter) of the two normalized constraints
+    as the integrated boundary. (4) Decompose to subglobal resolution to capture spatially
+    localized transgressions missed at aggregate scale.
 
     '
-  invariant_exploited: 'Monotonicity of the stricter-of-two selection: if constraint A is tighter than
-    constraint B in domain d, then satisfying A automatically satisfies B in d, so the minimum is a valid
-    relaxation-free upper bound on feasible states.
+  invariant_exploited: 'Monotonicity of the stricter-of-two selection: if constraint
+    A is tighter than constraint B in domain d, then satisfying A automatically satisfies
+    B in d, so the minimum is a valid relaxation-free upper bound on feasible states.
 
     '
-  cost_paid: 'Requires independent quantification of two constraint families per domain in comparable
-    units; introduces subjectivity through normative criteria selection; subglobal decomposition multiplies
-    the number of boundary evaluations by the number of spatial units; some domains lack sufficient data
-    for justice quantification, leaving gaps.
+  cost_paid: 'Requires independent quantification of two constraint families per domain
+    in comparable units; introduces subjectivity through normative criteria selection;
+    subglobal decomposition multiplies the number of boundary evaluations by the number
+    of spatial units; some domains lack sufficient data for justice quantification,
+    leaving gaps.
 
     '
   preconditions:
-  - Each domain must admit quantification of both system-stability and human-harm thresholds in comparable
-    units
-  - Normative criteria must be independently specifiable and mutually orthogonal (not circular)
+  - Each domain must admit quantification of both system-stability and human-harm
+    thresholds in comparable units
+  - Normative criteria must be independently specifiable and mutually orthogonal (not
+    circular)
   - Spatial data must be available at subglobal resolution for each domain
-  - Expert judgement or empirical evidence must be available to calibrate both threshold families
+  - Expert judgement or empirical evidence must be available to calibrate both threshold
+    families
   failure_modes:
-  - A domain where harm cannot be expressed in the same units as stability (e.g., novel entities, cultural
-    loss) cannot be screened
-  - Normative criteria that are not orthogonal collapse into redundancy, making the stricter-of-two selection
-    trivial
-  - Subglobal data gaps prevent detection of localized transgressions, yielding false compliance at aggregate
-    scale
-  - The NSH threshold is necessary but not sufficient—it does not capture distributional fairness or minimum
-    access, so compliance may still be unjust
+  - A domain where harm cannot be expressed in the same units as stability (e.g.,
+    novel entities, cultural loss) cannot be screened
+  - Normative criteria that are not orthogonal collapse into redundancy, making the
+    stricter-of-two selection trivial
+  - Subglobal data gaps prevent detection of localized transgressions, yielding false
+    compliance at aggregate scale
+  - The NSH threshold is necessary but not sufficient—it does not capture distributional
+    fairness or minimum access, so compliance may still be unjust
 sources:
 - id: PMC-10322705
   title: Safe and just Earth system boundaries
@@ -152,7 +174,19 @@ breaks_obstacle:
 - incommensurable_safety_and_harm_thresholds
 - missing_subglobal_boundary_resolution
 - unquantified_social_goals_in_biophysical_units
-depends_on: []
+depends_on:
+- id: ARXIV-1809.06467
+  span: s:004
+- id: ARXIV-1810.03596
+  span: s:004
+- id: PMC-3597245
+  span: s:004
+- id: PMC-2837382
+  span: s:004
+- id: ARXIV-1805.10849
+  span: s:004
+- id: W3026378761
+  span: s:004
 combines_with:
 - W2193503481
 provenance:

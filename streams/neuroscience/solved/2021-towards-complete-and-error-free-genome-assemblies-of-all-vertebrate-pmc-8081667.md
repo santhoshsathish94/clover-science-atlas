@@ -12,157 +12,179 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: d90f729f14712369652816bbcbbca7f6dcddd9fc51a7feeeda36be47ebda466c
-one_sentence_insight: Combining long-read sequencing with three orthogonal scaffolding technologies and
-  haplotype-aware duplication purging produces near error-free, chromosome-level vertebrate genome assemblies.
-the_trick: The pipeline separates maternal and paternal haplotype contigs via FALCON-Unzip before scaffolding,
-  then layers three independent long-range technologies—linked reads, optical maps, and Hi-C proximity
-  ligation—each correcting the others' mis-joins. After scaffolding, Purge_Dups removes false duplications
-  caused by unresolved haplotype bubbles, and iterative CLR plus short-read polishing raises base accuracy
-  from Q30–35 to Q40+.
-counterfactual: Without haplotype separation, heterozygous regions produce false duplications inflating
-  assembly size by 0.3%–30%, which downstream annotation misinterprets as real gene duplications. Without
-  multi-technology scaffolding, short-read-only assemblies fragment into 18,000–70,000 gaps with 5,000–8,000
-  mis-joins, leaving regulatory regions missing and genes truncated.
+one_sentence_insight: Combining long-read sequencing with three orthogonal scaffolding
+  technologies and haplotype-aware duplication purging produces near error-free, chromosome-level
+  vertebrate genome assemblies.
+the_trick: The pipeline separates maternal and paternal haplotype contigs via FALCON-Unzip
+  before scaffolding, then layers three independent long-range technologies—linked
+  reads, optical maps, and Hi-C proximity ligation—each correcting the others' mis-joins.
+  After scaffolding, Purge_Dups removes false duplications caused by unresolved haplotype
+  bubbles, and iterative CLR plus short-read polishing raises base accuracy from Q30–35
+  to Q40+.
+counterfactual: Without haplotype separation, heterozygous regions produce false duplications
+  inflating assembly size by 0.3%–30%, which downstream annotation misinterprets as
+  real gene duplications. Without multi-technology scaffolding, short-read-only assemblies
+  fragment into 18,000–70,000 gaps with 5,000–8,000 mis-joins, leaving regulatory
+  regions missing and genes truncated.
 enabling_conditions:
-- Long-read sequencing (CLR or ONT) producing contigs 30–300× longer than short-read contigs
-- Three orthogonal long-range scaffolding technologies (linked reads, optical maps, Hi-C) whose join sets
-  are complementary
-- FALCON-Unzip capable of resolving assembly graph bubbles into primary and alternate haplotype contigs
-- Purge_Dups algorithm distinguishing heterotype duplications (haplotype divergence) from homotype duplications
-  (sequencing errors)
-- Expert manual curation platform (gEVAL) for correcting residual mis-joins, inversions, and collapsed
-  repeats
-- Trio-based k-mer binning achieving 99.99% haplotype separation when parental data available
+- Long-read sequencing (CLR or ONT) producing contigs 30–300× longer than short-read
+  contigs
+- Three orthogonal long-range scaffolding technologies (linked reads, optical maps,
+  Hi-C) whose join sets are complementary
+- FALCON-Unzip capable of resolving assembly graph bubbles into primary and alternate
+  haplotype contigs
+- Purge_Dups algorithm distinguishing heterotype duplications (haplotype divergence)
+  from homotype duplications (sequencing errors)
+- Expert manual curation platform (gEVAL) for correcting residual mis-joins, inversions,
+  and collapsed repeats
+- Trio-based k-mer binning achieving 99.99% haplotype separation when parental data
+  available
 problem_structure:
-  objects: A diploid genome represented as a de Bruijn or string graph where nodes are k-mers or contigs
-    and edges encode adjacency evidence from sequencing reads; haplotype bubbles represent heterozygous
-    divergence paths; repeats create high-degree branching nodes.
-  unknown: The correct linear ordering, orientation, and base-level sequence of each chromosome-level
-    scaffold, partitioned into maternal and paternal haplotype paths without false duplications or collapsed
-    repeats.
-  constraints: Read length distribution is heavy-tailed (short reads 30–150 bp, CLR 10–100 kb, ONT up
-    to 1 Mb); heterozygosity varies 0.1%–1.6% across species; repeat content varies 15%–54%; sequencing
-    depth differs between autosomes and sex chromosomes; each scaffolding technology has its own error
-    mode and join bias.
-  objective: Maximize scaffold NG50 and contiguity while minimizing mis-joins, gaps, false duplications,
-    and base errors, subject to karyotype concordance and telomere-to-telomere completeness.
-  regime: Vertebrate genome sizes (0.6–130 Gb) with repeat fractions spanning 15%–54% and heterozygosity
-    0.1%–1.6%; contig NG50 decreases exponentially with increasing repeat content, placing high-repeat
-    genomes in a regime where short-read contiguity collapses.
-  invariants: Total haploid genome size (sum of primary contigs after duplication purge) must match independent
-    k-mer-based genome size estimates; scaffold lengths must correlate with karyotype-determined chromosome
-    lengths; telomeric motifs (TTAGGG) must appear at scaffold termini; Hi-C contact maps must show clean
-    diagonal block structure per chromosome.
+  objects: A diploid genome represented as a de Bruijn or string graph where nodes
+    are k-mers or contigs and edges encode adjacency evidence from sequencing reads;
+    haplotype bubbles represent heterozygous divergence paths; repeats create high-degree
+    branching nodes.
+  unknown: The correct linear ordering, orientation, and base-level sequence of each
+    chromosome-level scaffold, partitioned into maternal and paternal haplotype paths
+    without false duplications or collapsed repeats.
+  constraints: Read length distribution is heavy-tailed (short reads 30–150 bp, CLR
+    10–100 kb, ONT up to 1 Mb); heterozygosity varies 0.1%–1.6% across species; repeat
+    content varies 15%–54%; sequencing depth differs between autosomes and sex chromosomes;
+    each scaffolding technology has its own error mode and join bias.
+  objective: Maximize scaffold NG50 and contiguity while minimizing mis-joins, gaps,
+    false duplications, and base errors, subject to karyotype concordance and telomere-to-telomere
+    completeness.
+  regime: Vertebrate genome sizes (0.6–130 Gb) with repeat fractions spanning 15%–54%
+    and heterozygosity 0.1%–1.6%; contig NG50 decreases exponentially with increasing
+    repeat content, placing high-repeat genomes in a regime where short-read contiguity
+    collapses.
+  invariants: Total haploid genome size (sum of primary contigs after duplication
+    purge) must match independent k-mer-based genome size estimates; scaffold lengths
+    must correlate with karyotype-determined chromosome lengths; telomeric motifs
+    (TTAGGG) must appear at scaffold termini; Hi-C contact maps must show clean diagonal
+    block structure per chromosome.
 failed_attempts:
 - approach: Sanger-based manual assemblies of model organisms
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Sanger assemblies required tremendous manual effort, software engineering, and cost over
-    decade-long projects, making them infeasible to scale beyond a handful of model organisms to the 71,657
-    extant vertebrate species.
+  why_it_failed: Sanger assemblies required tremendous manual effort, software engineering,
+    and cost over decade-long projects, making them infeasible to scale beyond a handful
+    of model organisms to the 71,657 extant vertebrate species.
   span: s:003
 - approach: Short-read (NGS) only genome assembly
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Short-read-only assemblies fragmented into 18,000–70,000 gaps and 5,000–8,000 mis-joins,
-    with contig NG50 decreasing exponentially as repeat content increased—the thorny skate at 54% repeats
-    had roughly 1,400 gaps per Gb versus 325 for the kākāpō at 15% repeats.
+  why_it_failed: Short-read-only assemblies fragmented into 18,000–70,000 gaps and
+    5,000–8,000 mis-joins, with contig NG50 decreasing exponentially as repeat content
+    increased—the thorny skate at 54% repeats had roughly 1,400 gaps per Gb versus
+    325 for the kākāpō at 15% repeats.
   span: s:007
 - approach: Short-read assembly without haplotype separation on heterozygous genomes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Heterozygous genomes produced false duplications where both haplotype paths were retained
-    in the primary assembly, with extra duplication rates from 0.3% to 30% positively correlated with
-    heterozygosity, and these false duplications were misinterpreted as real exon, whole-gene, or segmental
-    duplications corrupting downstream annotations.
+  why_it_failed: Heterozygous genomes produced false duplications where both haplotype
+    paths were retained in the primary assembly, with extra duplication rates from
+    0.3% to 30% positively correlated with heterozygosity, and these false duplications
+    were misinterpreted as real exon, whole-gene, or segmental duplications corrupting
+    downstream annotations.
   span: s:017
 - approach: Single-technology scaffolding (one long-range method alone)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Using only one or two scaffolding technologies produced scaffolds 50%–150% shorter than
-    combining all three, because each technology has distinct error modes and join biases that the others
-    can correct.
+  why_it_failed: Using only one or two scaffolding technologies produced scaffolds
+    50%–150% shorter than combining all three, because each technology has distinct
+    error modes and join biases that the others can correct.
   span: s:007
 operator_interface:
   requires:
-  - A noisy signal with two or more orthogonal long-range measurement modalities, each capturing a different
-    structural scale of the same underlying object
-  - A heterogeneous (diploid or multi-copy) input where distinct variants share most of their structure
-    but diverge at identifiable loci
-  - A graph or overlap representation in which variant paths form resolvable bubbles or branches
+  - A noisy signal with two or more orthogonal long-range measurement modalities,
+    each capturing a different structural scale of the same underlying object
+  - A heterogeneous (diploid or multi-copy) input where distinct variants share most
+    of their structure but diverge at identifiable loci
+  - A graph or overlap representation in which variant paths form resolvable bubbles
+    or branches
   produces:
-  - A single consistent primary representation with variant-specific duplicates purged, scaffolded to
-    near-global scale, and base-level accuracy polished to convergence
-  - Quantifiable validation metrics (diagonal coherence, terminal motifs, downstream alignment improvement)
-    confirming structural correctness
+  - A single consistent primary representation with variant-specific duplicates purged,
+    scaffolded to near-global scale, and base-level accuracy polished to convergence
+  - Quantifiable validation metrics (diagonal coherence, terminal motifs, downstream
+    alignment improvement) confirming structural correctness
   conflicts_with:
-  - Input dominated by repetitive or low-complexity content exceeding ~50%, where overlap resolution becomes
-    ambiguous and scaffolding cannot bridge gaps
-  - Sub-regions with drastically reduced measurement depth or coverage relative to the bulk, preventing
-    reliable variant separation or polishing convergence
+  - Input dominated by repetitive or low-complexity content exceeding ~50%, where
+    overlap resolution becomes ambiguous and scaffolding cannot bridge gaps
+  - Sub-regions with drastically reduced measurement depth or coverage relative to
+    the bulk, preventing reliable variant separation or polishing convergence
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a heterogeneous noisy signal into variant-specific local fragments, then progressively
-    reassemble them into a single coherent global structure by applying three or more orthogonal long-range
-    measurement modalities in sequence, followed by iterative refinement and removal of spurious duplicates
-    introduced by variant conflation.
+  abstract_form: 'Decompose a heterogeneous noisy signal into variant-specific local
+    fragments, then progressively reassemble them into a single coherent global structure
+    by applying three or more orthogonal long-range measurement modalities in sequence,
+    followed by iterative refinement and removal of spurious duplicates introduced
+    by variant conflation.
 
     '
-  before_state: 'A fragmented set of local contigs assembled from noisy short-range observations of a
-    heterogeneous (multi-variant) signal, where variant-specific paths are conflated, producing both false
-    duplications and structural mis-joins, and where no single measurement modality spans enough of the
-    global structure to resolve long-range ordering.
+  before_state: 'A fragmented set of local contigs assembled from noisy short-range
+    observations of a heterogeneous (multi-variant) signal, where variant-specific
+    paths are conflated, producing both false duplications and structural mis-joins,
+    and where no single measurement modality spans enough of the global structure
+    to resolve long-range ordering.
 
     '
-  obstacle: 'Heterozygosity or multi-variant divergence creates overlapping but distinct paths in the
-    assembly graph; when these paths are incorrectly merged or retained together, they produce false duplications
-    that inflate the representation and corrupt downstream inference. Simultaneously, short-range observations
-    alone cannot bridge long-range structural gaps, leaving thousands of breaks and mis-joins that scale
-    with repetitive content.
+  obstacle: 'Heterozygosity or multi-variant divergence creates overlapping but distinct
+    paths in the assembly graph; when these paths are incorrectly merged or retained
+    together, they produce false duplications that inflate the representation and
+    corrupt downstream inference. Simultaneously, short-range observations alone cannot
+    bridge long-range structural gaps, leaving thousands of breaks and mis-joins that
+    scale with repetitive content.
 
     '
-  transformation: '(1) Resolve variant-specific paths in the local overlap graph into separate primary
-    and alternate fragments. (2) Apply three orthogonal long-range measurement modalities sequentially—each
-    operating at a different structural scale—to progressively join, correct, and extend fragments into
-    chromosome-scale scaffolds. (3) Iteratively polish base-level accuracy through alternating rounds
-    of different-technology refinement. (4) Detect and purge false duplications by comparing sequence
-    similarity and coverage across retained fragments, removing those attributable to variant conflation
-    rather than genuine duplication. (5) Apply expert-guided manual corrections for residual structural
-    errors.
+  transformation: '(1) Resolve variant-specific paths in the local overlap graph into
+    separate primary and alternate fragments. (2) Apply three orthogonal long-range
+    measurement modalities sequentially—each operating at a different structural scale—to
+    progressively join, correct, and extend fragments into chromosome-scale scaffolds.
+    (3) Iteratively polish base-level accuracy through alternating rounds of different-technology
+    refinement. (4) Detect and purge false duplications by comparing sequence similarity
+    and coverage across retained fragments, removing those attributable to variant
+    conflation rather than genuine duplication. (5) Apply expert-guided manual corrections
+    for residual structural errors.
 
     '
-  invariant_exploited: 'Orthogonality of measurement modalities: each modality captures a structurally
-    independent signal (local co-occurrence, long-range linear proximity, physical contact frequency),
-    so errors or ambiguities in one modality are resolved by constraints from another. Additionally, the
-    invariant that true genomic segments appear exactly once per haplotype allows false duplications to
-    be identified by their anomalously high inter-contig similarity.
+  invariant_exploited: 'Orthogonality of measurement modalities: each modality captures
+    a structurally independent signal (local co-occurrence, long-range linear proximity,
+    physical contact frequency), so errors or ambiguities in one modality are resolved
+    by constraints from another. Additionally, the invariant that true genomic segments
+    appear exactly once per haplotype allows false duplications to be identified by
+    their anomalously high inter-contig similarity.
 
     '
-  cost_paid: 'Requires three or more distinct experimental measurement technologies per sample, each with
-    its own library preparation and sequencing cost. Computational cost scales with iterative polishing
-    rounds (at least two full passes of different-technology refinement). Manual curation effort scales
-    linearly with assembly size (~236 interventions per Gb). High-repeat regions remain unresolved even
-    after all modalities are applied, requiring additional targeted effort or remaining as residual gaps.
+  cost_paid: 'Requires three or more distinct experimental measurement technologies
+    per sample, each with its own library preparation and sequencing cost. Computational
+    cost scales with iterative polishing rounds (at least two full passes of different-technology
+    refinement). Manual curation effort scales linearly with assembly size (~236 interventions
+    per Gb). High-repeat regions remain unresolved even after all modalities are applied,
+    requiring additional targeted effort or remaining as residual gaps.
 
     '
   preconditions:
-  - At least two orthogonal long-range measurement modalities are available, each operating at a different
-    structural scale
-  - The input signal is heterogeneous (multi-variant) with identifiable divergence points that form resolvable
-    branches in the overlap graph
-  - Sufficient sequencing depth exists across all modalities to achieve statistically reliable overlap
-    and proximity signals
-  - A graph-based assembly representation is used that permits explicit resolution of variant-specific
-    paths before scaffolding
+  - At least two orthogonal long-range measurement modalities are available, each
+    operating at a different structural scale
+  - The input signal is heterogeneous (multi-variant) with identifiable divergence
+    points that form resolvable branches in the overlap graph
+  - Sufficient sequencing depth exists across all modalities to achieve statistically
+    reliable overlap and proximity signals
+  - A graph-based assembly representation is used that permits explicit resolution
+    of variant-specific paths before scaffolding
   failure_modes:
-  - When repetitive content exceeds ~50% of the signal, overlap resolution becomes ambiguous across all
-    modalities, producing residual gaps that cannot be bridged even with progressive scaffolding
-  - Sub-regions with drastically reduced coverage (e.g., sex chromosomes at half depth) fail to achieve
-    reliable variant separation or polishing convergence, remaining fragmented
-  - False duplications that survive purging act as mapping attractors during polishing, causing one variant
-    path to remain systematically under-polished
-  - When only one or two measurement modalities are available, scaffolding length drops by 50–150%, and
-    mis-joins from the weaker modalities cannot be independently corrected
+  - When repetitive content exceeds ~50% of the signal, overlap resolution becomes
+    ambiguous across all modalities, producing residual gaps that cannot be bridged
+    even with progressive scaffolding
+  - Sub-regions with drastically reduced coverage (e.g., sex chromosomes at half depth)
+    fail to achieve reliable variant separation or polishing convergence, remaining
+    fragmented
+  - False duplications that survive purging act as mapping attractors during polishing,
+    causing one variant path to remain systematically under-polished
+  - When only one or two measurement modalities are available, scaffolding length
+    drops by 50–150%, and mis-joins from the weaker modalities cannot be independently
+    corrected
 sources:
 - id: PMC-8081667
   title: Towards complete and error-free genome assemblies of all vertebrate species
@@ -178,7 +200,19 @@ breaks_obstacle:
 - haplotype-heterozygosity-false-duplication
 - short-read-fragmentation-and-misjoins
 - unresolved-repeat-collapse
-depends_on: []
+depends_on:
+- id: PMC-2943511
+  span: s:041
+- id: PMC-5705698
+  span: s:041
+- id: PMC-2925224
+  span: s:041
+- id: PMC-5576360
+  span: s:041
+- id: PMC-5063500
+  span: s:041
+- id: PMC-3719181
+  span: s:041
 combines_with: []
 provenance:
   domain_engineer:

@@ -12,136 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 74a1647f47b2461b82730c455e219acf0807ef0eb16f985c45f4d17488f9efe0
-one_sentence_insight: The lethal emerging coronavirus hCoV-EMC enters human cells by binding dipeptidyl
-  peptidase 4 (DPP4/CD26), a surface enzyme already known for cleaving peptides, not the familiar ACE2
-  receptor.
-the_trick: 'The team fused the viral spike S1 domain to an IgG Fc tag to create a biochemical bait, incubated
-  it with lysates of susceptible liver cells, and pulled down a single ~110-kDa protein that mass spectrometry
-  identified as DPP4. They then confirmed the finding from four independent angles: soluble DPP4 blocked
-  infection, anti-DPP4 antibodies blocked infection dose-dependently, transfecting DPP4 into normally
-  resistant cells made them susceptible, and confocal microscopy showed DPP4 localized exactly where viral
-  replication occurred in airway tissue.'
-counterfactual: Without the direct S1–Fc pull-down bait, there is no empirical route to identify the receptor
-  because phylogenetic reasoning alone cannot predict that a peptidase-cleaving enzyme doubles as a viral
-  entry port. Without the transfection sufficiency test, one could not distinguish DPP4 as a mere correlate
-  from DPP4 as the actual gatekeeper of infection.
+one_sentence_insight: The lethal emerging coronavirus hCoV-EMC enters human cells
+  by binding dipeptidyl peptidase 4 (DPP4/CD26), a surface enzyme already known for
+  cleaving peptides, not the familiar ACE2 receptor.
+the_trick: 'The team fused the viral spike S1 domain to an IgG Fc tag to create a
+  biochemical bait, incubated it with lysates of susceptible liver cells, and pulled
+  down a single ~110-kDa protein that mass spectrometry identified as DPP4. They then
+  confirmed the finding from four independent angles: soluble DPP4 blocked infection,
+  anti-DPP4 antibodies blocked infection dose-dependently, transfecting DPP4 into
+  normally resistant cells made them susceptible, and confocal microscopy showed DPP4
+  localized exactly where viral replication occurred in airway tissue.'
+counterfactual: Without the direct S1–Fc pull-down bait, there is no empirical route
+  to identify the receptor because phylogenetic reasoning alone cannot predict that
+  a peptidase-cleaving enzyme doubles as a viral entry port. Without the transfection
+  sufficiency test, one could not distinguish DPP4 as a mere correlate from DPP4 as
+  the actual gatekeeper of infection.
 enabling_conditions:
-- Availability of a recombinant S1–Fc fusion protein that retains native spike-receptor binding specificity
-- Mass spectrometry capable of identifying a single protein band pulled down from a complex cell-lysate
-  mixture
-- Accessible cell lines with known binary susceptibility profiles (COS-7 resistant, Vero and Huh-7 susceptible)
-  enabling correlation mapping
+- Availability of a recombinant S1–Fc fusion protein that retains native spike-receptor
+  binding specificity
+- Mass spectrometry capable of identifying a single protein band pulled down from
+  a complex cell-lysate mixture
+- Accessible cell lines with known binary susceptibility profiles (COS-7 resistant,
+  Vero and Huh-7 susceptible) enabling correlation mapping
 - Polyclonal anti-DPP4 antibodies available for functional blockade assays
-- DPP4 expression plasmids (human and bat) available for gain-of-function transfection experiments
+- DPP4 expression plasmids (human and bat) available for gain-of-function transfection
+  experiments
 problem_structure:
-  objects: A viral spike protein (S1 domain) that must bind a specific cell-surface receptor; a set of
-    candidate membrane proteins on host cells; binary susceptibility states of cell lines (infected vs.
-    not infected).
-  unknown: The identity of the single cell-surface protein that hCoV-EMC's spike S1 domain binds to gain
-    entry into human cells, particularly in the lower respiratory tract.
-  constraints: The receptor must be expressed on susceptible cells and absent on resistant cells; binding
-    must be specific (S1–Fc should not bind the same protein as SARS-CoV S1–Fc); the receptor must be
-    functionally necessary (antibody blockade must inhibit infection) and sufficient (transfection must
-    confer susceptibility).
-  objective: Identify the exact molecular identity of the hCoV-EMC entry receptor through convergent evidence
-    of binding, necessity, and sufficiency.
-  regime: Empirical biochemical regime at physiological temperature; single-receptor binding model; binary
-    susceptible/resistant cell-line classification; no prior sequence-based prediction available.
-  invariants: DPP4 surface expression perfectly predicts infection susceptibility across all tested cell
-    lines; DPP4 is a type-II transmembrane glycoprotein (~110 kDa) conserved across mammals including
-    bats; the virus exploits DPP4's surface presence, not its proteolytic enzymatic activity.
+  objects: A viral spike protein (S1 domain) that must bind a specific cell-surface
+    receptor; a set of candidate membrane proteins on host cells; binary susceptibility
+    states of cell lines (infected vs. not infected).
+  unknown: The identity of the single cell-surface protein that hCoV-EMC's spike S1
+    domain binds to gain entry into human cells, particularly in the lower respiratory
+    tract.
+  constraints: The receptor must be expressed on susceptible cells and absent on resistant
+    cells; binding must be specific (S1–Fc should not bind the same protein as SARS-CoV
+    S1–Fc); the receptor must be functionally necessary (antibody blockade must inhibit
+    infection) and sufficient (transfection must confer susceptibility).
+  objective: Identify the exact molecular identity of the hCoV-EMC entry receptor
+    through convergent evidence of binding, necessity, and sufficiency.
+  regime: Empirical biochemical regime at physiological temperature; single-receptor
+    binding model; binary susceptible/resistant cell-line classification; no prior
+    sequence-based prediction available.
+  invariants: DPP4 surface expression perfectly predicts infection susceptibility
+    across all tested cell lines; DPP4 is a type-II transmembrane glycoprotein (~110
+    kDa) conserved across mammals including bats; the virus exploits DPP4's surface
+    presence, not its proteolytic enzymatic activity.
 failed_attempts:
-- approach: Phylogenetic prediction of receptor identity from viral genome sequence and bat coronavirus
-    relatedness
+- approach: Phylogenetic prediction of receptor identity from viral genome sequence
+    and bat coronavirus relatedness
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Genomic and phylogenetic analysis could suggest a bat origin and possible intermediate
-    host, but could not pinpoint the exact human cell-entry receptor because DPP4's primary annotation
-    is as an exopeptidase, making its role as a viral receptor unpredictable from sequence analysis alone.
+  why_it_failed: Genomic and phylogenetic analysis could suggest a bat origin and
+    possible intermediate host, but could not pinpoint the exact human cell-entry
+    receptor because DPP4's primary annotation is as an exopeptidase, making its role
+    as a viral receptor unpredictable from sequence analysis alone.
   span: s:006
 - approach: Assuming ACE2 as the entry receptor by analogy to SARS-CoV
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: hCoV-EMC was already shown not to use ACE2 for cell entry, ruling out the most obvious
-    candidate receptor identified for the closely related SARS-CoV, yet no alternative candidate was available
-    from prior knowledge.
+  why_it_failed: hCoV-EMC was already shown not to use ACE2 for cell entry, ruling
+    out the most obvious candidate receptor identified for the closely related SARS-CoV,
+    yet no alternative candidate was available from prior knowledge.
   span: s:010
-- approach: Drug repurposing of clinical DPP4 inhibitors (sitagliptin, vildagliptin, saxagliptin, P32/98)
-    as entry blockers
+- approach: Drug repurposing of clinical DPP4 inhibitors (sitagliptin, vildagliptin,
+    saxagliptin, P32/98) as entry blockers
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: None of the tested DPP4 inhibitors blocked hCoV-EMC infection, indicating the virus exploits
-    DPP4's cell-surface presence for binding rather than its proteolytic active site, so inhibitors targeting
-    enzymatic activity cannot interrupt receptor-mediated entry.
+  why_it_failed: None of the tested DPP4 inhibitors blocked hCoV-EMC infection, indicating
+    the virus exploits DPP4's cell-surface presence for binding rather than its proteolytic
+    active site, so inhibitors targeting enzymatic activity cannot interrupt receptor-mediated
+    entry.
   span: s:017
 operator_interface:
   requires:
   - A bait molecule that specifically binds the unknown target from a candidate pool
-  - A set of systems with known differential susceptibility (susceptible vs. resistant) to define the
-    binding/susceptibility correlation
-  - Ability to express candidate proteins heterologously in a non-susceptible system for sufficiency testing
+  - A set of systems with known differential susceptibility (susceptible vs. resistant)
+    to define the binding/susceptibility correlation
+  - Ability to express candidate proteins heterologously in a non-susceptible system
+    for sufficiency testing
   produces:
-  - Identity of a single surface protein whose expression state perfectly predicts susceptibility across
-    all tested systems
+  - Identity of a single surface protein whose expression state perfectly predicts
+    susceptibility across all tested systems
   - Confirmation of necessity (antibody blockade) and sufficiency (transfection gain-of-susceptibility)
     for the identified target
   - Tissue-level spatial colocalization of target expression with infection foci
   conflicts_with:
-  - When the target's functional annotation (e.g., enzymatic class) biases candidate screening away from
-    the true binder
-  - When the bait binds multiple proteins non-specifically, preventing unambiguous identification from
-    pull-down
+  - When the target's functional annotation (e.g., enzymatic class) biases candidate
+    screening away from the true binder
+  - When the bait binds multiple proteins non-specifically, preventing unambiguous
+    identification from pull-down
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Identify an unknown mediator in a complex system by using a known upstream ligand as
-    a selective bait, then confirm necessity via targeted perturbation (blockade) and sufficiency via
-    gain-of-function introduction into a previously non-permissive system.
+  abstract_form: 'Identify an unknown mediator in a complex system by using a known
+    upstream ligand as a selective bait, then confirm necessity via targeted perturbation
+    (blockade) and sufficiency via gain-of-function introduction into a previously
+    non-permissive system.
 
     '
-  before_state: 'A system exhibits a reproducible outcome (e.g., infection, signal transduction) in some
-    units but not others; the molecular mediator responsible for permissiveness is unknown and cannot
-    be predicted from existing annotations or phylogenetic proximity alone.
+  before_state: 'A system exhibits a reproducible outcome (e.g., infection, signal
+    transduction) in some units but not others; the molecular mediator responsible
+    for permissiveness is unknown and cannot be predicted from existing annotations
+    or phylogenetic proximity alone.
 
     '
-  obstacle: 'The candidate mediator''s known functional annotation does not suggest its involvement in
-    the observed outcome, and the candidate pool is too large for exhaustive hypothesis-driven screening;
-    phylogenetic or annotation-based prediction fails to narrow the set.
+  obstacle: 'The candidate mediator''s known functional annotation does not suggest
+    its involvement in the observed outcome, and the candidate pool is too large for
+    exhaustive hypothesis-driven screening; phylogenetic or annotation-based prediction
+    fails to narrow the set.
 
     '
-  transformation: '(1) Fuse a known upstream ligand to a detectable tag and use it as affinity bait to
-    pull down co-purifying proteins from a susceptible system, identifying a single candidate by mass
-    spectrometry. (2) Confirm necessity by applying a targeted blocker (soluble decoy or antibody) to
-    the susceptible system and measuring outcome inhibition. (3) Confirm sufficiency by expressing the
-    candidate in a previously non-permissive system and measuring outcome gain.
+  transformation: '(1) Fuse a known upstream ligand to a detectable tag and use it
+    as affinity bait to pull down co-purifying proteins from a susceptible system,
+    identifying a single candidate by mass spectrometry. (2) Confirm necessity by
+    applying a targeted blocker (soluble decoy or antibody) to the susceptible system
+    and measuring outcome inhibition. (3) Confirm sufficiency by expressing the candidate
+    in a previously non-permissive system and measuring outcome gain.
 
     '
-  invariant_exploited: 'Perfect set-theoretic correlation between candidate expression state and system
-    susceptibility across all tested units; the candidate is both necessary (blockade abolishes outcome)
-    and sufficient (introduction confers outcome), satisfying Koch-like postulates at the molecular level.
+  invariant_exploited: 'Perfect set-theoretic correlation between candidate expression
+    state and system susceptibility across all tested units; the candidate is both
+    necessary (blockade abolishes outcome) and sufficient (introduction confers outcome),
+    satisfying Koch-like postulates at the molecular level.
 
     '
-  cost_paid: 'Requires recombinant production of the tagged bait, cell-line panels with known expression
-    profiles, and heterologous expression constructs; mass spectrometry identification is a one-shot discovery
-    cost; antibody blockade requires validated specific antibodies; the approach cannot distinguish direct
-    from indirect interactors without additional controls.
+  cost_paid: 'Requires recombinant production of the tagged bait, cell-line panels
+    with known expression profiles, and heterologous expression constructs; mass spectrometry
+    identification is a one-shot discovery cost; antibody blockade requires validated
+    specific antibodies; the approach cannot distinguish direct from indirect interactors
+    without additional controls.
 
     '
   preconditions:
-  - A stable, recombinantly expressible bait molecule that retains binding specificity for the unknown
-    target
-  - At least two systems with contrasting susceptibility phenotypes to establish the binding-susceptibility
-    correlation
+  - A stable, recombinantly expressible bait molecule that retains binding specificity
+    for the unknown target
+  - At least two systems with contrasting susceptibility phenotypes to establish the
+    binding-susceptibility correlation
   - A heterologous expression system that is confirmed non-permissive at baseline
-  - Mass spectrometry or equivalent proteomic identification capability on the pulled-down complex
+  - Mass spectrometry or equivalent proteomic identification capability on the pulled-down
+    complex
   failure_modes:
-  - The bait binds multiple proteins non-specifically, yielding an unresolvable mixture rather than a
-    single candidate
-  - The true mediator is not expressed on the cell surface or is conformationally masked in the bait-binding
-    conditions used
-  - The candidate is necessary but not sufficient (co-receptors or cofactors also required), causing transfection
-    to fail to confer susceptibility
-  - The functional annotation bias causes the candidate to be excluded from consideration before empirical
-    screening can proceed
+  - The bait binds multiple proteins non-specifically, yielding an unresolvable mixture
+    rather than a single candidate
+  - The true mediator is not expressed on the cell surface or is conformationally
+    masked in the bait-binding conditions used
+  - The candidate is necessary but not sufficient (co-receptors or cofactors also
+    required), causing transfection to fail to confer susceptibility
+  - The functional annotation bias causes the candidate to be excluded from consideration
+    before empirical screening can proceed
 sources:
 - id: PMC-7095326
   title: Dipeptidyl peptidase 4 is a functional receptor for the emerging human coronavirus-EMC
@@ -152,7 +169,13 @@ uses:
 - targeted_molecular_or_genetic_perturbation
 breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent
-depends_on: []
+depends_on:
+- id: W2132260239
+  span: s:001
+- id: PMC-3084507
+  span: s:028
+- id: PMC-3182531
+  span: s:027
 combines_with: []
 provenance:
   memory_snapshot_sha: 4a3e57de4345

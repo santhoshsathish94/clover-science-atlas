@@ -12,145 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 041c2e17543cb8a695cf7dbb3ff2c7b7bbe92dfb6eebb6617fc4233e0cbb52db
-one_sentence_insight: A single large language model contains many distinct, demographically correlated
-  response distributions that, when conditioned on identity profiles, can accurately emulate survey responses
-  from diverse human subgroups.
-the_trick: Instead of treating model bias as a uniform defect, condition the model on detailed demographic
-  and attitudinal backstories (race, gender, age, ideology, party ID, church attendance, etc.) to select
-  from among the diverse and frequently disjoint response distributions already embedded in the model.
-  This produces "silicon samples" that mirror real human subpopulations by shifting the conditional probability
+one_sentence_insight: A single large language model contains many distinct, demographically
+  correlated response distributions that, when conditioned on identity profiles, can
+  accurately emulate survey responses from diverse human subgroups.
+the_trick: Instead of treating model bias as a uniform defect, condition the model
+  on detailed demographic and attitudinal backstories (race, gender, age, ideology,
+  party ID, church attendance, etc.) to select from among the diverse and frequently
+  disjoint response distributions already embedded in the model. This produces "silicon
+  samples" that mirror real human subpopulations by shifting the conditional probability
   distribution over responses toward subgroup-specific patterns.
-counterfactual: Without demographic conditioning, generic GPT-3 completions would reflect only a single
-  averaged distribution, failing to capture the distinct opinions, biases, and voting patterns of identified
-  subpopulations that differ drastically from unconditioned output.
+counterfactual: Without demographic conditioning, generic GPT-3 completions would
+  reflect only a single averaged distribution, failing to capture the distinct opinions,
+  biases, and voting patterns of identified subpopulations that differ drastically
+  from unconditioned output.
 enabling_conditions:
-- GPT-3 contains a diverse and frequently disjoint set of latent response distributions correlated with
-  demographic axes
-- Detailed demographic and attitudinal conditioning variables (race, gender, age, ideology, party ID,
-  political interest, church attendance, state of residence) are available from real survey data
-- Probability distributions over candidate responses can be extracted rather than single sampled answers
-- A multi-criteria fidelity framework (indistinguishability, backward continuity, forward continuity,
-  pattern correspondence) exists to evaluate silicon sample quality
+- GPT-3 contains a diverse and frequently disjoint set of latent response distributions
+  correlated with demographic axes
+- Detailed demographic and attitudinal conditioning variables (race, gender, age,
+  ideology, party ID, political interest, church attendance, state of residence) are
+  available from real survey data
+- Probability distributions over candidate responses can be extracted rather than
+  single sampled answers
+- A multi-criteria fidelity framework (indistinguishability, backward continuity,
+  forward continuity, pattern correspondence) exists to evaluate silicon sample quality
 problem_structure:
-  objects: A large language model (GPT-3) containing latent, demographically correlated response distributions;
-    demographic conditioning profiles drawn from real survey data (ANES); human survey response distributions
-    as ground truth.
-  unknown: Whether conditioning on demographic profiles can reliably select and reproduce subgroup-specific
-    response distributions from within a single model, and how faithfully those reproduced distributions
-    match real human subpopulation patterns.
-  constraints: The model's training corpus has a fixed temporal cutoff (2019); conditioning variables
-    must be drawn from a finite set of demographic and attitudinal axes; fidelity is evaluated at the
-    aggregate distributional level, not individual response matching; the four fidelity criteria are qualitative
-    with no prescribed numerical thresholds.
-  objective: Demonstrate that demographic conditioning unlocks latent subgroup distributions within a
-    single model, achieving high pattern correspondence (measured by tetrachoric correlations and Cramér's
-    V) between silicon samples and real human survey data across multiple domains and time periods.
-  regime: Finite-sample regime with real survey data (ANES waves 2012–2020); includes a temporal generalization
-    test where 2020 data falls outside the model's training corpus, probing whether captured patterns
-    are structural rather than memorized.
-  invariants: The underlying demographic correlations in human population structure are stable across
-    survey waves; the model's latent distribution space does not change between conditioning contexts
-    — only which distribution is selected changes; aggregate distributional relationships (associations
-    between attitudes, demographics, and behaviors) are preserved across conditioning profiles.
+  objects: A large language model (GPT-3) containing latent, demographically correlated
+    response distributions; demographic conditioning profiles drawn from real survey
+    data (ANES); human survey response distributions as ground truth.
+  unknown: Whether conditioning on demographic profiles can reliably select and reproduce
+    subgroup-specific response distributions from within a single model, and how faithfully
+    those reproduced distributions match real human subpopulation patterns.
+  constraints: The model's training corpus has a fixed temporal cutoff (2019); conditioning
+    variables must be drawn from a finite set of demographic and attitudinal axes;
+    fidelity is evaluated at the aggregate distributional level, not individual response
+    matching; the four fidelity criteria are qualitative with no prescribed numerical
+    thresholds.
+  objective: Demonstrate that demographic conditioning unlocks latent subgroup distributions
+    within a single model, achieving high pattern correspondence (measured by tetrachoric
+    correlations and Cramér's V) between silicon samples and real human survey data
+    across multiple domains and time periods.
+  regime: Finite-sample regime with real survey data (ANES waves 2012–2020); includes
+    a temporal generalization test where 2020 data falls outside the model's training
+    corpus, probing whether captured patterns are structural rather than memorized.
+  invariants: The underlying demographic correlations in human population structure
+    are stable across survey waves; the model's latent distribution space does not
+    change between conditioning contexts — only which distribution is selected changes;
+    aggregate distributional relationships (associations between attitudes, demographics,
+    and behaviors) are preserved across conditioning profiles.
 failed_attempts:
-- approach: Treating algorithmic bias as a single, uniform property of the model and rejecting the model
-    as unreliable for any demographic application
+- approach: Treating algorithmic bias as a single, uniform property of the model and
+    rejecting the model as unreliable for any demographic application
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: This framing obscured the critical fact that the same language model, when properly conditioned,
-    can produce outputs biased both toward and against specific groups in ways that strongly correspond
-    with human response patterns along fine-grained demographic axes — the model contains many biases,
-    not one, and conflating them into a single defect made the tool appear unusable for demographic research.
+  why_it_failed: This framing obscured the critical fact that the same language model,
+    when properly conditioned, can produce outputs biased both toward and against
+    specific groups in ways that strongly correspond with human response patterns
+    along fine-grained demographic axes — the model contains many biases, not one,
+    and conflating them into a single defect made the tool appear unusable for demographic
+    research.
   span: s:002
 - approach: Using generic unconditioned model completions as proxies for human populations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without demographic conditioning, generic completions reflect only a single averaged
-    distribution, failing to capture the distinct opinions, biases, and voting patterns of identified
-    subpopulations that differ drastically from unconditioned output, making it impossible to study group-level
-    patterns.
+  why_it_failed: Without demographic conditioning, generic completions reflect only
+    a single averaged distribution, failing to capture the distinct opinions, biases,
+    and voting patterns of identified subpopulations that differ drastically from
+    unconditioned output, making it impossible to study group-level patterns.
   span: s:005
-- approach: Lacking a systematic multi-dimensional fidelity evaluation framework for model-generated samples
+- approach: Lacking a systematic multi-dimensional fidelity evaluation framework for
+    model-generated samples
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work lacked both the conceptual framework (algorithmic fidelity) and the empirical
-    criteria needed to test whether conditioning could unlock latent distributions reliably, leaving researchers
-    with no basis for trusting or rejecting model-generated samples across dimensions like indistinguishability,
-    backward continuity, forward continuity, and pattern correspondence.
+  why_it_failed: Prior work lacked both the conceptual framework (algorithmic fidelity)
+    and the empirical criteria needed to test whether conditioning could unlock latent
+    distributions reliably, leaving researchers with no basis for trusting or rejecting
+    model-generated samples across dimensions like indistinguishability, backward
+    continuity, forward continuity, and pattern correspondence.
   span: s:004
 operator_interface:
   requires:
-  - A high-capacity generative model whose training corpus encodes a diverse mixture of subpopulation
-    response distributions
-  - A set of conditioning variables (identity, attitudinal, behavioral) that index distinct subpopulations
-    within the model's latent distribution
+  - A high-capacity generative model whose training corpus encodes a diverse mixture
+    of subpopulation response distributions
+  - A set of conditioning variables (identity, attitudinal, behavioral) that index
+    distinct subpopulations within the model's latent distribution
   - A ground-truth reference dataset with known subgroup labels for fidelity calibration
   produces:
-  - A conditional output distribution that approximates a target subpopulation's response distribution,
-    selected from the model's latent mixture
-  - A set of fidelity metrics (indistinguishability, backward continuity, forward continuity, pattern
-    correspondence) quantifying approximation quality
+  - A conditional output distribution that approximates a target subpopulation's response
+    distribution, selected from the model's latent mixture
+  - A set of fidelity metrics (indistinguishability, backward continuity, forward
+    continuity, pattern correspondence) quantifying approximation quality
   conflicts_with:
-  - Subpopulations whose response distributions are not encoded in the model's training corpus (temporal
-    or domain extrapolation)
-  - Subgroups with low base-rate signal or high within-group heterogeneity (e.g., independents, moderates)
-    where conditioning fails to sharpen the distribution
+  - Subpopulations whose response distributions are not encoded in the model's training
+    corpus (temporal or domain extrapolation)
+  - Subgroups with low base-rate signal or high within-group heterogeneity (e.g.,
+    independents, moderates) where conditioning fails to sharpen the distribution
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: conditional_distribution_selection
-  abstract_form: 'Condition a high-capacity generative model on a rich set of subgroup-indexing variables
-    to select, from a latent mixture of diverse response distributions already embedded in the model,
-    the specific conditional distribution that matches a target subpopulation — then evaluate fidelity
-    against ground-truth reference data using multi-criteria metrics.
+  abstract_form: 'Condition a high-capacity generative model on a rich set of subgroup-indexing
+    variables to select, from a latent mixture of diverse response distributions already
+    embedded in the model, the specific conditional distribution that matches a target
+    subpopulation — then evaluate fidelity against ground-truth reference data using
+    multi-criteria metrics.
 
     '
-  before_state: 'A generative model whose outputs reflect a single averaged or monolithically biased distribution,
-    with no mechanism to isolate subpopulation-specific response patterns; the latent mixture of distinct
-    distributions exists within the model but is inaccessible without conditioning.
+  before_state: 'A generative model whose outputs reflect a single averaged or monolithically
+    biased distribution, with no mechanism to isolate subpopulation-specific response
+    patterns; the latent mixture of distinct distributions exists within the model
+    but is inaccessible without conditioning.
 
     '
-  obstacle: 'The prevailing framing treats model bias as a single uniform defect, making the model appear
-    unusable for any subgroup-specific task; without a conditioning framework, the model''s outputs collapse
-    to one averaged distribution that fails to capture the frequently disjoint response patterns of distinct
-    subpopulations.
+  obstacle: 'The prevailing framing treats model bias as a single uniform defect,
+    making the model appear unusable for any subgroup-specific task; without a conditioning
+    framework, the model''s outputs collapse to one averaged distribution that fails
+    to capture the frequently disjoint response patterns of distinct subpopulations.
 
     '
-  transformation: 'Construct a detailed conditioning context encoding multiple subgroup-indexing variables
-    (demographic, attitudinal, behavioral), feed it to the generative model, and extract the resulting
-    conditional probability distribution over target outcomes; this shifts the model''s output from the
-    global average to a subgroup-specific conditional distribution via likelihood-ratio-style reweighting
-    of the latent mixture.
+  transformation: 'Construct a detailed conditioning context encoding multiple subgroup-indexing
+    variables (demographic, attitudinal, behavioral), feed it to the generative model,
+    and extract the resulting conditional probability distribution over target outcomes;
+    this shifts the model''s output from the global average to a subgroup-specific
+    conditional distribution via likelihood-ratio-style reweighting of the latent
+    mixture.
 
     '
-  invariant_exploited: 'The model''s training corpus implicitly encodes a diverse and frequently disjoint
-    set of subpopulation response distributions; conditioning on identity variables acts as a selector
-    that shifts the conditional probability distribution via multiplicative odds reweighting (Bayesian-style
-    likelihood ratio), exploiting the fact that these latent distributions are already present but entangled
+  invariant_exploited: 'The model''s training corpus implicitly encodes a diverse
+    and frequently disjoint set of subpopulation response distributions; conditioning
+    on identity variables acts as a selector that shifts the conditional probability
+    distribution via multiplicative odds reweighting (Bayesian-style likelihood ratio),
+    exploiting the fact that these latent distributions are already present but entangled
     within the model''s parameters.
 
     '
-  cost_paid: 'Requires a sufficiently large and diverse training corpus to encode the full mixture of
-    subpopulation distributions; fidelity degrades for subgroups with weak or ambiguous conditioning signals
-    (e.g., political independents, moderates); the approach captures aggregate distributional patterns
-    but not individual-level responses; fidelity criteria remain qualitative with no universal numerical
-    thresholds.
+  cost_paid: 'Requires a sufficiently large and diverse training corpus to encode
+    the full mixture of subpopulation distributions; fidelity degrades for subgroups
+    with weak or ambiguous conditioning signals (e.g., political independents, moderates);
+    the approach captures aggregate distributional patterns but not individual-level
+    responses; fidelity criteria remain qualitative with no universal numerical thresholds.
 
     '
   preconditions:
-  - The generative model's training corpus must contain sufficient representation of the target subpopulation's
-    response patterns
-  - Conditioning variables must be informative enough to shift the model's output distribution toward
-    the target subpopulation
-  - A ground-truth reference dataset with known subgroup labels must exist for fidelity evaluation
+  - The generative model's training corpus must contain sufficient representation
+    of the target subpopulation's response patterns
+  - Conditioning variables must be informative enough to shift the model's output
+    distribution toward the target subpopulation
+  - A ground-truth reference dataset with known subgroup labels must exist for fidelity
+    evaluation
   failure_modes:
-  - Subgroups whose response distributions are underrepresented or absent from the training corpus yield
-    low-fidelity silicon samples
-  - Subgroups with high within-group heterogeneity or low base-rate signal (e.g., independents) show degraded
-    tetrachoric correlations (as low as 0.02)
-  - Temporal extrapolation beyond the training corpus boundary may degrade fidelity, though structural
-    patterns may partially persist
-  - The four fidelity criteria are qualitative; without domain-specific calibration thresholds, false-positive
-    fidelity claims are possible
+  - Subgroups whose response distributions are underrepresented or absent from the
+    training corpus yield low-fidelity silicon samples
+  - Subgroups with high within-group heterogeneity or low base-rate signal (e.g.,
+    independents) show degraded tetrachoric correlations (as low as 0.02)
+  - Temporal extrapolation beyond the training corpus boundary may degrade fidelity,
+    though structural patterns may partially persist
+  - The four fidelity criteria are qualitative; without domain-specific calibration
+    thresholds, false-positive fidelity claims are possible
 sources:
 - id: W4321455981
   title: 'Out of One, Many: Using Language Models to Simulate Human Samples'
@@ -164,7 +180,9 @@ uses:
 breaks_obstacle:
 - monolithic-bias-assumption
 - single-distribution-averaging
-depends_on: []
+depends_on:
+- id: ARXIV-2106.09685
+  span: s:001
 combines_with: []
 provenance:
   memory_snapshot_sha: 5267dabc9a63

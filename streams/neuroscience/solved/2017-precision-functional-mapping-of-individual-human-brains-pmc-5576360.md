@@ -12,136 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0468ee9f2087c75a4d2daabef9634aed339b5338c2b96126125e89b3f5940b17
-one_sentence_insight: Individual human brains have unique, high-fidelity functional network topographies
-  that are systematically blurred and erased when data is averaged across groups.
-the_trick: The researchers collected massive volumes of longitudinal fMRI data—five hours of resting-state
-  and six hours of task-based scans per subject—enabling reliable, subject-specific correlation matrices
-  and network assignments. Iterative split-data reliability analyses established concrete thresholds (30
-  minutes for correlation matrices, 90 minutes for network assignments) that must be met before individual
+one_sentence_insight: Individual human brains have unique, high-fidelity functional
+  network topographies that are systematically blurred and erased when data is averaged
+  across groups.
+the_trick: The researchers collected massive volumes of longitudinal fMRI data—five
+  hours of resting-state and six hours of task-based scans per subject—enabling reliable,
+  subject-specific correlation matrices and network assignments. Iterative split-data
+  reliability analyses established concrete thresholds (30 minutes for correlation
+  matrices, 90 minutes for network assignments) that must be met before individual
   maps stabilize.
-counterfactual: Without high-volume data acquisition, researchers are forced to rely on short scans (5–20
-  minutes) whose noise introduces spurious cross-network connections that artificially inflate global
-  efficiency and depress modularity, systematically biasing every graph-theoretic measure and erasing
-  true individual variability.
+counterfactual: Without high-volume data acquisition, researchers are forced to rely
+  on short scans (5–20 minutes) whose noise introduces spurious cross-network connections
+  that artificially inflate global efficiency and depress modularity, systematically
+  biasing every graph-theoretic measure and erasing true individual variability.
 enabling_conditions:
-- High temporal signal-to-noise ratio achieved through multi-hour longitudinal fMRI acquisition (5+ hours
-  resting-state, 6+ hours task-based per subject)
-- Subject alertness maintained throughout extended scanning sessions (drowsiness in MSC08 caused reliability
-  collapse)
-- Iterative split-data reliability framework to empirically determine minimum data duration for each measure
-  class
-- External validation anchors (task fMRI activations and myelin maps) to confirm individual network boundaries
-  are anatomically meaningful
+- High temporal signal-to-noise ratio achieved through multi-hour longitudinal fMRI
+  acquisition (5+ hours resting-state, 6+ hours task-based per subject)
+- Subject alertness maintained throughout extended scanning sessions (drowsiness in
+  MSC08 caused reliability collapse)
+- Iterative split-data reliability framework to empirically determine minimum data
+  duration for each measure class
+- External validation anchors (task fMRI activations and myelin maps) to confirm individual
+  network boundaries are anatomically meaningful
 problem_structure:
-  objects: Subject-specific functional brain networks represented as weighted correlation matrices over
-    cortical parcellations, with community-detected network assignments (e.g., DMN, FPN, DAN) and derived
-    graph-theoretic topological measures (global efficiency, modularity, participation coefficient).
-  unknown: The true individual-specific functional network topology and task-response boundaries for each
-    subject, which are confounded by measurement noise in short-duration BOLD fMRI signals.
-  constraints: BOLD fMRI has inherently low temporal signal-to-noise ratio; noise in short scans creates
-    factitious cross-network connections that shorten shortest paths and inflate global efficiency; subject
-    physiological state (alertness vs. drowsiness) acts as a hard reliability gate; certain graph metrics
-    (participation coefficient) remain unreliable even at high data volumes.
-  objective: Produce reliable, reproducible, individual-specific functional connectomes whose network
-    boundaries converge with independent task activations and myelin distributions, free from noise-induced
-    topological biases.
-  regime: Single-subject regime with very long observation windows (hours rather than minutes), where
-    the law of large numbers operates within one brain over time rather than across many brains.
-  invariants: Each individual's functional network topology is a stable, reproducible property of that
-    brain when measured with sufficient data; network boundaries respect underlying myeloarchitectonic
-    organization (MT+ complex maps to specific RSFC networks in a subject-specific manner).
+  objects: Subject-specific functional brain networks represented as weighted correlation
+    matrices over cortical parcellations, with community-detected network assignments
+    (e.g., DMN, FPN, DAN) and derived graph-theoretic topological measures (global
+    efficiency, modularity, participation coefficient).
+  unknown: The true individual-specific functional network topology and task-response
+    boundaries for each subject, which are confounded by measurement noise in short-duration
+    BOLD fMRI signals.
+  constraints: BOLD fMRI has inherently low temporal signal-to-noise ratio; noise
+    in short scans creates factitious cross-network connections that shorten shortest
+    paths and inflate global efficiency; subject physiological state (alertness vs.
+    drowsiness) acts as a hard reliability gate; certain graph metrics (participation
+    coefficient) remain unreliable even at high data volumes.
+  objective: Produce reliable, reproducible, individual-specific functional connectomes
+    whose network boundaries converge with independent task activations and myelin
+    distributions, free from noise-induced topological biases.
+  regime: Single-subject regime with very long observation windows (hours rather than
+    minutes), where the law of large numbers operates within one brain over time rather
+    than across many brains.
+  invariants: Each individual's functional network topology is a stable, reproducible
+    property of that brain when measured with sufficient data; network boundaries
+    respect underlying myeloarchitectonic organization (MT+ complex maps to specific
+    RSFC networks in a subject-specific manner).
 failed_attempts:
-- approach: Group averaging of short-duration fMRI scans (5–20 minutes) across many subjects to overcome
-    low BOLD signal-to-noise ratio
+- approach: Group averaging of short-duration fMRI scans (5–20 minutes) across many
+    subjects to overcome low BOLD signal-to-noise ratio
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Group averaging conflates noise-induced spurious connections with genuine topology, producing
-    central-tendency networks (e.g., canonical FPN/DAN arrangements) that do not exist in any single individual's
-    brain, and systematically biases graph-theoretic measures by inflating global efficiency and depressing
+  why_it_failed: Group averaging conflates noise-induced spurious connections with
+    genuine topology, producing central-tendency networks (e.g., canonical FPN/DAN
+    arrangements) that do not exist in any single individual's brain, and systematically
+    biases graph-theoretic measures by inflating global efficiency and depressing
     modularity through factitious cross-network edges.
   span: s:004
-- approach: Studying inter-individual variability using large datasets with small per-individual data
-    amounts
+- approach: Studying inter-individual variability using large datasets with small
+    per-individual data amounts
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Large datasets with short per-subject scans fall below the reliability thresholds needed
-    for stable network assignment (requiring ~90 minutes), so individual differences in topology—such
-    as circular versus linear arrangement of association networks—were lost in noise and could not be
-    distinguished from measurement artifacts.
+  why_it_failed: Large datasets with short per-subject scans fall below the reliability
+    thresholds needed for stable network assignment (requiring ~90 minutes), so individual
+    differences in topology—such as circular versus linear arrangement of association
+    networks—were lost in noise and could not be distinguished from measurement artifacts.
   span: s:013
-- approach: Relying on short scans and defaulting to aggregation because individual scans were deemed
-    too noisy
+- approach: Relying on short scans and defaulting to aggregation because individual
+    scans were deemed too noisy
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The assumption that individual-specific mapping was impossible due to noise was self-fulfilling;
-    short scans were never given enough data to demonstrate reliability, so the field never observed the
-    rich individual topographies that emerge once sufficient data (30–90+ minutes) is collected per subject.
+  why_it_failed: The assumption that individual-specific mapping was impossible due
+    to noise was self-fulfilling; short scans were never given enough data to demonstrate
+    reliability, so the field never observed the rich individual topographies that
+    emerge once sufficient data (30–90+ minutes) is collected per subject.
   span: s:003
 operator_interface:
   requires:
-  - Raw noisy pairwise-correlation signals from a single unit (subject, system, or sample)
-  - Sufficient observation volume to exceed a measurable reliability threshold (determined by iterative
-    split-data analysis)
-  - Stable state of the observed unit (no transient physiological or environmental degradation)
+  - Raw noisy pairwise-correlation signals from a single unit (subject, system, or
+    sample)
+  - Sufficient observation volume to exceed a measurable reliability threshold (determined
+    by iterative split-data analysis)
+  - Stable state of the observed unit (no transient physiological or environmental
+    degradation)
   produces:
-  - Subject-specific network partition (community assignment) with quantified Dice reliability
+  - Subject-specific network partition (community assignment) with quantified Dice
+    reliability
   - Individual graph-theoretic measures free from noise-induced topological bias
   - Convergence-validated boundaries cross-checked against independent modalities
   conflicts_with:
-  - Observation volume below the empirically determined reliability threshold (e.g., <30 min for correlation
-    matrices)
-  - Transient degradation of the observed unit (e.g., drowsiness, sensor drift) that invalidates stationarity
-  - Graph metrics with inherently high variance that remain unreliable even at high data volumes (e.g.,
-    Participation Coefficient)
+  - Observation volume below the empirically determined reliability threshold (e.g.,
+    <30 min for correlation matrices)
+  - Transient degradation of the observed unit (e.g., drowsiness, sensor drift) that
+    invalidates stationarity
+  - Graph metrics with inherently high variance that remain unreliable even at high
+    data volumes (e.g., Participation Coefficient)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Increasing observation volume so that sample-level statistics concentrate around their
-    true values, thereby resolving individual-specific structure that is obscured by noise in low-sample
-    regimes.
+  abstract_form: 'Increasing observation volume so that sample-level statistics concentrate
+    around their true values, thereby resolving individual-specific structure that
+    is obscured by noise in low-sample regimes.
 
     '
-  before_state: 'A noisy signal measured from a single unit at insufficient volume, where sample statistics
-    (correlations, graph metrics) are dominated by variance, producing spurious inter-cluster connections
-    and systematically biased topological measures.
+  before_state: 'A noisy signal measured from a single unit at insufficient volume,
+    where sample statistics (correlations, graph metrics) are dominated by variance,
+    producing spurious inter-cluster connections and systematically biased topological
+    measures.
 
     '
-  obstacle: 'The signal-to-noise ratio of the measurement channel is too low at short observation windows,
-    making individual-unit statistics unreliable; the default workaround (aggregation across units) erases
-    the very individual variability that is the target of analysis.
+  obstacle: 'The signal-to-noise ratio of the measurement channel is too low at short
+    observation windows, making individual-unit statistics unreliable; the default
+    workaround (aggregation across units) erases the very individual variability that
+    is the target of analysis.
 
     '
-  transformation: 'Acquire observation volume far exceeding the conventional minimum, then apply iterative
-    split-data reliability analysis to identify the empirical threshold at which each statistic concentrates
-    (e.g., correlation r > 0.85, partition Dice > 0.75). Only statistics above threshold are retained;
-    below-threshold statistics are flagged as unreliable. This converts a regime where noise dominates
-    into one where concentration of measure yields stable, individual-specific estimates.
+  transformation: 'Acquire observation volume far exceeding the conventional minimum,
+    then apply iterative split-data reliability analysis to identify the empirical
+    threshold at which each statistic concentrates (e.g., correlation r > 0.85, partition
+    Dice > 0.75). Only statistics above threshold are retained; below-threshold statistics
+    are flagged as unreliable. This converts a regime where noise dominates into one
+    where concentration of measure yields stable, individual-specific estimates.
 
     '
-  invariant_exploited: 'Concentration of measure: as sample size grows, sample correlations and community
-    assignments converge to their population values, causing noise-induced spurious edges to vanish and
-    true topological features (e.g., modular structure, individual-specific network arrangement) to emerge.
-    The reliability threshold is the sample size at which concentration is sufficient for a given metric.
+  invariant_exploited: 'Concentration of measure: as sample size grows, sample correlations
+    and community assignments converge to their population values, causing noise-induced
+    spurious edges to vanish and true topological features (e.g., modular structure,
+    individual-specific network arrangement) to emerge. The reliability threshold
+    is the sample size at which concentration is sufficient for a given metric.
 
     '
-  cost_paid: 'Substantially increased data acquisition time per unit (e.g., 5–6 hours vs. 5–20 minutes),
-    making the approach impractical for large-N studies; additionally, some higher-order graph metrics
-    (e.g., Participation Coefficient) remain unreliable even at maximum feasible volumes, requiring either
-    even more data or alternative estimators.
+  cost_paid: 'Substantially increased data acquisition time per unit (e.g., 5–6 hours
+    vs. 5–20 minutes), making the approach impractical for large-N studies; additionally,
+    some higher-order graph metrics (e.g., Participation Coefficient) remain unreliable
+    even at maximum feasible volumes, requiring either even more data or alternative
+    estimators.
 
     '
   preconditions:
-  - The measurement channel must have a stationary signal-generating process over the acquisition window
-    (non-stationary states invalidate concentration)
-  - A reliability metric must be definable for each statistic of interest (e.g., split-half correlation,
-    Dice coefficient) to determine the concentration threshold
+  - The measurement channel must have a stationary signal-generating process over
+    the acquisition window (non-stationary states invalidate concentration)
+  - A reliability metric must be definable for each statistic of interest (e.g., split-half
+    correlation, Dice coefficient) to determine the concentration threshold
   - The unit of observation must be individually accessible (not destroyed by measurement)
   failure_modes:
-  - Observation volume below the concentration threshold yields unreliable, noise-dominated statistics
-    with systematically inflated connectivity and depressed modularity
-  - Transient state degradation of the observed unit (e.g., drowsiness, sensor failure) breaks stationarity
-    and invalidates the concentration assumption even at high volume
-  - Higher-order or combinatorial graph metrics may require super-linear data growth to reach reliability,
-    making them infeasible even with maximal acquisition
+  - Observation volume below the concentration threshold yields unreliable, noise-dominated
+    statistics with systematically inflated connectivity and depressed modularity
+  - Transient state degradation of the observed unit (e.g., drowsiness, sensor failure)
+    breaks stationarity and invalidates the concentration assumption even at high
+    volume
+  - Higher-order or combinatorial graph metrics may require super-linear data growth
+    to reach reliability, making them infeasible even with maximal acquisition
 sources:
 - id: PMC-5576360
   title: Precision Functional Mapping of Individual Human Brains
@@ -156,7 +175,19 @@ breaks_obstacle:
 - low-snr-noise-induced-spurious-edges
 - group-averaging-erases-individual-variability
 - short-scan-graph-measure-bias
-depends_on: []
+depends_on:
+- id: PMC-3493743
+  span: s:002
+- id: PMC-3758404
+  span: s:002
+- id: PMC-6309730
+  span: s:002
+- id: PMC-4019210
+  span: s:002
+- id: PMC-5705698
+  span: s:002
+- id: PMC-3779648
+  span: s:002
 combines_with:
 - W2123341385
 - ARXIV-2006.05113

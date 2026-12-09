@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4367969
 kind: solved_problem
-title: Future Coastal Population Growth and Exposure to Sea-Level Rise and Coastal Flooding - A Global
-  Assessment
+title: Future Coastal Population Growth and Exposure to Sea-Level Rise and Coastal
+  Flooding - A Global Assessment
 year: 2015
 streams:
 - earth-climate
@@ -13,139 +13,161 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ba916cea0348c03a8a55668c8096c3781cba8bc8f1a0e67906d55dd052acd64c
-one_sentence_insight: Coastal populations grow faster and urbanise more than inland ones, so future flood
-  exposure far exceeds static baseline counts suggest.
-the_trick: Apply multiplicative correction factors (1.7–2.0) to national urban and non-urban growth rates
-  to differentiate faster coastal growth from inland growth, then solve a coupled system of equations
-  so that population-weighted totals exactly reproduce UN national projections. This two-step decomposition—first
-  derive national urban/non-urban growth from UN data matched to scenario narratives, then split into
-  coastal and inland components via constrained correction factors—preserves aggregate consistency while
-  capturing the coastward migration premium.
-counterfactual: Without the coastal correction factors, coastal population would simply track national
-  averages, erasing the observed coastward migration and urbanisation premium and drastically underestimating
-  flood-plain exposure in rapidly urbanising coastal megacities.
+one_sentence_insight: Coastal populations grow faster and urbanise more than inland
+  ones, so future flood exposure far exceeds static baseline counts suggest.
+the_trick: Apply multiplicative correction factors (1.7–2.0) to national urban and
+  non-urban growth rates to differentiate faster coastal growth from inland growth,
+  then solve a coupled system of equations so that population-weighted totals exactly
+  reproduce UN national projections. This two-step decomposition—first derive national
+  urban/non-urban growth from UN data matched to scenario narratives, then split into
+  coastal and inland components via constrained correction factors—preserves aggregate
+  consistency while capturing the coastward migration premium.
+counterfactual: Without the coastal correction factors, coastal population would simply
+  track national averages, erasing the observed coastward migration and urbanisation
+  premium and drastically underestimating flood-plain exposure in rapidly urbanising
+  coastal megacities.
 enabling_conditions:
-- SRTM30 elevation data with eight-sided connectivity rule to delineate the low-elevation coastal zone
-- GRUMP population grids overlaid on LECZ for baseline urban/non-urban population counts
+- SRTM30 elevation data with eight-sided connectivity rule to delineate the low-elevation
+  coastal zone
+- GRUMP population grids overlaid on LECZ for baseline urban/non-urban population
+  counts
 - MODIS 500-m urban extent map to separate built-up from non-built-up areas
-- UN 2010 Revision population projections matched to four Foresight scenario narratives (A–D)
-- DIVA-derived 1-in-100-year surge heights combined with SRTM30 elevation for flood-plain mapping
+- UN 2010 Revision population projections matched to four Foresight scenario narratives
+  (A–D)
+- DIVA-derived 1-in-100-year surge heights combined with SRTM30 elevation for flood-plain
+  mapping
 problem_structure:
-  objects: National and sub-national population grids partitioned into urban and non-urban components
-    within a low-elevation coastal zone (LECZ) and a 100-year flood plain, indexed by elevation increment
-    and administrative unit.
-  unknown: Projected population counts in the LECZ and 100-year flood plain for 2030 and 2060 under four
-    socio-economic and sea-level scenarios, disaggregated by urban and non-urban coastal sub-populations.
-  constraints: Population-weighted coastal and inland growth rates must exactly reproduce UN national
-    totals (hard conservation constraint). Correction factors a and b are bounded to 1.7–2.0. Where national
-    growth is negative, coastal growth is floored at 0.001/yr to prevent population decline.
-  objective: Produce spatially explicit, scenario-consistent projections of coastal population exposure
-    to sea-level rise and 100-year flooding that respect national demographic totals while capturing differential
-    coastal growth dynamics.
-  regime: Global scale, 2000–2060 projection horizon, four Foresight scenarios spanning low to high population
-    growth and governance inclusiveness, with uniform sea-level rise increments of 10 cm (2030) and 21
-    cm (2060).
-  invariants: Total national population (urban + non-urban, coastal + inland) is conserved and must match
-    UN projections at every projection year. The ratio of coastal to inland growth rates is fixed by the
-    correction factor within each scenario.
+  objects: National and sub-national population grids partitioned into urban and non-urban
+    components within a low-elevation coastal zone (LECZ) and a 100-year flood plain,
+    indexed by elevation increment and administrative unit.
+  unknown: Projected population counts in the LECZ and 100-year flood plain for 2030
+    and 2060 under four socio-economic and sea-level scenarios, disaggregated by urban
+    and non-urban coastal sub-populations.
+  constraints: Population-weighted coastal and inland growth rates must exactly reproduce
+    UN national totals (hard conservation constraint). Correction factors a and b
+    are bounded to 1.7–2.0. Where national growth is negative, coastal growth is floored
+    at 0.001/yr to prevent population decline.
+  objective: Produce spatially explicit, scenario-consistent projections of coastal
+    population exposure to sea-level rise and 100-year flooding that respect national
+    demographic totals while capturing differential coastal growth dynamics.
+  regime: Global scale, 2000–2060 projection horizon, four Foresight scenarios spanning
+    low to high population growth and governance inclusiveness, with uniform sea-level
+    rise increments of 10 cm (2030) and 21 cm (2060).
+  invariants: Total national population (urban + non-urban, coastal + inland) is conserved
+    and must match UN projections at every projection year. The ratio of coastal to
+    inland growth rates is fixed by the correction factor within each scenario.
 failed_attempts:
 - approach: Static population data without future projections (Dasgupta et al.)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Earlier assessments used spatially explicit but static population data, missing future
-    growth entirely and thus unable to project how many people would actually be exposed to coastal hazards
-    decades ahead.
+  why_it_failed: Earlier assessments used spatially explicit but static population
+    data, missing future growth entirely and thus unable to project how many people
+    would actually be exposed to coastal hazards decades ahead.
   span: s:007
-- approach: Binary uniform or doubled national growth rate applied to coastal areas (Nicholls)
+- approach: Binary uniform or doubled national growth rate applied to coastal areas
+    (Nicholls)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A binary approach—one with uniform national growth applied to the coast and one where
-    coastal population grew at twice the national rate—could not capture differentiated urban versus non-urban
-    coastal dynamics or the expansive urban growth observed in coastal zones.
+  why_it_failed: A binary approach—one with uniform national growth applied to the
+    coast and one where coastal population grew at twice the national rate—could not
+    capture differentiated urban versus non-urban coastal dynamics or the expansive
+    urban growth observed in coastal zones.
   span: s:007
-- approach: Simultaneous satisfaction of national totals, coastal-inland differentiation, and urban-non-urban
-    separation
+- approach: Simultaneous satisfaction of national totals, coastal-inland differentiation,
+    and urban-non-urban separation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Methodological, data, and scale constraints made spatial modelling of suburbanisation
-    and peri-urbanisation dynamics infeasible at global scale, leaving no way to simultaneously respect
-    national UN population totals, differentiate coastal from inland growth, and separate urban from non-urban
-    coastal growth.
+  why_it_failed: Methodological, data, and scale constraints made spatial modelling
+    of suburbanisation and peri-urbanisation dynamics infeasible at global scale,
+    leaving no way to simultaneously respect national UN population totals, differentiate
+    coastal from inland growth, and separate urban from non-urban coastal growth.
   span: s:027
 operator_interface:
   requires:
-  - A partition of a conserved aggregate into sub-populations with known baseline counts
+  - A partition of a conserved aggregate into sub-populations with known baseline
+    counts
   - A known aggregate-level growth rate (or projection) that must be preserved
-  - A multiplicative correction factor (or set of factors) encoding the differential growth propensity
-    of each sub-population relative to the aggregate
-  - A constraint-closure equation linking sub-population rates back to the aggregate rate
+  - A multiplicative correction factor (or set of factors) encoding the differential
+    growth propensity of each sub-population relative to the aggregate
+  - A constraint-closure equation linking sub-population rates back to the aggregate
+    rate
   produces:
-  - Sub-population-specific growth rates that, when applied to baseline counts, reproduce the aggregate
-    growth rate exactly (population-weighted closure)
-  - Forward-projected sub-population counts at any horizon consistent with the aggregate constraint
+  - Sub-population-specific growth rates that, when applied to baseline counts, reproduce
+    the aggregate growth rate exactly (population-weighted closure)
+  - Forward-projected sub-population counts at any horizon consistent with the aggregate
+    constraint
   conflicts_with:
-  - When sub-population boundaries are dynamic (e.g., urban expansion blurs the urban/non-urban partition
-    over time)
-  - When the aggregate constraint is itself uncertain or scenario-dependent in a non-multiplicative way
-  - When negative aggregate growth must be decomposed (the method floors sub-population rates at zero,
-    breaking the multiplicative structure)
+  - When sub-population boundaries are dynamic (e.g., urban expansion blurs the urban/non-urban
+    partition over time)
+  - When the aggregate constraint is itself uncertain or scenario-dependent in a non-multiplicative
+    way
+  - When negative aggregate growth must be decomposed (the method floors sub-population
+    rates at zero, breaking the multiplicative structure)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: constrained_multiplicative_rate_decomposition
-  abstract_form: 'Decompose a known aggregate growth rate into sub-population-specific rates by applying
-    multiplicative correction factors to a reference sub-population rate, then solve a closed system of
-    linear constraint equations so that the population-weighted average of sub-population rates exactly
-    reproduces the aggregate rate.
+  abstract_form: 'Decompose a known aggregate growth rate into sub-population-specific
+    rates by applying multiplicative correction factors to a reference sub-population
+    rate, then solve a closed system of linear constraint equations so that the population-weighted
+    average of sub-population rates exactly reproduces the aggregate rate.
 
     '
-  before_state: 'A conserved aggregate quantity partitioned into two or more sub-populations with known
-    baseline counts and a single aggregate growth rate, but no information about how growth is distributed
-    across sub-populations.
+  before_state: 'A conserved aggregate quantity partitioned into two or more sub-populations
+    with known baseline counts and a single aggregate growth rate, but no information
+    about how growth is distributed across sub-populations.
 
     '
-  obstacle: 'The aggregate growth rate is known, but sub-populations grow at different rates; naively
-    applying the aggregate rate uniformly to each sub-population erases the differential growth signal,
-    while independently projecting each sub-population risks violating the aggregate constraint.
+  obstacle: 'The aggregate growth rate is known, but sub-populations grow at different
+    rates; naively applying the aggregate rate uniformly to each sub-population erases
+    the differential growth signal, while independently projecting each sub-population
+    risks violating the aggregate constraint.
 
     '
-  transformation: '(1) Assign a multiplicative correction factor α > 1 to the target sub-population''s
-    growth rate relative to a reference sub-population rate. (2) Write the population-weighted closure
-    equation: aggregate_rate = Σ(count_i × rate_i) / Σ(count_i), where rate_target = α × rate_reference.
-    (3) Solve the linear system for rate_reference, then derive rate_target = α × rate_reference. (4)
-    Apply the derived rates to baseline counts to project forward.
+  transformation: '(1) Assign a multiplicative correction factor α > 1 to the target
+    sub-population''s growth rate relative to a reference sub-population rate. (2)
+    Write the population-weighted closure equation: aggregate_rate = Σ(count_i × rate_i)
+    / Σ(count_i), where rate_target = α × rate_reference. (3) Solve the linear system
+    for rate_reference, then derive rate_target = α × rate_reference. (4) Apply the
+    derived rates to baseline counts to project forward.
 
     '
-  invariant_exploited: 'Linearity of the population-weighted average constraint: the aggregate rate is
-    a convex combination of sub-population rates, so substituting rate_target = α × rate_reference reduces
-    the system to a single linear equation in one unknown (rate_reference), which always has a unique
-    solution for α > 0 and positive baseline counts.
+  invariant_exploited: 'Linearity of the population-weighted average constraint: the
+    aggregate rate is a convex combination of sub-population rates, so substituting
+    rate_target = α × rate_reference reduces the system to a single linear equation
+    in one unknown (rate_reference), which always has a unique solution for α > 0
+    and positive baseline counts.
 
     '
-  cost_paid: 'The correction factor α must be supplied exogenously (from expert judgement, literature,
-    or empirical calibration), introducing an irreducible uncertainty that propagates linearly into projected
-    sub-population counts; the method also assumes static sub-population boundaries and cannot capture
-    boundary drift over the projection horizon.
+  cost_paid: 'The correction factor α must be supplied exogenously (from expert judgement,
+    literature, or empirical calibration), introducing an irreducible uncertainty
+    that propagates linearly into projected sub-population counts; the method also
+    assumes static sub-population boundaries and cannot capture boundary drift over
+    the projection horizon.
 
     '
   preconditions:
   - Baseline sub-population counts are known and sum to the aggregate baseline
   - A single aggregate growth rate (or projection) is available and treated as fixed
   - Sub-population boundaries are static over the projection horizon
-  - The differential growth propensity between sub-populations can be reasonably modelled as a constant
-    multiplicative factor
+  - The differential growth propensity between sub-populations can be reasonably modelled
+    as a constant multiplicative factor
   failure_modes:
-  - If the aggregate growth rate is negative, the multiplicative correction can produce nonsensical sub-population
-    rates (e.g., a more negative target rate), requiring ad hoc flooring that breaks the constraint closure
-  - If sub-population boundaries shift over time (e.g., one sub-population absorbs territory from another),
-    the static partition assumption is violated and projected counts are biased
-  - If the true differential growth is non-multiplicative (e.g., additive or threshold-dependent), the
-    correction factor α cannot capture the dynamics and projections are systematically wrong
-  - If more than two sub-populations are involved, additional correction factors and constraint equations
-    are needed, and the system may become over- or under-determined depending on available priors
+  - If the aggregate growth rate is negative, the multiplicative correction can produce
+    nonsensical sub-population rates (e.g., a more negative target rate), requiring
+    ad hoc flooring that breaks the constraint closure
+  - If sub-population boundaries shift over time (e.g., one sub-population absorbs
+    territory from another), the static partition assumption is violated and projected
+    counts are biased
+  - If the true differential growth is non-multiplicative (e.g., additive or threshold-dependent),
+    the correction factor α cannot capture the dynamics and projections are systematically
+    wrong
+  - If more than two sub-populations are involved, additional correction factors and
+    constraint equations are needed, and the system may become over- or under-determined
+    depending on available priors
 sources:
 - id: PMC-4367969
-  title: Future Coastal Population Growth and Exposure to Sea-Level Rise and Coastal Flooding - A Global
-    Assessment
+  title: Future Coastal Population Growth and Exposure to Sea-Level Rise and Coastal
+    Flooding - A Global Assessment
   url: https://doi.org/10.1371/journal.pone.0118571
 solves:
 - P-future-coastal-population-growth-and-exposure-to-sea-lev
@@ -155,7 +177,19 @@ uses:
 breaks_obstacle:
 - uniform-rate-assumption-erases-subpopulation-differential
 - subregional-projection-violates-national-total-constraint
-depends_on: []
+depends_on:
+- id: ARXIV-1411.5564
+  span: s:005
+- id: PMC-2837382
+  span: s:005
+- id: W2027585432
+  span: s:005
+- id: W2116151775
+  span: s:005
+- id: W2207055384
+  span: s:005
+- id: PMC-1890991
+  span: s:005
 combines_with: []
 provenance:
   domain_engineer:

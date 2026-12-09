@@ -12,140 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 8ba34a6c01dbead902f8fcdf0fadfece578352ccc03d86c945801eb20ee553ff
-one_sentence_insight: When demand complementarities concentrate into a few dominant eigenvectors of the
-  Slutsky matrix, a regulator can recover those directions from noisy data and design interventions that
-  robustly improve welfare.
-the_trick: Diagonalize the Slutsky matrix into its principal components, then target only the high-eigenvalue
-  eigenvectors whose directions are statistically recoverable from noisy observations via Davis's rotation
-  theorem. The welfare effect of interventions projected onto these well-separated top eigenvectors is
-  predictable with high probability, even though individual matrix entries remain noisy.
-counterfactual: Without significant structure—meaning no low-dimensional eigenspace dominates—the noise
-  in every entry of the Slutsky matrix propagates into unpredictable welfare effects, and no intervention
-  rule can robustly guarantee any fixed positive welfare gain across all market states.
+one_sentence_insight: When demand complementarities concentrate into a few dominant
+  eigenvectors of the Slutsky matrix, a regulator can recover those directions from
+  noisy data and design interventions that robustly improve welfare.
+the_trick: Diagonalize the Slutsky matrix into its principal components, then target
+  only the high-eigenvalue eigenvectors whose directions are statistically recoverable
+  from noisy observations via Davis's rotation theorem. The welfare effect of interventions
+  projected onto these well-separated top eigenvectors is predictable with high probability,
+  even though individual matrix entries remain noisy.
+counterfactual: Without significant structure—meaning no low-dimensional eigenspace
+  dominates—the noise in every entry of the Slutsky matrix propagates into unpredictable
+  welfare effects, and no intervention rule can robustly guarantee any fixed positive
+  welfare gain across all market states.
 enabling_conditions:
-- Significant structure in the Slutsky matrix (a few top eigenvalues well-separated from the rest, creating
-  a low-dimensional dominant subspace)
-- Local linearity of own-price demand (Assumption A1), ensuring comparative statics are fully determined
-  by the Slutsky matrix at the status quo
-- Negative semidefiniteness of the Slutsky matrix (Property A), guaranteeing a real orthonormal eigendecomposition
-- Davis's rotation theorem applicability, requiring sufficient eigenvalue separation for stable eigenvector
-  recovery under perturbation
+- Significant structure in the Slutsky matrix (a few top eigenvalues well-separated
+  from the rest, creating a low-dimensional dominant subspace)
+- Local linearity of own-price demand (Assumption A1), ensuring comparative statics
+  are fully determined by the Slutsky matrix at the status quo
+- Negative semidefiniteness of the Slutsky matrix (Property A), guaranteeing a real
+  orthonormal eigendecomposition
+- Davis's rotation theorem applicability, requiring sufficient eigenvalue separation
+  for stable eigenvector recovery under perturbation
 problem_structure:
-  objects: A symmetric negative-semidefinite Slutsky matrix D (n×n) encoding cross-price demand responses,
-    a subsidy/tax vector σ ∈ R^n, and a noisy observation D̂ = D + E where E is a perturbation matrix.
-  unknown: An intervention rule R mapping noisy signals D̂ to subsidy vectors σ such that the true welfare
-    change Ẇ_σ > 0 with probability at least 1 − ε, uniformly over all true market states θ = (D, q⁰).
-  constraints: D must be negative semidefinite (Property A). Own-price demand must be locally linear (Assumption
-    A1). The regulator observes only D̂ = D + E, never D exactly. The robustness guarantee must hold for
-    every possible true θ, not just on average.
-  objective: Prove existence of an intervention rule achieving ε-robust welfare improvement, or prove
-    impossibility when significant structure fails.
-  regime: High-dimensional regime with n products where the number of pairwise interactions scales as
-    O(n²), making direct estimation infeasible; the problem lives in the gap between full-information
-    optimum and noisy-data feasibility.
-  invariants: The eigenvalue spectrum of D (its principal components) is invariant to the choice of intervention
-    basis. The welfare effect decomposes additively across orthogonal eigenvector directions. The top
-    eigenvectors of D are recoverable from D̂ when eigenvalue gaps are large relative to noise magnitude.
+  objects: A symmetric negative-semidefinite Slutsky matrix D (n×n) encoding cross-price
+    demand responses, a subsidy/tax vector σ ∈ R^n, and a noisy observation D̂ = D
+    + E where E is a perturbation matrix.
+  unknown: An intervention rule R mapping noisy signals D̂ to subsidy vectors σ such
+    that the true welfare change Ẇ_σ > 0 with probability at least 1 − ε, uniformly
+    over all true market states θ = (D, q⁰).
+  constraints: D must be negative semidefinite (Property A). Own-price demand must
+    be locally linear (Assumption A1). The regulator observes only D̂ = D + E, never
+    D exactly. The robustness guarantee must hold for every possible true θ, not just
+    on average.
+  objective: Prove existence of an intervention rule achieving ε-robust welfare improvement,
+    or prove impossibility when significant structure fails.
+  regime: High-dimensional regime with n products where the number of pairwise interactions
+    scales as O(n²), making direct estimation infeasible; the problem lives in the
+    gap between full-information optimum and noisy-data feasibility.
+  invariants: The eigenvalue spectrum of D (its principal components) is invariant
+    to the choice of intervention basis. The welfare effect decomposes additively
+    across orthogonal eigenvector directions. The top eigenvectors of D are recoverable
+    from D̂ when eigenvalue gaps are large relative to noise magnitude.
 failed_attempts:
-- approach: Prior oligopoly welfare analysis that estimated inefficiencies from market power in differentiated
-    product networks but did not characterize feasible interventions under uncertainty.
+- approach: Prior oligopoly welfare analysis that estimated inefficiencies from market
+    power in differentiated product networks but did not characterize feasible interventions
+    under uncertainty.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work established a full-information welfare benchmark but left open what interventions
-    are actually achievable from noisy data; the gap between the full-information optimum and what noisy
-    signals can support was never bridged, so no implementable robust intervention rule was produced.
+  why_it_failed: Prior work established a full-information welfare benchmark but left
+    open what interventions are actually achievable from noisy data; the gap between
+    the full-information optimum and what noisy signals can support was never bridged,
+    so no implementable robust intervention rule was produced.
   span: s:020
-- approach: 'Naive plug-in approach: substituting the noisy estimate D̂ directly into the full-information
-    optimal subsidy formula.'
+- approach: 'Naive plug-in approach: substituting the noisy estimate D̂ directly into
+    the full-information optimal subsidy formula.'
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Noise in every entry of D propagates through pass-through formulas into unpredictable
-    welfare effects, and because the number of uncertain parameters grows quadratically with the number
-    of products, there is no way to average away the noise by collecting more data on a fixed set of goods.
+  why_it_failed: Noise in every entry of D propagates through pass-through formulas
+    into unpredictable welfare effects, and because the number of uncertain parameters
+    grows quadratically with the number of products, there is no way to average away
+    the noise by collecting more data on a fixed set of goods.
   span: s:006
-- approach: Standard robust mechanism design that relaxes assumptions about preferences or beliefs.
+- approach: Standard robust mechanism design that relaxes assumptions about preferences
+    or beliefs.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: 'The obstacle here is structurally different from preference or belief uncertainty: the
-    market state itself is high-dimensional, and realistic signals leave substantial uncertainty about
-    many aspects of the demand system, so relaxing preference assumptions does not address the core identifiability
-    bottleneck.'
+  why_it_failed: 'The obstacle here is structurally different from preference or belief
+    uncertainty: the market state itself is high-dimensional, and realistic signals
+    leave substantial uncertainty about many aspects of the demand system, so relaxing
+    preference assumptions does not address the core identifiability bottleneck.'
   span: s:025
 operator_interface:
   requires:
-  - A negative-semidefinite (or negative-definite) symmetric matrix encoding pairwise interactions in
-    a high-dimensional system
-  - A noisy observation of that matrix with additive perturbation bounded relative to the spectral gap
-    between top and remaining eigenvalues
-  - '{''Significant spectral gap'': ''top eigenvalues well-separated from the bulk, creating a low-dimensional
-    dominant subspace''}'
+  - A negative-semidefinite (or negative-definite) symmetric matrix encoding pairwise
+    interactions in a high-dimensional system
+  - A noisy observation of that matrix with additive perturbation bounded relative
+    to the spectral gap between top and remaining eigenvalues
+  - '{''Significant spectral gap'': ''top eigenvalues well-separated from the bulk,
+    creating a low-dimensional dominant subspace''}'
   produces:
-  - A low-dimensional intervention direction (projection onto recovered top eigenvectors) whose welfare
-    or performance effect is predictable with high probability despite full-matrix noise
-  - An epsilon-robust guarantee that the intervention improves the objective uniformly over all true system
-    states, conditional on significant structure holding
+  - A low-dimensional intervention direction (projection onto recovered top eigenvectors)
+    whose welfare or performance effect is predictable with high probability despite
+    full-matrix noise
+  - An epsilon-robust guarantee that the intervention improves the objective uniformly
+    over all true system states, conditional on significant structure holding
   conflicts_with:
-  - When no spectral gap exists (eigenvalues are spread uniformly), eigenvector recovery from noise fails
-    and no intervention direction is reliably identifiable
-  - When the matrix is not negative-semidefinite (or lacks the required sign structure), the economic
-    interpretation of eigenvector directions as welfare-improving interventions breaks down
-  - When noise is systematic or adversarially correlated with the signal rather than additive, Davis rotation
-    bounds do not apply
+  - When no spectral gap exists (eigenvalues are spread uniformly), eigenvector recovery
+    from noise fails and no intervention direction is reliably identifiable
+  - When the matrix is not negative-semidefinite (or lacks the required sign structure),
+    the economic interpretation of eigenvector directions as welfare-improving interventions
+    breaks down
+  - When noise is systematic or adversarially correlated with the signal rather than
+    additive, Davis rotation bounds do not apply
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Diagonalize a noisy high-dimensional interaction matrix, retain only the top-eigenvalue
-    eigenvectors (which are provably recoverable from noise via perturbation theory), and project interventions
-    onto that low-dimensional subspace to achieve robust performance improvement.
+  abstract_form: 'Diagonalize a noisy high-dimensional interaction matrix, retain
+    only the top-eigenvalue eigenvectors (which are provably recoverable from noise
+    via perturbation theory), and project interventions onto that low-dimensional
+    subspace to achieve robust performance improvement.
 
     '
-  before_state: 'A symmetric negative-semidefinite matrix D of dimension n×n encoding pairwise interactions,
-    observed only through a noisy estimate D_hat = D + E where E is a perturbation matrix, with n large
-    enough that individual entries of D_hat are unreliable.
+  before_state: 'A symmetric negative-semidefinite matrix D of dimension n×n encoding
+    pairwise interactions, observed only through a noisy estimate D_hat = D + E where
+    E is a perturbation matrix, with n large enough that individual entries of D_hat
+    are unreliable.
 
     '
-  obstacle: 'The quadratic growth of interaction parameters with dimension n means noise in every entry
-    propagates through the full pass-through formula into unpredictable aggregate effects; no intervention
-    rule can guarantee a fixed positive improvement uniformly across all true states when the matrix lacks
-    exploitable low-dimensional structure.
+  obstacle: 'The quadratic growth of interaction parameters with dimension n means
+    noise in every entry propagates through the full pass-through formula into unpredictable
+    aggregate effects; no intervention rule can guarantee a fixed positive improvement
+    uniformly across all true states when the matrix lacks exploitable low-dimensional
+    structure.
 
     '
-  transformation: 'Compute the eigendecomposition of D_hat, identify eigenvectors whose eigenvalues are
-    well-separated from the bulk (the spectral gap), and restrict the intervention vector to the span
-    of these top eigenvectors. Davis''s rotation theorem guarantees that when the spectral gap is large
-    relative to the noise magnitude, the recovered eigenvectors are close to the true ones even though
-    individual matrix entries remain noisy.
+  transformation: 'Compute the eigendecomposition of D_hat, identify eigenvectors
+    whose eigenvalues are well-separated from the bulk (the spectral gap), and restrict
+    the intervention vector to the span of these top eigenvectors. Davis''s rotation
+    theorem guarantees that when the spectral gap is large relative to the noise magnitude,
+    the recovered eigenvectors are close to the true ones even though individual matrix
+    entries remain noisy.
 
     '
-  invariant_exploited: 'Orthogonality of eigenvectors of a symmetric matrix: the welfare effect of any
-    intervention decomposes into independent contributions along each eigenvector direction, so errors
-    in poorly-recovered low-eigenvalue directions do not contaminate the contribution from well-recovered
-    high-eigenvalue directions.
+  invariant_exploited: 'Orthogonality of eigenvectors of a symmetric matrix: the welfare
+    effect of any intervention decomposes into independent contributions along each
+    eigenvector direction, so errors in poorly-recovered low-eigenvalue directions
+    do not contaminate the contribution from well-recovered high-eigenvalue directions.
 
     '
-  cost_paid: 'The intervention is restricted to a low-dimensional subspace, forgoing potential gains from
-    fine-grained adjustments in the bulk eigenspace; additionally, the method requires a spectral gap
-    condition (significant structure) that may not hold in all systems, and the eigendecomposition costs
-    O(n³) in the matrix dimension.
+  cost_paid: 'The intervention is restricted to a low-dimensional subspace, forgoing
+    potential gains from fine-grained adjustments in the bulk eigenspace; additionally,
+    the method requires a spectral gap condition (significant structure) that may
+    not hold in all systems, and the eigendecomposition costs O(n³) in the matrix
+    dimension.
 
     '
   preconditions:
-  - The interaction matrix must be symmetric and negative-semidefinite (or possess an analogous sign structure
-    enabling the relevant decomposition)
-  - A significant spectral gap must exist: the top eigenvalues must be well-separated from the remaining
-      eigenvalues relative to the noise magnitude
-  - The noise must be additive and sufficiently bounded (perturbation norm small relative to the spectral
-    gap) for Davis rotation bounds to apply
-  - The system must be locally linearizable so that comparative statics are fully determined by the matrix
-    at the operating point
+  - The interaction matrix must be symmetric and negative-semidefinite (or possess
+    an analogous sign structure enabling the relevant decomposition)
+  - A significant spectral gap must exist: the top eigenvalues must be well-separated
+      from the remaining eigenvalues relative to the noise magnitude
+  - The noise must be additive and sufficiently bounded (perturbation norm small relative
+    to the spectral gap) for Davis rotation bounds to apply
+  - The system must be locally linearizable so that comparative statics are fully
+    determined by the matrix at the operating point
   failure_modes:
-  - When eigenvalues are uniformly distributed (no spectral gap), eigenvector recovery from noise is unreliable
-    and no intervention direction is robustly identifiable
-  - When the matrix is not negative-semidefinite, the welfare-improvement guarantee from projecting onto
-    top eigenvectors does not hold
-  - When noise is systematically correlated with the true signal (e.g., feedback loops), the additive
-    perturbation model underlying Davis rotation breaks down
-  - When the local linearization assumption fails (strongly nonlinear demand or response), the Slutsky-matrix-based
-    pass-through formulas are inaccurate and the spectral decomposition operates on the wrong matrix
+  - When eigenvalues are uniformly distributed (no spectral gap), eigenvector recovery
+    from noise is unreliable and no intervention direction is robustly identifiable
+  - When the matrix is not negative-semidefinite, the welfare-improvement guarantee
+    from projecting onto top eigenvectors does not hold
+  - When noise is systematically correlated with the true signal (e.g., feedback loops),
+    the additive perturbation model underlying Davis rotation breaks down
+  - When the local linearization assumption fails (strongly nonlinear demand or response),
+    the Slutsky-matrix-based pass-through formulas are inaccurate and the spectral
+    decomposition operates on the wrong matrix
 sources:
 - id: ARXIV-2411.03026
   title: Robust Market Interventions
@@ -159,7 +178,19 @@ uses:
 breaks_obstacle:
 - curse-of-dimensionality-in-quadratic-interaction-estimation
 - noise-propagation-through-high-dimensional-pass-through-formulas
-depends_on: []
+depends_on:
+- id: ARXIV-2403.17515
+  span: s:001
+- id: ARXIV-2008.12032
+  span: s:001
+- id: ARXIV-2006.00581
+  span: s:001
+- id: ARXIV-2002.07147
+  span: s:001
+- id: PMC-3635219
+  span: s:001
+- id: PMC-4781395
+  span: s:001
 combines_with:
 - ARXIV-2203.17232
 - ARXIV-2010.01079

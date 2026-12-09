@@ -12,146 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e71d4f1a2bb05823dbc38e91ee92313f6a36329ce1068bb11d05969ef42aa5dc
-one_sentence_insight: Daily 250-meter MODIS satellite imagery reveals 290 million people affected by 913
-  large floods from 2000–2018, showing a 20% increase in flood exposure ten times higher than prior model-based
-  estimates.
-the_trick: The team bypassed modeled flood hazard maps entirely and instead used empirically derived and
-  adaptive Otsu thresholds on short-wave infrared, near-infrared, and red MODIS bands to detect actual
-  surface water from 12,719 satellite images, producing 913 validated flood maps. This direct observation
-  captured real inundation events — including dam breaks, pluvial events, and snowmelt — that global flood
-  models systematically miss, then overlaid the observed extents with the Global Human Settlement Layer
-  to compute population exposure.
-counterfactual: Without satellite-observed inundation, population exposure estimates would have remained
-  anchored to global flood models that previously reported only a 2.6% increase in flood exposure from
-  1970–2010 across 22 countries, missing the widespread increases now documented in 78 countries across
-  all continents.
+one_sentence_insight: Daily 250-meter MODIS satellite imagery reveals 290 million
+  people affected by 913 large floods from 2000–2018, showing a 20% increase in flood
+  exposure ten times higher than prior model-based estimates.
+the_trick: The team bypassed modeled flood hazard maps entirely and instead used empirically
+  derived and adaptive Otsu thresholds on short-wave infrared, near-infrared, and
+  red MODIS bands to detect actual surface water from 12,719 satellite images, producing
+  913 validated flood maps. This direct observation captured real inundation events
+  — including dam breaks, pluvial events, and snowmelt — that global flood models
+  systematically miss, then overlaid the observed extents with the Global Human Settlement
+  Layer to compute population exposure.
+counterfactual: Without satellite-observed inundation, population exposure estimates
+  would have remained anchored to global flood models that previously reported only
+  a 2.6% increase in flood exposure from 1970–2010 across 22 countries, missing the
+  widespread increases now documented in 78 countries across all continents.
 enabling_conditions:
-- Twice-daily global revisit capability of NASA MODIS providing sufficient temporal density to capture
-  flood events at 250-meter resolution
-- Adaptive Otsu thresholding on SWIR, NIR, and red bands enabling robust water detection across varying
-  global and seasonal conditions
-- Availability of higher-resolution 30m Landsat scenes for independent validation of MODIS-derived flood
-  maps across 123 events
-- Global Human Settlement Layer (GHSL) providing spatially explicit population distributions to overlay
-  onto observed flood extents
+- Twice-daily global revisit capability of NASA MODIS providing sufficient temporal
+  density to capture flood events at 250-meter resolution
+- Adaptive Otsu thresholding on SWIR, NIR, and red bands enabling robust water detection
+  across varying global and seasonal conditions
+- Availability of higher-resolution 30m Landsat scenes for independent validation
+  of MODIS-derived flood maps across 123 events
+- Global Human Settlement Layer (GHSL) providing spatially explicit population distributions
+  to overlay onto observed flood extents
 problem_structure:
-  objects: Daily multispectral satellite raster images (MODIS bands 1, 2, 7 at 250m resolution), binary
-    flood extent maps derived from spectral thresholding, and gridded population rasters (GHSL) representing
-    human settlement distributions across 78+ countries over 2000–2018.
-  unknown: The true spatial extent of flood inundation for each of 913 large flood events, and the resulting
-    change in the proportion of global population exposed to observed flooding between 2000 and 2015.
-  constraints: Satellite imagery is limited to cloud-free acquisitions; flood events must coincide with
-    available overpasses; spectral water detection suffers commission errors in northern latitudes due
-    to low sun angle on dark soil; early years (2000–2001) have sparse coverage before the Aqua satellite
-    launch, raising detection probability from 5% to 30% only by 2002.
-  objective: Maximize accuracy of observed flood extent mapping and compute the ratio of population exposed
-    to floods in the later period versus the earlier period per country, identifying where exposure grows
-    faster than total population.
-  regime: Continental-to-global scale over an 18-year observational window (2000–2018) at 250-meter spatial
-    resolution, covering events from frequent 10-year floods to rare events exceeding 500-year return
-    periods.
-  invariants: Surface water has distinct spectral reflectance signatures in short-wave infrared and near-infrared
-    bands compared to dry land; the spectral separability between water and non-water pixels is physically
-    grounded in absorption properties of liquid water at these wavelengths.
+  objects: Daily multispectral satellite raster images (MODIS bands 1, 2, 7 at 250m
+    resolution), binary flood extent maps derived from spectral thresholding, and
+    gridded population rasters (GHSL) representing human settlement distributions
+    across 78+ countries over 2000–2018.
+  unknown: The true spatial extent of flood inundation for each of 913 large flood
+    events, and the resulting change in the proportion of global population exposed
+    to observed flooding between 2000 and 2015.
+  constraints: Satellite imagery is limited to cloud-free acquisitions; flood events
+    must coincide with available overpasses; spectral water detection suffers commission
+    errors in northern latitudes due to low sun angle on dark soil; early years (2000–2001)
+    have sparse coverage before the Aqua satellite launch, raising detection probability
+    from 5% to 30% only by 2002.
+  objective: Maximize accuracy of observed flood extent mapping and compute the ratio
+    of population exposed to floods in the later period versus the earlier period
+    per country, identifying where exposure grows faster than total population.
+  regime: Continental-to-global scale over an 18-year observational window (2000–2018)
+    at 250-meter spatial resolution, covering events from frequent 10-year floods
+    to rare events exceeding 500-year return periods.
+  invariants: Surface water has distinct spectral reflectance signatures in short-wave
+    infrared and near-infrared bands compared to dry land; the spectral separability
+    between water and non-water pixels is physically grounded in absorption properties
+    of liquid water at these wavelengths.
 failed_attempts:
-- approach: Global modeled flood hazard maps used as proxies for actual flood extent in population exposure
-    assessments
+- approach: Global modeled flood hazard maps used as proxies for actual flood extent
+    in population exposure assessments
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Global flood models cannot capture events caused by dam breaks, pluvial events, snowmelt,
-    and other causes that satellite observations detect, meaning the modeled hazard maps systematically
-    underestimated the true spatial footprint of flooding and could not represent the full breadth of
-    return periods from frequent 10-year events to rare events exceeding 500-year recurrence intervals.
+  why_it_failed: Global flood models cannot capture events caused by dam breaks, pluvial
+    events, snowmelt, and other causes that satellite observations detect, meaning
+    the modeled hazard maps systematically underestimated the true spatial footprint
+    of flooding and could not represent the full breadth of return periods from frequent
+    10-year events to rare events exceeding 500-year recurrence intervals.
   span: s:004
-- approach: Landmark study estimating population growth in 100-year floodplains from 1970–2010 across
-    22 countries using modeled extents
+- approach: Landmark study estimating population growth in 100-year floodplains from
+    1970–2010 across 22 countries using modeled extents
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The study reported only a 2.6% increase in flood exposure but this figure was based on
-    modeled rather than observed flood extents, making it impossible to distinguish whether flood exposure
-    was truly stable or whether the models simply failed to capture the growing real-world inundation
-    footprint.
+  why_it_failed: The study reported only a 2.6% increase in flood exposure but this
+    figure was based on modeled rather than observed flood extents, making it impossible
+    to distinguish whether flood exposure was truly stable or whether the models simply
+    failed to capture the growing real-world inundation footprint.
   span: s:017
 operator_interface:
   requires:
-  - Repeated temporal observations of a spatially distributed scalar field at moderate spatial resolution
-    (≥ daily revisit, ≤ ~250 m pixel)
-  - A spectral or multi-band signal whose target class (e.g., surface water) occupies a distinct reflectance
-    regime separable by thresholding
-  - A static or slowly-varying covariate layer (e.g., population distribution) co-registered to the observation
-    grid for downstream overlay
-  - A higher-resolution reference dataset available for a representative subset of events to calibrate
-    and validate detection accuracy
+  - Repeated temporal observations of a spatially distributed scalar field at moderate
+    spatial resolution (≥ daily revisit, ≤ ~250 m pixel)
+  - A spectral or multi-band signal whose target class (e.g., surface water) occupies
+    a distinct reflectance regime separable by thresholding
+  - A static or slowly-varying covariate layer (e.g., population distribution) co-registered
+    to the observation grid for downstream overlay
+  - A higher-resolution reference dataset available for a representative subset of
+    events to calibrate and validate detection accuracy
   produces:
-  - Empirically observed spatial extent of a hazard event per occurrence, replacing modeled static hazard
-    zones
-  - A time-resolved change ratio of exposed-population proportion that isolates hazard-exposure growth
-    from total-population growth
-  - Per-event inundation maps covering a wide range of return periods (from frequent to >500-year) that
-    static models cannot represent
+  - Empirically observed spatial extent of a hazard event per occurrence, replacing
+    modeled static hazard zones
+  - A time-resolved change ratio of exposed-population proportion that isolates hazard-exposure
+    growth from total-population growth
+  - Per-event inundation maps covering a wide range of return periods (from frequent
+    to >500-year) that static models cannot represent
   conflicts_with:
-  - Regions with persistent cloud cover or low sun angle where spectral water detection fails (commission
-    errors >65% at high latitudes)
-  - Events too rapid or too small relative to sensor revisit time and pixel footprint (e.g., flash floods)
-    to be captured by the imagery
-  - Early-period records before a second satellite is launched, where detection probability is severely
-    reduced (~5% vs ~30% after dual-satellite coverage)
+  - Regions with persistent cloud cover or low sun angle where spectral water detection
+    fails (commission errors >65% at high latitudes)
+  - Events too rapid or too small relative to sensor revisit time and pixel footprint
+    (e.g., flash floods) to be captured by the imagery
+  - Early-period records before a second satellite is launched, where detection probability
+    is severely reduced (~5% vs ~30% after dual-satellite coverage)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace a static modeled hazard boundary with empirically observed event extents by
-    applying adaptive per-event thresholds on multi-band spectral observations, then overlay a static
-    covariate layer to compute a temporal change ratio that isolates hazard-exposure growth from total-population
-    growth.
+  abstract_form: 'Replace a static modeled hazard boundary with empirically observed
+    event extents by applying adaptive per-event thresholds on multi-band spectral
+    observations, then overlay a static covariate layer to compute a temporal change
+    ratio that isolates hazard-exposure growth from total-population growth.
 
     '
-  before_state: 'A hazard-exposure estimate derived from a single static modeled boundary (e.g., a 100-year
-    flood zone) intersected with population data, yielding one snapshot of exposure with no ability to
-    track per-event variation, diverse event types, or temporal change in exposure proportion.
+  before_state: 'A hazard-exposure estimate derived from a single static modeled boundary
+    (e.g., a 100-year flood zone) intersected with population data, yielding one snapshot
+    of exposure with no ability to track per-event variation, diverse event types,
+    or temporal change in exposure proportion.
 
     '
-  obstacle: 'The modeled hazard boundary is a static, model-dependent construct that systematically underestimates
-    the true spatial footprint of events caused by mechanisms outside the model (dam breaks, pluvial events,
-    snowmelt), and cannot distinguish whether changes in exposure are driven by hazard change or population
-    change.
+  obstacle: 'The modeled hazard boundary is a static, model-dependent construct that
+    systematically underestimates the true spatial footprint of events caused by mechanisms
+    outside the model (dam breaks, pluvial events, snowmelt), and cannot distinguish
+    whether changes in exposure are driven by hazard change or population change.
 
     '
-  transformation: '(1) Acquire dense temporal imagery at moderate spatial resolution. (2) For each event,
-    apply an adaptive threshold (Otsu) on multi-band spectral features to segment the observed extent
-    from background, producing a per-event binary inundation map. (3) Validate against a higher-resolution
-    reference for a representative subset. (4) Take the union (maximum spatial extent) of all observed
-    event maps. (5) Overlay a static population covariate to compute exposed population per period. (6)
-    Form the ratio of exposed-population proportion (later period / earlier period) to isolate hazard-exposure
-    change from total-population change.
+  transformation: '(1) Acquire dense temporal imagery at moderate spatial resolution.
+    (2) For each event, apply an adaptive threshold (Otsu) on multi-band spectral
+    features to segment the observed extent from background, producing a per-event
+    binary inundation map. (3) Validate against a higher-resolution reference for
+    a representative subset. (4) Take the union (maximum spatial extent) of all observed
+    event maps. (5) Overlay a static population covariate to compute exposed population
+    per period. (6) Form the ratio of exposed-population proportion (later period
+    / earlier period) to isolate hazard-exposure change from total-population change.
 
     '
-  invariant_exploited: 'The spectral reflectance of surface water occupies a distinct, physically motivated
-    regime in short-wave infrared and near-infrared bands that is separable from soil, vegetation, and
-    built surfaces by thresholding; the adaptive (Otsu) threshold exploits the bimodal histogram structure
-    of each scene to find the optimal cut without a fixed global cutoff.
+  invariant_exploited: 'The spectral reflectance of surface water occupies a distinct,
+    physically motivated regime in short-wave infrared and near-infrared bands that
+    is separable from soil, vegetation, and built surfaces by thresholding; the adaptive
+    (Otsu) threshold exploits the bimodal histogram structure of each scene to find
+    the optimal cut without a fixed global cutoff.
 
     '
-  cost_paid: 'Moderate spatial resolution (250 m) misses sub-pixel inundation; ~17–20% commission errors
-    (especially at high latitudes with low sun angle); detection probability is low (~5%) before dual-satellite
-    coverage; only events with sufficient clear-sky imagery are captured, biasing the event catalog toward
-    slower, larger floods; computational cost of processing >12,000 scenes and validating >30,000 points.
+  cost_paid: 'Moderate spatial resolution (250 m) misses sub-pixel inundation; ~17–20%
+    commission errors (especially at high latitudes with low sun angle); detection
+    probability is low (~5%) before dual-satellite coverage; only events with sufficient
+    clear-sky imagery are captured, biasing the event catalog toward slower, larger
+    floods; computational cost of processing >12,000 scenes and validating >30,000
+    points.
 
     '
   preconditions:
-  - A satellite sensor with daily-to-sub-daily revisit frequency and at least three spectral bands spanning
-    visible through short-wave infrared
-  - Sufficiently clear atmospheric conditions during or shortly after each event for optical detection
-  - A co-registered static population or asset distribution layer on a compatible grid
-  - A higher-resolution reference dataset available for accuracy validation on a representative event
-    subset
+  - A satellite sensor with daily-to-sub-daily revisit frequency and at least three
+    spectral bands spanning visible through short-wave infrared
+  - Sufficiently clear atmospheric conditions during or shortly after each event for
+    optical detection
+  - A co-registered static population or asset distribution layer on a compatible
+    grid
+  - A higher-resolution reference dataset available for accuracy validation on a representative
+    event subset
   failure_modes:
-  - Persistent cloud cover or low sun angle causes spectral water detection to fail or produce high commission
-    errors (e.g., >65% at northern latitudes)
-  - Events too rapid or too small relative to sensor revisit time and pixel footprint are missed entirely
-    (flash floods)
-  - Single-satellite periods yield severely reduced detection probability, creating a spurious temporal
-    trend in early records
-  - Adaptive Otsu thresholding can fail on scenes lacking a clear bimodal histogram (e.g., partially frozen
-    surfaces, shallow turbid water)
+  - Persistent cloud cover or low sun angle causes spectral water detection to fail
+    or produce high commission errors (e.g., >65% at northern latitudes)
+  - Events too rapid or too small relative to sensor revisit time and pixel footprint
+    are missed entirely (flash floods)
+  - Single-satellite periods yield severely reduced detection probability, creating
+    a spurious temporal trend in early records
+  - Adaptive Otsu thresholding can fail on scenes lacking a clear bimodal histogram
+    (e.g., partially frozen surfaces, shallow turbid water)
 sources:
 - id: W3190581971
   title: Satellite imaging reveals increased proportion of population exposed to floods
@@ -167,7 +180,19 @@ breaks_obstacle:
 - modeled-hazard-map-underestimation
 - static-flood-zone-inability-to-capture-diverse-event-types
 - data-sparse-global-exposure-estimation
-depends_on: []
+depends_on:
+- id: W3157632309
+  span: s:016
+- id: W2015053255
+  span: s:016
+- id: ARXIV-1810.03596
+  span: s:016
+- id: W2002570697
+  span: s:016
+- id: W2883478268
+  span: s:016
+- id: PMC-3597245
+  span: s:016
 combines_with:
 - W2485420366
 provenance:

@@ -12,133 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e1c0358f0a798f927822fa0adda2d06e569915b6fd610a56ae07526e576d05bc
-one_sentence_insight: Wrapping GPT-4 with 18 expert-designed chemistry tools and a ReAct reasoning loop
-  turns a hallucinating language model into a grounded, autonomous chemistry agent.
-the_trick: Instead of asking the LLM to internally know chemistry facts, the system forces it into a Thought
-  → Action → Action Input → Observation loop where each Action invokes a real external tool (molecular
-  lookup, synthesis planner, safety checker, Python REPL), so every factual claim is anchored to verified
-  tool output rather than token prediction. The LLM's role shifts from knowledge store to reasoning orchestrator
+one_sentence_insight: Wrapping GPT-4 with 18 expert-designed chemistry tools and a
+  ReAct reasoning loop turns a hallucinating language model into a grounded, autonomous
+  chemistry agent.
+the_trick: Instead of asking the LLM to internally know chemistry facts, the system
+  forces it into a Thought → Action → Action Input → Observation loop where each Action
+  invokes a real external tool (molecular lookup, synthesis planner, safety checker,
+  Python REPL), so every factual claim is anchored to verified tool output rather
+  than token prediction. The LLM's role shifts from knowledge store to reasoning orchestrator
   that decides which tool to call next based on the previous observation.
-counterfactual: Without tool augmentation, GPT-4 alone systematically hallucinates fluent but factually
-  wrong chemistry answers, and an LLM-based evaluator (EvaluatorGPT) actually prefers these hallucinations
-  over grounded responses because they sound more complete. The bottleneck is not reasoning ability or
-  tool availability individually, but the absence of an orchestration loop that binds reasoning to verified
-  external data at every step.
+counterfactual: Without tool augmentation, GPT-4 alone systematically hallucinates
+  fluent but factually wrong chemistry answers, and an LLM-based evaluator (EvaluatorGPT)
+  actually prefers these hallucinations over grounded responses because they sound
+  more complete. The bottleneck is not reasoning ability or tool availability individually,
+  but the absence of an orchestration loop that binds reasoning to verified external
+  data at every step.
 enabling_conditions:
-- GPT-4's chain-of-thought reasoning capability sufficient to plan multi-step tool invocations
-- 18 expert-designed tools with registered name, description, and expected input/output format so the
-  LLM knows when and how to invoke each one
-- LangChain orchestration framework providing the ReAct prompt template and tool-dispatch infrastructure
-- External APIs (ChemSpace, PubChem, OPSIN, MolBloom, ZINC20, SerpAPI, FAISS) providing verified ground-truth
-  data at each reasoning step
-- Hard-coded and prompted safety guidelines that gate execution when controlled chemicals are involved
+- GPT-4's chain-of-thought reasoning capability sufficient to plan multi-step tool
+  invocations
+- 18 expert-designed tools with registered name, description, and expected input/output
+  format so the LLM knows when and how to invoke each one
+- LangChain orchestration framework providing the ReAct prompt template and tool-dispatch
+  infrastructure
+- External APIs (ChemSpace, PubChem, OPSIN, MolBloom, ZINC20, SerpAPI, FAISS) providing
+  verified ground-truth data at each reasoning step
+- Hard-coded and prompted safety guidelines that gate execution when controlled chemicals
+  are involved
 - RoboRXN robotic platform available for physical execution of planned syntheses
 problem_structure:
-  objects: Chemical tasks (synthesis planning, molecular property lookup, drug discovery, materials screening)
-    represented as sequences of reasoning steps, each requiring invocation of a specialized computational
-    tool on molecular representations (SMILES strings, fingerprints, CAS numbers).
-  unknown: The correct sequence of tool invocations and their parameters that produces a factually accurate,
-    safe, and complete answer to a chemistry query—spanning molecular identification, synthesis route
-    selection, purchasability verification, and safety gating.
-  constraints: Each factual claim must be grounded in a tool output, not parametric memory; safety guidelines
-    must block controlled-substance reactions; tool outputs are only as reliable as the underlying databases;
-    GPT-4 API is closed-source limiting reproducibility and behavioral control.
-  objective: Maximize chemical factuality, reasoning quality, and task completeness as rated by expert
-    human chemists, while maintaining safety compliance and autonomous error recovery without human intervention.
-  regime: Open-ended chemistry workflows where no single tool suffices and the LLM must orchestrate multiple
-    tools iteratively; tasks range from simple molecular lookup to multi-step autonomous synthesis planning
-    and novel chromophore discovery.
-  invariants: Every observation fed back to the LLM is a real tool output (not hallucinated); the Thought
-    → Action → Observation loop structure is preserved across iterations; safety gates are checked before
-    any experimental execution proceeds.
+  objects: Chemical tasks (synthesis planning, molecular property lookup, drug discovery,
+    materials screening) represented as sequences of reasoning steps, each requiring
+    invocation of a specialized computational tool on molecular representations (SMILES
+    strings, fingerprints, CAS numbers).
+  unknown: The correct sequence of tool invocations and their parameters that produces
+    a factually accurate, safe, and complete answer to a chemistry query—spanning
+    molecular identification, synthesis route selection, purchasability verification,
+    and safety gating.
+  constraints: Each factual claim must be grounded in a tool output, not parametric
+    memory; safety guidelines must block controlled-substance reactions; tool outputs
+    are only as reliable as the underlying databases; GPT-4 API is closed-source limiting
+    reproducibility and behavioral control.
+  objective: Maximize chemical factuality, reasoning quality, and task completeness
+    as rated by expert human chemists, while maintaining safety compliance and autonomous
+    error recovery without human intervention.
+  regime: Open-ended chemistry workflows where no single tool suffices and the LLM
+    must orchestrate multiple tools iteratively; tasks range from simple molecular
+    lookup to multi-step autonomous synthesis planning and novel chromophore discovery.
+  invariants: Every observation fed back to the LLM is a real tool output (not hallucinated);
+    the Thought → Action → Observation loop structure is preserved across iterations;
+    safety gates are checked before any experimental execution proceeds.
 failed_attempts:
-- approach: Isolated single-purpose AI chemistry tools (reaction prediction, retrosynthesis planning,
-    molecular property prediction, de novo generation)
+- approach: Isolated single-purpose AI chemistry tools (reaction prediction, retrosynthesis
+    planning, molecular property prediction, de novo generation)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each tool was confined to its own narrow scope and could not be composed with others
-    to handle end-to-end chemistry workflows, leaving experimental chemists unable to exploit the full
-    computational toolkit.
+  why_it_failed: Each tool was confined to its own narrow scope and could not be composed
+    with others to handle end-to-end chemistry workflows, leaving experimental chemists
+    unable to exploit the full computational toolkit.
   span: s:005
-- approach: Standalone chemistry tools developed in isolated environments with steep learning curves
+- approach: Standalone chemistry tools developed in isolated environments with steep
+    learning curves
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Integration and interoperability posed considerable challenges because experimental chemists
-    lacked computational skill sets, preventing them from fully exploiting available tools for complex
-    multi-step tasks.
+  why_it_failed: Integration and interoperability posed considerable challenges because
+    experimental chemists lacked computational skill sets, preventing them from fully
+    exploiting available tools for complex multi-step tasks.
   span: s:006
-- approach: Bare LLMs (GPT-4, GPT-3.5) used directly for chemistry reasoning without tool augmentation
+- approach: Bare LLMs (GPT-4, GPT-3.5) used directly for chemistry reasoning without
+    tool augmentation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: LLMs remained hyperconfident but typically wrong information sources for chemistry tasks,
-    hallucinating fluent but factually incorrect answers because their core design focuses on predicting
-    subsequent tokens rather than performing precise scientific operations.
+  why_it_failed: LLMs remained hyperconfident but typically wrong information sources
+    for chemistry tasks, hallucinating fluent but factually incorrect answers because
+    their core design focuses on predicting subsequent tokens rather than performing
+    precise scientific operations.
   span: s:009
 operator_interface:
   requires:
-  - A reasoning-capable generative model that can follow structured multi-step prompting protocols
-  - A registry of callable external tools with declared name, description, and input/output schemas
-  - A task expressible as a sequence of sub-goals where each sub-goal maps to at least one tool invocation
+  - A reasoning-capable generative model that can follow structured multi-step prompting
+    protocols
+  - A registry of callable external tools with declared name, description, and input/output
+    schemas
+  - A task expressible as a sequence of sub-goals where each sub-goal maps to at least
+    one tool invocation
   produces:
-  - Grounded factual outputs where each claim is anchored to a verified external tool observation
-  - Autonomous multi-step task execution with iterative error recovery without human intervention
+  - Grounded factual outputs where each claim is anchored to a verified external tool
+    observation
+  - Autonomous multi-step task execution with iterative error recovery without human
+    intervention
   conflicts_with:
-  - Tasks requiring sub-millisecond latency where multi-turn tool round-trips are infeasible
+  - Tasks requiring sub-millisecond latency where multi-turn tool round-trips are
+    infeasible
   - Domains where no reliable external tools exist to ground the reasoning loop
-  - Tasks where fluent plausibility is preferred over factual correctness (LLM evaluators may penalize
-    grounded but less fluent answers)
+  - Tasks where fluent plausibility is preferred over factual correctness (LLM evaluators
+    may penalize grounded but less fluent answers)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a heterogeneous multi-domain task space into a unified iterative loop where a
-    reasoning engine selects, invokes, and observes external specialized solvers, replacing direct parametric
-    generation with grounded tool-mediated action sequences.
+  abstract_form: 'Reduce a heterogeneous multi-domain task space into a unified iterative
+    loop where a reasoning engine selects, invokes, and observes external specialized
+    solvers, replacing direct parametric generation with grounded tool-mediated action
+    sequences.
 
     '
-  before_state: 'A single monolithic generative model must produce domain-specific factual outputs purely
-    from parametric memory, with no access to external verifiers or specialized solvers; each domain requires
-    its own isolated toolchain with a steep learning curve.
+  before_state: 'A single monolithic generative model must produce domain-specific
+    factual outputs purely from parametric memory, with no access to external verifiers
+    or specialized solvers; each domain requires its own isolated toolchain with a
+    steep learning curve.
 
     '
-  obstacle: 'The generative model''s parametric knowledge is systematically unreliable for precise factual
-    queries (hallucination), while existing specialized tools exist in silos with no mechanism to orchestrate
-    them through a reasoning loop that can reflect, act, observe, and iterate—neither the tools nor the
-    model can be fully exploited alone.
+  obstacle: 'The generative model''s parametric knowledge is systematically unreliable
+    for precise factual queries (hallucination), while existing specialized tools
+    exist in silos with no mechanism to orchestrate them through a reasoning loop
+    that can reflect, act, observe, and iterate—neither the tools nor the model can
+    be fully exploited alone.
 
     '
-  transformation: 'Wrap the generative model in a structured Thought → Action → Action Input → Observation
-    loop; register N specialized external tools with declared schemas; at each step the model reasons
-    about task state, selects a tool, invokes it, and receives verified output as the next observation,
-    iterating until a final grounded answer is reached.
+  transformation: 'Wrap the generative model in a structured Thought → Action → Action
+    Input → Observation loop; register N specialized external tools with declared
+    schemas; at each step the model reasons about task state, selects a tool, invokes
+    it, and receives verified output as the next observation, iterating until a final
+    grounded answer is reached.
 
     '
-  invariant_exploited: 'The compositional closure of tool outputs: each tool''s output is a valid input
-    to another tool or to the reasoning engine, enabling arbitrary-length multi-step workflows from a
-    fixed finite tool registry without requiring the model to internally encode domain-specific factual
-    knowledge.
+  invariant_exploited: 'The compositional closure of tool outputs: each tool''s output
+    is a valid input to another tool or to the reasoning engine, enabling arbitrary-length
+    multi-step workflows from a fixed finite tool registry without requiring the model
+    to internally encode domain-specific factual knowledge.
 
     '
-  cost_paid: 'Latency cost of multi-turn tool invocations (each step requires an external API call or
-    computation); dependency on tool quality and availability; increased token/context consumption from
-    iterative loop traces; reliance on a closed-source reasoning engine limiting reproducibility and behavioral
-    control.
+  cost_paid: 'Latency cost of multi-turn tool invocations (each step requires an external
+    API call or computation); dependency on tool quality and availability; increased
+    token/context consumption from iterative loop traces; reliance on a closed-source
+    reasoning engine limiting reproducibility and behavioral control.
 
     '
   preconditions:
-  - A reasoning-capable generative model that can follow structured multi-step prompting (Thought/Action/Observation)
-    without collapsing into direct hallucination
-  - At least one external tool per task sub-domain with a well-defined input/output schema the model can
-    parse
-  - Tasks decomposable into sequential sub-goals where intermediate tool outputs are informative for subsequent
-    steps
+  - A reasoning-capable generative model that can follow structured multi-step prompting
+    (Thought/Action/Observation) without collapsing into direct hallucination
+  - At least one external tool per task sub-domain with a well-defined input/output
+    schema the model can parse
+  - Tasks decomposable into sequential sub-goals where intermediate tool outputs are
+    informative for subsequent steps
   failure_modes:
-  - If external tools return incorrect or noisy outputs, the grounding loop propagates errors with false
-    confidence (garbage-in, garbage-out amplified by iterative refinement)
-  - If the reasoning model misidentifies which tool to invoke or how to format the action input, the loop
-    stalls or produces irrelevant tool calls
-  - If the task requires holistic fluency or stylistic coherence rather than factual grounding, the tool-mediated
-    outputs may be accurate but poorly integrated into a coherent final response
-  - Safety-critical tasks may be attempted based on agent recommendations if safety gating is insufficient,
-    leading to real-world harm
+  - If external tools return incorrect or noisy outputs, the grounding loop propagates
+    errors with false confidence (garbage-in, garbage-out amplified by iterative refinement)
+  - If the reasoning model misidentifies which tool to invoke or how to format the
+    action input, the loop stalls or produces irrelevant tool calls
+  - If the task requires holistic fluency or stylistic coherence rather than factual
+    grounding, the tool-mediated outputs may be accurate but poorly integrated into
+    a coherent final response
+  - Safety-critical tasks may be attempted based on agent recommendations if safety
+    gating is insufficient, leading to real-world harm
 sources:
 - id: PMC-11116106
   title: Augmenting large language models with chemistry tools
@@ -152,7 +176,15 @@ uses:
 breaks_obstacle:
 - parametric_knowledge_hallucination
 - tool_silo_isolation
-depends_on: []
+depends_on:
+- id: W2118492507
+  span: s:013
+- id: ARXIV-1812.09815
+  span: s:013
+- id: PMC-10700131
+  span: s:013
+- id: ARXIV-1703.05753
+  span: s:013
 combines_with:
 - ARXIV-1810.11193
 provenance:

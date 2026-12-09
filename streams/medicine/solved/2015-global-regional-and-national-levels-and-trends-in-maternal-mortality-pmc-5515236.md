@@ -2,9 +2,9 @@
 schema_version: '2.1'
 id: PMC-5515236
 kind: solved_problem
-title: 'Global, regional, and national levels and trends in maternal mortality between 1990 and 2015,
-  with scenario-based projections to 2030: a systematic analysis by the UN Maternal Mortality Estimation
-  Inter-Agency Group'
+title: 'Global, regional, and national levels and trends in maternal mortality between
+  1990 and 2015, with scenario-based projections to 2030: a systematic analysis by
+  the UN Maternal Mortality Estimation Inter-Agency Group'
 year: 2015
 streams:
 - medicine
@@ -14,149 +14,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 50b3d2860bb112236245f53d1b130e9fa3aad37f4170c6df8e3d66d479951ac1
-one_sentence_insight: A unified Bayesian hierarchical model blending covariate regression, country-specific
-  time-series corrections, and data-quality bias adjustments produced comparable maternal mortality estimates
-  for all 183 countries regardless of data richness.
-the_trick: 'The BMat model fuses three components into a single framework: a multilevel Bayesian regression
-  driven by GDP, fertility rate, and skilled birth attendance; country-year-specific distortion terms
-  that capture deviations from the covariate-predicted trajectory; and a data-quality adjustment layer
-  that corrects for systematic biases in vital registration and survey sources. This allows every country
-  to receive both covariate-driven predictions and data-driven trend tracking, eliminating the need to
-  partition countries into rigid data-availability strata.'
-counterfactual: Without the time-series distortion layer, countries transitioning from survey-based data
-  to newly scaled-up vital registration would produce discontinuous estimates that no static model can
-  track. Without the data-quality adjustment layer, systematic biases—undercounting in vital registration,
-  overcounting in surveys—would propagate directly into estimates, making cross-country comparisons meaningless.
+one_sentence_insight: A unified Bayesian hierarchical model blending covariate regression,
+  country-specific time-series corrections, and data-quality bias adjustments produced
+  comparable maternal mortality estimates for all 183 countries regardless of data
+  richness.
+the_trick: 'The BMat model fuses three components into a single framework: a multilevel
+  Bayesian regression driven by GDP, fertility rate, and skilled birth attendance;
+  country-year-specific distortion terms that capture deviations from the covariate-predicted
+  trajectory; and a data-quality adjustment layer that corrects for systematic biases
+  in vital registration and survey sources. This allows every country to receive both
+  covariate-driven predictions and data-driven trend tracking, eliminating the need
+  to partition countries into rigid data-availability strata.'
+counterfactual: Without the time-series distortion layer, countries transitioning
+  from survey-based data to newly scaled-up vital registration would produce discontinuous
+  estimates that no static model can track. Without the data-quality adjustment layer,
+  systematic biases—undercounting in vital registration, overcounting in surveys—would
+  propagate directly into estimates, making cross-country comparisons meaningless.
 enabling_conditions:
-- Availability of three well-measured covariates (GDP per capita, general fertility rate, skilled birth
-  attendance) with sufficient cross-country variation to drive the regression
-- Prior distributions on data-quality adjustment parameters that encode known biases in vital registration
-  and survey sources
-- MCMC sampling infrastructure (JAGS) capable of fitting the full hierarchical model with random effects
-  and time-series distortion terms simultaneously
-- Separate modeling track for AIDS-related maternal mortality to isolate epidemic-driven trends from the
-  non-AIDS component
+- Availability of three well-measured covariates (GDP per capita, general fertility
+  rate, skilled birth attendance) with sufficient cross-country variation to drive
+  the regression
+- Prior distributions on data-quality adjustment parameters that encode known biases
+  in vital registration and survey sources
+- MCMC sampling infrastructure (JAGS) capable of fitting the full hierarchical model
+  with random effects and time-series distortion terms simultaneously
+- Separate modeling track for AIDS-related maternal mortality to isolate epidemic-driven
+  trends from the non-AIDS component
 problem_structure:
-  objects: Country-year observations of maternal mortality proportions drawn from heterogeneous sources
-    (vital registration, DHS surveys, MICS surveys, censuses, special inquiries), each carrying source-specific
-    systematic biases and sampling variance.
-  unknown: The true maternal mortality ratio (MMR) for each country-year, decomposed into a non-AIDS component
-    and an AIDS component, along with 80% uncertainty intervals reflecting both data and model uncertainty.
-  constraints: Observed proportions are biased proxies for true proportions—vital registration undercounts
-    due to ICD misclassification, surveys overcount by including non-causal pregnancy-related deaths.
-    Countries transition between data sources mid-time-series, creating discontinuities. AIDS-related
-    mortality follows distinct epidemic dynamics requiring separate modeling.
-  objective: Produce posterior median MMR estimates with calibrated uncertainty intervals for all 183
-    countries by maximizing information extraction from heterogeneous, biased data sources within a single
-    coherent Bayesian framework.
-  regime: Global panel spanning 1985–2015 with 2,608 records across 3,634 country-years, covering countries
-    from data-rich (complete vital registration) to data-poor (sparse surveys only), with projections
-    to 2030 under constant ARR assumptions.
-  invariants: The logged proportion of non-AIDS maternal deaths among all non-AIDS deaths to women of
-    reproductive age is the fundamental modeled quantity; covariate relationships (GDP, fertility, skilled
-    attendance) are assumed stable across countries; the decomposition into AIDS and non-AIDS components
-    is maintained throughout.
+  objects: Country-year observations of maternal mortality proportions drawn from
+    heterogeneous sources (vital registration, DHS surveys, MICS surveys, censuses,
+    special inquiries), each carrying source-specific systematic biases and sampling
+    variance.
+  unknown: The true maternal mortality ratio (MMR) for each country-year, decomposed
+    into a non-AIDS component and an AIDS component, along with 80% uncertainty intervals
+    reflecting both data and model uncertainty.
+  constraints: Observed proportions are biased proxies for true proportions—vital
+    registration undercounts due to ICD misclassification, surveys overcount by including
+    non-causal pregnancy-related deaths. Countries transition between data sources
+    mid-time-series, creating discontinuities. AIDS-related mortality follows distinct
+    epidemic dynamics requiring separate modeling.
+  objective: Produce posterior median MMR estimates with calibrated uncertainty intervals
+    for all 183 countries by maximizing information extraction from heterogeneous,
+    biased data sources within a single coherent Bayesian framework.
+  regime: Global panel spanning 1985–2015 with 2,608 records across 3,634 country-years,
+    covering countries from data-rich (complete vital registration) to data-poor (sparse
+    surveys only), with projections to 2030 under constant ARR assumptions.
+  invariants: The logged proportion of non-AIDS maternal deaths among all non-AIDS
+    deaths to women of reproductive age is the fundamental modeled quantity; covariate
+    relationships (GDP, fertility, skilled attendance) are assumed stable across countries;
+    the decomposition into AIDS and non-AIDS components is maintained throughout.
 failed_attempts:
-- approach: Stratified modeling by data availability—grouping countries into categories (rich data, medium
-    data, sparse data) and applying different estimation models to each group
+- approach: Stratified modeling by data availability—grouping countries into categories
+    (rich data, medium data, sparse data) and applying different estimation models
+    to each group
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Countries with limited data received only covariate-driven estimates with no ability
-    to track country-specific trends, and countries transitioning from survey-based data to newly scaled-up
-    vital registration mid-time-series created discontinuities that static stratified models could not
-    track.
+  why_it_failed: Countries with limited data received only covariate-driven estimates
+    with no ability to track country-specific trends, and countries transitioning
+    from survey-based data to newly scaled-up vital registration mid-time-series created
+    discontinuities that static stratified models could not track.
   span: s:017
-- approach: Direct use of raw vital registration or survey proportions without bias correction
+- approach: Direct use of raw vital registration or survey proportions without bias
+    correction
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Most data sources on maternal mortality have substantial uncertainty or known biases—vital
-    registration data tend to undercount maternal deaths due to misclassification, while survey-based
-    pregnancy-related deaths tend to overcount because they include deaths not causally related to pregnancy—making
-    raw proportions unidentifiable as true MMR.
+  why_it_failed: Most data sources on maternal mortality have substantial uncertainty
+    or known biases—vital registration data tend to undercount maternal deaths due
+    to misclassification, while survey-based pregnancy-related deaths tend to overcount
+    because they include deaths not causally related to pregnancy—making raw proportions
+    unidentifiable as true MMR.
   span: s:013
 operator_interface:
   requires:
-  - A heterogeneous panel of noisy, bias-contaminated observations spanning multiple measurement regimes
-    (different data sources with known systematic errors)
-  - A set of country-level (or unit-level) covariates that partially explain cross-unit variation in the
-    target quantity
+  - A heterogeneous panel of noisy, bias-contaminated observations spanning multiple
+    measurement regimes (different data sources with known systematic errors)
+  - A set of country-level (or unit-level) covariates that partially explain cross-unit
+    variation in the target quantity
   - Prior distributions on bias-adjustment parameters for each data source type
   - A time dimension with potential mid-series regime transitions (e.g., survey-to-vital-registration
     switch)
   produces:
-  - Posterior distributions of the target quantity for every unit in the panel, regardless of data richness
-  - Bias-corrected point estimates with uncertainty intervals that propagate both sampling and non-sampling
-    error
-  - Unit-specific trend deviations (distortion terms) capturing acceleration or stagnation beyond covariate-predicted
-    trajectories
+  - Posterior distributions of the target quantity for every unit in the panel, regardless
+    of data richness
+  - Bias-corrected point estimates with uncertainty intervals that propagate both
+    sampling and non-sampling error
+  - Unit-specific trend deviations (distortion terms) capturing acceleration or stagnation
+    beyond covariate-predicted trajectories
   conflicts_with:
-  - Units with zero or near-zero observations where covariates are also uninformative (posterior collapses
-    to prior)
-  - Target quantities whose relationship to covariates is non-monotone or structurally unstable over the
-    observation window
-  - Settings where the bias-adjustment priors are themselves unknown or contested (bias correction becomes
-    arbitrary)
+  - Units with zero or near-zero observations where covariates are also uninformative
+    (posterior collapses to prior)
+  - Target quantities whose relationship to covariates is non-monotone or structurally
+    unstable over the observation window
+  - Settings where the bias-adjustment priors are themselves unknown or contested
+    (bias correction becomes arbitrary)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A unified Bayesian hierarchical model reduces heterogeneous, bias-contaminated observations
-    from multiple measurement regimes into a single coherent posterior for every unit by combining covariate-driven
-    regression, unit-specific time-series distortion terms, and source-specific bias-adjustment layers
-    into one joint generative model.
+  abstract_form: 'A unified Bayesian hierarchical model reduces heterogeneous, bias-contaminated
+    observations from multiple measurement regimes into a single coherent posterior
+    for every unit by combining covariate-driven regression, unit-specific time-series
+    distortion terms, and source-specific bias-adjustment layers into one joint generative
+    model.
 
     '
-  before_state: 'A panel of units (countries, regions, etc.) each observed through a mixture of data sources
-    with known but differing systematic biases, where some units have rich time-series data and others
-    have sparse or transitioning records, and where prior estimation approaches stratified units into
-    rigid data-availability categories with separate models per stratum.
+  before_state: 'A panel of units (countries, regions, etc.) each observed through
+    a mixture of data sources with known but differing systematic biases, where some
+    units have rich time-series data and others have sparse or transitioning records,
+    and where prior estimation approaches stratified units into rigid data-availability
+    categories with separate models per stratum.
 
     '
-  obstacle: 'No single model can simultaneously (a) correct for known systematic biases that differ by
-    data source type, (b) capture unit-specific deviations from covariate-predicted trajectories, and
-    (c) produce estimates for units with sparse data—because prior approaches forced stratification, leaving
-    data-poor units with only covariate-driven estimates and no ability to track real trends.
+  obstacle: 'No single model can simultaneously (a) correct for known systematic biases
+    that differ by data source type, (b) capture unit-specific deviations from covariate-predicted
+    trajectories, and (c) produce estimates for units with sparse data—because prior
+    approaches forced stratification, leaving data-poor units with only covariate-driven
+    estimates and no ability to track real trends.
 
     '
-  transformation: 'Decompose the observed target into three additive components in a joint hierarchical
-    model: (1) a covariate-driven regression predicting the log-transformed target from unit-level covariates
-    with random intercepts, (2) a unit-year-specific distortion term modeled as a time series capturing
-    deviations from the covariate path, and (3) a data-quality adjustment layer with priors on bias parameters
-    for each source type. Fit via MCMC to produce full posteriors for all units uniformly, then project
-    forward by extrapolating unit-specific ARR trajectories.
+  transformation: 'Decompose the observed target into three additive components in
+    a joint hierarchical model: (1) a covariate-driven regression predicting the log-transformed
+    target from unit-level covariates with random intercepts, (2) a unit-year-specific
+    distortion term modeled as a time series capturing deviations from the covariate
+    path, and (3) a data-quality adjustment layer with priors on bias parameters for
+    each source type. Fit via MCMC to produce full posteriors for all units uniformly,
+    then project forward by extrapolating unit-specific ARR trajectories.
 
     '
-  invariant_exploited: 'The additive separability of the signal (covariate-driven trend + unit-specific
-    deviation) from the measurement bias (source-specific systematic error) in log-space, allowing each
-    component to be independently parameterized with appropriate priors while maintaining a single coherent
-    likelihood.
+  invariant_exploited: 'The additive separability of the signal (covariate-driven
+    trend + unit-specific deviation) from the measurement bias (source-specific systematic
+    error) in log-space, allowing each component to be independently parameterized
+    with appropriate priors while maintaining a single coherent likelihood.
 
     '
-  cost_paid: 'MCMC computational cost (JAGS sampling over a high-dimensional hierarchical model with thousands
-    of unit-year observations); reliance on covariate quality (GDP, fertility rate, coverage) which may
-    themselves be noisy; uncertainty intervals exclude uncertainty in demographic denominators (total
-    deaths, total births); bias-adjustment priors require expert judgment and may not fully capture unknown
+  cost_paid: 'MCMC computational cost (JAGS sampling over a high-dimensional hierarchical
+    model with thousands of unit-year observations); reliance on covariate quality
+    (GDP, fertility rate, coverage) which may themselves be noisy; uncertainty intervals
+    exclude uncertainty in demographic denominators (total deaths, total births);
+    bias-adjustment priors require expert judgment and may not fully capture unknown
     biases.
 
     '
   preconditions:
-  - At least two distinct data source types with characterized (or characterizable) systematic biases
-  - Unit-level covariates available for all units, with sufficient cross-unit variation to identify regression
-    coefficients
-  - A time dimension long enough to estimate unit-specific distortion terms (at least 5–10 years per unit)
+  - At least two distinct data source types with characterized (or characterizable)
+    systematic biases
+  - Unit-level covariates available for all units, with sufficient cross-unit variation
+    to identify regression coefficients
+  - A time dimension long enough to estimate unit-specific distortion terms (at least
+    5–10 years per unit)
   - Prior distributions on bias-adjustment parameters that are at least weakly informative
   failure_modes:
-  - Units with no observations and uninformative covariates collapse to prior-dominated estimates with
-    wide intervals
-  - Mid-series regime transitions that are not modeled as explicit breakpoints produce spurious distortion-term
-    spikes
-  - If covariate trends are themselves non-stationary or structurally broken, the regression component
-    extrapolates incorrectly and distortion terms absorb the misspecification
-  - Bias-adjustment priors that are too narrow prevent the model from correcting for biases that differ
-    from prior expectations
+  - Units with no observations and uninformative covariates collapse to prior-dominated
+    estimates with wide intervals
+  - Mid-series regime transitions that are not modeled as explicit breakpoints produce
+    spurious distortion-term spikes
+  - If covariate trends are themselves non-stationary or structurally broken, the
+    regression component extrapolates incorrectly and distortion terms absorb the
+    misspecification
+  - Bias-adjustment priors that are too narrow prevent the model from correcting for
+    biases that differ from prior expectations
 sources:
 - id: PMC-5515236
-  title: 'Global, regional, and national levels and trends in maternal mortality between 1990 and 2015,
-    with scenario-based projections to 2030: a systematic analysis by the UN Maternal Mortality Estimation
-    Inter-Agency Group'
+  title: 'Global, regional, and national levels and trends in maternal mortality between
+    1990 and 2015, with scenario-based projections to 2030: a systematic analysis
+    by the UN Maternal Mortality Estimation Inter-Agency Group'
   url: https://doi.org/10.1016/s0140-6736(15)00838-7
 solves:
 - P-global-regional-and-national-levels-and-trends-in-matern
@@ -171,7 +190,9 @@ breaks_obstacle:
 - systematic-source-bias-in-observational-data
 - mid-series-data-source-transition-discontinuity
 - rigid-data-availability-stratification
-depends_on: []
+depends_on:
+- id: PMC-2852313
+  span: s:005
 combines_with:
 - W1991308688
 provenance:

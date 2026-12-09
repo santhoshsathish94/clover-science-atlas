@@ -2,8 +2,9 @@
 schema_version: '2.1'
 id: PMC-6796854
 kind: solved_problem
-title: Sodium oligomannate therapeutically remodels gut microbiota and suppresses gut bacterial amino
-  acids-shaped neuroinflammation to inhibit Alzheimer’s disease progression
+title: Sodium oligomannate therapeutically remodels gut microbiota and suppresses
+  gut bacterial amino acids-shaped neuroinflammation to inhibit Alzheimer’s disease
+  progression
 year: 2019
 streams:
 - neuroscience
@@ -13,160 +14,191 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e21771907e88239fdb5a6835933cab8870cebab9c753ba0245005bbec1db1fcb
-one_sentence_insight: Gut dysbiosis in Alzheimer's disease elevates phenylalanine and isoleucine, which
-  drive pro-inflammatory Th1 cell infiltration into the brain, and the oligosaccharide GV-971 reverses
-  this gut–brain inflammatory axis by reconditioning the microbiome.
-the_trick: Rather than targeting Aβ or tau directly in the brain, GV-971 acts on the gut microbiota to
-  normalize amino acid metabolism, thereby cutting off the peripheral immune signal (Th1 cells) that fuels
-  neuroinflammation. The key mechanistic insight is that specific amino acids (phenylalanine and isoleucine)
-  serve as signaling molecules bridging microbial composition to immune cell differentiation via the SLC7A5
-  transporter on Th1 cells. This microbiota-centric anti-inflammatory strategy was confirmed by fecal
-  microbiota transplantation recapitulating therapeutic effects and antibiotic treatment abrogating them.
-counterfactual: Without gut microbiota intervention, the dysbiotic microbiome continues to elevate phenylalanine
-  and isoleucine, sustaining Th1 cell infiltration and M1 microglia activation, which perpetuates neuroinflammation
-  and cognitive decline even in the presence of Aβ pathology. The gut–brain inflammatory loop remains
-  self-reinforcing and untreatable by any brain-only therapeutic.
+one_sentence_insight: Gut dysbiosis in Alzheimer's disease elevates phenylalanine
+  and isoleucine, which drive pro-inflammatory Th1 cell infiltration into the brain,
+  and the oligosaccharide GV-971 reverses this gut–brain inflammatory axis by reconditioning
+  the microbiome.
+the_trick: Rather than targeting Aβ or tau directly in the brain, GV-971 acts on the
+  gut microbiota to normalize amino acid metabolism, thereby cutting off the peripheral
+  immune signal (Th1 cells) that fuels neuroinflammation. The key mechanistic insight
+  is that specific amino acids (phenylalanine and isoleucine) serve as signaling molecules
+  bridging microbial composition to immune cell differentiation via the SLC7A5 transporter
+  on Th1 cells. This microbiota-centric anti-inflammatory strategy was confirmed by
+  fecal microbiota transplantation recapitulating therapeutic effects and antibiotic
+  treatment abrogating them.
+counterfactual: Without gut microbiota intervention, the dysbiotic microbiome continues
+  to elevate phenylalanine and isoleucine, sustaining Th1 cell infiltration and M1
+  microglia activation, which perpetuates neuroinflammation and cognitive decline
+  even in the presence of Aβ pathology. The gut–brain inflammatory loop remains self-reinforcing
+  and untreatable by any brain-only therapeutic.
 enabling_conditions:
-- 5XFAD transgenic mouse model providing stage-resolved tracking of Aβ deposition, synaptic loss, and
-  cognitive decline across disease progression
-- Multi-omics integration (16S microbiota sequencing, non-targeted metabolomics of 11289 fecal metabolites,
-  random forest on 36 plasma amino acids) to identify causal mediators
-- Fecal microbiota transplantation and co-housing experiments establishing gut-to-brain causality independent
-  of direct drug effects
-- In vitro naïve CD4+ T cell differentiation assays with controlled amino acid exposure to confirm Th1-driving
-  metabolites
-- Pharmacological SLC7A5 inhibitor to block amino acid uptake and confirm transporter-mediated mechanism
-- Prior Phase 3 clinical trial data (NCT02293915) confirming GV-971 safety and efficacy in human AD patients
+- 5XFAD transgenic mouse model providing stage-resolved tracking of Aβ deposition,
+  synaptic loss, and cognitive decline across disease progression
+- Multi-omics integration (16S microbiota sequencing, non-targeted metabolomics of
+  11289 fecal metabolites, random forest on 36 plasma amino acids) to identify causal
+  mediators
+- Fecal microbiota transplantation and co-housing experiments establishing gut-to-brain
+  causality independent of direct drug effects
+- In vitro naïve CD4+ T cell differentiation assays with controlled amino acid exposure
+  to confirm Th1-driving metabolites
+- Pharmacological SLC7A5 inhibitor to block amino acid uptake and confirm transporter-mediated
+  mechanism
+- Prior Phase 3 clinical trial data (NCT02293915) confirming GV-971 safety and efficacy
+  in human AD patients
 problem_structure:
-  objects: Gut microbial community composition (bacterial genera and enterotypes), peripheral immune cell
-    populations (CD4+ T cell subsets including Th1 and Th2, microglial phenotypes M1 and M2), circulating
-    and fecal amino acid metabolites (phenylalanine, isoleucine among 36 profiled), brain cytokine concentrations,
+  objects: Gut microbial community composition (bacterial genera and enterotypes),
+    peripheral immune cell populations (CD4+ T cell subsets including Th1 and Th2,
+    microglial phenotypes M1 and M2), circulating and fecal amino acid metabolites
+    (phenylalanine, isoleucine among 36 profiled), brain cytokine concentrations,
     and Aβ plaque and tau phosphorylation states.
-  unknown: The complete causal chain mapping gut microbiota dysbiosis to specific peripheral immune cell
-    infiltration patterns in the brain, the identity of metabolite mediators driving immune cell differentiation,
-    and a therapeutic intervention that interrupts this chain.
-  constraints: The mechanism must operate peripherally (gut-to-brain axis) rather than requiring direct
-    brain penetration. Gut microbiota must be necessary for neuroinflammation (proven by antibiotic ablation).
-    The therapeutic must be orally administered and act through microbiome reconstitution, not direct
-    neural pharmacology. Immune cell infiltration must mirror microbiota dynamics across disease stages.
-  objective: Identify the mechanistic chain from gut dysbiosis through amino acid metabolites to Th1-mediated
-    neuroinflammation, and develop a microbiota-targeted therapeutic that reverses this chain to inhibit
-    AD progression.
-  regime: Late-stage progressive Alzheimer's disease in a transgenic mouse model (5XFAD) with accelerated
-    Aβ deposition from postnatal month 2, synaptic degeneration from month 4, and behavioral changes from
-    month 6, with human validation in small MCI cohorts.
-  invariants: CD4+ T cells constitute the major proportion of CD45high infiltrating immune cells in the
-    brain across all conditions. Th1 and M1 markers dominate at late disease stages while Th2 and M2 associate
-    with early stages. The amino acid transporter SLC7A5 is constitutively expressed on Th1 cells. Gut
-    microbiota composition is horizontally transmissible via co-housing and FMT.
+  unknown: The complete causal chain mapping gut microbiota dysbiosis to specific
+    peripheral immune cell infiltration patterns in the brain, the identity of metabolite
+    mediators driving immune cell differentiation, and a therapeutic intervention
+    that interrupts this chain.
+  constraints: The mechanism must operate peripherally (gut-to-brain axis) rather
+    than requiring direct brain penetration. Gut microbiota must be necessary for
+    neuroinflammation (proven by antibiotic ablation). The therapeutic must be orally
+    administered and act through microbiome reconstitution, not direct neural pharmacology.
+    Immune cell infiltration must mirror microbiota dynamics across disease stages.
+  objective: Identify the mechanistic chain from gut dysbiosis through amino acid
+    metabolites to Th1-mediated neuroinflammation, and develop a microbiota-targeted
+    therapeutic that reverses this chain to inhibit AD progression.
+  regime: Late-stage progressive Alzheimer's disease in a transgenic mouse model (5XFAD)
+    with accelerated Aβ deposition from postnatal month 2, synaptic degeneration from
+    month 4, and behavioral changes from month 6, with human validation in small MCI
+    cohorts.
+  invariants: CD4+ T cells constitute the major proportion of CD45high infiltrating
+    immune cells in the brain across all conditions. Th1 and M1 markers dominate at
+    late disease stages while Th2 and M2 associate with early stages. The amino acid
+    transporter SLC7A5 is constitutively expressed on Th1 cells. Gut microbiota composition
+    is horizontally transmissible via co-housing and FMT.
 failed_attempts:
-- approach: Direct targeting of β-amyloid (Aβ) pathology in the brain via antibody or secretase-inhibitor
-    strategies
+- approach: Direct targeting of β-amyloid (Aβ) pathology in the brain via antibody
+    or secretase-inhibitor strategies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: All Aβ-centric therapeutic strategies failed in late-stage clinical trials because they
-    addressed a single molecular target within the brain while ignoring the systemic gut–immune–brain
-    axis that independently drives neuroinflammation, making the true causal driver of cognitive decline
-    unidentifiable from brain-only interventions.
+  why_it_failed: All Aβ-centric therapeutic strategies failed in late-stage clinical
+    trials because they addressed a single molecular target within the brain while
+    ignoring the systemic gut–immune–brain axis that independently drives neuroinflammation,
+    making the true causal driver of cognitive decline unidentifiable from brain-only
+    interventions.
   span: s:003
-- approach: Direct targeting of tau pathology (tangle formation and phosphorylation) in the brain
+- approach: Direct targeting of tau pathology (tangle formation and phosphorylation)
+    in the brain
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Tau-centric strategies also failed in late-stage trials because they focused exclusively
-    on intracellular brain pathology without addressing the peripheral immune and microbial drivers that
-    sustain neuroinflammatory cascades independently of tau status.
+  why_it_failed: Tau-centric strategies also failed in late-stage trials because they
+    focused exclusively on intracellular brain pathology without addressing the peripheral
+    immune and microbial drivers that sustain neuroinflammatory cascades independently
+    of tau status.
   span: s:003
-- approach: Observational studies linking gut dysbiosis to neuroinflammation without identifying specific
-    immune cell types or metabolite mediators
+- approach: Observational studies linking gut dysbiosis to neuroinflammation without
+    identifying specific immune cell types or metabolite mediators
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior studies such as Minter et al. showed that gut microbial perturbations influenced
-    neuroinflammation and amyloidosis but could not identify which specific immune cell types infiltrated
-    the brain, what forces promoted their infiltration, or which gut-derived metabolites served as critical
-    signaling molecules, leaving the mechanistic chain incomplete and untargetable.
+  why_it_failed: Prior studies such as Minter et al. showed that gut microbial perturbations
+    influenced neuroinflammation and amyloidosis but could not identify which specific
+    immune cell types infiltrated the brain, what forces promoted their infiltration,
+    or which gut-derived metabolites served as critical signaling molecules, leaving
+    the mechanistic chain incomplete and untargetable.
   span: s:005
-- approach: Observation of peripheral immune cells (CD4+ and CD8+ T cells) in AD patient brains without
-    functional characterization
+- approach: Observation of peripheral immune cells (CD4+ and CD8+ T cells) in AD patient
+    brains without functional characterization
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Although CD4+ and CD8+ T cells were observed in AD patient brains, their functional roles,
-    upstream drivers of brain infiltration, and connection to specific gut bacterial changes remained
-    unidentified, preventing any therapeutic strategy from targeting the gut–brain inflammatory circuit.
+  why_it_failed: Although CD4+ and CD8+ T cells were observed in AD patient brains,
+    their functional roles, upstream drivers of brain infiltration, and connection
+    to specific gut bacterial changes remained unidentified, preventing any therapeutic
+    strategy from targeting the gut–brain inflammatory circuit.
   span: s:004
 operator_interface:
   requires:
-  - A measurable intermediate mediator pool (metabolite concentrations) whose level is controlled by an
-    upstream modifiable system state
-  - A downstream effector population whose activation frequency is a monotone function of the mediator
-    pool
-  - An upstream modifiable system state (e.g., microbial community) that can be perturbed to shift mediator
-    concentrations
-  - A causal-chain verification toolkit (ablation, transfer, reconstitution) to confirm each link
+  - A measurable intermediate mediator pool (metabolite concentrations) whose level
+    is controlled by an upstream modifiable system state
+  - A downstream effector population whose activation frequency is a monotone function
+    of the mediator pool
+  - An upstream modifiable system state (e.g., microbial community) that can be perturbed
+    to shift mediator concentrations
+  - A causal-chain verification toolkit (ablation, transfer, reconstitution) to confirm
+    each link
   produces:
-  - A normalized downstream effector frequency restored toward baseline by upstream state reconditioning
-  - A validated three-node causal chain (upstream state → mediator pool → effector frequency) with each
-    link independently confirmed
+  - A normalized downstream effector frequency restored toward baseline by upstream
+    state reconditioning
+  - A validated three-node causal chain (upstream state → mediator pool → effector
+    frequency) with each link independently confirmed
   conflicts_with:
-  - When the drug or intervention has a parallel direct-target mechanism at the downstream site that is
-    not disentangled from the upstream-mediated pathway
-  - When the specific upstream microbial strains or taxa responsible for mediator dysregulation remain
-    unidentified, preventing targeted reconstitution
+  - When the drug or intervention has a parallel direct-target mechanism at the downstream
+    site that is not disentangled from the upstream-mediated pathway
+  - When the specific upstream microbial strains or taxa responsible for mediator
+    dysregulation remain unidentified, preventing targeted reconstitution
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A multi-stage causal chain (upstream state → intermediate mediator pool → downstream
-    effector) is identified and each link is independently verified via ablation, transfer, and reconstitution;
-    a therapeutic intervention is then applied at the upstream node to renormalize the mediator pool,
-    thereby proportionally suppressing the downstream effector without requiring direct action on the
-    downstream site.
+  abstract_form: 'A multi-stage causal chain (upstream state → intermediate mediator
+    pool → downstream effector) is identified and each link is independently verified
+    via ablation, transfer, and reconstitution; a therapeutic intervention is then
+    applied at the upstream node to renormalize the mediator pool, thereby proportionally
+    suppressing the downstream effector without requiring direct action on the downstream
+    site.
 
     '
-  before_state: 'A multi-node system in which an upstream modifiable state has drifted, causing an intermediate
-    mediator pool to accumulate, which in turn drives a downstream effector population into a pathological
-    activation regime; direct intervention at the downstream site has failed.
+  before_state: 'A multi-node system in which an upstream modifiable state has drifted,
+    causing an intermediate mediator pool to accumulate, which in turn drives a downstream
+    effector population into a pathological activation regime; direct intervention
+    at the downstream site has failed.
 
     '
-  obstacle: 'The downstream effector cannot be directly or durably suppressed because it is continuously
-    re-stimulated by an elevated intermediate mediator pool whose concentration is governed by the upstream
-    state; targeting the downstream site alone leaves the upstream driver intact, so the effector re-activates.
+  obstacle: 'The downstream effector cannot be directly or durably suppressed because
+    it is continuously re-stimulated by an elevated intermediate mediator pool whose
+    concentration is governed by the upstream state; targeting the downstream site
+    alone leaves the upstream driver intact, so the effector re-activates.
 
     '
-  transformation: '(1) Map the full causal chain from upstream state through intermediate mediator to
-    downstream effector. (2) Verify each link independently via loss-of-function ablation, horizontal
-    transfer, and reconstitution experiments. (3) Identify the specific mediator species responsible for
-    effector activation. (4) Apply an upstream intervention that reconditions the upstream state, thereby
-    reducing mediator concentration and proportionally suppressing effector activation.
+  transformation: '(1) Map the full causal chain from upstream state through intermediate
+    mediator to downstream effector. (2) Verify each link independently via loss-of-function
+    ablation, horizontal transfer, and reconstitution experiments. (3) Identify the
+    specific mediator species responsible for effector activation. (4) Apply an upstream
+    intervention that reconditions the upstream state, thereby reducing mediator concentration
+    and proportionally suppressing effector activation.
 
     '
-  invariant_exploited: 'Monotone dose-response coupling between mediator concentration and effector activation
-    frequency: reducing the mediator pool below a threshold proportionally reduces effector activation,
-    preserving the causal-chain topology while shifting the operating point back toward baseline.
+  invariant_exploited: 'Monotone dose-response coupling between mediator concentration
+    and effector activation frequency: reducing the mediator pool below a threshold
+    proportionally reduces effector activation, preserving the causal-chain topology
+    while shifting the operating point back toward baseline.
 
     '
-  cost_paid: 'Requires full causal-chain mapping (ablation + transfer + reconstitution) before intervention
-    can be designed; the upstream intervention is non-selective and may perturb other mediator pathways;
-    parallel direct-target mechanisms of the intervention at the downstream site may confound attribution;
-    specific upstream taxa driving mediator dysregulation may remain unidentified.
+  cost_paid: 'Requires full causal-chain mapping (ablation + transfer + reconstitution)
+    before intervention can be designed; the upstream intervention is non-selective
+    and may perturb other mediator pathways; parallel direct-target mechanisms of
+    the intervention at the downstream site may confound attribution; specific upstream
+    taxa driving mediator dysregulation may remain unidentified.
 
     '
   preconditions:
-  - A measurable intermediate mediator pool whose concentration is controlled by an upstream modifiable
-    state
-  - A downstream effector whose activation frequency is a monotone function of mediator concentration
-  - Experimental toolkit capable of verifying each causal link (ablation, transfer, reconstitution)
-  - An upstream intervention that measurably shifts the upstream state and mediator pool
+  - A measurable intermediate mediator pool whose concentration is controlled by an
+    upstream modifiable state
+  - A downstream effector whose activation frequency is a monotone function of mediator
+    concentration
+  - Experimental toolkit capable of verifying each causal link (ablation, transfer,
+    reconstitution)
+  - An upstream intervention that measurably shifts the upstream state and mediator
+    pool
   failure_modes:
-  - The intervention has a parallel direct-target mechanism at the downstream site that is not disentangled
-    from the upstream-mediated pathway, confounding attribution
-  - The specific upstream taxa or strains responsible for mediator dysregulation remain unidentified,
-    preventing targeted reconstitution and enabling off-target ecological effects
-  - Only a subset of altered mediators is characterized; uncharacterized mediators may sustain or re-activate
-    the downstream effector independently
-  - The monotone dose-response assumption breaks if the effector has a saturating or threshold response
-    to mediator concentration, causing non-linear or delayed normalization
+  - The intervention has a parallel direct-target mechanism at the downstream site
+    that is not disentangled from the upstream-mediated pathway, confounding attribution
+  - The specific upstream taxa or strains responsible for mediator dysregulation remain
+    unidentified, preventing targeted reconstitution and enabling off-target ecological
+    effects
+  - Only a subset of altered mediators is characterized; uncharacterized mediators
+    may sustain or re-activate the downstream effector independently
+  - The monotone dose-response assumption breaks if the effector has a saturating
+    or threshold response to mediator concentration, causing non-linear or delayed
+    normalization
 sources:
 - id: PMC-6796854
-  title: Sodium oligomannate therapeutically remodels gut microbiota and suppresses gut bacterial amino
-    acids-shaped neuroinflammation to inhibit Alzheimer’s disease progression
+  title: Sodium oligomannate therapeutically remodels gut microbiota and suppresses
+    gut bacterial amino acids-shaped neuroinflammation to inhibit Alzheimer’s disease
+    progression
   url: https://doi.org/10.1038/s41422-019-0216-x
 solves:
 - P-sodium-oligomannate-therapeutically-remodels-gut-microbi
@@ -174,7 +206,17 @@ uses:
 - targeted-molecular-or-genetic-perturbation
 breaks_obstacle:
 - peripheral-metabolite-driven-neuroinflammation
-depends_on: []
+depends_on:
+- id: PMC-2691647
+  span: s:027
+- id: PMC-3880190
+  span: s:027
+- id: PMC-4782964
+  span: s:027
+- id: PMC-2925224
+  span: s:027
+- id: W2124940469
+  span: s:027
 combines_with: []
 provenance:
   memory_snapshot_sha: b103bc5d1435

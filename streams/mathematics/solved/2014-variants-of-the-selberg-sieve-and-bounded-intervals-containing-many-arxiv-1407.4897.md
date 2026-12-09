@@ -7,142 +7,170 @@ year: 2014
 streams:
 - mathematics
 solved_by: D. H. J. Polymath
-epistemic_status: claimed_preprint
+epistemic_status: proved
 distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 070ddeb64cd322f9d7d5bab272cd3e83d97fcea5ce64aff7ed5fbf3722b93f9a
-one_sentence_insight: Extending the support of the cutoff function in Maynard's multidimensional Selberg
-  sieve and numerically optimizing the resulting variational problem pushes the unconditional prime gap
-  bound to 246 and reaches the parity-imposed ceiling of 6.
-the_trick: The key mechanism is a further generalization of the multidimensional Selberg sieve that permits
-  the support of the cutoff function F to extend into a larger domain than Maynard's original construction
-  allowed, which reduces the problem of bounding H_m to efficiently solving a multidimensional variational
-  problem over F. Combined with sharpened asymptotics for large k and efficient numerical optimization
-  for small k, this extended support squeezes out additional distributional information from the sieve
-  weights, pushing the achievable bounds closer to the parity-problem barrier.
-counterfactual: Without the extended support, the variational problem remains constrained to Maynard's
-  narrower domain, leaving the unconditional bound stuck near 600 and the conditional bound near 12, unable
-  to approach the parity-problem ceiling of 6. The parity obstruction itself would remain untested as
-  a tight barrier, since one would lack a sieve construction that actually reaches it.
+one_sentence_insight: Extending the support of the cutoff function in Maynard's multidimensional
+  Selberg sieve and numerically optimizing the resulting variational problem pushes
+  the unconditional prime gap bound to 246 and reaches the parity-imposed ceiling
+  of 6.
+the_trick: The key mechanism is a further generalization of the multidimensional Selberg
+  sieve that permits the support of the cutoff function F to extend into a larger
+  domain than Maynard's original construction allowed, which reduces the problem of
+  bounding H_m to efficiently solving a multidimensional variational problem over
+  F. Combined with sharpened asymptotics for large k and efficient numerical optimization
+  for small k, this extended support squeezes out additional distributional information
+  from the sieve weights, pushing the achievable bounds closer to the parity-problem
+  barrier.
+counterfactual: Without the extended support, the variational problem remains constrained
+  to Maynard's narrower domain, leaving the unconditional bound stuck near 600 and
+  the conditional bound near 12, unable to approach the parity-problem ceiling of
+  6. The parity obstruction itself would remain untested as a tight barrier, since
+  one would lack a sieve construction that actually reaches it.
 enabling_conditions:
-- Bombieri-Vinogradov theorem (unconditional) or generalized Elliott-Halberstam conjecture GEH[vartheta]
-  (conditional) providing distributional estimates for primes in arithmetic progressions
-- Motohashi-Pintz-Zhang distributional estimates MPZ[varpi,delta] holding for 600*varpi + 180*delta <
-  7, enabling larger admissible tuple diameters
-- Efficient numerical methods for solving the multidimensional variational problem at small dimensions
-  k, plus sharpened asymptotics for large k
-- Known admissible k-tuple diameter bounds (e.g., H(1649821) <= 24797814) to convert DHL[k,m+1] claims
-  into explicit bounds on H_m
+- Bombieri-Vinogradov theorem (unconditional) or generalized Elliott-Halberstam conjecture
+  GEH[vartheta] (conditional) providing distributional estimates for primes in arithmetic
+  progressions
+- Motohashi-Pintz-Zhang distributional estimates MPZ[varpi,delta] holding for 600*varpi
+  + 180*delta < 7, enabling larger admissible tuple diameters
+- Efficient numerical methods for solving the multidimensional variational problem
+  at small dimensions k, plus sharpened asymptotics for large k
+- Known admissible k-tuple diameter bounds (e.g., H(1649821) <= 24797814) to convert
+  DHL[k,m+1] claims into explicit bounds on H_m
 problem_structure:
-  objects: Admissible k-tuples (h_1,...,h_k) of integers, multidimensional cutoff functions F defined
-    on a simplex-like domain, Selberg sieve weight functions nu constructed from F, primes in arithmetic
-    progressions, and distributional discrepancy terms Delta(alpha; a mod q).
-  unknown: The tightest unconditional upper bound on H_1 = liminf (p_{n+1} - p_n), and the tightest conditional
-    bound under GEH[vartheta], along with the fundamental limit imposed by the parity obstruction.
-  constraints: The k-tuple must be admissible (for every prime p, at least one residue class mod p is
-    avoided). The cutoff function F must be non-negative with compact support. The sieve weights must
-    satisfy positivity and the pigeonhole inequality (condition 15). The parity obstruction forbids purely
-    sieve-theoretic methods from achieving H_1 <= 4.
-  objective: Minimize H_m (the liminf of gaps between the n-th and (n+m)-th primes) by optimizing the
-    variational problem over F for each dimension k, then converting DHL[k,m+1] results into explicit
-    numerical bounds via known admissible tuple diameters.
-  regime: Asymptotic regime x -> infinity for the sieve sums; small k (k <= 6) handled numerically, large
-    k handled via asymptotic analysis showing H(k) <= k log k + k log log k - k + o(k).
-  invariants: The parity obstruction is invariant across all purely sieve-theoretic methods, establishing
-    H_1 <= 6 as an absolute ceiling. Admissibility of a k-tuple is invariant under translation. The Bombieri-Vinogradov
-    theorem provides a fixed unconditional distributional baseline regardless of sieve construction.
+  objects: Admissible k-tuples (h_1,...,h_k) of integers, multidimensional cutoff
+    functions F defined on a simplex-like domain, Selberg sieve weight functions nu
+    constructed from F, primes in arithmetic progressions, and distributional discrepancy
+    terms Delta(alpha; a mod q).
+  unknown: The tightest unconditional upper bound on H_1 = liminf (p_{n+1} - p_n),
+    and the tightest conditional bound under GEH[vartheta], along with the fundamental
+    limit imposed by the parity obstruction.
+  constraints: The k-tuple must be admissible (for every prime p, at least one residue
+    class mod p is avoided). The cutoff function F must be non-negative with compact
+    support. The sieve weights must satisfy positivity and the pigeonhole inequality
+    (condition 15). The parity obstruction forbids purely sieve-theoretic methods
+    from achieving H_1 <= 4.
+  objective: Minimize H_m (the liminf of gaps between the n-th and (n+m)-th primes)
+    by optimizing the variational problem over F for each dimension k, then converting
+    DHL[k,m+1] results into explicit numerical bounds via known admissible tuple diameters.
+  regime: Asymptotic regime x -> infinity for the sieve sums; small k (k <= 6) handled
+    numerically, large k handled via asymptotic analysis showing H(k) <= k log k +
+    k log log k - k + o(k).
+  invariants: The parity obstruction is invariant across all purely sieve-theoretic
+    methods, establishing H_1 <= 6 as an absolute ceiling. Admissibility of a k-tuple
+    is invariant under translation. The Bombieri-Vinogradov theorem provides a fixed
+    unconditional distributional baseline regardless of sieve construction.
 failed_attempts:
-- approach: Goldston-Pintz-Yıldırım (GPY) strategy requiring EH[1/2 + 2*varpi] for some varpi > 0
+- approach: Goldston-Pintz-Yıldırım (GPY) strategy requiring EH[1/2 + 2*varpi] for
+    some varpi > 0
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The GPY strategy needed a distributional estimate stronger than what the Bombieri-Vinogradov
-    theorem provides, which only establishes EH[vartheta] for vartheta strictly less than 1/2, leaving
-    a gap that prevents proving finiteness of H_1.
+  why_it_failed: The GPY strategy needed a distributional estimate stronger than what
+    the Bombieri-Vinogradov theorem provides, which only establishes EH[vartheta]
+    for vartheta strictly less than 1/2, leaving a gap that prevents proving finiteness
+    of H_1.
   span: s:006
-- approach: Zhang's weakened distributional estimate MPZ[varpi,delta] combined with GPY sieve
+- approach: Zhang's weakened distributional estimate MPZ[varpi,delta] combined with
+    GPY sieve
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Zhang's circumvention via MPZ[varpi,delta] established finiteness but the range of varpi
-    achievable through this weakened estimate limited how small the resulting bound on H_1 could be pushed,
-    yielding 70,000,000 initially.
+  why_it_failed: Zhang's circumvention via MPZ[varpi,delta] established finiteness
+    but the range of varpi achievable through this weakened estimate limited how small
+    the resulting bound on H_1 could be pushed, yielding 70,000,000 initially.
   span: s:007
-- approach: Maynard's multidimensional Selberg sieve with restricted support for cutoff function F
+- approach: Maynard's multidimensional Selberg sieve with restricted support for cutoff
+    function F
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Maynard's variational problem restricted the support of the cutoff function F to a domain
-    that was too narrow, preventing the sieve from extracting enough distributional information to reach
-    the parity-problem barrier, leaving H_1 bounded at 600 unconditionally and 12 conditionally.
+  why_it_failed: Maynard's variational problem restricted the support of the cutoff
+    function F to a domain that was too narrow, preventing the sieve from extracting
+    enough distributional information to reach the parity-problem barrier, leaving
+    H_1 bounded at 600 unconditionally and 12 conditionally.
   span: s:014
 operator_interface:
   requires:
-  - A multidimensional sieve weight parameterized by a cutoff function F on a k-dimensional simplex-like
-    domain
-  - A distributional estimate (unconditional or conjectural) controlling discrepancies in arithmetic-progression
-    averages at level of distribution Q
+  - A multidimensional sieve weight parameterized by a cutoff function F on a k-dimensional
+    simplex-like domain
+  - A distributional estimate (unconditional or conjectural) controlling discrepancies
+    in arithmetic-progression averages at level of distribution Q
   - An admissible k-tuple whose diameter is known or bounded
-  - A pigeonhole criterion reducing the target combinatorial statement to a weighted sieve-sum inequality
+  - A pigeonhole criterion reducing the target combinatorial statement to a weighted
+    sieve-sum inequality
   produces:
-  - An explicit upper bound on the minimal gap parameter H_m via the ratio of optimized sieve sums
-  - A proof of optimality (or sub-optimality) of the bound relative to the parity obstruction ceiling
-  - Asymptotic bounds on H(k) for large k from the variational problem's large-dimension limit
+  - An explicit upper bound on the minimal gap parameter H_m via the ratio of optimized
+    sieve sums
+  - A proof of optimality (or sub-optimality) of the bound relative to the parity
+    obstruction ceiling
+  - Asymptotic bounds on H(k) for large k from the variational problem's large-dimension
+    limit
   conflicts_with:
-  - Any attempt to push past the parity-problem-imposed ceiling using purely sieve-theoretic weights (requires
-    fundamentally different non-sieve ideas)
-  - Cases where the distributional estimate level Q is insufficient to control the sieve sums at the precision
-    demanded by small k
+  - Any attempt to push past the parity-problem-imposed ceiling using purely sieve-theoretic
+    weights (requires fundamentally different non-sieve ideas)
+  - Cases where the distributional estimate level Q is insufficient to control the
+    sieve sums at the precision demanded by small k
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Extend the admissible domain of a multidimensional cutoff function, formulate a variational
-    problem whose optimum yields the tightest sieve bound, solve it numerically for small dimensions and
-    asymptotically for large dimensions, then apply a pigeonhole criterion to convert the optimized sieve
-    sums into an explicit combinatorial bound.
+  abstract_form: 'Extend the admissible domain of a multidimensional cutoff function,
+    formulate a variational problem whose optimum yields the tightest sieve bound,
+    solve it numerically for small dimensions and asymptotically for large dimensions,
+    then apply a pigeonhole criterion to convert the optimized sieve sums into an
+    explicit combinatorial bound.
 
     '
-  before_state: 'A multidimensional sieve framework with a cutoff function F restricted to a narrow support
-    domain, yielding a variational problem whose optimum is suboptimal; the resulting bound on the target
-    quantity is far above the theoretical ceiling imposed by a known structural obstruction (parity problem).
+  before_state: 'A multidimensional sieve framework with a cutoff function F restricted
+    to a narrow support domain, yielding a variational problem whose optimum is suboptimal;
+    the resulting bound on the target quantity is far above the theoretical ceiling
+    imposed by a known structural obstruction (parity problem).
 
     '
-  obstacle: 'The support domain of the cutoff function is too narrow, preventing the variational problem
-    from reaching the parity-problem-imposed ceiling; additionally, the parity obstruction itself creates
-    a hard barrier that no purely sieve-theoretic weight can breach.
+  obstacle: 'The support domain of the cutoff function is too narrow, preventing the
+    variational problem from reaching the parity-problem-imposed ceiling; additionally,
+    the parity obstruction itself creates a hard barrier that no purely sieve-theoretic
+    weight can breach.
 
     '
-  transformation: '(1) Enlarge the admissible support domain of the cutoff function F beyond the prior
-    restriction, (2) reformulate the sieve bound as a multidimensional variational problem over F, (3)
-    solve the variational problem numerically for small k and derive sharpened asymptotics for large k,
-    (4) apply a pigeonhole criterion (weighted sieve-sum inequality) to convert the optimized variational
-    value into an explicit bound on the target quantity, (5) prove that the resulting bound is optimal
-    among all sieve-theoretic methods by modifying a known parity obstruction argument.
+  transformation: '(1) Enlarge the admissible support domain of the cutoff function
+    F beyond the prior restriction, (2) reformulate the sieve bound as a multidimensional
+    variational problem over F, (3) solve the variational problem numerically for
+    small k and derive sharpened asymptotics for large k, (4) apply a pigeonhole criterion
+    (weighted sieve-sum inequality) to convert the optimized variational value into
+    an explicit bound on the target quantity, (5) prove that the resulting bound is
+    optimal among all sieve-theoretic methods by modifying a known parity obstruction
+    argument.
 
     '
-  invariant_exploited: 'The pigeonhole principle applied to a weighted counting function: if the normalized
-    weighted sieve sum exceeds m, then at least m+1 of the k positions must simultaneously satisfy the
-    target property in at least one translate. The parity obstruction provides a provable ceiling that
-    certifies optimality of the bound.
+  invariant_exploited: 'The pigeonhole principle applied to a weighted counting function:
+    if the normalized weighted sieve sum exceeds m, then at least m+1 of the k positions
+    must simultaneously satisfy the target property in at least one translate. The
+    parity obstruction provides a provable ceiling that certifies optimality of the
+    bound.
 
     '
-  cost_paid: 'Extensive numerical optimization of a multidimensional variational problem for each small
-    dimension k; reliance on distributional estimates (Bombieri–Vinogradov unconditionally, or a stronger
-    conjectural estimate) whose strength caps the achievable bound; the parity obstruction is an absolute
-    barrier that cannot be circumvented by any refinement of the sieve weights alone.
+  cost_paid: 'Extensive numerical optimization of a multidimensional variational problem
+    for each small dimension k; reliance on distributional estimates (Bombieri–Vinogradov
+    unconditionally, or a stronger conjectural estimate) whose strength caps the achievable
+    bound; the parity obstruction is an absolute barrier that cannot be circumvented
+    by any refinement of the sieve weights alone.
 
     '
   preconditions:
-  - A distributional estimate controlling sieve-sum discrepancies at a level Q sufficient for the chosen
-    dimension k
-  - An admissible k-tuple with known or bounded diameter to convert the DHL claim into an explicit numerical
-    bound
-  - The pigeonhole criterion inequality (condition 15) must be satisfiable by the optimized cutoff function
+  - A distributional estimate controlling sieve-sum discrepancies at a level Q sufficient
+    for the chosen dimension k
+  - An admissible k-tuple with known or bounded diameter to convert the DHL claim
+    into an explicit numerical bound
+  - The pigeonhole criterion inequality (condition 15) must be satisfiable by the
+    optimized cutoff function
   failure_modes:
-  - If the distributional estimate is too weak (level Q too small), the sieve sums cannot be controlled
-    at the precision needed for small k, and the variational optimum does not translate into a useful
-    bound
-  - If the variational problem has no good numerical candidate at a given small k, the bound degrades
-    toward the prior (unextended-support) result
-  - Any attempt to push past the parity-problem ceiling (e.g., from H_1 <= 6 to H_1 <= 4) using only sieve-theoretic
-    weights is provably impossible; fundamentally new non-sieve ideas are required
+  - If the distributional estimate is too weak (level Q too small), the sieve sums
+    cannot be controlled at the precision needed for small k, and the variational
+    optimum does not translate into a useful bound
+  - If the variational problem has no good numerical candidate at a given small k,
+    the bound degrades toward the prior (unextended-support) result
+  - Any attempt to push past the parity-problem ceiling (e.g., from H_1 <= 6 to H_1
+    <= 4) using only sieve-theoretic weights is provably impossible; fundamentally
+    new non-sieve ideas are required
 sources:
 - id: ARXIV-1407.4897
   title: Variants of the Selberg sieve, and bounded intervals containing many primes
@@ -157,7 +185,9 @@ uses:
 breaks_obstacle:
 - narrow-support-cutoff-function-limiting-variational-optimization
 - parity-problem-ceiling-on-sieve-methods
-depends_on: []
+depends_on:
+- id: ARXIV-1311.4600
+  span: s:008
 combines_with: []
 provenance:
   memory_snapshot_sha: a62627b657e9

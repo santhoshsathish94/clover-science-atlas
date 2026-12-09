@@ -12,114 +12,128 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: bd2bb6d8e59bbe077736cb8f54288184d2e994c99c8bc37416226bca9c15dc5b
-one_sentence_insight: Splitting a patient's own tissue into cells and matrix, then co-printing a cardiomyocyte
-  hydrogel with a sacrificial gelatin-endothelial ink in one pass yields thick, perfusable, fully autologous
-  cardiac patches.
-the_trick: Two bioinks—one cardiomyocyte-laden personalized hydrogel and one endothelial-cell-laden gelatin
-  sacrificial ink—are co-extruded through 30G needles in a single printing pass; heating to 37 °C crosslinks
-  the hydrogel while the gelatin melts away, leaving open cellular lumens of ≈300 µm diameter without
-  any post-print perfusion step. For large free-form geometries, a custom alginate/xanthan/calcium-carbonate/gluconolactone
-  microparticulate support bath sustains the construct until the hydrogel cures, then is gently degraded
-  for extraction.
-counterfactual: Without the sacrificial-gelatin co-printing trick, prior studies could only print a-cellular
-  channels requiring external endothelial-cell perfusion afterward, or could print only thin tissues without
-  open perfusable vessels. Without the support bath, the personalized hydrogel alone cannot sustain its
-  own weight for large free-form structures.
+one_sentence_insight: Splitting a patient's own tissue into cells and matrix, then
+  co-printing a cardiomyocyte hydrogel with a sacrificial gelatin-endothelial ink
+  in one pass yields thick, perfusable, fully autologous cardiac patches.
+the_trick: Two bioinks—one cardiomyocyte-laden personalized hydrogel and one endothelial-cell-laden
+  gelatin sacrificial ink—are co-extruded through 30G needles in a single printing
+  pass; heating to 37 °C crosslinks the hydrogel while the gelatin melts away, leaving
+  open cellular lumens of ≈300 µm diameter without any post-print perfusion step.
+  For large free-form geometries, a custom alginate/xanthan/calcium-carbonate/gluconolactone
+  microparticulate support bath sustains the construct until the hydrogel cures, then
+  is gently degraded for extraction.
+counterfactual: Without the sacrificial-gelatin co-printing trick, prior studies could
+  only print a-cellular channels requiring external endothelial-cell perfusion afterward,
+  or could print only thin tissues without open perfusable vessels. Without the support
+  bath, the personalized hydrogel alone cannot sustain its own weight for large free-form
+  structures.
 enabling_conditions:
-- Patient-specific decellularized ECM processed into a thermoresponsive 2.5% (w/v) hydrogel that gels
-  at 37 °C
-- iPSC reprogramming and differentiation pipeline yielding both cardiomyocytes and endothelial cells from
-  the same biopsy
-- Dual-nozzle extrusion bioprinter (3DDiscovery) capable of simultaneous deposition of two distinct bioinks
-- Gelatin sacrificial ink that liquefies at 37 °C while the structural hydrogel crosslinks at the same
-  temperature
-- Custom microparticulate support bath (alginate/xanthan/CaCO₃/gluconolactone) providing sustained mechanical
-  support for free-form geometries
-- CT-derived patient anatomy segmented into vessel geometry for anatomically matched patch design
+- Patient-specific decellularized ECM processed into a thermoresponsive 2.5% (w/v)
+  hydrogel that gels at 37 °C
+- iPSC reprogramming and differentiation pipeline yielding both cardiomyocytes and
+  endothelial cells from the same biopsy
+- Dual-nozzle extrusion bioprinter (3DDiscovery) capable of simultaneous deposition
+  of two distinct bioinks
+- Gelatin sacrificial ink that liquefies at 37 °C while the structural hydrogel crosslinks
+  at the same temperature
+- Custom microparticulate support bath (alginate/xanthan/CaCO₃/gluconolactone) providing
+  sustained mechanical support for free-form geometries
+- CT-derived patient anatomy segmented into vessel geometry for anatomically matched
+  patch design
 problem_structure:
-  objects: Patient-derived decellularized ECM hydrogel (thermoresponsive, 2.5% w/v), iPSC-differentiated
-    cardiomyocytes, iPSC-differentiated endothelial cells, gelatin sacrificial ink, microparticulate support
-    bath, CT-derived anatomical geometry, oxygen concentration field.
-  unknown: A thick, fully autologous, vascularized cardiac patch whose geometry matches the patient's
-    CT-derived anatomy and whose internal vessel network ensures oxygen concentration stays above 2.64
-    × 10⁻³ mol m⁻³ everywhere in the construct.
-  constraints: The scaffold must be fully autologous (no immune rejection). The construct must be thick
-    enough to be clinically relevant. Open perfusable lumens (≈300 µm) must form without post-print perfusion.
-    The hydrogel must sustain its own weight for large geometries (requiring support bath). Oxygen diffusion
-    length λ is sub-millimeter, limiting parenchymal thickness between vessels.
-  objective: Produce a single-step-printed, thick, vascularized, anatomically matched, fully autologous
-    cardiac patch with coordinated contractile function and open endothelial-lined lumens.
-  regime: Millimeter-to-centimeter scale constructs (patch height ~20 mm, diameter ~14 mm in proof-of-concept).
-    Oxygen transport is diffusion-limited at sub-millimeter penetration depth (λ ≈ 0.13 mm). Cellular
-    contractility operates at >10 cm s⁻¹ signal propagation. Thermoresponsive gelation occurs near physiological
-    temperature (37 °C).
-  invariants: Full autologousness (all cells and matrix derived from the same patient biopsy). Anatomical
-    fidelity (patch geometry derived from patient CT). Vascular patency (open lumens remain unblocked
-    after gelatin removal). Cell viability maintained through printing and transplantation.
+  objects: Patient-derived decellularized ECM hydrogel (thermoresponsive, 2.5% w/v),
+    iPSC-differentiated cardiomyocytes, iPSC-differentiated endothelial cells, gelatin
+    sacrificial ink, microparticulate support bath, CT-derived anatomical geometry,
+    oxygen concentration field.
+  unknown: A thick, fully autologous, vascularized cardiac patch whose geometry matches
+    the patient's CT-derived anatomy and whose internal vessel network ensures oxygen
+    concentration stays above 2.64 × 10⁻³ mol m⁻³ everywhere in the construct.
+  constraints: The scaffold must be fully autologous (no immune rejection). The construct
+    must be thick enough to be clinically relevant. Open perfusable lumens (≈300 µm)
+    must form without post-print perfusion. The hydrogel must sustain its own weight
+    for large geometries (requiring support bath). Oxygen diffusion length λ is sub-millimeter,
+    limiting parenchymal thickness between vessels.
+  objective: Produce a single-step-printed, thick, vascularized, anatomically matched,
+    fully autologous cardiac patch with coordinated contractile function and open
+    endothelial-lined lumens.
+  regime: Millimeter-to-centimeter scale constructs (patch height ~20 mm, diameter
+    ~14 mm in proof-of-concept). Oxygen transport is diffusion-limited at sub-millimeter
+    penetration depth (λ ≈ 0.13 mm). Cellular contractility operates at >10 cm s⁻¹
+    signal propagation. Thermoresponsive gelation occurs near physiological temperature
+    (37 °C).
+  invariants: Full autologousness (all cells and matrix derived from the same patient
+    biopsy). Anatomical fidelity (patch geometry derived from patient CT). Vascular
+    patency (open lumens remain unblocked after gelatin removal). Cell viability maintained
+    through printing and transplantation.
 failed_attempts:
-- approach: Endothelial cells printed alone without parenchymal tissue, then cast on top
+- approach: Endothelial cells printed alone without parenchymal tissue, then cast
+    on top
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: This yielded no integrated thick construct because the endothelial layer and the parenchymal
-    tissue were never co-structured into a single thick, mechanically coherent patch.
+  why_it_failed: This yielded no integrated thick construct because the endothelial
+    layer and the parenchymal tissue were never co-structured into a single thick,
+    mechanically coherent patch.
   span: s:006
 - approach: Endothelial cells printed together with thin surrounding tissues
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The resulting tissues were not thick, the endothelial cells did not form open blood vessels,
-    and perfusion through them was never demonstrated.
+  why_it_failed: The resulting tissues were not thick, the endothelial cells did not
+    form open blood vessels, and perfusion through them was never demonstrated.
   span: s:006
-- approach: Parenchymal tissue printed with open a-cellular channels, then perfused externally with endothelial
-    cells
+- approach: Parenchymal tissue printed with open a-cellular channels, then perfused
+    externally with endothelial cells
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The post-print external perfusion step added a separate workflow stage that complicated
-    manufacturing and was never fully integrated into a single-step process.
+  why_it_failed: The post-print external perfusion step added a separate workflow
+    stage that complicated manufacturing and was never fully integrated into a single-step
+    process.
   span: s:006
 - approach: Decellularized hydrogels used for printing nonvascularized tissues only
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Decellularized hydrogels were limited to nonvascularized tissues, providing no pathway
-    to embed a perfusable vessel network within the printed construct.
+  why_it_failed: Decellularized hydrogels were limited to nonvascularized tissues,
+    providing no pathway to embed a perfusable vessel network within the printed construct.
   span: s:006
 - approach: Gelatin microparticle support baths for large free-form structures
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Gelatin microparticle baths melted too quickly at 37 °C, failing to provide sustained
-    mechanical support long enough for the hydrogel to fully cure.
+  why_it_failed: Gelatin microparticle baths melted too quickly at 37 °C, failing
+    to provide sustained mechanical support long enough for the hydrogel to fully
+    cure.
   span: s:018
 - approach: Support baths requiring mechanical removal forces after printing
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Mechanical removal forces required to extract the construct from the bath could damage
-    delicate cellular structures within the printed tissue.
+  why_it_failed: Mechanical removal forces required to extract the construct from
+    the bath could damage delicate cellular structures within the printed tissue.
   span: s:019
 operator_interface:
   requires:
-  - A patient-specific biopsiable feedstock whose extracellular matrix can be decellularized into a thermoresponsive
-    printable hydrogel
-  - A target anatomical geometry obtainable from medical imaging (CT/MRI) and segmentable into a printable
-    3D path
-  - At least two cell populations with divergent thermal-phase behavior (one gels at target temperature,
-    one melts)
-  - A diffusion-reaction model with known consumption kinetics to determine minimum perfusable-channel
-    spacing
+  - A patient-specific biopsiable feedstock whose extracellular matrix can be decellularized
+    into a thermoresponsive printable hydrogel
+  - A target anatomical geometry obtainable from medical imaging (CT/MRI) and segmentable
+    into a printable 3D path
+  - At least two cell populations with divergent thermal-phase behavior (one gels
+    at target temperature, one melts)
+  - A diffusion-reaction model with known consumption kinetics to determine minimum
+    perfusable-channel spacing
   produces:
-  - A thick (>1 mm) free-form construct with open cellular lumens (~300 µm) lined by viable cells, fully
-    autologous in material and cellular content
-  - A spatially optimized channel network whose placement guarantees oxygen concentration above a critical
-    threshold everywhere in the construct
+  - A thick (>1 mm) free-form construct with open cellular lumens (~300 µm) lined
+    by viable cells, fully autologous in material and cellular content
+  - A spatially optimized channel network whose placement guarantees oxygen concentration
+    above a critical threshold everywhere in the construct
   conflicts_with:
-  - Constructs requiring sub-300 µm channel resolution (sacrificial-ink melting and wash-out cannot reliably
-    resolve channels below ~100 µm)
-  - Feedstocks lacking a thermoresponsive phase transition in the matrix fraction (no gelation/melting
-    contrast means no sacrificial removal)
-  - Geometries whose self-supporting weight exceeds the cured hydrogel's yield stress without a support
-    bath (free-form overhangs fail)
+  - Constructs requiring sub-300 µm channel resolution (sacrificial-ink melting and
+    wash-out cannot reliably resolve channels below ~100 µm)
+  - Feedstocks lacking a thermoresponsive phase transition in the matrix fraction
+    (no gelation/melting contrast means no sacrificial removal)
+  - Geometries whose self-supporting weight exceeds the cured hydrogel's yield stress
+    without a support bath (free-form overhangs fail)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: sacrificial_template_formation
-  abstract_form: 'Two material phases with divergent thermal-phase transitions are co-fabricated
+  abstract_form: 'Two material phases with divergent thermal-phase transitions are
+    co-fabricated
 
     along a target geometry; raising temperature to a shared set-point simultaneously
 
@@ -128,7 +142,8 @@ operator_card:
     removed to leave open voids lined by functionalized cells.
 
     '
-  before_state: 'A homogeneous mixture of two interleaved material phases—both processable at a
+  before_state: 'A homogeneous mixture of two interleaved material phases—both processable
+    at a
 
     common low temperature—deposited along a patient-derived 3D path, with distinct
 
@@ -146,7 +161,8 @@ operator_card:
     sustain free-form geometry without external support.
 
     '
-  transformation: 'Co-extrude phase A (structural, thermoresponsive gel) and phase B (sacrificial,
+  transformation: 'Co-extrude phase A (structural, thermoresponsive gel) and phase
+    B (sacrificial,
 
     thermally meltable) in a crisscross layer pattern; raise temperature to the shared
 
@@ -159,7 +175,8 @@ operator_card:
     bath that is later degraded enzymatically or chemically.
 
     '
-  invariant_exploited: 'The two phases share a single temperature set-point but have opposite phase-
+  invariant_exploited: 'The two phases share a single temperature set-point but have
+    opposite phase-
 
     transition directions (A: sol→gel on heating; B: gel→sol on heating), enabling
 
@@ -180,20 +197,22 @@ operator_card:
 
     '
   preconditions:
-  - Feedstock tissue must yield a decellularized ECM that forms a thermoresponsive hydrogel (sol→gel transition
-    near 37 °C)
-  - At least two cell populations must be expandable in culture and compatible with the two bioink rheologies
+  - Feedstock tissue must yield a decellularized ECM that forms a thermoresponsive
+    hydrogel (sol→gel transition near 37 °C)
+  - At least two cell populations must be expandable in culture and compatible with
+    the two bioink rheologies
   - Target geometry must be segmentable from medical imaging into a printable toolpath
-  - Oxygen-diffusion model parameters (D, V_max, K_m) must be known or estimable to place channels at
-    sub-critical spacing
+  - Oxygen-diffusion model parameters (D, V_max, K_m) must be known or estimable to
+    place channels at sub-critical spacing
   failure_modes:
-  - Sub-100 µm channel resolution is unachievable; capillary-density vasculature cannot be printed
-  - If the structural hydrogel's cured yield stress is too low, free-form overhangs collapse before full
-    gelation (mitigated but not eliminated by support bath)
-  - If the sacrificial phase does not fully liquefy and wash out, residual material occludes lumens and
-    blocks perfusion
-  - Scaling to full human organ size is limited by insufficient cell expansion protocols to populate large
-    volumes with viable cells
+  - Sub-100 µm channel resolution is unachievable; capillary-density vasculature cannot
+    be printed
+  - If the structural hydrogel's cured yield stress is too low, free-form overhangs
+    collapse before full gelation (mitigated but not eliminated by support bath)
+  - If the sacrificial phase does not fully liquefy and wash out, residual material
+    occludes lumens and blocks perfusion
+  - Scaling to full human organ size is limited by insufficient cell expansion protocols
+    to populate large volumes with viable cells
 sources:
 - id: PMC-6548966
   title: 3D Printing of Personalized Thick and Perfusable Cardiac Patches and Hearts
@@ -208,7 +227,19 @@ breaks_obstacle:
 - self-supporting-thickness-vs-cellular-fidelity
 - perfusable-lumen-without-post-print-seeding
 - patient-specific-anatomical-geometry-match
-depends_on: []
+depends_on:
+- id: W2212370034
+  span: s:042
+- id: ARXIV-1512.03143
+  span: s:037
+- id: PMC-4646826
+  span: s:037
+- id: ARXIV-1206.0101
+  span: s:037
+- id: PMC-5296644
+  span: s:042
+- id: ARXIV-1801.01290
+  span: s:042
 combines_with:
 - PMC-3769938
 provenance:

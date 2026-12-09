@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7102627
 kind: solved_problem
-title: SARS-CoV-2 Cell Entry Depends on ACE2 and TMPRSS2 and Is Blocked by a Clinically Proven Protease
-  Inhibitor
+title: SARS-CoV-2 Cell Entry Depends on ACE2 and TMPRSS2 and Is Blocked by a Clinically
+  Proven Protease Inhibitor
 year: 2020
 streams:
 - biology-genetics
@@ -13,144 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: CC-OA-PMC
 source_sha256: 5c81b999142ad130aef5d200f3f0173efb2f57d48b055993efd21f5718857032
-one_sentence_insight: SARS-CoV-2 enters human cells through the same ACE2 receptor and TMPRSS2 protease
-  used by SARS-CoV, and an already-approved drug (camostat mesylate) blocks infection.
-the_trick: The authors repurposed camostat mesylate, a clinically proven TMPRSS2 inhibitor, rather than
-  developing a novel antiviral from scratch, and demonstrated dose-dependent blockade of SARS-CoV-2 entry
-  into lung cell lines and primary airway epithelial cells. By systematically testing receptor panels
-  and protease inhibitors across multiple cell systems, they confirmed that ACE2 is the sole entry receptor
-  and TMPRSS2 is the critical priming protease in airway tissue.
-counterfactual: If SARS-CoV-2 had used a different receptor such as DPP4 or APN, or relied on a protease
-  not inhibitable by existing drugs, no repurposing shortcut would have been available and the therapeutic
-  window would have been far narrower. Without confirming shared entry machinery, every antiviral hypothesis
-  would have remained speculative.
+one_sentence_insight: SARS-CoV-2 enters human cells through the same ACE2 receptor
+  and TMPRSS2 protease used by SARS-CoV, and an already-approved drug (camostat mesylate)
+  blocks infection.
+the_trick: The authors repurposed camostat mesylate, a clinically proven TMPRSS2 inhibitor,
+  rather than developing a novel antiviral from scratch, and demonstrated dose-dependent
+  blockade of SARS-CoV-2 entry into lung cell lines and primary airway epithelial
+  cells. By systematically testing receptor panels and protease inhibitors across
+  multiple cell systems, they confirmed that ACE2 is the sole entry receptor and TMPRSS2
+  is the critical priming protease in airway tissue.
+counterfactual: If SARS-CoV-2 had used a different receptor such as DPP4 or APN, or
+  relied on a protease not inhibitable by existing drugs, no repurposing shortcut
+  would have been available and the therapeutic window would have been far narrower.
+  Without confirming shared entry machinery, every antiviral hypothesis would have
+  remained speculative.
 enabling_conditions:
-- SARS-CoV-2 spike protein shares ~76% amino acid identity with SARS-CoV spike, including conserved receptor-binding
-  motif residues critical for ACE2 engagement
-- ACE2 is the sole functional entry receptor; alternative receptors DPP4 and APN do not support SARS-2-S-driven
-  entry
-- TMPRSS2 is expressed in airway epithelial cells (Calu-3, primary airway) and is the dominant protease
-  for spike priming in lung tissue
-- Camostat mesylate is already clinically approved as a serine protease inhibitor with known safety profile
-  and no cytotoxicity at tested concentrations
-- Pseudotyped VSV system enables safe, rapid entry assays before live-virus work is feasible
+- SARS-CoV-2 spike protein shares ~76% amino acid identity with SARS-CoV spike, including
+  conserved receptor-binding motif residues critical for ACE2 engagement
+- ACE2 is the sole functional entry receptor; alternative receptors DPP4 and APN do
+  not support SARS-2-S-driven entry
+- TMPRSS2 is expressed in airway epithelial cells (Calu-3, primary airway) and is
+  the dominant protease for spike priming in lung tissue
+- Camostat mesylate is already clinically approved as a serine protease inhibitor
+  with known safety profile and no cytotoxicity at tested concentrations
+- Pseudotyped VSV system enables safe, rapid entry assays before live-virus work is
+  feasible
 problem_structure:
-  objects: Viral spike (S) glycoprotein, host cell-surface receptor ACE2, host serine protease TMPRSS2,
-    endosomal cysteine proteases CatB/L, pseudotyped VSV particles bearing S protein, live SARS-CoV-2
-    virions, small-molecule protease inhibitors (camostat mesylate, ammonium chloride).
-  unknown: 'The complete entry pathway map: which receptor mediates attachment, which protease(s) prime
-    the spike for membrane fusion, and whether existing inhibitors can block entry.'
-  constraints: Entry requires both receptor engagement (ACE2) and proteolytic spike priming (TMPRSS2 or
-    CatB/L). The multibasic cleavage site at S1/S2 is absent in the closest known relative RaTG13, so
-    protease requirements cannot be inferred by phylogenetic proximity alone. SARS-CoV entry required
-    dual protease inhibition (CatB/L AND TMPRSS2) for robust blockade in cell lines, raising the bar for
-    single-target strategies.
-  objective: Identify the receptor-protease dependency matrix for SARS-CoV-2 cell entry and determine
-    whether any clinically approved compound can block infection.
-  regime: In vitro cell-culture regime using human and animal cell lines (293T, BHK-21, Calu-3, Caco-2,
-    Vero) plus primary human airway epithelial cells; pseudotyped VSV entry assays and live-virus neutralization
-    at early pandemic stage (February 2020) with no approved antivirals or vaccines.
-  invariants: ACE2 is necessary and sufficient for SARS-2-S-driven entry across all tested cell types.
-    The receptor-binding motif residues essential for ACE2 engagement are conserved between SARS-S and
-    SARS-2-S. TMPRSS2 is the dominant priming protease in airway epithelium; CatB/L provides a secondary
-    endosomal route that is dispensable in lung tissue.
+  objects: Viral spike (S) glycoprotein, host cell-surface receptor ACE2, host serine
+    protease TMPRSS2, endosomal cysteine proteases CatB/L, pseudotyped VSV particles
+    bearing S protein, live SARS-CoV-2 virions, small-molecule protease inhibitors
+    (camostat mesylate, ammonium chloride).
+  unknown: 'The complete entry pathway map: which receptor mediates attachment, which
+    protease(s) prime the spike for membrane fusion, and whether existing inhibitors
+    can block entry.'
+  constraints: Entry requires both receptor engagement (ACE2) and proteolytic spike
+    priming (TMPRSS2 or CatB/L). The multibasic cleavage site at S1/S2 is absent in
+    the closest known relative RaTG13, so protease requirements cannot be inferred
+    by phylogenetic proximity alone. SARS-CoV entry required dual protease inhibition
+    (CatB/L AND TMPRSS2) for robust blockade in cell lines, raising the bar for single-target
+    strategies.
+  objective: Identify the receptor-protease dependency matrix for SARS-CoV-2 cell
+    entry and determine whether any clinically approved compound can block infection.
+  regime: In vitro cell-culture regime using human and animal cell lines (293T, BHK-21,
+    Calu-3, Caco-2, Vero) plus primary human airway epithelial cells; pseudotyped
+    VSV entry assays and live-virus neutralization at early pandemic stage (February
+    2020) with no approved antivirals or vaccines.
+  invariants: ACE2 is necessary and sufficient for SARS-2-S-driven entry across all
+    tested cell types. The receptor-binding motif residues essential for ACE2 engagement
+    are conserved between SARS-S and SARS-2-S. TMPRSS2 is the dominant priming protease
+    in airway epithelium; CatB/L provides a secondary endosomal route that is dispensable
+    in lung tissue.
 failed_attempts:
-- approach: Inferring SARS-CoV-2 entry mechanism from phylogenetic proximity to RaTG13 (closest known
-    relative)
+- approach: Inferring SARS-CoV-2 entry mechanism from phylogenetic proximity to RaTG13
+    (closest known relative)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The S1/S2 cleavage site of SARS-2-S contains a multibasic cleavage site with several
-    arginine residues that is entirely absent in RaTG13, meaning the closest known relative cannot predict
-    the protease requirements or cleavage strategy of SARS-CoV-2.
+  why_it_failed: The S1/S2 cleavage site of SARS-2-S contains a multibasic cleavage
+    site with several arginine residues that is entirely absent in RaTG13, meaning
+    the closest known relative cannot predict the protease requirements or cleavage
+    strategy of SARS-CoV-2.
   span: s:033
-- approach: Assuming single-target protease inhibition (TMPRSS2 alone) would suffice for robust entry
-    blockade, as was sufficient for some SARS-CoV contexts
+- approach: Assuming single-target protease inhibition (TMPRSS2 alone) would suffice
+    for robust entry blockade, as was sufficient for some SARS-CoV contexts
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: SARS-CoV entry required inhibition of both CatB/L and TMPRSS2 for robust blockade in
-    cell lines, making single-target inhibition insufficient; without confirming whether SARS-CoV-2 could
-    bypass TMPRSS2 via CatB/L alone, any single-inhibitor therapeutic hypothesis remained speculative.
+  why_it_failed: SARS-CoV entry required inhibition of both CatB/L and TMPRSS2 for
+    robust blockade in cell lines, making single-target inhibition insufficient; without
+    confirming whether SARS-CoV-2 could bypass TMPRSS2 via CatB/L alone, any single-inhibitor
+    therapeutic hypothesis remained speculative.
   span: s:018
-- approach: Assuming SARS-CoV-2 uses the same entry receptor as SARS-CoV based solely on spike protein
-    sequence similarity without functional validation
+- approach: Assuming SARS-CoV-2 uses the same entry receptor as SARS-CoV based solely
+    on spike protein sequence similarity without functional validation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Despite ~76% amino acid identity in the spike protein, the actual receptor usage of SARS-CoV-2
-    had not been experimentally confirmed; without direct functional assays across receptor panels, the
-    hypothesis that ACE2 mediates entry could not be distinguished from alternative receptors like DPP4
-    or APN.
+  why_it_failed: Despite ~76% amino acid identity in the spike protein, the actual
+    receptor usage of SARS-CoV-2 had not been experimentally confirmed; without direct
+    functional assays across receptor panels, the hypothesis that ACE2 mediates entry
+    could not be distinguished from alternative receptors like DPP4 or APN.
   span: s:005
 operator_interface:
   requires:
-  - A known molecular interface (receptor) on the target system that is shared with a previously characterized
-    system
-  - At least one host-side cofactor (protease/enzyme) whose inhibition can be assayed pharmacologically
-  - A clinically approved inhibitor of the candidate cofactor with known safety and dosing
-  - A permissive assay system (cell line or pseudotyped particle) that isolates the entry/interaction
-    step from downstream replication
+  - A known molecular interface (receptor) on the target system that is shared with
+    a previously characterized system
+  - At least one host-side cofactor (protease/enzyme) whose inhibition can be assayed
+    pharmacologically
+  - A clinically approved inhibitor of the candidate cofactor with known safety and
+    dosing
+  - A permissive assay system (cell line or pseudotyped particle) that isolates the
+    entry/interaction step from downstream replication
   produces:
   - Identification of the sole obligatory molecular interface for system entry
   - Dose-dependent blockade of system entry by a single repurposed small molecule
-  - A binary dependency matrix (receptor × cofactor) predicting conditions under which entry succeeds
-    or fails
+  - A binary dependency matrix (receptor × cofactor) predicting conditions under which
+    entry succeeds or fails
   conflicts_with:
   - Target system uses a receptor not shared with any previously characterized system
   - Target system requires a cofactor for which no clinically approved inhibitor exists
-  - Multiple redundant cofactor pathways are active simultaneously, making single-target inhibition insufficient
-    for complete blockade
+  - Multiple redundant cofactor pathways are active simultaneously, making single-target
+    inhibition insufficient for complete blockade
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce an unknown multi-component interaction pathway to a minimal dependency matrix
-    by systematically ablating each candidate component (receptor, cofactor) and observing whether the
-    interaction persists, then exploit a pre-existing pharmacological agent targeting the identified bottleneck
-    component.
+  abstract_form: 'Reduce an unknown multi-component interaction pathway to a minimal
+    dependency matrix by systematically ablating each candidate component (receptor,
+    cofactor) and observing whether the interaction persists, then exploit a pre-existing
+    pharmacological agent targeting the identified bottleneck component.
 
     '
-  before_state: 'A novel agent capable of interacting with a complex system, but the specific molecular
-    interface (receptor) and the catalytic cofactor (protease) mediating the interaction are unknown;
-    no targeted intervention exists.
+  before_state: 'A novel agent capable of interacting with a complex system, but the
+    specific molecular interface (receptor) and the catalytic cofactor (protease)
+    mediating the interaction are unknown; no targeted intervention exists.
 
     '
-  obstacle: 'The interaction pathway is underdetermined: multiple candidate receptors and multiple parallel
-    cofactor routes could mediate entry, and the novel agent''s surface residues may or may not match
-    known interfaces, making any single-target hypothesis unverifiable without systematic ablation.
+  obstacle: 'The interaction pathway is underdetermined: multiple candidate receptors
+    and multiple parallel cofactor routes could mediate entry, and the novel agent''s
+    surface residues may or may not match known interfaces, making any single-target
+    hypothesis unverifiable without systematic ablation.
 
     '
-  transformation: '(1) Express each candidate interface component individually in a non-permissive host
-    and test which one rescues interaction. (2) Selectively inhibit each candidate cofactor pathway (pharmacological
-    or chemical) and measure residual interaction to map the dependency matrix. (3) Identify the single
-    obligatory cofactor in the physiologically relevant context and apply a clinically approved inhibitor
-    of that cofactor as an immediate intervention.
+  transformation: '(1) Express each candidate interface component individually in
+    a non-permissive host and test which one rescues interaction. (2) Selectively
+    inhibit each candidate cofactor pathway (pharmacological or chemical) and measure
+    residual interaction to map the dependency matrix. (3) Identify the single obligatory
+    cofactor in the physiologically relevant context and apply a clinically approved
+    inhibitor of that cofactor as an immediate intervention.
 
     '
-  invariant_exploited: 'Conservation of the molecular recognition interface across related agents: if
-    two agents share high sequence identity in their binding motif, they likely bind the same receptor,
-    allowing prior characterization to transfer without de novo structural determination.
+  invariant_exploited: 'Conservation of the molecular recognition interface across
+    related agents: if two agents share high sequence identity in their binding motif,
+    they likely bind the same receptor, allowing prior characterization to transfer
+    without de novo structural determination.
 
     '
-  cost_paid: 'Incomplete blockade when redundant cofactor pathways exist in parallel (single-target inhibition
-    yields partial, not complete, suppression); reliance on pseudotyped particles introduces a gap between
-    measured entry inhibition and full-virus efficacy; affinity constants of the novel agent for the identified
+  cost_paid: 'Incomplete blockade when redundant cofactor pathways exist in parallel
+    (single-target inhibition yields partial, not complete, suppression); reliance
+    on pseudotyped particles introduces a gap between measured entry inhibition and
+    full-virus efficacy; affinity constants of the novel agent for the identified
     receptor remain undetermined.
 
     '
   preconditions:
-  - At least one candidate interface component is known from a closely related system and can be individually
-    expressed and assayed
-  - At least one cofactor pathway is druggable with a compound that has established safety in the relevant
-    tissue
-  - A permissive assay system exists that isolates the interaction step from downstream amplification
+  - At least one candidate interface component is known from a closely related system
+    and can be individually expressed and assayed
+  - At least one cofactor pathway is druggable with a compound that has established
+    safety in the relevant tissue
+  - A permissive assay system exists that isolates the interaction step from downstream
+    amplification
   failure_modes:
-  - The novel agent uses a receptor not among the tested candidates, so no candidate rescues interaction
-    in the non-permissive host
-  - Multiple cofactor pathways are equally active in the physiologically relevant tissue, so inhibiting
-    one yields negligible reduction in interaction
-  - The novel agent's binding motif has diverged sufficiently from the known relative that the shared-receptor
-    hypothesis is false despite sequence similarity
+  - The novel agent uses a receptor not among the tested candidates, so no candidate
+    rescues interaction in the non-permissive host
+  - Multiple cofactor pathways are equally active in the physiologically relevant
+    tissue, so inhibiting one yields negligible reduction in interaction
+  - The novel agent's binding motif has diverged sufficiently from the known relative
+    that the shared-receptor hypothesis is false despite sequence similarity
 sources:
 - id: PMC-7102627
-  title: SARS-CoV-2 Cell Entry Depends on ACE2 and TMPRSS2 and Is Blocked by a Clinically Proven Protease
-    Inhibitor
+  title: SARS-CoV-2 Cell Entry Depends on ACE2 and TMPRSS2 and Is Blocked by a Clinically
+    Proven Protease Inhibitor
   url: https://doi.org/10.1016/j.cell.2020.02.052
 solves:
 - P-sars-cov-2-cell-entry-depends-on-ace2-and-tmprss2-and-is
@@ -161,7 +179,19 @@ uses:
 breaks_obstacle:
 - unknown-entry-pathway-of-novel-pathogen
 - no-approved-antiviral-available
-depends_on: []
+depends_on:
+- id: PMC-6964821
+  span: s:003
+- id: W2128551987
+  span: s:003
+- id: PMC-3463245
+  span: s:003
+- id: PMC-7092803
+  span: s:003
+- id: PMC-2687075
+  span: s:003
+- id: PMC-2669898
+  span: s:003
 combines_with: []
 provenance:
   domain_engineer:

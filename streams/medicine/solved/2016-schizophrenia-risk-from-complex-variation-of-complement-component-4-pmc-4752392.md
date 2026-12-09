@@ -12,154 +12,177 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 00bb8d2c5993deffab8ad70a398b3e54202a74e95f4fa4b0bc07b2757b4a8845
-one_sentence_insight: Schizophrenia's strongest MHC genetic signal is driven by structural copy-number
-  variation of C4 genes, with risk proportional to predicted C4A expression.
-the_trick: The authors built molecular assays (ddPCR, long-range PCR) to resolve the full structural haplotype
-  of C4 — copy number of C4A and C4B plus long/short HERV status — on 222 reference chromosome 6 copies,
-  then used these structural alleles as imputation references to predict C4A expression from standard
-  SNP data. This converted an unresolvable multi-allelic structural problem into a tractable expression-prediction
-  regression, yielding a genome-wide-significant association (p = 3.6×10⁻²⁴) that no individual SNP could
-  explain.
-counterfactual: Without resolving the multi-allelic structural variation at C4, the schizophrenia-MHC
-  association would have remained an unexplained signal spanning hundreds of genes with no correspondence
-  to any known variant's linkage disequilibrium. Classical HLA alleles would have been incorrectly assumed
-  to drive the association, as they do in autoimmune diseases.
+one_sentence_insight: Schizophrenia's strongest MHC genetic signal is driven by structural
+  copy-number variation of C4 genes, with risk proportional to predicted C4A expression.
+the_trick: The authors built molecular assays (ddPCR, long-range PCR) to resolve the
+  full structural haplotype of C4 — copy number of C4A and C4B plus long/short HERV
+  status — on 222 reference chromosome 6 copies, then used these structural alleles
+  as imputation references to predict C4A expression from standard SNP data. This
+  converted an unresolvable multi-allelic structural problem into a tractable expression-prediction
+  regression, yielding a genome-wide-significant association (p = 3.6×10⁻²⁴) that
+  no individual SNP could explain.
+counterfactual: Without resolving the multi-allelic structural variation at C4, the
+  schizophrenia-MHC association would have remained an unexplained signal spanning
+  hundreds of genes with no correspondence to any known variant's linkage disequilibrium.
+  Classical HLA alleles would have been incorrectly assumed to drive the association,
+  as they do in autoimmune diseases.
 enabling_conditions:
-- C4 locus has tractable structural variation (copy number and HERV insertion) that can be assayed by
-  ddPCR and long-range PCR on individual chromosome copies.
-- Each C4 structural haplotype tends to co-occur with a characteristic MHC SNP haplotype, enabling statistical
-  imputation of C4 structure from standard SNP data (r² generally 0.70–1.00).
-- C4A and C4B RNA expression in post-mortem brain scales proportionally with gene copy number, providing
-  a linear model to predict expression from structure.
-- Large-scale case-control data (28,799 cases, 35,986 controls) available for association testing of imputed
-  structural alleles.
-- Complement-mediated synaptic pruning mechanism discoverable in mouse models, providing a biological
-  pathway linking C4A expression to synaptic loss.
+- C4 locus has tractable structural variation (copy number and HERV insertion) that
+  can be assayed by ddPCR and long-range PCR on individual chromosome copies.
+- Each C4 structural haplotype tends to co-occur with a characteristic MHC SNP haplotype,
+  enabling statistical imputation of C4 structure from standard SNP data (r² generally
+  0.70–1.00).
+- C4A and C4B RNA expression in post-mortem brain scales proportionally with gene
+  copy number, providing a linear model to predict expression from structure.
+- Large-scale case-control data (28,799 cases, 35,986 controls) available for association
+  testing of imputed structural alleles.
+- Complement-mediated synaptic pruning mechanism discoverable in mouse models, providing
+  a biological pathway linking C4A expression to synaptic loss.
 problem_structure:
-  objects: Multi-allelic structural haplotypes of C4 genes (C4A, C4B) on chromosome 6, each defined by
-    copy number (0–5 C4A, 0–3 C4B) and long/short HERV insertion status per copy. These structural alleles
-    are embedded within a larger MHC SNP haplotype background spanning hundreds of genes.
-  unknown: The causal genetic variation at the MHC locus driving schizophrenia risk, and the biological
-    mechanism connecting it to synaptic loss and disease pathogenesis.
-  constraints: The C4 locus is highly polymorphic with tandem gene arrays, making individual SNP markers
-    only partially correlated to causal structural alleles. Classical HLA alleles are in LD with C4 signals
-    but are not independently causal. The MHC region spans several megabases with 18 HLA genes, creating
-    extreme linkage disequilibrium complexity.
-  objective: Identify the functional genetic variation at the MHC locus that explains schizophrenia association,
-    establish a dose-response relationship between C4A expression and disease risk, and demonstrate a
-    mechanistic pathway (synaptic pruning) linking C4A to brain pathology.
-  regime: Large-population genetic epidemiology (tens of thousands of cases/controls) combined with post-mortem
-    brain expression profiling (674 samples, 245 donors) and mouse developmental neuroscience. The problem
-    lives at the intersection of statistical genetics, molecular biology, and developmental neurobiology.
-  invariants: Each C4 structural allele exhibits a characteristic schizophrenia risk level proportional
-    to its predicted C4A expression, regardless of which MHC haplotype background it appears on. C4A expression
-    per genomic copy increases with C4-HERV (long form) copy number. The allelic series ordering of risk
-    is invariant across haplotype backgrounds.
+  objects: Multi-allelic structural haplotypes of C4 genes (C4A, C4B) on chromosome
+    6, each defined by copy number (0–5 C4A, 0–3 C4B) and long/short HERV insertion
+    status per copy. These structural alleles are embedded within a larger MHC SNP
+    haplotype background spanning hundreds of genes.
+  unknown: The causal genetic variation at the MHC locus driving schizophrenia risk,
+    and the biological mechanism connecting it to synaptic loss and disease pathogenesis.
+  constraints: The C4 locus is highly polymorphic with tandem gene arrays, making
+    individual SNP markers only partially correlated to causal structural alleles.
+    Classical HLA alleles are in LD with C4 signals but are not independently causal.
+    The MHC region spans several megabases with 18 HLA genes, creating extreme linkage
+    disequilibrium complexity.
+  objective: Identify the functional genetic variation at the MHC locus that explains
+    schizophrenia association, establish a dose-response relationship between C4A
+    expression and disease risk, and demonstrate a mechanistic pathway (synaptic pruning)
+    linking C4A to brain pathology.
+  regime: Large-population genetic epidemiology (tens of thousands of cases/controls)
+    combined with post-mortem brain expression profiling (674 samples, 245 donors)
+    and mouse developmental neuroscience. The problem lives at the intersection of
+    statistical genetics, molecular biology, and developmental neurobiology.
+  invariants: Each C4 structural allele exhibits a characteristic schizophrenia risk
+    level proportional to its predicted C4A expression, regardless of which MHC haplotype
+    background it appears on. C4A expression per genomic copy increases with C4-HERV
+    (long form) copy number. The allelic series ordering of risk is invariant across
+    haplotype backgrounds.
 failed_attempts:
-- approach: Standard GWAS testing individual SNPs for association with schizophrenia at the MHC locus
+- approach: Standard GWAS testing individual SNPs for association with schizophrenia
+    at the MHC locus
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The strongest associated markers were near a complex, multi-allelic, and only partially
-    characterized form of structural variation at C4, so each C4 structural form appeared on many different
-    SNP haplotypes and exhibited only partial correlation to individual SNPs, making it impossible to
-    identify the causal allele by testing SNPs one at a time.
+  why_it_failed: The strongest associated markers were near a complex, multi-allelic,
+    and only partially characterized form of structural variation at C4, so each C4
+    structural form appeared on many different SNP haplotypes and exhibited only partial
+    correlation to individual SNPs, making it impossible to identify the causal allele
+    by testing SNPs one at a time.
   span: s:005
-- approach: Attributing the MHC association to classical HLA alleles, as is done for autoimmune diseases
+- approach: Attributing the MHC association to classical HLA alleles, as is done for
+    autoimmune diseases
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Classical HLA alleles associated less strongly to schizophrenia than other variants in
-    the MHC region, and conditional analysis showed their apparent association could be fully explained
-    by linkage disequilibrium to the stronger signals at C4 and rs13194504, meaning they were confounded
-    by LD rather than causal.
+  why_it_failed: Classical HLA alleles associated less strongly to schizophrenia than
+    other variants in the MHC region, and conditional analysis showed their apparent
+    association could be fully explained by linkage disequilibrium to the stronger
+    signals at C4 and rs13194504, meaning they were confounded by LD rather than causal.
   span: s:017
-- approach: Searching for a single causal SNP within the MHC region using standard fine-mapping
+- approach: Searching for a single causal SNP within the MHC region using standard
+    fine-mapping
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The schizophrenia-MHC association pattern spans hundreds of genes and does not correspond
-    to the linkage disequilibrium around any known variant, so no single SNP could account for the signal,
-    and the true causal variation was structural (copy number and HERV status) rather than a point mutation
-    detectable by standard SNP arrays.
+  why_it_failed: The schizophrenia-MHC association pattern spans hundreds of genes
+    and does not correspond to the linkage disequilibrium around any known variant,
+    so no single SNP could account for the signal, and the true causal variation was
+    structural (copy number and HERV status) rather than a point mutation detectable
+    by standard SNP arrays.
   span: s:005
 operator_interface:
   requires:
-  - A genomic locus harboring multi-allelic structural variation (copy-number + structural-form polymorphism)
-    whose causal variant is invisible to standard SNP-level association tests
-  - A reference panel of fully phased haplotypes integrating structural and SNP-level variation, sufficient
-    to calibrate imputation accuracy (r² > 0.70)
-  - An expression-QTL framework linking structural allele dosage to molecular expression levels in the
-    relevant tissue
+  - A genomic locus harboring multi-allelic structural variation (copy-number + structural-form
+    polymorphism) whose causal variant is invisible to standard SNP-level association
+    tests
+  - A reference panel of fully phased haplotypes integrating structural and SNP-level
+    variation, sufficient to calibrate imputation accuracy (r² > 0.70)
+  - An expression-QTL framework linking structural allele dosage to molecular expression
+    levels in the relevant tissue
   produces:
-  - A continuous, dosage-proportional molecular predictor (e.g., predicted expression) that replaces opaque
-    structural haplotype labels and can be tested in large case-control cohorts
-  - A set of conditionally independent signals at a previously undecomposed broad association locus, each
-    attributable to a distinct structural or regulatory element
+  - A continuous, dosage-proportional molecular predictor (e.g., predicted expression)
+    that replaces opaque structural haplotype labels and can be tested in large case-control
+    cohorts
+  - A set of conditionally independent signals at a previously undecomposed broad
+    association locus, each attributable to a distinct structural or regulatory element
   conflicts_with:
-  - Loci where structural variation is not partially tagged by flanking SNPs (imputation r² too low for
-    reliable prediction)
-  - Traits where the causal molecular mediator cannot be measured or modeled in any accessible tissue,
-    breaking the structure-to-expression-to-phenotype chain
+  - Loci where structural variation is not partially tagged by flanking SNPs (imputation
+    r² too low for reliable prediction)
+  - Traits where the causal molecular mediator cannot be measured or modeled in any
+    accessible tissue, breaking the structure-to-expression-to-phenotype chain
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Replace a high-dimensional, partially observable structural state (multi-copy, multi-form
-    genomic architecture) with a lower-dimensional, fully observable proxy representation (imputed structural
-    allele dosage → predicted molecular expression) that preserves the causal ordering of the original
-    state with respect to the downstream phenotype.
+  abstract_form: 'Replace a high-dimensional, partially observable structural state
+    (multi-copy, multi-form genomic architecture) with a lower-dimensional, fully
+    observable proxy representation (imputed structural allele dosage → predicted
+    molecular expression) that preserves the causal ordering of the original state
+    with respect to the downstream phenotype.
 
     '
-  before_state: 'A broad genomic association signal spanning many genes, where the true causal variation
-    is a complex, multi-allelic structural configuration (copy number × structural form per gene) that
-    is only partially correlated with any single SNP marker, rendering standard SNP-level tests powerless.
+  before_state: 'A broad genomic association signal spanning many genes, where the
+    true causal variation is a complex, multi-allelic structural configuration (copy
+    number × structural form per gene) that is only partially correlated with any
+    single SNP marker, rendering standard SNP-level tests powerless.
 
     '
-  obstacle: 'The causal structural configuration exists in a representation space (structural haplotype)
-    that is not directly accessible from standard SNP data; each structural form appears on many SNP backgrounds,
-    so no single SNP or small set of SNPs captures the causal variation, and the broad association signal
-    cannot be decomposed into independent causal components.
+  obstacle: 'The causal structural configuration exists in a representation space
+    (structural haplotype) that is not directly accessible from standard SNP data;
+    each structural form appears on many SNP backgrounds, so no single SNP or small
+    set of SNPs captures the causal variation, and the broad association signal cannot
+    be decomposed into independent causal components.
 
     '
-  transformation: '(1) Construct a reference panel of fully resolved structural haplotypes via targeted
-    molecular assays. (2) Map each structural haplotype to its flanking SNP haplotype context, establishing
-    a statistical imputation model that predicts structural allele dosage from standard SNP data (r² typically
-    0.70–1.00). (3) Fit a linear model linking structural allele dosage to molecular expression in a relevant
-    tissue. (4) Use the predicted expression as a continuous, dosage-proportional phenotype proxy testable
-    in large cohorts. (5) Apply conditional analysis to decompose the broad locus into conditionally independent
-    signals.
+  transformation: '(1) Construct a reference panel of fully resolved structural haplotypes
+    via targeted molecular assays. (2) Map each structural haplotype to its flanking
+    SNP haplotype context, establishing a statistical imputation model that predicts
+    structural allele dosage from standard SNP data (r² typically 0.70–1.00). (3)
+    Fit a linear model linking structural allele dosage to molecular expression in
+    a relevant tissue. (4) Use the predicted expression as a continuous, dosage-proportional
+    phenotype proxy testable in large cohorts. (5) Apply conditional analysis to decompose
+    the broad locus into conditionally independent signals.
 
     '
-  invariant_exploited: 'Each structural haplotype tends to reside on a characteristic SNP haplotype background
-    (partial but consistent LD tagging), so the structural state is a latent variable that can be probabilistically
-    recovered from observable SNP data; additionally, molecular expression scales approximately linearly
-    with structural allele dosage, preserving the causal ordering of structural configurations in the
-    predicted-expression representation.
+  invariant_exploited: 'Each structural haplotype tends to reside on a characteristic
+    SNP haplotype background (partial but consistent LD tagging), so the structural
+    state is a latent variable that can be probabilistically recovered from observable
+    SNP data; additionally, molecular expression scales approximately linearly with
+    structural allele dosage, preserving the causal ordering of structural configurations
+    in the predicted-expression representation.
 
     '
-  cost_paid: 'Imputation accuracy is bounded by the degree of LD between structural haplotypes and flanking
-    SNPs (r² < 1.00 introduces prediction noise); the linear expression model assumes additive dosage
-    effects and may miss non-linear regulatory interactions; tissue-specific expression data are required
-    to calibrate the structure-to-expression mapping, and the relevant tissue may not be accessible in
-    living patients.
+  cost_paid: 'Imputation accuracy is bounded by the degree of LD between structural
+    haplotypes and flanking SNPs (r² < 1.00 introduces prediction noise); the linear
+    expression model assumes additive dosage effects and may miss non-linear regulatory
+    interactions; tissue-specific expression data are required to calibrate the structure-to-expression
+    mapping, and the relevant tissue may not be accessible in living patients.
 
     '
   preconditions:
-  - The causal genomic variation involves multi-allelic structural polymorphism (copy number and/or structural
-    form) rather than a single causal SNP
-  - Structural haplotypes are partially but consistently tagged by flanking SNP markers, enabling statistical
-    imputation above a minimum accuracy threshold
-  - A molecular expression phenotype exists that scales with structural allele dosage and can be measured
-    in an accessible tissue
-  - A sufficiently large reference panel of fully phased structural-SNP haplotypes is available to calibrate
-    the imputation model
+  - The causal genomic variation involves multi-allelic structural polymorphism (copy
+    number and/or structural form) rather than a single causal SNP
+  - Structural haplotypes are partially but consistently tagged by flanking SNP markers,
+    enabling statistical imputation above a minimum accuracy threshold
+  - A molecular expression phenotype exists that scales with structural allele dosage
+    and can be measured in an accessible tissue
+  - A sufficiently large reference panel of fully phased structural-SNP haplotypes
+    is available to calibrate the imputation model
   failure_modes:
-  - If structural haplotypes are not consistently tagged by flanking SNPs (imputation r² too low), the
-    proxy representation loses causal ordering and the association test becomes uninformative
-  - If expression does not scale linearly with structural dosage (e.g., dominant or epistatic regulation),
-    the linear predictor mis-ranks structural alleles and the allelic series test fails
-  - If the causal tissue is inaccessible or the structural-expression relationship is tissue-specific
-    and non-transferable, the expression-QTL calibration step breaks
-  - If multiple structural variants at the locus act through distinct molecular pathways, a single linear
-    expression predictor may conflate independent signals, requiring multi-trait or multi-signal decomposition
+  - If structural haplotypes are not consistently tagged by flanking SNPs (imputation
+    r² too low), the proxy representation loses causal ordering and the association
+    test becomes uninformative
+  - If expression does not scale linearly with structural dosage (e.g., dominant or
+    epistatic regulation), the linear predictor mis-ranks structural alleles and the
+    allelic series test fails
+  - If the causal tissue is inaccessible or the structural-expression relationship
+    is tissue-specific and non-transferable, the expression-QTL calibration step breaks
+  - If multiple structural variants at the locus act through distinct molecular pathways,
+    a single linear expression predictor may conflate independent signals, requiring
+    multi-trait or multi-signal decomposition
 sources:
 - id: PMC-4752392
   title: Schizophrenia risk from complex variation of complement component 4
@@ -173,7 +196,19 @@ uses:
 breaks_obstacle:
 - multi-allelic-structural-variation-invisible-to-snp-gwas
 - broad-locus-association-unresolvable-by-single-variant
-depends_on: []
+depends_on:
+- id: PMC-441860
+  span: s:006
+- id: PMC-3182531
+  span: s:002
+- id: PMC-3544539
+  span: s:002
+- id: PMC-7095326
+  span: s:006
+- id: PMC-2763564
+  span: s:048
+- id: PMC-2886201
+  span: s:048
 combines_with:
 - ARXIV-2606.13556
 provenance:

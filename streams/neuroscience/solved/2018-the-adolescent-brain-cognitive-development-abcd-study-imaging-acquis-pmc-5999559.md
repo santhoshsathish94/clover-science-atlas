@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5999559
 kind: solved_problem
-title: 'The Adolescent Brain Cognitive Development (ABCD) study: Imaging acquisition across 21 sites'
+title: 'The Adolescent Brain Cognitive Development (ABCD) study: Imaging acquisition
+  across 21 sites'
 year: 2018
 streams:
 - neuroscience
@@ -12,148 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 490c2299c1b06fe2f0af702d18b03ddadd4d90871c87b4d4607589cda417ddb6
-one_sentence_insight: A single harmonized 3T imaging protocol using standard adult head coils and real-time
-  motion correction enabled comparable brain scans across 21 sites for 10,000+ children.
-the_trick: The protocol sidesteps the coil-size confound by using standard adult head coils for all participants,
-  justified by the fact that 9-10 year old brains are 90-95% of adult size, eliminating both manufacturing
-  infeasibility and age-coil confounding. Real-time motion detection and correction systems (PROMO, vNav,
-  FIRMM) are layered onto each scanner platform to suppress pediatric head motion, which is the dominant
-  noise source in pediatric fMRI.
-counterfactual: Without the harmonized multi-site protocol and real-time motion correction, data quality
-  across 21 sites would be too heterogeneous to pool, making it impossible to track developmental trajectories
-  with sufficient statistical power in a 10,000-child cohort. Custom age-specific coils would confound
-  scanner hardware with participant age, destroying the ability to isolate developmental effects.
+one_sentence_insight: A single harmonized 3T imaging protocol using standard adult
+  head coils and real-time motion correction enabled comparable brain scans across
+  21 sites for 10,000+ children.
+the_trick: The protocol sidesteps the coil-size confound by using standard adult head
+  coils for all participants, justified by the fact that 9-10 year old brains are
+  90-95% of adult size, eliminating both manufacturing infeasibility and age-coil
+  confounding. Real-time motion detection and correction systems (PROMO, vNav, FIRMM)
+  are layered onto each scanner platform to suppress pediatric head motion, which
+  is the dominant noise source in pediatric fMRI.
+counterfactual: Without the harmonized multi-site protocol and real-time motion correction,
+  data quality across 21 sites would be too heterogeneous to pool, making it impossible
+  to track developmental trajectories with sufficient statistical power in a 10,000-child
+  cohort. Custom age-specific coils would confound scanner hardware with participant
+  age, destroying the ability to isolate developmental effects.
 enabling_conditions:
-- Three 3T scanner platforms (Siemens Prisma, GE 750, Philips) available at participating sites
-- 9-10 year old brains are 90-95% of adult brain size, making standard adult coils viable
-- Real-time motion correction systems (PROMO, vNav, FIRMM) exist for each scanner platform
-- Multi-site pilot study of 67 children validated single-session feasibility with no excess fatigue
+- Three 3T scanner platforms (Siemens Prisma, GE 750, Philips) available at participating
+  sites
+- 9-10 year old brains are 90-95% of adult brain size, making standard adult coils
+  viable
+- Real-time motion correction systems (PROMO, vNav, FIRMM) exist for each scanner
+  platform
+- Multi-site pilot study of 67 children validated single-session feasibility with
+  no excess fatigue
 - NIH CRAN RFA mandate defined six target cognitive domains to anchor task selection
 problem_structure:
-  objects: Harmonized neuroimaging protocol spanning structural MRI (T1, T2, DWI), resting-state fMRI,
-    and task-based fMRI across three scanner platforms and 21 sites, applied to a pediatric cohort of
-    approximately 10,000 children aged 9-10.
-  unknown: A single imaging protocol and acquisition pipeline that yields comparable, poolable brain structure
-    and function measurements across heterogeneous sites and scanner hardware while being developmentally
-    appropriate for children.
-  constraints: Three different 3T scanner platforms must be harmonized; pediatric head motion is a dominant
-    noise source; visual and auditory equipment cannot be fully harmonized across sites; approximately
-    50% of the sample has early externalizing/internalizing symptoms; tasks must cover six NIH-mandated
-    cognitive domains.
-  objective: Maximize cross-site data comparability and signal quality (minimize motion artifacts) while
-    maintaining developmental appropriateness and covering all six mandated cognitive domains in a single
-    scan session.
-  regime: Large-scale multi-site pediatric neuroimaging regime with approximately 10,000 participants
-    across 21 sites, requiring statistical power for longitudinal developmental trajectory analysis.
-  invariants: Brain-region activations for reward, cognitive control, and social processing tasks must
-    remain consistent across sites and scanner platforms; head motion metrics (mean frame-to-frame displacement)
-    must stay below acceptable thresholds; task difficulty must be individualized to maintain approximately
-    60% accuracy across all participants.
+  objects: Harmonized neuroimaging protocol spanning structural MRI (T1, T2, DWI),
+    resting-state fMRI, and task-based fMRI across three scanner platforms and 21
+    sites, applied to a pediatric cohort of approximately 10,000 children aged 9-10.
+  unknown: A single imaging protocol and acquisition pipeline that yields comparable,
+    poolable brain structure and function measurements across heterogeneous sites
+    and scanner hardware while being developmentally appropriate for children.
+  constraints: Three different 3T scanner platforms must be harmonized; pediatric
+    head motion is a dominant noise source; visual and auditory equipment cannot be
+    fully harmonized across sites; approximately 50% of the sample has early externalizing/internalizing
+    symptoms; tasks must cover six NIH-mandated cognitive domains.
+  objective: Maximize cross-site data comparability and signal quality (minimize motion
+    artifacts) while maintaining developmental appropriateness and covering all six
+    mandated cognitive domains in a single scan session.
+  regime: Large-scale multi-site pediatric neuroimaging regime with approximately
+    10,000 participants across 21 sites, requiring statistical power for longitudinal
+    developmental trajectory analysis.
+  invariants: Brain-region activations for reward, cognitive control, and social processing
+    tasks must remain consistent across sites and scanner platforms; head motion metrics
+    (mean frame-to-frame displacement) must stay below acceptable thresholds; task
+    difficulty must be individualized to maintain approximately 60% accuracy across
+    all participants.
 failed_attempts:
-- approach: Prior large-scale studies (Human Connectome Project, PING Study, IMAGEN) using advanced structural
-    and functional MRI without multi-site harmonization for pediatric populations
+- approach: Prior large-scale studies (Human Connectome Project, PING Study, IMAGEN)
+    using advanced structural and functional MRI without multi-site harmonization
+    for pediatric populations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: None of these studies had successfully harmonized protocols across 21 sites with three
-    different scanner platforms for pediatric populations, leaving cross-site variability confounded with
-    site-specific hardware and protocol differences.
+  why_it_failed: None of these studies had successfully harmonized protocols across
+    21 sites with three different scanner platforms for pediatric populations, leaving
+    cross-site variability confounded with site-specific hardware and protocol differences.
   span: s:004
 - approach: Custom head coils tailored to each age group to improve signal fit
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Custom coils would confound the coil variable with participant age, making it impossible
-    to separate developmental brain effects from hardware differences, and manufacturers could not produce
-    and supply customized coils across all sites during the first year of optimization.
+  why_it_failed: Custom coils would confound the coil variable with participant age,
+    making it impossible to separate developmental brain effects from hardware differences,
+    and manufacturers could not produce and supply customized coils across all sites
+    during the first year of optimization.
   span: s:009
-- approach: Standard pediatric fMRI acquisition without real-time motion detection and correction
+- approach: Standard pediatric fMRI acquisition without real-time motion detection
+    and correction
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Head motion remains a significant concern for pediatric imaging, particularly in resting-state
-    fMRI, and without proper motion detection and correction systems the data quality degrades to unusable
-    levels at scale, especially with a high-risk sample prone to movement.
+  why_it_failed: Head motion remains a significant concern for pediatric imaging,
+    particularly in resting-state fMRI, and without proper motion detection and correction
+    systems the data quality degrades to unusable levels at scale, especially with
+    a high-risk sample prone to movement.
   span: s:029
 operator_interface:
   requires:
-  - A heterogeneous ensemble of measurement platforms that must produce commensurable outputs from a single
-    population
-  - A nuisance signal (e.g., subject movement) whose magnitude scales with population heterogeneity and
-    threatens data integrity
-  - A task or stimulus parameterization that can be adaptively tuned per-subject to maintain a target
-    performance band
+  - A heterogeneous ensemble of measurement platforms that must produce commensurable
+    outputs from a single population
+  - A nuisance signal (e.g., subject movement) whose magnitude scales with population
+    heterogeneity and threatens data integrity
+  - A task or stimulus parameterization that can be adaptively tuned per-subject to
+    maintain a target performance band
   produces:
-  - Harmonized, platform-invariant measurements across all sites with quantified nuisance-signal bounds
-    (e.g., mean displacement < 0.3 mm)
-  - Per-subject adaptive stimulus parameters calibrated to a target accuracy band (~60%) ensuring engagement
-    without fatigue
-  - A validated single-session acquisition pipeline feasible for large-N longitudinal tracking
+  - Harmonized, platform-invariant measurements across all sites with quantified nuisance-signal
+    bounds (e.g., mean displacement < 0.3 mm)
+  - Per-subject adaptive stimulus parameters calibrated to a target accuracy band
+    (~60%) ensuring engagement without fatigue
+  - A validated single-session acquisition pipeline feasible for large-N longitudinal
+    tracking
   conflicts_with:
-  - Sites where stimulus delivery hardware cannot be standardized (visual/auditory equipment variability
-    breaks task equivalence)
-  - Populations whose physical scale deviates >15% from the standard measurement apparatus envelope (e.g.,
-    very young children needing custom hardware)
-  - Longitudinal intervals shorter than the retest-effect decay window, where repeated exposure confounds
-    baseline
+  - Sites where stimulus delivery hardware cannot be standardized (visual/auditory
+    equipment variability breaks task equivalence)
+  - Populations whose physical scale deviates >15% from the standard measurement apparatus
+    envelope (e.g., very young children needing custom hardware)
+  - Longitudinal intervals shorter than the retest-effect decay window, where repeated
+    exposure confounds baseline
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a heterogeneous multi-platform, multi-subject measurement problem to a single
-    standardized protocol by (1) identifying a shared physical envelope that admits a common apparatus,
-    (2) embedding real-time nuisance-signal feedback loops to bound corruption, and (3) deploying per-subject
-    adaptive stimulus tuning to maintain a target engagement band across a wide developmental range.
+  abstract_form: 'Reduce a heterogeneous multi-platform, multi-subject measurement
+    problem to a single standardized protocol by (1) identifying a shared physical
+    envelope that admits a common apparatus, (2) embedding real-time nuisance-signal
+    feedback loops to bound corruption, and (3) deploying per-subject adaptive stimulus
+    tuning to maintain a target engagement band across a wide developmental range.
 
     '
-  before_state: 'N heterogeneous measurement platforms (different hardware vendors, different signal characteristics)
-    must acquire commensurable data from a population spanning a wide range of subject sizes and behavioral
-    capacities, with a significant nuisance signal (motion) that scales with subject variability.
+  before_state: 'N heterogeneous measurement platforms (different hardware vendors,
+    different signal characteristics) must acquire commensurable data from a population
+    spanning a wide range of subject sizes and behavioral capacities, with a significant
+    nuisance signal (motion) that scales with subject variability.
 
     '
-  obstacle: 'Platform-specific hardware differences prevent direct pooling of measurements; subject-level
-    nuisance signals (motion) corrupt data at rates proportional to population heterogeneity; fixed stimulus
-    parameters are inappropriate for subjects with widely varying baseline capacities, leading to floor/ceiling
-    effects or fatigue.
+  obstacle: 'Platform-specific hardware differences prevent direct pooling of measurements;
+    subject-level nuisance signals (motion) corrupt data at rates proportional to
+    population heterogeneity; fixed stimulus parameters are inappropriate for subjects
+    with widely varying baseline capacities, leading to floor/ceiling effects or fatigue.
 
     '
-  transformation: 'Three-step reduction: (1) Verify that the population''s physical scale falls within
-    a shared apparatus envelope (e.g., 90–95% of standard size), eliminating the need for platform-specific
-    hardware variants and collapsing the apparatus confound. (2) Embed real-time nuisance-signal detection
-    and correction loops (platform-specific implementations mapped to a common quality metric) that bound
-    the nuisance signal below a threshold. (3) Replace fixed stimulus parameters with a closed-loop adaptive
-    algorithm that adjusts difficulty after every k trials based on recent accuracy, clamped to a feasible
-    range, maintaining a target performance band (~60% accuracy) across all subjects.
+  transformation: 'Three-step reduction: (1) Verify that the population''s physical
+    scale falls within a shared apparatus envelope (e.g., 90–95% of standard size),
+    eliminating the need for platform-specific hardware variants and collapsing the
+    apparatus confound. (2) Embed real-time nuisance-signal detection and correction
+    loops (platform-specific implementations mapped to a common quality metric) that
+    bound the nuisance signal below a threshold. (3) Replace fixed stimulus parameters
+    with a closed-loop adaptive algorithm that adjusts difficulty after every k trials
+    based on recent accuracy, clamped to a feasible range, maintaining a target performance
+    band (~60% accuracy) across all subjects.
 
     '
-  invariant_exploited: 'The population''s physical scale distribution is tightly concentrated (90–95%
-    of a reference size), making a single apparatus geometry valid for all subjects without introducing
-    a confound between apparatus and subject characteristics. Additionally, the adaptive difficulty loop
-    exploits the monotonic relationship between stimulus intensity and response accuracy to converge to
-    a target performance band regardless of baseline subject capacity.
+  invariant_exploited: 'The population''s physical scale distribution is tightly concentrated
+    (90–95% of a reference size), making a single apparatus geometry valid for all
+    subjects without introducing a confound between apparatus and subject characteristics.
+    Additionally, the adaptive difficulty loop exploits the monotonic relationship
+    between stimulus intensity and response accuracy to converge to a target performance
+    band regardless of baseline subject capacity.
 
     '
-  cost_paid: '(1) Slight suboptimality in apparatus fit for the smallest subjects (5–10% scale deficit
-    absorbed by standard hardware). (2) Computational overhead of real-time motion monitoring and correction
-    during acquisition. (3) Latency in adaptive difficulty convergence (requires ~6 trials per adjustment
-    cycle). (4) Residual nuisance signal that, while bounded, is not zero and must be modeled post-hoc.
+  cost_paid: '(1) Slight suboptimality in apparatus fit for the smallest subjects
+    (5–10% scale deficit absorbed by standard hardware). (2) Computational overhead
+    of real-time motion monitoring and correction during acquisition. (3) Latency
+    in adaptive difficulty convergence (requires ~6 trials per adjustment cycle).
+    (4) Residual nuisance signal that, while bounded, is not zero and must be modeled
+    post-hoc.
 
     '
   preconditions:
-  - Population physical scale distribution is concentrated enough (within ~15% of reference) to admit
-    a single apparatus geometry without confounding
-  - Nuisance signal can be detected in real time with sufficient temporal resolution to trigger corrective
-    action
-  - A monotonic, tunable stimulus parameter exists whose adjustment maps predictably to a target performance
-    band
-  - Multiple measurement platforms can be mapped to a common quality metric for cross-site comparability
+  - Population physical scale distribution is concentrated enough (within ~15% of
+    reference) to admit a single apparatus geometry without confounding
+  - Nuisance signal can be detected in real time with sufficient temporal resolution
+    to trigger corrective action
+  - A monotonic, tunable stimulus parameter exists whose adjustment maps predictably
+    to a target performance band
+  - Multiple measurement platforms can be mapped to a common quality metric for cross-site
+    comparability
   failure_modes:
-  - If population scale variance exceeds the apparatus envelope, the shared-hardware assumption breaks
-    and platform-specific variants reintroduce confounds
-  - If the nuisance signal is non-stationary or exceeds the correction loop's bandwidth, residual corruption
-    accumulates beyond acceptable bounds
-  - If the adaptive difficulty loop's target band is set too tightly relative to within-subject variance,
-    oscillation or instability in stimulus parameters occurs
-  - If stimulus delivery hardware (visual display, auditory output) cannot be standardized across sites,
-    task equivalence is broken even when scanner hardware is harmonized
+  - If population scale variance exceeds the apparatus envelope, the shared-hardware
+    assumption breaks and platform-specific variants reintroduce confounds
+  - If the nuisance signal is non-stationary or exceeds the correction loop's bandwidth,
+    residual corruption accumulates beyond acceptable bounds
+  - If the adaptive difficulty loop's target band is set too tightly relative to within-subject
+    variance, oscillation or instability in stimulus parameters occurs
+  - If stimulus delivery hardware (visual display, auditory output) cannot be standardized
+    across sites, task equivalence is broken even when scanner hardware is harmonized
 sources:
 - id: PMC-5999559
-  title: 'The Adolescent Brain Cognitive Development (ABCD) study: Imaging acquisition across 21 sites'
+  title: 'The Adolescent Brain Cognitive Development (ABCD) study: Imaging acquisition
+    across 21 sites'
   url: https://doi.org/10.1016/j.dcn.2018.03.001
 solves:
 - P-the-adolescent-brain-cognitive-development-abcd-study-im
@@ -165,7 +189,19 @@ breaks_obstacle:
 - multi-site-heterogeneous-platform-incompatibility
 - pediatric-head-motion-corruption
 - developmental-stage-task-inappropriateness
-depends_on: []
+depends_on:
+- id: PMC-6569044
+  span: s:046
+- id: PMC-3493743
+  span: s:046
+- id: PMC-2943511
+  span: s:004
+- id: PMC-4513196
+  span: s:046
+- id: PMC-3367514
+  span: s:046
+- id: PMC-4019210
+  span: s:004
 combines_with: []
 provenance:
   domain_engineer:

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2010.01079
 kind: solved_problem
-title: 'On Statistical Discrimination as a Failure of Social Learning: A Multi-Armed Bandit Approach'
+title: 'On Statistical Discrimination as a Failure of Social Learning: A Multi-Armed
+  Bandit Approach'
 year: 2020
 streams:
 - economics
@@ -12,152 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 04b3a9c2eee9d54da29e7ecd8c3945275cb5c4e983786c74e5310eb94810f56f
-one_sentence_insight: Statistical discrimination can emerge as a pure rational feedback loop when insufficient
-  hiring data for a minority group causes persistent underestimation that self-reinforces.
-the_trick: Model the hiring market as a linear contextual bandit where firms use ridge regression on shared
-  hiring history, then apply a hybrid mechanism that front-loads UCB-based exploration subsidies for an
-  initial phase proportional to sqrt(N) and then withdraws them entirely. Once the minority group accumulates
-  enough data, the natural diversity of worker characteristics sustains accurate estimation, achieving
+one_sentence_insight: Statistical discrimination can emerge as a pure rational feedback
+  loop when insufficient hiring data for a minority group causes persistent underestimation
+  that self-reinforces.
+the_trick: Model the hiring market as a linear contextual bandit where firms use ridge
+  regression on shared hiring history, then apply a hybrid mechanism that front-loads
+  UCB-based exploration subsidies for an initial phase proportional to sqrt(N) and
+  then withdraws them entirely. Once the minority group accumulates enough data, the
+  natural diversity of worker characteristics sustains accurate estimation, achieving
   sublinear regret with only O(1) total subsidy cost.
-counterfactual: Without any intervention, even a marginal population imbalance causes expected regret
-  to grow linearly at rate Omega(N), meaning the minority group's data never accumulates enough to correct
-  the estimate and discrimination persists forever. Pure laissez-faire greedy hiring cannot break the
-  self-reinforcing feedback loop between underestimation and underrepresentation.
+counterfactual: Without any intervention, even a marginal population imbalance causes
+  expected regret to grow linearly at rate Omega(N), meaning the minority group's
+  data never accumulates enough to correct the estimate and discrimination persists
+  forever. Pure laissez-faire greedy hiring cannot break the self-reinforcing feedback
+  loop between underestimation and underrepresentation.
 enabling_conditions:
-- Firms share hiring history so that data accumulates across the market rather than in isolated silos
-- Worker characteristics are sufficiently diverse (spanning the feature space) so that once enough minority
-  observations exist, ridge regression estimates converge
-- The initial subsidy phase length scales with sqrt(N), which is long enough to seed minority data but
-  short enough to keep total cost bounded
-- Ridge regularization (lambda > 0) stabilizes estimates when minority sample size is very small
-- Firms are myopic and short-lived, each hiring exactly one worker, so the learning dynamics reduce to
-  a clean bandit feedback loop
+- Firms share hiring history so that data accumulates across the market rather than
+  in isolated silos
+- Worker characteristics are sufficiently diverse (spanning the feature space) so
+  that once enough minority observations exist, ridge regression estimates converge
+- The initial subsidy phase length scales with sqrt(N), which is long enough to seed
+  minority data but short enough to keep total cost bounded
+- Ridge regularization (lambda > 0) stabilizes estimates when minority sample size
+  is very small
+- Firms are myopic and short-lived, each hiring exactly one worker, so the learning
+  dynamics reduce to a clean bandit feedback loop
 problem_structure:
-  objects: 'N sequentially arriving firms, each hiring one worker from a candidate pool. Workers have
-    observable characteristics x_i in R^d and group labels g(i). Skill is linear: y_i = x_i'' theta_{g(i)}
-    + eps_i. Firms maintain shared hiring history and estimate group-specific coefficients theta_g via
-    ridge regression.'
-  unknown: The regret rate of the hiring process as a function of N and population ratios, and the total
-    subsidy cost needed to achieve sublinear regret under a given intervention mechanism.
-  constraints: Firms are fully rational and non-prejudiced. Skill coefficients are group-specific but
-    learned only from observed hiring data. Ridge regression with regularization lambda is used for estimation.
-    Population ratios may be imbalanced. Firms are myopic and short-lived.
-  objective: Prove that regret (defined as cumulative gap between best possible hire and actual hire)
-    is sublinear O(sqrt(N)) under intervention, and characterize the total subsidy cost. Sublinear regret
-    is shown to align with equalized odds and demographic parity fairness criteria.
-  regime: Sequential asymptotic regime in N (number of firms/hires), with fixed dimension d of characteristics.
-    The critical threshold is whether population ratios are balanced or imbalanced, which determines whether
-    regret is sublinear or linear.
-  invariants: True skill coefficients theta_g are fixed and identical across groups in the symmetric case.
-    The shared history h(n) grows monotonically. Ridge estimates converge as N_g grows. The feedback loop
-    structure (underestimation leads to underhiring leads to less data) is invariant to the rationality
-    assumption.
+  objects: 'N sequentially arriving firms, each hiring one worker from a candidate
+    pool. Workers have observable characteristics x_i in R^d and group labels g(i).
+    Skill is linear: y_i = x_i'' theta_{g(i)} + eps_i. Firms maintain shared hiring
+    history and estimate group-specific coefficients theta_g via ridge regression.'
+  unknown: The regret rate of the hiring process as a function of N and population
+    ratios, and the total subsidy cost needed to achieve sublinear regret under a
+    given intervention mechanism.
+  constraints: Firms are fully rational and non-prejudiced. Skill coefficients are
+    group-specific but learned only from observed hiring data. Ridge regression with
+    regularization lambda is used for estimation. Population ratios may be imbalanced.
+    Firms are myopic and short-lived.
+  objective: Prove that regret (defined as cumulative gap between best possible hire
+    and actual hire) is sublinear O(sqrt(N)) under intervention, and characterize
+    the total subsidy cost. Sublinear regret is shown to align with equalized odds
+    and demographic parity fairness criteria.
+  regime: Sequential asymptotic regime in N (number of firms/hires), with fixed dimension
+    d of characteristics. The critical threshold is whether population ratios are
+    balanced or imbalanced, which determines whether regret is sublinear or linear.
+  invariants: True skill coefficients theta_g are fixed and identical across groups
+    in the symmetric case. The shared history h(n) grows monotonically. Ridge estimates
+    converge as N_g grows. The feedback loop structure (underestimation leads to underhiring
+    leads to less data) is invariant to the rationality assumption.
 failed_attempts:
-- approach: Psychological bias attribution — explaining discrimination through cognitive errors, bounded
-    rationality, or misspecified beliefs
+- approach: Psychological bias attribution — explaining discrimination through cognitive
+    errors, bounded rationality, or misspecified beliefs
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work attributed persistent discrimination to psychological biases or cognitive
-    errors, but this could not explain discrimination among fully rational, non-prejudiced agents, leaving
-    the endogenous data-imbalance channel formally uncharacterized.
+  why_it_failed: Prior work attributed persistent discrimination to psychological
+    biases or cognitive errors, but this could not explain discrimination among fully
+    rational, non-prejudiced agents, leaving the endogenous data-imbalance channel
+    formally uncharacterized.
   span: s:019
-- approach: Algorithmic fairness constraints — imposing external rules like equalized odds or demographic
-    parity
+- approach: Algorithmic fairness constraints — imposing external rules like equalized
+    odds or demographic parity
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The algorithmic fairness literature imposed discrimination-aware constraints as external
-    rules but assumed exogenous asymmetry in worker skills rather than explaining how discrimination emerges
-    endogenously from the learning process itself.
+  why_it_failed: The algorithmic fairness literature imposed discrimination-aware
+    constraints as external rules but assumed exogenous asymmetry in worker skills
+    rather than explaining how discrimination emerges endogenously from the learning
+    process itself.
   span: s:025
 - approach: Standard bandit regret analysis under diverse contexts
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Previous bandit analyses showed sublinear regret under diverse contexts but did not characterize
-    how population ratio imbalance interacts with the learning rate to determine whether discrimination
-    persists or washes out, missing the critical regime transition from sublinear to linear regret.
+  why_it_failed: Previous bandit analyses showed sublinear regret under diverse contexts
+    but did not characterize how population ratio imbalance interacts with the learning
+    rate to determine whether discrimination persists or washes out, missing the critical
+    regime transition from sublinear to linear regret.
   span: s:022
 operator_interface:
   requires:
-  - A sequential decision environment where agents learn group-specific parameters from shared noisy observations
-  - A population with at least one underrepresented subgroup whose observation count grows endogenously
-    slower than the majority
-  - A linear or near-linear predictive model (e.g., ridge regression) whose estimation error scales as
-    O(1/sqrt(N_g)) per group
-  - A regret or welfare metric that simultaneously captures efficiency and fairness dimensions
+  - A sequential decision environment where agents learn group-specific parameters
+    from shared noisy observations
+  - A population with at least one underrepresented subgroup whose observation count
+    grows endogenously slower than the majority
+  - A linear or near-linear predictive model (e.g., ridge regression) whose estimation
+    error scales as O(1/sqrt(N_g)) per group
+  - A regret or welfare metric that simultaneously captures efficiency and fairness
+    dimensions
   produces:
-  - Sublinear regret O_tilde(sqrt(N)) with bounded total subsidy O_tilde(1) under the hybrid mechanism
-  - '{''A phase-transition guarantee'': ''exploration subsidies are needed only during an initial sqrt(N)-length
-    window, after which natural learning sustains accuracy''}'
-  - '{''A characterization threshold'': ''population ratio imbalance determines whether regret is sublinear
-    or linear''}'
+  - Sublinear regret O_tilde(sqrt(N)) with bounded total subsidy O_tilde(1) under
+    the hybrid mechanism
+  - '{''A phase-transition guarantee'': ''exploration subsidies are needed only during
+    an initial sqrt(N)-length window, after which natural learning sustains accuracy''}'
+  - '{''A characterization threshold'': ''population ratio imbalance determines whether
+    regret is sublinear or linear''}'
   conflicts_with:
-  - When the initial subsidy phase length is too small relative to the characteristic dimension d, the
-    mechanism reverts to perpetual underestimation
-  - When multiple intersecting subgroups with compounding imbalances exist, the two-group analysis does
-    not extend cleanly
-  - When agents are long-lived and can internally correct their own learning, the myopic short-lived firm
-    assumption breaks
+  - When the initial subsidy phase length is too small relative to the characteristic
+    dimension d, the mechanism reverts to perpetual underestimation
+  - When multiple intersecting subgroups with compounding imbalances exist, the two-group
+    analysis does not extend cleanly
+  - When agents are long-lived and can internally correct their own learning, the
+    myopic short-lived firm assumption breaks
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Design a time-limited exploration subsidy mechanism for a sequential decision market
-    where rational agents greedily exploit noisy group-level estimates, breaking a self-reinforcing data-scarcity
-    feedback loop by front-loading exploration until natural learning sustains accuracy, then withdrawing
-    subsidies at constant total cost.
+  abstract_form: 'Design a time-limited exploration subsidy mechanism for a sequential
+    decision market where rational agents greedily exploit noisy group-level estimates,
+    breaking a self-reinforcing data-scarcity feedback loop by front-loading exploration
+    until natural learning sustains accuracy, then withdrawing subsidies at constant
+    total cost.
 
     '
-  before_state: 'A sequential market of N agents, each making one selection from a candidate pool with
-    group-labeled features. Agents estimate group-specific quality parameters via regularized regression
-    on shared historical data. One group is underrepresented, so its parameter estimate has high variance,
-    causing systematic under-selection, which further starves its data, creating a positive feedback loop
-    of underestimation.
+  before_state: 'A sequential market of N agents, each making one selection from a
+    candidate pool with group-labeled features. Agents estimate group-specific quality
+    parameters via regularized regression on shared historical data. One group is
+    underrepresented, so its parameter estimate has high variance, causing systematic
+    under-selection, which further starves its data, creating a positive feedback
+    loop of underestimation.
 
     '
-  obstacle: 'Greedy exploitation of noisy estimates creates a self-reinforcing feedback loop: underrepresented
-    groups receive noisier estimates, are selected less often, and thus accumulate even less data to correct
-    the estimate. Even a marginal population imbalance causes expected regret to grow linearly at rate
-    O_tilde(N), meaning the bias never washes out regardless of total market size.
+  obstacle: 'Greedy exploitation of noisy estimates creates a self-reinforcing feedback
+    loop: underrepresented groups receive noisier estimates, are selected less often,
+    and thus accumulate even less data to correct the estimate. Even a marginal population
+    imbalance causes expected regret to grow linearly at rate O_tilde(N), meaning
+    the bias never washes out regardless of total market size.
 
     '
-  transformation: 'Apply a two-phase mechanism: (1) during an initial phase of length proportional to
-    sqrt(N), add an exploration bonus proportional to the upper confidence bound of the underrepresented
-    group''s estimate (UCB subsidy), forcing balanced selection; (2) after this phase, switch to pure
-    exploitation (laissez-faire), relying on the data accumulated during phase 1 and the natural diversity
-    of features to sustain accurate estimation. The total subsidy cost is O_tilde(1) because the learning
-    rate accelerates once sufficient data exists.
+  transformation: 'Apply a two-phase mechanism: (1) during an initial phase of length
+    proportional to sqrt(N), add an exploration bonus proportional to the upper confidence
+    bound of the underrepresented group''s estimate (UCB subsidy), forcing balanced
+    selection; (2) after this phase, switch to pure exploitation (laissez-faire),
+    relying on the data accumulated during phase 1 and the natural diversity of features
+    to sustain accurate estimation. The total subsidy cost is O_tilde(1) because the
+    learning rate accelerates once sufficient data exists.
 
     '
-  invariant_exploited: 'The estimation error of a regularized linear model scales as O(1/sqrt(N_g)), so
-    once N_g exceeds a threshold proportional to d (the feature dimension), the estimation error becomes
-    negligible relative to the signal. The hybrid mechanism exploits this threshold: front-loaded exploration
-    pushes N_g past the threshold, after which the natural feature diversity of the candidate pool sustains
-    continued learning without external subsidy.
+  invariant_exploited: 'The estimation error of a regularized linear model scales
+    as O(1/sqrt(N_g)), so once N_g exceeds a threshold proportional to d (the feature
+    dimension), the estimation error becomes negligible relative to the signal. The
+    hybrid mechanism exploits this threshold: front-loaded exploration pushes N_g
+    past the threshold, after which the natural feature diversity of the candidate
+    pool sustains continued learning without external subsidy.
 
     '
-  cost_paid: 'A one-time O_tilde(1) total subsidy cost (sum of exploration bonuses across the initial
-    phase), plus the temporary efficiency loss during the exploration phase when suboptimal selections
-    are made to generate data for the underrepresented group.
+  cost_paid: 'A one-time O_tilde(1) total subsidy cost (sum of exploration bonuses
+    across the initial phase), plus the temporary efficiency loss during the exploration
+    phase when suboptimal selections are made to generate data for the underrepresented
+    group.
 
     '
   preconditions:
-  - Group-specific parameters are estimable via regularized linear regression from observed feature-skill
-    pairs
-  - The underrepresented group's population ratio is positive (not zero) so that exploration can generate
-    data
-  - The initial subsidy phase length exceeds a threshold proportional to the feature dimension d
-  - Agents are myopic and short-lived (each makes one selection), so learning is shared across agents
-    rather than privately accumulated
+  - Group-specific parameters are estimable via regularized linear regression from
+    observed feature-skill pairs
+  - The underrepresented group's population ratio is positive (not zero) so that exploration
+    can generate data
+  - The initial subsidy phase length exceeds a threshold proportional to the feature
+    dimension d
+  - Agents are myopic and short-lived (each makes one selection), so learning is shared
+    across agents rather than privately accumulated
   failure_modes:
-  - If the initial subsidy phase is too short relative to d, the underrepresented group's data remains
-    insufficient after subsidies end, reverting to perpetual underestimation
-  - With multiple intersecting subgroups, compounding imbalances can defeat the two-group analysis and
-    require joint subsidy schedules
-  - The Rooney Rule variant (forced quota) can cause reverse discrimination against skilled majority members,
-    requiring temporary implementation
-  - If agents are long-lived and can internally correct their own learning, the shared-history assumption
-    and the feedback loop dynamics change fundamentally
+  - If the initial subsidy phase is too short relative to d, the underrepresented
+    group's data remains insufficient after subsidies end, reverting to perpetual
+    underestimation
+  - With multiple intersecting subgroups, compounding imbalances can defeat the two-group
+    analysis and require joint subsidy schedules
+  - The Rooney Rule variant (forced quota) can cause reverse discrimination against
+    skilled majority members, requiring temporary implementation
+  - If agents are long-lived and can internally correct their own learning, the shared-history
+    assumption and the feedback loop dynamics change fundamentally
 sources:
 - id: ARXIV-2010.01079
-  title: 'On Statistical Discrimination as a Failure of Social Learning: A Multi-Armed Bandit Approach'
+  title: 'On Statistical Discrimination as a Failure of Social Learning: A Multi-Armed
+    Bandit Approach'
   url: https://arxiv.org/abs/2010.01079
 solves:
 - P-on-statistical-discrimination-as-a-failure-of-social-lea
@@ -169,7 +193,19 @@ uses:
 breaks_obstacle:
 - self_reinforcing_data_scarcity_feedback_loop
 - linear_regret_from_population_imbalance
-depends_on: []
+depends_on:
+- id: ARXIV-2008.12032
+  span: s:002
+- id: ARXIV-2006.00581
+  span: s:002
+- id: W2123931028
+  span: s:002
+- id: W3123807625
+  span: s:002
+- id: PMC-4781395
+  span: s:002
+- id: W3123190515
+  span: s:002
 combines_with:
 - ARXIV-2510.20606
 provenance:

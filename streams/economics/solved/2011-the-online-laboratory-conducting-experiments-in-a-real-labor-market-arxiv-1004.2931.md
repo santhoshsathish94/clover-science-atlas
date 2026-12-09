@@ -12,138 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 74e2ff6a1effd687bb79d69532477199eaf7b40d6e010b6acb64091dea1b43ba
-one_sentence_insight: Embedding randomized experiments inside existing online labor markets leverages
-  built-in trust, payment, and anti-collusion infrastructure to produce valid causal evidence at scale.
-the_trick: Rather than building a dedicated experimental platform, the authors posted experiments as ordinary
-  job listings on Amazon's Mechanical Turk, which already provided escrow-backed individual-specific payments,
-  CAPTCHA identity verification, reputation systems, and communication prevention. This let researchers
-  inherit all trust and internal-validity machinery from the market, freeing them to focus purely on randomization
-  and causal identification while accessing a large, diverse, experiment-naïve subject pool.
-counterfactual: Without an existing labor market's infrastructure, researchers face a chicken-and-egg
-  problem—subjects won't join a platform with no experiments, and experimenters won't post without subjects—while
-  also needing to independently solve payment trust, identity verification, and collusion prevention from
-  scratch.
+one_sentence_insight: Embedding randomized experiments inside existing online labor
+  markets leverages built-in trust, payment, and anti-collusion infrastructure to
+  produce valid causal evidence at scale.
+the_trick: Rather than building a dedicated experimental platform, the authors posted
+  experiments as ordinary job listings on Amazon's Mechanical Turk, which already
+  provided escrow-backed individual-specific payments, CAPTCHA identity verification,
+  reputation systems, and communication prevention. This let researchers inherit all
+  trust and internal-validity machinery from the market, freeing them to focus purely
+  on randomization and causal identification while accessing a large, diverse, experiment-naïve
+  subject pool.
+counterfactual: Without an existing labor market's infrastructure, researchers face
+  a chicken-and-egg problem—subjects won't join a platform with no experiments, and
+  experimenters won't post without subjects—while also needing to independently solve
+  payment trust, identity verification, and collusion prevention from scratch.
 enabling_conditions:
-- An established online labor market with a large, diverse, experiment-naïve workforce already in place
-- Built-in escrow payment system enabling individual-specific compensation without researcher-managed
-  trust
+- An established online labor market with a large, diverse, experiment-naïve workforce
+  already in place
+- Built-in escrow payment system enabling individual-specific compensation without
+  researcher-managed trust
 - CAPTCHA and account-verification mechanisms ensuring subjects are real, unique humans
 - Platform-level communication prevention controls that block subject-to-subject collusion
 - Reputation systems that enforce rule compliance without experimenter oversight
 problem_structure:
-  objects: Human subjects recruited from an online labor market, randomized treatment assignments, payoff-determining
-    choice architectures (e.g., gain vs. loss frames, prisoner's dilemma strategy pairs, wage-offer schedules),
-    and market-mediated payment and identity infrastructure.
-  unknown: Causal behavioral responses—preference reversals, cooperation rates, labor-supply elasticities—identified
-    through randomized controlled comparisons between treatment and control groups.
-  constraints: Subjects must be real unique individuals who cannot communicate or collude; payments must
-    be individual-specific and escrow-backed; treatment assignment must be random and concealed from subjects
-    until after arrival; the experimental task must be completable remotely without physical co-presence.
-  objective: Produce internally valid causal estimates of behavioral parameters (preference reversals,
-    cooperation probabilities, labor-supply slopes) while maximizing external validity by using a diverse,
-    economically motivated subject pool.
-  regime: Large-sample regime with hundreds of anonymous, independent subjects recruited from a general-population
-    online workforce; each subject participates in at most one experiment session with no repeated interaction.
-  invariants: Random assignment ensures treatment groups are statistically equivalent ex ante; individual-specific
-    payments prevent double participation; communication prevention ensures independence across subjects;
-    the market's identity verification ensures each subject is a unique real person.
+  objects: Human subjects recruited from an online labor market, randomized treatment
+    assignments, payoff-determining choice architectures (e.g., gain vs. loss frames,
+    prisoner's dilemma strategy pairs, wage-offer schedules), and market-mediated
+    payment and identity infrastructure.
+  unknown: Causal behavioral responses—preference reversals, cooperation rates, labor-supply
+    elasticities—identified through randomized controlled comparisons between treatment
+    and control groups.
+  constraints: Subjects must be real unique individuals who cannot communicate or
+    collude; payments must be individual-specific and escrow-backed; treatment assignment
+    must be random and concealed from subjects until after arrival; the experimental
+    task must be completable remotely without physical co-presence.
+  objective: Produce internally valid causal estimates of behavioral parameters (preference
+    reversals, cooperation probabilities, labor-supply slopes) while maximizing external
+    validity by using a diverse, economically motivated subject pool.
+  regime: Large-sample regime with hundreds of anonymous, independent subjects recruited
+    from a general-population online workforce; each subject participates in at most
+    one experiment session with no repeated interaction.
+  invariants: Random assignment ensures treatment groups are statistically equivalent
+    ex ante; individual-specific payments prevent double participation; communication
+    prevention ensures independence across subjects; the market's identity verification
+    ensures each subject is a unique real person.
 failed_attempts:
-- approach: Purpose-built online experiment platforms (e.g., dedicated web-based lab sites)
+- approach: Purpose-built online experiment platforms (e.g., dedicated web-based lab
+    sites)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Dedicated platforms faced a chicken-and-egg problem where few subjects would register
-    without many experiments available, and few experimenters would post without many subjects, making
-    it impossible to bootstrap a viable user base.
+  why_it_failed: Dedicated platforms faced a chicken-and-egg problem where few subjects
+    would register without many experiments available, and few experimenters would
+    post without many subjects, making it impossible to bootstrap a viable user base.
   span: s:014
-- approach: University student-pool laboratory experiments using computer-mediated tools
+- approach: University student-pool laboratory experiments using computer-mediated
+    tools
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Student subject pools are small, homogeneous, and highly experiment-savvy, producing
-    experimenter effects where subjects try to produce expected results, or John Henry effects where subjects
-    overexert because they treat the game as a competitive contest, confounding causal identification.
+  why_it_failed: Student subject pools are small, homogeneous, and highly experiment-savvy,
+    producing experimenter effects where subjects try to produce expected results,
+    or John Henry effects where subjects overexert because they treat the game as
+    a competitive contest, confounding causal identification.
   span: s:017
-- approach: Ad-hoc online recruitment via email, instant messenger, or voice-over-IP without a labor market
-    intermediary
+- approach: Ad-hoc online recruitment via email, instant messenger, or voice-over-IP
+    without a labor market intermediary
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Although communication and electronic banking tools already existed, conducting valid
-    experiments outside established markets remained impractical because trust could not be established—subjects
-    had no assurance of payment, and experimenters had no assurance of subject identity, uniqueness, or
-    non-collusion.
+  why_it_failed: Although communication and electronic banking tools already existed,
+    conducting valid experiments outside established markets remained impractical
+    because trust could not be established—subjects had no assurance of payment, and
+    experimenters had no assurance of subject identity, uniqueness, or non-collusion.
   span: s:020
 operator_interface:
   requires:
-  - An existing two-sided marketplace with built-in reputation, escrow, identity-verification, and anti-collusion
-    infrastructure
-  - A task amenable to remote completion without physical co-presence or long-term iterative interaction
+  - An existing two-sided marketplace with built-in reputation, escrow, identity-verification,
+    and anti-collusion infrastructure
+  - A task amenable to remote completion without physical co-presence or long-term
+    iterative interaction
   - Randomizable treatment assignment at the point of subject arrival
   produces:
-  - Internally valid randomized controlled experiment with causal identification, executed at scale with
-    external validity from a diverse, experiment-naïve population
-  - Replicable experimental paradigm transferable across domains without rebuilding trust infrastructure
+  - Internally valid randomized controlled experiment with causal identification,
+    executed at scale with external validity from a diverse, experiment-naïve population
+  - Replicable experimental paradigm transferable across domains without rebuilding
+    trust infrastructure
   conflicts_with:
   - Experiments requiring long-term repeated interaction between subjects
-  - Experiments requiring physical presence or deep domain-specific expertise unavailable in a general
-    labor pool
-  - Settings where subjects must be informed of experimental context (deception-free requirement conflicts
-    with market framing)
+  - Experiments requiring physical presence or deep domain-specific expertise unavailable
+    in a general labor pool
+  - Settings where subjects must be informed of experimental context (deception-free
+    requirement conflicts with market framing)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a multi-constraint experimental design problem (recruitment, trust, payment,
-    identity, collusion prevention) to a single-constraint causal identification problem by embedding
-    the experiment inside a pre-existing marketplace whose infrastructure already satisfies all non-causal
-    constraints.
+  abstract_form: 'Reduce a multi-constraint experimental design problem (recruitment,
+    trust, payment, identity, collusion prevention) to a single-constraint causal
+    identification problem by embedding the experiment inside a pre-existing marketplace
+    whose infrastructure already satisfies all non-causal constraints.
 
     '
-  before_state: 'A researcher needs to run a controlled randomized experiment but faces a coupled system
-    of unsolved sub-problems: recruiting a diverse subject pool, ensuring subjects trust that payments
-    will arrive, verifying subject identity, preventing collusion and communication among participants,
-    and avoiding experimenter-demand effects from experiment-savvy volunteers. No single existing tool
-    solves all sub-problems simultaneously, and purpose-built platforms face a bilateral chicken-and-egg
-    adoption failure.
+  before_state: 'A researcher needs to run a controlled randomized experiment but
+    faces a coupled system of unsolved sub-problems: recruiting a diverse subject
+    pool, ensuring subjects trust that payments will arrive, verifying subject identity,
+    preventing collusion and communication among participants, and avoiding experimenter-demand
+    effects from experiment-savvy volunteers. No single existing tool solves all sub-problems
+    simultaneously, and purpose-built platforms face a bilateral chicken-and-egg adoption
+    failure.
 
     '
-  obstacle: 'The trust and verification sub-problems are mutually reinforcing and individually intractable
-    for a standalone experimenter: strangers cannot verify each other''s identity or commitment without
-    a third-party enforcement layer, and building that layer from scratch requires solving the chicken-and-egg
-    adoption problem (no subjects without experiments, no experiments without subjects).
+  obstacle: 'The trust and verification sub-problems are mutually reinforcing and
+    individually intractable for a standalone experimenter: strangers cannot verify
+    each other''s identity or commitment without a third-party enforcement layer,
+    and building that layer from scratch requires solving the chicken-and-egg adoption
+    problem (no subjects without experiments, no experiments without subjects).
 
     '
-  transformation: 'Map the experiment onto an existing marketplace that already enforces reputation, escrow-backed
-    individual-specific payments, identity verification (e.g., CAPTCHA, account screening), and anti-collusion
-    controls. The marketplace''s pre-existing infrastructure absorbs all trust, recruitment, payment,
-    and identity sub-problems, leaving only the causal identification layer (randomized treatment assignment
-    and outcome measurement) for the researcher to design.
+  transformation: 'Map the experiment onto an existing marketplace that already enforces
+    reputation, escrow-backed individual-specific payments, identity verification
+    (e.g., CAPTCHA, account screening), and anti-collusion controls. The marketplace''s
+    pre-existing infrastructure absorbs all trust, recruitment, payment, and identity
+    sub-problems, leaving only the causal identification layer (randomized treatment
+    assignment and outcome measurement) for the researcher to design.
 
     '
-  invariant_exploited: 'The marketplace''s incentive-alignment invariant: participants are already engaged
-    in consequential economic activity under the platform''s enforcement regime, so their behavior reflects
-    real decision-making frames rather than experimental-demand artifacts, and the platform''s sunk-cost
-    reputation mechanisms substitute for the researcher''s inability to build trust from zero.
+  invariant_exploited: 'The marketplace''s incentive-alignment invariant: participants
+    are already engaged in consequential economic activity under the platform''s enforcement
+    regime, so their behavior reflects real decision-making frames rather than experimental-demand
+    artifacts, and the platform''s sunk-cost reputation mechanisms substitute for
+    the researcher''s inability to build trust from zero.
 
     '
-  cost_paid: 'Loss of control over subject demographics and task context (the researcher inherits whatever
-    population the marketplace attracts); inability to require long-term interaction or physical presence;
-    potential external-validity concerns about whether marketplace subjects represent broader populations;
-    the marketplace''s own fee structure and terms-of-service constrain experimental design flexibility.
+  cost_paid: 'Loss of control over subject demographics and task context (the researcher
+    inherits whatever population the marketplace attracts); inability to require long-term
+    interaction or physical presence; potential external-validity concerns about whether
+    marketplace subjects represent broader populations; the marketplace''s own fee
+    structure and terms-of-service constrain experimental design flexibility.
 
     '
   preconditions:
-  - A pre-existing two-sided marketplace with active participants, reputation systems, and payment escrow
-    must exist before the experiment can be embedded
-  - The experimental task must be decomposable into discrete, remotely completable units compatible with
-    the marketplace's task-posting interface
-  - The researcher must be able to implement randomized treatment assignment at the point of subject arrival
-    within the marketplace's workflow
+  - A pre-existing two-sided marketplace with active participants, reputation systems,
+    and payment escrow must exist before the experiment can be embedded
+  - The experimental task must be decomposable into discrete, remotely completable
+    units compatible with the marketplace's task-posting interface
+  - The researcher must be able to implement randomized treatment assignment at the
+    point of subject arrival within the marketplace's workflow
   failure_modes:
-  - If the marketplace lacks robust identity verification or anti-collusion controls, internal validity
-    is compromised by multiple participation or subject communication
-  - If the experimental task requires sustained multi-round interaction or physical co-presence, the marketplace's
-    discrete-task architecture cannot support it
-  - If the marketplace population is too homogeneous or too small, external validity and statistical power
-    degrade below useful thresholds
-  - If subjects discover they are in an experiment and the marketplace framing was essential to naturalistic
-    behavior, experimenter-demand effects re-emerge
+  - If the marketplace lacks robust identity verification or anti-collusion controls,
+    internal validity is compromised by multiple participation or subject communication
+  - If the experimental task requires sustained multi-round interaction or physical
+    co-presence, the marketplace's discrete-task architecture cannot support it
+  - If the marketplace population is too homogeneous or too small, external validity
+    and statistical power degrade below useful thresholds
+  - If subjects discover they are in an experiment and the marketplace framing was
+    essential to naturalistic behavior, experimenter-demand effects re-emerge
 sources:
 - id: ARXIV-1004.2931
   title: 'The online laboratory: conducting experiments in a real labor market'
@@ -156,7 +175,9 @@ uses:
 breaks_obstacle:
 - bilateral-trust-chicken-and-egg
 - subject-recruitment-and-payment-verification
-depends_on: []
+depends_on:
+- id: W3122247972
+  span: s:021
 combines_with:
 - W4224990248
 provenance:

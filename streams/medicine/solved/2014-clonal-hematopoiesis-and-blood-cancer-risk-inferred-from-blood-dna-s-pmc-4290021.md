@@ -12,129 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0a396440f2b1c3dd144ada79f30ed68ce847b50c80f3778b630cdd67a21c2378
-one_sentence_insight: Somatic mutations in DNMT3A, TET2, and ASXL1 detected in peripheral blood DNA years
-  before diagnosis predict hematologic cancer with a hazard ratio of 12.9.
-the_trick: 'The authors exploited allelic fractions in whole-exome sequencing data from 12,380 unselected
-  individuals: a somatic mutation present in only a subset of blood cells appears at less than 50% of
-  sequencing reads, whereas an inherited germline variant appears at approximately 50%. This allelic-fraction
-  threshold cleanly separates acquired from inherited mutations without requiring paired tumor-normal
+one_sentence_insight: Somatic mutations in DNMT3A, TET2, and ASXL1 detected in peripheral
+  blood DNA years before diagnosis predict hematologic cancer with a hazard ratio
+  of 12.9.
+the_trick: 'The authors exploited allelic fractions in whole-exome sequencing data
+  from 12,380 unselected individuals: a somatic mutation present in only a subset
+  of blood cells appears at less than 50% of sequencing reads, whereas an inherited
+  germline variant appears at approximately 50%. This allelic-fraction threshold cleanly
+  separates acquired from inherited mutations without requiring paired tumor-normal
   tissue, enabling population-scale screening for preclinical clonal expansions.'
-counterfactual: Without the allelic-fraction strategy, somatic mutations in blood DNA could not be distinguished
-  from inherited germline variants in single unpaired samples, leaving the preclinical phase of hematologic
-  cancer—where stem-cell clones carry driver mutations but remain subclinical—invisible to clinicians.
+counterfactual: Without the allelic-fraction strategy, somatic mutations in blood
+  DNA could not be distinguished from inherited germline variants in single unpaired
+  samples, leaving the preclinical phase of hematologic cancer—where stem-cell clones
+  carry driver mutations but remain subclinical—invisible to clinicians.
 enabling_conditions:
-- Whole-exome sequencing of large unselected population cohorts (12,380 individuals) with sufficient read
-  depth to resolve allelic fractions
-- Availability of national longitudinal health registers (Swedish patient registries) enabling 2-to-7-year
-  outcome linkage without additional clinical visits
-- Diploid genome architecture ensuring heterozygous germline variants cluster near 50% allelic fraction,
-  providing a clean separation threshold from sub-50% somatic signals
+- Whole-exome sequencing of large unselected population cohorts (12,380 individuals)
+  with sufficient read depth to resolve allelic fractions
+- Availability of national longitudinal health registers (Swedish patient registries)
+  enabling 2-to-7-year outcome linkage without additional clinical visits
+- Diploid genome architecture ensuring heterozygous germline variants cluster near
+  50% allelic fraction, providing a clean separation threshold from sub-50% somatic
+  signals
 problem_structure:
-  objects: Somatic point mutations in blood-derived DNA, each characterized by gene identity, functional
-    consequence (missense, nonsense, frame-shift, splice-site), and allelic fraction in a sequencing sample
-    from an individual's peripheral blood.
-  unknown: The set of individuals carrying clonally expanded hematopoietic stem-cell populations with
-    driver mutations (clonal hematopoiesis) and the prospective hazard ratio for subsequent hematologic
-    malignancy among those individuals versus mutation-free controls.
-  constraints: Somatic mutations are present in only a fraction f < 1 of cells, yielding allelic fractions
-    below 50%; germline variants are present in all cells at ~50%. No paired tumor tissue is available.
-    Mutational variables must be controlled for age and smoking to avoid confounding. Single-cell resolution
-    is unavailable, so co-occurrence of mutations in the same cell cannot be determined.
-  objective: Identify somatic driver mutations from unpaired blood DNA at population scale, classify individuals
-    as having clonal hematopoiesis, and quantify the prospective hazard ratio for hematologic cancer diagnosis.
-  regime: Population-scale cohort (N ≈ 12,000) with mean follow-up of 2–7 years; mutation detection operates
-    at low allelic fractions (typically < 0.30) requiring deep sequencing; disease prevalence regime is
-    preclinical with ~1% annual conversion rate.
-  invariants: Allelic fraction of a heterozygous germline variant remains approximately 0.50 regardless
-    of sequencing depth or cohort size; allelic fraction of a somatic mutation scales linearly with the
-    fraction of mutant cells (f/2 for heterozygous diploid); driver-gene identity (DNMT3A, TET2, ASXL1)
-    is invariant across individuals once clonal expansion occurs.
+  objects: Somatic point mutations in blood-derived DNA, each characterized by gene
+    identity, functional consequence (missense, nonsense, frame-shift, splice-site),
+    and allelic fraction in a sequencing sample from an individual's peripheral blood.
+  unknown: The set of individuals carrying clonally expanded hematopoietic stem-cell
+    populations with driver mutations (clonal hematopoiesis) and the prospective hazard
+    ratio for subsequent hematologic malignancy among those individuals versus mutation-free
+    controls.
+  constraints: Somatic mutations are present in only a fraction f < 1 of cells, yielding
+    allelic fractions below 50%; germline variants are present in all cells at ~50%.
+    No paired tumor tissue is available. Mutational variables must be controlled for
+    age and smoking to avoid confounding. Single-cell resolution is unavailable, so
+    co-occurrence of mutations in the same cell cannot be determined.
+  objective: Identify somatic driver mutations from unpaired blood DNA at population
+    scale, classify individuals as having clonal hematopoiesis, and quantify the prospective
+    hazard ratio for hematologic cancer diagnosis.
+  regime: Population-scale cohort (N ≈ 12,000) with mean follow-up of 2–7 years; mutation
+    detection operates at low allelic fractions (typically < 0.30) requiring deep
+    sequencing; disease prevalence regime is preclinical with ~1% annual conversion
+    rate.
+  invariants: Allelic fraction of a heterozygous germline variant remains approximately
+    0.50 regardless of sequencing depth or cohort size; allelic fraction of a somatic
+    mutation scales linearly with the fraction of mutant cells (f/2 for heterozygous
+    diploid); driver-gene identity (DNMT3A, TET2, ASXL1) is invariant across individuals
+    once clonal expansion occurs.
 failed_attempts:
 - approach: Cytogenetic analysis for large chromosomal abnormalities in blood cells
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Traditional cytogenetic methods could only detect large chromosomal abnormalities, which
-    were present in approximately 2% of elderly individuals, and completely missed somatic point mutations
-    that drove clonal expansion without producing visible chromosomal changes.
+  why_it_failed: Traditional cytogenetic methods could only detect large chromosomal
+    abnormalities, which were present in approximately 2% of elderly individuals,
+    and completely missed somatic point mutations that drove clonal expansion without
+    producing visible chromosomal changes.
   span: s:006
-- approach: Single-sample somatic mutation calling without allelic-fraction-based filtering
+- approach: Single-sample somatic mutation calling without allelic-fraction-based
+    filtering
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Distinguishing somatic mutations from inherited germline variants in a single blood sample
-    was analytically intractable because somatic mutations would be present in only a fraction of cells,
-    and without a strategy to exploit allelic fractions, researchers could not systematically screen large
-    cohorts for preclinical clonal expansions.
+  why_it_failed: Distinguishing somatic mutations from inherited germline variants
+    in a single blood sample was analytically intractable because somatic mutations
+    would be present in only a fraction of cells, and without a strategy to exploit
+    allelic fractions, researchers could not systematically screen large cohorts for
+    preclinical clonal expansions.
   span: s:009
 operator_interface:
   requires:
   - Per-locus read-count or allele-fraction data from a mixed-cell-population sample
-  - A known or assumed baseline allelic fraction for the null (germline / non-clonal) state
+  - A known or assumed baseline allelic fraction for the null (germline / non-clonal)
+    state
   - Longitudinal outcome data linked to the same individuals for risk calibration
   produces:
-  - A ranked list of putative somatic variants distinguished from germline by allelic-fraction deviation
-  - A binary or graded clonal-expansion flag per individual based on presence of variants in known driver
-    loci
-  - A hazard-ratio estimate linking clonal-expansion status to downstream adverse outcomes
+  - A ranked list of putative somatic variants distinguished from germline by allelic-fraction
+    deviation
+  - A binary or graded clonal-expansion flag per individual based on presence of variants
+    in known driver loci
+  - A hazard-ratio estimate linking clonal-expansion status to downstream adverse
+    outcomes
   conflicts_with:
-  - When the clonal fraction approaches 1.0 (near-complete clonal dominance), allelic fraction converges
-    to the germline baseline and the operator loses discriminating power
-  - When sequencing depth is too low to resolve allelic fractions significantly below 0.5 with confidence
+  - When the clonal fraction approaches 1.0 (near-complete clonal dominance), allelic
+    fraction converges to the germline baseline and the operator loses discriminating
+    power
+  - When sequencing depth is too low to resolve allelic fractions significantly below
+    0.5 with confidence
 operator_card:
   operator_class: density_increment
-  abstract_form: 'Detect a subpopulation-specific signal by identifying a measurable quantity (allelic
-    fraction) that deviates from its population-level baseline (germline ≈ 0.5) in a direction and magnitude
-    consistent with a minority-cell origin, then aggregate per-individual flags into a longitudinal risk
-    estimate.
+  abstract_form: 'Detect a subpopulation-specific signal by identifying a measurable
+    quantity (allelic fraction) that deviates from its population-level baseline (germline
+    ≈ 0.5) in a direction and magnitude consistent with a minority-cell origin, then
+    aggregate per-individual flags into a longitudinal risk estimate.
 
     '
-  before_state: 'A heterogeneous mixture of cells in which a subclone carrying a novel variant has expanded
-    to occupy an unknown but sub-majority fraction of the population; the variant is indistinguishable
-    from inherited variants using single-sample data without a paired reference.
+  before_state: 'A heterogeneous mixture of cells in which a subclone carrying a novel
+    variant has expanded to occupy an unknown but sub-majority fraction of the population;
+    the variant is indistinguishable from inherited variants using single-sample data
+    without a paired reference.
 
     '
-  obstacle: 'The signal (a somatic variant present in only a fraction of cells) is confounded with a much
-    more common nuisance signal (germline variants present in all cells at a predictable baseline fraction),
-    and no paired reference sample exists to subtract the nuisance.
+  obstacle: 'The signal (a somatic variant present in only a fraction of cells) is
+    confounded with a much more common nuisance signal (germline variants present
+    in all cells at a predictable baseline fraction), and no paired reference sample
+    exists to subtract the nuisance.
 
     '
-  transformation: 'For each locus, compute the observed allelic fraction from read counts; flag as candidate
-    somatic any variant whose allelic fraction is significantly below the germline baseline (≈ 0.5), consistent
-    with a subclonal cell fraction f < 1 yielding expected fraction f/2 < 0.5. Aggregate flagged loci
-    per individual into a clonal-expansion indicator, then regress downstream outcome incidence on this
-    indicator with age and sex adjustment.
+  transformation: 'For each locus, compute the observed allelic fraction from read
+    counts; flag as candidate somatic any variant whose allelic fraction is significantly
+    below the germline baseline (≈ 0.5), consistent with a subclonal cell fraction
+    f < 1 yielding expected fraction f/2 < 0.5. Aggregate flagged loci per individual
+    into a clonal-expansion indicator, then regress downstream outcome incidence on
+    this indicator with age and sex adjustment.
 
     '
-  invariant_exploited: 'A heterozygous variant present in all cells must have allelic fraction ≈ 0.5;
-    a variant present in only a fraction f of cells must have allelic fraction = f/2 < 0.5. This strict
-    inequality is invariant to sequencing depth (given sufficient depth to resolve the fraction) and provides
-    a noise-free algebraic separation between clonal and subclonal signals without requiring a paired
-    reference.
+  invariant_exploited: 'A heterozygous variant present in all cells must have allelic
+    fraction ≈ 0.5; a variant present in only a fraction f of cells must have allelic
+    fraction = f/2 < 0.5. This strict inequality is invariant to sequencing depth
+    (given sufficient depth to resolve the fraction) and provides a noise-free algebraic
+    separation between clonal and subclonal signals without requiring a paired reference.
 
     '
-  cost_paid: 'Requires high-depth whole-exome or whole-genome sequencing per individual (thousands of
-    individuals for population-scale prevalence estimation); requires longitudinal health-register linkage
-    for outcome ascertainment; cannot resolve whether multiple flagged mutations co-occur in the same
-    cell (bulk averaging); absolute risk of progression remains modest (~1%/yr), limiting immediate clinical
+  cost_paid: 'Requires high-depth whole-exome or whole-genome sequencing per individual
+    (thousands of individuals for population-scale prevalence estimation); requires
+    longitudinal health-register linkage for outcome ascertainment; cannot resolve
+    whether multiple flagged mutations co-occur in the same cell (bulk averaging);
+    absolute risk of progression remains modest (~1%/yr), limiting immediate clinical
     utility.
 
     '
   preconditions:
-  - Sequencing depth sufficient to resolve allelic fractions significantly below 0.5 (typically ≥ 30×
-    coverage)
-  - A well-characterized baseline allelic-fraction distribution for germline heterozygous variants in
-    the same sequencing platform
-  - Longitudinal outcome data (cancer incidence) linked to the same individuals with sufficient follow-up
-    duration
-  - The subclonal population must occupy a detectable fraction of the sampled cells (not vanishingly rare)
+  - Sequencing depth sufficient to resolve allelic fractions significantly below 0.5
+    (typically ≥ 30× coverage)
+  - A well-characterized baseline allelic-fraction distribution for germline heterozygous
+    variants in the same sequencing platform
+  - Longitudinal outcome data (cancer incidence) linked to the same individuals with
+    sufficient follow-up duration
+  - The subclonal population must occupy a detectable fraction of the sampled cells
+    (not vanishingly rare)
   failure_modes:
-  - If the clonal fraction f approaches 1.0, the allelic fraction converges to 0.5 and the variant becomes
-    indistinguishable from germline (loss of discriminating power at near-complete clonal dominance)
-  - If sequencing depth is insufficient, sampling noise in read counts makes it impossible to distinguish
-    a true subclonal fraction from germline baseline
-  - Bulk averaging cannot determine whether multiple flagged mutations reside in the same cell or in different
-    subclones, conflating independent clonal expansions
-  - Cannot distinguish whether the detected clonal expansion is a direct causal driver of disease or merely
-    a correlate of age-related stem-cell attrition
+  - If the clonal fraction f approaches 1.0, the allelic fraction converges to 0.5
+    and the variant becomes indistinguishable from germline (loss of discriminating
+    power at near-complete clonal dominance)
+  - If sequencing depth is insufficient, sampling noise in read counts makes it impossible
+    to distinguish a true subclonal fraction from germline baseline
+  - Bulk averaging cannot determine whether multiple flagged mutations reside in the
+    same cell or in different subclones, conflating independent clonal expansions
+  - Cannot distinguish whether the detected clonal expansion is a direct causal driver
+    of disease or merely a correlate of age-related stem-cell attrition
 sources:
 - id: PMC-4290021
   title: Clonal Hematopoiesis and Blood-Cancer Risk Inferred from Blood DNA Sequence
@@ -147,7 +170,19 @@ uses:
 breaks_obstacle:
 - somatic-vs-germline-indistinguishability-without-paired-tissue
 - subclinical-clonal-expansion-invisible-to-cytogenetics
-depends_on: []
+depends_on:
+- id: W2132260239
+  span: s:003
+- id: PMC-2819840
+  span: s:003
+- id: PMC-3128492
+  span: s:003
+- id: PMC-7116650
+  span: s:003
+- id: PMC-2852313
+  span: s:003
+- id: PMC-4356534
+  span: s:003
 combines_with: []
 provenance:
   memory_snapshot_sha: c54f057ba6e7

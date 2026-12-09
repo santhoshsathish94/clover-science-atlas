@@ -12,134 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: adf192b02a6e73149d27dfd20afaae226cc79f4a15608bf5477a302adf2bba8c
-one_sentence_insight: Targeted laboratory protocols—shatter libraries, transposon insertions, and alternative
-  chemistries—closed 341 euchromatic gaps by attacking secondary structures and repeats that standard
-  shotgun sequencing could not penetrate.
-the_trick: Instead of simply increasing shotgun coverage depth, the team deployed a battery of specialized
-  wet-lab protocols—shatter libraries with 100–300 bp inserts, transposon insertion sequencing, primer
-  walking with alternative buffers and enzymes, and PCR-based adjacency inference—each designed to bypass
-  a specific physical or chemical barrier that blocked standard sequencing. Independent quality assessment
-  via re-sequencing random clone samples and cross-checking against cDNA and fosmid links provided a second
-  layer of validation that caught residual errors.
-counterfactual: Without these specialized gap-closing strategies, the euchromatic genome would have remained
-  fragmented with far more gaps and error rates too high for reliable gene annotation. The 2.85-billion-nucleotide
-  reference with only 341 gaps would not have been achievable, crippling downstream biomedical research
-  that depends on a contiguous, high-accuracy sequence.
+one_sentence_insight: Targeted laboratory protocols—shatter libraries, transposon
+  insertions, and alternative chemistries—closed 341 euchromatic gaps by attacking
+  secondary structures and repeats that standard shotgun sequencing could not penetrate.
+the_trick: Instead of simply increasing shotgun coverage depth, the team deployed
+  a battery of specialized wet-lab protocols—shatter libraries with 100–300 bp inserts,
+  transposon insertion sequencing, primer walking with alternative buffers and enzymes,
+  and PCR-based adjacency inference—each designed to bypass a specific physical or
+  chemical barrier that blocked standard sequencing. Independent quality assessment
+  via re-sequencing random clone samples and cross-checking against cDNA and fosmid
+  links provided a second layer of validation that caught residual errors.
+counterfactual: Without these specialized gap-closing strategies, the euchromatic
+  genome would have remained fragmented with far more gaps and error rates too high
+  for reliable gene annotation. The 2.85-billion-nucleotide reference with only 341
+  gaps would not have been achievable, crippling downstream biomedical research that
+  depends on a contiguous, high-accuracy sequence.
 enabling_conditions:
-- Availability of BAC and fosmid clone libraries providing physical tiling of the genome
-- Ability to construct shatter libraries with very small inserts (100–300 bp) that bypass secondary structures
-- Transposon-based random insertion into plasmids to create alternative sequencing start points
-- PCR and linking information (fosmid end-pairs, cDNA alignments) to infer adjacency across unspanned
-  gaps
+- Availability of BAC and fosmid clone libraries providing physical tiling of the
+  genome
+- Ability to construct shatter libraries with very small inserts (100–300 bp) that
+  bypass secondary structures
+- Transposon-based random insertion into plasmids to create alternative sequencing
+  start points
+- PCR and linking information (fosmid end-pairs, cDNA alignments) to infer adjacency
+  across unspanned gaps
 - Independent re-sequencing of random clone samples for error-rate estimation
-- Comparison with chimpanzee draft genome to distinguish true deletions from sequencing errors
+- Comparison with chimpanzee draft genome to distinguish true deletions from sequencing
+  errors
 problem_structure:
-  objects: BAC and fosmid clone assemblies, shotgun sequence reads, small-insert plasmid libraries, transposon
-    insertion libraries, cDNA/EST alignments, and fosmid end-pair links forming a physical tiling path
-    across each chromosome.
-  unknown: The complete, high-accuracy nucleotide sequence of the euchromatic genome with minimal gaps
-    and quantified error rates per 100 kb.
-  constraints: Certain DNA regions form secondary structures (inverted repeats, hairpins) that block polymerase
-    progression; highly repetitive elements (alpha satellites, TTAGGG hexamers, segmental duplications
-    up to 300 kb) prevent unambiguous overlap detection; human polymorphism confounds error detection
-    since genuine variation mimics sequencing errors.
-  objective: Maximize the fraction of euchromatic sequence closed with gaps while minimizing per-100-kb
-    error rates, validated by independent re-sequencing and cross-species comparison.
-  regime: Finite-sample finishing regime on a ~3-billion-base genome where 6–10-fold shotgun coverage
-    is sufficient for initial assembly but insufficient for gap closure in structurally difficult regions.
-  invariants: The physical tiling path of BAC clones along each chromosome is fixed; each base's quality
-    score reflects its underlying shotgun data; the euchromatic/heterochromatic boundary defines the scope;
-    total euchromatic length is approximately 2.85 billion nucleotides.
+  objects: BAC and fosmid clone assemblies, shotgun sequence reads, small-insert plasmid
+    libraries, transposon insertion libraries, cDNA/EST alignments, and fosmid end-pair
+    links forming a physical tiling path across each chromosome.
+  unknown: The complete, high-accuracy nucleotide sequence of the euchromatic genome
+    with minimal gaps and quantified error rates per 100 kb.
+  constraints: Certain DNA regions form secondary structures (inverted repeats, hairpins)
+    that block polymerase progression; highly repetitive elements (alpha satellites,
+    TTAGGG hexamers, segmental duplications up to 300 kb) prevent unambiguous overlap
+    detection; human polymorphism confounds error detection since genuine variation
+    mimics sequencing errors.
+  objective: Maximize the fraction of euchromatic sequence closed with gaps while
+    minimizing per-100-kb error rates, validated by independent re-sequencing and
+    cross-species comparison.
+  regime: Finite-sample finishing regime on a ~3-billion-base genome where 6–10-fold
+    shotgun coverage is sufficient for initial assembly but insufficient for gap closure
+    in structurally difficult regions.
+  invariants: The physical tiling path of BAC clones along each chromosome is fixed;
+    each base's quality score reflects its underlying shotgun data; the euchromatic/heterochromatic
+    boundary defines the scope; total euchromatic length is approximately 2.85 billion
+    nucleotides.
 failed_attempts:
 - approach: Standard shotgun sequencing with 6–10-fold coverage
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Standard shotgun coverage produced assemblies with gaps and low-quality regions in sequences
-    that were difficult to clone or highly repetitive, because the physical barriers (secondary structures,
-    repeats) were not overcome by simply adding more reads of the same type.
+  why_it_failed: Standard shotgun coverage produced assemblies with gaps and low-quality
+    regions in sequences that were difficult to clone or highly repetitive, because
+    the physical barriers (secondary structures, repeats) were not overcome by simply
+    adding more reads of the same type.
   span: s:004
 - approach: Primer walking from contig ends
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Primer walking failed abruptly when no suitable primer could be found due to repetitive
-    sequence near contig ends, or when sequencing chemistries could not penetrate secondary structures
-    such as inverted repeats, creating hard discontinuities in the assembly process.
+  why_it_failed: Primer walking failed abruptly when no suitable primer could be found
+    due to repetitive sequence near contig ends, or when sequencing chemistries could
+    not penetrate secondary structures such as inverted repeats, creating hard discontinuities
+    in the assembly process.
   span: s:005
 - approach: Hierarchical shotgun strategy for large repetitive regions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: In highly repetitive regions like centromeres, nearly identical alpha satellite repeats
-    made accurate overlap detection nearly impossible, rendering the hierarchical approach unable to determine
-    the correct arrangement of repeat units.
+  why_it_failed: In highly repetitive regions like centromeres, nearly identical alpha
+    satellite repeats made accurate overlap detection nearly impossible, rendering
+    the hierarchical approach unable to determine the correct arrangement of repeat
+    units.
   span: s:013
 - approach: Whole-genome shotgun approach for repetitive regions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Whole-genome shotgun compounded the repeat problem by struggling to distinguish between
-    similar repeats scattered across the genome, making it impossible to correctly place reads originating
-    from different copies of a repetitive element.
+  why_it_failed: Whole-genome shotgun compounded the repeat problem by struggling
+    to distinguish between similar repeats scattered across the genome, making it
+    impossible to correctly place reads originating from different copies of a repetitive
+    element.
   span: s:013
 operator_interface:
   requires:
-  - A fragmented assembly with identified gaps and low-quality regions in an otherwise anchored scaffold
-  - At least two independent experimental or computational strategies available for resolving each gap
-    type
-  - An external reference signal (e.g., transcript evidence, comparative data) for independent quality
-    validation
+  - A fragmented assembly with identified gaps and low-quality regions in an otherwise
+    anchored scaffold
+  - At least two independent experimental or computational strategies available for
+    resolving each gap type
+  - An external reference signal (e.g., transcript evidence, comparative data) for
+    independent quality validation
   produces:
   - A near-complete assembly with quantified residual error rate and validated coverage
-  - A classified gap inventory distinguishing polymorphic variation from assembly errors
+  - A classified gap inventory distinguishing polymorphic variation from assembly
+    errors
   conflicts_with:
-  - Regions where all available strategies fail due to near-identical long repeats exceeding the maximum
-    probe or insert length
+  - Regions where all available strategies fail due to near-identical long repeats
+    exceeding the maximum probe or insert length
   - Contexts where no external reference signal exists for independent quality validation
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Iteratively close gaps in a fragmented assembly by applying a cascade of independent,
-    progressively more specialized strategies to each unresolved region, then validate the result through
-    orthogonal evidence channels whose agreement distinguishes true signal from error.
+  abstract_form: 'Iteratively close gaps in a fragmented assembly by applying a cascade
+    of independent, progressively more specialized strategies to each unresolved region,
+    then validate the result through orthogonal evidence channels whose agreement
+    distinguishes true signal from error.
 
     '
-  before_state: 'A partially assembled representation with identified gaps and low-confidence regions,
-    where each gap has resisted at least one standard resolution strategy.
+  before_state: 'A partially assembled representation with identified gaps and low-confidence
+    regions, where each gap has resisted at least one standard resolution strategy.
 
     '
-  obstacle: 'Certain regions are structurally recalcitrant to any single strategy—secondary structures,
-    near-identical repeats, or cloning incompatibilities cause uniform failure of the default protocol,
-    and errors in the assembled output are confounded with genuine variation in the underlying system.
+  obstacle: 'Certain regions are structurally recalcitrant to any single strategy—secondary
+    structures, near-identical repeats, or cloning incompatibilities cause uniform
+    failure of the default protocol, and errors in the assembled output are confounded
+    with genuine variation in the underlying system.
 
     '
-  transformation: 'For each unresolved region, escalate through a sequence of independent strategies (each
-    with its own failure mode), combining their outputs probabilistically so that overall success probability
-    is 1 − ∏(1 − pᵢ). Then validate the assembled output by cross-referencing against independent data
-    channels (re-sequencing, transcript alignment, comparative analysis) to separate residual errors from
-    genuine variation.
+  transformation: 'For each unresolved region, escalate through a sequence of independent
+    strategies (each with its own failure mode), combining their outputs probabilistically
+    so that overall success probability is 1 − ∏(1 − pᵢ). Then validate the assembled
+    output by cross-referencing against independent data channels (re-sequencing,
+    transcript alignment, comparative analysis) to separate residual errors from genuine
+    variation.
 
     '
-  invariant_exploited: 'Statistical independence of failure modes across different strategies: when two
-    or more strategies fail on the same region for different structural reasons, their combined success
-    probability exceeds any individual strategy''s, and agreement across orthogonal evidence channels
-    provides a lower bound on true accuracy without requiring ground truth.
+  invariant_exploited: 'Statistical independence of failure modes across different
+    strategies: when two or more strategies fail on the same region for different
+    structural reasons, their combined success probability exceeds any individual
+    strategy''s, and agreement across orthogonal evidence channels provides a lower
+    bound on true accuracy without requiring ground truth.
 
     '
-  cost_paid: 'Substantial additional experimental throughput (re-sequencing, alternative library construction,
-    PCR validation) and computational effort for iterative assembly cycles; residual error rate of ~1.1
-    per 100 kb for small events and ~0.03 per 100 kb for large events; regions with near-identical repeats
-    exceeding maximum probe length remain unclosed.
+  cost_paid: 'Substantial additional experimental throughput (re-sequencing, alternative
+    library construction, PCR validation) and computational effort for iterative assembly
+    cycles; residual error rate of ~1.1 per 100 kb for small events and ~0.03 per
+    100 kb for large events; regions with near-identical repeats exceeding maximum
+    probe length remain unclosed.
 
     '
   preconditions:
-  - An existing fragmented assembly with a known gap inventory and quality scores per region
-  - Multiple experimentally distinct strategies available, each with a different failure mode
-  - At least one independent external evidence channel (e.g., transcript data, comparative sequence) for
-    quality validation
+  - An existing fragmented assembly with a known gap inventory and quality scores
+    per region
+  - Multiple experimentally distinct strategies available, each with a different failure
+    mode
+  - At least one independent external evidence channel (e.g., transcript data, comparative
+    sequence) for quality validation
   failure_modes:
-  - Regions where all available strategies share a common failure mode (e.g., near-identical long repeats
-    exceeding maximum insert or probe length) remain unclosed regardless of iteration count
-  - When the number of independent strategies is too small, the probabilistic gain from combining them
-    is marginal and does not justify the experimental cost
-  - Absence of any external reference signal makes it impossible to distinguish residual errors from genuine
-    variation, leaving the error floor unquantified
+  - Regions where all available strategies share a common failure mode (e.g., near-identical
+    long repeats exceeding maximum insert or probe length) remain unclosed regardless
+    of iteration count
+  - When the number of independent strategies is too small, the probabilistic gain
+    from combining them is marginal and does not justify the experimental cost
+  - Absence of any external reference signal makes it impossible to distinguish residual
+    errors from genuine variation, leaving the error floor unquantified
 sources:
 - id: W2612812586
   title: Finishing the euchromatic sequence of the human genome
@@ -157,8 +181,11 @@ breaks_obstacle:
 depends_on:
 - id: W2168909179
   span: s:001
-  reason: Span s:001 explicitly states the finishing phase converted the draft sequence produced by the
-    initial sequencing effort into a near-complete reference, directly building on that prior work.
+  reason: Span s:001 explicitly states the finishing phase converted the draft sequence
+    produced by the initial sequencing effort into a near-complete reference, directly
+    building on that prior work.
+- id: PMC-126239
+  span: s:001
 combines_with:
 - W2168909179
 provenance:

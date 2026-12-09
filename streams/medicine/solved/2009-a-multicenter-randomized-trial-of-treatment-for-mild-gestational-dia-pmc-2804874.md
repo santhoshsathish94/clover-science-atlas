@@ -12,149 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f2401ebc2924656828acc662370a2ecd1feb468fb767b98bdfadc473887249ca
-one_sentence_insight: Treating mild gestational diabetes with diet and selective insulin halved large-for-gestational-age
-  births and cut shoulder dystocia and cesarean rates, but did not significantly reduce a composite of
-  rare perinatal deaths.
-the_trick: The trial blinded the control arm by also enrolling 931 women with normal glucose-tolerance
-  results into the "usual prenatal care" group, preventing caregivers and subjects from self-treating
-  based on knowledge of a positive oral glucose-tolerance test. This blinding safeguard, absent from prior
-  pilot studies, ensured that any observed benefit was attributable to the structured intervention rather
-  than contamination of the control group.
-counterfactual: Without the blinded enrollment of normal-tolerance women, caregivers who knew which patients
-  had abnormal glucose results could have self-treated the control group, diluting or erasing any measurable
-  treatment effect. Prior unblinded pilot studies suffered exactly this contamination risk, making their
-  results uninterpretable.
+one_sentence_insight: Treating mild gestational diabetes with diet and selective insulin
+  halved large-for-gestational-age births and cut shoulder dystocia and cesarean rates,
+  but did not significantly reduce a composite of rare perinatal deaths.
+the_trick: The trial blinded the control arm by also enrolling 931 women with normal
+  glucose-tolerance results into the "usual prenatal care" group, preventing caregivers
+  and subjects from self-treating based on knowledge of a positive oral glucose-tolerance
+  test. This blinding safeguard, absent from prior pilot studies, ensured that any
+  observed benefit was attributable to the structured intervention rather than contamination
+  of the control group.
+counterfactual: Without the blinded enrollment of normal-tolerance women, caregivers
+  who knew which patients had abnormal glucose results could have self-treated the
+  control group, diluting or erasing any measurable treatment effect. Prior unblinded
+  pilot studies suffered exactly this contamination risk, making their results uninterpretable.
 enabling_conditions:
-- Large multicenter sample (958 women) powered by group-sequential design with O'Brien–Fleming alpha spending
-- Strict eligibility restricted to fasting glucose below 95 mg/dL, isolating the mild end of glucose intolerance
-- Blinded control arm via enrollment of 931 normal-tolerance women to prevent self-treatment contamination
-- Verified glycemic compliance through documented self-monitoring readings from memory-based reflectance
-  meters
-- Structured step-up treatment protocol (diet first, insulin only if targets unmet) keeping pharmacological
-  exposure minimal
+- Large multicenter sample (958 women) powered by group-sequential design with O'Brien–Fleming
+  alpha spending
+- Strict eligibility restricted to fasting glucose below 95 mg/dL, isolating the mild
+  end of glucose intolerance
+- Blinded control arm via enrollment of 931 normal-tolerance women to prevent self-treatment
+  contamination
+- Verified glycemic compliance through documented self-monitoring readings from memory-based
+  reflectance meters
+- Structured step-up treatment protocol (diet first, insulin only if targets unmet)
+  keeping pharmacological exposure minimal
 problem_structure:
-  objects: Pregnant women at 24–31 weeks' gestation with abnormal 100-g oral glucose-tolerance tests but
-    fasting glucose below 95 mg/dL, randomized into treatment or control arms.
-  unknown: Whether intensive glycemic management (dietary counseling, self-monitoring, selective insulin)
-    reduces a composite of perinatal mortality and neonatal morbidity, and whether secondary outcomes
-    (macrosomia, shoulder dystocia, cesarean delivery, hypertensive disorders) are improved.
-  constraints: Fasting glucose must be below 95 mg/dL (mild disease only); treatment targets are fasting
-    <95 mg/dL and 2-hour postprandial <120 mg/dL; group-sequential design requires two-tailed P < 0.032
-    for significance; control group glucose levels are unmeasured, creating potential contamination risk.
-  objective: Determine whether treating mild gestational diabetes significantly reduces a composite adverse
-    perinatal outcome and whether individual secondary outcomes (birth weight, LGA, shoulder dystocia,
-    cesarean rate, preeclampsia) show benefit.
-  regime: Moderate-sample randomized controlled trial regime (N ≈ 958) with low event rates for hard outcomes
-    (zero perinatal deaths), placing the study in a regime where composite soft outcomes dominate statistical
-    power and hard-outcome differences are undetectable.
-  invariants: Maternal-fetal glucose flux drives fetal hyperinsulinemia and macrosomia regardless of treatment
-    assignment; the causal chain from maternal glucose to birth weight to obstetric complications is mechanistically
-    fixed and independent of trial design.
+  objects: Pregnant women at 24–31 weeks' gestation with abnormal 100-g oral glucose-tolerance
+    tests but fasting glucose below 95 mg/dL, randomized into treatment or control
+    arms.
+  unknown: Whether intensive glycemic management (dietary counseling, self-monitoring,
+    selective insulin) reduces a composite of perinatal mortality and neonatal morbidity,
+    and whether secondary outcomes (macrosomia, shoulder dystocia, cesarean delivery,
+    hypertensive disorders) are improved.
+  constraints: Fasting glucose must be below 95 mg/dL (mild disease only); treatment
+    targets are fasting <95 mg/dL and 2-hour postprandial <120 mg/dL; group-sequential
+    design requires two-tailed P < 0.032 for significance; control group glucose levels
+    are unmeasured, creating potential contamination risk.
+  objective: Determine whether treating mild gestational diabetes significantly reduces
+    a composite adverse perinatal outcome and whether individual secondary outcomes
+    (birth weight, LGA, shoulder dystocia, cesarean rate, preeclampsia) show benefit.
+  regime: Moderate-sample randomized controlled trial regime (N ≈ 958) with low event
+    rates for hard outcomes (zero perinatal deaths), placing the study in a regime
+    where composite soft outcomes dominate statistical power and hard-outcome differences
+    are undetectable.
+  invariants: Maternal-fetal glucose flux drives fetal hyperinsulinemia and macrosomia
+    regardless of treatment assignment; the causal chain from maternal glucose to
+    birth weight to obstetric complications is mechanistically fixed and independent
+    of trial design.
 failed_attempts:
-- approach: Prior diagnostic criteria (O'Sullivan and Mahan thresholds) calibrated to predict future adult-onset
-    diabetes rather than adverse pregnancy outcomes
+- approach: Prior diagnostic criteria (O'Sullivan and Mahan thresholds) calibrated
+    to predict future adult-onset diabetes rather than adverse pregnancy outcomes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The original thresholds were designed to identify women at risk of developing type 2
-    diabetes later in life, not to predict perinatal harm, so the clinical significance of mild gestational
-    diabetes detected by these criteria was genuinely uncertain and could not be mapped to a treatment
-    benefit.
+  why_it_failed: The original thresholds were designed to identify women at risk of
+    developing type 2 diabetes later in life, not to predict perinatal harm, so the
+    clinical significance of mild gestational diabetes detected by these criteria
+    was genuinely uncertain and could not be mapped to a treatment benefit.
   span: s:004
-- approach: ACHOIS trial with ethnically homogeneous population and greater degree of hyperglycemia using
-    75-g oral glucose-tolerance test
+- approach: ACHOIS trial with ethnically homogeneous population and greater degree
+    of hyperglycemia using 75-g oral glucose-tolerance test
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The ACHOIS trial enrolled a more severely affected and ethnically homogeneous population
-    using a different diagnostic test (75-g vs. 100-g), so its positive results could not be extrapolated
-    to the milder, more diverse population targeted by this trial, leaving the mild end of the spectrum
-    unresolved.
+  why_it_failed: The ACHOIS trial enrolled a more severely affected and ethnically
+    homogeneous population using a different diagnostic test (75-g vs. 100-g), so
+    its positive results could not be extrapolated to the milder, more diverse population
+    targeted by this trial, leaving the mild end of the spectrum unresolved.
   span: s:024
 - approach: Earlier pilot studies without blinded control enrollment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Caregivers and subjects knew which women had abnormal glucose-tolerance results, creating
-    a risk that the control group would receive informal self-treatment, which could dilute any observed
-    benefit and make the trial uninterpretable.
+  why_it_failed: Caregivers and subjects knew which women had abnormal glucose-tolerance
+    results, creating a risk that the control group would receive informal self-treatment,
+    which could dilute any observed benefit and make the trial uninterpretable.
   span: s:029
-- approach: Composite outcomes dominated by shoulder dystocia (an intermediate outcome) rather than hard
-    perinatal mortality
+- approach: Composite outcomes dominated by shoulder dystocia (an intermediate outcome)
+    rather than hard perinatal mortality
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior trials used composite endpoints driven by intermediate outcomes like shoulder dystocia
-    rather than hard endpoints like perinatal death, making it difficult to assess the true clinical significance
-    of treatment effects on the most severe outcomes.
+  why_it_failed: Prior trials used composite endpoints driven by intermediate outcomes
+    like shoulder dystocia rather than hard endpoints like perinatal death, making
+    it difficult to assess the true clinical significance of treatment effects on
+    the most severe outcomes.
   span: s:030
 operator_interface:
   requires:
-  - A continuous biomarker with a graded (not binary) dose-response relationship to the outcome
-  - A population where the intervention's effect size on the primary composite is expected to be modest
-    relative to soft secondary endpoints
-  - Ability to enroll a masked control cohort from the same screening pool to prevent open-label contamination
+  - A continuous biomarker with a graded (not binary) dose-response relationship to
+    the outcome
+  - A population where the intervention's effect size on the primary composite is
+    expected to be modest relative to soft secondary endpoints
+  - Ability to enroll a masked control cohort from the same screening pool to prevent
+    open-label contamination
   - A step-wise treatment protocol with a defined escalation threshold (diet → pharmacotherapy)
   produces:
-  - Verified causal attribution of outcome differences to the intervention via blinded randomized comparison
-  - Quantified relative-risk reductions for each secondary outcome with confidence intervals
+  - Verified causal attribution of outcome differences to the intervention via blinded
+    randomized comparison
+  - Quantified relative-risk reductions for each secondary outcome with confidence
+    intervals
   - A calibrated treatment-escalation threshold separating diet-manageable from pharmacotherapy-requiring
     subpopulations
   conflicts_with:
-  - When the primary composite outcome is dominated by rare hard endpoints (e.g., mortality) and the trial
-    is underpowered for those endpoints
-  - When the control group's biomarker levels are never measured, leaving residual contamination undetectable
-  - When the diagnostic threshold used differs from the threshold used in prior trials, preventing cross-trial
-    meta-analytic pooling
+  - When the primary composite outcome is dominated by rare hard endpoints (e.g.,
+    mortality) and the trial is underpowered for those endpoints
+  - When the control group's biomarker levels are never measured, leaving residual
+    contamination undetectable
+  - When the diagnostic threshold used differs from the threshold used in prior trials,
+    preventing cross-trial meta-analytic pooling
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'A blinded randomized comparison with a masked control cohort isolates the causal effect
-    of a graded intervention on a continuous biomarker-outcome pathway, while a stepped escalation protocol
-    ensures minimal pharmacological exposure in the treated arm.
+  abstract_form: 'A blinded randomized comparison with a masked control cohort isolates
+    the causal effect of a graded intervention on a continuous biomarker-outcome pathway,
+    while a stepped escalation protocol ensures minimal pharmacological exposure in
+    the treated arm.
 
     '
-  before_state: 'A population identified by a continuous biomarker above a diagnostic threshold, with
-    no evidence that intervening on the biomarker improves downstream outcomes; prior unblinded studies
-    are confounded by control-group self-treatment.
+  before_state: 'A population identified by a continuous biomarker above a diagnostic
+    threshold, with no evidence that intervening on the biomarker improves downstream
+    outcomes; prior unblinded studies are confounded by control-group self-treatment.
 
     '
-  obstacle: 'The diagnostic threshold was calibrated to a different endpoint (future disease risk) than
-    the outcome of interest (current downstream morbidity), and open-label enrollment in prior studies
-    allowed control-group contamination, making it impossible to attribute outcome differences to the
-    intervention.
+  obstacle: 'The diagnostic threshold was calibrated to a different endpoint (future
+    disease risk) than the outcome of interest (current downstream morbidity), and
+    open-label enrollment in prior studies allowed control-group contamination, making
+    it impossible to attribute outcome differences to the intervention.
 
     '
-  transformation: '(1) Enroll a masked control cohort from the same screening pool to blind allocation;
-    (2) apply a structured dietary/behavioral intervention with a defined pharmacological escalation threshold;
-    (3) verify biomarker compliance in both arms; (4) use group-sequential alpha-spending to control type-I
-    error across interim analyses; (5) evaluate both a primary composite and pre-specified secondary outcomes
-    with relative-risk estimation.
+  transformation: '(1) Enroll a masked control cohort from the same screening pool
+    to blind allocation; (2) apply a structured dietary/behavioral intervention with
+    a defined pharmacological escalation threshold; (3) verify biomarker compliance
+    in both arms; (4) use group-sequential alpha-spending to control type-I error
+    across interim analyses; (5) evaluate both a primary composite and pre-specified
+    secondary outcomes with relative-risk estimation.
 
     '
-  invariant_exploited: 'Monotone dose-response relationship between the biomarker and the outcome: reducing
-    the biomarker below the escalation threshold reduces trans-system flux (analogous to reducing a continuous
-    mediator), so the causal chain biomarker → mediator → outcome is preserved under intervention.
+  invariant_exploited: 'Monotone dose-response relationship between the biomarker
+    and the outcome: reducing the biomarker below the escalation threshold reduces
+    trans-system flux (analogous to reducing a continuous mediator), so the causal
+    chain biomarker → mediator → outcome is preserved under intervention.
 
     '
-  cost_paid: 'Large sample size required to detect modest effect sizes on a composite dominated by soft
-    endpoints; the primary composite may remain non-significant even when clinically meaningful secondary
-    outcomes are reduced; the masked-control design requires enrolling additional individuals who do not
-    have the condition, inflating recruitment burden.
+  cost_paid: 'Large sample size required to detect modest effect sizes on a composite
+    dominated by soft endpoints; the primary composite may remain non-significant
+    even when clinically meaningful secondary outcomes are reduced; the masked-control
+    design requires enrolling additional individuals who do not have the condition,
+    inflating recruitment burden.
 
     '
   preconditions:
-  - The biomarker must have a continuous, monotone dose-response relationship with the outcome (not a
-    binary threshold effect)
-  - A feasible blinding strategy must exist (e.g., enrolling screened-negative individuals into the control
-    arm)
-  - The intervention must have a low-risk first-line component (diet/behavioral) with a clear escalation
-    criterion to pharmacotherapy
-  - The outcome must be measurable at a granularity sufficient to distinguish modest from null effects
+  - The biomarker must have a continuous, monotone dose-response relationship with
+    the outcome (not a binary threshold effect)
+  - A feasible blinding strategy must exist (e.g., enrolling screened-negative individuals
+    into the control arm)
+  - The intervention must have a low-risk first-line component (diet/behavioral) with
+    a clear escalation criterion to pharmacotherapy
+  - The outcome must be measurable at a granularity sufficient to distinguish modest
+    from null effects
   failure_modes:
-  - If the biomarker-outcome relationship is non-monotone or threshold-dependent, reducing the biomarker
-    below the threshold may not reduce the outcome
-  - If the control group's biomarker is never measured, residual contamination or spontaneous remission
-    cannot be ruled out
-  - If the primary composite is dominated by rare hard events, the trial may be underpowered to detect
-    a significant primary outcome despite real secondary benefits
-  - If the diagnostic threshold differs from that used in prior or subsequent trials, cross-trial comparability
-    is lost
+  - If the biomarker-outcome relationship is non-monotone or threshold-dependent,
+    reducing the biomarker below the threshold may not reduce the outcome
+  - If the control group's biomarker is never measured, residual contamination or
+    spontaneous remission cannot be ruled out
+  - If the primary composite is dominated by rare hard events, the trial may be underpowered
+    to detect a significant primary outcome despite real secondary benefits
+  - If the diagnostic threshold differs from that used in prior or subsequent trials,
+    cross-trial comparability is lost
 sources:
 - id: PMC-2804874
   title: A Multicenter, Randomized Trial of Treatment for Mild Gestational Diabetes
@@ -169,7 +189,9 @@ breaks_obstacle:
 - unverified-efficacy-of-mild-intervention
 - open-label-contamination-in-control-arm
 - diagnostic-threshold-miscalibration
-depends_on: []
+depends_on:
+- id: W2160234571
+  span: s:011
 combines_with: []
 provenance:
   memory_snapshot_sha: 038ee161ab87

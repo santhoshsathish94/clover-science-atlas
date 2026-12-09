@@ -12,156 +12,180 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 60e50fe6b034175c5dc26623946dedd026b5f93bc36b8ce4c40cab89eeb551e7
-one_sentence_insight: The Gene Ontology made gene function computable at scale by combining a formal controlled
-  vocabulary, causal activity models (GO-CAMs), and real-time ShEx schema validation into a single queryable
-  knowledgebase.
-the_trick: GO-CAMs link multiple standard GO annotations into directed causal models of molecular activity
-  using Relation Ontology vocabulary, turning flat gene-to-function labels into structured pathway graphs
-  with signed regulatory edges. A ShEx computational schema then enforces structural validity of these
-  causal models in real time during curation, catching inconsistencies before they enter the repository
-  and extending pre-existing OWL logical checks with closed-world constraints that OWL alone cannot express.
-counterfactual: Without the ShEx schema and GO-CAM formalism, the 2838 causal models would lack automated
-  structural validation, and curators would have no real-time feedback to detect inconsistencies, making
-  complex causal queries unreliable. Flat annotations alone cannot express that one molecular activity
-  negatively regulates another within a specific cellular context, leaving pathway-level biology inexpressible.
+one_sentence_insight: The Gene Ontology made gene function computable at scale by
+  combining a formal controlled vocabulary, causal activity models (GO-CAMs), and
+  real-time ShEx schema validation into a single queryable knowledgebase.
+the_trick: GO-CAMs link multiple standard GO annotations into directed causal models
+  of molecular activity using Relation Ontology vocabulary, turning flat gene-to-function
+  labels into structured pathway graphs with signed regulatory edges. A ShEx computational
+  schema then enforces structural validity of these causal models in real time during
+  curation, catching inconsistencies before they enter the repository and extending
+  pre-existing OWL logical checks with closed-world constraints that OWL alone cannot
+  express.
+counterfactual: Without the ShEx schema and GO-CAM formalism, the 2838 causal models
+  would lack automated structural validation, and curators would have no real-time
+  feedback to detect inconsistencies, making complex causal queries unreliable. Flat
+  annotations alone cannot express that one molecular activity negatively regulates
+  another within a specific cellular context, leaving pathway-level biology inexpressible.
 enabling_conditions:
-- Relation Ontology providing standardized causal vocabulary (positive regulation, negative regulation,
-  etc.) for linking molecular activities
-- ShEx computational schema language capable of closed-world structural constraints beyond OWL reasoning
-- Noctua curation platform with editorial, form-based, and graph-based interfaces enabling collaborative
-  creation and review
-- Systematic annotation review pipeline (20,000+ experimental annotations reviewed) catching errors before
-  release
-- Domain-expert partnerships (SynGO, GREEKC, Rhea, PAINT) expanding ontology coverage and annotation accuracy
+- Relation Ontology providing standardized causal vocabulary (positive regulation,
+  negative regulation, etc.) for linking molecular activities
+- ShEx computational schema language capable of closed-world structural constraints
+  beyond OWL reasoning
+- Noctua curation platform with editorial, form-based, and graph-based interfaces
+  enabling collaborative creation and review
+- Systematic annotation review pipeline (20,000+ experimental annotations reviewed)
+  catching errors before release
+- Domain-expert partnerships (SynGO, GREEKC, Rhea, PAINT) expanding ontology coverage
+  and annotation accuracy
 - Monthly DOI-versioned releases with manual quality assurance statistics evaluation
 problem_structure:
-  objects: Gene products, GO terms (controlled vocabulary nodes), standard annotations (gene-to-function
-    assertions with evidence codes), GO-CAMs (directed causal graphs of molecular activities), Relation
-    Ontology edges (signed regulatory links), and taxon constraints.
-  unknown: The correct, consistent, and queryable mapping from genes to their molecular functions, causal
-    regulatory relationships, and supporting evidence across all organisms.
-  constraints: Ontology terms must maintain valid hierarchical relationships (no faulty parent-child links).
-    Taxon constraints must prevent annotations to organisms where processes do not occur. GO-CAM structures
-    must satisfy ShEx schema constraints including closed-world rules. Annotations must carry valid evidence
-    codes and source references.
-  objective: Maximize coverage and accuracy of computable gene function knowledge while maintaining structural
-    consistency, enabling reliable queries about gene function, evidence, and causal pathway relationships
-    at genome scale.
-  regime: 'Large-scale biological knowledge representation regime: 8+ million annotations, 1.5+ million
-    annotated gene products, 2838 causal models, 45,000+ ontology terms, spanning all kingdoms of life
-    with continuous growth and revision.'
-  invariants: Each annotation must link to a valid GO term and a valid evidence code. Ontology hierarchy
-    must remain acyclic. Obsoleted and merged terms must be resolved without orphaning annotations. Causal
-    model edges must connect valid activity nodes without self-loops.
+  objects: Gene products, GO terms (controlled vocabulary nodes), standard annotations
+    (gene-to-function assertions with evidence codes), GO-CAMs (directed causal graphs
+    of molecular activities), Relation Ontology edges (signed regulatory links), and
+    taxon constraints.
+  unknown: The correct, consistent, and queryable mapping from genes to their molecular
+    functions, causal regulatory relationships, and supporting evidence across all
+    organisms.
+  constraints: Ontology terms must maintain valid hierarchical relationships (no faulty
+    parent-child links). Taxon constraints must prevent annotations to organisms where
+    processes do not occur. GO-CAM structures must satisfy ShEx schema constraints
+    including closed-world rules. Annotations must carry valid evidence codes and
+    source references.
+  objective: Maximize coverage and accuracy of computable gene function knowledge
+    while maintaining structural consistency, enabling reliable queries about gene
+    function, evidence, and causal pathway relationships at genome scale.
+  regime: 'Large-scale biological knowledge representation regime: 8+ million annotations,
+    1.5+ million annotated gene products, 2838 causal models, 45,000+ ontology terms,
+    spanning all kingdoms of life with continuous growth and revision.'
+  invariants: Each annotation must link to a valid GO term and a valid evidence code.
+    Ontology hierarchy must remain acyclic. Obsoleted and merged terms must be resolved
+    without orphaning annotations. Causal model edges must connect valid activity
+    nodes without self-loops.
 failed_attempts:
 - approach: Flat GO annotations without causal structure
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard GO annotations linking a gene to a function term with evidence could not express
-    causal relationships between molecular activities or capture the context of larger biological programs,
-    making pathway-level queries impossible.
+  why_it_failed: Standard GO annotations linking a gene to a function term with evidence
+    could not express causal relationships between molecular activities or capture
+    the context of larger biological programs, making pathway-level queries impossible.
   span: s:005
 - approach: Unvalidated ontology relationships (e.g., faulty parent-child term links)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Faulty relationships like placing "protein citrullination" under "citrulline biosynthetic
-    process" led to incorrect logical inferences, and ChEBI roles used for inference caused errors because
-    "ATP binding" is not always a type of "drug binding."
+  why_it_failed: Faulty relationships like placing "protein citrullination" under
+    "citrulline biosynthetic process" led to incorrect logical inferences, and ChEBI
+    roles used for inference caused errors because "ATP binding" is not always a type
+    of "drug binding."
   span: s:017
 - approach: Incomplete taxon constraint enforcement
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Taxon constraints were incompletely applied, allowing annotations to organisms where
-    certain processes do not occur, producing biologically impossible assignments that propagated silently
-    through the knowledgebase.
+  why_it_failed: Taxon constraints were incompletely applied, allowing annotations
+    to organisms where certain processes do not occur, producing biologically impossible
+    assignments that propagated silently through the knowledgebase.
   span: s:020
 - approach: Annotation quality without systematic review (GO Term Matrix gaps)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A GO Term Matrix analysis revealed that Pdgfb, a hormone, was incorrectly annotated to
-    DNA replication because DNA synthesis was used as a readout for a growth phenotype, demonstrating
-    that without systematic review, annotation errors propagated silently.
+  why_it_failed: A GO Term Matrix analysis revealed that Pdgfb, a hormone, was incorrectly
+    annotated to DNA replication because DNA synthesis was used as a readout for a
+    growth phenotype, demonstrating that without systematic review, annotation errors
+    propagated silently.
   span: s:016
 - approach: No computational schema validation for GO-CAMs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without a ShEx computational schema, curators had no real-time feedback to detect structural
-    inconsistencies in GO-CAMs, and errors in the repository of 2838 causal models would propagate undetected.
+  why_it_failed: Without a ShEx computational schema, curators had no real-time feedback
+    to detect structural inconsistencies in GO-CAMs, and errors in the repository
+    of 2838 causal models would propagate undetected.
   span: s:007
 operator_interface:
   requires:
-  - A set of atomic assertions (entity-to-property links) that are individually valid but lack inter-assertion
-    causal or structural semantics
-  - A controlled vocabulary with typed hierarchical relations (is-a, part-of, regulates) defining the
-    property space
-  - A validation schema (syntactic or logical) capable of checking structural well-formedness of composed
-    assertions in real time
+  - A set of atomic assertions (entity-to-property links) that are individually valid
+    but lack inter-assertion causal or structural semantics
+  - A controlled vocabulary with typed hierarchical relations (is-a, part-of, regulates)
+    defining the property space
+  - A validation schema (syntactic or logical) capable of checking structural well-formedness
+    of composed assertions in real time
   produces:
-  - A versioned, queryable causal knowledgebase where composed assertions carry typed relational semantics
-    (positive/negative regulation, temporal ordering) beyond flat labels
-  - Real-time structural validity guarantees on every newly composed assertion via schema enforcement
-  - A sign-multiplication compositional rule for computing net influence along multi-step causal chains
+  - A versioned, queryable causal knowledgebase where composed assertions carry typed
+    relational semantics (positive/negative regulation, temporal ordering) beyond
+    flat labels
+  - Real-time structural validity guarantees on every newly composed assertion via
+    schema enforcement
+  - A sign-multiplication compositional rule for computing net influence along multi-step
+    causal chains
   conflicts_with:
-  - When the underlying vocabulary undergoes rapid structural revision (mass term obsoletion/merging),
-    downstream composed models become stale and must be continuously re-validated
-  - When assertions are inferred computationally (e.g., homology-based) rather than directly observed,
-    the causal model inherits and silently propagates the inference error
+  - When the underlying vocabulary undergoes rapid structural revision (mass term
+    obsoletion/merging), downstream composed models become stale and must be continuously
+    re-validated
+  - When assertions are inferred computationally (e.g., homology-based) rather than
+    directly observed, the causal model inherits and silently propagates the inference
+    error
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a heterogeneous, unstructured knowledge corpus to a unified, schema-validated
-    causal knowledgebase by composing flat entity-property assertions into typed causal activity models
-    governed by a real-time structural constraint schema.
+  abstract_form: 'Reduce a heterogeneous, unstructured knowledge corpus to a unified,
+    schema-validated causal knowledgebase by composing flat entity-property assertions
+    into typed causal activity models governed by a real-time structural constraint
+    schema.
 
     '
-  before_state: 'A large corpus of scattered, individually valid but semantically flat assertions (entity
-    linked to a property label with evidence), with no formal mechanism to express causal or regulatory
-    relationships between assertions, no structural validation, and no unified query interface across
-    domains.
+  before_state: 'A large corpus of scattered, individually valid but semantically
+    flat assertions (entity linked to a property label with evidence), with no formal
+    mechanism to express causal or regulatory relationships between assertions, no
+    structural validation, and no unified query interface across domains.
 
     '
-  obstacle: 'Flat assertion labels cannot represent inter-assertion causal structure (e.g., one activity
-    positively or negatively regulating another), and without a real-time structural validation schema,
-    composed assertions silently propagate logical and taxonomic inconsistencies that corrupt downstream
-    queries at scale.
+  obstacle: 'Flat assertion labels cannot represent inter-assertion causal structure
+    (e.g., one activity positively or negatively regulating another), and without
+    a real-time structural validation schema, composed assertions silently propagate
+    logical and taxonomic inconsistencies that corrupt downstream queries at scale.
 
     '
-  transformation: '(1) Define a controlled vocabulary with typed hierarchical relations spanning the full
-    property space. (2) Compose flat assertions into causal activity models by linking them via typed
-    regulatory relations from a shared relation ontology, enabling sign-carrying directed graphs of activity.
-    (3) Enforce a computational schema (beyond logical consistency) that validates structural well-formedness
-    of each composed model in real time during creation, catching errors before repository entry. (4)
-    Apply systematic review and collaborative domain-expert curation to expand coverage and correct inherited
-    errors.
+  transformation: '(1) Define a controlled vocabulary with typed hierarchical relations
+    spanning the full property space. (2) Compose flat assertions into causal activity
+    models by linking them via typed regulatory relations from a shared relation ontology,
+    enabling sign-carrying directed graphs of activity. (3) Enforce a computational
+    schema (beyond logical consistency) that validates structural well-formedness
+    of each composed model in real time during creation, catching errors before repository
+    entry. (4) Apply systematic review and collaborative domain-expert curation to
+    expand coverage and correct inherited errors.
 
     '
-  invariant_exploited: 'Sign-multiplication compositionality along directed causal paths: the net regulatory
-    influence from node A to node C through intermediate node B equals the product of edge signs, preserving
-    algebraic consistency of multi-step causal chains regardless of path length.
+  invariant_exploited: 'Sign-multiplication compositionality along directed causal
+    paths: the net regulatory influence from node A to node C through intermediate
+    node B equals the product of edge signs, preserving algebraic consistency of multi-step
+    causal chains regardless of path length.
 
     '
-  cost_paid: 'Continuous ontology revision overhead (hundreds of terms created, obsoleted, and merged
-    per release cycle); real-time schema validation compute; collaborative curation labor across domain-expert
-    partnerships; and reduced coverage confidence for entities whose assertions are computationally inferred
-    rather than directly observed.
+  cost_paid: 'Continuous ontology revision overhead (hundreds of terms created, obsoleted,
+    and merged per release cycle); real-time schema validation compute; collaborative
+    curation labor across domain-expert partnerships; and reduced coverage confidence
+    for entities whose assertions are computationally inferred rather than directly
+    observed.
 
     '
   preconditions:
-  - A controlled vocabulary with typed hierarchical relations (is-a, part-of, regulates) must exist and
-    be maintained
+  - A controlled vocabulary with typed hierarchical relations (is-a, part-of, regulates)
+    must exist and be maintained
   - Individual atomic assertions must be individually valid and carry evidence provenance
-  - A relation ontology with typed causal/regulatory predicates must be available for composing assertions
-    into causal models
-  - A computational schema language capable of expressing structural constraints (including closed-world
-    constraints) must be available
+  - A relation ontology with typed causal/regulatory predicates must be available
+    for composing assertions into causal models
+  - A computational schema language capable of expressing structural constraints (including
+    closed-world constraints) must be available
   failure_modes:
-  - When the vocabulary undergoes rapid structural revision (mass term obsoletion or merging), composed
-    causal models become stale and silently produce incorrect inferences until re-validated
-  - When assertions are computationally inferred (e.g., from homology) rather than directly observed,
-    the causal model inherits and propagates the inference error without flagging reduced confidence
-  - When the causal modeling layer covers only a small fraction of the total assertion corpus, complex
-    causal queries return incomplete or misleading results for uncovered regions
-  - When taxon or domain constraints are incompletely enforced, biologically impossible compositions pass
-    schema validation and corrupt downstream queries
+  - When the vocabulary undergoes rapid structural revision (mass term obsoletion
+    or merging), composed causal models become stale and silently produce incorrect
+    inferences until re-validated
+  - When assertions are computationally inferred (e.g., from homology) rather than
+    directly observed, the causal model inherits and propagates the inference error
+    without flagging reduced confidence
+  - When the causal modeling layer covers only a small fraction of the total assertion
+    corpus, complex causal queries return incomplete or misleading results for uncovered
+    regions
+  - When taxon or domain constraints are incompletely enforced, biologically impossible
+    compositions pass schema validation and corrupt downstream queries
 sources:
 - id: PMC-7779012
   title: 'The Gene Ontology resource: enriching a GOld mine'
@@ -178,7 +202,19 @@ breaks_obstacle:
 - flat-labels-cannot-express-causal-structure
 - unvalidated-knowledgebase-propagates-errors
 - scattered-knowledge-lacks-unified-queryable-interface
-depends_on: []
+depends_on:
+- id: PMC-6569044
+  span: s:013
+- id: PMC-2943511
+  span: s:013
+- id: PMC-3367514
+  span: s:041
+- id: PMC-3769938
+  span: s:013
+- id: PMC-5705698
+  span: s:013
+- id: PMC-2925224
+  span: s:013
 combines_with:
 - PMC-6323986
 - W2179438025

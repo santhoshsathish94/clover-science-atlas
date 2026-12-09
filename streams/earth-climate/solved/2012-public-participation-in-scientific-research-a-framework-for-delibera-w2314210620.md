@@ -12,148 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 1c6d439c63eb4bdeeecc2bec432884b64d57106a8aa10e786c7e289cba90ead0
-one_sentence_insight: Public participation in scientific research succeeds when projects are deliberately
-  designed to balance science and public interests across three outcome categories, not by accident.
-the_trick: Map every project onto a five-model spectrum (Contractual → Contributory → Collaborative →
-  Co-Created → Collegial) defined by which research-process aspects the public participates in, then explicitly
-  design inputs from both constituencies and anticipate trade-offs in outputs and outcomes. This makes
-  the quality of participation a function of input balance and three-category outcome coverage, turning
-  an unstructured design problem into a tractable optimization over participation depth and outcome breadth.
-counterfactual: Without deliberate design, projects fail to align activities with intended outcomes, neglect
-  one or more of the three outcome categories, and diminish their ability to address complex social–ecological
-  problems. Unanticipated outcomes emerge without being planned for, and trust-building fails asymmetrically
-  depending on who designed the project.
+one_sentence_insight: Public participation in scientific research succeeds when projects
+  are deliberately designed to balance science and public interests across three outcome
+  categories, not by accident.
+the_trick: Map every project onto a five-model spectrum (Contractual → Contributory
+  → Collaborative → Co-Created → Collegial) defined by which research-process aspects
+  the public participates in, then explicitly design inputs from both constituencies
+  and anticipate trade-offs in outputs and outcomes. This makes the quality of participation
+  a function of input balance and three-category outcome coverage, turning an unstructured
+  design problem into a tractable optimization over participation depth and outcome
+  breadth.
+counterfactual: Without deliberate design, projects fail to align activities with
+  intended outcomes, neglect one or more of the three outcome categories, and diminish
+  their ability to address complex social–ecological problems. Unanticipated outcomes
+  emerge without being planned for, and trust-building fails asymmetrically depending
+  on who designed the project.
 enabling_conditions:
-- A shared taxonomy of participation models (five-model spectrum) that makes design choices explicit and
-  comparable across projects
-- Explicit definition of three outcome categories (science, individuals, social–ecological systems) that
-  must all be targeted
-- Recognition that inputs from both scientific and public constituencies must be balanced at the design
-  stage
-- Feedback loops acknowledging that outcomes affect subsequent inputs, enabling iterative project evolution
-- Quality of participation defined as alignment between project goals and the needs and interests of public
-  participants
+- A shared taxonomy of participation models (five-model spectrum) that makes design
+  choices explicit and comparable across projects
+- Explicit definition of three outcome categories (science, individuals, social–ecological
+  systems) that must all be targeted
+- Recognition that inputs from both scientific and public constituencies must be balanced
+  at the design stage
+- Feedback loops acknowledging that outcomes affect subsequent inputs, enabling iterative
+  project evolution
+- Quality of participation defined as alignment between project goals and the needs
+  and interests of public participants
 problem_structure:
-  objects: PPSR projects characterized by participation model (five-point spectrum), input vectors (science
-    interests S, public interests P), output types (data, experiences, analyses), and outcome vectors
-    across three domains (science, individuals, social–ecological systems).
-  unknown: The optimal participation model and input balance that maximizes composite quality across all
-    three outcome categories for a given project context.
-  constraints: 'Trade-offs are inherent: contributory models risk volunteer complacency degrading data
-    quality; collaborative models must choose between precision and reliability; co-created models are
-    slower with outcomes aligned to social change rather than scientific precision. Projects designed
-    primarily by agencies underperform on social outcomes; projects designed primarily by citizens underperform
-    on scientific trust-building.'
-  objective: Maximize quality = (1 − |S − P|) × mean(outcome_coverage), where outcome_coverage spans science,
-    individual, and social–ecological domains, subject to participation-model constraints.
-  regime: Complex social–ecological research contexts with heterogeneous stakeholder groups, spanning
-    from single-species monitoring to multi-stakeholder conservation management, where both data quality
-    and social outcomes matter simultaneously.
-  invariants: Three outcome categories (science, individuals, social–ecological systems) are always present
-    regardless of participation model; input balance is a necessary condition for sustained participation;
-    social and interactional aspects matter even in individualized participation modes.
+  objects: PPSR projects characterized by participation model (five-point spectrum),
+    input vectors (science interests S, public interests P), output types (data, experiences,
+    analyses), and outcome vectors across three domains (science, individuals, social–ecological
+    systems).
+  unknown: The optimal participation model and input balance that maximizes composite
+    quality across all three outcome categories for a given project context.
+  constraints: 'Trade-offs are inherent: contributory models risk volunteer complacency
+    degrading data quality; collaborative models must choose between precision and
+    reliability; co-created models are slower with outcomes aligned to social change
+    rather than scientific precision. Projects designed primarily by agencies underperform
+    on social outcomes; projects designed primarily by citizens underperform on scientific
+    trust-building.'
+  objective: Maximize quality = (1 − |S − P|) × mean(outcome_coverage), where outcome_coverage
+    spans science, individual, and social–ecological domains, subject to participation-model
+    constraints.
+  regime: Complex social–ecological research contexts with heterogeneous stakeholder
+    groups, spanning from single-species monitoring to multi-stakeholder conservation
+    management, where both data quality and social outcomes matter simultaneously.
+  invariants: Three outcome categories (science, individuals, social–ecological systems)
+    are always present regardless of participation model; input balance is a necessary
+    condition for sustained participation; social and interactional aspects matter
+    even in individualized participation modes.
 failed_attempts:
-- approach: Participatory turn driven by development studies and political science without grounding in
-    ecological or conservation practice
+- approach: Participatory turn driven by development studies and political science
+    without grounding in ecological or conservation practice
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Theoretical debate about participation came primarily from disciplines outside ecology
-    and conservation, producing frameworks that could not be mapped onto or validated against real PPSR
-    projects in environmental and social–ecological domains.
+  why_it_failed: Theoretical debate about participation came primarily from disciplines
+    outside ecology and conservation, producing frameworks that could not be mapped
+    onto or validated against real PPSR projects in environmental and social–ecological
+    domains.
   span: s:003
-- approach: Multiple review papers comparing PPSR models using incompatible vocabularies and terminologies
+- approach: Multiple review papers comparing PPSR models using incompatible vocabularies
+    and terminologies
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Terms like community workers, adaptive citizen science, community-based participatory
-    research, and externally driven with local data collectors described analogous concepts without a
-    shared taxonomy, making systematic comparison and cross-project learning impossible.
+  why_it_failed: Terms like community workers, adaptive citizen science, community-based
+    participatory research, and externally driven with local data collectors described
+    analogous concepts without a shared taxonomy, making systematic comparison and
+    cross-project learning impossible.
   span: s:007
-- approach: Individual PPSR projects designed without deliberate consideration of all three outcome categories
+- approach: Individual PPSR projects designed without deliberate consideration of
+    all three outcome categories
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Projects did not always consider or acknowledge all three outcome categories—science,
-    individuals, and social–ecological systems—diminishing their ability to address complex problems,
-    and some achieved unanticipated outcomes that were never part of the original design.
+  why_it_failed: Projects did not always consider or acknowledge all three outcome
+    categories—science, individuals, and social–ecological systems—diminishing their
+    ability to address complex problems, and some achieved unanticipated outcomes
+    that were never part of the original design.
   span: s:002
-- approach: Projects designed primarily by agencies or researchers without deliberate public-interest
-    input balancing
+- approach: Projects designed primarily by agencies or researchers without deliberate
+    public-interest input balancing
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Projects designed primarily by agencies or researchers had fewer opportunities for building
-    trust, community, and social outcomes across stakeholder groups, while projects designed primarily
-    by citizens faced the inverse problem of weaker scientific trust-building, creating a sharp discontinuity
-    in achievable outcomes based on design origin.
+  why_it_failed: Projects designed primarily by agencies or researchers had fewer
+    opportunities for building trust, community, and social outcomes across stakeholder
+    groups, while projects designed primarily by citizens faced the inverse problem
+    of weaker scientific trust-building, creating a sharp discontinuity in achievable
+    outcomes based on design origin.
   span: s:012
 operator_interface:
   requires:
-  - A heterogeneous set of stakeholder constituencies whose interests can be quantified or at least ordered
-    along a shared axis
-  - A multi-dimensional outcome space with at least three distinct categories (task-internal, individual-participant,
-    system-level)
+  - A heterogeneous set of stakeholder constituencies whose interests can be quantified
+    or at least ordered along a shared axis
+  - A multi-dimensional outcome space with at least three distinct categories (task-internal,
+    individual-participant, system-level)
   - A spectrum of participation levels that can be mapped to discrete models
   produces:
-  - A composite quality score that is the product of input-balance and outcome-coverage, guaranteeing
-    that neither dimension alone suffices for high quality
-  - An explicit trade-off map across participation models showing which outcome categories are gained
-    and which are at risk
+  - A composite quality score that is the product of input-balance and outcome-coverage,
+    guaranteeing that neither dimension alone suffices for high quality
+  - An explicit trade-off map across participation models showing which outcome categories
+    are gained and which are at risk
   conflicts_with:
-  - Projects where only one stakeholder constituency has actionable interests (balance score degenerates)
+  - Projects where only one stakeholder constituency has actionable interests (balance
+    score degenerates)
   - Outcome spaces with fewer than two categories (coverage score becomes trivial)
   - Contexts where participation level is fixed and cannot be varied along the spectrum
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Design a composite objective as the product of a balance score (1 minus the absolute
-    difference between two stakeholder-interest vectors) and a coverage score (mean of a multi-category
-    outcome vector), then classify the system along a discrete spectrum of participation levels and explicitly
-    optimize trade-offs across outcome categories at each level.
+  abstract_form: 'Design a composite objective as the product of a balance score (1
+    minus the absolute difference between two stakeholder-interest vectors) and a
+    coverage score (mean of a multi-category outcome vector), then classify the system
+    along a discrete spectrum of participation levels and explicitly optimize trade-offs
+    across outcome categories at each level.
 
     '
-  before_state: 'A heterogeneous set of agents with divergent interests participates in a shared task,
-    but no explicit framework exists to align their inputs, classify their engagement level, or measure
-    outcomes across multiple categories; activities are ad hoc and trade-offs are implicit.
+  before_state: 'A heterogeneous set of agents with divergent interests participates
+    in a shared task, but no explicit framework exists to align their inputs, classify
+    their engagement level, or measure outcomes across multiple categories; activities
+    are ad hoc and trade-offs are implicit.
 
     '
-  obstacle: 'Without a deliberate design mechanism, projects systematically neglect one or more outcome
-    categories, fail to balance competing stakeholder interests, and cannot compare or learn across instances
-    because each instance uses incompatible vocabularies and unarticulated trade-offs.
+  obstacle: 'Without a deliberate design mechanism, projects systematically neglect
+    one or more outcome categories, fail to balance competing stakeholder interests,
+    and cannot compare or learn across instances because each instance uses incompatible
+    vocabularies and unarticulated trade-offs.
 
     '
-  transformation: '(1) Map the system onto a discrete participation spectrum defined by which stages of
-    the process each agent group controls. (2) Quantify input balance as B = 1 − |S − P| where S and P
-    are normalized interest vectors for the two constituencies. (3) Define outcome coverage C = mean(outcome_vector)
-    across all outcome categories. (4) Compute composite quality Q = B × C. (5) At each spectrum level,
-    identify which outcome categories are at risk and redesign inputs to restore balance and coverage.
+  transformation: '(1) Map the system onto a discrete participation spectrum defined
+    by which stages of the process each agent group controls. (2) Quantify input balance
+    as B = 1 − |S − P| where S and P are normalized interest vectors for the two constituencies.
+    (3) Define outcome coverage C = mean(outcome_vector) across all outcome categories.
+    (4) Compute composite quality Q = B × C. (5) At each spectrum level, identify
+    which outcome categories are at risk and redesign inputs to restore balance and
+    coverage.
 
     '
-  invariant_exploited: 'Multiplicative coupling of balance and coverage: Q = B × C ensures that maximizing
-    either factor alone (perfect balance with zero coverage, or full coverage with zero balance) yields
-    Q = 0, forcing simultaneous optimization of both dimensions.
+  invariant_exploited: 'Multiplicative coupling of balance and coverage: Q = B × C
+    ensures that maximizing either factor alone (perfect balance with zero coverage,
+    or full coverage with zero balance) yields Q = 0, forcing simultaneous optimization
+    of both dimensions.
 
     '
-  cost_paid: 'Requires explicit quantification or ordinal ranking of stakeholder interests (non-trivial
-    when constituencies are heterogeneous and innumerable); requires identification of all relevant outcome
-    categories a priori, which may miss emergent outcomes; the multiplicative form penalizes any single-category
-    neglect severely, which may be overly rigid for exploratory contexts.
+  cost_paid: 'Requires explicit quantification or ordinal ranking of stakeholder interests
+    (non-trivial when constituencies are heterogeneous and innumerable); requires
+    identification of all relevant outcome categories a priori, which may miss emergent
+    outcomes; the multiplicative form penalizes any single-category neglect severely,
+    which may be overly rigid for exploratory contexts.
 
     '
   preconditions:
-  - At least two distinct stakeholder constituencies with identifiable and potentially conflicting interests
-    exist
+  - At least two distinct stakeholder constituencies with identifiable and potentially
+    conflicting interests exist
   - The outcome space has three or more categorically distinct dimensions
-  - A discrete or ordinal spectrum of participation levels can be defined for the task
+  - A discrete or ordinal spectrum of participation levels can be defined for the
+    task
   - Stakeholder interests can be normalized to a comparable scale or at least ordered
   failure_modes:
-  - When only one constituency has actionable interests, the balance score becomes a constant and the
-    operator degenerates to a pure coverage maximizer
-  - When outcome categories are not mutually exclusive or not jointly exhaustive, the mean-coverage metric
-    double-counts or under-counts
-  - When emergent outcomes fall outside the pre-defined categories, the coverage score underestimates
-    true quality
-  - When the participation spectrum is continuous rather than discrete, the classification step introduces
-    arbitrary boundary effects
+  - When only one constituency has actionable interests, the balance score becomes
+    a constant and the operator degenerates to a pure coverage maximizer
+  - When outcome categories are not mutually exclusive or not jointly exhaustive,
+    the mean-coverage metric double-counts or under-counts
+  - When emergent outcomes fall outside the pre-defined categories, the coverage score
+    underestimates true quality
+  - When the participation spectrum is continuous rather than discrete, the classification
+    step introduces arbitrary boundary effects
 sources:
 - id: W2314210620
-  title: 'Public Participation in Scientific Research: a Framework for Deliberate Design'
+  title: 'Public Participation in Scientific Research: a Framework for Deliberate
+    Design'
   url: https://doi.org/10.5751/es-04705-170229
 solves:
 - P-public-participation-in-scientific-research-a-framework-
@@ -165,7 +190,15 @@ breaks_obstacle:
 - incompatible-participation-taxonomies
 - undeliberated-tradeoff-blindness
 - single-outcome-category-neglect
-depends_on: []
+depends_on:
+- id: W2158662288
+  span: s:023
+- id: PMC-3597245
+  span: s:025
+- id: PMC-2837382
+  span: s:018
+- id: ARXIV-0911.3184
+  span: s:025
 combines_with: []
 provenance:
   memory_snapshot_sha: b81205f030e0

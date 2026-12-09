@@ -12,145 +12,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 75b034da4150ea8a3920a436cba2209dbd7d4f2c0ec39bc0f27a46a00bb805a0
-one_sentence_insight: Piezo1 is the molecular shear-stress sensor in endothelial cells that converts blood-flow
-  friction into calcium influx, thereby sculpting vascular architecture.
-the_trick: 'The authors triangulated Piezo1''s identity through four independent axes: genetic knockout
-  (global and endothelial-specific Cre-lox), siRNA depletion plus pharmacological blockade with GsMTx4,
-  exogenous reconstitution in shear-insensitive HEK 293 cells, and TiO2-trapping proteomics that uncovered
-  eNOS and calpain-2 as downstream effectors. This convergent loss-of-function, gain-of-function, and
-  biophysical characterization pinned Piezo1 as both necessary and sufficient for shear-stress-evoked
+one_sentence_insight: Piezo1 is the molecular shear-stress sensor in endothelial cells
+  that converts blood-flow friction into calcium influx, thereby sculpting vascular
+  architecture.
+the_trick: 'The authors triangulated Piezo1''s identity through four independent axes:
+  genetic knockout (global and endothelial-specific Cre-lox), siRNA depletion plus
+  pharmacological blockade with GsMTx4, exogenous reconstitution in shear-insensitive
+  HEK 293 cells, and TiO2-trapping proteomics that uncovered eNOS and calpain-2 as
+  downstream effectors. This convergent loss-of-function, gain-of-function, and biophysical
+  characterization pinned Piezo1 as both necessary and sufficient for shear-stress-evoked
   Ca²⁺ entry and linked it to cytoskeletal remodelling.'
-counterfactual: Without Piezo1, endothelial cells fail to align with flow direction, lose VEGF-evoked
-  eNOS phosphorylation at serine 1177, and the vasculature cannot develop normally — global knockout is
-  embryonic lethal within days of the heart beating.
+counterfactual: Without Piezo1, endothelial cells fail to align with flow direction,
+  lose VEGF-evoked eNOS phosphorylation at serine 1177, and the vasculature cannot
+  develop normally — global knockout is embryonic lethal within days of the heart
+  beating.
 enabling_conditions:
-- Endothelial-specific conditional knockout (Tie2-Cre) to isolate Piezo1 function from non-endothelial
-  tissues
-- HEK 293 cells as a clean heterologous host lacking endogenous Piezo1 for sufficiency testing
-- Two independent siRNAs plus spider toxin GsMTx4 for orthogonal depletion and pharmacological blockade
-- TiO2-trapping mass spectrometry to identify Piezo1-dependent phosphoproteins (eNOS, calpain-2)
+- Endothelial-specific conditional knockout (Tie2-Cre) to isolate Piezo1 function
+  from non-endothelial tissues
+- HEK 293 cells as a clean heterologous host lacking endogenous Piezo1 for sufficiency
+  testing
+- Two independent siRNAs plus spider toxin GsMTx4 for orthogonal depletion and pharmacological
+  blockade
+- TiO2-trapping mass spectrometry to identify Piezo1-dependent phosphoproteins (eNOS,
+  calpain-2)
 problem_structure:
-  objects: Endothelial cells exposed to fluid shear stress; Piezo1 ion channels embedded in the plasma
-    membrane; Ca²⁺ as the intracellular second messenger; eNOS and calpain-2 as downstream proteolytic
-    and signalling effectors; actin cytoskeleton and focal adhesions as structural outputs.
-  unknown: The molecular identity of the shear-stress sensor protein, the Ca²⁺-dependent downstream signalling
-    cascade, and the map from mechanical force to structural vascular remodelling.
-  constraints: Shear stress is a physical frictional force on the cell surface; Ca²⁺ influx must be channel-mediated
-    (linear I-V, unitary conductance ~25 pS); global knockout lethality confounds tissue-specific attribution;
-    HEK 293 cells lack endogenous mechanosensitive Piezo1.
-  objective: Identify the protein sensor, prove necessity and sufficiency for shear-stress-evoked Ca²⁺
-    entry, and map the downstream effectors coupling channel opening to cytoskeletal and focal-adhesion
-    remodelling.
-  regime: Mammalian embryonic and adult vascular endothelium under physiological shear stress (~10–20
-    dyn/cm²); in vitro HUVEC and HEK 293 reconstitution systems; mouse genetic models from E9.5 to adulthood.
-  invariants: Ca²⁺ signal scales linearly with remaining functional Piezo1 fraction; unitary conductance
-    of Piezo1 is 25.2±1.7 pS with a linear I-V relationship reversing near 0 mV; endothelial alignment
-    to flow direction is a conserved readout of Piezo1 function.
+  objects: Endothelial cells exposed to fluid shear stress; Piezo1 ion channels embedded
+    in the plasma membrane; Ca²⁺ as the intracellular second messenger; eNOS and calpain-2
+    as downstream proteolytic and signalling effectors; actin cytoskeleton and focal
+    adhesions as structural outputs.
+  unknown: The molecular identity of the shear-stress sensor protein, the Ca²⁺-dependent
+    downstream signalling cascade, and the map from mechanical force to structural
+    vascular remodelling.
+  constraints: Shear stress is a physical frictional force on the cell surface; Ca²⁺
+    influx must be channel-mediated (linear I-V, unitary conductance ~25 pS); global
+    knockout lethality confounds tissue-specific attribution; HEK 293 cells lack endogenous
+    mechanosensitive Piezo1.
+  objective: Identify the protein sensor, prove necessity and sufficiency for shear-stress-evoked
+    Ca²⁺ entry, and map the downstream effectors coupling channel opening to cytoskeletal
+    and focal-adhesion remodelling.
+  regime: Mammalian embryonic and adult vascular endothelium under physiological shear
+    stress (~10–20 dyn/cm²); in vitro HUVEC and HEK 293 reconstitution systems; mouse
+    genetic models from E9.5 to adulthood.
+  invariants: Ca²⁺ signal scales linearly with remaining functional Piezo1 fraction;
+    unitary conductance of Piezo1 is 25.2±1.7 pS with a linear I-V relationship reversing
+    near 0 mV; endothelial alignment to flow direction is a conserved readout of Piezo1
+    function.
 failed_attempts:
-- approach: Sensory neuron studies suggesting Piezo proteins as subunits of mechanosensitive Ca²⁺ channels,
-    without testing Piezo1 specifically in endothelial shear-stress sensing
+- approach: Sensory neuron studies suggesting Piezo proteins as subunits of mechanosensitive
+    Ca²⁺ channels, without testing Piezo1 specifically in endothelial shear-stress
+    sensing
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Sensory neuron biology implicated Piezo proteins for noxious mechanical impact detection,
-    but nobody tested whether Piezo1 specifically served as the endothelial shear-stress sensor, leaving
-    the molecular identity of the channel controversial and elusive.
+  why_it_failed: Sensory neuron biology implicated Piezo proteins for noxious mechanical
+    impact detection, but nobody tested whether Piezo1 specifically served as the
+    endothelial shear-stress sensor, leaving the molecular identity of the channel
+    controversial and elusive.
   span: s:002
 - approach: Global Piezo1 knockout mice to assess Piezo1 function in vascular development
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The vascular phenotype in global knockout mice could arise indirectly from Piezo1's requirement
-    in non-endothelial cells, making it impossible to attribute endothelial-specific function without
-    conditional genetics.
+  why_it_failed: The vascular phenotype in global knockout mice could arise indirectly
+    from Piezo1's requirement in non-endothelial cells, making it impossible to attribute
+    endothelial-specific function without conditional genetics.
   span: s:004
-- approach: Using HEK 293 cells as a heterologous expression system to study shear-stress responses
+- approach: Using HEK 293 cells as a heterologous expression system to study shear-stress
+    responses
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: HEK 293 cells lack endogenous Piezo1 and exhibited little or no shear-stress response,
-    meaning sufficiency of Piezo1 for shear-stress sensing could not be demonstrated without exogenous
-    reconstitution.
+  why_it_failed: HEK 293 cells lack endogenous Piezo1 and exhibited little or no shear-stress
+    response, meaning sufficiency of Piezo1 for shear-stress sensing could not be
+    demonstrated without exogenous reconstitution.
   span: s:007
-- approach: Identifying downstream Ca²⁺-dependent effectors coupling Piezo1 channel opening to cytoskeletal
-    remodelling
+- approach: Identifying downstream Ca²⁺-dependent effectors coupling Piezo1 channel
+    opening to cytoskeletal remodelling
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The molecular identity of the downstream Ca²⁺-dependent effectors linking channel opening
-    to actin cytoskeleton and focal adhesion remodelling was completely unresolved prior to TiO2-trapping
-    proteomics.
+  why_it_failed: The molecular identity of the downstream Ca²⁺-dependent effectors
+    linking channel opening to actin cytoskeleton and focal adhesion remodelling was
+    completely unresolved prior to TiO2-trapping proteomics.
   span: s:010
 operator_interface:
   requires:
-  - A candidate sensor molecule whose identity is unknown but whose functional tissue/cell type is hypothesized
+  - A candidate sensor molecule whose identity is unknown but whose functional tissue/cell
+    type is hypothesized
   - A physical or chemical stimulus known to act through the candidate sensor
-  - Ability to perform both loss-of-function (depletion, knockout) and gain-of-function (exogenous reconstitution)
-    experiments
-  - A heterologous expression system lacking endogenous expression of the candidate sensor
+  - Ability to perform both loss-of-function (depletion, knockout) and gain-of-function
+    (exogenous reconstitution) experiments
+  - A heterologous expression system lacking endogenous expression of the candidate
+    sensor
   produces:
-  - Causal attribution of a physical stimulus to a specific molecular sensor via convergent necessity
-    and sufficiency evidence
-  - Identification of downstream effector molecules coupled to the sensor through proteomic profiling
-  - Quantitative dose-response relationship between sensor abundance and downstream signal magnitude
+  - Causal attribution of a physical stimulus to a specific molecular sensor via convergent
+    necessity and sufficiency evidence
+  - Identification of downstream effector molecules coupled to the sensor through
+    proteomic profiling
+  - Quantitative dose-response relationship between sensor abundance and downstream
+    signal magnitude
   conflicts_with:
-  - When multiple redundant sensors can independently transduce the same stimulus, loss-of-function of
-    any single sensor yields incomplete phenotype and causal attribution is confounded
-  - When the sensor is required in multiple cell types, whole-organism knockout cannot isolate the causal
-    cell-type-specific pathway without conditional genetics
+  - When multiple redundant sensors can independently transduce the same stimulus,
+    loss-of-function of any single sensor yields incomplete phenotype and causal attribution
+    is confounded
+  - When the sensor is required in multiple cell types, whole-organism knockout cannot
+    isolate the causal cell-type-specific pathway without conditional genetics
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A bidirectional perturbation operator that establishes causal sufficiency and necessity
-    of a specific molecular component in a signal transduction chain by combining selective depletion
-    (loss-of-function) and exogenous reconstitution into a null system (gain-of-function), then mapping
-    downstream effectors via affinity-based proteomic capture.
+  abstract_form: 'A bidirectional perturbation operator that establishes causal sufficiency
+    and necessity of a specific molecular component in a signal transduction chain
+    by combining selective depletion (loss-of-function) and exogenous reconstitution
+    into a null system (gain-of-function), then mapping downstream effectors via affinity-based
+    proteomic capture.
 
     '
-  before_state: 'A physical stimulus is known to produce a measurable downstream signal in a specific
-    cell type, but the molecular sensor mediating the transduction is unidentified; candidate molecules
-    exist from prior correlational or homology-based evidence but no causal link is established.
+  before_state: 'A physical stimulus is known to produce a measurable downstream signal
+    in a specific cell type, but the molecular sensor mediating the transduction is
+    unidentified; candidate molecules exist from prior correlational or homology-based
+    evidence but no causal link is established.
 
     '
-  obstacle: 'The sensor cannot be identified by observation alone because (a) whole-organism knockout
-    produces indirect phenotypes confounded by non-target cell types, (b) the native expression system
-    contains endogenous background activity that masks sufficiency tests, and (c) the downstream effector
-    cascade is unknown, preventing mechanistic closure from stimulus to structural outcome.
+  obstacle: 'The sensor cannot be identified by observation alone because (a) whole-organism
+    knockout produces indirect phenotypes confounded by non-target cell types, (b)
+    the native expression system contains endogenous background activity that masks
+    sufficiency tests, and (c) the downstream effector cascade is unknown, preventing
+    mechanistic closure from stimulus to structural outcome.
 
     '
-  transformation: 'Apply a four-fold convergent perturbation strategy: (1) conditional genetic depletion
-    at the target cell type to establish necessity while controlling for indirect effects; (2) independent
-    molecular depletion (siRNA) and pharmacological blockade to cross-validate necessity; (3) exogenous
-    reconstitution of the candidate sensor into a heterologous system lacking endogenous expression to
-    establish sufficiency; (4) affinity-based proteomic capture of Ca²⁺-dependent effectors to map the
-    downstream cascade from sensor to structural remodelling.
+  transformation: 'Apply a four-fold convergent perturbation strategy: (1) conditional
+    genetic depletion at the target cell type to establish necessity while controlling
+    for indirect effects; (2) independent molecular depletion (siRNA) and pharmacological
+    blockade to cross-validate necessity; (3) exogenous reconstitution of the candidate
+    sensor into a heterologous system lacking endogenous expression to establish sufficiency;
+    (4) affinity-based proteomic capture of Ca²⁺-dependent effectors to map the downstream
+    cascade from sensor to structural remodelling.
 
     '
-  invariant_exploited: 'The logical conjunction of necessity (depletion abolishes response) and sufficiency
-    (reconstitution in a null system restores response) constitutes a causal identification criterion
-    that is robust to confounders affecting only one arm of the test. The heterologous null system provides
-    a clean background where the only variable is the introduced sensor.
+  invariant_exploited: 'The logical conjunction of necessity (depletion abolishes
+    response) and sufficiency (reconstitution in a null system restores response)
+    constitutes a causal identification criterion that is robust to confounders affecting
+    only one arm of the test. The heterologous null system provides a clean background
+    where the only variable is the introduced sensor.
 
     '
-  cost_paid: 'Requires generation of conditional knockout organisms (time-intensive, species-specific);
-    heterologous reconstitution may not recapitulate native membrane context, post-translational modifications,
-    or auxiliary subunits; proteomic identification of downstream effectors yields correlation rather
-    than proven causation for each effector; residual signal in depleted systems may reflect incomplete
-    depletion or off-target sensors, bounding the confidence of exclusivity claims.
+  cost_paid: 'Requires generation of conditional knockout organisms (time-intensive,
+    species-specific); heterologous reconstitution may not recapitulate native membrane
+    context, post-translational modifications, or auxiliary subunits; proteomic identification
+    of downstream effectors yields correlation rather than proven causation for each
+    effector; residual signal in depleted systems may reflect incomplete depletion
+    or off-target sensors, bounding the confidence of exclusivity claims.
 
     '
   preconditions:
-  - The candidate sensor molecule is expressed in the target cell type (verifiable by transcript or protein
-    detection)
-  - A heterologous expression system exists that lacks endogenous expression of the candidate sensor
-  - The downstream signal is quantitatively measurable (e.g., ion flux, phosphorylation state)
-  - Conditional genetic tools (cell-type-specific Cre lines or equivalent) are available to isolate the
-    causal cell type
+  - The candidate sensor molecule is expressed in the target cell type (verifiable
+    by transcript or protein detection)
+  - A heterologous expression system exists that lacks endogenous expression of the
+    candidate sensor
+  - The downstream signal is quantitatively measurable (e.g., ion flux, phosphorylation
+    state)
+  - Conditional genetic tools (cell-type-specific Cre lines or equivalent) are available
+    to isolate the causal cell type
   failure_modes:
-  - Redundant sensors: if multiple molecules can independently transduce the same stimulus, depletion
-      of one yields only partial loss and sufficiency of the candidate is not exclusive
-  - Incomplete depletion: residual sensor expression maintains partial function, producing a phenotype
-      that mimics partial causation rather than clean necessity
-  - Context-dependent reconstitution failure: exogenous expression in a heterologous system may not fold,
-      traffic, or couple correctly, yielding a false-negative sufficiency test
-  - Downstream convergence: multiple upstream sensors may feed into the same downstream effector, so proteomic
-      capture identifies effectors but cannot uniquely trace them back to the perturbed sensor without
-      additional controls
+  - Redundant sensors: if multiple molecules can independently transduce the same
+      stimulus, depletion of one yields only partial loss and sufficiency of the candidate
+      is not exclusive
+  - Incomplete depletion: residual sensor expression maintains partial function, producing
+      a phenotype that mimics partial causation rather than clean necessity
+  - Context-dependent reconstitution failure: exogenous expression in a heterologous
+      system may not fold, traffic, or couple correctly, yielding a false-negative
+      sufficiency test
+  - Downstream convergence: multiple upstream sensors may feed into the same downstream
+      effector, so proteomic capture identifies effectors but cannot uniquely trace
+      them back to the perturbed sensor without additional controls
 sources:
 - id: PMC-4230887
   title: Piezo1 integration of vascular architecture with physiological force
@@ -162,7 +191,15 @@ uses:
 breaks_obstacle:
 - unknown_sensor_identity_behind_physical_force_transduction
 - indirect_phenotype_from_whole_organism_knockout
-depends_on: []
+depends_on:
+- id: PMC-6576955
+  span: s:017
+- id: PMC-3990408
+  span: s:017
+- id: W2093353037
+  span: s:017
+- id: PMC-3613737
+  span: s:017
 combines_with: []
 provenance:
   memory_snapshot_sha: 7c316e98f6b0

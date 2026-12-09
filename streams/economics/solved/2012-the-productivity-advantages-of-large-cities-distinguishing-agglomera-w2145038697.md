@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2145038697
 kind: solved_problem
-title: 'The Productivity Advantages of Large Cities: Distinguishing Agglomeration From Firm Selection'
+title: 'The Productivity Advantages of Large Cities: Distinguishing Agglomeration
+  From Firm Selection'
 year: 2012
 streams:
 - economics
@@ -12,130 +13,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 08b410c3016cb83dad07172d8656098631c502a3f96345fa84de7fc06ff54bef
-one_sentence_insight: Firm selection and agglomeration economies leave distinct fingerprints on different
-  parts of the productivity distribution, enabling their separate identification via quantile comparison.
-the_trick: Selection in larger cities left-truncates the productivity distribution by removing the lower
-  tail, while agglomeration right-shifts and dilates the entire distribution by raising productivity at
-  every quantile. By nesting both mechanisms in a single model and expressing the cross-city CDF relationship
-  in quantile form, the two parameters (agglomeration shift A and selection share S) become separately
+one_sentence_insight: Firm selection and agglomeration economies leave distinct fingerprints
+  on different parts of the productivity distribution, enabling their separate identification
+  via quantile comparison.
+the_trick: Selection in larger cities left-truncates the productivity distribution
+  by removing the lower tail, while agglomeration right-shifts and dilates the entire
+  distribution by raising productivity at every quantile. By nesting both mechanisms
+  in a single model and expressing the cross-city CDF relationship in quantile form,
+  the two parameters (agglomeration shift A and selection share S) become separately
   estimable from the shape of the distribution rather than its mean alone.
-counterfactual: Without the quantile decomposition, one would attribute all productivity differences to
-  agglomeration or to selection, unable to measure their relative importance simultaneously. Summary statistics
-  like means and variances cannot separate a left-truncation effect from a right-shift-and-dilation effect
-  because both can produce similar changes in average productivity.
+counterfactual: Without the quantile decomposition, one would attribute all productivity
+  differences to agglomeration or to selection, unable to measure their relative importance
+  simultaneously. Summary statistics like means and variances cannot separate a left-truncation
+  effect from a right-shift-and-dilation effect because both can produce similar changes
+  in average productivity.
 enabling_conditions:
-- A common underlying productivity distribution F̃ is assumed across cities, differing only by agglomeration
-  shift and selection truncation
-- Firm-level productivity is estimable via a production function with observable inputs (capital, labour
-  by skill group, sector-year effects)
+- A common underlying productivity distribution F̃ is assumed across cities, differing
+  only by agglomeration shift and selection truncation
+- Firm-level productivity is estimable via a production function with observable inputs
+  (capital, labour by skill group, sector-year effects)
 - The quantile functions are invertible (no mass points at the bottom of the distribution)
-- Free-entry equilibrium determines the marginal cost cutoff, linking city size to competition intensity
+- Free-entry equilibrium determines the marginal cost cutoff, linking city size to
+  competition intensity
 problem_structure:
-  objects: Firm-level total factor productivity distributions across cities of varying size, each city
-    characterized by a CDF or equivalently a quantile function mapping rank to productivity level.
-  unknown: 'Two city-specific scalar parameters: A (agglomeration advantage, a right-shift in log-productivity)
-    and S (differential selection share, governing left-truncation of the lower tail).'
-  constraints: The productivity distribution in each city must satisfy the structural form Fi(φ) = max{0,
-    F̃(φ − Ai) − Si/(1 − Si)}, meaning cities share a common underlying distribution shape and differ
-    only by shift and truncation. The free-entry condition ties the marginal cost cutoff to city size
-    and sector profits.
-  objective: Identify and estimate the pair (A, S) by minimizing the integrated squared distance between
-    the theoretical quantile relationship and the empirical quantile functions across city-size pairs.
-  regime: Cross-sectional firm-level data within a single country (France, 1994–2002, 153,130 firms),
-    with city size varying by population or employment density, and productivity estimated via production-function
-    residuals.
-  invariants: The underlying distribution shape F̃ is invariant across cities; only the location (shift
-    A) and the left-truncation point (selection share S) vary. The quantile relationship λi(u) = λj(S
-    + (1−S)u) + A must hold exactly under the model, providing a testable restriction.
+  objects: Firm-level total factor productivity distributions across cities of varying
+    size, each city characterized by a CDF or equivalently a quantile function mapping
+    rank to productivity level.
+  unknown: 'Two city-specific scalar parameters: A (agglomeration advantage, a right-shift
+    in log-productivity) and S (differential selection share, governing left-truncation
+    of the lower tail).'
+  constraints: The productivity distribution in each city must satisfy the structural
+    form Fi(φ) = max{0, F̃(φ − Ai) − Si/(1 − Si)}, meaning cities share a common underlying
+    distribution shape and differ only by shift and truncation. The free-entry condition
+    ties the marginal cost cutoff to city size and sector profits.
+  objective: Identify and estimate the pair (A, S) by minimizing the integrated squared
+    distance between the theoretical quantile relationship and the empirical quantile
+    functions across city-size pairs.
+  regime: Cross-sectional firm-level data within a single country (France, 1994–2002,
+    153,130 firms), with city size varying by population or employment density, and
+    productivity estimated via production-function residuals.
+  invariants: The underlying distribution shape F̃ is invariant across cities; only
+    the location (shift A) and the left-truncation point (selection share S) vary.
+    The quantile relationship λi(u) = λj(S + (1−S)u) + A must hold exactly under the
+    model, providing a testable restriction.
 failed_attempts:
-- approach: Pure agglomeration-economy models (Henderson 1974, Sveikauskas 1975) attributing all productivity
-    differences to spatial interactions
+- approach: Pure agglomeration-economy models (Henderson 1974, Sveikauskas 1975) attributing
+    all productivity differences to spatial interactions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These models could explain higher average productivity in large cities but could not
-    rule out firm selection as an alternative or complementary explanation, since both mechanisms produce
-    the same mean-level prediction.
+  why_it_failed: These models could explain higher average productivity in large cities
+    but could not rule out firm selection as an alternative or complementary explanation,
+    since both mechanisms produce the same mean-level prediction.
   span: s:008
-- approach: Pure firm-selection models (Syverson 2004) examining market size effects in a single industry
+- approach: Pure firm-selection models (Syverson 2004) examining market size effects
+    in a single industry
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Single-mechanism studies could not identify robust differences in predictions between
-    selection and agglomeration because both raise average productivity in larger cities, making mean-based
-    comparisons uninformative about relative contributions.
+  why_it_failed: Single-mechanism studies could not identify robust differences in
+    predictions between selection and agglomeration because both raise average productivity
+    in larger cities, making mean-based comparisons uninformative about relative contributions.
   span: s:008
-- approach: Summary-statistic approaches comparing means and variances across city sizes
+- approach: Summary-statistic approaches comparing means and variances across city
+    sizes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Means and variances cannot separate a left-truncation effect from a right-shift-and-dilation
-    effect because both mechanisms can produce similar changes in average productivity, leaving the two
-    forces confounded.
+  why_it_failed: Means and variances cannot separate a left-truncation effect from
+    a right-shift-and-dilation effect because both mechanisms can produce similar
+    changes in average productivity, leaving the two forces confounded.
   span: s:007
 operator_interface:
   requires:
-  - A univariate productivity (or outcome) distribution observable across at least two groups that differ
-    in size/intensity of the treatment
+  - A univariate productivity (or outcome) distribution observable across at least
+    two groups that differ in size/intensity of the treatment
   - Quantile functions of the distribution are invertible (no mass points at the boundary)
-  - A common underlying distribution family F̃ is assumed across groups, differing only by a location
-    shift and a truncation parameter
+  - A common underlying distribution family F̃ is assumed across groups, differing
+    only by a location shift and a truncation parameter
   produces:
-  - Two identified scalar parameters (A = location shift, S = truncation share) that decompose the observed
-    distributional difference into a right-shift-and-dilation component and a left-truncation component
-  - A goodness-of-fit measure (pseudo-R²) quantifying how well the two-parameter model explains the cross-group
-    quantile divergence
+  - Two identified scalar parameters (A = location shift, S = truncation share) that
+    decompose the observed distributional difference into a right-shift-and-dilation
+    component and a left-truncation component
+  - A goodness-of-fit measure (pseudo-R²) quantifying how well the two-parameter model
+    explains the cross-group quantile divergence
   conflicts_with:
-  - Groups differ systematically in composition (e.g., sector mix), violating the common-distribution
-    assumption
-  - Quantile functions are non-invertible due to mass points at the lower boundary of the distribution
-  - The underlying technology or cost structure is non-homothetic across groups, breaking the shift-only
-    agglomeration parameterisation
+  - Groups differ systematically in composition (e.g., sector mix), violating the
+    common-distribution assumption
+  - Quantile functions are non-invertible due to mass points at the lower boundary
+    of the distribution
+  - The underlying technology or cost structure is non-homothetic across groups, breaking
+    the shift-only agglomeration parameterisation
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Two distinct generative mechanisms that produce the same change in a distribution''s
-    mean are separated by exploiting their different signatures on the full quantile function—one mechanism
-    acts as a location shift plus dilation, the other as a left-truncation—reducing the identification
-    problem to fitting a two-parameter quantile mapping.
+  abstract_form: 'Two distinct generative mechanisms that produce the same change
+    in a distribution''s mean are separated by exploiting their different signatures
+    on the full quantile function—one mechanism acts as a location shift plus dilation,
+    the other as a left-truncation—reducing the identification problem to fitting
+    a two-parameter quantile mapping.
 
     '
-  before_state: 'Two groups (indexed by size/intensity) whose outcome distributions differ, but only aggregate
-    means (or low-order moments) are compared, making it impossible to attribute the mean difference to
-    either mechanism.
+  before_state: 'Two groups (indexed by size/intensity) whose outcome distributions
+    differ, but only aggregate means (or low-order moments) are compared, making it
+    impossible to attribute the mean difference to either mechanism.
 
     '
-  obstacle: 'A left-truncation (removal of the lower tail) and a right-shift-plus-dilation (raising and
-    spreading the distribution) can produce identical or near-identical changes in the mean, so mean-based
-    comparison cannot identify which mechanism dominates.
+  obstacle: 'A left-truncation (removal of the lower tail) and a right-shift-plus-dilation
+    (raising and spreading the distribution) can produce identical or near-identical
+    changes in the mean, so mean-based comparison cannot identify which mechanism
+    dominates.
 
     '
-  transformation: 'Express the CDF of group i as a composition of the CDF of group j with an affine reparameterisation
-    of the probability argument (quantile mapping λ_i(u) = λ_j(S + (1−S)u) + A), then estimate (A, S)
-    by minimum-distance fitting of the quantile functions across the full unit interval.
+  transformation: 'Express the CDF of group i as a composition of the CDF of group
+    j with an affine reparameterisation of the probability argument (quantile mapping
+    λ_i(u) = λ_j(S + (1−S)u) + A), then estimate (A, S) by minimum-distance fitting
+    of the quantile functions across the full unit interval.
 
     '
-  invariant_exploited: 'The two mechanisms act on disjoint parts of the distribution: selection only shifts
-    the support boundary (left-truncation, compressing the spread by factor 1−S), while agglomeration
-    only translates and dilates (right-shift A, scaling by 1−S). Their effects are additively separable
-    in the quantile-function representation, which is the key algebraic identity enabling identification.
+  invariant_exploited: 'The two mechanisms act on disjoint parts of the distribution:
+    selection only shifts the support boundary (left-truncation, compressing the spread
+    by factor 1−S), while agglomeration only translates and dilates (right-shift A,
+    scaling by 1−S). Their effects are additively separable in the quantile-function
+    representation, which is the key algebraic identity enabling identification.
 
     '
-  cost_paid: 'Requires the strong assumption that both groups share a common underlying distribution F̃
-    up to the two parameters; estimation cost scales with the number of quantile grid points; bootstrapped
-    standard errors are needed because the minimum-distance objective is non-standard.
+  cost_paid: 'Requires the strong assumption that both groups share a common underlying
+    distribution F̃ up to the two parameters; estimation cost scales with the number
+    of quantile grid points; bootstrapped standard errors are needed because the minimum-distance
+    objective is non-standard.
 
     '
   preconditions:
-  - Outcome distributions across groups are absolutely continuous (quantile functions invertible)
-  - A common kernel distribution F̃ underlies all groups, differing only by location shift and truncation
-  - At least two groups with sufficient sample size to estimate quantile functions precisely
+  - Outcome distributions across groups are absolutely continuous (quantile functions
+    invertible)
+  - A common kernel distribution F̃ underlies all groups, differing only by location
+    shift and truncation
+  - At least two groups with sufficient sample size to estimate quantile functions
+    precisely
   failure_modes:
-  - Systematic compositional differences across groups (e.g., sector mix) violate the common-distribution
-    assumption, biasing both A and S
-  - Mass points at the lower boundary make quantile functions non-invertible, breaking the CDF-to-quantile
-    mapping
-  - Non-homothetic technology or location-varying input costs introduce additional distributional distortions
-    not captured by the two-parameter model
+  - Systematic compositional differences across groups (e.g., sector mix) violate
+    the common-distribution assumption, biasing both A and S
+  - Mass points at the lower boundary make quantile functions non-invertible, breaking
+    the CDF-to-quantile mapping
+  - Non-homothetic technology or location-varying input costs introduce additional
+    distributional distortions not captured by the two-parameter model
 sources:
 - id: W2145038697
-  title: 'The Productivity Advantages of Large Cities: Distinguishing Agglomeration From Firm Selection'
+  title: 'The Productivity Advantages of Large Cities: Distinguishing Agglomeration
+    From Firm Selection'
   url: https://doi.org/10.3982/ecta8442
 solves:
 - P-the-productivity-advantages-of-large-cities-distinguishi
@@ -144,7 +166,17 @@ uses:
 - minimum-distance-estimation
 breaks_obstacle:
 - mean-only-identification-ambiguity
-depends_on: []
+depends_on:
+- id: W3122471154
+  span: s:005
+- id: W2123627601
+  span: s:005
+- id: W3123807625
+  span: s:005
+- id: W3123190515
+  span: s:005
+- id: W1998800754
+  span: s:005
 combines_with:
 - W1879687480
 provenance:

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2410.21845
 kind: solved_problem
-title: Precise and dexterous robotic manipulation via human-in-the-loop reinforcement learning
+title: Precise and dexterous robotic manipulation via human-in-the-loop reinforcement
+  learning
 year: 2025
 streams:
 - engineering
@@ -12,184 +13,203 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 28d59267864f423d0933210d15ba25a9035325d179304ce6005ec1dcdfd1efdb
-one_sentence_insight: A human operator correcting a robot mid-training via a SpaceMouse, combined with
-  off-policy RL and a pretrained visual backbone, enables near-perfect dexterous manipulation in 1–2.5
-  hours.
-the_trick: A human watches the policy fail in real time and takes over via a SpaceMouse whenever the agent
-  enters an unrecoverable state or gets stuck in a local optimum. These corrective actions are written
-  into both the demonstration buffer and the RL replay buffer, so the learner draws from expert corrections
-  and its own on-policy experience equally at every gradient step. Intervention frequency naturally decays
-  as the policy improves, preventing the value function from overestimating success driven by long human
-  rescue sequences.
-counterfactual: Without mid-training human corrections, the agent must discover successful trajectories
-  through random exploration alone, which becomes infeasible for tasks like timing belt assembly or Jenga
-  whipping where the state-action space is vast and success regions are narrow. The policy would either
-  never converge or require training times far exceeding practical limits on real hardware.
+one_sentence_insight: A human operator correcting a robot mid-training via a SpaceMouse,
+  combined with off-policy RL and a pretrained visual backbone, enables near-perfect
+  dexterous manipulation in 1–2.5 hours.
+the_trick: A human watches the policy fail in real time and takes over via a SpaceMouse
+  whenever the agent enters an unrecoverable state or gets stuck in a local optimum.
+  These corrective actions are written into both the demonstration buffer and the
+  RL replay buffer, so the learner draws from expert corrections and its own on-policy
+  experience equally at every gradient step. Intervention frequency naturally decays
+  as the policy improves, preventing the value function from overestimating success
+  driven by long human rescue sequences.
+counterfactual: Without mid-training human corrections, the agent must discover successful
+  trajectories through random exploration alone, which becomes infeasible for tasks
+  like timing belt assembly or Jenga whipping where the state-action space is vast
+  and success regions are narrow. The policy would either never converge or require
+  training times far exceeding practical limits on real hardware.
 enabling_conditions:
-- Pretrained ResNet-10 visual backbone (ImageNet) providing optimization stability and exploration efficiency
-  for real-world RL
-- Sparse binary reward classifier trained from ~200 positive and ~1000 negative demonstrations, achieving
-  >95% accuracy
-- Off-policy RLPD algorithm that samples equally from demonstration and RL replay buffers each training
-  step
-- Human operator available during training to provide SpaceMouse interventions with a decaying intervention
-  schedule
-- Task-appropriate low-level controller (impedance controller with reference limiting for contact-rich
-  tasks; feedforward wrench commands for dynamic tasks)
-- Ego-centric relative coordinate frame with randomized initial end-effector pose for spatial generalization
+- Pretrained ResNet-10 visual backbone (ImageNet) providing optimization stability
+  and exploration efficiency for real-world RL
+- Sparse binary reward classifier trained from ~200 positive and ~1000 negative demonstrations,
+  achieving >95% accuracy
+- Off-policy RLPD algorithm that samples equally from demonstration and RL replay
+  buffers each training step
+- Human operator available during training to provide SpaceMouse interventions with
+  a decaying intervention schedule
+- Task-appropriate low-level controller (impedance controller with reference limiting
+  for contact-rich tasks; feedforward wrench commands for dynamic tasks)
+- Ego-centric relative coordinate frame with randomized initial end-effector pose
+  for spatial generalization
 problem_structure:
-  objects: High-dimensional continuous state-action spaces (joint positions, velocities, end-effector
-    poses), multi-camera image observations, proprioceptive signals, and discrete gripper actions, all
-    evolving over long episode horizons with contact-rich or dynamic interactions.
-  unknown: A closed-loop policy mapping visual and proprioceptive observations to continuous (and discrete
-    gripper) actions that maximizes cumulative sparse binary reward (task success) within a practical
-    real-world sample budget.
-  constraints: Sparse binary reward only (no shaping), real-world hardware with safety-critical contact
-    dynamics, high-dimensional state and action spaces, long task horizons, and a hard wall-clock training
-    budget of 1–2.5 hours on physical hardware.
-  objective: Maximize the probability of task completion (sparse binary success) while minimizing the
-    number of real-world interaction samples required to reach a near-perfect success rate.
-  regime: Real-world sample regime where the product of state-space dimensionality, action-space dimensionality,
-    and task horizon length pushes required exploration samples beyond what unassisted RL can collect
-    within practical wall-clock time.
-  invariants: The relative end-effector coordinate frame (ego-centric) remains consistent within each
-    episode; the sparse reward signal is binary and task-completion-triggered; the equal sampling ratio
-    between demonstration and RL buffers is maintained throughout training.
+  objects: High-dimensional continuous state-action spaces (joint positions, velocities,
+    end-effector poses), multi-camera image observations, proprioceptive signals,
+    and discrete gripper actions, all evolving over long episode horizons with contact-rich
+    or dynamic interactions.
+  unknown: A closed-loop policy mapping visual and proprioceptive observations to
+    continuous (and discrete gripper) actions that maximizes cumulative sparse binary
+    reward (task success) within a practical real-world sample budget.
+  constraints: Sparse binary reward only (no shaping), real-world hardware with safety-critical
+    contact dynamics, high-dimensional state and action spaces, long task horizons,
+    and a hard wall-clock training budget of 1–2.5 hours on physical hardware.
+  objective: Maximize the probability of task completion (sparse binary success) while
+    minimizing the number of real-world interaction samples required to reach a near-perfect
+    success rate.
+  regime: Real-world sample regime where the product of state-space dimensionality,
+    action-space dimensionality, and task horizon length pushes required exploration
+    samples beyond what unassisted RL can collect within practical wall-clock time.
+  invariants: The relative end-effector coordinate frame (ego-centric) remains consistent
+    within each episode; the sparse reward signal is binary and task-completion-triggered;
+    the equal sampling ratio between demonstration and RL buffers is maintained throughout
+    training.
 failed_attempts:
 - approach: SERL (demonstration-only imitation without corrections)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: SERL relies solely on human demonstrations without incorporating mid-training corrections,
-    limiting it to simpler tasks with short horizons and failing to address dual-arm coordination or dynamic
-    manipulation where the policy encounters states outside the demonstration distribution.
+  why_it_failed: SERL relies solely on human demonstrations without incorporating
+    mid-training corrections, limiting it to simpler tasks with short horizons and
+    failing to address dual-arm coordination or dynamic manipulation where the policy
+    encounters states outside the demonstration distribution.
   span: s:011
 - approach: Model-based insertion with end-effector tooling and passive compliance
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior insertion approaches used state-based models without perception or required task-specific
-    hardware development, making them unable to generalize across tasks or adapt to real-world variability
-    in object pose and contact geometry.
+  why_it_failed: Prior insertion approaches used state-based models without perception
+    or required task-specific hardware development, making them unable to generalize
+    across tasks or adapt to real-world variability in object pose and contact geometry.
   span: s:012
 - approach: Visual servoing pipelines for precision tasks
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Visual servoing pipelines face fundamental challenges with feature reliability and alignment
-    precision, as visual feature matching breaks down under occlusion, illumination change, or textureless
-    surfaces common in manipulation scenarios.
+  why_it_failed: Visual servoing pipelines face fundamental challenges with feature
+    reliability and alignment precision, as visual feature matching breaks down under
+    occlusion, illumination change, or textureless surfaces common in manipulation
+    scenarios.
   span: s:012
 - approach: Motion capture with dynamic motion primitives for dynamic tasks
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior dynamic manipulation approaches required precise external motion capture hardware
-    and hand-crafted dynamic motion primitives, making them dependent on infrastructure unavailable in
-    general-purpose settings and unable to adapt to novel task dynamics.
+  why_it_failed: Prior dynamic manipulation approaches required precise external motion
+    capture hardware and hand-crafted dynamic motion primitives, making them dependent
+    on infrastructure unavailable in general-purpose settings and unable to adapt
+    to novel task dynamics.
   span: s:013
 - approach: Pure RL from scratch (no demonstrations, no corrections)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Increases in the size of state/action spaces, task horizon, or their combinations lead
-    to a proportional rise in the number of samples required to learn an optimal policy, eventually crossing
-    a threshold where real-world training becomes impractical within any reasonable time budget.
+  why_it_failed: Increases in the size of state/action spaces, task horizon, or their
+    combinations lead to a proportional rise in the number of samples required to
+    learn an optimal policy, eventually crossing a threshold where real-world training
+    becomes impractical within any reasonable time budget.
   span: s:027
 operator_interface:
   requires:
-  - A sequential decision-making task with a sparse binary success/failure signal learnable from ~200
-    positive and ~1000 negative demonstrations
-  - A pretrained visual feature extractor (e.g., ImageNet-pretrained backbone) producing fixed-dimensional
-    embeddings from raw observations
-  - A low-level safety controller (e.g., impedance or feedforward) that bounds exploration actions to
-    prevent hardware damage
-  - A human operator available during training to provide corrective interventions via a teleoperation
-    interface
-  - An off-policy RL algorithm capable of learning from a mixed distribution of demonstrations and on-policy
-    transitions
+  - A sequential decision-making task with a sparse binary success/failure signal
+    learnable from ~200 positive and ~1000 negative demonstrations
+  - A pretrained visual feature extractor (e.g., ImageNet-pretrained backbone) producing
+    fixed-dimensional embeddings from raw observations
+  - A low-level safety controller (e.g., impedance or feedforward) that bounds exploration
+    actions to prevent hardware damage
+  - A human operator available during training to provide corrective interventions
+    via a teleoperation interface
+  - An off-policy RL algorithm capable of learning from a mixed distribution of demonstrations
+    and on-policy transitions
   produces:
-  - A closed-loop policy achieving near-perfect success rates on dexterous manipulation tasks within 1–2.5
-    hours of real-world interaction
-  - A reward classifier with >95% accuracy on held-out evaluation data, requiring no task-specific reward
-    shaping
-  - A training pipeline whose sample complexity scales sub-linearly with state/action space dimensionality
-    and task horizon due to human correction injection
+  - A closed-loop policy achieving near-perfect success rates on dexterous manipulation
+    tasks within 1–2.5 hours of real-world interaction
+  - A reward classifier with >95% accuracy on held-out evaluation data, requiring
+    no task-specific reward shaping
+  - A training pipeline whose sample complexity scales sub-linearly with state/action
+    space dimensionality and task horizon due to human correction injection
   conflicts_with:
-  - Tasks where the reward classifier cannot reliably distinguish success from failure (e.g., continuous
-    quality gradations without clear binary boundary)
-  - Tasks requiring extremely precise force control without visual feedback, where the pretrained visual
-    backbone provides no discriminative signal
-  - Settings where no human operator is available during training, since the corrective intervention mechanism
-    is load-bearing for convergence on hard tasks
+  - Tasks where the reward classifier cannot reliably distinguish success from failure
+    (e.g., continuous quality gradations without clear binary boundary)
+  - Tasks requiring extremely precise force control without visual feedback, where
+    the pretrained visual backbone provides no discriminative signal
+  - Settings where no human operator is available during training, since the corrective
+    intervention mechanism is load-bearing for convergence on hard tasks
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A sequential decision problem with high-dimensional state-action space and sparse reward
-    is reduced to a tractable off-policy RL learning problem by injecting a human corrective signal into
-    dual replay buffers (demonstration + on-policy), unifying imitation learning and autonomous exploration
-    under a single equal-split sampling interface with a pretrained perceptual backbone and a learned
+  abstract_form: 'A sequential decision problem with high-dimensional state-action
+    space and sparse reward is reduced to a tractable off-policy RL learning problem
+    by injecting a human corrective signal into dual replay buffers (demonstration
+    + on-policy), unifying imitation learning and autonomous exploration under a single
+    equal-split sampling interface with a pretrained perceptual backbone and a learned
     binary reward classifier.
 
     '
-  before_state: 'A sequential decision-making task with high-dimensional continuous state and action spaces,
-    long horizons, contact-rich or dynamic dynamics, and only a sparse binary success signal. No dense
-    reward function is available. Pure autonomous RL from scratch requires intractably many real-world
-    samples; pure imitation from demonstrations alone fails on tasks requiring recovery from off-distribution
+  before_state: 'A sequential decision-making task with high-dimensional continuous
+    state and action spaces, long horizons, contact-rich or dynamic dynamics, and
+    only a sparse binary success signal. No dense reward function is available. Pure
+    autonomous RL from scratch requires intractably many real-world samples; pure
+    imitation from demonstrations alone fails on tasks requiring recovery from off-distribution
     states.
 
     '
-  obstacle: 'The sample complexity of real-world RL scales proportionally with the size of the state-action
-    space, task horizon, or their combination, eventually crossing a threshold where training becomes
-    impractical [s:027]. Prior imitation-only methods (e.g., SERL) cannot recover from compounding errors
-    in long-horizon or dynamic tasks [s:011]. Prior model-based or tooling-based approaches require task-specific
+  obstacle: 'The sample complexity of real-world RL scales proportionally with the
+    size of the state-action space, task horizon, or their combination, eventually
+    crossing a threshold where training becomes impractical [s:027]. Prior imitation-only
+    methods (e.g., SERL) cannot recover from compounding errors in long-horizon or
+    dynamic tasks [s:011]. Prior model-based or tooling-based approaches require task-specific
     engineering and do not generalize across diverse manipulation tasks [s:012].
 
     '
-  transformation: 'Three-component unification: (1) A human operator provides corrective actions via teleoperation
-    at any timestep; these corrections are stored in BOTH a demonstration buffer and an RL replay buffer,
-    while the policy''s own transitions go only to the RL buffer [s:028]. (2) The learner samples equally
-    from both buffers at each step, creating a mixed off-policy distribution that blends expert demonstrations
-    with on-policy exploration [s:017]. (3) A pretrained visual backbone (ResNet-10 on ImageNet) provides
-    a stable, low-variance perceptual representation, and a binary classifier trained on ~200 positive
-    / ~1000 negative examples replaces hand-crafted reward shaping with a learned sparse reward [s:022,
-    s:033]. The human intervention frequency naturally decreases as the policy improves, creating an implicit
-    curriculum [s:029].
+  transformation: 'Three-component unification: (1) A human operator provides corrective
+    actions via teleoperation at any timestep; these corrections are stored in BOTH
+    a demonstration buffer and an RL replay buffer, while the policy''s own transitions
+    go only to the RL buffer [s:028]. (2) The learner samples equally from both buffers
+    at each step, creating a mixed off-policy distribution that blends expert demonstrations
+    with on-policy exploration [s:017]. (3) A pretrained visual backbone (ResNet-10
+    on ImageNet) provides a stable, low-variance perceptual representation, and a
+    binary classifier trained on ~200 positive / ~1000 negative examples replaces
+    hand-crafted reward shaping with a learned sparse reward [s:022, s:033]. The human
+    intervention frequency naturally decreases as the policy improves, creating an
+    implicit curriculum [s:029].
 
     '
-  invariant_exploited: 'The equal-split sampling from dual buffers preserves the off-policy learning invariant:
-    the learner sees a mixture of expert and on-policy distributions, preventing the distribution shift
-    that would occur with pure on-policy learning from a poor initial policy, while avoiding the covariate
-    shift of pure imitation. The pretrained backbone provides a representation-invariant feature space
-    where downstream RL optimization is better conditioned.
+  invariant_exploited: 'The equal-split sampling from dual buffers preserves the off-policy
+    learning invariant: the learner sees a mixture of expert and on-policy distributions,
+    preventing the distribution shift that would occur with pure on-policy learning
+    from a poor initial policy, while avoiding the covariate shift of pure imitation.
+    The pretrained backbone provides a representation-invariant feature space where
+    downstream RL optimization is better conditioned.
 
     '
-  cost_paid: '(1) A human operator must be present during the entire training phase (1–2.5 hours per task),
-    which is a significant labor cost. (2) The binary reward classifier requires ~1200 labeled examples
-    and achieves only ~95% accuracy, introducing a ~5% reward noise floor. (3) Long sparse interventions
-    in early training can cause value function overestimation, requiring careful intervention scheduling
-    [s:034]. (4) The method requires a well-tuned low-level safety controller; poorly tuned controllers
-    risk hardware damage during exploration [s:021].
+  cost_paid: '(1) A human operator must be present during the entire training phase
+    (1–2.5 hours per task), which is a significant labor cost. (2) The binary reward
+    classifier requires ~1200 labeled examples and achieves only ~95% accuracy, introducing
+    a ~5% reward noise floor. (3) Long sparse interventions in early training can
+    cause value function overestimation, requiring careful intervention scheduling
+    [s:034]. (4) The method requires a well-tuned low-level safety controller; poorly
+    tuned controllers risk hardware damage during exploration [s:021].
 
     '
   preconditions:
-  - Task admits a sparse binary success/failure signal that a classifier can learn from ~200 positive
-    and ~1000 negative demonstrations
-  - A pretrained visual feature extractor exists for the observation modality (e.g., ImageNet-pretrained
-    ResNet for RGB cameras)
-  - A low-level safety controller (impedance or feedforward) can bound exploration actions to prevent
-    hardware damage
-  - A human operator with teleoperation capability is available for the duration of training
-  - The off-policy RL algorithm can stably learn from a mixed distribution of demonstrations and on-policy
-    transitions
+  - Task admits a sparse binary success/failure signal that a classifier can learn
+    from ~200 positive and ~1000 negative demonstrations
+  - A pretrained visual feature extractor exists for the observation modality (e.g.,
+    ImageNet-pretrained ResNet for RGB cameras)
+  - A low-level safety controller (impedance or feedforward) can bound exploration
+    actions to prevent hardware damage
+  - A human operator with teleoperation capability is available for the duration of
+    training
+  - The off-policy RL algorithm can stably learn from a mixed distribution of demonstrations
+    and on-policy transitions
   failure_modes:
-  - Persistently long human interventions that complete the task cause value function overestimation and
-    unstable early training dynamics [s:034]
-  - Tasks where the reward classifier cannot reliably distinguish success from failure (e.g., continuous
-    quality without clear binary boundary)
-  - Tasks requiring extremely precise force control without visual feedback, where the visual backbone
-    provides no discriminative signal [s:038]
-  - Hardware damage if the low-level safety controller is poorly tuned and RL exploration commands unsafe
-    actions [s:021]
-  - Tasks with state/action spaces so large or horizons so long that even human-corrected exploration
-    cannot cover the space within practical training time
+  - Persistently long human interventions that complete the task cause value function
+    overestimation and unstable early training dynamics [s:034]
+  - Tasks where the reward classifier cannot reliably distinguish success from failure
+    (e.g., continuous quality without clear binary boundary)
+  - Tasks requiring extremely precise force control without visual feedback, where
+    the visual backbone provides no discriminative signal [s:038]
+  - Hardware damage if the low-level safety controller is poorly tuned and RL exploration
+    commands unsafe actions [s:021]
+  - Tasks with state/action spaces so large or horizons so long that even human-corrected
+    exploration cannot cover the space within practical training time
 sources:
 - id: ARXIV-2410.21845
-  title: Precise and dexterous robotic manipulation via human-in-the-loop reinforcement learning
+  title: Precise and dexterous robotic manipulation via human-in-the-loop reinforcement
+    learning
   url: https://doi.org/10.1126/scirobotics.ads5033
 solves:
 - P-precise-and-dexterous-robotic-manipulation-via-human-in-
@@ -202,7 +222,19 @@ breaks_obstacle:
 - real-world-rl-sample-complexity-wall
 - reward-shaping-requires-domain-expertise
 - exploration-in-high-dimensional-contact-rich-spaces
-depends_on: []
+depends_on:
+- id: PMC-4646826
+  span: s:004
+- id: ARXIV-1608.01828
+  span: s:004
+- id: ARXIV-1803.10448
+  span: s:026
+- id: ARXIV-1412.0611
+  span: s:026
+- id: W3201870057
+  span: s:026
+- id: ARXIV-2409.12514
+  span: s:004
 combines_with:
 - ARXIV-1805.11711
 provenance:

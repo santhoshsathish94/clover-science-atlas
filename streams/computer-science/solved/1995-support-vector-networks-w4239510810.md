@@ -12,134 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 739abe3ff8a2273e042b2f3aa09ef906dcec3bc3dc0ab71be01626892f139e24
-one_sentence_insight: Replacing explicit dot-products in a high-dimensional feature space with a kernel
-  function evaluated in the original input space makes maximal-margin classification tractable at any
-  feature dimension.
-the_trick: The dual formulation of the optimal-margin optimization expresses the weight vector as a linear
-  combination of training vectors, so every appearance of the feature-space dot-product φ(xᵢ)·φ(xⱼ) can
-  be swapped for an arbitrary kernel K(xᵢ, xⱼ) computed directly in input space. This avoids ever constructing
-  the (potentially billion-dimensional) feature map φ, collapsing an intractable computation into a simple
-  scalar similarity evaluation. Slack variables then extend the separable formulation to noisy, non-separable
+one_sentence_insight: Replacing explicit dot-products in a high-dimensional feature
+  space with a kernel function evaluated in the original input space makes maximal-margin
+  classification tractable at any feature dimension.
+the_trick: The dual formulation of the optimal-margin optimization expresses the weight
+  vector as a linear combination of training vectors, so every appearance of the feature-space
+  dot-product φ(xᵢ)·φ(xⱼ) can be swapped for an arbitrary kernel K(xᵢ, xⱼ) computed
+  directly in input space. This avoids ever constructing the (potentially billion-dimensional)
+  feature map φ, collapsing an intractable computation into a simple scalar similarity
+  evaluation. Slack variables then extend the separable formulation to noisy, non-separable
   data without breaking convexity.
-counterfactual: Without the kernel trick, a degree-5 polynomial decision surface in 200-dimensional input
-  space would require explicit hyperplanes in a billion-dimensional feature space, making both storage
-  and computation intractable. Without slack variables, any training set that is not perfectly linearly
-  separable would render the hard-margin optimization infeasible.
+counterfactual: Without the kernel trick, a degree-5 polynomial decision surface in
+  200-dimensional input space would require explicit hyperplanes in a billion-dimensional
+  feature space, making both storage and computation intractable. Without slack variables,
+  any training set that is not perfectly linearly separable would render the hard-margin
+  optimization infeasible.
 enabling_conditions:
-- The dual formulation re-expresses the weight vector as a linear combination of training points, so only
-  pairwise dot-products are needed.
-- Mercer's theorem guarantees that any symmetric kernel with all-positive eigenvalues corresponds to a
-  valid dot-product in some feature space.
-- The resulting dual problem is a convex quadratic program with box constraints, ensuring a unique global
-  optimum.
-- Slack variables convert the hard-margin constraint into a soft-margin penalty, allowing non-separable
-  data.
+- The dual formulation re-expresses the weight vector as a linear combination of training
+  points, so only pairwise dot-products are needed.
+- Mercer's theorem guarantees that any symmetric kernel with all-positive eigenvalues
+  corresponds to a valid dot-product in some feature space.
+- The resulting dual problem is a convex quadratic program with box constraints, ensuring
+  a unique global optimum.
+- Slack variables convert the hard-margin constraint into a soft-margin penalty, allowing
+  non-separable data.
 problem_structure:
-  objects: Labelled training vectors (xᵢ, yᵢ) with yᵢ ∈ {−1, +1}, a feature map φ into a (possibly infinite-dimensional)
-    Hilbert space, a weight vector w and bias b defining a hyperplane, Lagrange multipliers αᵢ, and slack
-    variables ξᵢ permitting margin violations.
-  unknown: The optimal weight vector w, bias b, and Lagrange multipliers αᵢ that define the maximal-margin
-    separating hyperplane in feature space, equivalently the kernel expansion coefficients.
-  constraints: The equality constraint Σ αᵢyᵢ = 0 must hold; all αᵢ ≥ 0 (box constraint); each training
-    point satisfies yᵢ(w·φ(xᵢ) + b) ≥ 1 − ξᵢ with ξᵢ ≥ 0; the kernel must satisfy Mercer's condition (all
-    eigenvalues positive) to guarantee a valid feature-space inner product.
-  objective: Maximize the margin (equivalently minimize ½‖w‖²) while penalizing training-point violations
-    via C·Σξᵢ, or in the dual, maximize the concave quadratic W(α) = Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼK(xᵢ, xⱼ).
-  regime: Finite-sample regime with n labelled training points; the feature-space dimension may be arbitrarily
-    large (even infinite) but the kernel trick makes computation depend only on n, not on feature dimension.
-  invariants: The decision function depends only on dot-products between the test point and support vectors;
-    the solution is unique because the dual Hessian is positive semi-definite; only support vectors (αᵢ
-    > 0) influence the final classifier.
+  objects: Labelled training vectors (xᵢ, yᵢ) with yᵢ ∈ {−1, +1}, a feature map φ
+    into a (possibly infinite-dimensional) Hilbert space, a weight vector w and bias
+    b defining a hyperplane, Lagrange multipliers αᵢ, and slack variables ξᵢ permitting
+    margin violations.
+  unknown: The optimal weight vector w, bias b, and Lagrange multipliers αᵢ that define
+    the maximal-margin separating hyperplane in feature space, equivalently the kernel
+    expansion coefficients.
+  constraints: The equality constraint Σ αᵢyᵢ = 0 must hold; all αᵢ ≥ 0 (box constraint);
+    each training point satisfies yᵢ(w·φ(xᵢ) + b) ≥ 1 − ξᵢ with ξᵢ ≥ 0; the kernel
+    must satisfy Mercer's condition (all eigenvalues positive) to guarantee a valid
+    feature-space inner product.
+  objective: Maximize the margin (equivalently minimize ½‖w‖²) while penalizing training-point
+    violations via C·Σξᵢ, or in the dual, maximize the concave quadratic W(α) = Σαᵢ
+    − ½ΣΣαᵢαⱼyᵢyⱼK(xᵢ, xⱼ).
+  regime: Finite-sample regime with n labelled training points; the feature-space
+    dimension may be arbitrarily large (even infinite) but the kernel trick makes
+    computation depend only on n, not on feature dimension.
+  invariants: The decision function depends only on dot-products between the test
+    point and support vectors; the solution is unique because the dual Hessian is
+    positive semi-definite; only support vectors (αᵢ > 0) influence the final classifier.
 failed_attempts:
 - approach: Fisher's linear discriminant (1936)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Fisher's method required estimating only n parameters, but the optimal Bayesian quadratic
-    classifier needed O(n²) parameters, which became unreliable when the number of observations was fewer
-    than 10n², making it impractical for realistic sample sizes.
+  why_it_failed: Fisher's method required estimating only n parameters, but the optimal
+    Bayesian quadratic classifier needed O(n²) parameters, which became unreliable
+    when the number of observations was fewer than 10n², making it impractical for
+    realistic sample sizes.
   span: s:006
 - approach: Perceptron (Rosenblatt, 1962)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The perceptron implemented piecewise-linear decision surfaces but had no algorithm to
-    adjust all weights simultaneously; only the output layer was adaptive, severely limiting its capacity
-    to learn complex boundaries.
+  why_it_failed: The perceptron implemented piecewise-linear decision surfaces but
+    had no algorithm to adjust all weights simultaneously; only the output layer was
+    adaptive, severely limiting its capacity to learn complex boundaries.
   span: s:008
 - approach: Back-propagation networks (1986)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Back-propagation allowed all weights to adapt but produced piece-wise linear-type decision
-    functions without any principled generalization guarantee, leaving no theoretical criterion to select
-    among the many hyperplanes that could separate the training data.
+  why_it_failed: Back-propagation allowed all weights to adapt but produced piece-wise
+    linear-type decision functions without any principled generalization guarantee,
+    leaving no theoretical criterion to select among the many hyperplanes that could
+    separate the training data.
   span: s:009
 - approach: Optimal-margin hyperplane for separable data (Vapnik, 1965/1982)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Vapnik's maximal-margin hyperplane solved the conceptual problem of selecting the right
-    separating surface, but it assumed the training data was perfectly separable by a hyperplane and could
-    not handle the common case of non-separable or noisy training sets.
+  why_it_failed: Vapnik's maximal-margin hyperplane solved the conceptual problem
+    of selecting the right separating surface, but it assumed the training data was
+    perfectly separable by a hyperplane and could not handle the common case of non-separable
+    or noisy training sets.
   span: s:011
 operator_interface:
   requires:
   - Labelled training pairs (x_i, y_i) with y_i in {-1, +1}
-  - A symmetric kernel function K(u, v) satisfying Mercer's condition (positive semi-definite Gram matrix)
+  - A symmetric kernel function K(u, v) satisfying Mercer's condition (positive semi-definite
+    Gram matrix)
   - A penalty parameter C > 0 trading margin width against training-error tolerance
   produces:
-  - A unique decision function f(x) = sign(Σ α_i y_i K(x_i, x) + b) depending only on support vectors
+  - A unique decision function f(x) = sign(Σ α_i y_i K(x_i, x) + b) depending only
+    on support vectors
   - A sparse representation where only support vectors (α_i > 0) define the boundary
   - A convex optimization problem with a globally optimal, unique solution
   conflicts_with:
   - Kernel functions violating Mercer's condition (non-positive-definite Gram matrix)
-  - Training sets so large that the dense QP Gram matrix exceeds available memory even with decomposition
+  - Training sets so large that the dense QP Gram matrix exceeds available memory
+    even with decomposition
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Reformulate a constrained optimization problem over a high-dimensional implicit feature
-    space into a dual quadratic program whose solution depends only on pairwise kernel evaluations in
-    the original space, then apply a slack-variable relaxation to tolerate constraint violations while
-    preserving a geometric margin criterion.
+  abstract_form: 'Reformulate a constrained optimization problem over a high-dimensional
+    implicit feature space into a dual quadratic program whose solution depends only
+    on pairwise kernel evaluations in the original space, then apply a slack-variable
+    relaxation to tolerate constraint violations while preserving a geometric margin
+    criterion.
 
     '
-  before_state: 'A labelled dataset in an input space where the desired separating surface is a hyperplane
-    in a (possibly astronomically high-dimensional) feature space induced by a non-linear map φ, and where
-    the training data may not be perfectly separable by any hyperplane in that space.
+  before_state: 'A labelled dataset in an input space where the desired separating
+    surface is a hyperplane in a (possibly astronomically high-dimensional) feature
+    space induced by a non-linear map φ, and where the training data may not be perfectly
+    separable by any hyperplane in that space.
 
     '
-  obstacle: 'The feature space dimension can be so large (e.g., billions) that explicit computation of
-    φ and subsequent dot-products is intractable; additionally, hard-margin constraints are infeasible
-    when training data is not perfectly separable, leaving no principled criterion to select among multiple
-    separating hyperplanes.
+  obstacle: 'The feature space dimension can be so large (e.g., billions) that explicit
+    computation of φ and subsequent dot-products is intractable; additionally, hard-margin
+    constraints are infeasible when training data is not perfectly separable, leaving
+    no principled criterion to select among multiple separating hyperplanes.
 
     '
-  transformation: '(1) Replace hard margin constraints y_i(w·φ(x_i)+b) ≥ 1 with soft constraints using
-    non-negative slack variables ξ_i, adding a penalty C·Σξ_i to the objective. (2) Form the Lagrangian
-    dual, expressing w as a linear combination of training vectors so the optimization becomes a concave
-    QP in Lagrange multipliers α_i with box constraints 0 ≤ α_i and equality constraint Σα_i y_i = 0.
-    (3) Substitute every dot-product φ(x_i)·φ(x_j) with a kernel function K(x_i, x_j) satisfying Mercer''s
-    theorem, eliminating explicit feature-space computation entirely.
+  transformation: '(1) Replace hard margin constraints y_i(w·φ(x_i)+b) ≥ 1 with soft
+    constraints using non-negative slack variables ξ_i, adding a penalty C·Σξ_i to
+    the objective. (2) Form the Lagrangian dual, expressing w as a linear combination
+    of training vectors so the optimization becomes a concave QP in Lagrange multipliers
+    α_i with box constraints 0 ≤ α_i and equality constraint Σα_i y_i = 0. (3) Substitute
+    every dot-product φ(x_i)·φ(x_j) with a kernel function K(x_i, x_j) satisfying
+    Mercer''s theorem, eliminating explicit feature-space computation entirely.
 
     '
-  invariant_exploited: 'The representer theorem invariant: the optimal weight vector in the feature space
-    lies in the span of the mapped training vectors, so the solution is fully determined by pairwise inner
-    products (kernel evaluations) and a sparse set of support vectors; combined with the concavity of
-    the dual objective (positive semi-definite Hessian), this guarantees a unique global optimum.
+  invariant_exploited: 'The representer theorem invariant: the optimal weight vector
+    in the feature space lies in the span of the mapped training vectors, so the solution
+    is fully determined by pairwise inner products (kernel evaluations) and a sparse
+    set of support vectors; combined with the concavity of the dual objective (positive
+    semi-definite Hessian), this guarantees a unique global optimum.
 
     '
-  cost_paid: 'The dual QP requires O(n²) to O(n³) computation in the number of training samples n (mitigated
-    by decomposition into smaller sub-problems); the kernel and penalty parameter C must be selected empirically;
-    the Gram matrix must be stored or computed, scaling with n².
+  cost_paid: 'The dual QP requires O(n²) to O(n³) computation in the number of training
+    samples n (mitigated by decomposition into smaller sub-problems); the kernel and
+    penalty parameter C must be selected empirically; the Gram matrix must be stored
+    or computed, scaling with n².
 
     '
   preconditions:
   - Training data is available as labelled pairs with binary labels
-  - A symmetric kernel function K is chosen that satisfies Mercer's condition (all eigenvalues of the
-    Gram matrix are non-negative)
+  - A symmetric kernel function K is chosen that satisfies Mercer's condition (all
+    eigenvalues of the Gram matrix are non-negative)
   - The penalty parameter C is set to a positive value
   failure_modes:
-  - Kernel violates Mercer's condition, causing the dual QP to become non-convex with potentially no unique
-    solution
-  - Training set size makes the dense Gram matrix computationally or memory infeasible even with decomposition
-  - Poor choice of kernel or penalty parameter C yields a decision surface with suboptimal generalization,
-    as the theory does not prescribe these choices
+  - Kernel violates Mercer's condition, causing the dual QP to become non-convex with
+    potentially no unique solution
+  - Training set size makes the dense Gram matrix computationally or memory infeasible
+    even with decomposition
+  - Poor choice of kernel or penalty parameter C yields a decision surface with suboptimal
+    generalization, as the theory does not prescribe these choices
 sources:
 - id: W4239510810
   title: Support-Vector Networks
@@ -156,7 +175,9 @@ breaks_obstacle:
 - intractable-explicit-high-dimensional-feature-space
 - no-generalization-criterion-for-separating-hyperplanes
 - non-separable-training-data-blocks-hard-margin
-depends_on: []
+depends_on:
+- id: W2149706766
+  span: s:054
 combines_with:
 - W2095705004
 provenance:

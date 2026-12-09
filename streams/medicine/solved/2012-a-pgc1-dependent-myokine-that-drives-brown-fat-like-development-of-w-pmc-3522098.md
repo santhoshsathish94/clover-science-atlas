@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3522098
 kind: solved_problem
-title: A PGC1-α-dependent myokine that drives brown-fat-like development of white fat and thermogenesis
+title: A PGC1-α-dependent myokine that drives brown-fat-like development of white
+  fat and thermogenesis
 year: 2012
 streams:
 - medicine
@@ -12,155 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: dc6fb467827563f4b99121bb3ac9a19670b1140a9cb1affde0a7611513ef4c3e
-one_sentence_insight: Skeletal muscle PGC1α drives secretion of the cleaved myokine irisin from Fndc5,
-  which converts white fat into thermogenic brown-like fat and boosts whole-body energy expenditure.
-the_trick: The authors overexpressed PGC1α specifically in skeletal muscle, collected conditioned media
-  from those myocytes, and applied it to cultured white adipocytes — a loss/gain-of-function screen that
-  isolated a secreted browning factor. They then bioinformatically filtered PGC1α-induced genes for signal-peptide-containing
-  secreted proteins, yielding five candidates, of which Fndc5 was by far the most potent browning agent.
-  Mass spectrometry confirmed that Fndc5 is proteolytically cleaved at glutamic acid 112 and secreted
-  as the ~32 kDa glycosylated hormone irisin.
-counterfactual: Without the conditioned-media browning assay and the signal-peptide bioinformatic filter,
-  the discovery of a cleaved, shed myokine acting at a distance on white fat would not have been possible.
-  Prior structural work on Fndc5 overlooked its signal peptide entirely, so the possibility of proteolytic
-  shedding and circulating hormone function was never considered.
+one_sentence_insight: Skeletal muscle PGC1α drives secretion of the cleaved myokine
+  irisin from Fndc5, which converts white fat into thermogenic brown-like fat and
+  boosts whole-body energy expenditure.
+the_trick: The authors overexpressed PGC1α specifically in skeletal muscle, collected
+  conditioned media from those myocytes, and applied it to cultured white adipocytes
+  — a loss/gain-of-function screen that isolated a secreted browning factor. They
+  then bioinformatically filtered PGC1α-induced genes for signal-peptide-containing
+  secreted proteins, yielding five candidates, of which Fndc5 was by far the most
+  potent browning agent. Mass spectrometry confirmed that Fndc5 is proteolytically
+  cleaved at glutamic acid 112 and secreted as the ~32 kDa glycosylated hormone irisin.
+counterfactual: Without the conditioned-media browning assay and the signal-peptide
+  bioinformatic filter, the discovery of a cleaved, shed myokine acting at a distance
+  on white fat would not have been possible. Prior structural work on Fndc5 overlooked
+  its signal peptide entirely, so the possibility of proteolytic shedding and circulating
+  hormone function was never considered.
 enabling_conditions:
-- Transgenic mice with muscle-specific PGC1α overexpression providing a gain-of-function model to identify
-  secreted factors
-- Conditioned-media transfer assay from PGC1α-expressing myocytes to cultured white adipocytes proving
-  a soluble mediator
-- Bioinformatic pipeline (SignalP) filtering PGC1α-induced genes for secreted proteins with signal peptides,
-  excluding mitochondrial-targeted proteins
-- Mass spectrometry capable of identifying the cleavage site and glycosylation state of the secreted Fndc5
-  fragment
-- Cross-species sequence conservation (100% identical between mice and humans) enabling translational
-  relevance
+- Transgenic mice with muscle-specific PGC1α overexpression providing a gain-of-function
+  model to identify secreted factors
+- Conditioned-media transfer assay from PGC1α-expressing myocytes to cultured white
+  adipocytes proving a soluble mediator
+- Bioinformatic pipeline (SignalP) filtering PGC1α-induced genes for secreted proteins
+  with signal peptides, excluding mitochondrial-targeted proteins
+- Mass spectrometry capable of identifying the cleavage site and glycosylation state
+  of the secreted Fndc5 fragment
+- Cross-species sequence conservation (100% identical between mice and humans) enabling
+  translational relevance
 problem_structure:
-  objects: Skeletal muscle myocytes overexpressing PGC1α, cultured white adipocytes, secreted polypeptide
-    candidates (Fndc5/irisin and four others), transgenic and knockout mouse models, adenoviral delivery
-    vectors, anti-Fndc5 neutralizing antibodies, and plasma samples from exercised mice and humans.
-  unknown: The identity of the specific circulating myokine secreted from PGC1α-expressing muscle that
-    is both necessary and sufficient to induce UCP1 expression and a brown-fat-like thermogenic gene program
-    in subcutaneous white adipose tissue.
-  constraints: The signal must be a secreted factor (not direct cell-cell contact), must be downstream
-    of PGC1α transcription, must contain a signal peptide for ER secretion, must not be mitochondrial-targeted,
-    and must act on white adipocytes specifically (not classical brown adipocytes). The candidate must
-    be detectable in plasma and responsive to exercise.
-  objective: Identify a single muscle-derived secreted protein whose administration recapitulates the
-    browning of subcutaneous white fat and whose neutralization blocks exercise-induced thermogenesis,
-    thereby establishing a causal myokine-to-fat signaling axis.
-  regime: Mammalian in vivo and in vitro physiology; subcutaneous (not visceral or interscapular) white
-    adipose tissue depot; post-exercise or PGC1α-overexpression metabolic state; nanomolar ligand concentrations
-    in culture, picomolar-to-nanomolar plasma levels in vivo.
-  invariants: PGC1α overexpression in muscle consistently elevates subcutaneous UCP1 and Cidea but does
-    not alter interscapular brown fat or visceral white fat markers. Irisin sequence is 100% conserved
-    between mice and humans. The browning effect is depot-specific and additive with cAMP/forskolin signaling,
-    indicating a non-redundant pathway.
+  objects: Skeletal muscle myocytes overexpressing PGC1α, cultured white adipocytes,
+    secreted polypeptide candidates (Fndc5/irisin and four others), transgenic and
+    knockout mouse models, adenoviral delivery vectors, anti-Fndc5 neutralizing antibodies,
+    and plasma samples from exercised mice and humans.
+  unknown: The identity of the specific circulating myokine secreted from PGC1α-expressing
+    muscle that is both necessary and sufficient to induce UCP1 expression and a brown-fat-like
+    thermogenic gene program in subcutaneous white adipose tissue.
+  constraints: The signal must be a secreted factor (not direct cell-cell contact),
+    must be downstream of PGC1α transcription, must contain a signal peptide for ER
+    secretion, must not be mitochondrial-targeted, and must act on white adipocytes
+    specifically (not classical brown adipocytes). The candidate must be detectable
+    in plasma and responsive to exercise.
+  objective: Identify a single muscle-derived secreted protein whose administration
+    recapitulates the browning of subcutaneous white fat and whose neutralization
+    blocks exercise-induced thermogenesis, thereby establishing a causal myokine-to-fat
+    signaling axis.
+  regime: Mammalian in vivo and in vitro physiology; subcutaneous (not visceral or
+    interscapular) white adipose tissue depot; post-exercise or PGC1α-overexpression
+    metabolic state; nanomolar ligand concentrations in culture, picomolar-to-nanomolar
+    plasma levels in vivo.
+  invariants: PGC1α overexpression in muscle consistently elevates subcutaneous UCP1
+    and Cidea but does not alter interscapular brown fat or visceral white fat markers.
+    Irisin sequence is 100% conserved between mice and humans. The browning effect
+    is depot-specific and additive with cAMP/forskolin signaling, indicating a non-redundant
+    pathway.
 failed_attempts:
-- approach: Prior structural characterization of Fndc5 (Frcp2/PeP) without investigating proteolytic release
+- approach: Prior structural characterization of Fndc5 (Frcp2/PeP) without investigating
+    proteolytic release
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Earlier studies by Ferrer-Martinez et al. characterized Fndc5 structurally — noting its
-    signal peptide, two fibronectin domains, and hydrophobic membrane-inserted domain — but never investigated
-    whether part of the protein might be proteolytically released into the extracellular space, so the
-    possibility of a circulating cleaved fragment acting as a hormone was never considered.
+  why_it_failed: Earlier studies by Ferrer-Martinez et al. characterized Fndc5 structurally
+    — noting its signal peptide, two fibronectin domains, and hydrophobic membrane-inserted
+    domain — but never investigated whether part of the protein might be proteolytically
+    released into the extracellular space, so the possibility of a circulating cleaved
+    fragment acting as a hormone was never considered.
   span: s:016
-- approach: Reliance on PGC1α's known intracellular roles (mitochondrial biogenesis, fiber-type switching)
-    to explain systemic metabolic effects
+- approach: Reliance on PGC1α's known intracellular roles (mitochondrial biogenesis,
+    fiber-type switching) to explain systemic metabolic effects
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The field understood PGC1α as a transcriptional coactivator central to mitochondrial
-    biogenesis and oxidative metabolism within muscle, but had not identified which secreted factors downstream
-    of PGC1α could act at a distance on other tissues, leaving the muscle-to-fat communication gap unexplained.
+  why_it_failed: The field understood PGC1α as a transcriptional coactivator central
+    to mitochondrial biogenesis and oxidative metabolism within muscle, but had not
+    identified which secreted factors downstream of PGC1α could act at a distance
+    on other tissues, leaving the muscle-to-fat communication gap unexplained.
   span: s:003
 - approach: Overlooking the signal peptide annotation in Fndc5 sequence databases
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: 'The critical miss was the signal peptide of Fndc5: because it was overlooked in prior
-    annotation, the possibility that Fndc5 is a type I membrane protein subject to proteolytic shedding
-    — and that a cleaved fragment could circulate as a hormone — was never considered, blocking any connection
-    between muscle PGC1α and systemic thermogenic effects.'
+  why_it_failed: 'The critical miss was the signal peptide of Fndc5: because it was
+    overlooked in prior annotation, the possibility that Fndc5 is a type I membrane
+    protein subject to proteolytic shedding — and that a cleaved fragment could circulate
+    as a hormone — was never considered, blocking any connection between muscle PGC1α
+    and systemic thermogenic effects.'
   span: s:028
 operator_interface:
   requires:
-  - A master regulator whose overexpression produces a distal phenotype in a non-autonomous tissue
-  - A culture system capable of receiving conditioned media from the regulator-expressing cells and reporting
-    a measurable phenotypic readout
-  - A bioinformatic filter (e.g., signal-peptide prediction) to enumerate secreted candidates from the
-    regulator's transcriptional program
-  - Mass-spectrometry or equivalent proteomic capability to confirm the identity and post-translational
-    state of the active secreted fragment
+  - A master regulator whose overexpression produces a distal phenotype in a non-autonomous
+    tissue
+  - A culture system capable of receiving conditioned media from the regulator-expressing
+    cells and reporting a measurable phenotypic readout
+  - A bioinformatic filter (e.g., signal-peptide prediction) to enumerate secreted
+    candidates from the regulator's transcriptional program
+  - Mass-spectrometry or equivalent proteomic capability to confirm the identity and
+    post-translational state of the active secreted fragment
   produces:
-  - A purified, sequence-identified secreted polypeptide fragment with confirmed dose-dependent activity
-    on the distal tissue phenotype
-  - A validated causal chain from master regulator → secreted fragment → distal phenotypic change, supported
-    by both gain-of-function and loss-of-function interventions
-  - In vivo evidence that the secreted fragment is sufficient (administration) and partially necessary
-    (antibody neutralization) for the distal phenotype
+  - A purified, sequence-identified secreted polypeptide fragment with confirmed dose-dependent
+    activity on the distal tissue phenotype
+  - A validated causal chain from master regulator → secreted fragment → distal phenotypic
+    change, supported by both gain-of-function and loss-of-function interventions
+  - In vivo evidence that the secreted fragment is sufficient (administration) and
+    partially necessary (antibody neutralization) for the distal phenotype
   conflicts_with:
-  - When the active factor's receptor is unknown, downstream signaling cannot be fully mapped or pharmacologically
-    targeted
-  - When the distal tissue is non-responsive (depot-specific insensitivity), the operator produces no
-    measurable output despite adequate ligand concentration
-  - When multiple secreted candidates contribute additively, isolating a single dominant factor may overstate
-    its necessity
+  - When the active factor's receptor is unknown, downstream signaling cannot be fully
+    mapped or pharmacologically targeted
+  - When the distal tissue is non-responsive (depot-specific insensitivity), the operator
+    produces no measurable output despite adequate ligand concentration
+  - When multiple secreted candidates contribute additively, isolating a single dominant
+    factor may overstate its necessity
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Overexpress a master regulator in one compartment, transfer conditioned media to a distant
-    compartment to identify a secreted effector, then confirm causality via gain-of-function (exogenous
-    delivery) and loss-of-function (neutralizing antibody) perturbations of that effector.
+  abstract_form: 'Overexpress a master regulator in one compartment, transfer conditioned
+    media to a distant compartment to identify a secreted effector, then confirm causality
+    via gain-of-function (exogenous delivery) and loss-of-function (neutralizing antibody)
+    perturbations of that effector.
 
     '
-  before_state: 'A master regulator is known to produce a distal phenotype, but the molecular mediator
-    is unidentified; the distal compartment shows no known receptor–ligand pair explaining the signal.
+  before_state: 'A master regulator is known to produce a distal phenotype, but the
+    molecular mediator is unidentified; the distal compartment shows no known receptor–ligand
+    pair explaining the signal.
 
     '
-  obstacle: 'The candidate mediator is a membrane-anchored protein whose extracellular domain can be proteolytically
-    shed; prior structural characterization overlooked the signal peptide, so the possibility of a cleaved,
-    circulating fragment was never considered, blocking all attempts to identify a secreted signal.
+  obstacle: 'The candidate mediator is a membrane-anchored protein whose extracellular
+    domain can be proteolytically shed; prior structural characterization overlooked
+    the signal peptide, so the possibility of a cleaved, circulating fragment was
+    never considered, blocking all attempts to identify a secreted signal.
 
     '
-  transformation: '(1) Overexpress the master regulator in the source compartment to induce a systemic
-    phenotype. (2) Collect conditioned media and apply to the distal compartment to confirm a secreted
-    factor mediates the signal. (3) Filter the regulator''s transcriptional targets for proteins with
-    predicted signal peptides, yielding a small candidate set. (4) Test each candidate for dose-dependent
-    phenotypic induction in the distal compartment. (5) Confirm the active candidate''s secreted form
-    by mass spectrometry. (6) Validate sufficiency by exogenous delivery and necessity by neutralizing
-    antibody in vivo.
+  transformation: '(1) Overexpress the master regulator in the source compartment
+    to induce a systemic phenotype. (2) Collect conditioned media and apply to the
+    distal compartment to confirm a secreted factor mediates the signal. (3) Filter
+    the regulator''s transcriptional targets for proteins with predicted signal peptides,
+    yielding a small candidate set. (4) Test each candidate for dose-dependent phenotypic
+    induction in the distal compartment. (5) Confirm the active candidate''s secreted
+    form by mass spectrometry. (6) Validate sufficiency by exogenous delivery and
+    necessity by neutralizing antibody in vivo.
 
     '
-  invariant_exploited: 'The signal peptide — a short N-terminal sequence motif — is the invariant structural
-    feature that marks a protein as subject to secretory-pathway processing and potential proteolytic
-    shedding; filtering by this motif collapses a large transcriptional program to a tractable candidate
-    set.
+  invariant_exploited: 'The signal peptide — a short N-terminal sequence motif — is
+    the invariant structural feature that marks a protein as subject to secretory-pathway
+    processing and potential proteolytic shedding; filtering by this motif collapses
+    a large transcriptional program to a tractable candidate set.
 
     '
-  cost_paid: 'Requires transgenic animal models, primary cell culture with conditioned-media transfer,
-    mass-spectrometry proteomics, and in vivo adenoviral delivery plus antibody neutralization — a multi-step,
-    multi-system experimental pipeline with significant time and resource overhead.
+  cost_paid: 'Requires transgenic animal models, primary cell culture with conditioned-media
+    transfer, mass-spectrometry proteomics, and in vivo adenoviral delivery plus antibody
+    neutralization — a multi-step, multi-system experimental pipeline with significant
+    time and resource overhead.
 
     '
   preconditions:
-  - The master regulator must be transcriptionally active and capable of inducing a broad downstream program
-    in the source compartment
-  - At least one downstream target must be a membrane protein with a cleavable extracellular domain bearing
-    a signal peptide
-  - The distal compartment must retain responsiveness to the secreted fragment (i.e., express or be capable
-    of expressing the downstream transcriptional machinery)
-  - The secreted fragment must be stable and detectable in the circulation (or conditioned media) at functionally
-    relevant concentrations
+  - The master regulator must be transcriptionally active and capable of inducing
+    a broad downstream program in the source compartment
+  - At least one downstream target must be a membrane protein with a cleavable extracellular
+    domain bearing a signal peptide
+  - The distal compartment must retain responsiveness to the secreted fragment (i.e.,
+    express or be capable of expressing the downstream transcriptional machinery)
+  - The secreted fragment must be stable and detectable in the circulation (or conditioned
+    media) at functionally relevant concentrations
   failure_modes:
-  - If the active mediator lacks a signal peptide (e.g., is released via non-classical secretion or extracellular
-    vesicles), the bioinformatic filter misses it entirely
-  - If multiple secreted candidates contribute additively rather than one dominant factor, neutralizing
-    a single candidate shows only partial loss-of-function, complicating causal attribution
-  - If the distal tissue is intrinsically non-responsive (receptor absent or downstream pathway silenced),
-    the operator produces a null result regardless of ligand concentration
-  - If the proteolytic cleavage site is not conserved across species, the identified fragment may not
-    be the physiologically active form in all organisms
+  - If the active mediator lacks a signal peptide (e.g., is released via non-classical
+    secretion or extracellular vesicles), the bioinformatic filter misses it entirely
+  - If multiple secreted candidates contribute additively rather than one dominant
+    factor, neutralizing a single candidate shows only partial loss-of-function, complicating
+    causal attribution
+  - If the distal tissue is intrinsically non-responsive (receptor absent or downstream
+    pathway silenced), the operator produces a null result regardless of ligand concentration
+  - If the proteolytic cleavage site is not conserved across species, the identified
+    fragment may not be the physiologically active form in all organisms
 sources:
 - id: PMC-3522098
-  title: A PGC1-α-dependent myokine that drives brown-fat-like development of white fat and thermogenesis
+  title: A PGC1-α-dependent myokine that drives brown-fat-like development of white
+    fat and thermogenesis
   url: https://doi.org/10.1038/nature10777
 solves:
 - P-a-pgc1-dependent-myokine-that-drives-brown-fat-like-deve
@@ -171,7 +192,9 @@ uses:
 breaks_obstacle:
 - unidentified-long-range-muscle-to-adipose-signaling-molecule
 - overlooked-signal-peptide-of-membrane-protein
-depends_on: []
+depends_on:
+- id: PMC-2583329
+  span: s:044
 combines_with: []
 provenance:
   domain_engineer:

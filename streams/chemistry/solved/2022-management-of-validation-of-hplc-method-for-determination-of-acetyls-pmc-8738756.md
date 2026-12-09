@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-8738756
 kind: solved_problem
-title: Management of validation of HPLC method for determination of acetylsalicylic acid impurities in
-  a new pharmaceutical product
+title: Management of validation of HPLC method for determination of acetylsalicylic
+  acid impurities in a new pharmaceutical product
 year: 2022
 streams:
 - chemistry
@@ -13,158 +13,183 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: d16340809ce96ec2c82e24b0dd85dda55dcc9b9f4f4ce6b6ace3c23f52d91910
-one_sentence_insight: A pharmacopoeial HPLC method for acetylsalicylic acid impurity profiling was validated
-  across three dosage strengths by systematically proving linearity, specificity, and forced-degradation
-  stability under all stress conditions.
-the_trick: Rather than developing a new chromatographic method, the authors adapted the European Pharmacopoeia
-  monograph for ASA and subjected it to a rigorous ICH Q2A-B-compliant validation campaign covering eight
-  parameters. The critical mechanism was forced degradation under acidic, alkaline, oxidative, thermal,
-  and photo conditions applied to all three distinct placebo formulations, proving that no interfering
-  peaks from excipients, glycine, or degradation products co-elute with the active substance or salicylic
-  acid marker.
-counterfactual: Without forced degradation and specificity testing across all three excipient formulations,
-  one could not confirm that excipient-derived peaks would never mask salicylic acid or unknown impurity
-  peaks, potentially leading to false-negative impurity reports and unsafe product release.
+one_sentence_insight: A pharmacopoeial HPLC method for acetylsalicylic acid impurity
+  profiling was validated across three dosage strengths by systematically proving
+  linearity, specificity, and forced-degradation stability under all stress conditions.
+the_trick: Rather than developing a new chromatographic method, the authors adapted
+  the European Pharmacopoeia monograph for ASA and subjected it to a rigorous ICH
+  Q2A-B-compliant validation campaign covering eight parameters. The critical mechanism
+  was forced degradation under acidic, alkaline, oxidative, thermal, and photo conditions
+  applied to all three distinct placebo formulations, proving that no interfering
+  peaks from excipients, glycine, or degradation products co-elute with the active
+  substance or salicylic acid marker.
+counterfactual: Without forced degradation and specificity testing across all three
+  excipient formulations, one could not confirm that excipient-derived peaks would
+  never mask salicylic acid or unknown impurity peaks, potentially leading to false-negative
+  impurity reports and unsafe product release.
 enabling_conditions:
-- European Pharmacopoeia monograph 0309 for ASA provides a validated starting chromatographic method
-- Three distinct placebo formulations (differing in starch type and filler) are available for cross-formulation
-  specificity testing
-- ICH Q2A-B guidelines define eight mandatory validation parameters with quantitative acceptance criteria
-- Waters Symmetry C18 column and defined mobile phase provide baseline resolution between ASA and salicylic
-  acid peaks (resolution > 2.0)
-- UV detection at 237 nm captures both ASA and salicylic acid with sufficient sensitivity for trace-level
-  quantification
+- European Pharmacopoeia monograph 0309 for ASA provides a validated starting chromatographic
+  method
+- Three distinct placebo formulations (differing in starch type and filler) are available
+  for cross-formulation specificity testing
+- ICH Q2A-B guidelines define eight mandatory validation parameters with quantitative
+  acceptance criteria
+- Waters Symmetry C18 column and defined mobile phase provide baseline resolution
+  between ASA and salicylic acid peaks (resolution > 2.0)
+- UV detection at 237 nm captures both ASA and salicylic acid with sufficient sensitivity
+  for trace-level quantification
 problem_structure:
-  objects: HPLC chromatographic system with C18 stationary phase, ternary mobile phase (orthophosphoric
-    acid/acetonitrile/water), UV detector at 237 nm; three tablet formulations containing ASA (75/100/150
-    mg) plus glycine (40 mg) with formulation-specific excipients; salicylic acid as marker impurity and
-    unknown impurities at trace levels.
-  unknown: Whether the adapted pharmacopoeial HPLC method reliably detects and quantifies salicylic acid
-    (limit 0.3% w/w) and individual unknown impurities (limit 0.05% w/w) at concentrations as low as 0.0005
-    mg/mL across all three dosage forms without interference from excipients, co-active glycine, or degradation
-    products.
-  constraints: Resolution between ASA and salicylic acid peaks must exceed 2.0; theoretical plates must
-    exceed 4000; peak area %RSD must be ≤ 2.0%; recovery must fall within 97.0–103.0%; calibration must
-    be linear (r² ≈ 1) over 0.0005–0.040 mg/mL; three distinct excipient compositions must each pass specificity
-    without interfering peaks; degradation products under five stress conditions must not co-elute with
+  objects: HPLC chromatographic system with C18 stationary phase, ternary mobile phase
+    (orthophosphoric acid/acetonitrile/water), UV detector at 237 nm; three tablet
+    formulations containing ASA (75/100/150 mg) plus glycine (40 mg) with formulation-specific
+    excipients; salicylic acid as marker impurity and unknown impurities at trace
+    levels.
+  unknown: Whether the adapted pharmacopoeial HPLC method reliably detects and quantifies
+    salicylic acid (limit 0.3% w/w) and individual unknown impurities (limit 0.05%
+    w/w) at concentrations as low as 0.0005 mg/mL across all three dosage forms without
+    interference from excipients, co-active glycine, or degradation products.
+  constraints: Resolution between ASA and salicylic acid peaks must exceed 2.0; theoretical
+    plates must exceed 4000; peak area %RSD must be ≤ 2.0%; recovery must fall within
+    97.0–103.0%; calibration must be linear (r² ≈ 1) over 0.0005–0.040 mg/mL; three
+    distinct excipient compositions must each pass specificity without interfering
+    peaks; degradation products under five stress conditions must not co-elute with
     analytes.
-  objective: Demonstrate that all eight ICH Q2A-B validation parameters are satisfied simultaneously across
-    three dosage strengths, confirming the method is fit for purpose in routine quality control of the
-    new ASA + glycine tablet formulation.
-  regime: Trace-level analytical regime (0.0005–0.040 mg/mL for salicylic acid, i.e., 0.005%–0.4% relative
-    to ASA content) with multi-formulation selectivity requirements under isocratic reversed-phase HPLC
-    conditions.
-  invariants: The C18 stationary phase chemistry and mobile phase composition remain fixed; the UV detection
-    wavelength (237 nm) captures both ASA and SA chromophores; the calibration curve remains linear across
-    the validated range; the resolution between ASA and SA peaks stays above 2.0 under all tested conditions;
-    the identity of the salicylic acid marker impurity (hydrolysis product of ASA) is chemically fixed.
+  objective: Demonstrate that all eight ICH Q2A-B validation parameters are satisfied
+    simultaneously across three dosage strengths, confirming the method is fit for
+    purpose in routine quality control of the new ASA + glycine tablet formulation.
+  regime: Trace-level analytical regime (0.0005–0.040 mg/mL for salicylic acid, i.e.,
+    0.005%–0.4% relative to ASA content) with multi-formulation selectivity requirements
+    under isocratic reversed-phase HPLC conditions.
+  invariants: The C18 stationary phase chemistry and mobile phase composition remain
+    fixed; the UV detection wavelength (237 nm) captures both ASA and SA chromophores;
+    the calibration curve remains linear across the validated range; the resolution
+    between ASA and SA peaks stays above 2.0 under all tested conditions; the identity
+    of the salicylic acid marker impurity (hydrolysis product of ASA) is chemically
+    fixed.
 failed_attempts:
-- approach: Validating the HPLC method on only a single tablet formulation without cross-formulation specificity
-    testing
+- approach: Validating the HPLC method on only a single tablet formulation without
+    cross-formulation specificity testing
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Three different tablet formulations used different excipients—dosage 100 mg used talc
-    and potato starch, while dosages 75 mg and 150 mg used microcrystalline cellulose and maize starch—and
-    forced degradation revealed that placebos containing microcrystalline cellulose and maize starch actually
-    decomposed under alkaline conditions while the talc/potato starch placebo did not, meaning a method
-    validated on only one formulation could fail silently on another.
+  why_it_failed: Three different tablet formulations used different excipients—dosage
+    100 mg used talc and potato starch, while dosages 75 mg and 150 mg used microcrystalline
+    cellulose and maize starch—and forced degradation revealed that placebos containing
+    microcrystalline cellulose and maize starch actually decomposed under alkaline
+    conditions while the talc/potato starch placebo did not, meaning a method validated
+    on only one formulation could fail silently on another.
   span: s:009
-- approach: Omitting forced degradation studies under multiple stress conditions (acidic, alkaline, oxidative,
-    thermal, photo)
+- approach: Omitting forced degradation studies under multiple stress conditions (acidic,
+    alkaline, oxidative, thermal, photo)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without systematic forced degradation across all stress conditions and all three placebo
-    formulations, there was no way to confirm that degradation products would not co-elute with the analytes
-    of interest, leaving a blind spot where unknown impurity peaks could be masked by degradation artifacts.
+  why_it_failed: Without systematic forced degradation across all stress conditions
+    and all three placebo formulations, there was no way to confirm that degradation
+    products would not co-elute with the analytes of interest, leaving a blind spot
+    where unknown impurity peaks could be masked by degradation artifacts.
   span: s:037
-- approach: Relying solely on system suitability without establishing limit of quantitation at trace levels
+- approach: Relying solely on system suitability without establishing limit of quantitation
+    at trace levels
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The method needed to detect salicylic acid at concentrations as low as 0.0005 mg/mL (the
-    limit of quantitation) while simultaneously resolving the ASA peak, and without explicit LOQ determination
-    with acceptable %RSD (2.5%, below the 10% acceptance criterion), trace-level impurity quantification
-    would lack statistical reliability at the specification boundary.
+  why_it_failed: The method needed to detect salicylic acid at concentrations as low
+    as 0.0005 mg/mL (the limit of quantitation) while simultaneously resolving the
+    ASA peak, and without explicit LOQ determination with acceptable %RSD (2.5%, below
+    the 10% acceptance criterion), trace-level impurity quantification would lack
+    statistical reliability at the specification boundary.
   span: s:031
 operator_interface:
   requires:
-  - A separable signal channel (e.g., chromatographic retention time) that resolves target analyte from
-    matrix components
+  - A separable signal channel (e.g., chromatographic retention time) that resolves
+    target analyte from matrix components
   - A known reference standard for the trace analyte at quantifiable concentration
   - Multiple distinct matrix formulations or stress conditions to test against
   - A pre-existing validated baseline method (e.g., pharmacopoeial monograph) to adapt
   produces:
-  - Quantified trace-analyte concentration with demonstrated linearity, accuracy, precision, and specificity
-  - Confirmed absence of co-eluting interference across all tested matrix variants and stress conditions
+  - Quantified trace-analyte concentration with demonstrated linearity, accuracy,
+    precision, and specificity
+  - Confirmed absence of co-eluting interference across all tested matrix variants
+    and stress conditions
   - Established limit of quantitation with acceptable relative variability
   - Documented robustness envelope for at least one critical chromatographic parameter
   conflicts_with:
-  - When matrix components produce degradation products that co-elute with the analyte under all tested
-    stress conditions, specificity cannot be established
-  - When the analyte is chemically unstable under the chosen separation conditions (e.g., column pH),
-    forced degradation will confound the analyte signal
-  - When only a single matrix formulation is available, cross-formulation specificity cannot be guaranteed
+  - When matrix components produce degradation products that co-elute with the analyte
+    under all tested stress conditions, specificity cannot be established
+  - When the analyte is chemically unstable under the chosen separation conditions
+    (e.g., column pH), forced degradation will confound the analyte signal
+  - When only a single matrix formulation is available, cross-formulation specificity
+    cannot be guaranteed
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A pre-existing validated baseline method is adapted to a new multi-component system
-    and subjected to a structured battery of orthogonal stress tests (degradation, matrix interference,
-    parameter perturbation, concentration-range linearity) to certify that the method remains selective
-    and quantitative across all system variants without redesigning the separation itself.
+  abstract_form: 'A pre-existing validated baseline method is adapted to a new multi-component
+    system and subjected to a structured battery of orthogonal stress tests (degradation,
+    matrix interference, parameter perturbation, concentration-range linearity) to
+    certify that the method remains selective and quantitative across all system variants
+    without redesigning the separation itself.
 
     '
-  before_state: 'A baseline analytical method exists for a pure or well-characterized system, but a new
-    system introduces additional components (co-active substances, variable excipients, degradation products)
-    that may produce interfering signals overlapping with the target analyte at trace concentrations.
+  before_state: 'A baseline analytical method exists for a pure or well-characterized
+    system, but a new system introduces additional components (co-active substances,
+    variable excipients, degradation products) that may produce interfering signals
+    overlapping with the target analyte at trace concentrations.
 
     '
-  obstacle: 'The new system''s matrix components and their degradation products can generate signals that
-    co-elute with or obscure the trace analyte, and different system variants (formulations) may produce
-    different interference patterns, making it impossible to certify specificity by testing only one variant
-    or only unstressed conditions.
+  obstacle: 'The new system''s matrix components and their degradation products can
+    generate signals that co-elute with or obscure the trace analyte, and different
+    system variants (formulations) may produce different interference patterns, making
+    it impossible to certify specificity by testing only one variant or only unstressed
+    conditions.
 
     '
-  transformation: 'Apply a structured multi-parameter validation protocol: (1) establish system suitability
-    gates (resolution, plate count, injection precision); (2) verify linear calibration across the full
-    quantification range; (3) confirm accuracy via spike-recovery at multiple concentration levels; (4)
-    demonstrate specificity by injecting each matrix component and each formulation variant individually;
-    (5) stress-test under multiple orthogonal degradation conditions (acidic, alkaline, oxidative, thermal,
-    photo) and verify no degradation peak co-elutes with the analyte; (6) perturb one critical parameter
-    to confirm robustness; (7) confirm solution stability over the intended use window.
+  transformation: 'Apply a structured multi-parameter validation protocol: (1) establish
+    system suitability gates (resolution, plate count, injection precision); (2) verify
+    linear calibration across the full quantification range; (3) confirm accuracy
+    via spike-recovery at multiple concentration levels; (4) demonstrate specificity
+    by injecting each matrix component and each formulation variant individually;
+    (5) stress-test under multiple orthogonal degradation conditions (acidic, alkaline,
+    oxidative, thermal, photo) and verify no degradation peak co-elutes with the analyte;
+    (6) perturb one critical parameter to confirm robustness; (7) confirm solution
+    stability over the intended use window.
 
     '
-  invariant_exploited: 'The physical separation mechanism (differential partitioning between mobile and
-    stationary phases) provides an orthogonal signal channel (retention time) that, combined with selective
-    detection (UV wavelength), allows discrimination of the target analyte from matrix components—provided
-    the separation is sufficient (resolution > threshold) and no co-elution occurs under any tested condition.
+  invariant_exploited: 'The physical separation mechanism (differential partitioning
+    between mobile and stationary phases) provides an orthogonal signal channel (retention
+    time) that, combined with selective detection (UV wavelength), allows discrimination
+    of the target analyte from matrix components—provided the separation is sufficient
+    (resolution > threshold) and no co-elution occurs under any tested condition.
 
     '
-  cost_paid: 'Experimental cost of running the full validation battery across all formulation variants
-    and all stress conditions (multiple HPLC runs, forced degradation experiments, stability studies);
-    computational cost of statistical tests (t-test, F-test, regression analysis); time cost of preparing
-    and injecting all required solutions; the method is validated only for the specific parameter(s) tested
-    for robustness, leaving other parameters'' robustness envelopes unconfirmed.
+  cost_paid: 'Experimental cost of running the full validation battery across all
+    formulation variants and all stress conditions (multiple HPLC runs, forced degradation
+    experiments, stability studies); computational cost of statistical tests (t-test,
+    F-test, regression analysis); time cost of preparing and injecting all required
+    solutions; the method is validated only for the specific parameter(s) tested for
+    robustness, leaving other parameters'' robustness envelopes unconfirmed.
 
     '
   preconditions:
   - A validated baseline method exists for the analyte in a simpler matrix
   - The analyte is chemically stable under the chosen separation conditions
-  - The separation provides sufficient resolution between analyte and nearest-eluting potential interferent
-  - Reference standards of the analyte and known impurities are available at quantifiable purity
-  - Multiple formulation variants (or at minimum a placebo matrix) are available for specificity testing
+  - The separation provides sufficient resolution between analyte and nearest-eluting
+    potential interferent
+  - Reference standards of the analyte and known impurities are available at quantifiable
+    purity
+  - Multiple formulation variants (or at minimum a placebo matrix) are available for
+    specificity testing
   failure_modes:
-  - A degradation product from a matrix component co-elutes with the analyte under some stress condition,
-    breaking specificity certification
-  - Robustness is tested for only one parameter; untested parameter perturbations (e.g., mobile phase
-    composition, flow rate) may cause failure in routine use
-  - At the lowest quantification level, measurement variability may exceed acceptance criteria, making
-    trace-level quantification unreliable
-  - A formulation change (different excipient source or type) invalidates the specificity demonstration,
-    requiring full re-validation
-  - The linear calibration model breaks down at concentrations near the limit of quantitation, producing
-    biased recovery estimates
+  - A degradation product from a matrix component co-elutes with the analyte under
+    some stress condition, breaking specificity certification
+  - Robustness is tested for only one parameter; untested parameter perturbations
+    (e.g., mobile phase composition, flow rate) may cause failure in routine use
+  - At the lowest quantification level, measurement variability may exceed acceptance
+    criteria, making trace-level quantification unreliable
+  - A formulation change (different excipient source or type) invalidates the specificity
+    demonstration, requiring full re-validation
+  - The linear calibration model breaks down at concentrations near the limit of quantitation,
+    producing biased recovery estimates
 sources:
 - id: PMC-8738756
-  title: Management of validation of HPLC method for determination of acetylsalicylic acid impurities
-    in a new pharmaceutical product
+  title: Management of validation of HPLC method for determination of acetylsalicylic
+    acid impurities in a new pharmaceutical product
   url: https://doi.org/10.1038/s41598-021-99269-x
 solves:
 - P-management-of-validation-of-hplc-method-for-determinatio
@@ -177,7 +202,19 @@ breaks_obstacle:
 - co-eluting-interference-from-matrix-components
 - trace-analyte-specificity-under-variable-excipients
 - unvalidated-method-transfer-across-formulations
-depends_on: []
+depends_on:
+- id: ARXIV-1408.4510
+  span: s:005
+- id: ARXIV-1309.1187
+  span: s:005
+- id: PMC-3983127
+  span: s:005
+- id: ARXIV-1410.1329
+  span: s:001
+- id: PMC-6733524
+  span: s:001
+- id: PMC-6607890
+  span: s:005
 combines_with:
 - W2145538332
 provenance:

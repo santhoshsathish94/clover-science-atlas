@@ -12,142 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ebd6c33e4fd5b35af625682644fe55d081608b93951c0af88cd0a9bcbd97ebe6
-one_sentence_insight: Three large recurrent microdeletions at 1q21.1, 15q11.2, and 15q13.3 confer high
-  odds ratios for schizophrenia, proving rare negatively-selected CNVs carry substantial genetic risk.
-the_trick: Instead of testing millions of selectively neutral CNVs genome-wide, the authors first identified
-  de novo CNVs from 9,878 parent-to-offspring transmissions in a population-based discovery sample, enriching
-  for high-mutation-rate regions under negative selection. Only the 66 resulting candidates were then
-  tested for case-control association, dramatically reducing the multiple-testing burden and concentrating
-  statistical power on the variants most likely to confer risk.
-counterfactual: Without the de novo discovery filter, the signal from these rare, negatively-selected
-  deletions would have been diluted among thousands of neutral CNVs, making genome-wide significance nearly
-  impossible to achieve with the available sample sizes.
+one_sentence_insight: Three large recurrent microdeletions at 1q21.1, 15q11.2, and
+  15q13.3 confer high odds ratios for schizophrenia, proving rare negatively-selected
+  CNVs carry substantial genetic risk.
+the_trick: Instead of testing millions of selectively neutral CNVs genome-wide, the
+  authors first identified de novo CNVs from 9,878 parent-to-offspring transmissions
+  in a population-based discovery sample, enriching for high-mutation-rate regions
+  under negative selection. Only the 66 resulting candidates were then tested for
+  case-control association, dramatically reducing the multiple-testing burden and
+  concentrating statistical power on the variants most likely to confer risk.
+counterfactual: Without the de novo discovery filter, the signal from these rare,
+  negatively-selected deletions would have been diluted among thousands of neutral
+  CNVs, making genome-wide significance nearly impossible to achieve with the available
+  sample sizes.
 enabling_conditions:
 - SNP array technology capable of genome-wide CNV detection
 - Large population-based trio and parent-offspring datasets enabling de novo CNV identification
-- Multi-cohort replication consortium (SGENE) providing sufficient case-control sample sizes
-- Low copy repeat architecture flanking deletions enabling recurrent non-allelic homologous recombination
-- Negative selection pressure keeping risk CNVs rare but concentrated at high-mutation-rate loci
+- Multi-cohort replication consortium (SGENE) providing sufficient case-control sample
+  sizes
+- Low copy repeat architecture flanking deletions enabling recurrent non-allelic homologous
+  recombination
+- Negative selection pressure keeping risk CNVs rare but concentrated at high-mutation-rate
+  loci
 problem_structure:
-  objects: Copy number variations (deletions and duplications) detected via SNP array intensity data across
-    the genome, analyzed through loss-of-heterozygosity patterns in parent-offspring trios and case-control
-    genotype counts.
-  unknown: Which specific recurrent CNV loci are associated with schizophrenia risk, quantified as odds
-    ratios and statistical significance after correcting for multiple testing.
-  constraints: Negative selection pressure prevents risk alleles from reaching common frequencies; CNVs
-    are rare (mutation rate >1/10,000 meioses); flanking low copy repeats complicate precise breakpoint
-    mapping; multiple testing across 66 candidates requires stringent significance thresholds.
-  objective: Identify CNV loci achieving genome-wide significance (P < 7.6×10⁻⁴ for 66 tests) in case-control
-    association, with replication in independent cohorts confirming high odds ratios.
-  regime: Rare-variant regime with large case-control samples (thousands of cases, tens of thousands of
-    controls) but extremely low CNV carrier frequencies (0.02–0.23%), requiring enrichment strategies
-    to overcome limited power for individually rare events.
-  invariants: De novo CNVs arise from non-allelic homologous recombination between flanking low copy repeats;
-    carrier frequencies remain stable under negative selection; deletion carriers do not constitute a
-    distinct clinical syndrome but confer risk within the broader schizophrenia phenotype.
+  objects: Copy number variations (deletions and duplications) detected via SNP array
+    intensity data across the genome, analyzed through loss-of-heterozygosity patterns
+    in parent-offspring trios and case-control genotype counts.
+  unknown: Which specific recurrent CNV loci are associated with schizophrenia risk,
+    quantified as odds ratios and statistical significance after correcting for multiple
+    testing.
+  constraints: Negative selection pressure prevents risk alleles from reaching common
+    frequencies; CNVs are rare (mutation rate >1/10,000 meioses); flanking low copy
+    repeats complicate precise breakpoint mapping; multiple testing across 66 candidates
+    requires stringent significance thresholds.
+  objective: Identify CNV loci achieving genome-wide significance (P < 7.6×10⁻⁴ for
+    66 tests) in case-control association, with replication in independent cohorts
+    confirming high odds ratios.
+  regime: Rare-variant regime with large case-control samples (thousands of cases,
+    tens of thousands of controls) but extremely low CNV carrier frequencies (0.02–0.23%),
+    requiring enrichment strategies to overcome limited power for individually rare
+    events.
+  invariants: De novo CNVs arise from non-allelic homologous recombination between
+    flanking low copy repeats; carrier frequencies remain stable under negative selection;
+    deletion carriers do not constitute a distinct clinical syndrome but confer risk
+    within the broader schizophrenia phenotype.
 failed_attempts:
-- approach: Standard genome-wide association studies targeting common variants with frequencies detectable
-    in population samples.
+- approach: Standard genome-wide association studies targeting common variants with
+    frequencies detectable in population samples.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Reduced fecundity associated with severe mental disorders places negative selection pressure
-    on risk alleles, preventing them from reaching the common frequencies that standard GWAS designs are
-    powered to detect, so the entire class of high-impact rare variants was invisible to this approach.
+  why_it_failed: Reduced fecundity associated with severe mental disorders places
+    negative selection pressure on risk alleles, preventing them from reaching the
+    common frequencies that standard GWAS designs are powered to detect, so the entire
+    class of high-impact rare variants was invisible to this approach.
   span: s:002
-- approach: Genome-wide CNV screening without de novo enrichment, testing all detected CNVs for case-control
-    association.
+- approach: Genome-wide CNV screening without de novo enrichment, testing all detected
+    CNVs for case-control association.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The vast background of selectively neutral structural variation would overwhelm the search
-    space, diluting the signal from rare risk-conferring CNVs and making genome-wide significance nearly
-    impossible to achieve with available sample sizes due to multiple-testing burden.
+  why_it_failed: The vast background of selectively neutral structural variation would
+    overwhelm the search space, diluting the signal from rare risk-conferring CNVs
+    and making genome-wide significance nearly impossible to achieve with available
+    sample sizes due to multiple-testing burden.
   span: s:003
-- approach: Direct application of CNV discovery methods previously successful for mental retardation and
-    autism to schizophrenia without systematic genome-wide search design.
+- approach: Direct application of CNV discovery methods previously successful for
+    mental retardation and autism to schizophrenia without systematic genome-wide
+    search design.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No systematic genome-wide search for schizophrenia-associated CNVs had been conducted
-    prior to this work, and the specific population-based de novo discovery framework needed to distinguish
-    risk-conferring CNVs from neutral structural variation had not been established for this disease context.
+  why_it_failed: No systematic genome-wide search for schizophrenia-associated CNVs
+    had been conducted prior to this work, and the specific population-based de novo
+    discovery framework needed to distinguish risk-conferring CNVs from neutral structural
+    variation had not been established for this disease context.
   span: s:002
 operator_interface:
   requires:
-  - A population-based discovery sample with known inheritance structure (parent-to-offspring transmissions)
-    enabling de novo event identification
-  - A genotyping platform capable of detecting large structural variants (copy number changes) genome-wide
-  - Candidate variants must be flanked by repetitive sequences enabling recurrent mutation (non-allelic
-    homologous recombination)
-  - An independent replication sample with sufficient size to achieve genome-wide significance for rare
-    variants
+  - A population-based discovery sample with known inheritance structure (parent-to-offspring
+    transmissions) enabling de novo event identification
+  - A genotyping platform capable of detecting large structural variants (copy number
+    changes) genome-wide
+  - Candidate variants must be flanked by repetitive sequences enabling recurrent
+    mutation (non-allelic homologous recombination)
+  - An independent replication sample with sufficient size to achieve genome-wide
+    significance for rare variants
   produces:
-  - A shortlist of high-odds-ratio structural variants enriched for negative selection pressure, with
-    genome-wide significance in combined discovery-replication samples
-  - Quantitative odds ratios and confidence intervals for each identified variant, stratified by phase
+  - A shortlist of high-odds-ratio structural variants enriched for negative selection
+    pressure, with genome-wide significance in combined discovery-replication samples
+  - Quantitative odds ratios and confidence intervals for each identified variant,
+    stratified by phase
   conflicts_with:
-  - When the variant of interest is common and selectively neutral, de novo enrichment provides no advantage
-    over standard GWAS and wastes discovery resources
-  - When the causal region lacks flanking repetitive elements, recurrent mutation cannot occur and de
-    novo discovery yields too few candidates for meaningful enrichment
-  - When the replication sample is too small relative to variant frequency, genome-wide significance is
-    unachievable even with high odds ratios
+  - When the variant of interest is common and selectively neutral, de novo enrichment
+    provides no advantage over standard GWAS and wastes discovery resources
+  - When the causal region lacks flanking repetitive elements, recurrent mutation
+    cannot occur and de novo discovery yields too few candidates for meaningful enrichment
+  - When the replication sample is too small relative to variant frequency, genome-wide
+    significance is unachievable even with high odds ratios
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a genome-wide search over a vast space of structurally neutral variants to a
-    tractable candidate set by filtering through a de novo mutation discovery phase that enriches for
-    variants under negative selection, then apply a standard case-control association test to the reduced
-    set.
+  abstract_form: 'Reduce a genome-wide search over a vast space of structurally neutral
+    variants to a tractable candidate set by filtering through a de novo mutation
+    discovery phase that enriches for variants under negative selection, then apply
+    a standard case-control association test to the reduced set.
 
     '
-  before_state: 'A large population of structural variants (copy number variations) of unknown pathogenicity,
-    where the vast majority are selectively neutral and the few risk-conferring variants are rare and
-    diluted among thousands of candidates, making genome-wide significance unachievable with available
-    sample sizes.
+  before_state: 'A large population of structural variants (copy number variations)
+    of unknown pathogenicity, where the vast majority are selectively neutral and
+    the few risk-conferring variants are rare and diluted among thousands of candidates,
+    making genome-wide significance unachievable with available sample sizes.
 
     '
-  obstacle: 'Negative selection pressure removes risk alleles from the population, keeping them at low
-    frequency; standard association testing across all variants lacks statistical power because the signal
-    from rare high-impact variants is swamped by the neutral background, and the multiplicity burden of
-    testing thousands of variants inflates the significance threshold.
+  obstacle: 'Negative selection pressure removes risk alleles from the population,
+    keeping them at low frequency; standard association testing across all variants
+    lacks statistical power because the signal from rare high-impact variants is swamped
+    by the neutral background, and the multiplicity burden of testing thousands of
+    variants inflates the significance threshold.
 
     '
-  transformation: 'Phase 1 — De novo discovery filter: identify variants that arise spontaneously in parent-to-offspring
-    transmissions within a population-based sample, enriching for regions with high mutation rates (>1/10,000
-    meioses) that are under negative selection. Phase 2 — Targeted association: test only the enriched
-    candidate set (e.g., 66 de novo CNVs) in a large case-control sample using exact conditional tests
-    with a Bonferroni-corrected threshold (α/|candidates|). Phase 3 — Replication: follow up nominally
-    significant candidates in independent multi-cohort samples to achieve genome-wide significance.
+  transformation: 'Phase 1 — De novo discovery filter: identify variants that arise
+    spontaneously in parent-to-offspring transmissions within a population-based sample,
+    enriching for regions with high mutation rates (>1/10,000 meioses) that are under
+    negative selection. Phase 2 — Targeted association: test only the enriched candidate
+    set (e.g., 66 de novo CNVs) in a large case-control sample using exact conditional
+    tests with a Bonferroni-corrected threshold (α/|candidates|). Phase 3 — Replication:
+    follow up nominally significant candidates in independent multi-cohort samples
+    to achieve genome-wide significance.
 
     '
-  invariant_exploited: 'Recurrent mutation at repetitive genomic elements (low copy repeats mediating
-    non-allelic homologous recombination) produces the same structural variant independently in multiple
-    meioses, creating a detectable de novo signal that is invariant to the variant''s population frequency;
-    negative selection ensures that variants surviving the de novo filter are enriched for functional
-    impact.
+  invariant_exploited: 'Recurrent mutation at repetitive genomic elements (low copy
+    repeats mediating non-allelic homologous recombination) produces the same structural
+    variant independently in multiple meioses, creating a detectable de novo signal
+    that is invariant to the variant''s population frequency; negative selection ensures
+    that variants surviving the de novo filter are enriched for functional impact.
 
     '
-  cost_paid: 'Requires a large population-based pedigree or parent-offspring cohort (thousands of transmissions)
-    for the discovery phase; de novo events are inherently rare so the discovery sample must be large;
-    the two-phase design increases total sample requirements but reduces the multiplicity burden from
-    genome-wide to candidate-set-wide; breakpoint resolution is limited by flanking repeat complexity.
+  cost_paid: 'Requires a large population-based pedigree or parent-offspring cohort
+    (thousands of transmissions) for the discovery phase; de novo events are inherently
+    rare so the discovery sample must be large; the two-phase design increases total
+    sample requirements but reduces the multiplicity burden from genome-wide to candidate-set-wide;
+    breakpoint resolution is limited by flanking repeat complexity.
 
     '
   preconditions:
-  - A genotyping platform with sufficient resolution to detect large structural variants (≥10 kb) genome-wide
-  - A population-based discovery sample with known parent-offspring relationships enabling de novo event
-    calling
-  - The target variants must be recurrent (mediated by flanking repetitive elements) to appear in the
-    de novo discovery sample
-  - An independent replication cohort with adequate sample size for rare-variant association testing
+  - A genotyping platform with sufficient resolution to detect large structural variants
+    (≥10 kb) genome-wide
+  - A population-based discovery sample with known parent-offspring relationships
+    enabling de novo event calling
+  - The target variants must be recurrent (mediated by flanking repetitive elements)
+    to appear in the de novo discovery sample
+  - An independent replication cohort with adequate sample size for rare-variant association
+    testing
   failure_modes:
-  - If the causal variant is not recurrent (unique breakpoints), it will not appear in the de novo discovery
-    sample and will be missed entirely
-  - If the discovery sample is too small, the de novo event rate is too low to yield a meaningful candidate
-    set
-  - If the replication sample is too small relative to variant frequency, even high odds ratios fail to
-    reach genome-wide significance
-  - If the variant confers risk through a mechanism other than deletion (e.g., disruption of a regulatory
-    element without copy number change), the structural variant detection pipeline will not capture it
-  - Pleiotropic variants shared across multiple disorders may confound phenotype-specific attribution
+  - If the causal variant is not recurrent (unique breakpoints), it will not appear
+    in the de novo discovery sample and will be missed entirely
+  - If the discovery sample is too small, the de novo event rate is too low to yield
+    a meaningful candidate set
+  - If the replication sample is too small relative to variant frequency, even high
+    odds ratios fail to reach genome-wide significance
+  - If the variant confers risk through a mechanism other than deletion (e.g., disruption
+    of a regulatory element without copy number change), the structural variant detection
+    pipeline will not capture it
+  - Pleiotropic variants shared across multiple disorders may confound phenotype-specific
+    attribution
 sources:
 - id: PMC-2687075
   title: Large recurrent microdeletions associated with schizophrenia
@@ -161,7 +186,11 @@ uses:
 breaks_obstacle:
 - negative-selection-dilutes-rare-variant-signal
 - genome-wide-multiplicity-destroys-power-for-rare-variants
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:007
+- id: W2168909179
+  span: s:010
 combines_with: []
 provenance:
   memory_snapshot_sha: 4d1a1ec02707

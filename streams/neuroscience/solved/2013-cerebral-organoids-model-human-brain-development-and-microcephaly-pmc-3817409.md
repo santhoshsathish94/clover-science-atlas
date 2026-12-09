@@ -12,17 +12,19 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: fd0f720fd0e3cc9618827efc13929cbe52d446375d5e02c748a5f3a16c4a03a7
-one_sentence_insight: Human pluripotent stem cells self-organize into three-dimensional cerebral organoids
-  that recapitulate human-specific cortical progenitor zones and model microcephaly pathogenesis.
-the_trick: Embedding neuroectodermal tissues in Matrigel droplets and spinning them in a bioreactor—without
-  adding exogenous patterning growth factors—lets heterogeneous brain regions emerge spontaneously through
-  intrinsic self-organizing cues. The spinning enhances nutrient exchange, enabling tissues to grow large
-  enough (up to 4 mm) to sustain the progenitor-to-fiber-layer-to-neuron architecture unique to human
-  cortex.
-counterfactual: Without the Matrigel scaffold and bioreactor spinning, tissues formed only small rosette-like
-  aggregates rather than large continuous neuroepithelia with fluid-filled cavities. Without human-specific
-  oRG expansion enabled by this system, microcephaly severity could not be recapitulated because mouse
-  founder progenitor populations do not expand to the same extent as in humans.
+one_sentence_insight: Human pluripotent stem cells self-organize into three-dimensional
+  cerebral organoids that recapitulate human-specific cortical progenitor zones and
+  model microcephaly pathogenesis.
+the_trick: Embedding neuroectodermal tissues in Matrigel droplets and spinning them
+  in a bioreactor—without adding exogenous patterning growth factors—lets heterogeneous
+  brain regions emerge spontaneously through intrinsic self-organizing cues. The spinning
+  enhances nutrient exchange, enabling tissues to grow large enough (up to 4 mm) to
+  sustain the progenitor-to-fiber-layer-to-neuron architecture unique to human cortex.
+counterfactual: Without the Matrigel scaffold and bioreactor spinning, tissues formed
+  only small rosette-like aggregates rather than large continuous neuroepithelia with
+  fluid-filled cavities. Without human-specific oRG expansion enabled by this system,
+  microcephaly severity could not be recapitulated because mouse founder progenitor
+  populations do not expand to the same extent as in humans.
 enabling_conditions:
 - Human pluripotent stem cells (iPSCs or ESCs) with intact self-organizing capacity
 - Matrigel droplet scaffold providing three-dimensional extracellular matrix support
@@ -30,111 +32,129 @@ enabling_conditions:
 - Absence of exogenous patterning growth factors to permit intrinsic regional self-organization
 - Patient-specific iPSC reprogramming to model genetic disease phenotypes in vitro
 problem_structure:
-  objects: Human pluripotent stem cells as initial objects; neural progenitor populations (radial glia,
-    intermediate progenitors, oRGs); differentiated neurons; tissue-level organoid structures with regional
-    identities (cortex, choroid plexus, retina, meninges).
-  unknown: The mapping from genetic perturbation (e.g., CDK5RAP2 truncating mutations) to progenitor division-mode
-    probability shift, and from that shift to net progenitor pool size and ultimately brain volume reduction.
-  constraints: 'Progenitor divisions are constrained to symmetric-proliferative, asymmetric-negenic, or
-    symmetric-neurogenic modes governed by spindle orientation (horizontal vs. oblique/vertical). Species-specific
-    baseline: human RG populations undergo far more rounds of symmetric expansion before neurogenesis
-    onset than mouse populations. Diffusion limits cap organoid size at ~4 mm without vasculature.'
-  objective: Demonstrate that a culture system reproduces human-specific progenitor architecture (OSVZ,
-    oRGs, IFL) and that genetic disruption of spindle-orientation genes produces the progenitor depletion
-    and premature neurogenesis characteristic of primary microcephaly.
-  regime: Early human cortical development (roughly second trimester equivalent in vitro); progenitor
-    expansion regime where symmetric proliferative divisions dominate before neurogenic switch; organoid
-    scale of 0.1–4 mm diameter over 8–75+ days in culture.
-  invariants: Interkinetic nuclear migration (IKNM) persists across all organoids as a conserved progenitor
-    behavior. Forebrain Pax6+ identity is maintained over time once established. The ventricular zone
-    with apical N-cadherin localization and basally-produced neurons remains the fundamental organizational
-    axis regardless of regional identity.
+  objects: Human pluripotent stem cells as initial objects; neural progenitor populations
+    (radial glia, intermediate progenitors, oRGs); differentiated neurons; tissue-level
+    organoid structures with regional identities (cortex, choroid plexus, retina,
+    meninges).
+  unknown: The mapping from genetic perturbation (e.g., CDK5RAP2 truncating mutations)
+    to progenitor division-mode probability shift, and from that shift to net progenitor
+    pool size and ultimately brain volume reduction.
+  constraints: 'Progenitor divisions are constrained to symmetric-proliferative, asymmetric-negenic,
+    or symmetric-neurogenic modes governed by spindle orientation (horizontal vs.
+    oblique/vertical). Species-specific baseline: human RG populations undergo far
+    more rounds of symmetric expansion before neurogenesis onset than mouse populations.
+    Diffusion limits cap organoid size at ~4 mm without vasculature.'
+  objective: Demonstrate that a culture system reproduces human-specific progenitor
+    architecture (OSVZ, oRGs, IFL) and that genetic disruption of spindle-orientation
+    genes produces the progenitor depletion and premature neurogenesis characteristic
+    of primary microcephaly.
+  regime: Early human cortical development (roughly second trimester equivalent in
+    vitro); progenitor expansion regime where symmetric proliferative divisions dominate
+    before neurogenic switch; organoid scale of 0.1–4 mm diameter over 8–75+ days
+    in culture.
+  invariants: Interkinetic nuclear migration (IKNM) persists across all organoids
+    as a conserved progenitor behavior. Forebrain Pax6+ identity is maintained over
+    time once established. The ventricular zone with apical N-cadherin localization
+    and basally-produced neurons remains the fundamental organizational axis regardless
+    of regional identity.
 failed_attempts:
-- approach: Two-dimensional or small aggregate in vitro culture of isolated neural tissues (e.g., dorsal
-    cerebral cortical tissue)
+- approach: Two-dimensional or small aggregate in vitro culture of isolated neural
+    tissues (e.g., dorsal cerebral cortical tissue)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Previous in vitro approaches modeled only isolated neural tissues and never produced
-    the human-specific features—OSVZ populated by oRG stem cells, the IFL splitting the SVZ, or discrete
-    cortical layers with inside-out organization—because these structures require three-dimensional self-organizing
-    context absent in flat or small-aggregate cultures.
+  why_it_failed: Previous in vitro approaches modeled only isolated neural tissues
+    and never produced the human-specific features—OSVZ populated by oRG stem cells,
+    the IFL splitting the SVZ, or discrete cortical layers with inside-out organization—because
+    these structures require three-dimensional self-organizing context absent in flat
+    or small-aggregate cultures.
   span: s:004
 - approach: Mouse knockout models for MCPH genes (e.g., Cdk5rap2-null mice)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Mouse mutants for MCPH genes failed to recapitulate the severely reduced brain size seen
-    in human patients because mouse founder populations of neural progenitors do not undergo the same
-    degree of symmetric expansion before neurogenesis onset as in humans, making the species-specific
-    amplification regime fundamentally inaccessible in mice.
+  why_it_failed: Mouse mutants for MCPH genes failed to recapitulate the severely
+    reduced brain size seen in human patients because mouse founder populations of
+    neural progenitors do not undergo the same degree of symmetric expansion before
+    neurogenesis onset as in humans, making the species-specific amplification regime
+    fundamentally inaccessible in mice.
   span: s:003
-- approach: Culture systems relying on exogenous patterning growth factors to direct regional identity
+- approach: Culture systems relying on exogenous patterning growth factors to direct
+    regional identity
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Adding external growth factors to pattern tissues could not reproduce the heterogeneous,
-    self-organized emergence of multiple discrete brain regions (cortex, choroid plexus, retina, meninges)
-    that arises spontaneously when intrinsic self-organizing cues are permitted by the Matrigel-bioreactor
-    system.
+  why_it_failed: Adding external growth factors to pattern tissues could not reproduce
+    the heterogeneous, self-organized emergence of multiple discrete brain regions
+    (cortex, choroid plexus, retina, meninges) that arises spontaneously when intrinsic
+    self-organizing cues are permitted by the Matrigel-bioreactor system.
   span: s:006
 operator_interface:
   requires:
-  - A multipotent progenitor population capable of intrinsic regional self-organization without exogenous
-    positional cues
-  - A physical scaffold and dynamic-environment mechanism to overcome diffusion-limited nutrient transport
-    beyond a critical size threshold
-  - A patient-specific or targeted perturbation to a conserved mitotic or proliferative regulator to model
-    disease
+  - A multipotent progenitor population capable of intrinsic regional self-organization
+    without exogenous positional cues
+  - A physical scaffold and dynamic-environment mechanism to overcome diffusion-limited
+    nutrient transport beyond a critical size threshold
+  - A patient-specific or targeted perturbation to a conserved mitotic or proliferative
+    regulator to model disease
   produces:
-  - A self-organized 3D tissue with discrete regional identities, layered progenitor zones, and human-specific
-    amplification progenitors
-  - A disease-relevant phenotype (e.g., progenitor depletion, premature differentiation) reproducible
-    via independent genetic perturbation and rescuable by re-expression
+  - A self-organized 3D tissue with discrete regional identities, layered progenitor
+    zones, and human-specific amplification progenitors
+  - A disease-relevant phenotype (e.g., progenitor depletion, premature differentiation)
+    reproducible via independent genetic perturbation and rescuable by re-expression
   conflicts_with:
-  - Conditions requiring a circulatory system or vascular perfusion for sustained growth beyond ~4 mm
-  - Contexts demanding full six-layer laminar architecture or in-vivo-like spatial arrangement of regions
+  - Conditions requiring a circulatory system or vascular perfusion for sustained
+    growth beyond ~4 mm
+  - Contexts demanding full six-layer laminar architecture or in-vivo-like spatial
+    arrangement of regions
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'A multipotent progenitor system is embedded in a scaffold within a dynamic physical
-    environment, enabling intrinsic self-organization into a higher-dimensional structured tissue with
-    region-specific progenitor compartments that amplify output through a conserved proliferative mechanism.
+  abstract_form: 'A multipotent progenitor system is embedded in a scaffold within
+    a dynamic physical environment, enabling intrinsic self-organization into a higher-dimensional
+    structured tissue with region-specific progenitor compartments that amplify output
+    through a conserved proliferative mechanism.
 
     '
-  before_state: 'A homogeneous population of undifferentiated progenitors in a planar or static culture,
-    lacking regional identity, layered architecture, and species-specific amplification progenitors.
+  before_state: 'A homogeneous population of undifferentiated progenitors in a planar
+    or static culture, lacking regional identity, layered architecture, and species-specific
+    amplification progenitors.
 
     '
-  obstacle: 'The progenitor system cannot self-organize into discrete, interdependent regions with layered
-    architecture in static or simplified models, and disease-relevant progenitor expansion defects cannot
-    be recapitulated because the amplification mechanism is absent or non-expansible in lower-dimensional
-    or cross-species contexts.
+  obstacle: 'The progenitor system cannot self-organize into discrete, interdependent
+    regions with layered architecture in static or simplified models, and disease-relevant
+    progenitor expansion defects cannot be recapitulated because the amplification
+    mechanism is absent or non-expansible in lower-dimensional or cross-species contexts.
 
     '
-  transformation: 'Embed progenitors in a physical scaffold within a rotating dynamic environment to enhance
-    nutrient exchange, enabling intrinsic self-organization into a 3D tissue with region-specific progenitor
-    zones, including an outer amplification zone generated by vertical/asymmetric division of displaced
-    progenitors.
+  transformation: 'Embed progenitors in a physical scaffold within a rotating dynamic
+    environment to enhance nutrient exchange, enabling intrinsic self-organization
+    into a 3D tissue with region-specific progenitor zones, including an outer amplification
+    zone generated by vertical/asymmetric division of displaced progenitors.
 
     '
-  invariant_exploited: 'The intrinsic self-organizing capacity of pluripotent progenitors to form regional
-    identities and layered progenitor architectures without exogenous positional cues, combined with the
-    conservation of mitotic spindle orientation mechanisms that control the switch between symmetric proliferative
-    and asymmetric neurogenic divisions.
+  invariant_exploited: 'The intrinsic self-organizing capacity of pluripotent progenitors
+    to form regional identities and layered progenitor architectures without exogenous
+    positional cues, combined with the conservation of mitotic spindle orientation
+    mechanisms that control the switch between symmetric proliferative and asymmetric
+    neurogenic divisions.
 
     '
-  cost_paid: 'Diffusion-limited nutrient transport caps tissue size at ~4 mm, causing core necrosis; regional
-    identities do not organize into in-vivo-like spatial arrangement; cortical layering remains rudimentary
-    rather than fully laminar.
+  cost_paid: 'Diffusion-limited nutrient transport caps tissue size at ~4 mm, causing
+    core necrosis; regional identities do not organize into in-vivo-like spatial arrangement;
+    cortical layering remains rudimentary rather than fully laminar.
 
     '
   preconditions:
-  - Progenitors must retain intrinsic self-organizing capacity without exogenous patterning factors
+  - Progenitors must retain intrinsic self-organizing capacity without exogenous patterning
+    factors
   - Scaffold material must be biocompatible and permit tissue expansion
-  - Dynamic environment (e.g., rotation) must enhance nutrient exchange beyond static diffusion limits
-  - Target perturbation must affect a conserved regulator of progenitor division symmetry or proliferation
+  - Dynamic environment (e.g., rotation) must enhance nutrient exchange beyond static
+    diffusion limits
+  - Target perturbation must affect a conserved regulator of progenitor division symmetry
+    or proliferation
   failure_modes:
   - Tissue exceeds diffusion limit (~4 mm) leading to core cell death without vascularization
-  - Progenitors lose intrinsic self-organizing capacity due to passaging or culture conditions
-  - Perturbation targets a non-conserved or non-mitotic regulator, failing to produce progenitor depletion
-    phenotype
+  - Progenitors lose intrinsic self-organizing capacity due to passaging or culture
+    conditions
+  - Perturbation targets a non-conserved or non-mitotic regulator, failing to produce
+    progenitor depletion phenotype
   - Scaffold degradation or mechanical instability disrupts regional boundary formation
 sources:
 - id: PMC-3817409
@@ -150,7 +170,19 @@ breaks_obstacle:
 - species-specific-progenitor-architecture-absent-in-model-organisms
 - absence-of-3d-self-organizing-culture-with-regional-heterogeneity
 - inability-to-recapitulate-progenitor-expansion-defect-in-simplified-models
-depends_on: []
+depends_on:
+- id: PMC-6576955
+  span: s:053
+- id: PMC-6569044
+  span: s:029
+- id: PMC-3493743
+  span: s:012
+- id: PMC-2943511
+  span: s:053
+- id: PMC-2845804
+  span: s:012
+- id: PMC-4461038
+  span: s:012
 combines_with: []
 provenance:
   domain_engineer:

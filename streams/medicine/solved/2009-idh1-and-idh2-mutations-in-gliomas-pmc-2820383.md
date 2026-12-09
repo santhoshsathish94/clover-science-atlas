@@ -12,148 +12,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0e002918283977f35ad1dc4ab1d8c713d230b2e3efca96c985d6230dadca456c
-one_sentence_insight: A single amino-acid substitution in IDH1 or IDH2 defines a distinct glioma subgroup
-  with better survival and abolished enzymatic activity.
-the_trick: The authors narrowed their search to one codon in two homologous enzymes, screened 939 tumors,
-  and then proved functional loss by transfecting mutant-free cells with wild-type versus mutant constructs
-  and directly measuring NADPH production. This combined a massive targeted survey with a clean enzymatic
-  assay to move IDH mutations from correlation to mechanism.
-counterfactual: Without the transfection-based enzymatic assay, IDH1/IDH2 mutations would have remained
-  mere statistical correlations with no demonstrated causal link to tumorigenesis. The finding that each
-  mutation eliminates NADPH production would never have been established.
+one_sentence_insight: A single amino-acid substitution in IDH1 or IDH2 defines a distinct
+  glioma subgroup with better survival and abolished enzymatic activity.
+the_trick: The authors narrowed their search to one codon in two homologous enzymes,
+  screened 939 tumors, and then proved functional loss by transfecting mutant-free
+  cells with wild-type versus mutant constructs and directly measuring NADPH production.
+  This combined a massive targeted survey with a clean enzymatic assay to move IDH
+  mutations from correlation to mechanism.
+counterfactual: Without the transfection-based enzymatic assay, IDH1/IDH2 mutations
+  would have remained mere statistical correlations with no demonstrated causal link
+  to tumorigenesis. The finding that each mutation eliminates NADPH production would
+  never have been established.
 enabling_conditions:
-- IDH1 and IDH2 are homologous enzymes sharing a structurally equivalent active-site arginine residue
-  (R132 / R172), allowing a single-codon screen to capture both.
-- A large graded tumor panel (445 CNS tumors across WHO grades I–IV plus 494 non-CNS controls) was available
-  for systematic mutation-frequency mapping.
-- An oligodendroglioma cell line lacking endogenous IDH1/IDH2 mutations existed, enabling clean transfection
-  with wild-type or mutant constructs.
-- NADPH production can be measured directly by spectrophotometry at 340 nm, providing a quantitative readout
-  of enzymatic activity.
-- Paired low-grade and high-grade tumor samples from the same patients were obtainable, allowing clonal-tracking
-  of IDH mutations through malignant progression.
+- IDH1 and IDH2 are homologous enzymes sharing a structurally equivalent active-site
+  arginine residue (R132 / R172), allowing a single-codon screen to capture both.
+- A large graded tumor panel (445 CNS tumors across WHO grades I–IV plus 494 non-CNS
+  controls) was available for systematic mutation-frequency mapping.
+- An oligodendroglioma cell line lacking endogenous IDH1/IDH2 mutations existed, enabling
+  clean transfection with wild-type or mutant constructs.
+- NADPH production can be measured directly by spectrophotometry at 340 nm, providing
+  a quantitative readout of enzymatic activity.
+- Paired low-grade and high-grade tumor samples from the same patients were obtainable,
+  allowing clonal-tracking of IDH mutations through malignant progression.
 problem_structure:
-  objects: Two homologous enzymes (IDH1, IDH2) that catalyze NADPH production from isocitrate; a graded
-    panel of 939 tumor DNA samples spanning WHO grades I–IV and non-CNS controls; molecular marker profiles
-    (TP53, PTEN, EGFR, CDKN2A/CDKN2B, 1p/19q) for each tumor.
-  unknown: The frequency and spectrum of somatic point mutations at a single active-site residue across
-    the full glioma family; the enzymatic consequence of those mutations; and whether mutation status
-    maps onto distinct clinicopathological subgroups with different survival outcomes.
-  constraints: Mutations must be somatic (confirmed against matched normal lymphocyte DNA to exclude germline
-    variants). Protein expression must be equalized across wild-type and mutant constructs (Western blot)
-    so that NADPH differences reflect enzymatic loss, not expression differences. Histopathological grading
-    alone cannot distinguish secondary from primary glioblastoma.
-  objective: Establish IDH1/IDH2 mutation status as a definitive molecular classifier that partitions
-    gliomas into two genetically distinct pathways, each with a characteristic co-mutation profile and
-    survival outcome, and prove that the mutations abolish enzymatic function.
-  regime: 'Large-sample clinical genomics regime: hundreds of graded human tumor samples with paired molecular
-    marker data, survival follow-up, and in vitro enzymatic validation.'
-  invariants: The active-site arginine residue is conserved between IDH1 (R132) and IDH2 (R172). IDH mutations
-    are early clonal events retained through malignant progression (confirmed in seven paired low-grade/high-grade
-    samples). IDH mutations are mutually exclusive with PTEN/EGFR/CDKN2A alterations in astrocytic tumors.
+  objects: Two homologous enzymes (IDH1, IDH2) that catalyze NADPH production from
+    isocitrate; a graded panel of 939 tumor DNA samples spanning WHO grades I–IV and
+    non-CNS controls; molecular marker profiles (TP53, PTEN, EGFR, CDKN2A/CDKN2B,
+    1p/19q) for each tumor.
+  unknown: The frequency and spectrum of somatic point mutations at a single active-site
+    residue across the full glioma family; the enzymatic consequence of those mutations;
+    and whether mutation status maps onto distinct clinicopathological subgroups with
+    different survival outcomes.
+  constraints: Mutations must be somatic (confirmed against matched normal lymphocyte
+    DNA to exclude germline variants). Protein expression must be equalized across
+    wild-type and mutant constructs (Western blot) so that NADPH differences reflect
+    enzymatic loss, not expression differences. Histopathological grading alone cannot
+    distinguish secondary from primary glioblastoma.
+  objective: Establish IDH1/IDH2 mutation status as a definitive molecular classifier
+    that partitions gliomas into two genetically distinct pathways, each with a characteristic
+    co-mutation profile and survival outcome, and prove that the mutations abolish
+    enzymatic function.
+  regime: 'Large-sample clinical genomics regime: hundreds of graded human tumor samples
+    with paired molecular marker data, survival follow-up, and in vitro enzymatic
+    validation.'
+  invariants: The active-site arginine residue is conserved between IDH1 (R132) and
+    IDH2 (R172). IDH mutations are early clonal events retained through malignant
+    progression (confirmed in seven paired low-grade/high-grade samples). IDH mutations
+    are mutually exclusive with PTEN/EGFR/CDKN2A alterations in astrocytic tumors.
 failed_attempts:
-- approach: Histopathological grading alone to classify gliomas and distinguish secondary from primary
-    glioblastomas.
+- approach: Histopathological grading alone to classify gliomas and distinguish secondary
+    from primary glioblastomas.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Histopathological criteria could not separate a secondary glioblastoma that evolved from
-    a lower-grade lesion from a primary glioblastoma that arose de novo, lumping two biologically different
-    diseases into one diagnostic category and confounding both prognosis and therapeutic planning.
+  why_it_failed: Histopathological criteria could not separate a secondary glioblastoma
+    that evolved from a lower-grade lesion from a primary glioblastoma that arose
+    de novo, lumping two biologically different diseases into one diagnostic category
+    and confounding both prognosis and therapeutic planning.
   span: s:003
-- approach: Using known driver alterations (TP53, PTEN, CDKN2A, EGFR, 1p/19q loss) as classification markers.
+- approach: Using known driver alterations (TP53, PTEN, CDKN2A, EGFR, 1p/19q loss)
+    as classification markers.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: None of these markers was specific enough to identify the early initiating event in lower-grade
-    gliomas; TP53 mutations appeared in both secondary and primary glioblastomas without discriminating
-    them, while PTEN and EGFR alterations were hallmarks of higher-grade disease rather than early drivers.
+  why_it_failed: None of these markers was specific enough to identify the early initiating
+    event in lower-grade gliomas; TP53 mutations appeared in both secondary and primary
+    glioblastomas without discriminating them, while PTEN and EGFR alterations were
+    hallmarks of higher-grade disease rather than early drivers.
   span: s:004
-- approach: Initial genomewide screen that detected IDH1 R132 mutations in a small number of glioblastomas.
+- approach: Initial genomewide screen that detected IDH1 R132 mutations in a small
+    number of glioblastomas.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The initial screen covered only glioblastomas and a small number of lower-grade cases,
-    leaving the mutation frequency across WHO grade II and III tumors, the role of the homologous IDH2
-    gene, and the enzymatic consequence of the mutations entirely uncharacterized.
+  why_it_failed: The initial screen covered only glioblastomas and a small number
+    of lower-grade cases, leaving the mutation frequency across WHO grade II and III
+    tumors, the role of the homologous IDH2 gene, and the enzymatic consequence of
+    the mutations entirely uncharacterized.
   span: s:005
 operator_interface:
   requires:
-  - A large panel of samples spanning the full severity/differentiation spectrum of a heterogeneous class
-  - A small set of candidate loci (homologous or structurally analogous) identified a priori for focused
-    interrogation
-  - A functional assay capable of measuring enzymatic or molecular output in a controlled expression system
+  - A large panel of samples spanning the full severity/differentiation spectrum of
+    a heterogeneous class
+  - A small set of candidate loci (homologous or structurally analogous) identified
+    a priori for focused interrogation
+  - A functional assay capable of measuring enzymatic or molecular output in a controlled
+    expression system
   - Matched normal (non-diseased) controls to eliminate germline confounds
   produces:
-  - A binary molecular subtype label partitioning the heterogeneous class into two or more genetically
-    coherent subgroups
-  - A validated loss-of-function (or altered-function) annotation for each candidate locus
+  - A binary molecular subtype label partitioning the heterogeneous class into two
+    or more genetically coherent subgroups
+  - A validated loss-of-function (or altered-function) annotation for each candidate
+    locus
   - A prognostic stratification with quantified survival separation between subgroups
-  - Evidence of early clonal origin via retention of the same alteration in paired low/high-grade samples
+  - Evidence of early clonal origin via retention of the same alteration in paired
+    low/high-grade samples
   conflicts_with:
-  - When the candidate locus is not conserved or structurally analogous across the homologous gene family,
-    single-residue focus fails
-  - When subgroup sizes are too small for survival stratification (statistical power collapse)
-  - When the functional consequence is ambiguous (loss-of-function vs. novel gain-of-function) without
-    further enzymatic characterization
+  - When the candidate locus is not conserved or structurally analogous across the
+    homologous gene family, single-residue focus fails
+  - When subgroup sizes are too small for survival stratification (statistical power
+    collapse)
+  - When the functional consequence is ambiguous (loss-of-function vs. novel gain-of-function)
+    without further enzymatic characterization
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Systematically interrogate a small, structurally conserved set of loci across a large,
-    severity-graded sample panel; validate functional consequence by controlled re-expression in a null
-    background; then use mutual exclusivity of the resulting binary marker with known alternative markers
-    to partition a heterogeneous class into coherent molecular subgroups with distinct prognoses.
+  abstract_form: 'Systematically interrogate a small, structurally conserved set of
+    loci across a large, severity-graded sample panel; validate functional consequence
+    by controlled re-expression in a null background; then use mutual exclusivity
+    of the resulting binary marker with known alternative markers to partition a heterogeneous
+    class into coherent molecular subgroups with distinct prognoses.
 
     '
-  before_state: 'A heterogeneous class of samples graded only by phenotypic/histological severity, with
-    no molecular marker capable of separating biologically distinct subtypes that share overlapping clinical
-    presentations. Known alternative markers exist but are neither specific nor early enough to define
-    subgroups.
+  before_state: 'A heterogeneous class of samples graded only by phenotypic/histological
+    severity, with no molecular marker capable of separating biologically distinct
+    subtypes that share overlapping clinical presentations. Known alternative markers
+    exist but are neither specific nor early enough to define subgroups.
 
     '
-  obstacle: 'The phenotypic grading system conflates multiple distinct disease pathways into a single
-    category, and candidate genetic loci are too numerous for unbiased genome-wide screening at sufficient
-    depth; without a functional assay, even a discovered mutation remains a mere correlation with no mechanistic
-    or therapeutic implication.
+  obstacle: 'The phenotypic grading system conflates multiple distinct disease pathways
+    into a single category, and candidate genetic loci are too numerous for unbiased
+    genome-wide screening at sufficient depth; without a functional assay, even a
+    discovered mutation remains a mere correlation with no mechanistic or therapeutic
+    implication.
 
     '
-  transformation: '(1) Focus sequencing on a minimal set of structurally analogous residues in homologous
-    loci across a large, severity-graded panel plus a negative control panel. (2) Transfect a null-background
-    system with wild-type vs. mutant constructs and measure a direct molecular output (e.g., product formation)
-    to confirm loss-of-function. (3) Track the same alteration across paired low/high-grade samples to
-    establish clonal timing. (4) Cross-tabulate the binary marker against known alternative markers to
-    demonstrate mutual exclusivity, defining two disjoint molecular subgroups. (5) Correlate subgroup
-    membership with survival to produce a prognostic stratification.
+  transformation: '(1) Focus sequencing on a minimal set of structurally analogous
+    residues in homologous loci across a large, severity-graded panel plus a negative
+    control panel. (2) Transfect a null-background system with wild-type vs. mutant
+    constructs and measure a direct molecular output (e.g., product formation) to
+    confirm loss-of-function. (3) Track the same alteration across paired low/high-grade
+    samples to establish clonal timing. (4) Cross-tabulate the binary marker against
+    known alternative markers to demonstrate mutual exclusivity, defining two disjoint
+    molecular subgroups. (5) Correlate subgroup membership with survival to produce
+    a prognostic stratification.
 
     '
-  invariant_exploited: 'Structural conservation of the active-site residue across homologous genes ensures
-    that a single-codon screen captures functionally equivalent alterations in both paralogs; mutual exclusivity
-    of the binary marker with alternative markers is the algebraic signature (odds ratio → 0) of two disjoint
-    causal pathways, confirming that the marker defines a genuinely separate subgroup rather than a co-occurring
-    passenger.
+  invariant_exploited: 'Structural conservation of the active-site residue across
+    homologous genes ensures that a single-codon screen captures functionally equivalent
+    alterations in both paralogs; mutual exclusivity of the binary marker with alternative
+    markers is the algebraic signature (odds ratio → 0) of two disjoint causal pathways,
+    confirming that the marker defines a genuinely separate subgroup rather than a
+    co-occurring passenger.
 
     '
-  cost_paid: 'Requires a large, well-annotated, severity-graded sample panel (hundreds of cases) to achieve
-    statistical power for subgroup survival analysis; functional validation requires a null-background
-    cell line and transfection infrastructure; the approach is locus-centric and will miss subgroups driven
-    by loci outside the focused set.
+  cost_paid: 'Requires a large, well-annotated, severity-graded sample panel (hundreds
+    of cases) to achieve statistical power for subgroup survival analysis; functional
+    validation requires a null-background cell line and transfection infrastructure;
+    the approach is locus-centric and will miss subgroups driven by loci outside the
+    focused set.
 
     '
   preconditions:
-  - At least two homologous genes with a structurally conserved active-site residue amenable to single-codon
-    screening
-  - A sample panel spanning the full severity spectrum with consensus pathological review
-  - A null-background expression system (endogenous loci unmutated) for transfection-based functional
-    validation
-  - A direct, quantitative molecular readout (e.g., spectrophotometric product measurement) to confirm
-    enzymatic consequence
+  - At least two homologous genes with a structurally conserved active-site residue
+    amenable to single-codon screening
+  - A sample panel spanning the full severity spectrum with consensus pathological
+    review
+  - A null-background expression system (endogenous loci unmutated) for transfection-based
+    functional validation
+  - A direct, quantitative molecular readout (e.g., spectrophotometric product measurement)
+    to confirm enzymatic consequence
   - Matched normal tissue to distinguish somatic from germline alterations
   failure_modes:
-  - If the functional consequence is a novel gain-of-function rather than loss-of-function, the transfection
-    assay measuring only the canonical product will misclassify the mutation as null, obscuring the true
-    mechanism
-  - If subgroup sizes are too small (e.g., <15 cases), survival stratification lacks statistical power
-    and the prognostic claim collapses
-  - If the marker is not clonally retained in paired low/high-grade samples, it may be a late event rather
-    than a defining early driver, invalidating the subgrouping logic
-  - If additional loci outside the focused set drive a third subgroup, the binary partition is incomplete
-    and clinically misleading
+  - If the functional consequence is a novel gain-of-function rather than loss-of-function,
+    the transfection assay measuring only the canonical product will misclassify the
+    mutation as null, obscuring the true mechanism
+  - If subgroup sizes are too small (e.g., <15 cases), survival stratification lacks
+    statistical power and the prognostic claim collapses
+  - If the marker is not clonally retained in paired low/high-grade samples, it may
+    be a late event rather than a defining early driver, invalidating the subgrouping
+    logic
+  - If additional loci outside the focused set drive a third subgroup, the binary
+    partition is incomplete and clinically misleading
 sources:
 - id: PMC-2820383
   title: IDH1 and IDH2 Mutations in Gliomas
@@ -168,7 +194,9 @@ uses:
 breaks_obstacle:
 - histopathological-grading-ambiguity
 - driver-vs-passenger-unresolved
-depends_on: []
+depends_on:
+- id: PMC-7116650
+  span: s:025
 combines_with: []
 provenance:
   domain_engineer:

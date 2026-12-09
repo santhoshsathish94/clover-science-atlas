@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6340744
 kind: solved_problem
-title: Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage
+title: Reference-based analysis of lung single-cell sequencing reveals a transitional
+  profibrotic macrophage
 year: 2019
 streams:
 - medicine
@@ -12,140 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a2af1b0c55447dbf7402a6f3a336ccc10b612dd4dde52a75c735ede97bbdf7a9
-one_sentence_insight: A previously unrecognized transitional macrophage subpopulation (CX3CR1⁺SiglecF⁺)
-  localizes to fibrotic niches and drives fibroblast proliferation via paracrine PDGF-AA secretion, and
-  its ablation prevents lung fibrosis.
-the_trick: The authors built SingleR, a reference-based annotation method that correlates each single-cell
-  transcriptome against bulk RNA-seq reference datasets of pure cell types using iterative Spearman correlation
-  filtering, then applied hierarchical clustering of those correlation scores to deconvolve macrophage
-  heterogeneity into three subclusters. This revealed a disease-associated transitional cluster (C2) intermediate
-  between alveolar and monocyte-derived macrophages, which was spatially localized to fibrotic niches
-  and identified as the predominant source of Pdgfa.
-counterfactual: Without SingleR's unbiased, reference-based annotation, the kinetically evolving heterogeneity
-  of disease-associated macrophages could not have been parsed from scRNA-seq data, because bulk sequencing
-  averaged signals across populations and flow cytometry lacked sufficient marker breadth to resolve the
-  transcriptomically unique transitional subcluster.
+one_sentence_insight: A previously unrecognized transitional macrophage subpopulation
+  (CX3CR1⁺SiglecF⁺) localizes to fibrotic niches and drives fibroblast proliferation
+  via paracrine PDGF-AA secretion, and its ablation prevents lung fibrosis.
+the_trick: The authors built SingleR, a reference-based annotation method that correlates
+  each single-cell transcriptome against bulk RNA-seq reference datasets of pure cell
+  types using iterative Spearman correlation filtering, then applied hierarchical
+  clustering of those correlation scores to deconvolve macrophage heterogeneity into
+  three subclusters. This revealed a disease-associated transitional cluster (C2)
+  intermediate between alveolar and monocyte-derived macrophages, which was spatially
+  localized to fibrotic niches and identified as the predominant source of Pdgfa.
+counterfactual: Without SingleR's unbiased, reference-based annotation, the kinetically
+  evolving heterogeneity of disease-associated macrophages could not have been parsed
+  from scRNA-seq data, because bulk sequencing averaged signals across populations
+  and flow cytometry lacked sufficient marker breadth to resolve the transcriptomically
+  unique transitional subcluster.
 enabling_conditions:
-- Comprehensive bulk RNA-seq reference datasets of pure immune cell types (ImmGen for mouse, Blueprint/Encode
-  for human)
-- Drop-seq scRNA-seq platform enabling transcriptome-wide profiling of thousands of individual lung cells
-- Cx3cr1-CreERT2 inducible genetic tools for targeted ablation of specific macrophage subsets in vivo
-- Bleomycin injury model producing reproducible fibrotic niches with spatially resolved macrophage-fibroblast
-  interactions
-- Multi-modal validation combining scRNA-seq, bulk RNA-seq of sorted populations, spatial immunofluorescence,
-  and human IPF cohorts
+- Comprehensive bulk RNA-seq reference datasets of pure immune cell types (ImmGen
+  for mouse, Blueprint/Encode for human)
+- Drop-seq scRNA-seq platform enabling transcriptome-wide profiling of thousands of
+  individual lung cells
+- Cx3cr1-CreERT2 inducible genetic tools for targeted ablation of specific macrophage
+  subsets in vivo
+- Bleomycin injury model producing reproducible fibrotic niches with spatially resolved
+  macrophage-fibroblast interactions
+- Multi-modal validation combining scRNA-seq, bulk RNA-seq of sorted populations,
+  spatial immunofluorescence, and human IPF cohorts
 problem_structure:
-  objects: Single-cell transcriptomes (gene expression vectors per cell), bulk RNA-seq reference profiles
-    of pure cell types, hierarchical clustering trees of correlation scores, spatial tissue maps of cell-type
-    localization, and paracrine signaling molecules (PDGF-AA) linking macrophages to fibroblasts.
-  unknown: The identity, transcriptional profile, spatial distribution, and functional role of specific
-    macrophage subpopulations driving fibrogenesis, plus the paracrine mechanism by which they communicate
-    with fibroblasts.
-  constraints: scRNA-seq protocols yield incomplete mRNA detection per cell, making conventional marker-based
-    annotation unreliable; macrophage subpopulations exist on a kinetic continuum during injury progression
-    rather than as discrete static types; Cx3cr1 is shared across multiple subclusters (C2 and C3), limiting
-    genetic disambiguation.
-  objective: Unbiased identification and functional characterization of profibrotic macrophage subpopulations
-    from heterogeneous scRNA-seq data, and causal demonstration that their ablation prevents fibrosis.
-  regime: Single-cell resolution (thousands of cells, ~14k genes) within whole-tissue dissociation; injury
-    time course spanning 2 weeks to 9 months in mouse models; cross-species validation across 167 human
-    IPF samples versus 50 healthy controls.
-  invariants: Alveolar macrophages (C1) are self-renewing and embryonically derived, persisting at steady
-    state; transitional (C2) and interstitial (C3) macrophage gene expression peaks during active fibrosis
-    and declines as fibrosis resolves; Pdgfa expression is restricted to C2/C3 clusters across all conditions
-    tested.
+  objects: Single-cell transcriptomes (gene expression vectors per cell), bulk RNA-seq
+    reference profiles of pure cell types, hierarchical clustering trees of correlation
+    scores, spatial tissue maps of cell-type localization, and paracrine signaling
+    molecules (PDGF-AA) linking macrophages to fibroblasts.
+  unknown: The identity, transcriptional profile, spatial distribution, and functional
+    role of specific macrophage subpopulations driving fibrogenesis, plus the paracrine
+    mechanism by which they communicate with fibroblasts.
+  constraints: scRNA-seq protocols yield incomplete mRNA detection per cell, making
+    conventional marker-based annotation unreliable; macrophage subpopulations exist
+    on a kinetic continuum during injury progression rather than as discrete static
+    types; Cx3cr1 is shared across multiple subclusters (C2 and C3), limiting genetic
+    disambiguation.
+  objective: Unbiased identification and functional characterization of profibrotic
+    macrophage subpopulations from heterogeneous scRNA-seq data, and causal demonstration
+    that their ablation prevents fibrosis.
+  regime: Single-cell resolution (thousands of cells, ~14k genes) within whole-tissue
+    dissociation; injury time course spanning 2 weeks to 9 months in mouse models;
+    cross-species validation across 167 human IPF samples versus 50 healthy controls.
+  invariants: Alveolar macrophages (C1) are self-renewing and embryonically derived,
+    persisting at steady state; transitional (C2) and interstitial (C3) macrophage
+    gene expression peaks during active fibrosis and declines as fibrosis resolves;
+    Pdgfa expression is restricted to C2/C3 clusters across all conditions tested.
 failed_attempts:
 - approach: Bulk RNA-seq of total lung macrophage populations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bulk sequencing averaged transcriptomic signals across all macrophage populations, making
-    it impossible to identify which specific transcriptomic subsets were profibrotic or to resolve subcluster-level
-    heterogeneity.
+  why_it_failed: Bulk sequencing averaged transcriptomic signals across all macrophage
+    populations, making it impossible to identify which specific transcriptomic subsets
+    were profibrotic or to resolve subcluster-level heterogeneity.
   span: s:004
 - approach: Flow cytometry with conventional surface marker panels
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Flow cytometry was limited by the narrow range of available markers, which could not
-    capture the kinetically evolving heterogeneity inherent to disease progression across multiple macrophage
-    states.
+  why_it_failed: Flow cytometry was limited by the narrow range of available markers,
+    which could not capture the kinetically evolving heterogeneity inherent to disease
+    progression across multiple macrophage states.
   span: s:004
 - approach: Manual annotation of scRNA-seq using conventional marker genes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Manual annotation suffered from subjectivity, and referencing conventional markers was
-    challenged by incomplete mRNA detection in single-cell protocols, meaning no prevalent computational
-    method existed for unbiased cell type identification.
+  why_it_failed: Manual annotation suffered from subjectivity, and referencing conventional
+    markers was challenged by incomplete mRNA detection in single-cell protocols,
+    meaning no prevalent computational method existed for unbiased cell type identification.
   span: s:005
 operator_interface:
   requires:
-  - A curated reference dataset of pure-component bulk profiles spanning the candidate label space
-  - Single-component transcriptomes (or equivalent high-dimensional per-entity profiles) with sufficient
-    gene coverage for rank-correlation
+  - A curated reference dataset of pure-component bulk profiles spanning the candidate
+    label space
+  - Single-component transcriptomes (or equivalent high-dimensional per-entity profiles)
+    with sufficient gene coverage for rank-correlation
   - A variable-gene selection criterion to restrict correlation to informative dimensions
   produces:
-  - Per-entity label assignment with confidence scores derived from iterative correlation elimination
-  - A continuous correlation-score matrix suitable for hierarchical subclustering to discover intermediate
-    or novel sub-states
-  - Spatially and kinetically trackable sub-population identities for downstream functional validation
+  - Per-entity label assignment with confidence scores derived from iterative correlation
+    elimination
+  - A continuous correlation-score matrix suitable for hierarchical subclustering
+    to discover intermediate or novel sub-states
+  - Spatially and kinetically trackable sub-population identities for downstream functional
+    validation
   conflicts_with:
-  - Novel cell states absent from the reference dataset will be mis-assigned to the nearest known label
-  - Low sequencing depth causes dropout of key marker genes, degrading correlation accuracy below the
-    elimination threshold
+  - Novel cell states absent from the reference dataset will be mis-assigned to the
+    nearest known label
+  - Low sequencing depth causes dropout of key marker genes, degrading correlation
+    accuracy below the elimination threshold
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce an unsupervised high-dimensional clustering problem to a supervised label-transfer
-    task by correlating each observation against a curated reference library of pure-component profiles,
-    then apply iterative score-based elimination to assign identity and hierarchical clustering of residual
-    correlation structure to discover intermediate sub-states.
+  abstract_form: 'Reduce an unsupervised high-dimensional clustering problem to a
+    supervised label-transfer task by correlating each observation against a curated
+    reference library of pure-component profiles, then apply iterative score-based
+    elimination to assign identity and hierarchical clustering of residual correlation
+    structure to discover intermediate sub-states.
 
     '
-  before_state: 'A heterogeneous mixture of N entities profiled in a high-dimensional feature space (e.g.,
-    transcriptome), with no ground-truth labels, where bulk averaging or limited marker panels cannot
-    resolve sub-population structure.
+  before_state: 'A heterogeneous mixture of N entities profiled in a high-dimensional
+    feature space (e.g., transcriptome), with no ground-truth labels, where bulk averaging
+    or limited marker panels cannot resolve sub-population structure.
 
     '
-  obstacle: 'The combinatorial explosion of candidate sub-populations and the incompleteness of per-entity
-    feature detection prevent both unsupervised clustering (which conflates technical noise with biological
-    signal) and manual marker-based annotation (which is subjective and limited by a narrow panel of known
-    markers).
+  obstacle: 'The combinatorial explosion of candidate sub-populations and the incompleteness
+    of per-entity feature detection prevent both unsupervised clustering (which conflates
+    technical noise with biological signal) and manual marker-based annotation (which
+    is subjective and limited by a narrow panel of known markers).
 
     '
-  transformation: '(1) Compute Spearman rank-correlation of each entity''s variable-gene profile against
-    each reference bulk profile. (2) Iteratively eliminate the lowest-scoring reference label when its
-    score falls >δ below the top score, repeating until two candidates remain. (3) Assign the top-scoring
-    label. (4) Cluster entities by their full correlation-score vectors using Ward''s method to reveal
-    sub-states intermediate between reference-defined types.
+  transformation: '(1) Compute Spearman rank-correlation of each entity''s variable-gene
+    profile against each reference bulk profile. (2) Iteratively eliminate the lowest-scoring
+    reference label when its score falls >δ below the top score, repeating until two
+    candidates remain. (3) Assign the top-scoring label. (4) Cluster entities by their
+    full correlation-score vectors using Ward''s method to reveal sub-states intermediate
+    between reference-defined types.
 
     '
-  invariant_exploited: 'Rank-correlation invariance to monotone transformations of gene expression: the
-    ordering of genes by expression within each entity and reference is preserved despite differences
-    in absolute scale, library depth, or batch effects, enabling cross-dataset comparison without normalization
-    to a common absolute scale.
+  invariant_exploited: 'Rank-correlation invariance to monotone transformations of
+    gene expression: the ordering of genes by expression within each entity and reference
+    is preserved despite differences in absolute scale, library depth, or batch effects,
+    enabling cross-dataset comparison without normalization to a common absolute scale.
 
     '
-  cost_paid: '(1) Dependence on reference completeness—novel states absent from the reference are mis-assigned
-    to the nearest known label. (2) O(n × k) correlation computation where n = entities and k = reference
-    profiles, plus iterative elimination overhead. (3) Sensitivity to gene dropout: low sequencing depth
-    removes informative genes, reducing correlation power and potentially collapsing the elimination threshold.
+  cost_paid: '(1) Dependence on reference completeness—novel states absent from the
+    reference are mis-assigned to the nearest known label. (2) O(n × k) correlation
+    computation where n = entities and k = reference profiles, plus iterative elimination
+    overhead. (3) Sensitivity to gene dropout: low sequencing depth removes informative
+    genes, reducing correlation power and potentially collapsing the elimination threshold.
 
     '
   preconditions:
-  - A reference dataset of bulk profiles for pure components that spans the expected label space with
-    sufficient diversity
-  - Per-entity feature vectors with enough detected features (genes) to compute stable rank-correlations
-    (minimum coverage threshold)
-  - A variable-gene selection step to restrict correlation to biologically informative dimensions and
-    suppress noise genes
+  - A reference dataset of bulk profiles for pure components that spans the expected
+    label space with sufficient diversity
+  - Per-entity feature vectors with enough detected features (genes) to compute stable
+    rank-correlations (minimum coverage threshold)
+  - A variable-gene selection step to restrict correlation to biologically informative
+    dimensions and suppress noise genes
   failure_modes:
-  - Novel intermediate states not represented in the reference are forced onto the nearest known label,
-    masking true heterogeneity
-  - Low per-entity feature detection (dropout) causes key discriminative genes to be absent, degrading
-    correlation below the elimination threshold δ and producing ambiguous or incorrect assignments
-  - Reference dataset bias (e.g., tissue-specific or species-specific) propagates systematic mis-annotation
-    to entities from underrepresented contexts
+  - Novel intermediate states not represented in the reference are forced onto the
+    nearest known label, masking true heterogeneity
+  - Low per-entity feature detection (dropout) causes key discriminative genes to
+    be absent, degrading correlation below the elimination threshold δ and producing
+    ambiguous or incorrect assignments
+  - Reference dataset bias (e.g., tissue-specific or species-specific) propagates
+    systematic mis-annotation to entities from underrepresented contexts
 sources:
 - id: PMC-6340744
-  title: Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage
+  title: Reference-based analysis of lung single-cell sequencing reveals a transitional
+    profibrotic macrophage
   url: https://doi.org/10.1038/s41590-018-0276-y
 solves:
 - P-reference-based-analysis-of-lung-single-cell-sequencing-
@@ -157,7 +174,19 @@ breaks_obstacle:
 - bulk-averaging-hides-subpopulation-heterogeneity
 - marker-panel-limitation-prevents-unbiased-cell-type-resolution
 - subjective-manual-annotation-of-high-dimensional-transcriptomes
-depends_on: []
+depends_on:
+- id: PMC-4820050
+  span: s:002
+- id: PMC-7539326
+  span: s:002
+- id: W2132260239
+  span: s:002
+- id: PMC-3084507
+  span: s:018
+- id: PMC-3645500
+  span: s:002
+- id: PMC-2583329
+  span: s:018
 combines_with: []
 provenance:
   memory_snapshot_sha: e6e6a188e132

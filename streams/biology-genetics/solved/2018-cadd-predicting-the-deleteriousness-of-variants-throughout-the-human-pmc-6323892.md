@@ -12,134 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e6218290f5d3ea16107c3a46c1b33a3548cb780a6081228f44ed0827c06c2b35
-one_sentence_insight: CADD scores any genetic variant's deleteriousness genome-wide by training on evolutionary
-  fixation as a neutral proxy versus simulated de novo variants as a deleterious proxy, bypassing biased
-  curated databases.
-the_trick: 'The key mechanism is exploiting evolutionary history as a free, massive labeling signal: variants
-  fixed in humans since divergence from the common ancestor with apes (95–100% allele frequency, absent
-  in the inferred ancestor) are treated as proxy-neutral because they survived millions of years of purifying
-  selection, while simulated de novo variants with matching sequence composition serve as proxy-deleterious
-  because they have never been filtered by selection. This yields over 30 million training examples spanning
-  coding and non-coding regions, eliminating the ascertainment bias of curated pathogenicity databases
-  and enabling integration of 60+ diverse genomic annotations without overfitting.'
-counterfactual: Without the evolutionary proxy strategy, training would be confined to the relatively
-  limited number of variants with confirmed pathogenic or benign status in curated databases like ClinVar
-  or HGMD, which suffer from ascertainment bias toward well-studied variants and genes. The model would
-  lack the sample size needed to safely integrate hundreds of features and would inherit the circular
-  dependency of learning from only previously classified variants.
+one_sentence_insight: CADD scores any genetic variant's deleteriousness genome-wide
+  by training on evolutionary fixation as a neutral proxy versus simulated de novo
+  variants as a deleterious proxy, bypassing biased curated databases.
+the_trick: 'The key mechanism is exploiting evolutionary history as a free, massive
+  labeling signal: variants fixed in humans since divergence from the common ancestor
+  with apes (95–100% allele frequency, absent in the inferred ancestor) are treated
+  as proxy-neutral because they survived millions of years of purifying selection,
+  while simulated de novo variants with matching sequence composition serve as proxy-deleterious
+  because they have never been filtered by selection. This yields over 30 million
+  training examples spanning coding and non-coding regions, eliminating the ascertainment
+  bias of curated pathogenicity databases and enabling integration of 60+ diverse
+  genomic annotations without overfitting.'
+counterfactual: Without the evolutionary proxy strategy, training would be confined
+  to the relatively limited number of variants with confirmed pathogenic or benign
+  status in curated databases like ClinVar or HGMD, which suffer from ascertainment
+  bias toward well-studied variants and genes. The model would lack the sample size
+  needed to safely integrate hundreds of features and would inherit the circular dependency
+  of learning from only previously classified variants.
 enabling_conditions:
-- Availability of whole-genome human-ape alignments (Ensembl EPO) to identify fixed variants as proxy-neutral
-  labels
-- Large-scale genomic annotation resources (ENCODE, RoadMap, PhyloP, GERP++, VEP) providing 60+ diverse
-  features per variant
-- Computational infrastructure to score all ~9 billion potential SNVs and handle hundreds of gigabytes
-  of sparse feature matrices
-- PHRED-like scaling convention enabling cross-study comparability of continuous deleteriousness scores
+- Availability of whole-genome human-ape alignments (Ensembl EPO) to identify fixed
+  variants as proxy-neutral labels
+- Large-scale genomic annotation resources (ENCODE, RoadMap, PhyloP, GERP++, VEP)
+  providing 60+ diverse features per variant
+- Computational infrastructure to score all ~9 billion potential SNVs and handle hundreds
+  of gigabytes of sparse feature matrices
+- PHRED-like scaling convention enabling cross-study comparability of continuous deleteriousness
+  scores
 problem_structure:
-  objects: Single nucleotide variants (SNVs) and insertions/deletions (InDels) across the entire human
-    genome, each represented as a high-dimensional sparse feature vector of 60+ genomic annotations (conservation
-    scores, regulatory marks, protein substitution metrics, variant effect predictions).
-  unknown: A continuous deleteriousness score for every possible variant at every genomic position, mapped
-    to a PHRED-like scale reflecting relative ranking among all ~9 billion potential SNVs.
-  constraints: Training labels are noisy proxies (fixation ≠ guaranteed benign; simulated de novo ≠ guaranteed
-    deleterious). Annotations are incomplete for alternative haplotypes, non-primary contigs, and mitochondrial
-    DNA. Feature space is extremely high-dimensional and sparse. No universal pathogenicity cutoff exists
-    because appropriate thresholds depend on phenotype severity, dominance, and study context.
-  objective: Maximize the ability to rank truly pathogenic variants above benign ones (measured by AUROC
-    on external validation sets like ClinVar vs. ExAC common variants) while covering both coding and
-    non-coding regions genome-wide.
-  regime: Whole-genome scale with ~9 billion potential SNVs, ~30 million training examples, and hundreds
-    of features per variant—operating in a regime where massive sample size compensates for noisy proxy
-    labels and high-dimensional sparse features.
-  invariants: The PHRED-like scaling preserves the ordinal ranking of raw scores regardless of the underlying
-    score distribution. The proxy-neutral set is defined by a fixed evolutionary criterion (allele frequency
-    95–100% in humans, absent in human-ape ancestor) that is independent of any particular disease or
-    gene, ensuring the training signal is genome-wide and unbiased with respect to clinical ascertainment.
+  objects: Single nucleotide variants (SNVs) and insertions/deletions (InDels) across
+    the entire human genome, each represented as a high-dimensional sparse feature
+    vector of 60+ genomic annotations (conservation scores, regulatory marks, protein
+    substitution metrics, variant effect predictions).
+  unknown: A continuous deleteriousness score for every possible variant at every
+    genomic position, mapped to a PHRED-like scale reflecting relative ranking among
+    all ~9 billion potential SNVs.
+  constraints: Training labels are noisy proxies (fixation ≠ guaranteed benign; simulated
+    de novo ≠ guaranteed deleterious). Annotations are incomplete for alternative
+    haplotypes, non-primary contigs, and mitochondrial DNA. Feature space is extremely
+    high-dimensional and sparse. No universal pathogenicity cutoff exists because
+    appropriate thresholds depend on phenotype severity, dominance, and study context.
+  objective: Maximize the ability to rank truly pathogenic variants above benign ones
+    (measured by AUROC on external validation sets like ClinVar vs. ExAC common variants)
+    while covering both coding and non-coding regions genome-wide.
+  regime: Whole-genome scale with ~9 billion potential SNVs, ~30 million training
+    examples, and hundreds of features per variant—operating in a regime where massive
+    sample size compensates for noisy proxy labels and high-dimensional sparse features.
+  invariants: The PHRED-like scaling preserves the ordinal ranking of raw scores regardless
+    of the underlying score distribution. The proxy-neutral set is defined by a fixed
+    evolutionary criterion (allele frequency 95–100% in humans, absent in human-ape
+    ancestor) that is independent of any particular disease or gene, ensuring the
+    training signal is genome-wide and unbiased with respect to clinical ascertainment.
 failed_attempts:
-- approach: Training classifiers on curated databases of known pathogenic versus benign variants (e.g.,
-    ClinVar, HGMD)
+- approach: Training classifiers on curated databases of known pathogenic versus benign
+    variants (e.g., ClinVar, HGMD)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Curated databases contain only variants that have been studied and classified, creating
-    ascertainment bias and a circular dependency where the model learns to replicate existing classification
-    decisions rather than discovering genuine deleteriousness signals. The relatively limited number of
-    confirmed variants constrains training set size and skews the model toward well-studied genes and
+  why_it_failed: Curated databases contain only variants that have been studied and
+    classified, creating ascertainment bias and a circular dependency where the model
+    learns to replicate existing classification decisions rather than discovering
+    genuine deleteriousness signals. The relatively limited number of confirmed variants
+    constrains training set size and skews the model toward well-studied genes and
     variant types.
   span: s:004
-- approach: Tools focused exclusively on coding regions or specific variant types (e.g., missense-only
-    predictors)
+- approach: Tools focused exclusively on coding regions or specific variant types
+    (e.g., missense-only predictors)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Many existing tools address only coding regions or specific variant categories, leaving
-    non-coding variants and regulatory elements poorly served, which fails to meet the requirement for
-    a genome-wide scoring system covering all variant types.
+  why_it_failed: Many existing tools address only coding regions or specific variant
+    categories, leaving non-coding variants and regulatory elements poorly served,
+    which fails to meet the requirement for a genome-wide scoring system covering
+    all variant types.
   span: s:003
 operator_interface:
   requires:
-  - A large unlabeled or weakly-labeled dataset of items spanning the full domain space
-  - An independent, unbiased proxy signal that correlates with item quality or impact (e.g., evolutionary
-    conservation, fixation frequency)
-  - A diverse, high-dimensional feature set (>=10 heterogeneous annotation types) extractable for every
-    item
+  - A large unlabeled or weakly-labeled dataset of items spanning the full domain
+    space
+  - An independent, unbiased proxy signal that correlates with item quality or impact
+    (e.g., evolutionary conservation, fixation frequency)
+  - A diverse, high-dimensional feature set (>=10 heterogeneous annotation types)
+    extractable for every item
   - A generatable negative/comparison set matched in composition to the positive set
   produces:
-  - A continuous, genome-wide (domain-wide) calibrated score for every possible item, not just observed
-    ones
+  - A continuous, genome-wide (domain-wide) calibrated score for every possible item,
+    not just observed ones
   - PHRED-scaled rank-percentile scores comparable across studies and builds
-  - A single unified scoring function covering all item types (coding, non-coding, structural) without
-    type-specific sub-models
+  - A single unified scoring function covering all item types (coding, non-coding,
+    structural) without type-specific sub-models
   conflicts_with:
-  - When the proxy-neutral assumption breaks (e.g., recently fixed variants under ongoing selection)
-  - When the domain space is too small relative to feature dimensionality (overfitting risk)
-  - When a single binary pathogenic/benign cutoff is required rather than a continuous ranking
+  - When the proxy-neutral assumption breaks (e.g., recently fixed variants under
+    ongoing selection)
+  - When the domain space is too small relative to feature dimensionality (overfitting
+    risk)
+  - When a single binary pathogenic/benign cutoff is required rather than a continuous
+    ranking
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a biased, small labeled training set with a large, unbiased contrast set derived
-    from an independent proxy signal (fixation vs. de novo), then train a high-capacity classifier on
-    diverse features to produce a calibrated continuous score over the entire domain space.
+  abstract_form: 'Replace a biased, small labeled training set with a large, unbiased
+    contrast set derived from an independent proxy signal (fixation vs. de novo),
+    then train a high-capacity classifier on diverse features to produce a calibrated
+    continuous score over the entire domain space.
 
     '
-  before_state: 'A classification problem where labeled examples are scarce, biased toward items that
-    were previously studied, and cover only a small fraction of the full input space. Existing tools are
-    fragmented across item types with no unified scoring function.
+  before_state: 'A classification problem where labeled examples are scarce, biased
+    toward items that were previously studied, and cover only a small fraction of
+    the full input space. Existing tools are fragmented across item types with no
+    unified scoring function.
 
     '
-  obstacle: 'Ascertainment bias in curated labels creates a circular dependency: the model can only learn
-    from variants that were already studied, which are non-representative of the full space. The number
-    of confirmed labels is too small to support a high-dimensional feature model without overfitting.
+  obstacle: 'Ascertainment bias in curated labels creates a circular dependency: the
+    model can only learn from variants that were already studied, which are non-representative
+    of the full space. The number of confirmed labels is too small to support a high-dimensional
+    feature model without overfitting.
 
     '
-  transformation: '(1) Construct a proxy-neutral set from items that reached fixation (proxy for neutrality
-    via purifying selection over evolutionary time). (2) Construct a proxy-deleterious set by simulating
-    de novo items matched in composition. (3) Extract >60 heterogeneous features per item. (4) Train a
-    regularized linear classifier on the massive contrast set. (5) Score all possible items in the domain.
-    (6) Apply rank-based PHRED transformation for calibrated, interpretable output.
+  transformation: '(1) Construct a proxy-neutral set from items that reached fixation
+    (proxy for neutrality via purifying selection over evolutionary time). (2) Construct
+    a proxy-deleterious set by simulating de novo items matched in composition. (3)
+    Extract >60 heterogeneous features per item. (4) Train a regularized linear classifier
+    on the massive contrast set. (5) Score all possible items in the domain. (6) Apply
+    rank-based PHRED transformation for calibrated, interpretable output.
 
     '
-  invariant_exploited: 'Evolutionary fixation frequency serves as an unbiased proxy for selective neutrality:
-    variants fixed since a known divergence point have survived purifying selection, providing a natural,
-    large-scale ground-truth label that is independent of human curation effort.
+  invariant_exploited: 'Evolutionary fixation frequency serves as an unbiased proxy
+    for selective neutrality: variants fixed since a known divergence point have survived
+    purifying selection, providing a natural, large-scale ground-truth label that
+    is independent of human curation effort.
 
     '
-  cost_paid: 'The proxy labels are an imperfect approximation—some proxy-deleterious variants are truly
-    neutral and some proxy-neutral variants may have subtle effects. Requires >60 diverse annotation pipelines
-    to be pre-computed for the entire domain space (hundreds of GB of feature data). The linear model
-    sacrifices non-linear feature interactions for scalability and overfitting resistance.
+  cost_paid: 'The proxy labels are an imperfect approximation—some proxy-deleterious
+    variants are truly neutral and some proxy-neutral variants may have subtle effects.
+    Requires >60 diverse annotation pipelines to be pre-computed for the entire domain
+    space (hundreds of GB of feature data). The linear model sacrifices non-linear
+    feature interactions for scalability and overfitting resistance.
 
     '
   preconditions:
-  - An evolutionary or temporal divergence point exists to define fixation-based neutrality proxy
-  - A generatable negative set can be simulated with matched composition to the positive set
-  - A sufficiently diverse feature set (>=10 types) is available for every item in the domain
+  - An evolutionary or temporal divergence point exists to define fixation-based neutrality
+    proxy
+  - A generatable negative set can be simulated with matched composition to the positive
+    set
+  - A sufficiently diverse feature set (>=10 types) is available for every item in
+    the domain
   - The domain space is enumerable (all possible items can be scored exhaustively)
   failure_modes:
-  - Proxy-neutral assumption fails when fixation is driven by drift rather than selection (small effective
-    population size)
-  - Feature annotations are unavailable for certain sub-regions of the domain (e.g., unannotated regions)
-  - A single universal pathogenicity cutoff is imposed, discarding the continuous information and introducing
-    threshold-dependent errors
-  - Domain-specific biological differences (e.g., different mutation rates, different selection pressures)
-    violate the uniformity assumption of the proxy
+  - Proxy-neutral assumption fails when fixation is driven by drift rather than selection
+    (small effective population size)
+  - Feature annotations are unavailable for certain sub-regions of the domain (e.g.,
+    unannotated regions)
+  - A single universal pathogenicity cutoff is imposed, discarding the continuous
+    information and introducing threshold-dependent errors
+  - Domain-specific biological differences (e.g., different mutation rates, different
+    selection pressures) violate the uniformity assumption of the proxy
 sources:
 - id: PMC-6323892
   title: 'CADD: predicting the deleteriousness of variants throughout the human genome'
@@ -153,7 +177,19 @@ uses:
 breaks_obstacle:
 - ascertainment-bias-in-curated-label-sets
 - limited-labeled-training-data-for-genome-wide-scoring
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:002
+- id: PMC-3795411
+  span: s:002
+- id: PMC-4481139
+  span: s:002
+- id: PMC-3712628
+  span: s:002
+- id: PMC-2857523
+  span: s:002
+- id: PMC-6128408
+  span: s:002
 combines_with: []
 provenance:
   memory_snapshot_sha: 5267dabc9a63

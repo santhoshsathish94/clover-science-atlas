@@ -12,143 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6de5c16e83cff483191fca065443e7d675b4c0ca8b8f6cbf0890f3397e93f730
-one_sentence_insight: Starting antiretroviral therapy immediately in asymptomatic HIV patients with CD4+
-  above 500 cells/mm³ cut serious events by 57% versus deferring until CD4+ dropped to 350.
-the_trick: Randomize patients with preserved immunity (CD4+ >500) to immediate versus deferred antiretroviral
-  therapy and use a composite primary endpoint that captures both AIDS-related and non-AIDS-related serious
-  events plus death from any cause. This design measures the full spectrum of complications — including
-  cardiovascular disease, renal disease, liver disease, and cancer — rather than only AIDS progression,
-  so the net clinical benefit of early viral suppression is visible even when most events occur at high
-  CD4+ counts.
-counterfactual: Without the composite endpoint, the trial would have measured only AIDS-defining events,
-  missing the 68% of primary endpoint events that occurred while patients still had CD4+ counts above
-  500 cells/mm³. Without randomization at the CD4+ >500 threshold, observational confounding — sicker
-  patients selectively treated — would have made the benefit indistinguishable from residual bias.
+one_sentence_insight: Starting antiretroviral therapy immediately in asymptomatic
+  HIV patients with CD4+ above 500 cells/mm³ cut serious events by 57% versus deferring
+  until CD4+ dropped to 350.
+the_trick: Randomize patients with preserved immunity (CD4+ >500) to immediate versus
+  deferred antiretroviral therapy and use a composite primary endpoint that captures
+  both AIDS-related and non-AIDS-related serious events plus death from any cause.
+  This design measures the full spectrum of complications — including cardiovascular
+  disease, renal disease, liver disease, and cancer — rather than only AIDS progression,
+  so the net clinical benefit of early viral suppression is visible even when most
+  events occur at high CD4+ counts.
+counterfactual: Without the composite endpoint, the trial would have measured only
+  AIDS-defining events, missing the 68% of primary endpoint events that occurred while
+  patients still had CD4+ counts above 500 cells/mm³. Without randomization at the
+  CD4+ >500 threshold, observational confounding — sicker patients selectively treated
+  — would have made the benefit indistinguishable from residual bias.
 enabling_conditions:
 - Randomized controlled design with 4685 participants across 215 sites in 35 countries
-- Composite primary endpoint spanning serious AIDS-related events, serious non-AIDS-related events, and
-  death from any cause
+- Composite primary endpoint spanning serious AIDS-related events, serious non-AIDS-related
+  events, and death from any cause
 - Blinded independent end-point review committee using preestablished criteria
 - Proportional-hazards assumption confirmed (P=0.77 by interaction test)
-- Sufficient follow-up duration (mean 3.0 years) to accumulate enough composite endpoint events
+- Sufficient follow-up duration (mean 3.0 years) to accumulate enough composite endpoint
+  events
 problem_structure:
-  objects: HIV-positive adults with CD4+ T-cell counts above 500 cells/mm³, randomized into two treatment-initiation
-    strategies; each patient carries a time-varying CD4+ count, viral load, and risk state for a set of
-    serious clinical endpoints.
-  unknown: The causal hazard ratio for a composite endpoint (serious AIDS events + serious non-AIDS events
-    + all-cause death) comparing immediate versus deferred antiretroviral therapy initiation at CD4+ >500.
-  constraints: Patients must be asymptomatic with CD4+ >500 at enrollment; deferred arm triggers therapy
-    at CD4+ ≤350 or an AIDS event; proportional-hazards assumption must hold; endpoint adjudication must
-    be blinded; pregnant and breast-feeding women excluded at screening.
-  objective: Determine whether immediate antiretroviral therapy initiation yields a statistically significant
-    reduction in the composite hazard ratio compared with deferral, while confirming no excess of grade
-    4 adverse events (safety non-inferiority).
-  regime: Moderate-sample randomized trial (N≈4685) with moderate follow-up (mean 3.0 years) in a population
-    with preserved immunity (CD4+ >500), where absolute event rates are low (1.8–4.1%) but relative risk
-    reduction is large.
-  invariants: Randomization ensures balanced baseline covariates across arms; the composite endpoint definition
-    and adjudication criteria are fixed before unblinding; the proportional-hazards assumption holds across
-    all predefined subgroups (age, sex, race, region, CD4+ count, viral load).
+  objects: HIV-positive adults with CD4+ T-cell counts above 500 cells/mm³, randomized
+    into two treatment-initiation strategies; each patient carries a time-varying
+    CD4+ count, viral load, and risk state for a set of serious clinical endpoints.
+  unknown: The causal hazard ratio for a composite endpoint (serious AIDS events +
+    serious non-AIDS events + all-cause death) comparing immediate versus deferred
+    antiretroviral therapy initiation at CD4+ >500.
+  constraints: Patients must be asymptomatic with CD4+ >500 at enrollment; deferred
+    arm triggers therapy at CD4+ ≤350 or an AIDS event; proportional-hazards assumption
+    must hold; endpoint adjudication must be blinded; pregnant and breast-feeding
+    women excluded at screening.
+  objective: Determine whether immediate antiretroviral therapy initiation yields
+    a statistically significant reduction in the composite hazard ratio compared with
+    deferral, while confirming no excess of grade 4 adverse events (safety non-inferiority).
+  regime: Moderate-sample randomized trial (N≈4685) with moderate follow-up (mean
+    3.0 years) in a population with preserved immunity (CD4+ >500), where absolute
+    event rates are low (1.8–4.1%) but relative risk reduction is large.
+  invariants: Randomization ensures balanced baseline covariates across arms; the
+    composite endpoint definition and adjudication criteria are fixed before unblinding;
+    the proportional-hazards assumption holds across all predefined subgroups (age,
+    sex, race, region, CD4+ count, viral load).
 failed_attempts:
-- approach: Prior randomized trials enrolling patients with CD4+ counts below 500 and deferring therapy
-    to thresholds of 200 or 250 cells/mm³
+- approach: Prior randomized trials enrolling patients with CD4+ counts below 500
+    and deferring therapy to thresholds of 200 or 250 cells/mm³
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These trials could not answer whether treating above 500 cells/mm³ was beneficial because
-    they never enrolled patients in that CD4+ range, leaving the critical threshold untested by randomized
-    evidence.
+  why_it_failed: These trials could not answer whether treating above 500 cells/mm³
+    was beneficial because they never enrolled patients in that CD4+ range, leaving
+    the critical threshold untested by randomized evidence.
   span: s:006
-- approach: Observational cohort studies examining antiretroviral therapy initiation at higher CD4+ counts
+- approach: Observational cohort studies examining antiretroviral therapy initiation
+    at higher CD4+ counts
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Observational studies produced inconsistent findings and were vulnerable to residual
-    confounding — sicker patients might have been selectively treated, making it impossible to separate
-    the true treatment effect from selection bias.
+  why_it_failed: Observational studies produced inconsistent findings and were vulnerable
+    to residual confounding — sicker patients might have been selectively treated,
+    making it impossible to separate the true treatment effect from selection bias.
   span: s:007
 - approach: Narrow endpoint designs focusing only on AIDS-related events and death
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Most prior work focused narrowly on AIDS-related events, failing to capture the full
-    burden of non-AIDS complications like cardiovascular disease, end-stage renal disease, liver disease,
-    and non-AIDS-defining cancers that dominate morbidity in patients with preserved CD4+ counts.
+  why_it_failed: Most prior work focused narrowly on AIDS-related events, failing
+    to capture the full burden of non-AIDS complications like cardiovascular disease,
+    end-stage renal disease, liver disease, and non-AIDS-defining cancers that dominate
+    morbidity in patients with preserved CD4+ counts.
   span: s:013
-- approach: Concern that continuous antiretroviral therapy could cause cardiovascular and renal harm in
-    an aging HIV-positive population
+- approach: Concern that continuous antiretroviral therapy could cause cardiovascular
+    and renal harm in an aging HIV-positive population
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Some studies raised the possibility that antiretroviral drugs themselves could worsen
-    cardiovascular and renal conditions, potentially offsetting any benefit, but without a randomized
-    trial with a composite endpoint this safety concern could not be resolved.
+  why_it_failed: Some studies raised the possibility that antiretroviral drugs themselves
+    could worsen cardiovascular and renal conditions, potentially offsetting any benefit,
+    but without a randomized trial with a composite endpoint this safety concern could
+    not be resolved.
   span: s:007
 operator_interface:
   requires:
   - A population with a measurable biomarker threshold that currently gates intervention
-  - A randomized assignment mechanism to compare immediate versus threshold-gated initiation
-  - A composite endpoint broad enough to capture both primary and secondary event classes
-  - Sufficient follow-up duration and sample size to detect differences in low-incidence subpopulations
+  - A randomized assignment mechanism to compare immediate versus threshold-gated
+    initiation
+  - A composite endpoint broad enough to capture both primary and secondary event
+    classes
+  - Sufficient follow-up duration and sample size to detect differences in low-incidence
+    subpopulations
   produces:
-  - A hazard ratio quantifying relative risk reduction for a broad composite of clinically significant
-    events
-  - Evidence that the majority of preventable events occur above the current intervention threshold
-  - Confirmation that early intervention does not increase severe adverse events relative to deferred
-    intervention
+  - A hazard ratio quantifying relative risk reduction for a broad composite of clinically
+    significant events
+  - Evidence that the majority of preventable events occur above the current intervention
+    threshold
+  - Confirmation that early intervention does not increase severe adverse events relative
+    to deferred intervention
   conflicts_with:
-  - Populations excluded from the trial (e.g., pregnant individuals) where safety or efficacy cannot be
-    extrapolated
-  - Settings where the composite endpoint components have different baseline incidence than in the trial
-    population
+  - Populations excluded from the trial (e.g., pregnant individuals) where safety
+    or efficacy cannot be extrapolated
+  - Settings where the composite endpoint components have different baseline incidence
+    than in the trial population
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Randomize a population with preserved function above a threshold into immediate-intervention
-    versus deferred-intervention arms, then measure a composite endpoint spanning multiple event classes
-    to establish net causal benefit of acting before the threshold is crossed.
+  abstract_form: 'Randomize a population with preserved function above a threshold
+    into immediate-intervention versus deferred-intervention arms, then measure a
+    composite endpoint spanning multiple event classes to establish net causal benefit
+    of acting before the threshold is crossed.
 
     '
-  before_state: 'A population with a measurable biomarker whose decline triggers intervention; intervention
-    is gated at a specific threshold, and evidence for acting above that threshold is limited to confounded
-    observational data or absent entirely.
+  before_state: 'A population with a measurable biomarker whose decline triggers intervention;
+    intervention is gated at a specific threshold, and evidence for acting above that
+    threshold is limited to confounded observational data or absent entirely.
 
     '
-  obstacle: 'Observational studies at the relevant biomarker range are confounded by selective treatment
-    assignment, prior randomized trials enrolled only below-threshold populations, and narrow endpoints
-    miss the dominant event classes that occur above the threshold, making net benefit unresolvable.
+  obstacle: 'Observational studies at the relevant biomarker range are confounded
+    by selective treatment assignment, prior randomized trials enrolled only below-threshold
+    populations, and narrow endpoints miss the dominant event classes that occur above
+    the threshold, making net benefit unresolvable.
 
     '
-  transformation: 'Randomize eligible subjects above the biomarker threshold into immediate versus deferred
-    intervention arms; define a composite primary endpoint aggregating all major event classes (both those
-    classically associated with biomarker decline and those occurring independently of it); estimate the
-    hazard ratio under proportional-hazards with blinded endpoint adjudication.
+  transformation: 'Randomize eligible subjects above the biomarker threshold into
+    immediate versus deferred intervention arms; define a composite primary endpoint
+    aggregating all major event classes (both those classically associated with biomarker
+    decline and those occurring independently of it); estimate the hazard ratio under
+    proportional-hazards with blinded endpoint adjudication.
 
     '
-  invariant_exploited: 'Randomization eliminates confounding by indication, allowing the hazard ratio
-    to be interpreted causally; the composite endpoint ensures that event classes invisible to a narrow
-    threshold-gated metric are captured, revealing that most preventable harm occurs above the current
-    intervention threshold.
+  invariant_exploited: 'Randomization eliminates confounding by indication, allowing
+    the hazard ratio to be interpreted causally; the composite endpoint ensures that
+    event classes invisible to a narrow threshold-gated metric are captured, revealing
+    that most preventable harm occurs above the current intervention threshold.
 
     '
-  cost_paid: 'Large sample size and multi-site infrastructure required to detect differences in a low-event-rate
-    composite; extended follow-up needed for non-primary event classes to accumulate; broad endpoint may
-    dilute effect sizes for individual components; long-term safety beyond the observation horizon remains
-    unquantified.
+  cost_paid: 'Large sample size and multi-site infrastructure required to detect differences
+    in a low-event-rate composite; extended follow-up needed for non-primary event
+    classes to accumulate; broad endpoint may dilute effect sizes for individual components;
+    long-term safety beyond the observation horizon remains unquantified.
 
     '
   preconditions:
-  - A measurable, continuously tracked biomarker with an established intervention threshold
-  - An effective intervention whose mechanism of action does not depend on the biomarker being below the
+  - A measurable, continuously tracked biomarker with an established intervention
     threshold
-  - A composite endpoint definition that pre-specifies inclusion of both primary and secondary event classes
+  - An effective intervention whose mechanism of action does not depend on the biomarker
+    being below the threshold
+  - A composite endpoint definition that pre-specifies inclusion of both primary and
+    secondary event classes
   - Capacity for blinded, independent endpoint adjudication
   - Randomized parallel-arm design with adequate power for the composite event rate
   failure_modes:
-  - If the intervention carries cumulative toxicity that only manifests beyond the follow-up horizon,
-    net harm may be missed
-  - If the composite endpoint is dominated by a single component, the aggregate hazard ratio may mask
-    heterogeneous effects across subtypes
-  - If the deferred arm initiates intervention well above the protocol threshold (contamination), the
-    observed contrast is diluted
-  - If the biomarker is not the primary mediator of benefit (i.e., the intervention acts through pathways
-    independent of the biomarker), threshold-based gating logic becomes irrelevant and the trial design
-    overcomplicates the comparison
+  - If the intervention carries cumulative toxicity that only manifests beyond the
+    follow-up horizon, net harm may be missed
+  - If the composite endpoint is dominated by a single component, the aggregate hazard
+    ratio may mask heterogeneous effects across subtypes
+  - If the deferred arm initiates intervention well above the protocol threshold (contamination),
+    the observed contrast is diluted
+  - If the biomarker is not the primary mediator of benefit (i.e., the intervention
+    acts through pathways independent of the biomarker), threshold-based gating logic
+    becomes irrelevant and the trial design overcomplicates the comparison
 sources:
 - id: PMC-4569751
   title: Initiation of Antiretroviral Therapy in Early Asymptomatic HIV Infection
@@ -163,7 +182,11 @@ breaks_obstacle:
 - observational-confounding-at-high-immune-preservation
 - narrow-endpoint-blindness-to-non-primary-event-burden
 - threshold-gated-intervention-blind-spot
-depends_on: []
+depends_on:
+- id: PMC-3770474
+  span: s:012
+- id: PMC-3200068
+  span: s:012
 combines_with:
 - PMC-3200068
 provenance:

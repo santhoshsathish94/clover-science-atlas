@@ -12,152 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 127d7ddcb880cbbf7240e99274fba27c0e4825388bda7205a8737b31cc8155fb
-one_sentence_insight: Tumors with mismatch-repair deficiency carry 10–100× more mutations, generating
-  a massive neoantigen load that makes them uniquely susceptible to PD-1 blockade regardless of tissue
-  of origin.
-the_trick: Rather than treating by tumor histology, the investigators stratified patients by a single
-  genomic biomarker—mismatch-repair status—and showed that this genetic feature, not tissue of origin,
-  predicted dramatic clinical benefit from anti-PD-1 therapy. Mismatch-repair-deficient tumors already
-  contained dense CD8-positive lymphocyte infiltrates poised for reactivation; pembrolizumab simply released
-  the PD-1/PD-L1 brake on this pre-existing immune response. This established a tumor-agnostic treatment
-  paradigm where the mutational-burden biomarker, not the cancer's anatomical location, governs immunotherapy
-  sensitivity.
-counterfactual: Without mismatch-repair stratification, pembrolizumab would have appeared as a failed
-  drug in colorectal cancer (1 of 33 prior patients responded), and the tissue-agnostic immunotherapy
-  paradigm would have been delayed by years. Clinicians would have lacked any biomarker to identify the
-  small subset of colorectal cancer patients carrying enough neoantigens to benefit from checkpoint blockade.
+one_sentence_insight: Tumors with mismatch-repair deficiency carry 10–100× more mutations,
+  generating a massive neoantigen load that makes them uniquely susceptible to PD-1
+  blockade regardless of tissue of origin.
+the_trick: Rather than treating by tumor histology, the investigators stratified patients
+  by a single genomic biomarker—mismatch-repair status—and showed that this genetic
+  feature, not tissue of origin, predicted dramatic clinical benefit from anti-PD-1
+  therapy. Mismatch-repair-deficient tumors already contained dense CD8-positive lymphocyte
+  infiltrates poised for reactivation; pembrolizumab simply released the PD-1/PD-L1
+  brake on this pre-existing immune response. This established a tumor-agnostic treatment
+  paradigm where the mutational-burden biomarker, not the cancer's anatomical location,
+  governs immunotherapy sensitivity.
+counterfactual: Without mismatch-repair stratification, pembrolizumab would have appeared
+  as a failed drug in colorectal cancer (1 of 33 prior patients responded), and the
+  tissue-agnostic immunotherapy paradigm would have been delayed by years. Clinicians
+  would have lacked any biomarker to identify the small subset of colorectal cancer
+  patients carrying enough neoantigens to benefit from checkpoint blockade.
 enabling_conditions:
-- Mismatch-repair deficiency produces a hypermutated genome (mean 1782 vs 73 somatic mutations per tumor)
-  generating a massive neoantigen pool (578 vs 21 predicted neoantigens)
-- Mismatch-repair-deficient tumors already harbor dense CD8-positive lymphocyte infiltrates and PD-L1
-  upregulation, meaning an active but suppressed antitumor immune response exists and is poised for reactivation
-- Mismatch-repair status is reliably measurable via the MSI Analysis System evaluating microsatellite
-  sequences, enabling prospective patient stratification
-- Pembrolizumab (anti-PD-1 IgG4) blocks the PD-1/PD-L1/PD-L2 axis, releasing the specific checkpoint brake
-  that counterbalances the pre-existing immune infiltrate
+- Mismatch-repair deficiency produces a hypermutated genome (mean 1782 vs 73 somatic
+  mutations per tumor) generating a massive neoantigen pool (578 vs 21 predicted neoantigens)
+- Mismatch-repair-deficient tumors already harbor dense CD8-positive lymphocyte infiltrates
+  and PD-L1 upregulation, meaning an active but suppressed antitumor immune response
+  exists and is poised for reactivation
+- Mismatch-repair status is reliably measurable via the MSI Analysis System evaluating
+  microsatellite sequences, enabling prospective patient stratification
+- Pembrolizumab (anti-PD-1 IgG4) blocks the PD-1/PD-L1/PD-L2 axis, releasing the specific
+  checkpoint brake that counterbalances the pre-existing immune infiltrate
 problem_structure:
-  objects: Tumor genomes characterized by somatic mutation counts and mismatch-repair gene status; patient-specific
-    MHC class I HLA haplotypes; predicted mutation-associated neoantigens derived from combining somatic
-    exome data with HLA typing; tumor-infiltrating lymphocyte densities and checkpoint-ligand expression
-    levels; tumor tissue-of-origin labels.
-  unknown: The mapping from a tumor's genomic biomarker (mismatch-repair status) to its probability of
-    objective response and durable progression-free survival under PD-1 blockade, and whether this mapping
-    is invariant across tissue types.
-  constraints: Mismatch-repair deficiency arises through either inherited germline defects (Lynch syndrome)
-    or sporadic biallelic somatic inactivation/epigenetic silencing of mismatch-repair genes. Only a fraction
-    of somatic mutations alter amino acids (~63%), and only a subset of those yield neoantigens predicted
-    to bind the patient's specific HLA haplotype. The neoantigen-to-mutation fraction is approximately
-    conserved (~32% dMMR vs ~29% pMMR), meaning neoantigen enrichment is driven primarily by mutation-count
-    enrichment.
-  objective: Identify a genomic biomarker that predicts objective response rate and progression-free survival
-    to PD-1 checkpoint blockade, and demonstrate that this biomarker is tumor-agnostic (invariant across
-    tissue of origin).
-  regime: Small phase 2 trial (41 patients total) with a Green-Dahlberg two-stage design; wide confidence
-    intervals (e.g., 40% response rate in cohort A has 95% CI of 12–74%); neoantigen predictions based
-    solely on in silico binding-affinity algorithms with limited experimental validation of actual cell-surface
-    presentation.
-  invariants: The neoantigen-to-mutation fraction is approximately conserved across mismatch-repair statuses
-    (~32% vs ~29%), indicating that the enrichment in neoantigens scales proportionally with mutation
-    enrichment. Mismatch-repair-deficient tumors consistently display dense CD8-positive lymphocyte infiltrates
-    and PD-L1 upregulation regardless of tissue of origin, confirming that the hypermutational-immune-suppression
+  objects: Tumor genomes characterized by somatic mutation counts and mismatch-repair
+    gene status; patient-specific MHC class I HLA haplotypes; predicted mutation-associated
+    neoantigens derived from combining somatic exome data with HLA typing; tumor-infiltrating
+    lymphocyte densities and checkpoint-ligand expression levels; tumor tissue-of-origin
+    labels.
+  unknown: The mapping from a tumor's genomic biomarker (mismatch-repair status) to
+    its probability of objective response and durable progression-free survival under
+    PD-1 blockade, and whether this mapping is invariant across tissue types.
+  constraints: Mismatch-repair deficiency arises through either inherited germline
+    defects (Lynch syndrome) or sporadic biallelic somatic inactivation/epigenetic
+    silencing of mismatch-repair genes. Only a fraction of somatic mutations alter
+    amino acids (~63%), and only a subset of those yield neoantigens predicted to
+    bind the patient's specific HLA haplotype. The neoantigen-to-mutation fraction
+    is approximately conserved (~32% dMMR vs ~29% pMMR), meaning neoantigen enrichment
+    is driven primarily by mutation-count enrichment.
+  objective: Identify a genomic biomarker that predicts objective response rate and
+    progression-free survival to PD-1 checkpoint blockade, and demonstrate that this
+    biomarker is tumor-agnostic (invariant across tissue of origin).
+  regime: Small phase 2 trial (41 patients total) with a Green-Dahlberg two-stage
+    design; wide confidence intervals (e.g., 40% response rate in cohort A has 95%
+    CI of 12–74%); neoantigen predictions based solely on in silico binding-affinity
+    algorithms with limited experimental validation of actual cell-surface presentation.
+  invariants: The neoantigen-to-mutation fraction is approximately conserved across
+    mismatch-repair statuses (~32% vs ~29%), indicating that the enrichment in neoantigens
+    scales proportionally with mutation enrichment. Mismatch-repair-deficient tumors
+    consistently display dense CD8-positive lymphocyte infiltrates and PD-L1 upregulation
+    regardless of tissue of origin, confirming that the hypermutational-immune-suppression
     state is a stable invariant of mismatch-repair deficiency itself.
 failed_attempts:
 - approach: PD-L1 expression as a predictive biomarker for PD-1 blockade response
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: PD-L1 expression on tumor cells or immune cells—an important but not definitive predictive
-    biomarker—failed to reliably identify responders to PD-1 blockade across cancer types, because PD-L1
-    upregulation can arise from multiple independent signaling pathways (inflammatory, oncogenic, adaptive
-    immune resistance) and is therefore confounded as a single predictive marker.
+  why_it_failed: PD-L1 expression on tumor cells or immune cells—an important but
+    not definitive predictive biomarker—failed to reliably identify responders to
+    PD-1 blockade across cancer types, because PD-L1 upregulation can arise from multiple
+    independent signaling pathways (inflammatory, oncogenic, adaptive immune resistance)
+    and is therefore confounded as a single predictive marker.
   span: s:005
 - approach: Treatment stratification by tumor histology (tissue of origin)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The oncology field grouped colorectal cancer patients together regardless of their underlying
-    genomic architecture, conflating mismatch-repair-deficient tumors (which carry hundreds to thousands
-    of mutations and respond to immunotherapy) with mismatch-repair-proficient tumors (which carry few
-    mutations and do not respond), thereby masking the true predictive signal.
+  why_it_failed: The oncology field grouped colorectal cancer patients together regardless
+    of their underlying genomic architecture, conflating mismatch-repair-deficient
+    tumors (which carry hundreds to thousands of mutations and respond to immunotherapy)
+    with mismatch-repair-proficient tumors (which carry few mutations and do not respond),
+    thereby masking the true predictive signal.
   span: s:006
-- approach: Assumption that colorectal cancers carry too few somatic mutations to generate immunogenic
-    neoantigens
+- approach: Assumption that colorectal cancers carry too few somatic mutations to
+    generate immunogenic neoantigens
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Colorectal cancers were assumed to carry too few somatic mutations to generate immunogenic
-    neoantigens, but this assumption overlooked the mismatch-repair-deficient subset whose biallelic loss
-    of repair machinery produces a hypermutated genome (mean 1782 mutations vs 73), a critical observable
-    that had not been used to stratify patients.
+  why_it_failed: Colorectal cancers were assumed to carry too few somatic mutations
+    to generate immunogenic neoantigens, but this assumption overlooked the mismatch-repair-deficient
+    subset whose biallelic loss of repair machinery produces a hypermutated genome
+    (mean 1782 mutations vs 73), a critical observable that had not been used to stratify
+    patients.
   span: s:006
 operator_interface:
   requires:
-  - A binary or graded molecular biomarker that partitions a heterogeneous population into a high-signal
-    subgroup and a null subgroup
-  - A pre-existing but suppressed effector mechanism already present in the high-signal subgroup
+  - A binary or graded molecular biomarker that partitions a heterogeneous population
+    into a high-signal subgroup and a null subgroup
+  - A pre-existing but suppressed effector mechanism already present in the high-signal
+    subgroup
   - A therapeutic agent that specifically releases the suppression mechanism
   produces:
-  - A stratified treatment paradigm where biomarker status, not population-level category, predicts response
-  - Quantitative enrichment of the target signal (neoantigen-like) in the responsive subgroup by >20-fold
-    over the null subgroup
+  - A stratified treatment paradigm where biomarker status, not population-level category,
+    predicts response
+  - Quantitative enrichment of the target signal (neoantigen-like) in the responsive
+    subgroup by >20-fold over the null subgroup
   conflicts_with:
   - Populations lacking sufficient within-group heterogeneity in the stratifying biomarker
   - Targets where the suppressed effector mechanism is absent rather than merely suppressed
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous population is partitioned by a single molecular biomarker into a high-signal
-    subgroup and a null subgroup; a targeted intervention is then applied only to the high-signal subgroup,
-    reducing a broad treatment-selection problem to a binary biomarker-gated decision that unifies multiple
-    distinct population categories under one treatment criterion.
+  abstract_form: 'A heterogeneous population is partitioned by a single molecular
+    biomarker into a high-signal subgroup and a null subgroup; a targeted intervention
+    is then applied only to the high-signal subgroup, reducing a broad treatment-selection
+    problem to a binary biomarker-gated decision that unifies multiple distinct population
+    categories under one treatment criterion.
 
     '
-  before_state: 'A heterogeneous population of cases grouped by surface-level category (e.g., tissue of
-    origin), where the intervention has been tested and appears to fail at the population level (near-zero
-    response rate), and no biomarker exists to distinguish responders from non-responders within the group.
+  before_state: 'A heterogeneous population of cases grouped by surface-level category
+    (e.g., tissue of origin), where the intervention has been tested and appears to
+    fail at the population level (near-zero response rate), and no biomarker exists
+    to distinguish responders from non-responders within the group.
 
     '
-  obstacle: 'The population-level grouping variable (surface category) conflates two mechanistically distinct
-    subpopulations—one with a latent high-signal state and one without—so the intervention''s effect is
-    diluted below detectability when applied uniformly, and the suppressed effector mechanism in the high-signal
-    subpopulation remains invisible under the current stratification.
+  obstacle: 'The population-level grouping variable (surface category) conflates two
+    mechanistically distinct subpopulations—one with a latent high-signal state and
+    one without—so the intervention''s effect is diluted below detectability when
+    applied uniformly, and the suppressed effector mechanism in the high-signal subpopulation
+    remains invisible under the current stratification.
 
     '
-  transformation: '(1) Identify a molecular biomarker that binary-partitions the population into a high-signal
-    subgroup (enriched >20-fold in the relevant molecular feature) and a null subgroup. (2) Demonstrate
-    that the suppressed effector mechanism is pre-existing but checkpoint-blocked in the high-signal subgroup.
-    (3) Apply a targeted intervention that specifically releases the suppression. (4) Validate that response
-    tracks biomarker status across multiple surface-level categories, establishing a unified treatment
-    criterion.
+  transformation: '(1) Identify a molecular biomarker that binary-partitions the population
+    into a high-signal subgroup (enriched >20-fold in the relevant molecular feature)
+    and a null subgroup. (2) Demonstrate that the suppressed effector mechanism is
+    pre-existing but checkpoint-blocked in the high-signal subgroup. (3) Apply a targeted
+    intervention that specifically releases the suppression. (4) Validate that response
+    tracks biomarker status across multiple surface-level categories, establishing
+    a unified treatment criterion.
 
     '
-  invariant_exploited: 'The molecular biomarker is invariant across surface-level categories: the high-signal
-    subgroup exhibits the same enriched molecular feature and responds to the same intervention regardless
-    of which surface-level category it belongs to, proving that the biomarker—not the surface category—is
-    the causal stratifying variable.
+  invariant_exploited: 'The molecular biomarker is invariant across surface-level
+    categories: the high-signal subgroup exhibits the same enriched molecular feature
+    and responds to the same intervention regardless of which surface-level category
+    it belongs to, proving that the biomarker—not the surface category—is the causal
+    stratifying variable.
 
     '
-  cost_paid: 'Requires whole-genome or whole-exome sequencing and patient-specific molecular haplotyping
-    for biomarker determination; the trial is necessarily small (biomarker-stratified cohorts are small
-    by construction), yielding wide confidence intervals; in-silico predictions of the enriched molecular
-    feature may overestimate the functionally active fraction.
+  cost_paid: 'Requires whole-genome or whole-exome sequencing and patient-specific
+    molecular haplotyping for biomarker determination; the trial is necessarily small
+    (biomarker-stratified cohorts are small by construction), yielding wide confidence
+    intervals; in-silico predictions of the enriched molecular feature may overestimate
+    the functionally active fraction.
 
     '
   preconditions:
-  - A molecular biomarker exists that binary-partitions the population and correlates with a >20-fold
-    enrichment in the relevant molecular feature
-  - The high-signal subgroup already contains a pre-existing but suppressed effector mechanism (not an
-    absent mechanism)
-  - A targeted intervention exists that specifically releases the suppression without requiring de novo
-    generation of the effector mechanism
+  - A molecular biomarker exists that binary-partitions the population and correlates
+    with a >20-fold enrichment in the relevant molecular feature
+  - The high-signal subgroup already contains a pre-existing but suppressed effector
+    mechanism (not an absent mechanism)
+  - A targeted intervention exists that specifically releases the suppression without
+    requiring de novo generation of the effector mechanism
   - The biomarker can be assayed reliably from clinical specimens
   failure_modes:
-  - If the biomarker does not capture a true mechanistic boundary (e.g., the enriched molecular feature
-    is a correlate rather than a cause), response will not track biomarker status across surface-level
-    categories
-  - If the high-signal subgroup lacks a pre-existing suppressed effector mechanism (i.e., the effector
-    pathway is entirely absent), releasing the checkpoint has no substrate to act on
-  - If the specific etiology of the biomarker-positive state modulates response through unmeasured secondary
-    mechanisms, the biomarker alone is an incomplete predictor
-  - If the enriched molecular feature is necessary but not sufficient (e.g., additional co-mutations or
-    microenvironment factors are required), the biomarker will over-predict response in a subset of the
-    high-signal subgroup
+  - If the biomarker does not capture a true mechanistic boundary (e.g., the enriched
+    molecular feature is a correlate rather than a cause), response will not track
+    biomarker status across surface-level categories
+  - If the high-signal subgroup lacks a pre-existing suppressed effector mechanism
+    (i.e., the effector pathway is entirely absent), releasing the checkpoint has
+    no substrate to act on
+  - If the specific etiology of the biomarker-positive state modulates response through
+    unmeasured secondary mechanisms, the biomarker alone is an incomplete predictor
+  - If the enriched molecular feature is necessary but not sufficient (e.g., additional
+    co-mutations or microenvironment factors are required), the biomarker will over-predict
+    response in a subset of the high-signal subgroup
 sources:
 - id: PMC-4481136
   title: PD-1 Blockade in Tumors with Mismatch-Repair Deficiency
@@ -170,7 +188,13 @@ uses:
 breaks_obstacle:
 - histology-based-grouping-masks-heterogeneous-genomic-subtypes
 - checkpoint-ligand-upregulation-suppresses-pre-existing-effector-response
-depends_on: []
+depends_on:
+- id: PMC-3182531
+  span: s:035
+- id: PMC-4290021
+  span: s:035
+- id: PMC-4356534
+  span: s:035
 combines_with: []
 provenance:
   domain_engineer:

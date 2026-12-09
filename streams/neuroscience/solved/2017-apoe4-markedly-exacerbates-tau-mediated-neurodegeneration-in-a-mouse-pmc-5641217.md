@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5641217
 kind: solved_problem
-title: ApoE4 markedly exacerbates tau-mediated neurodegeneration in a mouse model of tauopathy
+title: ApoE4 markedly exacerbates tau-mediated neurodegeneration in a mouse model
+  of tauopathy
 year: 2017
 streams:
 - neuroscience
@@ -12,133 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 825685fc937fdea9dab4934ba080ed577a6940fd31ab67d5f999a98d407d2add
-one_sentence_insight: ApoE4 worsens tau-driven brain damage through direct tau and immune pathways independent
-  of amyloid-beta, while complete ApoE absence is strongly protective.
-the_trick: Cross P301S tau transgenic mice onto human ApoE knockin (E2, E3, E4) and ApoE knockout backgrounds
-  to create a pure tauopathy model with zero amyloid-beta pathology, cleanly isolating ApoE's independent
-  contribution to tau-mediated neurodegeneration. Validate isoform-specific neurotoxicity in vitro via
-  neuron–glia co-cultures and confirm in human post-mortem primary tauopathy brains controlling for tau
-  burden, Aβ, and TDP-43.
-counterfactual: Without removing Aβ from the equation, ApoE's contribution to tau-driven neurodegeneration
-  would remain confounded by its dominant role in amyloid pathology, making it impossible to determine
-  whether ApoE isoforms independently modulate tau accumulation or neuroinflammation.
+one_sentence_insight: ApoE4 worsens tau-driven brain damage through direct tau and
+  immune pathways independent of amyloid-beta, while complete ApoE absence is strongly
+  protective.
+the_trick: Cross P301S tau transgenic mice onto human ApoE knockin (E2, E3, E4) and
+  ApoE knockout backgrounds to create a pure tauopathy model with zero amyloid-beta
+  pathology, cleanly isolating ApoE's independent contribution to tau-mediated neurodegeneration.
+  Validate isoform-specific neurotoxicity in vitro via neuron–glia co-cultures and
+  confirm in human post-mortem primary tauopathy brains controlling for tau burden,
+  Aβ, and TDP-43.
+counterfactual: Without removing Aβ from the equation, ApoE's contribution to tau-driven
+  neurodegeneration would remain confounded by its dominant role in amyloid pathology,
+  making it impossible to determine whether ApoE isoforms independently modulate tau
+  accumulation or neuroinflammation.
 enabling_conditions:
-- P301S tau transgenic mouse model produces pure tauopathy without any amyloid-beta deposition
-- Human ApoE knockin lines (E2, E3, E4) and ApoE knockout allow isoform-resolved genetic comparison in
-  vivo
-- Neuron–glia co-culture system enables direct observation of isoform-specific neurotoxicity outside the
-  brain
-- Human post-mortem primary tauopathy cohort (79 cases) provides translational validation independent
-  of AD confounds
-- Sequential tau extraction (RAB, RIPA, formic acid) distinguishes soluble from insoluble tau fractions
-  across isoforms
+- P301S tau transgenic mouse model produces pure tauopathy without any amyloid-beta
+  deposition
+- Human ApoE knockin lines (E2, E3, E4) and ApoE knockout allow isoform-resolved genetic
+  comparison in vivo
+- Neuron–glia co-culture system enables direct observation of isoform-specific neurotoxicity
+  outside the brain
+- Human post-mortem primary tauopathy cohort (79 cases) provides translational validation
+  independent of AD confounds
+- Sequential tau extraction (RAB, RIPA, formic acid) distinguishes soluble from insoluble
+  tau fractions across isoforms
 problem_structure:
-  objects: Three human ApoE isoforms (E2, E3, E4) plus ApoE knockout, crossed onto a P301S tau transgenic
-    background; microglia, astrocytes, and neurons as cellular actors; post-mortem human tauopathy brain
-    tissue as translational substrate.
-  unknown: Whether ApoE isoforms independently modulate tau accumulation, tau-induced neurodegeneration
-    severity, and neuroinflammatory response in the absence of amyloid-beta pathology, and by how much
-    each isoform shifts the outcome.
-  constraints: Aβ pathology must be fully absent to prevent confounding; tau transgene expression is fixed
-    (P301S); genetic background is ~90% C57BL/6; only male mice used; human data rely on semi-quantitative
-    neuropathological grading across heterogeneous tauopathies.
-  objective: Establish a causal, isoform-specific contribution of ApoE to tau-mediated neurodegeneration
-    and neuroinflammation, quantified by brain atrophy, tau biochemistry, microglial/astrocytic activation
-    scores, and neuronal survival rates.
-  regime: In vivo murine tauopathy at 3–9 months post-crossing; in vitro acute co-culture; human post-mortem
-    cross-sectional cohort of 79 primary tauopathy patients (CBD, Pick's, PSP).
-  invariants: Tau transgene (P301S) expression level is constant across all genetic backgrounds; absence
-    of Aβ pathology is invariant across all groups; the directional ordering of neurotoxicity (E4 > E3
-    > E2 > EKO) holds across in vivo, in vitro, and human data.
+  objects: Three human ApoE isoforms (E2, E3, E4) plus ApoE knockout, crossed onto
+    a P301S tau transgenic background; microglia, astrocytes, and neurons as cellular
+    actors; post-mortem human tauopathy brain tissue as translational substrate.
+  unknown: Whether ApoE isoforms independently modulate tau accumulation, tau-induced
+    neurodegeneration severity, and neuroinflammatory response in the absence of amyloid-beta
+    pathology, and by how much each isoform shifts the outcome.
+  constraints: Aβ pathology must be fully absent to prevent confounding; tau transgene
+    expression is fixed (P301S); genetic background is ~90% C57BL/6; only male mice
+    used; human data rely on semi-quantitative neuropathological grading across heterogeneous
+    tauopathies.
+  objective: Establish a causal, isoform-specific contribution of ApoE to tau-mediated
+    neurodegeneration and neuroinflammation, quantified by brain atrophy, tau biochemistry,
+    microglial/astrocytic activation scores, and neuronal survival rates.
+  regime: In vivo murine tauopathy at 3–9 months post-crossing; in vitro acute co-culture;
+    human post-mortem cross-sectional cohort of 79 primary tauopathy patients (CBD,
+    Pick's, PSP).
+  invariants: Tau transgene (P301S) expression level is constant across all genetic
+    backgrounds; absence of Aβ pathology is invariant across all groups; the directional
+    ordering of neurotoxicity (E4 > E3 > E2 > EKO) holds across in vivo, in vitro,
+    and human data.
 failed_attempts:
 - approach: Standard AD mouse models carrying both amyloid and tau pathology
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Aβ and tau pathology are intertwined in standard AD models, making it impossible to attribute
-    neurodegeneration specifically to tau or to isolate ApoE's independent effect on tau from its dominant
-    role in amyloid deposition.
+  why_it_failed: Aβ and tau pathology are intertwined in standard AD models, making
+    it impossible to attribute neurodegeneration specifically to tau or to isolate
+    ApoE's independent effect on tau from its dominant role in amyloid deposition.
   span: s:003
 - approach: In vitro binding assays showing ApoE directly binds tau
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Evidence that ApoE directly binds tau existed only in vitro, with no definitive in vivo
-    demonstration that this interaction translates into isoform-specific tauopathy or neurodegeneration
-    in a living organism.
+  why_it_failed: Evidence that ApoE directly binds tau existed only in vitro, with
+    no definitive in vivo demonstration that this interaction translates into isoform-specific
+    tauopathy or neurodegeneration in a living organism.
   span: s:003
 - approach: GWAS associations of APOE with CSF tau and p-tau levels
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: GWAS associations between APOE and CSF biomarkers were circumstantial and could not disentangle
-    whether ApoE influences tau-mediated neurodegeneration independently of its amyloid-related effects.
+  why_it_failed: GWAS associations between APOE and CSF biomarkers were circumstantial
+    and could not disentangle whether ApoE influences tau-mediated neurodegeneration
+    independently of its amyloid-related effects.
   span: s:003
 operator_interface:
   requires:
-  - A primary pathological driver that can be genetically introduced in isolation from known confounding
-    pathways
+  - A primary pathological driver that can be genetically introduced in isolation
+    from known confounding pathways
   - Multiple isoform or variant backgrounds onto which the primary driver can be crossed
   - A wildtype or null background to establish baseline protection
-  - A measurable downstream damage phenotype separable from the primary driver's own accumulation
+  - A measurable downstream damage phenotype separable from the primary driver's own
+    accumulation
   produces:
-  - Isoform-specific modulation index of secondary pathology severity independent of primary confound
-  - Causal attribution of variant-specific exacerbation or protection to the secondary pathway
+  - Isoform-specific modulation index of secondary pathology severity independent
+    of primary confound
+  - Causal attribution of variant-specific exacerbation or protection to the secondary
+    pathway
   - In vitro and post-mortem convergent validation of the in vivo genetic finding
   conflicts_with:
-  - Systems where the confounding pathway is obligate for the primary driver's expression or accumulation
-  - Contexts where isoform differences are too small to detect above noise at the chosen sample size
+  - Systems where the confounding pathway is obligate for the primary driver's expression
+    or accumulation
+  - Contexts where isoform differences are too small to detect above noise at the
+    chosen sample size
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Cross a primary-pathology transgene onto multiple variant-specific genetic backgrounds
-    and a null background to isolate each variant''s independent modulation of downstream damage from
-    a dominant confounding pathway, then validate isoform-specific effects in reductionist co-culture
-    and human post-mortem cohorts.
+  abstract_form: 'Cross a primary-pathology transgene onto multiple variant-specific
+    genetic backgrounds and a null background to isolate each variant''s independent
+    modulation of downstream damage from a dominant confounding pathway, then validate
+    isoform-specific effects in reductionist co-culture and human post-mortem cohorts.
 
     '
-  before_state: 'A known risk factor (variant allele) is associated with a disease phenotype, but its
-    effect is entangled with a dominant parallel pathway that co-occurs in all standard disease models,
-    making it impossible to determine whether the variant independently modulates the secondary pathology
-    or merely amplifies the confound.
+  before_state: 'A known risk factor (variant allele) is associated with a disease
+    phenotype, but its effect is entangled with a dominant parallel pathway that co-occurs
+    in all standard disease models, making it impossible to determine whether the
+    variant independently modulates the secondary pathology or merely amplifies the
+    confound.
 
     '
-  obstacle: 'The confounding pathway is obligate in all existing disease models, so any attempt to measure
-    the variant''s effect on the secondary pathology is contaminated by the confound; the variant''s independent
-    contribution remains invisible.
+  obstacle: 'The confounding pathway is obligate in all existing disease models, so
+    any attempt to measure the variant''s effect on the secondary pathology is contaminated
+    by the confound; the variant''s independent contribution remains invisible.
 
     '
-  transformation: 'Generate a full factorial genetic cross: primary-pathology transgene × {variant_1,
-    variant_2, variant_3, null} to create four clean backgrounds free of the confounding pathway. Measure
-    secondary pathology severity (biochemical accumulation, structural atrophy, inflammatory activation)
-    across all backgrounds. Validate isoform-specific toxicity in reductionist neuron–glia co-culture
-    and confirm in human post-mortem data via multivariate regression controlling for confound covariates.
+  transformation: 'Generate a full factorial genetic cross: primary-pathology transgene
+    × {variant_1, variant_2, variant_3, null} to create four clean backgrounds free
+    of the confounding pathway. Measure secondary pathology severity (biochemical
+    accumulation, structural atrophy, inflammatory activation) across all backgrounds.
+    Validate isoform-specific toxicity in reductionist neuron–glia co-culture and
+    confirm in human post-mortem data via multivariate regression controlling for
+    confound covariates.
 
     '
-  invariant_exploited: 'Genetic background independence: the primary pathology driver (transgene expression)
-    is held constant across all backgrounds, so differences in downstream damage are attributable solely
-    to the variant allele''s independent effect, not to differential expression of the primary driver.
+  invariant_exploited: 'Genetic background independence: the primary pathology driver
+    (transgene expression) is held constant across all backgrounds, so differences
+    in downstream damage are attributable solely to the variant allele''s independent
+    effect, not to differential expression of the primary driver.
 
     '
-  cost_paid: 'Requires generating and maintaining four separate transgenic mouse lines; human validation
-    cohort is small (79 patients, 19 variant carriers) limiting statistical power; only male mice used,
-    constraining sex-generality; in vitro co-culture cannot fully recapitulate in vivo complexity.
+  cost_paid: 'Requires generating and maintaining four separate transgenic mouse lines;
+    human validation cohort is small (79 patients, 19 variant carriers) limiting statistical
+    power; only male mice used, constraining sex-generality; in vitro co-culture cannot
+    fully recapitulate in vivo complexity.
 
     '
   preconditions:
-  - A primary pathological driver that can be expressed in isolation without the confounding pathway
-  - Multiple discrete variant alleles with hypothesized differential effects on the secondary pathway
-  - Quantifiable downstream damage phenotype (structural, biochemical, or inflammatory) separable from
-    primary driver accumulation
+  - A primary pathological driver that can be expressed in isolation without the confounding
+    pathway
+  - Multiple discrete variant alleles with hypothesized differential effects on the
+    secondary pathway
+  - Quantifiable downstream damage phenotype (structural, biochemical, or inflammatory)
+    separable from primary driver accumulation
   - A null background to establish baseline protection
   failure_modes:
-  - If the confounding pathway is obligate for the primary driver's expression, the clean-background design
-    is impossible
-  - If isoform differences are too subtle relative to biological noise, the factorial design lacks power
-    to detect them
-  - If the variant acts only through the confounding pathway, the null background will show no differential
-    protection, yielding a false-negative for independent mechanism
-  - Small human validation cohorts may fail to reach statistical significance even when the in vivo signal
-    is robust
+  - If the confounding pathway is obligate for the primary driver's expression, the
+    clean-background design is impossible
+  - If isoform differences are too subtle relative to biological noise, the factorial
+    design lacks power to detect them
+  - If the variant acts only through the confounding pathway, the null background
+    will show no differential protection, yielding a false-negative for independent
+    mechanism
+  - Small human validation cohorts may fail to reach statistical significance even
+    when the in vivo signal is robust
 sources:
 - id: PMC-5641217
-  title: ApoE4 markedly exacerbates tau-mediated neurodegeneration in a mouse model of tauopathy
+  title: ApoE4 markedly exacerbates tau-mediated neurodegeneration in a mouse model
+    of tauopathy
   url: https://doi.org/10.1038/nature24016
 solves:
 - P-apoe4-markedly-exacerbates-tau-mediated-neurodegeneratio
@@ -149,7 +172,19 @@ uses:
 breaks_obstacle:
 - amyloid_tau_confounding_in_disease_models
 - isoform_specific_pathogenicity_invisible_in_wildtype
-depends_on: []
+depends_on:
+- id: PMC-6569044
+  span: s:011
+- id: PMC-2943511
+  span: s:026
+- id: PMC-4008496
+  span: s:047
+- id: PMC-2691647
+  span: s:026
+- id: PMC-4171396
+  span: s:047
+- id: PMC-4121670
+  span: s:047
 combines_with: []
 provenance:
   domain_engineer:

@@ -12,144 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 64f83b60b7c832fc1220a9d52d59f1c95c3348ab9ae3345e6578f91e19026f69
-one_sentence_insight: EEG power spectra recorded during human reading encode word-level cognitive load
-  that, when reduced to scalar attention scores, can supervise a neural attention mechanism to improve
-  relation extraction and NER.
-the_trick: A Random Forest selects the most discriminative EEG electrodes per frequency band, each word's
-  k-dimensional EEG embedding is max-pooled to a single scalar, normalized by the sentence maximum, and
-  divided by a constant e=2 to flatten the distribution. These scalars serve as regression targets for
-  a biLSTM's attention weights via squared-error loss in alternating training steps that do not update
+one_sentence_insight: EEG power spectra recorded during human reading encode word-level
+  cognitive load that, when reduced to scalar attention scores, can supervise a neural
+  attention mechanism to improve relation extraction and NER.
+the_trick: A Random Forest selects the most discriminative EEG electrodes per frequency
+  band, each word's k-dimensional EEG embedding is max-pooled to a single scalar,
+  normalized by the sentence maximum, and divided by a constant e=2 to flatten the
+  distribution. These scalars serve as regression targets for a biLSTM's attention
+  weights via squared-error loss in alternating training steps that do not update
   model parameters.
-counterfactual: Without EEG supervision, the biLSTM attention learns purely from sentence-level labels
-  and misses the word-level cognitive weighting that human readers naturally apply to relation-bearing
-  words, yielding lower recall on relation detection benchmarks. Simply averaging across all electrodes
-  instead of max-pooling also degrades performance due to information loss from diluting the strongest
-  signal.
+counterfactual: Without EEG supervision, the biLSTM attention learns purely from sentence-level
+  labels and misses the word-level cognitive weighting that human readers naturally
+  apply to relation-bearing words, yielding lower recall on relation detection benchmarks.
+  Simply averaging across all electrodes instead of max-pooling also degrades performance
+  due to information loss from diluting the strongest signal.
 enabling_conditions:
-- Simultaneous EEG and eye-tracking recordings aligned to individual words (ZuCo corpus, 12 participants)
-- Random Forest feature selection that preserves cognitive signal while eliminating session-specific noise
-  (validated by 100% NR-vs-AR accuracy but chance-level session classification)
-- Max-pooling rather than averaging to preserve the strongest electrode signal per word
+- Simultaneous EEG and eye-tracking recordings aligned to individual words (ZuCo corpus,
+  12 participants)
+- Random Forest feature selection that preserves cognitive signal while eliminating
+  session-specific noise (validated by 100% NR-vs-AR accuracy but chance-level session
+  classification)
+- Max-pooling rather than averaging to preserve the strongest electrode signal per
+  word
 - Division by constant e=2 to counteract peaky distribution of raw EEG attention scores
-- Alternating training schedule that separates sentence-level classification loss from token-level EEG
-  attention regression
+- Alternating training schedule that separates sentence-level classification loss
+  from token-level EEG attention regression
 problem_structure:
-  objects: Word-aligned EEG power spectra (128 channels × 8 frequency bands), eye-tracking features (5
-    types), biLSTM hidden states, and scalar attention weight vectors per sentence.
-  unknown: A mapping from raw high-dimensional EEG feature vectors to scalar attention supervision targets
-    that improve a sequence model's word-level attention distribution for relation extraction and NER.
-  constraints: Raw EEG space is 4200 dimensions per word (5 ET features × 8 bands × 105 electrodes), dominated
-    by noise. Only theta, alpha, beta bands carry attentiveness signal (gamma dropped). Only TRT eye-tracking
-    feature is retained. Session-specific artifacts must be eliminated while preserving cross-session
-    cognitive signal.
-  objective: Maximize recall and F1 on relation extraction (SemEval 2010, Wikipedia) and NER (Ontonotes
-    5.0) by supervising attention weights with human cognitive load signals.
-  regime: 'Small-sample regime: 12 participants, single corpus (ZuCo), moderate sentence counts per benchmark.
-    Feature reduction from 4200 to 15–90 dimensions per word is necessary before any downstream use.'
-  invariants: The max-pooled EEG scalar per word is invariant to which specific electrodes are selected
-    as long as the most discriminative ones are included. The normalized-then-scaled attention score always
-    lies in [0, 0.5]. The session-classification accuracy remains at chance (~48.8%) regardless of k,
-    confirming noise removal is robust.
+  objects: Word-aligned EEG power spectra (128 channels × 8 frequency bands), eye-tracking
+    features (5 types), biLSTM hidden states, and scalar attention weight vectors
+    per sentence.
+  unknown: A mapping from raw high-dimensional EEG feature vectors to scalar attention
+    supervision targets that improve a sequence model's word-level attention distribution
+    for relation extraction and NER.
+  constraints: Raw EEG space is 4200 dimensions per word (5 ET features × 8 bands
+    × 105 electrodes), dominated by noise. Only theta, alpha, beta bands carry attentiveness
+    signal (gamma dropped). Only TRT eye-tracking feature is retained. Session-specific
+    artifacts must be eliminated while preserving cross-session cognitive signal.
+  objective: Maximize recall and F1 on relation extraction (SemEval 2010, Wikipedia)
+    and NER (Ontonotes 5.0) by supervising attention weights with human cognitive
+    load signals.
+  regime: 'Small-sample regime: 12 participants, single corpus (ZuCo), moderate sentence
+    counts per benchmark. Feature reduction from 4200 to 15–90 dimensions per word
+    is necessary before any downstream use.'
+  invariants: The max-pooled EEG scalar per word is invariant to which specific electrodes
+    are selected as long as the most discriminative ones are included. The normalized-then-scaled
+    attention score always lies in [0, 0.5]. The session-classification accuracy remains
+    at chance (~48.8%) regardless of k, confirming noise removal is robust.
 failed_attempts:
-- approach: Direct use of full 4200-dimensional raw EEG feature space (5 ET features × 8 frequency bands
-    × 105 electrodes) as attention supervision
+- approach: Direct use of full 4200-dimensional raw EEG feature space (5 ET features
+    × 8 frequency bands × 105 electrodes) as attention supervision
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The raw EEG feature space is enormous at 4200 dimensions per word, and most dimensions
-    reflect noise unrelated to cognitive text processing, making direct use infeasible for attention supervision.
+  why_it_failed: The raw EEG feature space is enormous at 4200 dimensions per word,
+    and most dimensions reflect noise unrelated to cognitive text processing, making
+    direct use infeasible for attention supervision.
   span: s:006
-- approach: Averaging across all k electrodes to produce a scalar attention score instead of max-pooling
+- approach: Averaging across all k electrodes to produce a scalar attention score
+    instead of max-pooling
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Simply averaging across all k electrodes to produce a scalar attention score led to notably
-    worse results than max-pooling, likely due to information loss from averaging that dilutes the strongest
-    discriminative signal.
+  why_it_failed: Simply averaging across all k electrodes to produce a scalar attention
+    score led to notably worse results than max-pooling, likely due to information
+    loss from averaging that dilutes the strongest discriminative signal.
   span: s:025
-- approach: Using eye-tracking data or word frequency statistics from large corpora (e.g., British National
-    Corpus) as attention supervision
+- approach: Using eye-tracking data or word frequency statistics from large corpora
+    (e.g., British National Corpus) as attention supervision
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior attention supervision approaches used eye-tracking data or word frequency statistics,
-    but these signals capture surface-level properties rather than the deeper cognitive processing that
-    distinguishes relation-bearing words from filler words.
+  why_it_failed: Prior attention supervision approaches used eye-tracking data or
+    word frequency statistics, but these signals capture surface-level properties
+    rather than the deeper cognitive processing that distinguishes relation-bearing
+    words from filler words.
   span: s:035
 operator_interface:
   requires:
-  - A high-dimensional noisy signal space (≥1000 dims per token) with a known binary or multi-class cognitive/task
-    label per token
-  - A labeled training set sufficient to fit a feature-importance selector (e.g., Random Forest) that
-    separates signal from noise
-  - A downstream model with an explicit per-token attention or weighting mechanism that accepts scalar
-    regression targets
+  - A high-dimensional noisy signal space (≥1000 dims per token) with a known binary
+    or multi-class cognitive/task label per token
+  - A labeled training set sufficient to fit a feature-importance selector (e.g.,
+    Random Forest) that separates signal from noise
+  - A downstream model with an explicit per-token attention or weighting mechanism
+    that accepts scalar regression targets
   produces:
-  - Per-token scalar attention scores in [0, 1/e] derived from max-pooled, normalized, and scaled high-dimensional
-    features
-  - A reduced feature set (O(k·m) dims) that preserves task-discriminative signal while eliminating session-specific
-    noise (near-chance accuracy on nuisance classification)
+  - Per-token scalar attention scores in [0, 1/e] derived from max-pooled, normalized,
+    and scaled high-dimensional features
+  - A reduced feature set (O(k·m) dims) that preserves task-discriminative signal
+    while eliminating session-specific noise (near-chance accuracy on nuisance classification)
   conflicts_with:
-  - Downstream models without an explicit per-token attention mechanism to receive scalar supervision
-    targets
-  - Tasks where the discriminative signal is uniformly distributed across tokens (no word-level cognitive
-    load variation)
-  - Domains where no parallel signal-label corpus exists for fitting the feature-importance selector
+  - Downstream models without an explicit per-token attention mechanism to receive
+    scalar supervision targets
+  - Tasks where the discriminative signal is uniformly distributed across tokens (no
+    word-level cognitive load variation)
+  - Domains where no parallel signal-label corpus exists for fitting the feature-importance
+    selector
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Project a high-dimensional noisy signal per token through importance-weighted feature
-    selection, max-pool to a scalar, and use the scalar as an auxiliary regression target to supervise
-    a model''s internal attention weights without updating model parameters during the auxiliary step.
+  abstract_form: 'Project a high-dimensional noisy signal per token through importance-weighted
+    feature selection, max-pool to a scalar, and use the scalar as an auxiliary regression
+    target to supervise a model''s internal attention weights without updating model
+    parameters during the auxiliary step.
 
     '
-  before_state: 'A sequence of tokens, each associated with a high-dimensional noisy feature vector (thousands
-    of dimensions from multiple sensors, frequency bands, and modalities), and a downstream sequence model
-    whose per-token attention weights are learned only from sentence-level labels.
+  before_state: 'A sequence of tokens, each associated with a high-dimensional noisy
+    feature vector (thousands of dimensions from multiple sensors, frequency bands,
+    and modalities), and a downstream sequence model whose per-token attention weights
+    are learned only from sentence-level labels.
 
     '
-  obstacle: 'The raw feature space per token is dominated by noise dimensions unrelated to the target
-    signal, making direct use infeasible; averaging across all dimensions to reduce to a scalar destroys
-    discriminative information; sentence-level supervision alone cannot teach the model which individual
-    tokens carry the signal.
+  obstacle: 'The raw feature space per token is dominated by noise dimensions unrelated
+    to the target signal, making direct use infeasible; averaging across all dimensions
+    to reduce to a scalar destroys discriminative information; sentence-level supervision
+    alone cannot teach the model which individual tokens carry the signal.
 
     '
-  transformation: '(1) Bin frequency sub-bands into coarser bands and discard bands unrelated to the target
-    signal. (2) Retain only the single most comprehensive modality feature per token. (3) Fit an ensemble
-    importance selector (e.g., Random Forest) to identify the top-k most discriminative channels per band,
-    reducing dimensionality from thousands to O(k·m). (4) Max-pool each token''s reduced vector to a scalar,
-    normalize by sentence maximum, and divide by a constant to control peakiness. (5) Use these scalars
-    as regression targets for the model''s attention weights via squared-error loss in alternating optimization
-    steps that do not update model parameters.
+  transformation: '(1) Bin frequency sub-bands into coarser bands and discard bands
+    unrelated to the target signal. (2) Retain only the single most comprehensive
+    modality feature per token. (3) Fit an ensemble importance selector (e.g., Random
+    Forest) to identify the top-k most discriminative channels per band, reducing
+    dimensionality from thousands to O(k·m). (4) Max-pool each token''s reduced vector
+    to a scalar, normalize by sentence maximum, and divide by a constant to control
+    peakiness. (5) Use these scalars as regression targets for the model''s attention
+    weights via squared-error loss in alternating optimization steps that do not update
+    model parameters.
 
     '
-  invariant_exploited: 'The task-discriminative signal is concentrated in a sparse subset of channels
-    (selectable by importance ranking), while nuisance variance (e.g., session-specific artifacts) is
-    spread uniformly across channels; max-pooling preserves the strongest per-token signal rather than
-    diluting it through averaging, exploiting the fact that the most informative channel dominates for
-    each token.
+  invariant_exploited: 'The task-discriminative signal is concentrated in a sparse
+    subset of channels (selectable by importance ranking), while nuisance variance
+    (e.g., session-specific artifacts) is spread uniformly across channels; max-pooling
+    preserves the strongest per-token signal rather than diluting it through averaging,
+    exploiting the fact that the most informative channel dominates for each token.
 
     '
-  cost_paid: 'Requires a labeled parallel corpus (token-aligned signal + task labels) to fit the importance
-    selector; the optimal number of selected channels k and frequency band must be tuned per task; the
-    scalar bottleneck discards cross-channel correlation structure; the constant divisor e is a heuristic
-    hyperparameter with no principled derivation.
+  cost_paid: 'Requires a labeled parallel corpus (token-aligned signal + task labels)
+    to fit the importance selector; the optimal number of selected channels k and
+    frequency band must be tuned per task; the scalar bottleneck discards cross-channel
+    correlation structure; the constant divisor e is a heuristic hyperparameter with
+    no principled derivation.
 
     '
   preconditions:
-  - Token-aligned high-dimensional signal recordings exist with associated per-token or per-sentence task
-    labels
-  - The discriminative signal is concentrated in a sparse subset of channels identifiable by supervised
-    feature importance
-  - The downstream model exposes an explicit per-token attention or weighting mechanism that can receive
-    scalar regression targets
-  - Sufficient labeled data exists to fit the feature-importance selector without overfitting to session-specific
-    noise
+  - Token-aligned high-dimensional signal recordings exist with associated per-token
+    or per-sentence task labels
+  - The discriminative signal is concentrated in a sparse subset of channels identifiable
+    by supervised feature importance
+  - The downstream model exposes an explicit per-token attention or weighting mechanism
+    that can receive scalar regression targets
+  - Sufficient labeled data exists to fit the feature-importance selector without
+    overfitting to session-specific noise
   failure_modes:
-  - When the discriminative signal is spread across many channels rather than concentrated in a sparse
-    subset, importance-based selection discards too much signal
-  - When the parallel signal-label corpus is too small, the importance selector overfits to session-specific
-    noise, degrading generalization
-  - When the downstream model lacks an explicit per-token attention mechanism, the scalar supervision
-    targets have no natural injection point
-  - When the optimal k and frequency band vary significantly across tasks, a single configuration underperforms,
-    requiring per-task tuning that may not generalize
+  - When the discriminative signal is spread across many channels rather than concentrated
+    in a sparse subset, importance-based selection discards too much signal
+  - When the parallel signal-label corpus is too small, the importance selector overfits
+    to session-specific noise, degrading generalization
+  - When the downstream model lacks an explicit per-token attention mechanism, the
+    scalar supervision targets have no natural injection point
+  - When the optimal k and frequency band vary significantly across tasks, a single
+    configuration underperforms, requiring per-task tuning that may not generalize
 sources:
 - id: ARXIV-2006.05113
   title: Human brain activity for machine attention
@@ -163,7 +180,17 @@ uses:
 breaks_obstacle:
 - high-dimensional-noise-obstruction
 - surface-signal-insufficiency
-depends_on: []
+depends_on:
+- id: PMC-6576955
+  span: s:049
+- id: PMC-4461038
+  span: s:049
+- id: PMC-5999559
+  span: s:049
+- id: PMC-6981278
+  span: s:049
+- id: W1974975426
+  span: s:049
 combines_with: []
 provenance:
   domain_engineer:

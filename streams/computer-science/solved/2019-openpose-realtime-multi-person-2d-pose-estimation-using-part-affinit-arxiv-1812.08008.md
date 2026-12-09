@@ -12,58 +12,67 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ff09ea3d56e685022064d9a2d3f103f0b8d7cd04ffcb805ddf76be1988785493
-one_sentence_insight: OpenPose decouples multi-person 2D pose estimation from crowd size by using Part
-  Affinity Fields—vector fields encoding limb direction—to assemble full-body poses in a single CNN pass
-  at real-time speed.
-the_trick: A multi-stage CNN simultaneously predicts confidence maps (where body parts are) and Part Affinity
-  Fields (which direction each limb points), then a greedy bipartite matching on PAF line integrals groups
-  detected parts into individual people without any person detector or expensive global optimization.
-  Only PAF branches are refined across stages while confidence maps are predicted once at the end, halving
+one_sentence_insight: OpenPose decouples multi-person 2D pose estimation from crowd
+  size by using Part Affinity Fields—vector fields encoding limb direction—to assemble
+  full-body poses in a single CNN pass at real-time speed.
+the_trick: A multi-stage CNN simultaneously predicts confidence maps (where body parts
+  are) and Part Affinity Fields (which direction each limb points), then a greedy
+  bipartite matching on PAF line integrals groups detected parts into individual people
+  without any person detector or expensive global optimization. Only PAF branches
+  are refined across stages while confidence maps are predicted once at the end, halving
   per-stage computation while improving accuracy.
-counterfactual: Without PAFs, associating detected body parts to individuals would require either a person
-  detector (which commits early and fails in crowded scenes) or costly global integer programming that
-  takes several minutes per image, destroying real-time performance.
+counterfactual: Without PAFs, associating detected body parts to individuals would
+  require either a person detector (which commits early and fails in crowded scenes)
+  or costly global integer programming that takes several minutes per image, destroying
+  real-time performance.
 enabling_conditions:
-- A CNN with sufficiently large receptive field to implicitly encode long-range limb relationships across
-  the full image
-- PAF line integrals that reduce NP-Hard K-dimensional matching to a set of independent bipartite matchings
-  on a spanning-tree skeleton
-- Multi-stage refinement architecture where only PAF branches iterate, keeping confidence-map prediction
-  cheap and computed once
-- DenseNet-style 3×3 kernel stacking replacing 7×7 convolutions to reduce parameter count while preserving
-  receptive field
+- A CNN with sufficiently large receptive field to implicitly encode long-range limb
+  relationships across the full image
+- PAF line integrals that reduce NP-Hard K-dimensional matching to a set of independent
+  bipartite matchings on a spanning-tree skeleton
+- Multi-stage refinement architecture where only PAF branches iterate, keeping confidence-map
+  prediction cheap and computed once
+- DenseNet-style 3×3 kernel stacking replacing 7×7 convolutions to reduce parameter
+  count while preserving receptive field
 problem_structure:
-  objects: An input image containing an unknown number of people; a set of anatomical keypoints (body
-    parts) per person; a set of limb connections between keypoints forming a skeletal graph; 2D vector
-    fields (PAFs) defined over the image plane encoding limb position and orientation.
-  unknown: A mapping from detected body-part candidate locations to individual persons, i.e., a full-body
-    parse assigning each detected keypoint to the correct person in the scene.
-  constraints: The number of people is unknown and variable; people may occlude each other or overlap
-    spatially; runtime must remain bounded regardless of crowd size; limb association must resolve ambiguity
-    when PAFs from different people overlap in the same pixel region.
-  objective: Maximize pose estimation accuracy (percentage of correct keypoints) while maintaining real-time
-    throughput (frames per second) independent of the number of people in the scene.
-  regime: Real-time single-GPU inference regime on standard-resolution images with moderate to high crowd
-    density; the method operates in a feedforward pass with no iterative global optimization.
-  invariants: Each PAF is a unit vector field; the line integral of a perfectly aligned PAF along a limb
-    segment equals the limb length; the skeletal graph is a spanning tree, so full-body parsing decomposes
-    into independent pairwise (bipartite) matching problems on its edges.
+  objects: An input image containing an unknown number of people; a set of anatomical
+    keypoints (body parts) per person; a set of limb connections between keypoints
+    forming a skeletal graph; 2D vector fields (PAFs) defined over the image plane
+    encoding limb position and orientation.
+  unknown: A mapping from detected body-part candidate locations to individual persons,
+    i.e., a full-body parse assigning each detected keypoint to the correct person
+    in the scene.
+  constraints: The number of people is unknown and variable; people may occlude each
+    other or overlap spatially; runtime must remain bounded regardless of crowd size;
+    limb association must resolve ambiguity when PAFs from different people overlap
+    in the same pixel region.
+  objective: Maximize pose estimation accuracy (percentage of correct keypoints) while
+    maintaining real-time throughput (frames per second) independent of the number
+    of people in the scene.
+  regime: Real-time single-GPU inference regime on standard-resolution images with
+    moderate to high crowd density; the method operates in a feedforward pass with
+    no iterative global optimization.
+  invariants: Each PAF is a unit vector field; the line integral of a perfectly aligned
+    PAF along a limb segment equals the limb length; the skeletal graph is a spanning
+    tree, so full-body parsing decomposes into independent pairwise (bipartite) matching
+    problems on its edges.
 failed_attempts:
-- approach: 'Top-down pipeline: detect each person with a person detector, then run single-person pose
-    estimation on each cropped detection.'
+- approach: 'Top-down pipeline: detect each person with a person detector, then run
+    single-person pose estimation on each cropped detection.'
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Top-down approaches commit to person detections early; if the detector fails—especially
-    when people are in close proximity—there is no recourse, and runtime grows linearly with the number
-    of people because a separate pose estimator runs per detection.
+  why_it_failed: Top-down approaches commit to person detections early; if the detector
+    fails—especially when people are in close proximity—there is no recourse, and
+    runtime grows linearly with the number of people because a separate pose estimator
+    runs per detection.
   span: s:005
-- approach: Bottom-up approaches that detect all body parts but require costly global inference (e.g.,
-    integer programming) to associate parts into individuals.
+- approach: Bottom-up approaches that detect all body parts but require costly global
+    inference (e.g., integer programming) to associate parts into individuals.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Existing bottom-up methods could detect all body parts but could not efficiently group
-    them into individual people without expensive global optimization, taking several minutes per image
-    and making real-time performance impossible.
+  why_it_failed: Existing bottom-up methods could detect all body parts but could
+    not efficiently group them into individual people without expensive global optimization,
+    taking several minutes per image and making real-time performance impossible.
   span: s:009
 operator_interface:
   requires:
@@ -71,62 +80,72 @@ operator_interface:
   - A dense 2D vector field representation learnable end-to-end by a CNN
   - Bounded number of part types per entity (fixed skeleton topology)
   produces:
-  - A set of fully assembled entity instances from unordered part detections, in time independent of entity
-    count
-  - Pairwise association confidence scores via line integrals over the learned vector field
+  - A set of fully assembled entity instances from unordered part detections, in time
+    independent of entity count
+  - Pairwise association confidence scores via line integrals over the learned vector
+    field
   conflicts_with:
   - Entity topologies requiring non-tree (loopy) graphical models for correct association
-  - Scenes where dense field regions of distinct entities overlap heavily, causing field averaging ambiguity
+  - Scenes where dense field regions of distinct entities overlap heavily, causing
+    field averaging ambiguity
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: continuous_field_mediated_grouping
-  abstract_form: 'A combinatorial grouping problem (assign unordered detected elements to unknown-numbered
-    entities) is re-represented as a dense continuous vector field encoding pairwise element relationships,
-    reducing the grouping to local line-integral scoring and greedy bipartite matching on a spanning tree.
+  abstract_form: 'A combinatorial grouping problem (assign unordered detected elements
+    to unknown-numbered entities) is re-represented as a dense continuous vector field
+    encoding pairwise element relationships, reducing the grouping to local line-integral
+    scoring and greedy bipartite matching on a spanning tree.
 
     '
-  before_state: 'A set of unordered discrete element detections (keypoints) with no known assignment to
-    entities; the number of entities is unknown and may be large; direct K-dimensional matching over all
-    elements is NP-hard.
+  before_state: 'A set of unordered discrete element detections (keypoints) with no
+    known assignment to entities; the number of entities is unknown and may be large;
+    direct K-dimensional matching over all elements is NP-hard.
 
     '
-  obstacle: 'Associating detected elements to their correct parent entities requires solving a combinatorial
-    assignment whose cost grows exponentially with element count; top-down alternatives commit early to
-    entity hypotheses and fail under occlusion or proximity.
+  obstacle: 'Associating detected elements to their correct parent entities requires
+    solving a combinatorial assignment whose cost grows exponentially with element
+    count; top-down alternatives commit early to entity hypotheses and fail under
+    occlusion or proximity.
 
     '
-  transformation: '(1) Learn a dense vector field over the domain where each point stores a unit vector
-    encoding the direction and support of each pairwise element relationship. (2) Score candidate element
-    pairs by integrating the field along the line segment connecting them. (3) Relax the global K-dimensional
-    matching to a set of independent bipartite matchings on a spanning tree of the relationship graph,
-    solved greedily by score thresholding.
+  transformation: '(1) Learn a dense vector field over the domain where each point
+    stores a unit vector encoding the direction and support of each pairwise element
+    relationship. (2) Score candidate element pairs by integrating the field along
+    the line segment connecting them. (3) Relax the global K-dimensional matching
+    to a set of independent bipartite matchings on a spanning tree of the relationship
+    graph, solved greedily by score thresholding.
 
     '
-  invariant_exploited: 'The line integral of a unit vector field along a perfectly aligned segment equals
-    the segment length (fundamental theorem of line integrals applied to a unit-tangent field); this provides
-    a geometrically grounded scalar association score from a continuous field without explicit entity
-    hypotheses.
+  invariant_exploited: 'The line integral of a unit vector field along a perfectly
+    aligned segment equals the segment length (fundamental theorem of line integrals
+    applied to a unit-tangent field); this provides a geometrically grounded scalar
+    association score from a continuous field without explicit entity hypotheses.
 
     '
-  cost_paid: '(1) The dense field must be predicted at full spatial resolution, incurring O(H×W×C) memory
-    where C is the number of limb types. (2) The greedy bipartite relaxation is suboptimal—no global optimality
-    guarantee. (3) The spanning-tree topology restricts which pairwise relationships are modeled; non-tree
-    connections require implicit long-range modeling by the network''s receptive field, which is speculative.
-    (4) In crowded scenes, field averaging across overlapping entities degrades association quality.
+  cost_paid: '(1) The dense field must be predicted at full spatial resolution, incurring
+    O(H×W×C) memory where C is the number of limb types. (2) The greedy bipartite
+    relaxation is suboptimal—no global optimality guarantee. (3) The spanning-tree
+    topology restricts which pairwise relationships are modeled; non-tree connections
+    require implicit long-range modeling by the network''s receptive field, which
+    is speculative. (4) In crowded scenes, field averaging across overlapping entities
+    degrades association quality.
 
     '
   preconditions:
-  - The composite entity must admit a fixed spanning-tree decomposition into pairwise relationships (e.g.,
-    a skeletal graph).
-  - A dense spatial representation (image grid) must exist over which the continuous vector field is defined.
+  - The composite entity must admit a fixed spanning-tree decomposition into pairwise
+    relationships (e.g., a skeletal graph).
+  - A dense spatial representation (image grid) must exist over which the continuous
+    vector field is defined.
   - The number of distinct relationship types (limbs) must be small and fixed a priori.
   failure_modes:
-  - When entity regions overlap heavily, the learned vector field averages contributions from multiple
-    entities, producing ambiguous directions and incorrect association scores.
-  - When the true relationship graph is not well-approximated by a spanning tree (e.g., requires loopy
-    message passing), the greedy bipartite relaxation cannot recover correct groupings.
-  - When the CNN receptive field is insufficient to implicitly encode long-range non-tree relationships,
-    those connections are missed entirely.
+  - When entity regions overlap heavily, the learned vector field averages contributions
+    from multiple entities, producing ambiguous directions and incorrect association
+    scores.
+  - When the true relationship graph is not well-approximated by a spanning tree (e.g.,
+    requires loopy message passing), the greedy bipartite relaxation cannot recover
+    correct groupings.
+  - When the CNN receptive field is insufficient to implicitly encode long-range non-tree
+    relationships, those connections are missed entirely.
 sources:
 - id: ARXIV-1812.08008
   title: 'OpenPose: Realtime Multi-Person 2D Pose Estimation Using Part Affinity Fields'
@@ -140,7 +159,19 @@ uses:
 breaks_obstacle:
 - part-to-instance-association-scaling
 - early-commitment-in-top-down-detection
-depends_on: []
+depends_on:
+- id: W2012329067
+  span: s:040
+- id: ARXIV-1107.3059
+  span: s:040
+- id: ARXIV-1009.4102
+  span: s:040
+- id: ARXIV-0912.3599
+  span: s:003
+- id: W2088049833
+  span: s:040
+- id: PMC-5904216
+  span: s:040
 combines_with: []
 provenance:
   memory_snapshot_sha: 423e5b847697

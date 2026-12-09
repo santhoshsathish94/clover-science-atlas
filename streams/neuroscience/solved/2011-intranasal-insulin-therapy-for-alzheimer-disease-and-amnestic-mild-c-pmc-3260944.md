@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3260944
 kind: solved_problem
-title: 'Intranasal Insulin Therapy for Alzheimer Disease and Amnestic Mild Cognitive Impairment: A Pilot
-  Clinical Trial'
+title: 'Intranasal Insulin Therapy for Alzheimer Disease and Amnestic Mild Cognitive
+  Impairment: A Pilot Clinical Trial'
 year: 2011
 streams:
 - neuroscience
@@ -13,90 +13,104 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 138163b98f8ce6140bd9bea3f1044631550a20482b2aaefe8ac92846186f0a9f
-one_sentence_insight: Spraying insulin into the nose via olfactory channels delivers it directly to the
-  brain, bypassing the bloodstream and preserving memory and glucose metabolism in early Alzheimer patients.
-the_trick: A metered-dose nasal device (ViaNase) administers insulin into the nasal cavity, where it travels
-  along olfactory and trigeminal perivascular channels straight to hippocampal and frontal-cortical insulin
-  receptors within 60 minutes. This route completely sidesteps systemic circulation, so the brain receives
-  therapeutic insulin without any rise in blood insulin or glucose levels, eliminating the hypoglycemia
+one_sentence_insight: Spraying insulin into the nose via olfactory channels delivers
+  it directly to the brain, bypassing the bloodstream and preserving memory and glucose
+  metabolism in early Alzheimer patients.
+the_trick: A metered-dose nasal device (ViaNase) administers insulin into the nasal
+  cavity, where it travels along olfactory and trigeminal perivascular channels straight
+  to hippocampal and frontal-cortical insulin receptors within 60 minutes. This route
+  completely sidesteps systemic circulation, so the brain receives therapeutic insulin
+  without any rise in blood insulin or glucose levels, eliminating the hypoglycemia
   risk that makes injection-based delivery impossible.
-counterfactual: Without the intranasal bypass, insulin must enter the bloodstream first, which either
-  causes dangerous hypoglycemia or triggers peripheral insulin resistance before any meaningful amount
-  reaches the brain. Without restoring central insulin signaling, the progressive synaptic loss, cerebral
-  hypometabolism, and memory decline characteristic of Alzheimer disease continue unchecked.
+counterfactual: Without the intranasal bypass, insulin must enter the bloodstream
+  first, which either causes dangerous hypoglycemia or triggers peripheral insulin
+  resistance before any meaningful amount reaches the brain. Without restoring central
+  insulin signaling, the progressive synaptic loss, cerebral hypometabolism, and memory
+  decline characteristic of Alzheimer disease continue unchecked.
 enabling_conditions:
-- Olfactory and trigeminal perivascular channels provide a direct anatomical pathway from the nasal cavity
-  to the brain parenchyma, bypassing the blood-brain barrier.
-- Insulin is a peptide that cannot cross the blood-brain barrier efficiently from the bloodstream, making
-  a direct-to-brain route essential rather than optional.
-- Brain insulin receptors are densely localized in the hippocampus, entorhinal cortex, and frontal cortex—the
-  exact regions that degenerate in Alzheimer disease—so targeted delivery reaches the right targets.
-- The ViaNase metered-dose device produces a reproducible, small-volume aerosolized dose suitable for
-  patient self-administration with 95–97% compliance.
-- A non-inverted U-shaped (∩-shaped) dose-response relationship exists, meaning a moderate dose (20 IU)
-  is effective while a higher dose (40 IU) is not, requiring careful dose calibration.
+- Olfactory and trigeminal perivascular channels provide a direct anatomical pathway
+  from the nasal cavity to the brain parenchyma, bypassing the blood-brain barrier.
+- Insulin is a peptide that cannot cross the blood-brain barrier efficiently from
+  the bloodstream, making a direct-to-brain route essential rather than optional.
+- Brain insulin receptors are densely localized in the hippocampus, entorhinal cortex,
+  and frontal cortex—the exact regions that degenerate in Alzheimer disease—so targeted
+  delivery reaches the right targets.
+- The ViaNase metered-dose device produces a reproducible, small-volume aerosolized
+  dose suitable for patient self-administration with 95–97% compliance.
+- A non-inverted U-shaped (∩-shaped) dose-response relationship exists, meaning a
+  moderate dose (20 IU) is effective while a higher dose (40 IU) is not, requiring
+  careful dose calibration.
 problem_structure:
-  objects: Insulin peptide molecules, nasal mucosal epithelium, olfactory and trigeminal perivascular
-    channels, blood-brain barrier, hippocampal and frontal-cortical insulin receptors, cerebral glucose
-    metabolism (measured via FDG-PET CMRGlc), CSF biomarkers (Aβ42, tau, tau-to-Aβ42 ratio), and cognitive/functional
-    outcome scores (delayed story recall, DSRS, ADAS-cog, ADCS-ADL).
-  unknown: Whether intranasal insulin at specified doses (20 IU, 40 IU) produces a statistically significant
-    treatment × time interaction on coprimary cognitive and functional endpoints relative to placebo over
-    four months, and whether cerebral glucose metabolism is preserved.
-  constraints: Insulin must not enter systemic circulation at hypoglycemia-inducing levels; the delivery
-    device must be patient-operable and produce reproducible doses; the trial population is heterogeneous
-    (amnestic MCI and mild-to-moderate AD); dose-response may be non-monotonic (∩-shaped); APOE ε4 carriage
-    may modulate response but is underpowered as a predictor.
-  objective: Demonstrate a significant treatment × time interaction (mixed-model repeated-measures ANCOVA,
-    Type III sums of squares) on delayed story recall and caregiver-rated function, with FDG-PET providing
-    independent biological corroboration of preserved cerebral metabolic rate.
-  regime: Small-sample pilot trial (N = 104) over four months in a single site, with log-transformed cognitive
-    scores and exploratory CSF biomarker sub-analyses (n = 23 for lumbar puncture subset). Effects are
-    measured in the early-to-moderate AD / amnestic MCI regime where synaptic loss is active but not yet
-    end-stage.
-  invariants: Blood insulin and glucose levels remain unchanged regardless of intranasal dose (the delivery
-    route does not perturb systemic homeostasis); insulin receptor density in hippocampus and frontal
-    cortex is fixed as an anatomical property; the olfactory-channel transport mechanism is deterministic
-    and dose-independent in its bypass capability.
+  objects: Insulin peptide molecules, nasal mucosal epithelium, olfactory and trigeminal
+    perivascular channels, blood-brain barrier, hippocampal and frontal-cortical insulin
+    receptors, cerebral glucose metabolism (measured via FDG-PET CMRGlc), CSF biomarkers
+    (Aβ42, tau, tau-to-Aβ42 ratio), and cognitive/functional outcome scores (delayed
+    story recall, DSRS, ADAS-cog, ADCS-ADL).
+  unknown: Whether intranasal insulin at specified doses (20 IU, 40 IU) produces a
+    statistically significant treatment × time interaction on coprimary cognitive
+    and functional endpoints relative to placebo over four months, and whether cerebral
+    glucose metabolism is preserved.
+  constraints: Insulin must not enter systemic circulation at hypoglycemia-inducing
+    levels; the delivery device must be patient-operable and produce reproducible
+    doses; the trial population is heterogeneous (amnestic MCI and mild-to-moderate
+    AD); dose-response may be non-monotonic (∩-shaped); APOE ε4 carriage may modulate
+    response but is underpowered as a predictor.
+  objective: Demonstrate a significant treatment × time interaction (mixed-model repeated-measures
+    ANCOVA, Type III sums of squares) on delayed story recall and caregiver-rated
+    function, with FDG-PET providing independent biological corroboration of preserved
+    cerebral metabolic rate.
+  regime: Small-sample pilot trial (N = 104) over four months in a single site, with
+    log-transformed cognitive scores and exploratory CSF biomarker sub-analyses (n
+    = 23 for lumbar puncture subset). Effects are measured in the early-to-moderate
+    AD / amnestic MCI regime where synaptic loss is active but not yet end-stage.
+  invariants: Blood insulin and glucose levels remain unchanged regardless of intranasal
+    dose (the delivery route does not perturb systemic homeostasis); insulin receptor
+    density in hippocampus and frontal cortex is fixed as an anatomical property;
+    the olfactory-channel transport mechanism is deterministic and dose-independent
+    in its bypass capability.
 failed_attempts:
-- approach: Peripheral (injectable) insulin administration to raise central insulin levels
+- approach: Peripheral (injectable) insulin administration to raise central insulin
+    levels
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Peripheral insulin administration cannot be used because it risks hypoglycemia or induction
-    and exacerbation of peripheral insulin resistance, making it impossible to raise brain insulin to
-    therapeutic levels without causing dangerous systemic effects.
+  why_it_failed: Peripheral insulin administration cannot be used because it risks
+    hypoglycemia or induction and exacerbation of peripheral insulin resistance, making
+    it impossible to raise brain insulin to therapeutic levels without causing dangerous
+    systemic effects.
   span: s:006
 - approach: Relying on endogenous central insulin production without supplementation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: In Alzheimer disease, insulin levels and insulin activity in the central nervous system
-    are reduced, and this reduction contributes to Aβ deposition, tau hyperphosphorylation, synaptic loss,
-    and memory decline, but no viable delivery route existed to restore insulin to normal brain levels
-    without triggering dangerous systemic effects.
+  why_it_failed: In Alzheimer disease, insulin levels and insulin activity in the
+    central nervous system are reduced, and this reduction contributes to Aβ deposition,
+    tau hyperphosphorylation, synaptic loss, and memory decline, but no viable delivery
+    route existed to restore insulin to normal brain levels without triggering dangerous
+    systemic effects.
   span: s:005
 operator_interface:
   requires:
-  - A target compartment whose molecular deficit is established but whose boundary (e.g., a barrier) prevents
-    safe systemic replenishment
-  - A direct anatomical channel (bypass route) that permits compartment-selective molecular delivery without
-    systemic exposure above toxicity threshold
-  - A dose-response window narrow enough that sub-maximal dosing avoids over-saturation of the target
-    pathway
+  - A target compartment whose molecular deficit is established but whose boundary
+    (e.g., a barrier) prevents safe systemic replenishment
+  - A direct anatomical channel (bypass route) that permits compartment-selective
+    molecular delivery without systemic exposure above toxicity threshold
+  - A dose-response window narrow enough that sub-maximal dosing avoids over-saturation
+    of the target pathway
   produces:
-  - Restored molecular signaling in the target compartment measurable via functional biomarkers (e.g.,
-    metabolic imaging, cognitive scores)
-  - Preservation of compartment-level function relative to untreated decline over a defined observation
-    window
+  - Restored molecular signaling in the target compartment measurable via functional
+    biomarkers (e.g., metabolic imaging, cognitive scores)
+  - Preservation of compartment-level function relative to untreated decline over
+    a defined observation window
   conflicts_with:
-  - Conditions where the target compartment lacks the anatomical bypass channel (no intracompartmental
-    route available)
-  - Doses exceeding the optimal window on the target pathway, producing inverted-U (∩-shaped) dose-response
-    failure
-  - Patient subpopulations whose receptor or downstream signaling architecture is intrinsically compromised
-    (e.g., genotype-specific resistance)
+  - Conditions where the target compartment lacks the anatomical bypass channel (no
+    intracompartmental route available)
+  - Doses exceeding the optimal window on the target pathway, producing inverted-U
+    (∩-shaped) dose-response failure
+  - Patient subpopulations whose receptor or downstream signaling architecture is
+    intrinsically compromised (e.g., genotype-specific resistance)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Deliver a signaling molecule directly into a protected target compartment via an
+  abstract_form: 'Deliver a signaling molecule directly into a protected target compartment
+    via an
 
     anatomical bypass route that circumvents a barrier, restoring compartment-local
 
@@ -105,7 +119,8 @@ operator_card:
     thresholds.
 
     '
-  before_state: 'A target compartment exhibits a molecular deficit (reduced concentration of a
+  before_state: 'A target compartment exhibits a molecular deficit (reduced concentration
+    of a
 
     signaling molecule) that drives progressive functional decline, while the molecule
 
@@ -114,14 +129,16 @@ operator_card:
     would trigger unacceptable off-compartment toxicity.
 
     '
-  obstacle: 'A physical or physiological barrier (analogous to a blood-brain barrier) prevents
+  obstacle: 'A physical or physiological barrier (analogous to a blood-brain barrier)
+    prevents
 
     systemic administration from achieving therapeutic compartment-local concentrations
 
     without inducing dose-limiting systemic adverse effects.
 
     '
-  transformation: 'Route the signaling molecule through a pre-existing anatomical channel that provides
+  transformation: 'Route the signaling molecule through a pre-existing anatomical
+    channel that provides
 
     direct access to the target compartment (e.g., perivascular channels along a sensory
 
@@ -130,12 +147,13 @@ operator_card:
     concentration within a safe systemic exposure window.
 
     '
-  invariant_exploited: 'The anatomical bypass route provides a compartment-selective transport pathway
-    whose
+  invariant_exploited: 'The anatomical bypass route provides a compartment-selective
+    transport pathway whose
 
     molecular flux is decoupled from systemic circulation, exploiting the spatial
 
-    segregation between the delivery channel and the systemic vascular compartment to
+    segregation between the delivery channel and the systemic vascular compartment
+    to
 
     maintain the target-compartment concentration within a functional window while
 
@@ -148,29 +166,33 @@ operator_card:
 
     of the administered dose to the target compartment; long-term safety of chronic
 
-    compartment-local supplementation remains unverified; the approach is limited to
+    compartment-local supplementation remains unverified; the approach is limited
+    to
 
     compartments with accessible anatomical channels.
 
     '
   preconditions:
-  - The target compartment has a known molecular deficit causally linked to functional decline
-  - An anatomical bypass channel exists that permits direct molecular transport into the compartment
-  - The delivered molecule acts locally within the compartment and does not require systemic distribution
-    for efficacy
-  - A dose window exists where compartment-local efficacy is achieved below systemic toxicity threshold
+  - The target compartment has a known molecular deficit causally linked to functional
+    decline
+  - An anatomical bypass channel exists that permits direct molecular transport into
+    the compartment
+  - The delivered molecule acts locally within the compartment and does not require
+    systemic distribution for efficacy
+  - A dose window exists where compartment-local efficacy is achieved below systemic
+    toxicity threshold
   failure_modes:
   - No viable anatomical bypass channel exists for the target compartment
-  - Dose exceeds the optimal window, producing inverted-U (∩-shaped) dose-response where higher doses
-    impair rather than enhance function
-  - Target-compartment receptor or downstream signaling architecture is intrinsically compromised in a
-    subpopulation (e.g., genotype-specific non-response)
-  - Chronic delivery exceeds the observation window, and long-term compensatory downregulation or receptor
-    desensitization erases the therapeutic effect
+  - Dose exceeds the optimal window, producing inverted-U (∩-shaped) dose-response
+    where higher doses impair rather than enhance function
+  - Target-compartment receptor or downstream signaling architecture is intrinsically
+    compromised in a subpopulation (e.g., genotype-specific non-response)
+  - Chronic delivery exceeds the observation window, and long-term compensatory downregulation
+    or receptor desensitization erases the therapeutic effect
 sources:
 - id: PMC-3260944
-  title: 'Intranasal Insulin Therapy for Alzheimer Disease and Amnestic Mild Cognitive Impairment: A Pilot
-    Clinical Trial'
+  title: 'Intranasal Insulin Therapy for Alzheimer Disease and Amnestic Mild Cognitive
+    Impairment: A Pilot Clinical Trial'
   url: https://doi.org/10.1001/archneurol.2011.233
 solves:
 - P-intranasal-insulin-therapy-for-alzheimer-disease-and-amn
@@ -182,7 +204,9 @@ uses:
 breaks_obstacle:
 - blood_brain_barrier_peripheral_route_blockade
 - dose_limited_systemic_toxicity_boundary
-depends_on: []
+depends_on:
+- id: W2093353037
+  span: s:008
 combines_with:
 - PMC-3544539
 provenance:

@@ -12,167 +12,191 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 4e116e8383dcf6d86ae8ff4201b72f0aaafd488b3f24e25139ebfec4b08217f6
-one_sentence_insight: MetaboAnalyst 4.0 made metabolomics analysis reproducible and integrative by exposing
-  every web-server R command as a downloadable script and adding pathway-level, meta-analytic, and multi-omics
-  modules.
-the_trick: Instead of freezing static snapshots of the evolving web server (whose maintenance costs would
-  be prohibitive), the developers captured the entire analytical workflow as an executable R script displayed
-  live in a sidebar, making every parameter choice and statistical test fully replayable outside the server
-  via the companion MetaboAnalystR package. This single design choice converted a black-box web tool into
-  a transparent, scriptable pipeline without sacrificing the point-and-click interface.
-counterfactual: Without the R command history and MetaboAnalystR package, users would remain locked into
-  the web interface's fixed boundaries, unable to customize command order, batch-process analyses, or
-  reproduce results after server-side updates changed default parameters or metabolite set libraries.
-  Analyses performed years apart on identical input data could silently yield different results with no
-  way to detect or correct the drift.
+one_sentence_insight: MetaboAnalyst 4.0 made metabolomics analysis reproducible and
+  integrative by exposing every web-server R command as a downloadable script and
+  adding pathway-level, meta-analytic, and multi-omics modules.
+the_trick: Instead of freezing static snapshots of the evolving web server (whose
+  maintenance costs would be prohibitive), the developers captured the entire analytical
+  workflow as an executable R script displayed live in a sidebar, making every parameter
+  choice and statistical test fully replayable outside the server via the companion
+  MetaboAnalystR package. This single design choice converted a black-box web tool
+  into a transparent, scriptable pipeline without sacrificing the point-and-click
+  interface.
+counterfactual: Without the R command history and MetaboAnalystR package, users would
+  remain locked into the web interface's fixed boundaries, unable to customize command
+  order, batch-process analyses, or reproduce results after server-side updates changed
+  default parameters or metabolite set libraries. Analyses performed years apart on
+  identical input data could silently yield different results with no way to detect
+  or correct the drift.
 enabling_conditions:
-- Companion R package (MetaboAnalystR) with identical functionality to the web server, enabling full local
-  replay of any session
-- Expanded compound knowledgebase (HMDB v4.0, ~19,000 compounds) and updated metabolite set libraries
-  across six categories plus a 461-pathway drug library
-- Integration of the mummichog algorithm for pathway-level untargeted MS analysis, bypassing unreliable
-  individual compound annotation
-- Cloud infrastructure (Google Cloud, 32 GB RAM, 8 vCPUs) supporting 5,000–8,000 daily jobs from ~1,000
-  users
-- Docker and WAR distribution enabling local installation independent of the remote server
+- Companion R package (MetaboAnalystR) with identical functionality to the web server,
+  enabling full local replay of any session
+- Expanded compound knowledgebase (HMDB v4.0, ~19,000 compounds) and updated metabolite
+  set libraries across six categories plus a 461-pathway drug library
+- Integration of the mummichog algorithm for pathway-level untargeted MS analysis,
+  bypassing unreliable individual compound annotation
+- Cloud infrastructure (Google Cloud, 32 GB RAM, 8 vCPUs) supporting 5,000–8,000 daily
+  jobs from ~1,000 users
+- Docker and WAR distribution enabling local installation independent of the remote
+  server
 problem_structure:
-  objects: Metabolomics datasets (LC-MS or NMR peak tables), compound identity databases (HMDB, KEGG),
-    metabolite set libraries (pathway, disease, location, SNP-associated), statistical test results (P-values,
-    fold changes), and multi-omics feature lists (genes, transcripts, proteins).
-  unknown: The set of biologically meaningful pathways, robust biomarkers, and cross-omics network interactions
-    that explain observed metabolic differences between experimental conditions.
-  constraints: Untargeted MS peak annotation suffers from mass redundancies and non-unique spectral signatures,
-    producing false positives. Individual studies have small effect sizes and potential biases. Metabolite
-    set libraries are human-only. Raw spectral processing is outside the tool's scope.
-  objective: Maximize reproducibility, statistical robustness, and biological interpretability of metabolomics
-    findings while minimizing false-positive annotations and enabling cross-study and cross-omics integration.
-  regime: High-throughput untargeted metabolomics with thousands of m/z features per sample, tens of thousands
-    of compounds in background databases, and sample sizes typically in the tens to low hundreds per study.
-  invariants: The hypergeometric enrichment framework (background universe N, pathway size K, query size
-    n, hits k) remains the statistical backbone for pathway analysis. The compound-to-pathway mapping
-    from HMDB/KEGG is deterministic given a fixed library version. The R command sequence fully determines
-    the analytical outcome for a given input dataset.
+  objects: Metabolomics datasets (LC-MS or NMR peak tables), compound identity databases
+    (HMDB, KEGG), metabolite set libraries (pathway, disease, location, SNP-associated),
+    statistical test results (P-values, fold changes), and multi-omics feature lists
+    (genes, transcripts, proteins).
+  unknown: The set of biologically meaningful pathways, robust biomarkers, and cross-omics
+    network interactions that explain observed metabolic differences between experimental
+    conditions.
+  constraints: Untargeted MS peak annotation suffers from mass redundancies and non-unique
+    spectral signatures, producing false positives. Individual studies have small
+    effect sizes and potential biases. Metabolite set libraries are human-only. Raw
+    spectral processing is outside the tool's scope.
+  objective: Maximize reproducibility, statistical robustness, and biological interpretability
+    of metabolomics findings while minimizing false-positive annotations and enabling
+    cross-study and cross-omics integration.
+  regime: High-throughput untargeted metabolomics with thousands of m/z features per
+    sample, tens of thousands of compounds in background databases, and sample sizes
+    typically in the tens to low hundreds per study.
+  invariants: The hypergeometric enrichment framework (background universe N, pathway
+    size K, query size n, hits k) remains the statistical backbone for pathway analysis.
+    The compound-to-pathway mapping from HMDB/KEGG is deterministic given a fixed
+    library version. The R command sequence fully determines the analytical outcome
+    for a given input dataset.
 failed_attempts:
 - approach: Continuous web-server evolution without versioned command capture
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: MetaboAnalyst's web interface evolved continuously, and small changes to default parameter
-    settings or metabolite set libraries over time meant that analyses performed years apart could yield
-    different results from identical input data, making it challenging to fully capture all steps required
-    for reproducible analysis in the future.
+  why_it_failed: MetaboAnalyst's web interface evolved continuously, and small changes
+    to default parameter settings or metabolite set libraries over time meant that
+    analyses performed years apart could yield different results from identical input
+    data, making it challenging to fully capture all steps required for reproducible
+    analysis in the future.
   span: s:009
 - approach: Hosting multiple frozen snapshots of the web server for version control
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The maintenance costs associated with hosting and updating multiple frozen server snapshots
-    would be prohibitive, making this approach infeasible for a platform serving 5,000–8,000 daily jobs.
+  why_it_failed: The maintenance costs associated with hosting and updating multiple
+    frozen server snapshots would be prohibitive, making this approach infeasible
+    for a platform serving 5,000–8,000 daily jobs.
   span: s:009
 - approach: Conventional manual peak annotation for untargeted MS data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Searching spectral or compound databases for individual peak annotation can often generate
-    a number of false positives due to redundancies in masses or the lack of unique MS spectral signatures
-    for many small compounds, making reliable compound identification fundamentally ambiguous at the individual-peak
-    level.
+  why_it_failed: Searching spectral or compound databases for individual peak annotation
+    can often generate a number of false positives due to redundancies in masses or
+    the lack of unique MS spectral signatures for many small compounds, making reliable
+    compound identification fundamentally ambiguous at the individual-peak level.
   span: s:016
 - approach: Single-study biomarker discovery without cross-study validation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Individual metabolomics studies suffered from potential biases and small effect sizes,
-    and questions were raised about biomarker consistency and robustness across different metabolomics
-    studies on the same disease, with no built-in mechanism to combine multiple independent datasets.
+  why_it_failed: Individual metabolomics studies suffered from potential biases and
+    small effect sizes, and questions were raised about biomarker consistency and
+    robustness across different metabolomics studies on the same disease, with no
+    built-in mechanism to combine multiple independent datasets.
   span: s:019
-- approach: Prior tools (XCMS Online, Galaxy-M, Workflow4Metabolomics) for end-to-end metabolomics
+- approach: Prior tools (XCMS Online, Galaxy-M, Workflow4Metabolomics) for end-to-end
+    metabolomics
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These tools excelled at raw LC-MS spectral processing but offered limited downstream
-    statistical analysis, functional interpretation, and multi-omics integration, leaving researchers
-    unable to piece together a systems-level biological picture from their metabolomics data.
+  why_it_failed: These tools excelled at raw LC-MS spectral processing but offered
+    limited downstream statistical analysis, functional interpretation, and multi-omics
+    integration, leaving researchers unable to piece together a systems-level biological
+    picture from their metabolomics data.
   span: s:027
 operator_interface:
   requires:
-  - A set of discrete features (compounds, genes, or items) with per-item statistical scores or P-values
-    from a prior differential analysis step
-  - A curated background universe of items with known membership in predefined functional or structural
-    sets (pathways, networks, categories)
-  - A mapping from raw feature identifiers to the curated universe identifiers (e.g., mass-to-charge to
-    compound, gene symbol to pathway member)
+  - A set of discrete features (compounds, genes, or items) with per-item statistical
+    scores or P-values from a prior differential analysis step
+  - A curated background universe of items with known membership in predefined functional
+    or structural sets (pathways, networks, categories)
+  - A mapping from raw feature identifiers to the curated universe identifiers (e.g.,
+    mass-to-charge to compound, gene symbol to pathway member)
   produces:
-  - A ranked list of enriched functional sets with P-values derived from hypergeometric or Fisher's exact
-    tests, independent of individual-item annotation certainty
-  - A fully replayable executable script capturing every parameter and transformation applied during an
-    interactive session
-  - A consolidated biomarker ranking from multiple independent datasets via P-value combination, vote
-    counting, or direct data merging
+  - A ranked list of enriched functional sets with P-values derived from hypergeometric
+    or Fisher's exact tests, independent of individual-item annotation certainty
+  - A fully replayable executable script capturing every parameter and transformation
+    applied during an interactive session
+  - A consolidated biomarker ranking from multiple independent datasets via P-value
+    combination, vote counting, or direct data merging
   conflicts_with:
-  - When the background universe is incomplete or biased (e.g., human-only libraries applied to non-human
-    data), enrichment P-values are systematically distorted
-  - When raw spectral data has not been pre-processed and statistically scored, the pathway-level module
-    cannot operate (requires pre-computed P-values and feature lists)
-  - When datasets to be meta-analyzed use incompatible normalization or measurement scales, direct data
-    merging produces misleading combined results
+  - When the background universe is incomplete or biased (e.g., human-only libraries
+    applied to non-human data), enrichment P-values are systematically distorted
+  - When raw spectral data has not been pre-processed and statistically scored, the
+    pathway-level module cannot operate (requires pre-computed P-values and feature
+    lists)
+  - When datasets to be meta-analyzed use incompatible normalization or measurement
+    scales, direct data merging produces misleading combined results
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a high-dimensional, noisy item-level inference problem to a lower-dimensional
-    set-level enrichment problem by mapping uncertain individual items onto predefined functional categories
-    and applying a hypergeometric significance test, while simultaneously unifying a fragmented multi-step
-    analytical workflow into a single reproducible executable script.
+  abstract_form: 'Reduce a high-dimensional, noisy item-level inference problem to
+    a lower-dimensional set-level enrichment problem by mapping uncertain individual
+    items onto predefined functional categories and applying a hypergeometric significance
+    test, while simultaneously unifying a fragmented multi-step analytical workflow
+    into a single reproducible executable script.
 
     '
-  before_state: 'A large set of individually annotated but uncertain items (e.g., spectral features with
-    ambiguous identities), each carrying a statistical score, alongside a fragmented analytical workflow
-    whose intermediate steps are invisible to the user and whose results drift as the tool evolves.
+  before_state: 'A large set of individually annotated but uncertain items (e.g.,
+    spectral features with ambiguous identities), each carrying a statistical score,
+    alongside a fragmented analytical workflow whose intermediate steps are invisible
+    to the user and whose results drift as the tool evolves.
 
     '
-  obstacle: 'Individual-item annotation is unreliable due to redundancy and ambiguity in the measurement
-    space, producing many false positives at the item level; separately, the analytical workflow is opaque
-    and non-replayable, so identical inputs can yield different outputs over time, and results from independent
-    studies cannot be systematically combined.
+  obstacle: 'Individual-item annotation is unreliable due to redundancy and ambiguity
+    in the measurement space, producing many false positives at the item level; separately,
+    the analytical workflow is opaque and non-replayable, so identical inputs can
+    yield different outputs over time, and results from independent studies cannot
+    be systematically combined.
 
     '
-  transformation: '(1) Map uncertain individual items onto predefined functional sets via a curated identifier
-    crosswalk, discarding item-level identity uncertainty. (2) Apply a hypergeometric (or Fisher''s exact)
-    test over set membership to produce ranked, statistically scored functional-set enrichments. (3) Capture
-    every interactive parameter choice as an executable script, making the entire workflow deterministic
-    and replayable. (4) For multi-study integration, combine per-study P-values or vote counts into a
-    consolidated ranking.
+  transformation: '(1) Map uncertain individual items onto predefined functional sets
+    via a curated identifier crosswalk, discarding item-level identity uncertainty.
+    (2) Apply a hypergeometric (or Fisher''s exact) test over set membership to produce
+    ranked, statistically scored functional-set enrichments. (3) Capture every interactive
+    parameter choice as an executable script, making the entire workflow deterministic
+    and replayable. (4) For multi-study integration, combine per-study P-values or
+    vote counts into a consolidated ranking.
 
     '
-  invariant_exploited: 'The hypergeometric distribution provides an exact null model for set-overlap significance
-    under random sampling without replacement, enabling valid inference even when individual item identities
-    are uncertain—only set membership matters. The script-capture mechanism exploits the determinism of
-    the underlying computational engine: identical parameters always produce identical outputs, so recording
-    parameters suffices for full reproducibility.
+  invariant_exploited: 'The hypergeometric distribution provides an exact null model
+    for set-overlap significance under random sampling without replacement, enabling
+    valid inference even when individual item identities are uncertain—only set membership
+    matters. The script-capture mechanism exploits the determinism of the underlying
+    computational engine: identical parameters always produce identical outputs, so
+    recording parameters suffices for full reproducibility.
 
     '
-  cost_paid: 'Pathway-level analysis sacrifices individual-item resolution for robustness—users gain reliable
-    set-level enrichment but lose the ability to identify specific items driving the signal. The script-capture
-    approach ties reproducibility to the specific software version; future API changes may break older
-    scripts. Meta-analysis via P-value combination assumes independence across studies, which may not
-    hold if studies share cohorts or protocols.
+  cost_paid: 'Pathway-level analysis sacrifices individual-item resolution for robustness—users
+    gain reliable set-level enrichment but lose the ability to identify specific items
+    driving the signal. The script-capture approach ties reproducibility to the specific
+    software version; future API changes may break older scripts. Meta-analysis via
+    P-value combination assumes independence across studies, which may not hold if
+    studies share cohorts or protocols.
 
     '
   preconditions:
-  - A curated background universe with well-defined, non-overlapping (or explicitly modeled overlapping)
-    set memberships must exist and be accessible
-  - Each input item must be mappable to at least a subset of the background universe via a reliable identifier
-    crosswalk
-  - Per-item statistical scores (P-values or equivalent) must be pre-computed before set-level enrichment
-    can proceed
-  - For meta-analysis, each contributing dataset must have undergone comparable normalization and differential
-    analysis independently
+  - A curated background universe with well-defined, non-overlapping (or explicitly
+    modeled overlapping) set memberships must exist and be accessible
+  - Each input item must be mappable to at least a subset of the background universe
+    via a reliable identifier crosswalk
+  - Per-item statistical scores (P-values or equivalent) must be pre-computed before
+    set-level enrichment can proceed
+  - For meta-analysis, each contributing dataset must have undergone comparable normalization
+    and differential analysis independently
   failure_modes:
-  - If the background universe is incomplete or biased toward a specific domain (e.g., human-only), enrichment
-    results are systematically skewed for items outside the biased subset
-  - If the identifier crosswalk is ambiguous or lossy (e.g., many-to-one mappings), the effective universe
-    size N is misestimated, inflating or deflating P-values
-  - If the number of predefined sets is very large without multiple-testing correction, spurious enrichments
-    dominate the ranked output
-  - Script-captured workflows are version-locked; breaking changes in the underlying engine silently alter
-    results or cause script failures
+  - If the background universe is incomplete or biased toward a specific domain (e.g.,
+    human-only), enrichment results are systematically skewed for items outside the
+    biased subset
+  - If the identifier crosswalk is ambiguous or lossy (e.g., many-to-one mappings),
+    the effective universe size N is misestimated, inflating or deflating P-values
+  - If the number of predefined sets is very large without multiple-testing correction,
+    spurious enrichments dominate the ranked output
+  - Script-captured workflows are version-locked; breaking changes in the underlying
+    engine silently alter results or cause script failures
 sources:
 - id: PMC-6030889
-  title: 'MetaboAnalyst 4.0: towards more transparent and integrative metabolomics analysis'
+  title: 'MetaboAnalyst 4.0: towards more transparent and integrative metabolomics
+    analysis'
   url: https://doi.org/10.1093/nar/gky310
 solves:
 - P-metaboanalyst-4-0-towards-more-transparent-and-integrati
@@ -184,7 +208,13 @@ breaks_obstacle:
 - opaque-web-interface-reproducibility-gap
 - untargeted-spectral-annotation-false-positives
 - single-study-biomarker-fragility
-depends_on: []
+depends_on:
+- id: PMC-2852113
+  span: s:001
+- id: PMC-4160307
+  span: s:001
+- id: PMC-3463245
+  span: s:001
 combines_with: []
 provenance:
   memory_snapshot_sha: 4e540d7b6378

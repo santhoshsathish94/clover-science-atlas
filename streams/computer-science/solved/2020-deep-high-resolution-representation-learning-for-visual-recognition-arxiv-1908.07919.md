@@ -12,145 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: de15b193bcb5c533f47fa705450609b2e55f59bc7844f94eef629741ef9c1138
-one_sentence_insight: Position-sensitive vision tasks need high-resolution features throughout, but standard
-  networks destroy resolution early; HRNet keeps parallel multi-resolution streams connected and fuses
-  them repeatedly to preserve spatial precision.
-the_trick: Connect high-to-low resolution convolution streams in parallel rather than in series, and repeatedly
-  exchange information across all streams at every stage via a fusion module that sums resolution-matched
-  representations. This lets the high-resolution stream continuously absorb semantic context from lower-resolution
+one_sentence_insight: Position-sensitive vision tasks need high-resolution features
+  throughout, but standard networks destroy resolution early; HRNet keeps parallel
+  multi-resolution streams connected and fuses them repeatedly to preserve spatial
+  precision.
+the_trick: Connect high-to-low resolution convolution streams in parallel rather than
+  in series, and repeatedly exchange information across all streams at every stage
+  via a fusion module that sums resolution-matched representations. This lets the
+  high-resolution stream continuously absorb semantic context from lower-resolution
   streams without ever compressing spatial detail into a bottleneck.
-counterfactual: Without parallel multi-resolution fusion, the network must recover high-resolution representations
-  from a low-resolution bottleneck via upsampling subnetworks, which inherently loses spatial precision
-  because fine-grained information was already discarded during downsampling.
+counterfactual: Without parallel multi-resolution fusion, the network must recover
+  high-resolution representations from a low-resolution bottleneck via upsampling
+  subnetworks, which inherently loses spatial precision because fine-grained information
+  was already discarded during downsampling.
 enabling_conditions:
-- Parallel multi-resolution streams must be connected from the very start of the network body, not added
-  after a low-resolution bottleneck.
-- Repeated bidirectional information exchange (fusion) across all active streams at every stage, not just
-  one-directional or single-point exchange.
-- Each stream must use batch normalization and residual connections to enable deep training at multiple
-  resolutions simultaneously.
-- Channel widths must scale proportionally with resolution reduction (C, 2C, 4C, 8C) to maintain representational
-  capacity at coarser scales.
+- Parallel multi-resolution streams must be connected from the very start of the network
+  body, not added after a low-resolution bottleneck.
+- Repeated bidirectional information exchange (fusion) across all active streams at
+  every stage, not just one-directional or single-point exchange.
+- Each stream must use batch normalization and residual connections to enable deep
+  training at multiple resolutions simultaneously.
+- Channel widths must scale proportionally with resolution reduction (C, 2C, 4C, 8C)
+  to maintain representational capacity at coarser scales.
 problem_structure:
-  objects: Multi-resolution feature maps (tensors of spatial dimensions × channels) processed by convolutional
-    streams at different spatial scales (1/4, 1/8, 1/16, 1/32 of input).
-  unknown: High-resolution feature representations that simultaneously encode fine spatial detail (keypoint
-    locations, boundaries) and strong semantic context (object categories, global structure).
-  constraints: Spatial resolution must be maintained at full scale throughout the network; information
-    exchange across resolutions must be bidirectional and repeated at every stage; the architecture must
-    remain differentiable end-to-end for gradient-based training.
-  objective: Maximize position-sensitive prediction accuracy (keypoint AP, segmentation mIoU, detection
-    AP) by preserving spatial precision while enriching semantic content through multi-resolution fusion.
-  regime: Dense prediction tasks requiring pixel-level or keypoint-level spatial localization at or near
-    input resolution, with sufficient computational budget for parallel multi-resolution processing.
-  invariants: The high-resolution stream maintains full spatial resolution (1/4 of input) throughout all
-    stages; each fusion step sums all resolution-matched inputs so no stream's information is permanently
-    discarded; channel-width-to-resolution scaling preserves the theoretical equivalence to regular convolution.
+  objects: Multi-resolution feature maps (tensors of spatial dimensions × channels)
+    processed by convolutional streams at different spatial scales (1/4, 1/8, 1/16,
+    1/32 of input).
+  unknown: High-resolution feature representations that simultaneously encode fine
+    spatial detail (keypoint locations, boundaries) and strong semantic context (object
+    categories, global structure).
+  constraints: Spatial resolution must be maintained at full scale throughout the
+    network; information exchange across resolutions must be bidirectional and repeated
+    at every stage; the architecture must remain differentiable end-to-end for gradient-based
+    training.
+  objective: Maximize position-sensitive prediction accuracy (keypoint AP, segmentation
+    mIoU, detection AP) by preserving spatial precision while enriching semantic content
+    through multi-resolution fusion.
+  regime: Dense prediction tasks requiring pixel-level or keypoint-level spatial localization
+    at or near input resolution, with sufficient computational budget for parallel
+    multi-resolution processing.
+  invariants: The high-resolution stream maintains full spatial resolution (1/4 of
+    input) throughout all stages; each fusion step sums all resolution-matched inputs
+    so no stream's information is permanently discarded; channel-width-to-resolution
+    scaling preserves the theoretical equivalence to regular convolution.
 failed_attempts:
-- approach: Low-resolution representation learning (fully-convolutional networks, dilated convolutions)
+- approach: Low-resolution representation learning (fully-convolutional networks,
+    dilated convolutions)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches produce coarse low-resolution outputs that lack the spatial precision
-    required for position-sensitive tasks like pose estimation and segmentation, because fine-grained
-    spatial detail is never maintained at any stage.
+  why_it_failed: These approaches produce coarse low-resolution outputs that lack
+    the spatial precision required for position-sensitive tasks like pose estimation
+    and segmentation, because fine-grained spatial detail is never maintained at any
+    stage.
   span: s:012
-- approach: High-resolution recovery via upsampling subnetworks (SegNet, DeconvNet, U-Net, Hourglass,
-    encoder-decoder)
+- approach: High-resolution recovery via upsampling subnetworks (SegNet, DeconvNet,
+    U-Net, Hourglass, encoder-decoder)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods attempt to recover high-resolution representations from a low-resolution
-    bottleneck, but the recovered features are inherently limited because spatial precision was already
-    lost at the bottleneck and cannot be fully restored by upsampling.
+  why_it_failed: These methods attempt to recover high-resolution representations
+    from a low-resolution bottleneck, but the recovered features are inherently limited
+    because spatial precision was already lost at the bottleneck and cannot be fully
+    restored by upsampling.
   span: s:004
 - approach: Convolutional neural fabrics and interlinked CNNs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These early multi-resolution architectures lacked careful design on when to introduce
-    low-resolution streams and how to exchange information across them, and did not incorporate batch
-    normalization or residual connections needed for deep training.
+  why_it_failed: These early multi-resolution architectures lacked careful design
+    on when to introduce low-resolution streams and how to exchange information across
+    them, and did not incorporate batch normalization or residual connections needed
+    for deep training.
   span: s:016
 - approach: GridNet
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GridNet limited information exchange to one direction per stage, preventing the bidirectional
-    flow of semantic context from low-resolution to high-resolution streams that is essential for enriching
-    spatially precise representations.
+  why_it_failed: GridNet limited information exchange to one direction per stage,
+    preventing the bidirectional flow of semantic context from low-resolution to high-resolution
+    streams that is essential for enriching spatially precise representations.
   span: s:017
 - approach: Multi-scale DenseNet
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Multi-scale DenseNet could not learn strong high-resolution representations because its
-    high-resolution stream received no information from the low-resolution streams, leaving it without
-    the semantic context needed for accurate dense prediction.
+  why_it_failed: Multi-scale DenseNet could not learn strong high-resolution representations
+    because its high-resolution stream received no information from the low-resolution
+    streams, leaving it without the semantic context needed for accurate dense prediction.
   span: s:017
 operator_interface:
   requires:
-  - A task whose output quality depends on fine-grained spatial or positional precision (not purely global/aggregated
-    features)
-  - An input signal that admits a meaningful multi-resolution decomposition (spatial, spectral, or hierarchical)
+  - A task whose output quality depends on fine-grained spatial or positional precision
+    (not purely global/aggregated features)
+  - An input signal that admits a meaningful multi-resolution decomposition (spatial,
+    spectral, or hierarchical)
   - A base resolution at which the primary high-fidelity stream is maintained throughout
   produces:
-  - A high-resolution representation continuously enriched with semantic context from lower-resolution
-    parallel streams
-  - Multi-scale feature outputs at every resolution level, each fused from all active streams
+  - A high-resolution representation continuously enriched with semantic context from
+    lower-resolution parallel streams
+  - Multi-scale feature outputs at every resolution level, each fused from all active
+    streams
   conflicts_with:
-  - Tasks where only a low-resolution global representation is needed (e.g., pure classification), where
-    the parallel multi-resolution architecture adds unnecessary complexity without benefit
-  - Tasks where the high-resolution stream alone suffices and multi-resolution fusion output provides
-    no measurable gain
+  - Tasks where only a low-resolution global representation is needed (e.g., pure
+    classification), where the parallel multi-resolution architecture adds unnecessary
+    complexity without benefit
+  - Tasks where the high-resolution stream alone suffices and multi-resolution fusion
+    output provides no measurable gain
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Maintain a primary high-resolution processing stream throughout the entire computation
-    by running parallel streams at progressively coarser scales and repeatedly exchanging information
-    across all streams at every stage, so the high-resolution stream is continuously enriched with global
-    context without ever passing through a low-resolution bottleneck.
+  abstract_form: 'Maintain a primary high-resolution processing stream throughout
+    the entire computation by running parallel streams at progressively coarser scales
+    and repeatedly exchanging information across all streams at every stage, so the
+    high-resolution stream is continuously enriched with global context without ever
+    passing through a low-resolution bottleneck.
 
     '
-  before_state: 'A single-resolution processing pipeline that sequentially reduces resolution through
-    successive stages, producing a compressed low-resolution representation from which fine-grained detail
-    must later be recovered via upsampling or decoding subnetworks.
+  before_state: 'A single-resolution processing pipeline that sequentially reduces
+    resolution through successive stages, producing a compressed low-resolution representation
+    from which fine-grained detail must later be recovered via upsampling or decoding
+    subnetworks.
 
     '
-  obstacle: 'Sequential resolution reduction creates an information bottleneck: once fine-grained detail
-    is discarded during downsampling, it cannot be fully recovered by subsequent upsampling, because the
-    compressed representation has irreversibly lost spatial precision needed for position-sensitive outputs.
+  obstacle: 'Sequential resolution reduction creates an information bottleneck: once
+    fine-grained detail is discarded during downsampling, it cannot be fully recovered
+    by subsequent upsampling, because the compressed representation has irreversibly
+    lost spatial precision needed for position-sensitive outputs.
 
     '
-  transformation: 'Replace the serial high-to-low resolution pipeline with a parallel multi-resolution
-    architecture: start with a single high-resolution stream, incrementally add coarser-resolution streams
-    one by one, and at every stage apply a fusion module that exchanges information bidirectionally across
-    all active streams (each output representation is the sum of all input representations transformed
-    to the target resolution via upsampling plus a learned linear projection, or identity when resolutions
+  transformation: 'Replace the serial high-to-low resolution pipeline with a parallel
+    multi-resolution architecture: start with a single high-resolution stream, incrementally
+    add coarser-resolution streams one by one, and at every stage apply a fusion module
+    that exchanges information bidirectionally across all active streams (each output
+    representation is the sum of all input representations transformed to the target
+    resolution via upsampling plus a learned linear projection, or identity when resolutions
     match).
 
     '
-  invariant_exploited: 'The equivalence between multi-resolution parallel convolution and group convolution
-    (partitioning channels into subsets processed at different scales), and the equivalence between multi-resolution
-    fusion and the fully-connected multi-branch form of a standard convolution — showing that maintaining
-    and fusing all resolution levels is a principled generalization of standard convolution rather than
-    an ad-hoc architectural choice.
+  invariant_exploited: 'The equivalence between multi-resolution parallel convolution
+    and group convolution (partitioning channels into subsets processed at different
+    scales), and the equivalence between multi-resolution fusion and the fully-connected
+    multi-branch form of a standard convolution — showing that maintaining and fusing
+    all resolution levels is a principled generalization of standard convolution rather
+    than an ad-hoc architectural choice.
 
     '
-  cost_paid: 'Increased computational cost proportional to the number of parallel resolution streams (each
-    stream maintains its own residual blocks); memory cost scales with the sum of all stream widths; the
-    architecture is wider than a single-stream baseline at equivalent depth, though GFLOPs can remain
-    comparable to deeper single-stream baselines.
+  cost_paid: 'Increased computational cost proportional to the number of parallel
+    resolution streams (each stream maintains its own residual blocks); memory cost
+    scales with the sum of all stream widths; the architecture is wider than a single-stream
+    baseline at equivalent depth, though GFLOPs can remain comparable to deeper single-stream
+    baselines.
 
     '
   preconditions:
-  - The task requires fine-grained positional or spatial precision in its output (e.g., localization,
-    segmentation boundaries, keypoint detection)
-  - The input admits a natural multi-resolution decomposition where coarser scales capture semantic context
-    and finer scales capture spatial detail
+  - The task requires fine-grained positional or spatial precision in its output (e.g.,
+    localization, segmentation boundaries, keypoint detection)
+  - The input admits a natural multi-resolution decomposition where coarser scales
+    capture semantic context and finer scales capture spatial detail
   - A base (highest) resolution can be established after an initial downsampling stem
   failure_modes:
-  - For tasks where only a global low-resolution representation is needed (e.g., image-level classification),
-    the parallel multi-resolution architecture adds unnecessary complexity with no accuracy benefit
-  - When only the high-resolution output stream is used (single-stream output head), the multi-resolution
-    fusion provides no measurable benefit over a simpler single-stream design, making the extra streams
-    pure overhead
-  - If the number of parallel streams is too large relative to available compute, the per-stream channel
-    width must shrink, potentially degrading the representational capacity of each individual scale
+  - For tasks where only a global low-resolution representation is needed (e.g., image-level
+    classification), the parallel multi-resolution architecture adds unnecessary complexity
+    with no accuracy benefit
+  - When only the high-resolution output stream is used (single-stream output head),
+    the multi-resolution fusion provides no measurable benefit over a simpler single-stream
+    design, making the extra streams pure overhead
+  - If the number of parallel streams is too large relative to available compute,
+    the per-stream channel width must shrink, potentially degrading the representational
+    capacity of each individual scale
 sources:
 - id: ARXIV-1908.07919
   title: Deep High-Resolution Representation Learning for Visual Recognition
@@ -163,7 +187,13 @@ uses:
 breaks_obstacle:
 - low_resolution_bottleneck_information_loss
 - irreversible_spatial_precision_destruction
-depends_on: []
+depends_on:
+- id: ARXIV-1107.3059
+  span: s:034
+- id: ARXIV-2011.08384
+  span: s:034
+- id: ARXIV-1708.02002
+  span: s:034
 combines_with: []
 provenance:
   memory_snapshot_sha: a9b37a1c2c03

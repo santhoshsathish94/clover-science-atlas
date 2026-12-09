@@ -12,145 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ed64d5d20ca99c0b5bb31a93b872580b0c349b6247179755cdadf1c5cda51472
-one_sentence_insight: Copy number variation covers more nucleotide content per genome than SNPs, making
-  CNV a dominant and previously underappreciated axis of human genetic diversity.
-the_trick: 'Two complementary platforms—a high-density SNP genotyping array (500K EA) and a clone-based
-  comparative genomic hybridization array (WGTP)—were run on the same 270 HapMap individuals, and their
-  results were merged to produce a far more complete CNV map than either platform alone could deliver.
-  Each platform excelled in the other''s blind spot: SNP arrays detected smaller CNVs, while clone-based
+one_sentence_insight: Copy number variation covers more nucleotide content per genome
+  than SNPs, making CNV a dominant and previously underappreciated axis of human genetic
+  diversity.
+the_trick: 'Two complementary platforms—a high-density SNP genotyping array (500K
+  EA) and a clone-based comparative genomic hybridization array (WGTP)—were run on
+  the same 270 HapMap individuals, and their results were merged to produce a far
+  more complete CNV map than either platform alone could deliver. Each platform excelled
+  in the other''s blind spot: SNP arrays detected smaller CNVs, while clone-based
   arrays detected CNVs in duplicated genomic regions.'
-counterfactual: Without the dual-platform merge, the map would have missed CNVs in duplicated regions
-  (detectable only by WGTP) and small CNVs (detectable only by 500K EA), and the total coverage of 1,447
-  CNVRs spanning 12% of the genome would have been substantially incomplete.
+counterfactual: Without the dual-platform merge, the map would have missed CNVs in
+  duplicated regions (detectable only by WGTP) and small CNVs (detectable only by
+  500K EA), and the total coverage of 1,447 CNVRs spanning 12% of the genome would
+  have been substantially incomplete.
 enabling_conditions:
-- Access to a well-characterized reference DNA collection (HapMap) from four diverse populations of apparently
-  healthy individuals
-- Two complementary CNV detection platforms with non-overlapping sensitivity profiles (SNP arrays for
-  small CNVs, clone-based arrays for duplicated regions)
-- Rigorous somatic artifact filtering via karyotyping of all 268 lymphoblastoid cell lines and trio-based
-  confirmation
-- Algorithm training on technical replicates in well-characterized genomes to keep false-positive rates
-  below 5%
-- Cross-platform replication criterion to assign confidence levels to individual CNV calls
+- Access to a well-characterized reference DNA collection (HapMap) from four diverse
+  populations of apparently healthy individuals
+- Two complementary CNV detection platforms with non-overlapping sensitivity profiles
+  (SNP arrays for small CNVs, clone-based arrays for duplicated regions)
+- Rigorous somatic artifact filtering via karyotyping of all 268 lymphoblastoid cell
+  lines and trio-based confirmation
+- Algorithm training on technical replicates in well-characterized genomes to keep
+  false-positive rates below 5%
+- Cross-platform replication criterion to assign confidence levels to individual CNV
+  calls
 problem_structure:
-  objects: Copy number variants (CNVs)—deletions, duplications, and complex rearrangements of DNA segments
-    ≥1 kb—observed across 270 individuals from four world populations, detected via SNP genotyping intensity
-    and clone-based CGH signal ratios.
-  unknown: The complete genome-wide map of CNV regions (CNVRs), their population-level allele frequencies,
-    their overlap with genes and segmental duplications, and their linkage disequilibrium properties relative
-    to SNPs.
-  constraints: CNV breakpoints cannot be precisely defined from comparative hybridization data; ancestral
-    vs. derived allele states are ambiguous for most CNVs; somatic artifacts in cultured cell lines (especially
-    chromosomes 9, 12, X) confound germline signal; false-positive rates must be controlled below 5% per
-    experiment.
-  objective: Produce a high-confidence, population-scale CNV map with cross-platform replication, quantify
-    its coverage of the genome and its relationship to genes, segmental duplications, and disease loci,
-    and determine whether CNVs are adequately tagged by surrounding SNPs for association studies.
-  regime: Population-scale genomics with 270 individuals across four populations; CNV sizes ranging from
-    ~1 kb to multi-megabase deletions/duplications; genome-wide coverage of 93.7% euchromatic sequence.
-  invariants: CNV regions are defined by overlapping calls across individuals, not by precise breakpoints;
-    Mendelian inheritance consistency (~0.2% discordance) serves as a conserved quality invariant; segmental
-    duplications with >97% sequence similarity are consistently associated with CNV breakpoints via NAHR.
+  objects: Copy number variants (CNVs)—deletions, duplications, and complex rearrangements
+    of DNA segments ≥1 kb—observed across 270 individuals from four world populations,
+    detected via SNP genotyping intensity and clone-based CGH signal ratios.
+  unknown: The complete genome-wide map of CNV regions (CNVRs), their population-level
+    allele frequencies, their overlap with genes and segmental duplications, and their
+    linkage disequilibrium properties relative to SNPs.
+  constraints: CNV breakpoints cannot be precisely defined from comparative hybridization
+    data; ancestral vs. derived allele states are ambiguous for most CNVs; somatic
+    artifacts in cultured cell lines (especially chromosomes 9, 12, X) confound germline
+    signal; false-positive rates must be controlled below 5% per experiment.
+  objective: Produce a high-confidence, population-scale CNV map with cross-platform
+    replication, quantify its coverage of the genome and its relationship to genes,
+    segmental duplications, and disease loci, and determine whether CNVs are adequately
+    tagged by surrounding SNPs for association studies.
+  regime: Population-scale genomics with 270 individuals across four populations;
+    CNV sizes ranging from ~1 kb to multi-megabase deletions/duplications; genome-wide
+    coverage of 93.7% euchromatic sequence.
+  invariants: CNV regions are defined by overlapping calls across individuals, not
+    by precise breakpoints; Mendelian inheritance consistency (~0.2% discordance)
+    serves as a conserved quality invariant; segmental duplications with >97% sequence
+    similarity are consistently associated with CNV breakpoints via NAHR.
 failed_attempts:
-- approach: Single-platform SNP array CNV detection without complementary clone-based array coverage
+- approach: Single-platform SNP array CNV detection without complementary clone-based
+    array coverage
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: SNP arrays detect smaller CNVs but perform poorly in duplicated genomic regions, leaving
-    an entire class of CNVs—those arising via non-allelic homologous recombination in segmental duplications—completely
-    invisible to the platform.
+  why_it_failed: SNP arrays detect smaller CNVs but perform poorly in duplicated genomic
+    regions, leaving an entire class of CNVs—those arising via non-allelic homologous
+    recombination in segmental duplications—completely invisible to the platform.
   span: s:014
-- approach: Single-platform clone-based CGH array CNV detection without complementary SNP array coverage
+- approach: Single-platform clone-based CGH array CNV detection without complementary
+    SNP array coverage
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Clone-based arrays detect CNVs in duplicated regions but overestimate boundaries for
-    CNVs spanning only part of a clone, and they miss smaller CNVs that fall entirely within a single
-    clone's footprint.
+  why_it_failed: Clone-based arrays detect CNVs in duplicated regions but overestimate
+    boundaries for CNVs spanning only part of a clone, and they miss smaller CNVs
+    that fall entirely within a single clone's footprint.
   span: s:012
-- approach: Uncurated CNV calls from lymphoblastoid cell lines without somatic artifact filtering
+- approach: Uncurated CNV calls from lymphoblastoid cell lines without somatic artifact
+    filtering
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Chromosomes 9, 12, and X were particularly prone to culture-induced trisomy in lymphoblastoid
-    cell lines, making it impossible to distinguish germline CNVs from somatic artifacts without karyotyping
-    and trio-based confirmation.
+  why_it_failed: Chromosomes 9, 12, and X were particularly prone to culture-induced
+    trisomy in lymphoblastoid cell lines, making it impossible to distinguish germline
+    CNVs from somatic artifacts without karyotyping and trio-based confirmation.
   span: s:009
-- approach: Prior studies discovering sub-microscopic CNVs without a unified population-scale map
+- approach: Prior studies discovering sub-microscopic CNVs without a unified population-scale
+    map
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior studies had discovered abundant sub-microscopic CNVs but lacked a unified, population-scale
-    map, leaving the full extent, population distribution, and relationship to functional elements uncharacterized.
+  why_it_failed: Prior studies had discovered abundant sub-microscopic CNVs but lacked
+    a unified, population-scale map, leaving the full extent, population distribution,
+    and relationship to functional elements uncharacterized.
   span: s:003
 operator_interface:
   requires:
-  - Two or more measurement platforms with complementary but non-overlapping sensitivity profiles (different
-    size ranges or genomic contexts)
+  - Two or more measurement platforms with complementary but non-overlapping sensitivity
+    profiles (different size ranges or genomic contexts)
   - A reference panel of well-characterized samples for algorithm threshold calibration
   - An orthogonal assay capable of independently flagging culture or preparation artifacts
-  - Sufficient sample size across subpopulations to compute cross-platform replication rates
+  - Sufficient sample size across subpopulations to compute cross-platform replication
+    rates
   produces:
-  - A merged catalog of discrete variable regions with cross-platform replication confidence scores
+  - A merged catalog of discrete variable regions with cross-platform replication
+    confidence scores
   - Per-region population allele frequency estimates with differentiation statistics
   - A quantified false-positive rate bounded by calibration on reference replicates
   conflicts_with:
-  - Platforms whose sensitivity profiles are redundant rather than complementary (merging adds no coverage)
-  - Contexts where the artifact-generating process is indistinguishable from genuine signal by any available
-    orthogonal assay
-  - Regions where both platforms are simultaneously blind (e.g., highly repetitive sequences absent from
-    both probe sets)
+  - Platforms whose sensitivity profiles are redundant rather than complementary (merging
+    adds no coverage)
+  - Contexts where the artifact-generating process is indistinguishable from genuine
+    signal by any available orthogonal assay
+  - Regions where both platforms are simultaneously blind (e.g., highly repetitive
+    sequences absent from both probe sets)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a detection problem across multiple heterogeneous sensing modalities with
-    complementary blind spots, calibrate each modality independently against reference replicates, filter
-    modality-specific artifacts via orthogonal assays, then merge per-modality outputs into a unified
-    catalog whose confidence is determined by cross-modality replication.
+  abstract_form: 'Partition a detection problem across multiple heterogeneous sensing
+    modalities with complementary blind spots, calibrate each modality independently
+    against reference replicates, filter modality-specific artifacts via orthogonal
+    assays, then merge per-modality outputs into a unified catalog whose confidence
+    is determined by cross-modality replication.
 
     '
-  before_state: 'A single sensing modality applied to a heterogeneous signal space, yielding high sensitivity
-    in some regions but systematic blind spots in others; no calibrated false-positive bound; artifact
-    sources indistinguishable from genuine signal.
+  before_state: 'A single sensing modality applied to a heterogeneous signal space,
+    yielding high sensitivity in some regions but systematic blind spots in others;
+    no calibrated false-positive bound; artifact sources indistinguishable from genuine
+    signal.
 
     '
-  obstacle: 'Each individual sensing modality has a structural blind spot determined by its physical or
-    algorithmic design (e.g., resolution limits, probe design constraints), and uncalibrated thresholds
-    allow false positives to accumulate; artifacts introduced by sample preparation mimic genuine signal,
-    making single-modality results unreliable.
+  obstacle: 'Each individual sensing modality has a structural blind spot determined
+    by its physical or algorithmic design (e.g., resolution limits, probe design constraints),
+    and uncalibrated thresholds allow false positives to accumulate; artifacts introduced
+    by sample preparation mimic genuine signal, making single-modality results unreliable.
 
     '
-  transformation: '(1) Deploy N complementary sensing modalities on the same input population, each covering
-    a distinct sensitivity regime. (2) Calibrate each modality''s detection threshold on reference replicates
-    to bound false-positive rate below a target epsilon. (3) Identify and remove modality-specific artifacts
-    using an orthogonal assay independent of the sensing channel. (4) Merge per-modality detection calls
-    by spatial overlap into discrete regions, assigning each region a replication confidence based on
-    how many independent modalities detected it.
+  transformation: '(1) Deploy N complementary sensing modalities on the same input
+    population, each covering a distinct sensitivity regime. (2) Calibrate each modality''s
+    detection threshold on reference replicates to bound false-positive rate below
+    a target epsilon. (3) Identify and remove modality-specific artifacts using an
+    orthogonal assay independent of the sensing channel. (4) Merge per-modality detection
+    calls by spatial overlap into discrete regions, assigning each region a replication
+    confidence based on how many independent modalities detected it.
 
     '
-  invariant_exploited: 'Complementarity of blind spots: the union of detection-sensitive regions across
-    modalities strictly exceeds any single modality''s coverage, and cross-modality replication provides
-    an empirical lower bound on true-positive rate that is independent of any single modality''s error
-    model.
+  invariant_exploited: 'Complementarity of blind spots: the union of detection-sensitive
+    regions across modalities strictly exceeds any single modality''s coverage, and
+    cross-modality replication provides an empirical lower bound on true-positive
+    rate that is independent of any single modality''s error model.
 
     '
-  cost_paid: 'N-fold increase in measurement cost (one run per modality); computational cost of running
-    distinct segmentation algorithms per modality; loss of resolution at modality boundaries where neither
-    platform is optimal; residual false positives from single-modality-only detections that cannot be
-    cross-validated.
+  cost_paid: 'N-fold increase in measurement cost (one run per modality); computational
+    cost of running distinct segmentation algorithms per modality; loss of resolution
+    at modality boundaries where neither platform is optimal; residual false positives
+    from single-modality-only detections that cannot be cross-validated.
 
     '
   preconditions:
-  - At least two sensing modalities with demonstrably non-overlapping sensitivity profiles exist or can
-    be constructed
-  - A set of reference samples with known ground truth (or technical replicates) is available for threshold
-    calibration
-  - An orthogonal, independent assay exists to flag and remove preparation-induced artifacts
+  - At least two sensing modalities with demonstrably non-overlapping sensitivity
+    profiles exist or can be constructed
+  - A set of reference samples with known ground truth (or technical replicates) is
+    available for threshold calibration
+  - An orthogonal, independent assay exists to flag and remove preparation-induced
+    artifacts
   - The signal space is large enough that no single modality covers it adequately
   failure_modes:
-  - Modalities are redundant (same blind spots), so merging yields no coverage gain over the best single
-    modality
-  - Calibration reference samples are unrepresentative of the test population, leading to miscalibrated
-    thresholds and inflated false-positive rates
-  - Artifact-generating processes are shared across modalities, so orthogonal filtering cannot distinguish
-    them from genuine signal
-  - Sample size is too small for stable cross-modality replication statistics, making confidence scores
-    unreliable
+  - Modalities are redundant (same blind spots), so merging yields no coverage gain
+    over the best single modality
+  - Calibration reference samples are unrepresentative of the test population, leading
+    to miscalibrated thresholds and inflated false-positive rates
+  - Artifact-generating processes are shared across modalities, so orthogonal filtering
+    cannot distinguish them from genuine signal
+  - Sample size is too small for stable cross-modality replication statistics, making
+    confidence scores unreliable
 sources:
 - id: PMC-2669898
   title: Global variation in copy number in the human genome
@@ -167,7 +186,11 @@ breaks_obstacle:
 - single-platform-detection-blindness
 - cell-line-culture-artifacts-confounding-signal
 - false-positive-swamping-without-calibration
-depends_on: []
+depends_on:
+- id: W2168909179
+  span: s:006
+- id: W2612812586
+  span: s:006
 combines_with:
 - PMC-2592715
 - PMC-7334197

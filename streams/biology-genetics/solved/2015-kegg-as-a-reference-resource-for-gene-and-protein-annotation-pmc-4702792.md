@@ -12,154 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 9a90c0d00e001fd4a2cecdb7c86f0c69c05dff2e1e9101c2640efb3542d9b1b4
-one_sentence_insight: KEGG turns raw genome sequences into interpretable biology by routing every gene
-  through a curated ortholog hub, so a single K-number assignment automatically reconstructs pathways
-  and networks across all organisms.
-the_trick: Decouple molecular function from individual organisms by storing it in ortholog groups (KOs),
-  then treat genome annotation as a simple K-number assignment problem. This lets the same functional
-  knowledge transfer across all sequenced life and enables fully automatic pathway reconstruction from
-  any gene set without organism-specific manual curation.
-counterfactual: Without the KO abstraction layer, each of the 4000+ complete genomes would require independent
-  manual pathway reconstruction, and experimental evidence from one organism could never be systematically
-  extended to others, leaving the majority of sequenced genomes biologically uninterpretable.
+one_sentence_insight: KEGG turns raw genome sequences into interpretable biology by
+  routing every gene through a curated ortholog hub, so a single K-number assignment
+  automatically reconstructs pathways and networks across all organisms.
+the_trick: Decouple molecular function from individual organisms by storing it in
+  ortholog groups (KOs), then treat genome annotation as a simple K-number assignment
+  problem. This lets the same functional knowledge transfer across all sequenced life
+  and enables fully automatic pathway reconstruction from any gene set without organism-specific
+  manual curation.
+counterfactual: Without the KO abstraction layer, each of the 4000+ complete genomes
+  would require independent manual pathway reconstruction, and experimental evidence
+  from one organism could never be systematically extended to others, leaving the
+  majority of sequenced genomes biologically uninterpretable.
 enabling_conditions:
-- Curated ortholog group (KO) database with experimentally characterized protein sequences linked to each
-  entry
-- Pathway maps, BRITE hierarchies, and modules built as networks of K-number nodes rather than organism-specific
-  gene lists
-- Automated annotation tools (BlastKOALA, GhostKOALA) that assign K numbers via sequence similarity against
-  pangenome reference sets
-- Pangenome reduction collapsing similar organisms while preserving full KO functional diversity
+- Curated ortholog group (KO) database with experimentally characterized protein sequences
+  linked to each entry
+- Pathway maps, BRITE hierarchies, and modules built as networks of K-number nodes
+  rather than organism-specific gene lists
+- Automated annotation tools (BlastKOALA, GhostKOALA) that assign K numbers via sequence
+  similarity against pangenome reference sets
+- Pangenome reduction collapsing similar organisms while preserving full KO functional
+  diversity
 problem_structure:
-  objects: Gene sequences from complete and partial genomes, ortholog groups (KOs) representing molecular
-    functions, pathway maps as KO-node graphs, BRITE hierarchies, modules, drug groups, and organism-specific
-    gene catalogs.
-  unknown: The mapping from each gene in a genome to its high-level biological function—metabolic pathway
-    membership, regulatory circuit role, drug interaction participation—expressed as a K-number assignment.
-  constraints: Functional evidence must transfer across organisms via orthologs; KO groupings must be
-    backed by experimentally characterized sequences; pathway reconstruction must be a deterministic set
-    operation on K-number assignments; annotation must scale to thousands of genomes without per-species
-    manual curation.
-  objective: Maximize the fraction of sequenced genomes that can be automatically and accurately annotated
-    with high-level biological function, while preserving full functional diversity and enabling cross-organism
-    evidence transfer.
-  regime: Post-genomic era with 4000+ complete genomes and growing metagenomic datasets, where sequencing
-    throughput far outpaces manual functional annotation capacity.
-  invariants: The union of all organism-specific KO sets equals the pangenome KO content; every organism's
-    KO set is a subset of the pangenome; a K-number's functional definition is independent of which organism
-    it is assigned to.
+  objects: Gene sequences from complete and partial genomes, ortholog groups (KOs)
+    representing molecular functions, pathway maps as KO-node graphs, BRITE hierarchies,
+    modules, drug groups, and organism-specific gene catalogs.
+  unknown: The mapping from each gene in a genome to its high-level biological function—metabolic
+    pathway membership, regulatory circuit role, drug interaction participation—expressed
+    as a K-number assignment.
+  constraints: Functional evidence must transfer across organisms via orthologs; KO
+    groupings must be backed by experimentally characterized sequences; pathway reconstruction
+    must be a deterministic set operation on K-number assignments; annotation must
+    scale to thousands of genomes without per-species manual curation.
+  objective: Maximize the fraction of sequenced genomes that can be automatically
+    and accurately annotated with high-level biological function, while preserving
+    full functional diversity and enabling cross-organism evidence transfer.
+  regime: Post-genomic era with 4000+ complete genomes and growing metagenomic datasets,
+    where sequencing throughput far outpaces manual functional annotation capacity.
+  invariants: The union of all organism-specific KO sets equals the pangenome KO content;
+    every organism's KO set is a subset of the pangenome; a K-number's functional
+    definition is independent of which organism it is assigned to.
 failed_attempts:
 - approach: Direct storage of molecular functions on individual gene records per organism
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most databases stored molecular functions directly on individual gene records, making
-    it impossible to systematically extend experimental evidence from one organism to another, so functional
-    characterization in well-studied organisms did not automatically benefit annotations in less-studied
-    organisms even when the genes were clear orthologs.
+  why_it_failed: Most databases stored molecular functions directly on individual
+    gene records, making it impossible to systematically extend experimental evidence
+    from one organism to another, so functional characterization in well-studied organisms
+    did not automatically benefit annotations in less-studied organisms even when
+    the genes were clear orthologs.
   span: s:004
 - approach: Static pathway diagrams disconnected from underlying gene catalogs
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Pathway maps were drawn as static diagrams disconnected from the underlying gene catalogs,
-    so reconstructing an organism's metabolic network from its genome required manual effort for each
-    new species, creating a combinatorial bottleneck that scaled linearly with the number of sequenced
-    genomes.
+  why_it_failed: Pathway maps were drawn as static diagrams disconnected from the
+    underlying gene catalogs, so reconstructing an organism's metabolic network from
+    its genome required manual effort for each new species, creating a combinatorial
+    bottleneck that scaled linearly with the number of sequenced genomes.
   span: s:004
 - approach: Legacy KOs converted from Enzyme Commission number groups
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Legacy KOs converted from EC number groups had poorly defined associated sequence data,
-    undermining automated annotation reliability because the underlying protein sequences needed for similarity-based
-    assignment were absent or ambiguous.
+  why_it_failed: Legacy KOs converted from EC number groups had poorly defined associated
+    sequence data, undermining automated annotation reliability because the underlying
+    protein sequences needed for similarity-based assignment were absent or ambiguous.
   span: s:013
 operator_interface:
   requires:
-  - A set of entities (genes, proteins, or items) that can be mapped to a shared canonical identifier
-    space via sequence or structural similarity
-  - A curated reference library of canonical identifiers, each backed by experimental evidence linking
-    it to a characterized exemplar
-  - Network or graph structures (pathways, hierarchies, interaction maps) defined over the canonical identifier
-    space rather than over individual entities
+  - A set of entities (genes, proteins, or items) that can be mapped to a shared canonical
+    identifier space via sequence or structural similarity
+  - A curated reference library of canonical identifiers, each backed by experimental
+    evidence linking it to a characterized exemplar
+  - Network or graph structures (pathways, hierarchies, interaction maps) defined
+    over the canonical identifier space rather than over individual entities
   produces:
-  - A compact functional representation of any entity set as a subset of canonical identifiers, enabling
-    automatic reconstruction of all networks containing those identifiers
-  - '{''Cross-entity transfer of functional knowledge'': ''evidence from any single entity propagates
-    to all entities sharing the same canonical identifier''}'
-  - A reduced reference set (pangenome) whose size is a fraction of the full entity collection while preserving
-    the union of all canonical identifiers
+  - A compact functional representation of any entity set as a subset of canonical
+    identifiers, enabling automatic reconstruction of all networks containing those
+    identifiers
+  - '{''Cross-entity transfer of functional knowledge'': ''evidence from any single
+    entity propagates to all entities sharing the same canonical identifier''}'
+  - A reduced reference set (pangenome) whose size is a fraction of the full entity
+    collection while preserving the union of all canonical identifiers
   conflicts_with:
-  - When entities possess unique functional capabilities not yet represented in the canonical identifier
-    library, the abstraction silently drops them
-  - When the mapping from entity to canonical identifier is ambiguous (multiple plausible assignments),
-    downstream network reconstruction inherits unresolvable uncertainty
-  - When the canonical identifier library itself has poorly characterized entries (missing experimental
-    evidence), automated assignment becomes unreliable for those entries
+  - When entities possess unique functional capabilities not yet represented in the
+    canonical identifier library, the abstraction silently drops them
+  - When the mapping from entity to canonical identifier is ambiguous (multiple plausible
+    assignments), downstream network reconstruction inherits unresolvable uncertainty
+  - When the canonical identifier library itself has poorly characterized entries
+    (missing experimental evidence), automated assignment becomes unreliable for those
+    entries
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a many-to-many mapping problem (each entity in each of N domains to each of M
-    functions) into a two-step composition: entity → canonical identifier (via similarity search against
-    a curated exemplar library), then canonical identifier → network membership (via pre-built graph lookup),
-    thereby decoupling the combinatorial explosion of pairwise links into two independent, individually
+  abstract_form: 'Reduce a many-to-many mapping problem (each entity in each of N
+    domains to each of M functions) into a two-step composition: entity → canonical
+    identifier (via similarity search against a curated exemplar library), then canonical
+    identifier → network membership (via pre-built graph lookup), thereby decoupling
+    the combinatorial explosion of pairwise links into two independent, individually
     tractable mappings.
 
     '
-  before_state: 'N domains, each containing a set of entities with locally characterized functions. Functional
-    knowledge is stored per-domain; no systematic mechanism exists to transfer a characterization from
-    one domain to another. Reconstructing a domain''s functional network requires manual, domain-specific
-    effort that scales linearly with the number of domains.
+  before_state: 'N domains, each containing a set of entities with locally characterized
+    functions. Functional knowledge is stored per-domain; no systematic mechanism
+    exists to transfer a characterization from one domain to another. Reconstructing
+    a domain''s functional network requires manual, domain-specific effort that scales
+    linearly with the number of domains.
 
     '
-  obstacle: 'Functional annotations are stored as attributes of individual entities within each domain,
-    creating an organism-specific (domain-specific) silo. Extending evidence from one domain to another
-    requires establishing entity-level correspondence first, which is itself a hard many-to-many problem.
-    The combinatorial cost of maintaining direct entity-to-entity functional links across N domains grows
-    as O(N²).
+  obstacle: 'Functional annotations are stored as attributes of individual entities
+    within each domain, creating an organism-specific (domain-specific) silo. Extending
+    evidence from one domain to another requires establishing entity-level correspondence
+    first, which is itself a hard many-to-many problem. The combinatorial cost of
+    maintaining direct entity-to-entity functional links across N domains grows as
+    O(N²).
 
     '
-  transformation: 'Introduce an intermediate canonical identifier layer (ortholog groups / K-numbers).
-    Each canonical identifier is defined by a curated set of experimentally characterized exemplar entities.
-    Entity-to-canonical assignment is performed by similarity search against exemplars. All functional
-    networks (pathways, hierarchies, interaction maps) are then defined as graphs over canonical identifiers
-    rather than over individual entities. Genome (domain) annotation reduces to computing the set of canonical
-    identifiers present in that domain; network reconstruction is a trivial set-membership lookup.
+  transformation: 'Introduce an intermediate canonical identifier layer (ortholog
+    groups / K-numbers). Each canonical identifier is defined by a curated set of
+    experimentally characterized exemplar entities. Entity-to-canonical assignment
+    is performed by similarity search against exemplars. All functional networks (pathways,
+    hierarchies, interaction maps) are then defined as graphs over canonical identifiers
+    rather than over individual entities. Genome (domain) annotation reduces to computing
+    the set of canonical identifiers present in that domain; network reconstruction
+    is a trivial set-membership lookup.
 
     '
-  invariant_exploited: 'Functional equivalence is an equivalence relation on entities across domains:
-    if entity A in domain α and entity B in domain β perform the same molecular function, they belong
-    to the same equivalence class (canonical identifier). This equivalence relation partitions the entity
-    × domain product space into a set of canonical identifiers, collapsing the O(N²) pairwise problem
-    into O(N) assignment problems plus O(M) pre-built network definitions, where M ≪ N².
+  invariant_exploited: 'Functional equivalence is an equivalence relation on entities
+    across domains: if entity A in domain α and entity B in domain β perform the same
+    molecular function, they belong to the same equivalence class (canonical identifier).
+    This equivalence relation partitions the entity × domain product space into a
+    set of canonical identifiers, collapsing the O(N²) pairwise problem into O(N)
+    assignment problems plus O(M) pre-built network definitions, where M ≪ N².
 
     '
-  cost_paid: '(1) Curation cost: each canonical identifier requires manual experimental evidence linking
-    it to characterized exemplars (76% of ~19,000 identifiers had references; 45% had sequence data as
-    of 2015). (2) Resolution loss: entities whose function is unique or poorly characterized may be mis-assigned
-    or left unassigned. (3) Pangenome reduction assumes that removing redundant entities preserves full
-    functional diversity—an assumption that fails for entities with capabilities not yet captured by any
-    canonical identifier. (4) Legacy canonical identifiers converted from older classification schemes
-    retain poorly defined exemplar sets, degrading automated assignment reliability for those entries.
+  cost_paid: '(1) Curation cost: each canonical identifier requires manual experimental
+    evidence linking it to characterized exemplars (76% of ~19,000 identifiers had
+    references; 45% had sequence data as of 2015). (2) Resolution loss: entities whose
+    function is unique or poorly characterized may be mis-assigned or left unassigned.
+    (3) Pangenome reduction assumes that removing redundant entities preserves full
+    functional diversity—an assumption that fails for entities with capabilities not
+    yet captured by any canonical identifier. (4) Legacy canonical identifiers converted
+    from older classification schemes retain poorly defined exemplar sets, degrading
+    automated assignment reliability for those entries.
 
     '
   preconditions:
-  - A meaningful equivalence relation on entities exists (functional orthology), such that entities in
-    different domains can be grouped into shared classes
-  - A curated library of canonical identifiers with at least partial experimental evidence exists as the
-    reference
-  - Functional networks of interest can be expressed as graphs over canonical identifiers rather than
-    requiring entity-specific edge weights or context-dependent semantics
-  - A similarity measure (e.g., sequence alignment) is available to map new entities to canonical identifiers
-    with acceptable accuracy
+  - A meaningful equivalence relation on entities exists (functional orthology), such
+    that entities in different domains can be grouped into shared classes
+  - A curated library of canonical identifiers with at least partial experimental
+    evidence exists as the reference
+  - Functional networks of interest can be expressed as graphs over canonical identifiers
+    rather than requiring entity-specific edge weights or context-dependent semantics
+  - A similarity measure (e.g., sequence alignment) is available to map new entities
+    to canonical identifiers with acceptable accuracy
   failure_modes:
-  - Entities with genuinely novel functions not represented in the canonical identifier library are silently
-    dropped or mis-assigned to the nearest existing class
-  - When the equivalence relation is ambiguous (e.g., paralogs with diverged functions grouped under one
-    canonical identifier), downstream network reconstruction inherits false-positive edges
-  - Legacy canonical identifiers with poorly characterized exemplar sets produce unreliable automated
-    assignments, creating systematic annotation gaps
-  - Pangenome reduction at aggressive taxonomic levels may discard entities with unique functional capabilities,
-    leading to incomplete network reconstruction for those domains
-  - The drug-interaction extension of this operator remains immature because interactions depend on entity-specific
-    factors (e.g., polymorphisms) that the canonical identifier abstraction cannot capture
+  - Entities with genuinely novel functions not represented in the canonical identifier
+    library are silently dropped or mis-assigned to the nearest existing class
+  - When the equivalence relation is ambiguous (e.g., paralogs with diverged functions
+    grouped under one canonical identifier), downstream network reconstruction inherits
+    false-positive edges
+  - Legacy canonical identifiers with poorly characterized exemplar sets produce unreliable
+    automated assignments, creating systematic annotation gaps
+  - Pangenome reduction at aggressive taxonomic levels may discard entities with unique
+    functional capabilities, leading to incomplete network reconstruction for those
+    domains
+  - The drug-interaction extension of this operator remains immature because interactions
+    depend on entity-specific factors (e.g., polymorphisms) that the canonical identifier
+    abstraction cannot capture
 sources:
 - id: PMC-4702792
   title: KEGG as a reference resource for gene and protein annotation
@@ -173,7 +191,19 @@ uses:
 breaks_obstacle:
 - organism-specific-functional-siloing
 - manual-pathway-reconstruction-scaling
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:003
+- id: ARXIV-1011.0765
+  span: s:003
+- id: ARXIV-1111.2998
+  span: s:003
+- id: PMC-3795411
+  span: s:003
+- id: PMC-4481139
+  span: s:003
+- id: PMC-3712628
+  span: s:003
 combines_with: []
 provenance:
   memory_snapshot_sha: dc74d54bd727

@@ -12,134 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: CC-OA-PMC
 source_sha256: ef10f1c60b5c7f09c359d259d60d0303afd206d419a725c40bd4562b505116bf
-one_sentence_insight: SCENIC filters noisy co-expression data through genomic motif enrichment to extract
-  robust, direct transcription-factor regulatory networks that define stable cell states.
-the_trick: 'SCENIC applies a two-stage filter-and-prune strategy: first, a co-expression model (GENIE3/GRNboost)
-  proposes candidate TF-target links, then RcisTarget validates each module by checking whether the TF''s
-  DNA-binding motif is significantly over-represented near target gene promoters (NES > 3.0). This genomic
-  cross-check prunes indirect correlations, retaining only physically plausible regulatory edges, and
-  AUCell then scores each cell''s regulon activity via a rank-based recovery curve that is inherently
+one_sentence_insight: SCENIC filters noisy co-expression data through genomic motif
+  enrichment to extract robust, direct transcription-factor regulatory networks that
+  define stable cell states.
+the_trick: 'SCENIC applies a two-stage filter-and-prune strategy: first, a co-expression
+  model (GENIE3/GRNboost) proposes candidate TF-target links, then RcisTarget validates
+  each module by checking whether the TF''s DNA-binding motif is significantly over-represented
+  near target gene promoters (NES > 3.0). This genomic cross-check prunes indirect
+  correlations, retaining only physically plausible regulatory edges, and AUCell then
+  scores each cell''s regulon activity via a rank-based recovery curve that is inherently
   robust to expression drop-outs.'
-counterfactual: Without the motif enrichment pruning step, the output remains a co-expression network
-  riddled with indirect targets and false positives, unable to distinguish direct regulation from mere
-  correlation. Cell-state clustering degrades because batch effects and technical artifacts dominate the
-  noisy, unfiltered gene-gene links.
+counterfactual: Without the motif enrichment pruning step, the output remains a co-expression
+  network riddled with indirect targets and false positives, unable to distinguish
+  direct regulation from mere correlation. Cell-state clustering degrades because
+  batch effects and technical artifacts dominate the noisy, unfiltered gene-gene links.
 enabling_conditions:
-- Availability of curated TF-binding motif databases (e.g., cisTarget 18k motif collection) for the organism
-  under study
-- Single-cell expression matrices with sufficient gene coverage (UMI counts) to train random-forest co-expression
-  models and rank genes per cell
-- Annotated promoter/TSS regions for computing motif enrichment scores near transcription start sites
+- Availability of curated TF-binding motif databases (e.g., cisTarget 18k motif collection)
+  for the organism under study
+- Single-cell expression matrices with sufficient gene coverage (UMI counts) to train
+  random-forest co-expression models and rank genes per cell
+- Annotated promoter/TSS regions for computing motif enrichment scores near transcription
+  start sites
 problem_structure:
-  objects: A gene-expression matrix (cells × genes, UMI counts), a set of transcription factors, a motif
-    database mapping TFs to DNA-binding sequence patterns, and genomic promoter/TSS annotations for each
-    gene.
-  unknown: The set of direct regulatory links (regulons) mapping each TF to its validated target genes,
-    and a per-cell regulon activity matrix that reveals stable cell states.
-  constraints: Single-cell expression data is subject to stochastic drop-outs and technical noise; co-expression
-    alone cannot distinguish direct regulation from indirect correlation; motif databases are incomplete
-    and may lack entries for some TFs.
-  objective: Identify a sparse, high-confidence set of TF-to-target regulatory edges (regulons) validated
-    by cis-regulatory motif enrichment, then cluster cells by regulon activity to recover biologically
-    meaningful, batch-robust cell states.
-  regime: High-dimensional sparse count data (thousands of genes, hundreds to thousands of cells) with
-    per-cell drop-out rates typical of scRNA-seq; motif databases cover a large but finite fraction of
-    known TFs.
-  invariants: The genomic regulatory code (TF binding motifs near target promoters) is invariant across
-    cells and experiments, providing a stable ground-truth signal independent of technical variation in
-    expression measurements.
+  objects: A gene-expression matrix (cells × genes, UMI counts), a set of transcription
+    factors, a motif database mapping TFs to DNA-binding sequence patterns, and genomic
+    promoter/TSS annotations for each gene.
+  unknown: The set of direct regulatory links (regulons) mapping each TF to its validated
+    target genes, and a per-cell regulon activity matrix that reveals stable cell
+    states.
+  constraints: Single-cell expression data is subject to stochastic drop-outs and
+    technical noise; co-expression alone cannot distinguish direct regulation from
+    indirect correlation; motif databases are incomplete and may lack entries for
+    some TFs.
+  objective: Identify a sparse, high-confidence set of TF-to-target regulatory edges
+    (regulons) validated by cis-regulatory motif enrichment, then cluster cells by
+    regulon activity to recover biologically meaningful, batch-robust cell states.
+  regime: High-dimensional sparse count data (thousands of genes, hundreds to thousands
+    of cells) with per-cell drop-out rates typical of scRNA-seq; motif databases cover
+    a large but finite fraction of known TFs.
+  invariants: The genomic regulatory code (TF binding motifs near target promoters)
+    is invariant across cells and experiments, providing a stable ground-truth signal
+    independent of technical variation in expression measurements.
 failed_attempts:
-- approach: Co-expression analysis (identifying genes that vary together without genomic validation)
+- approach: Co-expression analysis (identifying genes that vary together without genomic
+    validation)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Co-expression modules conflate direct regulatory targets with indirect correlations,
-    producing high false-positive rates because genes merely correlated with a TF are indistinguishable
-    from genes it directly regulates.
+  why_it_failed: Co-expression modules conflate direct regulatory targets with indirect
+    correlations, producing high false-positive rates because genes merely correlated
+    with a TF are indistinguishable from genes it directly regulates.
   span: s:003
 - approach: Standard clustering on raw single-cell expression profiles
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Clustering on overall expression profiles is dominated by technical artifacts and batch
-    effects, grouping cells by confounding factors such as tumor of origin rather than by biologically
-    meaningful regulatory states.
+  why_it_failed: Clustering on overall expression profiles is dominated by technical
+    artifacts and batch effects, grouping cells by confounding factors such as tumor
+    of origin rather than by biologically meaningful regulatory states.
   span: s:005
 - approach: Standard statistical GRN inference from expression data alone
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without genomic sequence information, statistical methods cannot observe whether a co-expression
-    relationship reflects a true biological regulatory link, leaving the partial disconnection between
-    gene expression and TF inputs unresolved.
+  why_it_failed: Without genomic sequence information, statistical methods cannot
+    observe whether a co-expression relationship reflects a true biological regulatory
+    link, leaving the partial disconnection between gene expression and TF inputs
+    unresolved.
   span: s:002
 operator_interface:
   requires:
-  - A noisy pairwise-correlation or co-occurrence matrix over element pairs from a high-dimensional stochastic
-    observation space
-  - An independent orthogonal evidence channel (e.g., physical binding-site or structural motif database)
-    that can validate or falsify each candidate link
-  - A per-element ranking function to convert raw observations into within-element relative ranks for
-    downstream scoring
+  - A noisy pairwise-correlation or co-occurrence matrix over element pairs from a
+    high-dimensional stochastic observation space
+  - An independent orthogonal evidence channel (e.g., physical binding-site or structural
+    motif database) that can validate or falsify each candidate link
+  - A per-element ranking function to convert raw observations into within-element
+    relative ranks for downstream scoring
   produces:
-  - A pruned set of direct regulatory links (each validated by the orthogonal evidence channel) replacing
-    the original noisy co-occurrence graph
-  - A per-element activity score matrix (robust to drop-outs) computed via rank-based recovery-curve integration
-    over the pruned link sets
-  - A reduced-dimensionality clustering representation that emphasizes stable functional states over technical
-    artifacts
+  - A pruned set of direct regulatory links (each validated by the orthogonal evidence
+    channel) replacing the original noisy co-occurrence graph
+  - A per-element activity score matrix (robust to drop-outs) computed via rank-based
+    recovery-curve integration over the pruned link sets
+  - A reduced-dimensionality clustering representation that emphasizes stable functional
+    states over technical artifacts
   conflicts_with:
-  - When the orthogonal evidence database lacks entries for a subset of elements, valid links are silently
-    discarded (false-negative pruning)
-  - When the underlying regulatory logic is predominantly repressive rather than activating, the enrichment-based
-    pruning loses sensitivity
+  - When the orthogonal evidence database lacks entries for a subset of elements,
+    valid links are silently discarded (false-negative pruning)
+  - When the underlying regulatory logic is predominantly repressive rather than activating,
+    the enrichment-based pruning loses sensitivity
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A noisy co-occurrence graph is pruned by intersecting it with an independent orthogonal
-    evidence channel, then each surviving link-set is compressed into a per-element scalar activity score
-    via rank-based recovery-curve integration, reducing a high-dimensional stochastic observation space
-    to a low-dimensional robust state representation.
+  abstract_form: 'A noisy co-occurrence graph is pruned by intersecting it with an
+    independent orthogonal evidence channel, then each surviving link-set is compressed
+    into a per-element scalar activity score via rank-based recovery-curve integration,
+    reducing a high-dimensional stochastic observation space to a low-dimensional
+    robust state representation.
 
     '
-  before_state: 'A dense, noisy pairwise-correlation matrix over N elements observed under high stochastic
-    dropout, where each observed correlation may reflect direct interaction, indirect correlation, or
-    pure noise, with no mechanism to distinguish these cases.
+  before_state: 'A dense, noisy pairwise-correlation matrix over N elements observed
+    under high stochastic dropout, where each observed correlation may reflect direct
+    interaction, indirect correlation, or pure noise, with no mechanism to distinguish
+    these cases.
 
     '
-  obstacle: 'The correlation matrix conflates direct and indirect relationships; without an independent
-    validation channel, no threshold on correlation strength alone can separate true links from false
-    positives, and per-element observations are too noisy for direct clustering.
+  obstacle: 'The correlation matrix conflates direct and indirect relationships; without
+    an independent validation channel, no threshold on correlation strength alone
+    can separate true links from false positives, and per-element observations are
+    too noisy for direct clustering.
 
     '
-  transformation: '(1) For each candidate element pair, test whether the pair''s membership in a co-occurrence
-    module is corroborated by significant enrichment in an independent orthogonal evidence channel (motif/sequence-level
-    validation), retaining only corroborated pairs. (2) For each surviving link-set, compute a per-element
-    scalar score by ranking all elements within that element, computing the cumulative recovery fraction
-    of the link-set members along the ranking, and integrating (AUC) to yield a single robust activity
-    value insensitive to absolute magnitude or dropout.
+  transformation: '(1) For each candidate element pair, test whether the pair''s membership
+    in a co-occurrence module is corroborated by significant enrichment in an independent
+    orthogonal evidence channel (motif/sequence-level validation), retaining only
+    corroborated pairs. (2) For each surviving link-set, compute a per-element scalar
+    score by ranking all elements within that element, computing the cumulative recovery
+    fraction of the link-set members along the ranking, and integrating (AUC) to yield
+    a single robust activity value insensitive to absolute magnitude or dropout.
 
     '
-  invariant_exploited: 'The orthogonal evidence channel provides an independent, non-correlated source
-    of truth about physical linkage; the rank-based recovery-curve integral is invariant to monotone transformations
-    of the underlying observations, making the per-element score robust to multiplicative noise and drop-out.
+  invariant_exploited: 'The orthogonal evidence channel provides an independent, non-correlated
+    source of truth about physical linkage; the rank-based recovery-curve integral
+    is invariant to monotone transformations of the underlying observations, making
+    the per-element score robust to multiplicative noise and drop-out.
 
     '
-  cost_paid: 'Dependency on completeness of the orthogonal evidence database (missing entries cause silent
-    false-negative pruning); computational cost of ensemble-tree training for initial candidate generation;
-    loss of sensitivity to repressive (negative-correlation) interactions whose motif enrichment signal
-    is weak.
+  cost_paid: 'Dependency on completeness of the orthogonal evidence database (missing
+    entries cause silent false-negative pruning); computational cost of ensemble-tree
+    training for initial candidate generation; loss of sensitivity to repressive (negative-correlation)
+    interactions whose motif enrichment signal is weak.
 
     '
   preconditions:
-  - An independent orthogonal evidence database with sufficient coverage of the element set to enable
-    enrichment testing
-  - Candidate link generation must produce modules with a tunable size parameter to balance sensitivity
-    vs. specificity before pruning
-  - Per-element observations must be rankable (ordinal at minimum) to support recovery-curve scoring
+  - An independent orthogonal evidence database with sufficient coverage of the element
+    set to enable enrichment testing
+  - Candidate link generation must produce modules with a tunable size parameter to
+    balance sensitivity vs. specificity before pruning
+  - Per-element observations must be rankable (ordinal at minimum) to support recovery-curve
+    scoring
   failure_modes:
-  - If the orthogonal evidence database is incomplete or absent for a subset of elements, valid links
-    are silently discarded and the pruned graph becomes a biased subset
-  - If the dominant interaction mode is repressive rather than activating, the enrichment signal is too
-    weak to pass the pruning threshold, causing systematic false-negative pruning
-  - If the initial co-expression module size is set too large, the enrichment test loses power due to
-    dilution with non-target genes; if too small, true targets are missed before the pruning step
+  - If the orthogonal evidence database is incomplete or absent for a subset of elements,
+    valid links are silently discarded and the pruned graph becomes a biased subset
+  - If the dominant interaction mode is repressive rather than activating, the enrichment
+    signal is too weak to pass the pruning threshold, causing systematic false-negative
+    pruning
+  - If the initial co-expression module size is set too large, the enrichment test
+    loses power due to dilution with non-target genes; if too small, true targets
+    are missed before the pruning step
 sources:
 - id: PMC-5937676
   title: 'SCENIC: single-cell regulatory network inference and clustering'
@@ -153,7 +168,19 @@ uses:
 breaks_obstacle:
 - co-expression-false-positive-inflation
 - technical-dropout-noise-in-single-element-data
-depends_on: []
+depends_on:
+- id: PMC-4008496
+  span: s:023
+- id: PMC-4096908
+  span: s:022
+- id: PMC-5094372
+  span: s:007
+- id: PMC-6309730
+  span: s:023
+- id: PMC-261882
+  span: s:007
+- id: PMC-3990408
+  span: s:023
 combines_with: []
 provenance:
   domain_engineer:

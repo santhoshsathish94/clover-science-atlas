@@ -12,139 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8a1e4eda9ea8704bc93f6f7f6f5e19ea905e23194658a2b126ffb4ee063a46d7
-one_sentence_insight: Blocking the PD-1 checkpoint with a fully human antibody unleashes endogenous T-cell
-  antitumor responses, producing durable tumor regression in roughly one in four heavily pretreated patients.
-the_trick: Tumors express PD-L1 on their surface to engage the PD-1 receptor on attacking T cells, delivering
-  an inhibitory signal that shuts down the immune attack; BMS-936558 physically blocks this receptor-ligand
-  interaction, removing the brake and restoring T-cell cytotoxicity against tumor cells. Because the antibody
-  saturates PD-1 at doses as low as 0.1 mg/kg with linear pharmacokinetics, target engagement is reliable
-  across a wide dose range, converting a previously inert endogenous immune response into clinically meaningful
-  and durable tumor regression.
-counterfactual: Without PD-1 blockade, tumors continue to exploit PD-L1 expression to maintain local immune
-  suppression, rendering even tumor-recognizing T cells functionally inert at the tumor site. Patients
-  with treatment-refractory non–small-cell lung cancer would have no immunotherapy option, since this
-  tumor type was generally not considered responsive to any prior form of immunotherapy.
+one_sentence_insight: Blocking the PD-1 checkpoint with a fully human antibody unleashes
+  endogenous T-cell antitumor responses, producing durable tumor regression in roughly
+  one in four heavily pretreated patients.
+the_trick: Tumors express PD-L1 on their surface to engage the PD-1 receptor on attacking
+  T cells, delivering an inhibitory signal that shuts down the immune attack; BMS-936558
+  physically blocks this receptor-ligand interaction, removing the brake and restoring
+  T-cell cytotoxicity against tumor cells. Because the antibody saturates PD-1 at
+  doses as low as 0.1 mg/kg with linear pharmacokinetics, target engagement is reliable
+  across a wide dose range, converting a previously inert endogenous immune response
+  into clinically meaningful and durable tumor regression.
+counterfactual: Without PD-1 blockade, tumors continue to exploit PD-L1 expression
+  to maintain local immune suppression, rendering even tumor-recognizing T cells functionally
+  inert at the tumor site. Patients with treatment-refractory non–small-cell lung
+  cancer would have no immunotherapy option, since this tumor type was generally not
+  considered responsive to any prior form of immunotherapy.
 enabling_conditions:
-- Fully human IgG4 antibody with high specificity for PD-1, minimizing immunogenicity and enabling repeat
-  dosing every two weeks
-- PD-L1 expression on tumor cells serves as a candidate predictive biomarker identifying likely responders
-  (36% response in PD-L1-positive vs 0% in PD-L1-negative)
-- Favorable safety profile with no maximum tolerated dose reached, allowing outpatient administration
-  and dose flexibility from 0.1 to 10.0 mg/kg
-- Linear pharmacokinetics with dose-proportional serum concentrations enabling predictable target occupancy
-  across the dose range
-- Immune-related response patterns (regression alongside new lesions) indicating ongoing polyclonal T-cell
-  activation rather than transient pharmacologic effect
+- Fully human IgG4 antibody with high specificity for PD-1, minimizing immunogenicity
+  and enabling repeat dosing every two weeks
+- PD-L1 expression on tumor cells serves as a candidate predictive biomarker identifying
+  likely responders (36% response in PD-L1-positive vs 0% in PD-L1-negative)
+- Favorable safety profile with no maximum tolerated dose reached, allowing outpatient
+  administration and dose flexibility from 0.1 to 10.0 mg/kg
+- Linear pharmacokinetics with dose-proportional serum concentrations enabling predictable
+  target occupancy across the dose range
+- Immune-related response patterns (regression alongside new lesions) indicating ongoing
+  polyclonal T-cell activation rather than transient pharmacologic effect
 problem_structure:
-  objects: Activated T cells expressing PD-1 receptors, tumor cells and stromal cells expressing PD-L1/PD-L2
-    ligands, the blocking monoclonal antibody (BMS-936558), and the peripheral-blood mononuclear cells
-    used for pharmacodynamic monitoring.
-  unknown: The maximum tolerated dose, objective response rate across tumor types, durability of response,
-    safety profile, and predictive biomarker status of PD-1 blockade in heavily pretreated patients with
-    advanced solid tumors.
-  constraints: Patients are heavily pretreated with prior lines of therapy that have failed; tumors deploy
-    multiple resistance mechanisms including local immune suppression and T-cell signaling dysfunction;
-    PD-L1 biomarker analysis is limited to a non-random subset of 42 patients with optional biopsies;
-    the trial is single-arm without direct comparison to other therapies.
-  objective: Determine whether pharmacologic PD-1 blockade can safely overcome tumor immune resistance
-    and produce durable objective responses (complete or partial) as measured by modified RECIST v1.0
-    criteria, and identify candidate predictive biomarkers.
-  regime: Phase 1 dose-escalation in heavily pretreated patients with advanced melanoma, non–small-cell
-    lung cancer, renal-cell cancer, castration-resistant prostate cancer, or colorectal cancer; response
-    durability tracked over at least 1 year of follow-up.
-  invariants: PD-1 receptor occupancy on circulating CD3+ T cells remains 64–70% after one cycle across
-    doses of 0.1–10.0 mg/kg; serum concentrations show dose-proportional increases (linear pharmacokinetics)
-    from day 1 to day 14; immune-related adverse events follow a consistent pattern (pneumonitis, colitis,
-    thyroiditis, vitiligo, hypophysitis) regardless of tumor type.
+  objects: Activated T cells expressing PD-1 receptors, tumor cells and stromal cells
+    expressing PD-L1/PD-L2 ligands, the blocking monoclonal antibody (BMS-936558),
+    and the peripheral-blood mononuclear cells used for pharmacodynamic monitoring.
+  unknown: The maximum tolerated dose, objective response rate across tumor types,
+    durability of response, safety profile, and predictive biomarker status of PD-1
+    blockade in heavily pretreated patients with advanced solid tumors.
+  constraints: Patients are heavily pretreated with prior lines of therapy that have
+    failed; tumors deploy multiple resistance mechanisms including local immune suppression
+    and T-cell signaling dysfunction; PD-L1 biomarker analysis is limited to a non-random
+    subset of 42 patients with optional biopsies; the trial is single-arm without
+    direct comparison to other therapies.
+  objective: Determine whether pharmacologic PD-1 blockade can safely overcome tumor
+    immune resistance and produce durable objective responses (complete or partial)
+    as measured by modified RECIST v1.0 criteria, and identify candidate predictive
+    biomarkers.
+  regime: Phase 1 dose-escalation in heavily pretreated patients with advanced melanoma,
+    non–small-cell lung cancer, renal-cell cancer, castration-resistant prostate cancer,
+    or colorectal cancer; response durability tracked over at least 1 year of follow-up.
+  invariants: PD-1 receptor occupancy on circulating CD3+ T cells remains 64–70% after
+    one cycle across doses of 0.1–10.0 mg/kg; serum concentrations show dose-proportional
+    increases (linear pharmacokinetics) from day 1 to day 14; immune-related adverse
+    events follow a consistent pattern (pneumonitis, colitis, thyroiditis, vitiligo,
+    hypophysitis) regardless of tumor type.
 failed_attempts:
-- approach: Anti–CTLA-4 antibody immunotherapy (ipilimumab) targeting a different checkpoint pathway
+- approach: Anti–CTLA-4 antibody immunotherapy (ipilimumab) targeting a different
+    checkpoint pathway
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Ipilimumab addressed the CTLA-4 checkpoint pathway rather than the PD-1/PD-L1 pathway,
-    which is the dominant mechanism of immune suppression in peripheral tissues where T cells encounter
-    tumor-expressed PD-L1; it showed benefit in advanced melanoma but could not overcome PD-1-mediated
-    suppression operating at the tumor site.
+  why_it_failed: Ipilimumab addressed the CTLA-4 checkpoint pathway rather than the
+    PD-1/PD-L1 pathway, which is the dominant mechanism of immune suppression in peripheral
+    tissues where T cells encounter tumor-expressed PD-L1; it showed benefit in advanced
+    melanoma but could not overcome PD-1-mediated suppression operating at the tumor
+    site.
   span: s:004
-- approach: Conventional chemotherapy and tyrosine kinase inhibitors for non–small-cell lung cancer, melanoma,
-    and renal-cell cancer
+- approach: Conventional chemotherapy and tyrosine kinase inhibitors for non–small-cell
+    lung cancer, melanoma, and renal-cell cancer
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Chemotherapy and tyrosine kinase inhibitors produced only modest and short-lived responses
-    in these tumor types, failing to generate durable immune-mediated tumor regression; non–small-cell
-    lung cancer was generally not considered responsive to immunotherapy at all under existing treatment
-    paradigms.
+  why_it_failed: Chemotherapy and tyrosine kinase inhibitors produced only modest
+    and short-lived responses in these tumor types, failing to generate durable immune-mediated
+    tumor regression; non–small-cell lung cancer was generally not considered responsive
+    to immunotherapy at all under existing treatment paradigms.
   span: s:026
 - approach: Exploiting endogenous antitumor immune responses without checkpoint blockade
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Tumors deploy multiple resistance mechanisms including local immune suppression, induction
-    of tolerance, and systemic T-cell signaling dysfunction that render endogenous antitumor immune responses
-    ineffective; the PD-1 pathway acts as a potent discontinuous brake that cannot be overcome by simply
-    increasing antigen exposure or T-cell numbers.
+  why_it_failed: Tumors deploy multiple resistance mechanisms including local immune
+    suppression, induction of tolerance, and systemic T-cell signaling dysfunction
+    that render endogenous antitumor immune responses ineffective; the PD-1 pathway
+    acts as a potent discontinuous brake that cannot be overcome by simply increasing
+    antigen exposure or T-cell numbers.
   span: s:004
 operator_interface:
   requires:
-  - A target system where an endogenous inhibitory receptor-ligand pair actively suppresses a beneficial
-    response pathway
+  - A target system where an endogenous inhibitory receptor-ligand pair actively suppresses
+    a beneficial response pathway
   - A blocking agent with demonstrated target occupancy at the relevant dose range
-  - Presence of the inhibitory ligand on or near the target site (ligand expression marks responsive substrates)
+  - Presence of the inhibitory ligand on or near the target site (ligand expression
+    marks responsive substrates)
   - An effector population capable of resuming function once inhibition is removed
   produces:
-  - Restoration of effector-mediated target-site regression with durable response persistence
-  - A candidate predictive biomarker (ligand expression level) stratifying responders from non-responders
+  - Restoration of effector-mediated target-site regression with durable response
+    persistence
+  - A candidate predictive biomarker (ligand expression level) stratifying responders
+    from non-responders
   - Immune-related adverse events as a predictable side-effect class of pathway reactivation
   conflicts_with:
-  - Target substrates that lack expression of the relevant inhibitory ligand (no adaptive resistance to
-    reverse)
-  - Systems where the effector population is absent or exhausted beyond reversible checkpoint blockade
-  - Contexts where reactivation of the pathway causes unacceptable collateral damage to non-target tissue
-    homeostasis
+  - Target substrates that lack expression of the relevant inhibitory ligand (no adaptive
+    resistance to reverse)
+  - Systems where the effector population is absent or exhausted beyond reversible
+    checkpoint blockade
+  - Contexts where reactivation of the pathway causes unacceptable collateral damage
+    to non-target tissue homeostasis
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively block a specific inhibitory receptor-ligand interaction that suppresses
-    a beneficial effector pathway, thereby releasing endogenous suppression and converting a previously
-    inert response into an active, durable one.
+  abstract_form: 'Selectively block a specific inhibitory receptor-ligand interaction
+    that suppresses a beneficial effector pathway, thereby releasing endogenous suppression
+    and converting a previously inert response into an active, durable one.
 
     '
-  before_state: 'A system in which beneficial effector entities (e.g., responsive agents) are present
-    and capable of acting on a target, but are held in a suppressed state by an endogenous inhibitory
-    receptor-ligand pair expressed at the target site.
+  before_state: 'A system in which beneficial effector entities (e.g., responsive
+    agents) are present and capable of acting on a target, but are held in a suppressed
+    state by an endogenous inhibitory receptor-ligand pair expressed at the target
+    site.
 
     '
-  obstacle: 'The target actively exploits an endogenous negative-regulation pathway—engaging an inhibitory
-    receptor on effector entities via a widely expressed ligand—to maintain local suppression, rendering
-    otherwise competent effectors inert and preventing target regression.
+  obstacle: 'The target actively exploits an endogenous negative-regulation pathway—engaging
+    an inhibitory receptor on effector entities via a widely expressed ligand—to maintain
+    local suppression, rendering otherwise competent effectors inert and preventing
+    target regression.
 
     '
-  transformation: 'Apply a high-affinity blocking agent that specifically occupies the inhibitory receptor,
-    preventing its engagement by the suppressive ligand and thereby removing the molecular brake on the
-    effector pathway without directly activating or stimulating the effectors.
+  transformation: 'Apply a high-affinity blocking agent that specifically occupies
+    the inhibitory receptor, preventing its engagement by the suppressive ligand and
+    thereby removing the molecular brake on the effector pathway without directly
+    activating or stimulating the effectors.
 
     '
-  invariant_exploited: 'The suppressive signal is maintained solely through continuous receptor-ligand
-    engagement; removing that engagement is sufficient to restore effector function without requiring
-    additional activation signals, because the effector population retains latent capacity that was gated
-    by the checkpoint interaction.
+  invariant_exploited: 'The suppressive signal is maintained solely through continuous
+    receptor-ligand engagement; removing that engagement is sufficient to restore
+    effector function without requiring additional activation signals, because the
+    effector population retains latent capacity that was gated by the checkpoint interaction.
 
     '
-  cost_paid: 'Loss of peripheral-tissue tolerance normally maintained by the inhibited pathway, resulting
-    in immune-related collateral damage (inflammation in non-target tissues); incomplete patient stratification
-    due to absence of a fully validated predictive biomarker; and failure in substrates lacking the relevant
-    ligand expression.
+  cost_paid: 'Loss of peripheral-tissue tolerance normally maintained by the inhibited
+    pathway, resulting in immune-related collateral damage (inflammation in non-target
+    tissues); incomplete patient stratification due to absence of a fully validated
+    predictive biomarker; and failure in substrates lacking the relevant ligand expression.
 
     '
   preconditions:
   - The inhibitory receptor is expressed on effector entities at the target site
-  - The inhibitory ligand is expressed on or near the target, marking it as actively suppressed
-  - The effector population retains functional capacity that is reversible upon checkpoint removal
+  - The inhibitory ligand is expressed on or near the target, marking it as actively
+    suppressed
+  - The effector population retains functional capacity that is reversible upon checkpoint
+    removal
   - The blocking agent achieves sufficient target occupancy at achievable doses
   failure_modes:
-  - Target does not express the relevant inhibitory ligand, so there is no adaptive resistance to reverse
-    (zero response observed in ligand-negative substrates)
-  - Effector population is absent or terminally exhausted beyond reversible checkpoint blockade
-  - Pathway reactivation causes unacceptable toxicity in non-target tissues (e.g., fatal organ inflammation)
-  - Tumor or target uses alternative or redundant inhibitory pathways not addressed by single-checkpoint
+  - Target does not express the relevant inhibitory ligand, so there is no adaptive
+    resistance to reverse (zero response observed in ligand-negative substrates)
+  - Effector population is absent or terminally exhausted beyond reversible checkpoint
     blockade
+  - Pathway reactivation causes unacceptable toxicity in non-target tissues (e.g.,
+    fatal organ inflammation)
+  - Tumor or target uses alternative or redundant inhibitory pathways not addressed
+    by single-checkpoint blockade
 sources:
 - id: PMC-3544539
   title: Safety, Activity, and Immune Correlates of Anti–PD-1 Antibody in Cancer
@@ -159,7 +179,19 @@ breaks_obstacle:
 - tumor-exploitation-of-endogenous-inhibitory-checkpoint-pathway
 - t-cell-anergy-in-peripheral-tissue-via-ligand-engagement
 - immune-refractory-solid-tumor-microenvironment
-depends_on: []
+depends_on:
+- id: PMC-4208619
+  span: s:004
+- id: PMC-441860
+  span: s:004
+- id: W2132260239
+  span: s:004
+- id: PMC-3084507
+  span: s:004
+- id: PMC-3182531
+  span: s:004
+- id: PMC-3128492
+  span: s:004
 combines_with: []
 provenance:
   domain_engineer:

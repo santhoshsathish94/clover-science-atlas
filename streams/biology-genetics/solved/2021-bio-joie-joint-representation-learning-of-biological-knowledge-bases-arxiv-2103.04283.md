@@ -12,162 +12,185 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: edc0fcfcc675fc1a187f1ee726f3f8a9221be594092312c81a2d398e52d0affa
-one_sentence_insight: Sparse biological knowledge bases can be enriched by jointly embedding complementary
-  domains through a shared transfer model that aligns separate embedding spaces.
-the_trick: Bio-JOIE splits learning into a knowledge model that independently encodes each domain's relational
-  facts into its own low-dimensional embedding space via DistMult, and a transfer model that learns a
-  specificity-weighted non-linear transformation connecting those spaces. The joint objective couples
-  both components end-to-end, so missing relational knowledge in one domain is inferred from complementary
-  signals in the other without requiring ancestor expansion of the ontology.
-counterfactual: Without the transfer model, methods like Onto2Vec can only use GO annotations in isolation
-  and completely neglect known PPI interaction structure, leaving protein embeddings blind to interaction
-  topology and requiring a separate external classifier to bridge the gap.
+one_sentence_insight: Sparse biological knowledge bases can be enriched by jointly
+  embedding complementary domains through a shared transfer model that aligns separate
+  embedding spaces.
+the_trick: Bio-JOIE splits learning into a knowledge model that independently encodes
+  each domain's relational facts into its own low-dimensional embedding space via
+  DistMult, and a transfer model that learns a specificity-weighted non-linear transformation
+  connecting those spaces. The joint objective couples both components end-to-end,
+  so missing relational knowledge in one domain is inferred from complementary signals
+  in the other without requiring ancestor expansion of the ontology.
+counterfactual: Without the transfer model, methods like Onto2Vec can only use GO
+  annotations in isolation and completely neglect known PPI interaction structure,
+  leaving protein embeddings blind to interaction topology and requiring a separate
+  external classifier to bridge the gap.
 enabling_conditions:
-- At least two complementary biological knowledge bases (e.g., PPI and GO) must be available for the target
-  species with reasonable annotation coverage.
-- The GO ontology must have a layered is_a hierarchy that can be exploited by hierarchy-aware regularization.
-- GO-term specificity must be computable so that the transfer model can weight annotations by their informativeness.
-- Both domains must share overlapping entity identifiers (proteins) to enable cross-domain alignment.
+- At least two complementary biological knowledge bases (e.g., PPI and GO) must be
+  available for the target species with reasonable annotation coverage.
+- The GO ontology must have a layered is_a hierarchy that can be exploited by hierarchy-aware
+  regularization.
+- GO-term specificity must be computable so that the transfer model can weight annotations
+  by their informativeness.
+- Both domains must share overlapping entity identifiers (proteins) to enable cross-domain
+  alignment.
 problem_structure:
-  objects: 'Two domain-specific knowledge graphs: a PPI network represented as triples (protein, interaction_type,
-    protein) and a Gene Ontology graph represented as triples (GO_term, semantic_relation, GO_term) with
-    is_a hierarchy, plus a bipartite annotation mapping from proteins to GO terms.'
-  unknown: Low-dimensional embedding vectors for proteins in PPI space (R^{k_p}) and GO terms in GO space
-    (R^{k_o}), plus a weighted non-linear transfer transformation W mapping GO embeddings into PPI space.
-  constraints: GO hierarchy must be respected via hierarchy-aware regularization (parent-child embedding
-    relationships must reflect is_a structure). Transfer weights must reflect GO-term specificity. Both
-    embedding spaces are fixed-dimension (d_p = d_o = 300). DistMult scoring enforces a tri-linear interaction
-    form.
-  objective: Joint minimization of DistMult margin-based loss on PPI triples, hierarchy-aware regularization
-    loss on GO triples, and transfer alignment loss between specificity-weighted GO embeddings and annotated
-    protein centroids, combined with tunable weights (lambda_p, lambda_t).
-  regime: Sparse knowledge graph regime where individual species PPI networks contain very few interactions
-    (e.g., 107 for tomato, 80 for pig), far fewer than well-studied model organisms, making single-domain
-    learning insufficient.
-  invariants: The tri-linear DistMult scoring form is invariant to entity ordering in the entity-relation
-    product. The GO is_a hierarchy structure is preserved as a constraint on embedding geometry. Specificity-weighted
-    transfer ensures that highly specific GO terms exert proportionally stronger influence on alignment.
+  objects: 'Two domain-specific knowledge graphs: a PPI network represented as triples
+    (protein, interaction_type, protein) and a Gene Ontology graph represented as
+    triples (GO_term, semantic_relation, GO_term) with is_a hierarchy, plus a bipartite
+    annotation mapping from proteins to GO terms.'
+  unknown: Low-dimensional embedding vectors for proteins in PPI space (R^{k_p}) and
+    GO terms in GO space (R^{k_o}), plus a weighted non-linear transfer transformation
+    W mapping GO embeddings into PPI space.
+  constraints: GO hierarchy must be respected via hierarchy-aware regularization (parent-child
+    embedding relationships must reflect is_a structure). Transfer weights must reflect
+    GO-term specificity. Both embedding spaces are fixed-dimension (d_p = d_o = 300).
+    DistMult scoring enforces a tri-linear interaction form.
+  objective: Joint minimization of DistMult margin-based loss on PPI triples, hierarchy-aware
+    regularization loss on GO triples, and transfer alignment loss between specificity-weighted
+    GO embeddings and annotated protein centroids, combined with tunable weights (lambda_p,
+    lambda_t).
+  regime: Sparse knowledge graph regime where individual species PPI networks contain
+    very few interactions (e.g., 107 for tomato, 80 for pig), far fewer than well-studied
+    model organisms, making single-domain learning insufficient.
+  invariants: The tri-linear DistMult scoring form is invariant to entity ordering
+    in the entity-relation product. The GO is_a hierarchy structure is preserved as
+    a constraint on embedding geometry. Specificity-weighted transfer ensures that
+    highly specific GO terms exert proportionally stronger influence on alignment.
 failed_attempts:
 - approach: Onto2Vec (standard variant)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Onto2Vec builds protein embeddings solely from aggregated semantic representations of
-    GO terms via a word2vec module, completely neglecting known PPI interaction information, so the embeddings
-    are blind to interaction structure and require an external classifier to predict PPI types.
+  why_it_failed: Onto2Vec builds protein embeddings solely from aggregated semantic
+    representations of GO terms via a word2vec module, completely neglecting known
+    PPI interaction information, so the embeddings are blind to interaction structure
+    and require an external classifier to predict PPI types.
   span: s:014
 - approach: Onto2Vec-Ancestor variant
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Onto2Vec-Ancestor requires the entire structured hierarchy of GO terms including all
-    ancestors to construct an exhaustive context, making training expensive and computationally heavy
-    without achieving proportional accuracy gains.
+  why_it_failed: Onto2Vec-Ancestor requires the entire structured hierarchy of GO
+    terms including all ancestors to construct an exhaustive context, making training
+    expensive and computationally heavy without achieving proportional accuracy gains.
   span: s:027
 - approach: OPA2Vec
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: OPA2Vec uses only direct protein-to-GO-term relationships with metadata but still falls
-    short because incorporating metadata alone is insufficient for protein representation learning, lacking
-    any mechanism to fuse PPI interaction structure.
+  why_it_failed: OPA2Vec uses only direct protein-to-GO-term relationships with metadata
+    but still falls short because incorporating metadata alone is insufficient for
+    protein representation learning, lacking any mechanism to fuse PPI interaction
+    structure.
   span: s:026
 - approach: Single-domain knowledge graph embedding (no cross-domain transfer)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No prior method jointly learned from both PPI structure and GO annotations in a unified
-    framework with a mechanism for cross-domain knowledge transfer, leaving sparse domains unable to borrow
-    complementary signals from richer ones.
+  why_it_failed: No prior method jointly learned from both PPI structure and GO annotations
+    in a unified framework with a mechanism for cross-domain knowledge transfer, leaving
+    sparse domains unable to borrow complementary signals from richer ones.
   span: s:016
 operator_interface:
   requires:
-  - Two or more distinct relational knowledge graphs over a shared entity set, each stored as (subject,
-    relation, object) triples in its own domain
-  - A partially known assignment mapping entities to domain-specific categorical annotations (at least
-    direct annotations, no full hierarchy expansion required)
-  - Each domain graph must be non-empty and contain enough relational facts to learn a non-trivial low-dimensional
-    embedding
-  - A tunable specificity or informativeness measure per categorical annotation to weight the transfer
-    transformation
+  - Two or more distinct relational knowledge graphs over a shared entity set, each
+    stored as (subject, relation, object) triples in its own domain
+  - A partially known assignment mapping entities to domain-specific categorical annotations
+    (at least direct annotations, no full hierarchy expansion required)
+  - Each domain graph must be non-empty and contain enough relational facts to learn
+    a non-trivial low-dimensional embedding
+  - A tunable specificity or informativeness measure per categorical annotation to
+    weight the transfer transformation
   produces:
-  - A unified low-dimensional embedding per entity in a shared space, enriched by cross-domain relational
-    structure
-  - A learned weighted non-linear transfer mapping between domain-specific embedding spaces that aligns
-    categorical-annotation embeddings with entity embeddings
-  - Improved relation-type prediction accuracy in the primary domain by leveraging complementary signals
-    from the secondary domain
+  - A unified low-dimensional embedding per entity in a shared space, enriched by
+    cross-domain relational structure
+  - A learned weighted non-linear transfer mapping between domain-specific embedding
+    spaces that aligns categorical-annotation embeddings with entity embeddings
+  - Improved relation-type prediction accuracy in the primary domain by leveraging
+    complementary signals from the secondary domain
   conflicts_with:
-  - When one domain's annotation coverage is too sparse for the transfer model to learn a meaningful alignment
-    (e.g., non-model organisms with near-zero annotation coverage)
-  - When the two domains are not complementary (i.e., one domain's information is a strict subset of the
-    other's, making transfer redundant)
-  - When the entity sets across domains do not overlap sufficiently to establish cross-domain correspondence
+  - When one domain's annotation coverage is too sparse for the transfer model to
+    learn a meaningful alignment (e.g., non-model organisms with near-zero annotation
+    coverage)
+  - When the two domains are not complementary (i.e., one domain's information is
+    a strict subset of the other's, making transfer redundant)
+  - When the entity sets across domains do not overlap sufficiently to establish cross-domain
+    correspondence
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a joint relational learning problem over multiple sparse knowledge graphs
-    into separate low-dimensional embedding spaces per domain, then connect them via a weighted non-linear
-    transfer transformation whose weights are modulated by per-annotation specificity, enabling end-to-end
-    cross-domain knowledge enrichment without requiring a single monolithic graph.
+  abstract_form: 'Decompose a joint relational learning problem over multiple sparse
+    knowledge graphs into separate low-dimensional embedding spaces per domain, then
+    connect them via a weighted non-linear transfer transformation whose weights are
+    modulated by per-annotation specificity, enabling end-to-end cross-domain knowledge
+    enrichment without requiring a single monolithic graph.
 
     '
-  before_state: 'Multiple sparse relational knowledge graphs, each covering a distinct domain over a shared
-    entity set. Each graph independently encodes partial relational facts. No mechanism exists to propagate
-    structural information from one domain''s graph into another domain''s embedding space. Entity representations
-    learned from any single domain are blind to the relational structure encoded in the others.
+  before_state: 'Multiple sparse relational knowledge graphs, each covering a distinct
+    domain over a shared entity set. Each graph independently encodes partial relational
+    facts. No mechanism exists to propagate structural information from one domain''s
+    graph into another domain''s embedding space. Entity representations learned from
+    any single domain are blind to the relational structure encoded in the others.
 
     '
-  obstacle: 'Each domain''s knowledge graph is inherently sparse, so learning entity representations from
-    any single domain yields an underdetermined and noisy embedding. Prior approaches either (a) learn
-    from one domain in isolation, severing the interaction structure from the representation loop, or
-    (b) require exhaustive expansion of hierarchical structure (e.g., full ancestor closure), making training
-    expensive and brittle. No unified framework existed to jointly optimize across domains with a principled
-    mechanism for cross-domain alignment.
+  obstacle: 'Each domain''s knowledge graph is inherently sparse, so learning entity
+    representations from any single domain yields an underdetermined and noisy embedding.
+    Prior approaches either (a) learn from one domain in isolation, severing the interaction
+    structure from the representation loop, or (b) require exhaustive expansion of
+    hierarchical structure (e.g., full ancestor closure), making training expensive
+    and brittle. No unified framework existed to jointly optimize across domains with
+    a principled mechanism for cross-domain alignment.
 
     '
-  transformation: '(1) Encode each domain''s relational triples into its own embedding space via a tri-linear
-    scoring function (e.g., DistMult) with margin-based losses. (2) Apply domain-specific regularization
-    (e.g., hierarchy-aware regularization for ontological graphs) to enforce structural constraints within
-    each embedding space. (3) Learn a diagonal weight matrix whose entries reflect per-annotation specificity,
-    mapping the secondary domain''s embedding space into the primary domain''s space via a weighted linear
-    (or non-linear) transformation. (4) Optimize all components jointly under a combined objective with
-    tunable loss weights, so that the primary domain''s entity embeddings are pulled toward the transferred
+  transformation: '(1) Encode each domain''s relational triples into its own embedding
+    space via a tri-linear scoring function (e.g., DistMult) with margin-based losses.
+    (2) Apply domain-specific regularization (e.g., hierarchy-aware regularization
+    for ontological graphs) to enforce structural constraints within each embedding
+    space. (3) Learn a diagonal weight matrix whose entries reflect per-annotation
+    specificity, mapping the secondary domain''s embedding space into the primary
+    domain''s space via a weighted linear (or non-linear) transformation. (4) Optimize
+    all components jointly under a combined objective with tunable loss weights, so
+    that the primary domain''s entity embeddings are pulled toward the transferred
     secondary-domain embeddings weighted by annotation specificity.
 
     '
-  invariant_exploited: 'The tri-linear (element-wise product) scoring function of DistMult preserves a
-    multiplicative interaction structure that factorizes cleanly across entity and relation dimensions,
-    allowing each domain''s embedding space to be optimized independently before alignment. The specificity-weighted
-    diagonal transfer matrix exploits the observation that more informative (specific) annotations carry
-    higher mutual information about entity identity, so a diagonal reweighting suffices to modulate alignment
-    strength without requiring a full dense transformation.
+  invariant_exploited: 'The tri-linear (element-wise product) scoring function of
+    DistMult preserves a multiplicative interaction structure that factorizes cleanly
+    across entity and relation dimensions, allowing each domain''s embedding space
+    to be optimized independently before alignment. The specificity-weighted diagonal
+    transfer matrix exploits the observation that more informative (specific) annotations
+    carry higher mutual information about entity identity, so a diagonal reweighting
+    suffices to modulate alignment strength without requiring a full dense transformation.
 
     '
-  cost_paid: 'Joint optimization over two embedding spaces plus a transfer matrix increases the parameter
-    count and training time relative to single-domain embedding (up to 150 epochs). The method requires
-    a pre-existing specificity measure for each categorical annotation. The transfer model''s diagonal
-    structure is a simplifying assumption that may underfit complex non-linear inter-domain relationships.
-    The approach is limited to pairwise domain alignment; extending to N domains requires O(N) transfer
-    models or a shared hub space.
+  cost_paid: 'Joint optimization over two embedding spaces plus a transfer matrix
+    increases the parameter count and training time relative to single-domain embedding
+    (up to 150 epochs). The method requires a pre-existing specificity measure for
+    each categorical annotation. The transfer model''s diagonal structure is a simplifying
+    assumption that may underfit complex non-linear inter-domain relationships. The
+    approach is limited to pairwise domain alignment; extending to N domains requires
+    O(N) transfer models or a shared hub space.
 
     '
   preconditions:
-  - At least two relational knowledge graphs over a shared entity set, each containing enough relational
-    facts to learn a non-trivial low-dimensional embedding (not degenerate or near-empty)
-  - A partially known entity-to-annotation assignment for the secondary domain, with a computable specificity
-    or informativeness score per annotation
-  - The two domains must be complementary (neither is a strict subset of the other) so that cross-domain
-    transfer provides genuinely new information
-  - A tri-linear or bilinear scoring function capable of capturing relational structure in each domain's
-    embedding space
+  - At least two relational knowledge graphs over a shared entity set, each containing
+    enough relational facts to learn a non-trivial low-dimensional embedding (not
+    degenerate or near-empty)
+  - A partially known entity-to-annotation assignment for the secondary domain, with
+    a computable specificity or informativeness score per annotation
+  - The two domains must be complementary (neither is a strict subset of the other)
+    so that cross-domain transfer provides genuinely new information
+  - A tri-linear or bilinear scoring function capable of capturing relational structure
+    in each domain's embedding space
   failure_modes:
-  - When the secondary domain's annotation coverage is too sparse (e.g., <5% of entities annotated), the
-    transfer model cannot learn a meaningful alignment and degrades to noise
-  - When the two domains are highly correlated or one is a strict subset of the other, the transfer model
-    adds no new information and may overfit
-  - When entity sets across domains have low overlap, the alignment constraint becomes vacuous for unannotated
-    entities
-  - When the specificity measure is uninformative or uniformly distributed, the weighted transfer collapses
-    to an unweighted alignment, losing the specificity-driven advantage
-  - When the tri-linear scoring function is insufficient to capture the relational complexity of a domain
-    (e.g., highly asymmetric or n-ary relations), the knowledge model underfits and the transfer model
-    propagates poor embeddings
+  - When the secondary domain's annotation coverage is too sparse (e.g., <5% of entities
+    annotated), the transfer model cannot learn a meaningful alignment and degrades
+    to noise
+  - When the two domains are highly correlated or one is a strict subset of the other,
+    the transfer model adds no new information and may overfit
+  - When entity sets across domains have low overlap, the alignment constraint becomes
+    vacuous for unannotated entities
+  - When the specificity measure is uninformative or uniformly distributed, the weighted
+    transfer collapses to an unweighted alignment, losing the specificity-driven advantage
+  - When the tri-linear scoring function is insufficient to capture the relational
+    complexity of a domain (e.g., highly asymmetric or n-ary relations), the knowledge
+    model underfits and the transfer model propagates poor embeddings
 sources:
 - id: ARXIV-2103.04283
   title: 'Bio-JOIE: Joint Representation Learning of Biological Knowledge Bases'
@@ -182,7 +205,19 @@ uses:
 breaks_obstacle:
 - single-domain-sparsity-insufficient-for-relation-prediction
 - prior-methods-neglect-complementary-domain-structure
-depends_on: []
+depends_on:
+- id: PMC-4383874
+  span: s:026
+- id: PMC-5210571
+  span: s:026
+- id: PMC-7365738
+  span: s:017
+- id: PMC-6883579
+  span: s:026
+- id: PMC-3965110
+  span: s:026
+- id: PMC-2672624
+  span: s:017
 combines_with: []
 provenance:
   domain_engineer:

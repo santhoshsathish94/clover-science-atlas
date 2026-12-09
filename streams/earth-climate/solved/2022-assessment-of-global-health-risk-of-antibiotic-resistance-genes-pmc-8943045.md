@@ -12,129 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ad34c6c08f814ea21e2e2699893d56d680b47a9678cf383199b633722e9771f7
-one_sentence_insight: Only 23.78% of 2561 detected antibiotic resistance genes pose genuine health risk
-  when four independent factors are multiplied together.
-the_trick: The authors define a strict multiplicative risk index RI = HA × MO × HP × CA, requiring every
-  gene to score above zero on human accessibility, mobility, human pathogenicity, and clinical availability
-  simultaneously. Because any single zero factor zeroes the entire product, the formula acts as a four-gate
-  filter that eliminates genes failing even one risk criterion, reducing 2561 candidates to 607 genuine
-  threats.
-counterfactual: Without the multiplicative gate, all 2561 ARGs would appear as an undifferentiated threat
-  list, making it impossible for clinicians to distinguish genes that are merely abundant in the environment
-  from those that can actually reach and disable treatment for human pathogens. Risk rankings would be
-  either too permissive or too conservative to guide policy.
+one_sentence_insight: Only 23.78% of 2561 detected antibiotic resistance genes pose
+  genuine health risk when four independent factors are multiplied together.
+the_trick: The authors define a strict multiplicative risk index RI = HA × MO × HP
+  × CA, requiring every gene to score above zero on human accessibility, mobility,
+  human pathogenicity, and clinical availability simultaneously. Because any single
+  zero factor zeroes the entire product, the formula acts as a four-gate filter that
+  eliminates genes failing even one risk criterion, reducing 2561 candidates to 607
+  genuine threats.
+counterfactual: Without the multiplicative gate, all 2561 ARGs would appear as an
+  undifferentiated threat list, making it impossible for clinicians to distinguish
+  genes that are merely abundant in the environment from those that can actually reach
+  and disable treatment for human pathogens. Risk rankings would be either too permissive
+  or too conservative to guide policy.
 enabling_conditions:
-- Comprehensive ARG annotation against CARD database across 4572 metagenomic samples from six habitat
-  types
-- 27,013 completed genomes enabling MGE-flanking analysis for mobility and pathogenicity scoring
+- Comprehensive ARG annotation against CARD database across 4572 metagenomic samples
+  from six habitat types
+- 27,013 completed genomes enabling MGE-flanking analysis for mobility and pathogenicity
+  scoring
 - Global antibiotic usage data to weight clinical availability per drug class
-- Random forest model with 18 environmental predictors for spatial extrapolation at 20′ × 20′ resolution
+- Random forest model with 18 environmental predictors for spatial extrapolation at
+  20′ × 20′ resolution
 problem_structure:
-  objects: 2561 antibiotic resistance genes annotated from 4572 metagenomic samples, each characterized
-    by four continuous risk indicators (HA, MO, HP, CA) derived from habitat abundance, MGE proximity,
-    pathogen co-occurrence, and clinical drug usage.
-  unknown: A per-gene scalar risk index (RI) that ranks ARGs by genuine human health threat, and a global
-    spatial risk map at 20′ × 20′ resolution for marine environments.
-  constraints: RI must be zero if any single indicator is zero (strict multiplicative gate). Mobility
-    is a proxy (MGE count in 5 kb flanking windows), not a measured transfer rate. Host assignment from
-    MAGs is unreliable due to composite genome assembly.
-  objective: Identify and rank the subset of ARGs that simultaneously satisfy all four risk criteria,
-    then predict their global spatial distribution using environmental covariates.
-  regime: 'Global metagenomic census regime: thousands of genes across six habitat types, ~27k completed
-    genomes, ~712 marine training samples, 18 environmental predictors at coarse 20′ × 20′ spatial resolution.'
-  invariants: An ARG with zero mobility cannot transfer between hosts regardless of abundance. An ARG
-    never detected in human-associated habitats cannot pose direct human risk. An ARG conferring resistance
-    to a drug never used clinically cannot threaten current treatment regimens.
+  objects: 2561 antibiotic resistance genes annotated from 4572 metagenomic samples,
+    each characterized by four continuous risk indicators (HA, MO, HP, CA) derived
+    from habitat abundance, MGE proximity, pathogen co-occurrence, and clinical drug
+    usage.
+  unknown: A per-gene scalar risk index (RI) that ranks ARGs by genuine human health
+    threat, and a global spatial risk map at 20′ × 20′ resolution for marine environments.
+  constraints: RI must be zero if any single indicator is zero (strict multiplicative
+    gate). Mobility is a proxy (MGE count in 5 kb flanking windows), not a measured
+    transfer rate. Host assignment from MAGs is unreliable due to composite genome
+    assembly.
+  objective: Identify and rank the subset of ARGs that simultaneously satisfy all
+    four risk criteria, then predict their global spatial distribution using environmental
+    covariates.
+  regime: 'Global metagenomic census regime: thousands of genes across six habitat
+    types, ~27k completed genomes, ~712 marine training samples, 18 environmental
+    predictors at coarse 20′ × 20′ spatial resolution.'
+  invariants: An ARG with zero mobility cannot transfer between hosts regardless of
+    abundance. An ARG never detected in human-associated habitats cannot pose direct
+    human risk. An ARG conferring resistance to a drug never used clinically cannot
+    threaten current treatment regimens.
 failed_attempts:
-- approach: Qualitative risk assessment relying on abundance counts or presence of mobile genetic elements
-    alone
+- approach: Qualitative risk assessment relying on abundance counts or presence of
+    mobile genetic elements alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Abundance alone does not equal danger; a gene could be abundant in soil but never reach
-    a human pathogen, or be mobile but confer resistance to an antibiotic never used in clinics, making
-    single-factor rankings confounded and uninformative.
+  why_it_failed: Abundance alone does not equal danger; a gene could be abundant in
+    soil but never reach a human pathogen, or be mobile but confer resistance to an
+    antibiotic never used in clinics, making single-factor rankings confounded and
+    uninformative.
   span: s:021
 - approach: Direct host prediction from metagenome-assembled genomes (MAGs)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: MAGs are composite genomes assembled from mixed communities and do not represent a single
-    microbe, leading to misleading host assignments that corrupt pathogenicity scoring.
+  why_it_failed: MAGs are composite genomes assembled from mixed communities and do
+    not represent a single microbe, leading to misleading host assignments that corrupt
+    pathogenicity scoring.
   span: s:017
-- approach: Global ARG abundance prediction using World Bank variables (Hendriksen et al.)
+- approach: Global ARG abundance prediction using World Bank variables (Hendriksen
+    et al.)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The approach estimated ARG abundance from socioeconomic variables but never translated
-    abundance into actual health risk, leaving the critical question of whether detected genes can reach
-    and disable clinical treatments unanswered.
+  why_it_failed: The approach estimated ARG abundance from socioeconomic variables
+    but never translated abundance into actual health risk, leaving the critical question
+    of whether detected genes can reach and disable clinical treatments unanswered.
   span: s:034
 operator_interface:
   requires:
-  - A set of N candidate items, each characterizable along K independent binary-or-continuous risk dimensions
-  - Each dimension must be independently measurable from a distinct data source or evidence stream
-  - At least one dimension must be capable of taking a zero (or near-zero) value to act as a hard gate
+  - A set of N candidate items, each characterizable along K independent binary-or-continuous
+    risk dimensions
+  - Each dimension must be independently measurable from a distinct data source or
+    evidence stream
+  - At least one dimension must be capable of taking a zero (or near-zero) value to
+    act as a hard gate
   produces:
-  - A strict multiplicative composite score where any single zero dimension annihilates the total score,
-    yielding a filtered subset of candidates that pass all gates simultaneously
-  - A ranked ordering of surviving candidates by composite severity, enabling quartile or percentile stratification
+  - A strict multiplicative composite score where any single zero dimension annihilates
+    the total score, yielding a filtered subset of candidates that pass all gates
+    simultaneously
+  - A ranked ordering of surviving candidates by composite severity, enabling quartile
+    or percentile stratification
   conflicts_with:
-  - When any risk dimension is systematically biased toward zero due to measurement artifacts rather than
-    true absence, the multiplicative gate will produce false negatives with no recovery path
-  - When the number of dimensions K is large and each has moderate noise, the product of K noisy factors
-    concentrates near zero, collapsing the surviving set to near-empty (multiplicative vanishing)
+  - When any risk dimension is systematically biased toward zero due to measurement
+    artifacts rather than true absence, the multiplicative gate will produce false
+    negatives with no recovery path
+  - When the number of dimensions K is large and each has moderate noise, the product
+    of K noisy factors concentrates near zero, collapsing the surviving set to near-empty
+    (multiplicative vanishing)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A strict multiplicative conjunction (logical AND via arithmetic product) of K independent
-    indicator functions, where each indicator maps a candidate item to [0,1] and any zero factor annihilates
-    the composite score, reducing an undifferentiated candidate set to only those items passing all K
-    criteria simultaneously.
+  abstract_form: 'A strict multiplicative conjunction (logical AND via arithmetic
+    product) of K independent indicator functions, where each indicator maps a candidate
+    item to [0,1] and any zero factor annihilates the composite score, reducing an
+    undifferentiated candidate set to only those items passing all K criteria simultaneously.
 
     '
-  before_state: 'A set of N candidate items, each associated with K independent risk or relevance dimensions
-    measured on [0,1], with no principled way to combine them; naive approaches either sum dimensions
-    (allowing high scores on one dimension to compensate for zero on another) or use a single dimension
-    (ignoring all others).
+  before_state: 'A set of N candidate items, each associated with K independent risk
+    or relevance dimensions measured on [0,1], with no principled way to combine them;
+    naive approaches either sum dimensions (allowing high scores on one dimension
+    to compensate for zero on another) or use a single dimension (ignoring all others).
 
     '
-  obstacle: 'Additive or single-dimension scoring conflates items that are high on one dimension but irrelevant
-    on others, producing a candidate set that is either too permissive (false positives from compensatory
-    scoring) or too narrow (false negatives from single-dimension filtering); the structural obstruction
-    is the absence of a combination rule that enforces simultaneous satisfaction of all K criteria without
-    arbitrary threshold tuning.
+  obstacle: 'Additive or single-dimension scoring conflates items that are high on
+    one dimension but irrelevant on others, producing a candidate set that is either
+    too permissive (false positives from compensatory scoring) or too narrow (false
+    negatives from single-dimension filtering); the structural obstruction is the
+    absence of a combination rule that enforces simultaneous satisfaction of all K
+    criteria without arbitrary threshold tuning.
 
     '
-  transformation: 'Compute RI = ∏_{k=1}^{K} f_k(item) where each f_k: Item → [0,1] is an independently
-    sourced indicator; the product is zero if and only if any f_k = 0, implementing a strict conjunctive
-    gate; surviving items (RI > 0) are then ranked by RI magnitude to produce a severity ordering.
+  transformation: 'Compute RI = ∏_{k=1}^{K} f_k(item) where each f_k: Item → [0,1]
+    is an independently sourced indicator; the product is zero if and only if any
+    f_k = 0, implementing a strict conjunctive gate; surviving items (RI > 0) are
+    then ranked by RI magnitude to produce a severity ordering.
 
     '
-  invariant_exploited: 'The multiplicative identity property (x · 0 = 0) acts as a hard conjunctive gate:
-    a single zero-valued factor is sufficient and necessary to annihilate the composite, encoding logical
-    AND arithmetically without threshold parameters; this exploits the ring structure of [0,1] under multiplication
-    where {0} is an absorbing element.
+  invariant_exploited: 'The multiplicative identity property (x · 0 = 0) acts as a
+    hard conjunctive gate: a single zero-valued factor is sufficient and necessary
+    to annihilate the composite, encoding logical AND arithmetically without threshold
+    parameters; this exploits the ring structure of [0,1] under multiplication where
+    {0} is an absorbing element.
 
     '
-  cost_paid: '(1) Multiplicative vanishing: with K dimensions each having moderate measurement noise or
-    systematic underestimation, the product concentrates near zero, potentially discarding true positives;
-    (2) no partial credit: items failing one criterion by a small margin are treated identically to items
-    failing all criteria; (3) dimension independence assumption: correlated dimensions double-count shared
+  cost_paid: '(1) Multiplicative vanishing: with K dimensions each having moderate
+    measurement noise or systematic underestimation, the product concentrates near
+    zero, potentially discarding true positives; (2) no partial credit: items failing
+    one criterion by a small margin are treated identically to items failing all criteria;
+    (3) dimension independence assumption: correlated dimensions double-count shared
     variance, inflating or deflating the composite unpredictably.
 
     '
   preconditions:
-  - Each of the K risk dimensions must be independently measurable from a distinct evidence source, ensuring
-    no circularity
-  - Each dimension must be capable of taking a true zero (not merely a low value) when the relevant criterion
-    is definitively absent, so the absorbing-element gate fires correctly
-  - The K dimensions must be conceptually orthogonal (or near-orthogonal) so that multiplicative combination
-    does not systematically over-penalize correlated factors
+  - Each of the K risk dimensions must be independently measurable from a distinct
+    evidence source, ensuring no circularity
+  - Each dimension must be capable of taking a true zero (not merely a low value)
+    when the relevant criterion is definitively absent, so the absorbing-element gate
+    fires correctly
+  - The K dimensions must be conceptually orthogonal (or near-orthogonal) so that
+    multiplicative combination does not systematically over-penalize correlated factors
   failure_modes:
-  - If a dimension is systematically zero due to measurement artifacts (e.g., incomplete reference databases
-    causing false zeros in one indicator), the multiplicative gate produces irrecoverable false negatives
-  - If the true risk is conjunctive but one dimension is measured as a continuous proxy rather than a
-    near-binary gate, the product becomes dominated by the dimension with the smallest values, effectively
-    reducing to a single-dimension ranking
-  - If K is large and each f_k has mean μ < 1, the expected composite score μ^K decays exponentially,
-    collapsing the surviving set to near-empty regardless of true risk prevalence
+  - If a dimension is systematically zero due to measurement artifacts (e.g., incomplete
+    reference databases causing false zeros in one indicator), the multiplicative
+    gate produces irrecoverable false negatives
+  - If the true risk is conjunctive but one dimension is measured as a continuous
+    proxy rather than a near-binary gate, the product becomes dominated by the dimension
+    with the smallest values, effectively reducing to a single-dimension ranking
+  - If K is large and each f_k has mean μ < 1, the expected composite score μ^K decays
+    exponentially, collapsing the surviving set to near-empty regardless of true risk
+    prevalence
 sources:
 - id: PMC-8943045
   title: Assessment of global health risk of antibiotic resistance genes
@@ -147,7 +173,19 @@ uses:
 breaks_obstacle:
 - undifferentiated-abundance-as-risk-conflation
 - single-dimension-risk-assessment-blindness
-depends_on: []
+depends_on:
+- id: W3157632309
+  span: s:027
+- id: W2015053255
+  span: s:027
+- id: ARXIV-1810.03596
+  span: s:027
+- id: W2002570697
+  span: s:027
+- id: W2883478268
+  span: s:027
+- id: ARXIV-0904.2853
+  span: s:015
 combines_with: []
 provenance:
   memory_snapshot_sha: 4d1a1ec02707

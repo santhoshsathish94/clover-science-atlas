@@ -12,133 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 7eec4ed7818711c17c9b7de034ebaf2623125dc174a2748c063d2a9489088cd9
-one_sentence_insight: Partitioning Earth's land into 846 ecoregions and scoring each against a 50% protection
-  threshold revealed that 24% are already beyond saving while 37% can still reach the goal.
-the_trick: The authors revised the 2001 global ecoregion map into Ecoregions2017©Resolve (846 ecoregions
-  across 14 biomes) and measured, for each ecoregion, the fraction of area under formal protection and
-  the fraction of remaining natural habitat. Summing these two fractions and comparing against fixed thresholds
-  (50% and 20%) sorted every ecoregion into one of four actionable categories, converting a vague global
+one_sentence_insight: Partitioning Earth's land into 846 ecoregions and scoring each
+  against a 50% protection threshold revealed that 24% are already beyond saving while
+  37% can still reach the goal.
+the_trick: The authors revised the 2001 global ecoregion map into Ecoregions2017©Resolve
+  (846 ecoregions across 14 biomes) and measured, for each ecoregion, the fraction
+  of area under formal protection and the fraction of remaining natural habitat. Summing
+  these two fractions and comparing against fixed thresholds (50% and 20%) sorted
+  every ecoregion into one of four actionable categories, converting a vague global
   aspiration into a concrete, auditable scorecard.
-counterfactual: Without the ecoregion-level scorecard, the aggregate global figure of roughly 15% protected
-  land would have masked the fact that 207 ecoregions have lost an average of 96% of their natural habitat,
-  rendering the conservation crisis invisible at continental scale.
+counterfactual: Without the ecoregion-level scorecard, the aggregate global figure
+  of roughly 15% protected land would have masked the fact that 207 ecoregions have
+  lost an average of 96% of their natural habitat, rendering the conservation crisis
+  invisible at continental scale.
 enabling_conditions:
-- Revised high-resolution global ecoregion map (Ecoregions2017©Resolve) covering 846 terrestrial ecoregions
-  across 14 biomes
-- World Database of Protected Areas providing spatial extent of IUCN categories I–VI plus community conservancies
-  and aboriginal lands
-- Hansen tree-cover maps for forested ecoregions and Anthromes exclusion for nonforested ecoregions to
-  quantify remaining natural habitat
-- Simple two-variable classification rule (protected fraction p, remaining habitat fraction h) with fixed
-  thresholds at 50% and 20%
+- Revised high-resolution global ecoregion map (Ecoregions2017©Resolve) covering 846
+  terrestrial ecoregions across 14 biomes
+- World Database of Protected Areas providing spatial extent of IUCN categories I–VI
+  plus community conservancies and aboriginal lands
+- Hansen tree-cover maps for forested ecoregions and Anthromes exclusion for nonforested
+  ecoregions to quantify remaining natural habitat
+- Simple two-variable classification rule (protected fraction p, remaining habitat
+  fraction h) with fixed thresholds at 50% and 20%
 problem_structure:
-  objects: '846 terrestrial ecoregions, each a spatial polygon nested within one of 14 biomes, characterized
-    by two scalar fractions: protected-area fraction (p) and remaining-natural-habitat fraction (h).'
-  unknown: For each ecoregion, the protection-status category (Half Protected, Could Reach Half, Could
-    Recover, or Imperiled) determined by the pair (p, h) and its thresholds.
-  constraints: Protected area and remaining natural habitat are mutually exclusive spatial extents within
-    each ecoregion; their sum p + h cannot exceed 1.0. Categories are defined by hard thresholds at p
-    = 0.50 and s = p + h at 0.50 and 0.20.
-  objective: Classify every ecoregion into one of four conservation-status categories and aggregate results
-    by biome to identify which regions can still reach 50% protection and which are already lost.
-  regime: Global terrestrial scale with 846 discrete spatial units; each unit is a finite polygon with
-    measurable area fractions, not a continuous field.
-  invariants: The total area of each ecoregion is fixed; the sum of protected area plus remaining natural
-    habitat is bounded above by 1.0; biome membership is fixed by the ecoregion map.
+  objects: '846 terrestrial ecoregions, each a spatial polygon nested within one of
+    14 biomes, characterized by two scalar fractions: protected-area fraction (p)
+    and remaining-natural-habitat fraction (h).'
+  unknown: For each ecoregion, the protection-status category (Half Protected, Could
+    Reach Half, Could Recover, or Imperiled) determined by the pair (p, h) and its
+    thresholds.
+  constraints: Protected area and remaining natural habitat are mutually exclusive
+    spatial extents within each ecoregion; their sum p + h cannot exceed 1.0. Categories
+    are defined by hard thresholds at p = 0.50 and s = p + h at 0.50 and 0.20.
+  objective: Classify every ecoregion into one of four conservation-status categories
+    and aggregate results by biome to identify which regions can still reach 50% protection
+    and which are already lost.
+  regime: Global terrestrial scale with 846 discrete spatial units; each unit is a
+    finite polygon with measurable area fractions, not a continuous field.
+  invariants: The total area of each ecoregion is fixed; the sum of protected area
+    plus remaining natural habitat is bounded above by 1.0; biome membership is fixed
+    by the ecoregion map.
 failed_attempts:
 - approach: Aggregate global percentage of land protected (single-number metric)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The aggregate figure of approximately 15% of global land protected concealed enormous
-    variation across biomes and ecoregions, making it impossible to distinguish ecoregions that merely
-    needed modest expansion from those where 96% of natural habitat had already been converted to anthropogenic
-    land use.
+  why_it_failed: The aggregate figure of approximately 15% of global land protected
+    concealed enormous variation across biomes and ecoregions, making it impossible
+    to distinguish ecoregions that merely needed modest expansion from those where
+    96% of natural habitat had already been converted to anthropogenic land use.
   span: s:003
 - approach: Aichi Target 11 at 17% protection as a policy benchmark
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The 17% target was achievable but was not derived from a science-based analysis of what
-    level of protection is needed to represent all species and ecosystems, leaving it insufficient as
-    a conservation goal.
+  why_it_failed: The 17% target was achievable but was not derived from a science-based
+    analysis of what level of protection is needed to represent all species and ecosystems,
+    leaving it insufficient as a conservation goal.
   span: s:004
 - approach: Pre-2017 global ecoregion map (2001 version) without revision
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The 2001 ecoregion map contained inaccuracies in four regions—the Arabian Peninsula,
-    some arid and drier ecoregions of Africa, Antarctica, and the southeastern United States—meaning the
-    spatial substrate itself was unreliable for fine-scale conservation assessment.
+  why_it_failed: The 2001 ecoregion map contained inaccuracies in four regions—the
+    Arabian Peninsula, some arid and drier ecoregions of Africa, Antarctica, and the
+    southeastern United States—meaning the spatial substrate itself was unreliable
+    for fine-scale conservation assessment.
   span: s:012
 operator_interface:
   requires:
-  - A partition of the domain into a fixed finite set of mutually exclusive and exhaustive units
-  - Two independently measurable per-unit quantities whose sum is bounded and comparable to a fixed threshold
-  - A revised spatial substrate (partition boundaries updated to current state of knowledge)
+  - A partition of the domain into a fixed finite set of mutually exclusive and exhaustive
+    units
+  - Two independently measurable per-unit quantities whose sum is bounded and comparable
+    to a fixed threshold
+  - A revised spatial substrate (partition boundaries updated to current state of
+    knowledge)
   produces:
-  - A per-unit categorical status label derived from a piecewise threshold function of two summed measures
-  - An aggregate distribution of unit counts across categories, exposing heterogeneity masked by global
-    averages
+  - A per-unit categorical status label derived from a piecewise threshold function
+    of two summed measures
+  - An aggregate distribution of unit counts across categories, exposing heterogeneity
+    masked by global averages
   conflicts_with:
-  - When units are not spatially contiguous or when boundary revision is impossible, the partition substrate
-    is invalid
-  - When the two per-unit measures cannot be independently quantified at the partition resolution, the
-    classification collapses
+  - When units are not spatially contiguous or when boundary revision is impossible,
+    the partition substrate is invalid
+  - When the two per-unit measures cannot be independently quantified at the partition
+    resolution, the classification collapses
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a heterogeneous domain into a fixed finite set of mutually exclusive units,
-    measure two complementary per-unit quantities, sum them, and apply a piecewise threshold function
-    to assign each unit a discrete status category, thereby replacing a single aggregate metric with a
-    per-unit diagnostic scorecard that exposes hidden heterogeneity.
+  abstract_form: 'Partition a heterogeneous domain into a fixed finite set of mutually
+    exclusive units, measure two complementary per-unit quantities, sum them, and
+    apply a piecewise threshold function to assign each unit a discrete status category,
+    thereby replacing a single aggregate metric with a per-unit diagnostic scorecard
+    that exposes hidden heterogeneity.
 
     '
-  before_state: 'A heterogeneous domain assessed only by a single global aggregate metric (e.g., total
-    fraction protected), which obscures wide variation across sub-regions and makes it impossible to distinguish
-    units that are near-target from units that have already collapsed.
+  before_state: 'A heterogeneous domain assessed only by a single global aggregate
+    metric (e.g., total fraction protected), which obscures wide variation across
+    sub-regions and makes it impossible to distinguish units that are near-target
+    from units that have already collapsed.
 
     '
-  obstacle: 'The aggregate metric is a single scalar that averages over enormous sub-regional variation;
-    no existing framework simultaneously measures two complementary per-unit quantities at a resolution
-    fine enough to classify each unit''s status relative to a fixed target, leaving the conservation (or
-    analogous) crisis invisible at the scale where action is needed.
+  obstacle: 'The aggregate metric is a single scalar that averages over enormous sub-regional
+    variation; no existing framework simultaneously measures two complementary per-unit
+    quantities at a resolution fine enough to classify each unit''s status relative
+    to a fixed target, leaving the conservation (or analogous) crisis invisible at
+    the scale where action is needed.
 
     '
-  transformation: '(1) Revise the partition into N mutually exclusive, exhaustive units. (2) For each
-    unit u, independently measure quantity A(u) (e.g., already-protected fraction) and quantity B(u) (e.g.,
-    remaining natural fraction). (3) Compute S(u) = A(u) + B(u). (4) Apply a piecewise threshold function
-    f(S, A) mapping each unit to one of K discrete categories based on fixed cutoffs on S and A. (5) Tabulate
-    the distribution of unit counts across categories, optionally aggregated by a higher-level grouping.
+  transformation: '(1) Revise the partition into N mutually exclusive, exhaustive
+    units. (2) For each unit u, independently measure quantity A(u) (e.g., already-protected
+    fraction) and quantity B(u) (e.g., remaining natural fraction). (3) Compute S(u)
+    = A(u) + B(u). (4) Apply a piecewise threshold function f(S, A) mapping each unit
+    to one of K discrete categories based on fixed cutoffs on S and A. (5) Tabulate
+    the distribution of unit counts across categories, optionally aggregated by a
+    higher-level grouping.
 
     '
-  invariant_exploited: 'Additivity of the two per-unit measures: the sum S(u) = A(u) + B(u) is a meaningful
-    upper bound on the total fraction of the unit that is or could be in a desired state, because A and
-    B are disjoint by construction (protected area is a subset of the unit, remaining habitat is outside
-    protected area). This additivity allows a single scalar threshold to partition units into actionable
+  invariant_exploited: 'Additivity of the two per-unit measures: the sum S(u) = A(u)
+    + B(u) is a meaningful upper bound on the total fraction of the unit that is or
+    could be in a desired state, because A and B are disjoint by construction (protected
+    area is a subset of the unit, remaining habitat is outside protected area). This
+    additivity allows a single scalar threshold to partition units into actionable
     categories.
 
     '
-  cost_paid: 'Requires a revised, authoritative partition (spatial substrate) that must be maintained
-    and updated; the two per-unit measures must each be independently quantified at the partition resolution,
-    doubling measurement effort; the piecewise threshold function introduces boundary sensitivity near
-    cutoff values (units just above or below a threshold may receive qualitatively different labels);
-    the framework is necessary but not sufficient—it cannot capture within-unit heterogeneity, quality
+  cost_paid: 'Requires a revised, authoritative partition (spatial substrate) that
+    must be maintained and updated; the two per-unit measures must each be independently
+    quantified at the partition resolution, doubling measurement effort; the piecewise
+    threshold function introduces boundary sensitivity near cutoff values (units just
+    above or below a threshold may receive qualitatively different labels); the framework
+    is necessary but not sufficient—it cannot capture within-unit heterogeneity, quality
     of management, or fine-scale endemism.
 
     '
   preconditions:
-  - The domain admits a partition into a fixed finite set of mutually exclusive and exhaustive units at
-    a resolution finer than the aggregate but coarser than individual elements
-  - Two per-unit quantities can be independently measured and are disjoint (their sum does not double-count)
-  - A fixed, externally justified threshold exists against which the summed quantity is compared
-  - The partition boundaries are revised to reflect current state of knowledge before measurement
+  - The domain admits a partition into a fixed finite set of mutually exclusive and
+    exhaustive units at a resolution finer than the aggregate but coarser than individual
+    elements
+  - Two per-unit quantities can be independently measured and are disjoint (their
+    sum does not double-count)
+  - A fixed, externally justified threshold exists against which the summed quantity
+    is compared
+  - The partition boundaries are revised to reflect current state of knowledge before
+    measurement
   failure_modes:
-  - When the partition is stale or inaccurate, units are misclassified and the scorecard misleads
-  - When one of the two per-unit measures is systematically overestimated (e.g., paper parks counted as
-    protected), the classification overstates progress
-  - When within-unit heterogeneity is extreme (e.g., high endemism concentrated in a small sub-area),
-    the unit-level average underestimates the crisis
-  - When the two measures are not truly disjoint (overlap or double-counting), the sum S(u) exceeds the
-    true fraction and thresholds become invalid
-  - When the domain is too heterogeneous for any single partition to be meaningful (e.g., transitional
-    zones between units), boundary effects dominate
+  - When the partition is stale or inaccurate, units are misclassified and the scorecard
+    misleads
+  - When one of the two per-unit measures is systematically overestimated (e.g., paper
+    parks counted as protected), the classification overstates progress
+  - When within-unit heterogeneity is extreme (e.g., high endemism concentrated in
+    a small sub-area), the unit-level average underestimates the crisis
+  - When the two measures are not truly disjoint (overlap or double-counting), the
+    sum S(u) exceeds the true fraction and thresholds become invalid
+  - When the domain is too heterogeneous for any single partition to be meaningful
+    (e.g., transitional zones between units), boundary effects dominate
 sources:
 - id: PMC-5451287
   title: An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm
@@ -152,7 +176,9 @@ uses:
 breaks_obstacle:
 - aggregate-metric-conceals-unit-level-crisis
 - no-unified-framework-for-unit-scale-assessment
-depends_on: []
+depends_on:
+- id: W2106963750
+  span: s:025
 combines_with: []
 provenance:
   memory_snapshot_sha: a9b37a1c2c03

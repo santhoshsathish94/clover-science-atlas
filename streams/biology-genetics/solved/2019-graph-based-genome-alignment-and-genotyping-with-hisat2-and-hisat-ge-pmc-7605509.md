@@ -12,127 +12,147 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0da939d280fddc9d524d45dc511b6dbdf960ea2b4acb4824d1f84b99b7032727
-one_sentence_insight: Embedding known genomic variants into a graph-based Burrows-Wheeler index lets HISAT2
-  align reads faster and more accurately than linear-reference aligners using only 6.2 GB of memory.
-the_trick: Convert the genome-plus-variants graph into a prefix-sorted graph and build a Hierarchical
-  Graph FM (HGFM) index composed of a global index plus thousands of small ~57 Kb local indexes that fit
-  within CPU cache memory. This enables fast lookup via the LF mapping property, which implicitly reconstructs
-  edge information without storing explicit edge lists, while repeat sequences are collapsed into single
-  representatives to further reduce memory and alignment overhead.
-counterfactual: Without the graph representation, reads containing known SNPs would incur edit-distance
-  penalties during alignment against the linear reference, reducing sensitivity—especially in highly polymorphic
-  regions like HLA genes where HISAT2 maps up to twice as many reads as Bowtie2. Without the hierarchical
-  cache-friendly index structure, the search would degrade to the speed of a monolithic global index,
+one_sentence_insight: Embedding known genomic variants into a graph-based Burrows-Wheeler
+  index lets HISAT2 align reads faster and more accurately than linear-reference aligners
+  using only 6.2 GB of memory.
+the_trick: Convert the genome-plus-variants graph into a prefix-sorted graph and build
+  a Hierarchical Graph FM (HGFM) index composed of a global index plus thousands of
+  small ~57 Kb local indexes that fit within CPU cache memory. This enables fast lookup
+  via the LF mapping property, which implicitly reconstructs edge information without
+  storing explicit edge lists, while repeat sequences are collapsed into single representatives
+  to further reduce memory and alignment overhead.
+counterfactual: Without the graph representation, reads containing known SNPs would
+  incur edit-distance penalties during alignment against the linear reference, reducing
+  sensitivity—especially in highly polymorphic regions like HLA genes where HISAT2
+  maps up to twice as many reads as Bowtie2. Without the hierarchical cache-friendly
+  index structure, the search would degrade to the speed of a monolithic global index,
   losing the performance advantage over graph-based tools like vg.
 enabling_conditions:
-- A comprehensive catalogue of known small genomic variants (SNPs, small indels) from databases like dbSNP
-  and dbVar is available to embed into the graph.
-- The Burrows-Wheeler Transform and LF mapping property can be extended to graph-structured data via prefix-sorted
-  graph construction (Sirén et al. method).
-- Local indexes of ~57 Kb fit within CPU cache, making the hierarchical lookup dramatically faster than
-  a single global index.
-- Identical repetitive sequences can be collapsed into single representatives without losing alignment
-  correctness, reducing output file sizes by ~10×.
+- A comprehensive catalogue of known small genomic variants (SNPs, small indels) from
+  databases like dbSNP and dbVar is available to embed into the graph.
+- The Burrows-Wheeler Transform and LF mapping property can be extended to graph-structured
+  data via prefix-sorted graph construction (Sirén et al. method).
+- Local indexes of ~57 Kb fit within CPU cache, making the hierarchical lookup dramatically
+  faster than a single global index.
+- Identical repetitive sequences can be collapsed into single representatives without
+  losing alignment correctness, reducing output file sizes by ~10×.
 problem_structure:
-  objects: A reference genome represented as a directed graph where nodes are bases and edges encode adjacency,
-    augmented with alternative paths for known insertions, deletions, and SNPs. Sequencing reads are short
-    strings (e.g., 100 bp) sampled from individual genomes.
-  unknown: The optimal alignment (mapping) of each sequencing read to its most likely origin path through
-    the genome graph, and optionally the genotype (allele pair) at polymorphic loci such as HLA genes.
-  constraints: The index must fit within available RAM (target ~6 GB for the full human genome plus ~14.5
-    million variants). Search must run at tens of thousands of read-pairs per second. The graph must encode
-    all known small variants without requiring dynamic programming for each mismatch.
-  objective: Maximize alignment sensitivity (fraction of reads correctly mapped) while maintaining throughput
-    (reads per second) and memory usage comparable to linear-reference aligners, and enable accurate HLA
-    genotyping from whole-genome sequencing data.
-  regime: 'Whole-genome sequencing scale: ~3 billion base pairs of reference genome, ~110 million known
-    SNPs, tens of millions of reads per sample, on a single desktop machine with ~16 GB RAM.'
-  invariants: The LF mapping is a valid permutation (each index used exactly once), preserving the Burrows-Wheeler
-    invertibility property on the graph. The prefix-sorted graph ordering is deterministic and lexicographic,
-    ensuring reproducible index construction and search.
+  objects: A reference genome represented as a directed graph where nodes are bases
+    and edges encode adjacency, augmented with alternative paths for known insertions,
+    deletions, and SNPs. Sequencing reads are short strings (e.g., 100 bp) sampled
+    from individual genomes.
+  unknown: The optimal alignment (mapping) of each sequencing read to its most likely
+    origin path through the genome graph, and optionally the genotype (allele pair)
+    at polymorphic loci such as HLA genes.
+  constraints: The index must fit within available RAM (target ~6 GB for the full
+    human genome plus ~14.5 million variants). Search must run at tens of thousands
+    of read-pairs per second. The graph must encode all known small variants without
+    requiring dynamic programming for each mismatch.
+  objective: Maximize alignment sensitivity (fraction of reads correctly mapped) while
+    maintaining throughput (reads per second) and memory usage comparable to linear-reference
+    aligners, and enable accurate HLA genotyping from whole-genome sequencing data.
+  regime: 'Whole-genome sequencing scale: ~3 billion base pairs of reference genome,
+    ~110 million known SNPs, tens of millions of reads per sample, on a single desktop
+    machine with ~16 GB RAM.'
+  invariants: The LF mapping is a valid permutation (each index used exactly once),
+    preserving the Burrows-Wheeler invertibility property on the graph. The prefix-sorted
+    graph ordering is deterministic and lexicographic, ensuring reproducible index
+    construction and search.
 failed_attempts:
-- approach: Linear-reference aligners (BWA-mem, Bowtie2) using dynamic programming and seed chaining against
-    a single reference genome
+- approach: Linear-reference aligners (BWA-mem, Bowtie2) using dynamic programming
+    and seed chaining against a single reference genome
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These aligners rely on a single linear reference genome and must use time-consuming alignment
-    algorithms to handle mismatches caused by sequence variation, making them unable to natively incorporate
-    population-level variants into their search structure.
+  why_it_failed: These aligners rely on a single linear reference genome and must
+    use time-consuming alignment algorithms to handle mismatches caused by sequence
+    variation, making them unable to natively incorporate population-level variants
+    into their search structure.
   span: s:024
 - approach: Graph-based alternative vg using memory-demanding k-mer based indexes
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The vg tool's k-mer based graph index requires 29 GB of RAM—far more than what a conventional
-    desktop provides—and processes only 1,012–1,346 read pairs per second, making it impractical for routine
-    use.
+  why_it_failed: The vg tool's k-mer based graph index requires 29 GB of RAM—far more
+    than what a conventional desktop provides—and processes only 1,012–1,346 read
+    pairs per second, making it impractical for routine use.
   span: s:022
 - approach: HISAT (predecessor of HISAT2) using a linear Burrows-Wheeler index
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: HISAT used a linear index and could not natively incorporate population-level variants
-    into its search structure, limiting its ability to improve alignment accuracy in polymorphic regions.
+  why_it_failed: HISAT used a linear index and could not natively incorporate population-level
+    variants into its search structure, limiting its ability to improve alignment
+    accuracy in polymorphic regions.
   span: s:006
 operator_interface:
   requires:
-  - A reference sequence representable as a directed graph with alternative paths for known variants
+  - A reference sequence representable as a directed graph with alternative paths
+    for known variants
   - A catalogue of known small variants (SNPs, small indels) to embed as graph branches
   - Sufficient memory to hold a global index plus thousands of cache-sized local sub-indexes
   produces:
-  - A compressed searchable index supporting fast read alignment with built-in variant tolerance
-  - Alignment sensitivity exceeding linear-reference aligners on polymorphic regions at comparable memory
-    footprint
+  - A compressed searchable index supporting fast read alignment with built-in variant
+    tolerance
+  - Alignment sensitivity exceeding linear-reference aligners on polymorphic regions
+    at comparable memory footprint
   - Per-locus genotype calls from aligned reads via k-mer assembly graph decomposition
   conflicts_with:
-  - Structural variants (long insertions, inversions, large deletions) not representable as small graph
-    branches
-  - Regions requiring read lengths shorter than the local sub-index window for complete haplotype resolution
+  - Structural variants (long insertions, inversions, large deletions) not representable
+    as small graph branches
+  - Regions requiring read lengths shorter than the local sub-index window for complete
+    haplotype resolution
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A global search structure augmented with known alternative paths is decomposed into
-    a hierarchy of cache-sized local sub-indexes, each independently searchable, while identical repetitive
-    substructures are collapsed into a single representative to reduce search space.
+  abstract_form: 'A global search structure augmented with known alternative paths
+    is decomposed into a hierarchy of cache-sized local sub-indexes, each independently
+    searchable, while identical repetitive substructures are collapsed into a single
+    representative to reduce search space.
 
     '
-  before_state: 'A large structured search space containing a reference sequence plus a catalogue of known
-    small variations, where direct linear search against the reference incurs false penalties for legitimate
-    variations, and graph-based alternatives require memory far exceeding available resources.
+  before_state: 'A large structured search space containing a reference sequence plus
+    a catalogue of known small variations, where direct linear search against the
+    reference incurs false penalties for legitimate variations, and graph-based alternatives
+    require memory far exceeding available resources.
 
     '
-  obstacle: 'The search space is too large and too variant-rich for a single flat index to handle efficiently:
-    a linear index cannot represent known alternatives (causing false mismatches), while a full graph
-    index exceeds available memory by an order of magnitude.
+  obstacle: 'The search space is too large and too variant-rich for a single flat
+    index to handle efficiently: a linear index cannot represent known alternatives
+    (causing false mismatches), while a full graph index exceeds available memory
+    by an order of magnitude.
 
     '
-  transformation: '(1) Embed known variations as alternative paths in a graph over the reference. (2)
-    Convert the graph into a lexicographically prefix-sorted table via a Last-First mapping that implicitly
-    encodes adjacency without explicit edge storage. (3) Partition the sorted table into thousands of
-    small blocks (~57 Kb) that each fit within CPU cache, forming a hierarchical index with a global layer
-    and local layers. (4) Collapse identical repetitive substructures into a single representative, reducing
-    the effective search space.
+  transformation: '(1) Embed known variations as alternative paths in a graph over
+    the reference. (2) Convert the graph into a lexicographically prefix-sorted table
+    via a Last-First mapping that implicitly encodes adjacency without explicit edge
+    storage. (3) Partition the sorted table into thousands of small blocks (~57 Kb)
+    that each fit within CPU cache, forming a hierarchical index with a global layer
+    and local layers. (4) Collapse identical repetitive substructures into a single
+    representative, reducing the effective search space.
 
     '
-  invariant_exploited: 'The Last-First (LF) mapping property: the i-th occurrence of a label in the last
-    column of a prefix-sorted table corresponds to the i-th occurrence of that label in the first column,
-    enabling implicit reconstruction of graph adjacency from a flat sorted table without storing explicit
-    edges.
+  invariant_exploited: 'The Last-First (LF) mapping property: the i-th occurrence
+    of a label in the last column of a prefix-sorted table corresponds to the i-th
+    occurrence of that label in the first column, enabling implicit reconstruction
+    of graph adjacency from a flat sorted table without storing explicit edges.
 
     '
-  cost_paid: 'Index construction time proportional to the total number of variant paths; memory overhead
-    of storing thousands of local sub-indexes plus a global index (6.2 GB for the full human genome with
-    ~14.5 million variants); inability to represent structural variants beyond small indels and SNPs.
+  cost_paid: 'Index construction time proportional to the total number of variant
+    paths; memory overhead of storing thousands of local sub-indexes plus a global
+    index (6.2 GB for the full human genome with ~14.5 million variants); inability
+    to represent structural variants beyond small indels and SNPs.
 
     '
   preconditions:
-  - A reference sequence that can be extended into a graph with alternative paths for known small variants
+  - A reference sequence that can be extended into a graph with alternative paths
+    for known small variants
   - A known catalogue of small variants (SNPs, short indels) to embed as graph branches
-  - Read lengths compatible with the local sub-index window size for complete local alignment
+  - Read lengths compatible with the local sub-index window size for complete local
+    alignment
   failure_modes:
-  - Structural variants (long insertions, inversions, large deletions) cannot be embedded as graph branches
-    and are missed
-  - Highly fragmented haplotype assemblies in extremely polymorphic regions when read length is insufficient
-    to span the full variant-dense locus
-  - Regions with excessive variant density may produce graph structures too complex for the fixed-size
-    local sub-index window to capture efficiently
+  - Structural variants (long insertions, inversions, large deletions) cannot be embedded
+    as graph branches and are missed
+  - Highly fragmented haplotype assemblies in extremely polymorphic regions when read
+    length is insufficient to span the full variant-dense locus
+  - Regions with excessive variant density may produce graph structures too complex
+    for the fixed-size local sub-index window to capture efficiently
 sources:
 - id: PMC-7605509
   title: Graph-based genome alignment and genotyping with HISAT2 and HISAT-genotype
@@ -147,7 +167,19 @@ uses:
 breaks_obstacle:
 - variant-blind-linear-reference-alignment
 - graph-index-memory-explosion
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:051
+- id: ARXIV-1011.0765
+  span: s:051
+- id: ARXIV-1111.2998
+  span: s:051
+- id: PMC-3322381
+  span: s:051
+- id: PMC-3795411
+  span: s:051
+- id: PMC-4481139
+  span: s:051
 combines_with:
 - PMC-2723002
 provenance:

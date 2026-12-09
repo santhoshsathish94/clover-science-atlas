@@ -12,138 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7f506627b7f5209430ffc7fe8e98cf3db7396ed067d72bfa002fa1ee9c06168d
-one_sentence_insight: Tumour exosomes carry organ-specific integrin codes (α6β4/α6β1 for lung, αvβ5 for
-  liver) that act as molecular address labels, directing exosome fusion to specific organs and pre-conditioning
-  metastatic niches before cancer cells arrive.
-the_trick: The authors systematically profiled the exosomal surface proteome across dozens of organotropic
-  tumour models, identifying that specific integrin pairs are differentially enriched on exosomes from
-  lung-tropic versus liver-tropic cancers. They then causally validated this by knocking down individual
-  integrins or blocking their ligand-binding sites with peptides, demonstrating that organ-specific exosome
+one_sentence_insight: Tumour exosomes carry organ-specific integrin codes (α6β4/α6β1
+  for lung, αvβ5 for liver) that act as molecular address labels, directing exosome
+  fusion to specific organs and pre-conditioning metastatic niches before cancer cells
+  arrive.
+the_trick: The authors systematically profiled the exosomal surface proteome across
+  dozens of organotropic tumour models, identifying that specific integrin pairs are
+  differentially enriched on exosomes from lung-tropic versus liver-tropic cancers.
+  They then causally validated this by knocking down individual integrins or blocking
+  their ligand-binding sites with peptides, demonstrating that organ-specific exosome
   uptake — and therefore pre-metastatic niche formation — is redirected or abolished.
-counterfactual: Without exosomal integrin addressing, tumour cells would still disseminate through the
-  circulation, but the exosome-educated pre-metastatic niche would fail to form at specific distant organs,
-  leaving Paget's 1889 seed-and-soil hypothesis mechanistically unexplained and organ-specific metastatic
-  patterns unpredictable.
+counterfactual: Without exosomal integrin addressing, tumour cells would still disseminate
+  through the circulation, but the exosome-educated pre-metastatic niche would fail
+  to form at specific distant organs, leaving Paget's 1889 seed-and-soil hypothesis
+  mechanistically unexplained and organ-specific metastatic patterns unpredictable.
 enabling_conditions:
-- Sequential ultracentrifugation protocol enabling pure exosome isolation from conditioned tumour media
-- Near-infrared and red fluorescent labelling (PKH26, PKH67, FM1-43FX) permitting in vivo tracking of
-  exosome biodistribution
-- Quantitative mass spectrometry capable of resolving low-abundance integrin species on nanoscale vesicles
-- Orthotopic and experimental metastasis assays in immunocompromised mice to measure functional consequences
-  of exosome uptake
-- shRNA knockdown and peptide-blocking reagents (HYD-1, RGD) to causally test integrin dependence
-- Multi-institutional clinical plasma cohorts enabling biomarker validation of exosomal integrin signatures
+- Sequential ultracentrifugation protocol enabling pure exosome isolation from conditioned
+  tumour media
+- Near-infrared and red fluorescent labelling (PKH26, PKH67, FM1-43FX) permitting
+  in vivo tracking of exosome biodistribution
+- Quantitative mass spectrometry capable of resolving low-abundance integrin species
+  on nanoscale vesicles
+- Orthotopic and experimental metastasis assays in immunocompromised mice to measure
+  functional consequences of exosome uptake
+- shRNA knockdown and peptide-blocking reagents (HYD-1, RGD) to causally test integrin
+  dependence
+- Multi-institutional clinical plasma cohorts enabling biomarker validation of exosomal
+  integrin signatures
 problem_structure:
-  objects: Exosome subpopulations (30–100 nm membrane vesicles) carrying distinct surface integrin pairs
-    (α6β4, α6β1, αvβ5), organ-resident recipient cell types (lung fibroblasts, Kupffer cells, epithelial
-    cells), and parent tumour cell lines with established organotropic metastatic behaviour.
-  unknown: The molecular identity of exosomal surface determinants that dictate organ-specific exosome
-    uptake and pre-metastatic niche formation, and the causal map from integrin expression pattern to
-    metastatic organ tropism.
-  constraints: Exosome surface proteins are a finite, measurable set; organotropism must hold across multiple
-    independent tumour models; integrin knockdown must reduce uptake without abolishing exosome secretion
-    entirely; recipient cell-type specificity must be demonstrated at single-cell resolution.
-  objective: Identify and causally validate exosomal integrin codes that predict and direct organ-specific
-    metastasis, establishing a mechanistic molecular basis for Paget's seed-and-soil hypothesis.
-  regime: In vivo murine metastasis models spanning eight cancer types and 28 organ-specific cell lines,
-    with clinical validation across five institutional patient cohorts.
-  invariants: Exosome size range (30–100 nm) and membrane composition are conserved across tumour types;
-    the parent tumour's organotropic metastatic pattern is preserved in its exosome biodistribution; integrin
-    expression on exosomes is stable and heritable across sub-line derivation.
+  objects: Exosome subpopulations (30–100 nm membrane vesicles) carrying distinct
+    surface integrin pairs (α6β4, α6β1, αvβ5), organ-resident recipient cell types
+    (lung fibroblasts, Kupffer cells, epithelial cells), and parent tumour cell lines
+    with established organotropic metastatic behaviour.
+  unknown: The molecular identity of exosomal surface determinants that dictate organ-specific
+    exosome uptake and pre-metastatic niche formation, and the causal map from integrin
+    expression pattern to metastatic organ tropism.
+  constraints: Exosome surface proteins are a finite, measurable set; organotropism
+    must hold across multiple independent tumour models; integrin knockdown must reduce
+    uptake without abolishing exosome secretion entirely; recipient cell-type specificity
+    must be demonstrated at single-cell resolution.
+  objective: Identify and causally validate exosomal integrin codes that predict and
+    direct organ-specific metastasis, establishing a mechanistic molecular basis for
+    Paget's seed-and-soil hypothesis.
+  regime: In vivo murine metastasis models spanning eight cancer types and 28 organ-specific
+    cell lines, with clinical validation across five institutional patient cohorts.
+  invariants: Exosome size range (30–100 nm) and membrane composition are conserved
+    across tumour types; the parent tumour's organotropic metastatic pattern is preserved
+    in its exosome biodistribution; integrin expression on exosomes is stable and
+    heritable across sub-line derivation.
 failed_attempts:
 - approach: Chemokine receptor/ligand axis analysis (CXCR4–CXCL12, CCR7–CCL21)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Chemokine receptor axes offered partial explanations for lymph node or lung colonization
-    but could not account for the full repertoire of organ-specific metastatic patterns across diverse
-    tumour types, leaving most organotropism unexplained.
+  why_it_failed: Chemokine receptor axes offered partial explanations for lymph node
+    or lung colonization but could not account for the full repertoire of organ-specific
+    metastatic patterns across diverse tumour types, leaving most organotropism unexplained.
   span: s:003
 - approach: Intrinsic cancer-cell genetic determinants of organotropism
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior research concentrated almost exclusively on cell-intrinsic genes and pathways within
-    the cancer cell itself, overlooking the secreted exosomal vesicles that actively prepare distant organs
-    before tumour cell arrival, and thus never identified the molecular address labels on those vesicles.
+  why_it_failed: Prior research concentrated almost exclusively on cell-intrinsic
+    genes and pathways within the cancer cell itself, overlooking the secreted exosomal
+    vesicles that actively prepare distant organs before tumour cell arrival, and
+    thus never identified the molecular address labels on those vesicles.
   span: s:003
 - approach: Tumour-secreted factor analysis for vascular leakiness and immune recruitment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Tumour-secreted factors were known to increase metastasis by inducing vascular leakiness
-    and pro-angiogenic immune cell recruitment, but no one had identified which specific surface molecules
-    on those secreted factors directed them to particular organs, so the field could not move from correlation
-    to mechanistic causation.
+  why_it_failed: Tumour-secreted factors were known to increase metastasis by inducing
+    vascular leakiness and pro-angiogenic immune cell recruitment, but no one had
+    identified which specific surface molecules on those secreted factors directed
+    them to particular organs, so the field could not move from correlation to mechanistic
+    causation.
   span: s:004
 operator_interface:
   requires:
-  - A heterogeneous population of carrier vesicles whose surface-molecule profiles can be differentially
-    quantified across at least two distinct destination-specific subpopulations
-  - A recipient system with identifiable resident cell types capable of selectively internalizing specific
-    carrier subpopulations
-  - Ability to selectively ablate or block individual surface-molecule species on the carrier population
+  - A heterogeneous population of carrier vesicles whose surface-molecule profiles
+    can be differentially quantified across at least two distinct destination-specific
+    subpopulations
+  - A recipient system with identifiable resident cell types capable of selectively
+    internalizing specific carrier subpopulations
+  - Ability to selectively ablate or block individual surface-molecule species on
+    the carrier population
   produces:
-  - A causal mapping from specific surface-molecule identities to destination-specific carrier uptake,
-    validated by knockdown/blocking experiments
-  - A predictive biomarker (circulating carrier surface-molecule profile) for anticipating future destination-specific
-    colonization events
+  - A causal mapping from specific surface-molecule identities to destination-specific
+    carrier uptake, validated by knockdown/blocking experiments
+  - A predictive biomarker (circulating carrier surface-molecule profile) for anticipating
+    future destination-specific colonization events
   conflicts_with:
-  - Destinations whose carrier uptake is mediated by surface-molecule-independent mechanisms (e.g., passive
-    vascular leakiness alone), where integrin knockdown does not abolish colonization
-  - Recipient cell types that lack the downstream signalling machinery (e.g., Src–S100A4 axis) to respond
-    to carrier uptake, rendering the addressing code functionally inert
+  - Destinations whose carrier uptake is mediated by surface-molecule-independent
+    mechanisms (e.g., passive vascular leakiness alone), where integrin knockdown
+    does not abolish colonization
+  - Recipient cell types that lack the downstream signalling machinery (e.g., Src–S100A4
+    axis) to respond to carrier uptake, rendering the addressing code functionally
+    inert
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Systematically profile surface-molecule signatures on a heterogeneous carrier population,
-    correlate each signature with destination-specific uptake, then causally validate by selective ablation
-    or competitive blockade of individual surface molecules to establish a deterministic molecule-to-destination
-    mapping.
+  abstract_form: 'Systematically profile surface-molecule signatures on a heterogeneous
+    carrier population, correlate each signature with destination-specific uptake,
+    then causally validate by selective ablation or competitive blockade of individual
+    surface molecules to establish a deterministic molecule-to-destination mapping.
 
     '
-  before_state: 'A heterogeneous population of secreted carrier vesicles is known to precondition specific
-    distant microenvironments, but the surface molecules responsible for destination-specific tropism
-    are unidentified; destination selectivity remains a correlational observation with no mechanistic
-    molecular address code.
+  before_state: 'A heterogeneous population of secreted carrier vesicles is known
+    to precondition specific distant microenvironments, but the surface molecules
+    responsible for destination-specific tropism are unidentified; destination selectivity
+    remains a correlational observation with no mechanistic molecular address code.
 
     '
-  obstacle: 'The carrier population''s surface-molecule repertoire has never been systematically profiled
-    and linked to organ-specific uptake; without identifying which surface molecules determine destination-specific
-    fusion, the field cannot move from correlational biodistribution patterns to mechanistic causation
-    of selective colonization.
+  obstacle: 'The carrier population''s surface-molecule repertoire has never been
+    systematically profiled and linked to organ-specific uptake; without identifying
+    which surface molecules determine destination-specific fusion, the field cannot
+    move from correlational biodistribution patterns to mechanistic causation of selective
+    colonization.
 
     '
-  transformation: '(1) Quantitative proteomic profiling of carrier surface molecules across multiple destination-tropic
-    subpopulations to identify differentially abundant adhesion-molecule families. (2) In vivo biodistribution
-    tracking of fluorescently labelled carriers to confirm destination-specific uptake mirrors parent-tumor
-    tropism. (3) Selective genetic knockdown or competitive peptide blockade of individual identified
-    surface molecules, followed by quantification of destination-specific uptake reduction, establishing
-    causal molecule-to-destination specificity.
+  transformation: '(1) Quantitative proteomic profiling of carrier surface molecules
+    across multiple destination-tropic subpopulations to identify differentially abundant
+    adhesion-molecule families. (2) In vivo biodistribution tracking of fluorescently
+    labelled carriers to confirm destination-specific uptake mirrors parent-tumor
+    tropism. (3) Selective genetic knockdown or competitive peptide blockade of individual
+    identified surface molecules, followed by quantification of destination-specific
+    uptake reduction, establishing causal molecule-to-destination specificity.
 
     '
-  invariant_exploited: 'Specific heterodimeric surface-molecule combinations are invariantly associated
-    with particular destination subpopulations across diverse tumor models; the receptor–ligand complementarity
-    between carrier surface heterodimers and destination-resident cell surface partners is the conserved
-    molecular lock-and-key that survives across tumor types.
+  invariant_exploited: 'Specific heterodimeric surface-molecule combinations are invariantly
+    associated with particular destination subpopulations across diverse tumor models;
+    the receptor–ligand complementarity between carrier surface heterodimers and destination-resident
+    cell surface partners is the conserved molecular lock-and-key that survives across
+    tumor types.
 
     '
-  cost_paid: 'Requires extensive multi-model proteomic profiling (28+ cell lines), in vivo imaging across
-    multiple organs, shRNA knockdown validation, peptide blocking controls, and downstream transcriptomic
-    analysis of educated recipient cells; knockdown is partial (not complete ablation), leaving residual
-    integrin-independent contributions that set a floor on achievable blockade efficacy.
+  cost_paid: 'Requires extensive multi-model proteomic profiling (28+ cell lines),
+    in vivo imaging across multiple organs, shRNA knockdown validation, peptide blocking
+    controls, and downstream transcriptomic analysis of educated recipient cells;
+    knockdown is partial (not complete ablation), leaving residual integrin-independent
+    contributions that set a floor on achievable blockade efficacy.
 
     '
   preconditions:
-  - Carrier vesicles must bear destination-specific surface-molecule heterodimers that are differentially
-    expressed across tropism subpopulations
-  - Recipient organ-resident cell types must express complementary binding partners for the carrier surface
-    heterodimers
-  - Downstream signalling pathways (e.g., Src phosphorylation, pro-inflammatory gene induction) must be
-    activatable in recipient cells upon carrier fusion
+  - Carrier vesicles must bear destination-specific surface-molecule heterodimers
+    that are differentially expressed across tropism subpopulations
+  - Recipient organ-resident cell types must express complementary binding partners
+    for the carrier surface heterodimers
+  - Downstream signalling pathways (e.g., Src phosphorylation, pro-inflammatory gene
+    induction) must be activatable in recipient cells upon carrier fusion
   failure_modes:
-  - Some destinations (e.g., bone) are colonized via integrin-independent mechanisms; surface-molecule
-    knockdown does not abolish colonization at such sites
-  - Recipient cell types lacking the required downstream signalling cascade (e.g., bronchial epithelial
-    cells lacking S100A4 induction) fail to respond to carrier uptake even when uptake occurs
-  - Partial knockdown leaves residual integrin-independent uptake, preventing complete elimination of
-    destination-specific colonization
+  - Some destinations (e.g., bone) are colonized via integrin-independent mechanisms;
+    surface-molecule knockdown does not abolish colonization at such sites
+  - Recipient cell types lacking the required downstream signalling cascade (e.g.,
+    bronchial epithelial cells lacking S100A4 induction) fail to respond to carrier
+    uptake even when uptake occurs
+  - Partial knockdown leaves residual integrin-independent uptake, preventing complete
+    elimination of destination-specific colonization
 sources:
 - id: PMC-4788391
   title: Tumour exosome integrins determine organotropic metastasis
@@ -154,7 +175,15 @@ uses:
 - rna-programmable-target-recognition
 breaks_obstacle:
 - noisy-per-unit-variance-from-few-replicates
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:028
+- id: W2128551987
+  span: s:052
+- id: PMC-4160307
+  span: s:028
+- id: PMC-3163565
+  span: s:052
 combines_with: []
 provenance:
   memory_snapshot_sha: 7fe25dc47677

@@ -12,143 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: dc3a05003b398c59e9b1d755702c9b7872040c35fa2bc6d0e025081fa422314e
-one_sentence_insight: Sorting sequences by abundance and greedily preclustering at a tight 2% threshold
-  before average-linkage clustering at 3% eliminates spurious OTUs caused by sequencing errors without
-  erasing the rare biosphere signal.
-the_trick: Sort all unique sequences in descending abundance order so true template sequences are encountered
-  first, then greedily assign each sequence to the nearest precluster whose representative is within 2%
-  distance—never merging two preclusters, only absorbing into the more abundant one. The surviving precluster
-  representatives are then clustered at the standard 3% threshold using Needleman–Wunsch pairwise distances
-  under average-linkage rules, which tolerates error variants at different positions that complete-linkage
-  would reject.
-counterfactual: Without the abundance-sorted preclustering step, even pairwise alignment plus average-linkage
-  alone leaves residual spurious OTUs from high-error reads that seed their own clusters before the true
-  template can absorb them. Without average-linkage (i.e., using complete-linkage instead), clusters fragment
-  because every member must be within 3% of every other member, a condition that error variants hitting
-  different positions violate even when each is within 3% of the true template.
+one_sentence_insight: Sorting sequences by abundance and greedily preclustering at
+  a tight 2% threshold before average-linkage clustering at 3% eliminates spurious
+  OTUs caused by sequencing errors without erasing the rare biosphere signal.
+the_trick: Sort all unique sequences in descending abundance order so true template
+  sequences are encountered first, then greedily assign each sequence to the nearest
+  precluster whose representative is within 2% distance—never merging two preclusters,
+  only absorbing into the more abundant one. The surviving precluster representatives
+  are then clustered at the standard 3% threshold using Needleman–Wunsch pairwise
+  distances under average-linkage rules, which tolerates error variants at different
+  positions that complete-linkage would reject.
+counterfactual: Without the abundance-sorted preclustering step, even pairwise alignment
+  plus average-linkage alone leaves residual spurious OTUs from high-error reads that
+  seed their own clusters before the true template can absorb them. Without average-linkage
+  (i.e., using complete-linkage instead), clusters fragment because every member must
+  be within 3% of every other member, a condition that error variants hitting different
+  positions violate even when each is within 3% of the true template.
 enabling_conditions:
-- True template sequences are inherently more abundant than their sequencing-error variants, so abundance-order
-  sorting encounters templates first.
-- Pairwise Needleman–Wunsch distances are used instead of multiple-sequence alignment, avoiding alignment
-  artifacts that inflate distances between genuinely similar short sequences.
-- Average-linkage clustering tolerates asymmetric distances between error variants and templates, unlike
-  complete-linkage which requires all pairwise distances within threshold.
-- The 2% preclustering threshold is tight enough to prevent distinct species from merging but loose enough
-  to capture single-substitution error variants in short (~60 nt) amplicons.
+- True template sequences are inherently more abundant than their sequencing-error
+  variants, so abundance-order sorting encounters templates first.
+- Pairwise Needleman–Wunsch distances are used instead of multiple-sequence alignment,
+  avoiding alignment artifacts that inflate distances between genuinely similar short
+  sequences.
+- Average-linkage clustering tolerates asymmetric distances between error variants
+  and templates, unlike complete-linkage which requires all pairwise distances within
+  threshold.
+- The 2% preclustering threshold is tight enough to prevent distinct species from
+  merging but loose enough to capture single-substitution error variants in short
+  (~60 nt) amplicons.
 problem_structure:
-  objects: A large multiset of short nucleotide sequences (amplicon reads, ~60 nt V6 tags of 16S rRNA),
-    each carrying an abundance count, a per-read quality score, and pairwise edit distances computed via
-    Needleman–Wunsch alignment.
-  unknown: The true number and identity of operational taxonomic units (OTUs) present in the sample, i.e.,
-    the mapping from observed error-laden reads to the underlying set of distinct biological template
-    sequences.
-  constraints: Per-base sequencing error rate below 0.005 but ~13% of reads from a short amplicon contain
-    at least one error; error-containing read count scales linearly with sequencing depth; sequences are
-    short hypervariable tags where multiple-sequence alignment produces artifacts; chimeras and non-rRNA
-    contamination must be filtered upstream.
-  objective: Recover the true OTU count (minimize spurious OTU inflation) while preserving the rare-biosphere
-    signal (singleton-to-tripleton OTU proportions), validated against known-composition template pools.
-  regime: High-throughput amplicon sequencing regime where sequencing depth is large enough that error-containing
-    reads dominate the rare tail; validated on short V6 tags (~60 nt) with known template pools of 1–43
-    species and five environmental datasets.
-  invariants: True template sequences are more abundant than any individual error variant; the proportion
-    of singleton-to-tripleton OTUs in the rare biosphere is preserved after clustering; the standard 3%
-    OTU similarity threshold is maintained for final cluster assignment.
+  objects: A large multiset of short nucleotide sequences (amplicon reads, ~60 nt
+    V6 tags of 16S rRNA), each carrying an abundance count, a per-read quality score,
+    and pairwise edit distances computed via Needleman–Wunsch alignment.
+  unknown: The true number and identity of operational taxonomic units (OTUs) present
+    in the sample, i.e., the mapping from observed error-laden reads to the underlying
+    set of distinct biological template sequences.
+  constraints: Per-base sequencing error rate below 0.005 but ~13% of reads from a
+    short amplicon contain at least one error; error-containing read count scales
+    linearly with sequencing depth; sequences are short hypervariable tags where multiple-sequence
+    alignment produces artifacts; chimeras and non-rRNA contamination must be filtered
+    upstream.
+  objective: Recover the true OTU count (minimize spurious OTU inflation) while preserving
+    the rare-biosphere signal (singleton-to-tripleton OTU proportions), validated
+    against known-composition template pools.
+  regime: High-throughput amplicon sequencing regime where sequencing depth is large
+    enough that error-containing reads dominate the rare tail; validated on short
+    V6 tags (~60 nt) with known template pools of 1–43 species and five environmental
+    datasets.
+  invariants: True template sequences are more abundant than any individual error
+    variant; the proportion of singleton-to-tripleton OTUs in the rare biosphere is
+    preserved after clustering; the standard 3% OTU similarity threshold is maintained
+    for final cluster assignment.
 failed_attempts:
-- approach: Multiple-sequence alignment (MUSCLE) followed by complete-linkage clustering (MS-CL) at 3%
-    similarity
+- approach: Multiple-sequence alignment (MUSCLE) followed by complete-linkage clustering
+    (MS-CL) at 3% similarity
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Multiple-sequence alignment of thousands of short hypervariable tags produces alignment
-    artifacts—gaps and misaligned columns—that artificially inflate pairwise distances, while complete-linkage
-    demands every cluster member be within 3% of every other member, so error variants hitting different
-    positions each spawn their own spurious OTU, inflating a known 2-OTU template to 129 OTUs and a 43-template
+  why_it_failed: Multiple-sequence alignment of thousands of short hypervariable tags
+    produces alignment artifacts—gaps and misaligned columns—that artificially inflate
+    pairwise distances, while complete-linkage demands every cluster member be within
+    3% of every other member, so error variants hitting different positions each spawn
+    their own spurious OTU, inflating a known 2-OTU template to 129 OTUs and a 43-template
     mixture to 694 OTUs.
   span: s:017
 - approach: PyroNoise (flowgram-based sequencing error correction)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: PyroNoise addressed only the sequencing error correction failure mode via flowgram analysis
-    and required very large computational resources, but did not change the clustering algorithm, leaving
-    the complete-linkage fragmentation problem unresolved.
+  why_it_failed: PyroNoise addressed only the sequencing error correction failure
+    mode via flowgram analysis and required very large computational resources, but
+    did not change the clustering algorithm, leaving the complete-linkage fragmentation
+    problem unresolved.
   span: s:006
 - approach: ESPRIT (k-mer prefiltering for alignment efficiency)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ESPRIT addressed alignment efficiency through k-mer prefiltering but did not change the
-    clustering algorithm, so the fundamental complete-linkage fragmentation that generates spurious OTUs
-    from error variants remained intact.
+  why_it_failed: ESPRIT addressed alignment efficiency through k-mer prefiltering
+    but did not change the clustering algorithm, so the fundamental complete-linkage
+    fragmentation that generates spurious OTUs from error variants remained intact.
   span: s:007
 operator_interface:
   requires:
-  - A set of discrete items with computable pairwise distances and an associated abundance (frequency)
-    ranking
-  - A noise model under which true items are systematically more abundant than their error variants
+  - A set of discrete items with computable pairwise distances and an associated abundance
+    (frequency) ranking
+  - A noise model under which true items are systematically more abundant than their
+    error variants
   - A distance threshold hierarchy t_pre < t_final defining a two-stage cascade
   produces:
-  - A partition of items into clusters whose count approximates the true generative count, with error
-    variants absorbed into their source cluster
+  - A partition of items into clusters whose count approximates the true generative
+    count, with error variants absorbed into their source cluster
   - Preservation of the relative abundance distribution of rare items (long-tail shape)
   conflicts_with:
-  - When abundance distributions are flat (true items and error variants have comparable frequency), the
-    abundance-ordering assumption fails
-  - When the distance between true items is smaller than t_pre, distinct items are erroneously merged
-    in the preclustering stage
+  - When abundance distributions are flat (true items and error variants have comparable
+    frequency), the abundance-ordering assumption fails
+  - When the distance between true items is smaller than t_pre, distinct items are
+    erroneously merged in the preclustering stage
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A two-stage hierarchical clustering pipeline that first applies a tight single-linkage
-    pass on abundance-sorted items to absorb noise variants into seed groups, then applies a looser average-linkage
-    pass on representatives to merge genuinely distinct groups, reducing spurious cluster inflation while
+  abstract_form: 'A two-stage hierarchical clustering pipeline that first applies
+    a tight single-linkage pass on abundance-sorted items to absorb noise variants
+    into seed groups, then applies a looser average-linkage pass on representatives
+    to merge genuinely distinct groups, reducing spurious cluster inflation while
     preserving the rare-item signal.
 
     '
-  before_state: 'A multiset of discrete items with pairwise distances, where each item carries a frequency
-    count; noise variants of true items are scattered at small distances from their sources but may exceed
-    the final clustering threshold from each other, causing a single-linkage or complete-linkage pass
-    to either over-merge or over-fragment.
+  before_state: 'A multiset of discrete items with pairwise distances, where each
+    item carries a frequency count; noise variants of true items are scattered at
+    small distances from their sources but may exceed the final clustering threshold
+    from each other, causing a single-linkage or complete-linkage pass to either over-merge
+    or over-fragment.
 
     '
-  obstacle: 'Complete-linkage clustering requires every pair within a cluster to satisfy the threshold,
-    but noise variants at different positions violate pairwise proximity even when each is close to the
-    true item, spawning phantom clusters; multiple-sequence alignment of many short items further inflates
-    distances through gap artifacts, compounding fragmentation.
+  obstacle: 'Complete-linkage clustering requires every pair within a cluster to satisfy
+    the threshold, but noise variants at different positions violate pairwise proximity
+    even when each is close to the true item, spawning phantom clusters; multiple-sequence
+    alignment of many short items further inflates distances through gap artifacts,
+    compounding fragmentation.
 
     '
-  transformation: '(1) Sort items by descending abundance. (2) Greedily assign each item to the nearest
-    existing precluster whose representative is within t_pre, or seed a new precluster; on ambiguity,
-    assign to the more abundant precluster without merging. (3) Select the most abundant member of each
-    precluster as representative. (4) Cluster representatives at threshold t_final > t_pre using average-linkage
+  transformation: '(1) Sort items by descending abundance. (2) Greedily assign each
+    item to the nearest existing precluster whose representative is within t_pre,
+    or seed a new precluster; on ambiguity, assign to the more abundant precluster
+    without merging. (3) Select the most abundant member of each precluster as representative.
+    (4) Cluster representatives at threshold t_final > t_pre using average-linkage
     on pairwise distances.
 
     '
-  invariant_exploited: 'The abundance ordering invariant: true generative items are systematically more
-    frequent than their noise variants, so processing in abundance order guarantees that true items are
-    encountered as representatives before their error variants, allowing the tight preclustering threshold
-    to absorb variants before they can seed phantom clusters.
+  invariant_exploited: 'The abundance ordering invariant: true generative items are
+    systematically more frequent than their noise variants, so processing in abundance
+    order guarantees that true items are encountered as representatives before their
+    error variants, allowing the tight preclustering threshold to absorb variants
+    before they can seed phantom clusters.
 
     '
-  cost_paid: 'Two-pass computation (preclustering + final clustering) instead of one; the tight t_pre
-    threshold may fail to absorb variants whose distance exceeds t_pre, deferring them to the final stage
-    where they may still fragment; the method requires a precomputed pairwise distance matrix (O(n²) or
-    k-mer-prefiltered).
+  cost_paid: 'Two-pass computation (preclustering + final clustering) instead of one;
+    the tight t_pre threshold may fail to absorb variants whose distance exceeds t_pre,
+    deferring them to the final stage where they may still fragment; the method requires
+    a precomputed pairwise distance matrix (O(n²) or k-mer-prefiltered).
 
     '
   preconditions:
-  - Items must have a meaningful abundance/frequency ranking that correlates with generative truth (true
-    items more abundant than error variants)
-  - A valid pairwise distance metric must be computable between all item pairs (or efficiently approximated
-    via prefiltering)
-  - The threshold hierarchy t_pre < t_final must be chosen such that t_pre captures within-item noise
-    variation and t_final captures between-item biological variation
+  - Items must have a meaningful abundance/frequency ranking that correlates with
+    generative truth (true items more abundant than error variants)
+  - A valid pairwise distance metric must be computable between all item pairs (or
+    efficiently approximated via prefiltering)
+  - The threshold hierarchy t_pre < t_final must be chosen such that t_pre captures
+    within-item noise variation and t_final captures between-item biological variation
   failure_modes:
-  - When abundance distributions flatten (e.g., extremely high diversity or extremely low diversity),
-    true items may not be more abundant than their variants, breaking the seeding invariant
-  - When t_pre is too large relative to inter-item distances, genuinely distinct items are merged in the
-    preclustering stage and cannot be separated in the final stage
-  - When noise variants have distances exceeding t_pre from their source, they seed separate preclusters
-    and may survive as spurious OTUs through the final stage
-  - The method does not address upstream contamination (chimeras, non-target sequences) which must be
-    filtered before clustering
+  - When abundance distributions flatten (e.g., extremely high diversity or extremely
+    low diversity), true items may not be more abundant than their variants, breaking
+    the seeding invariant
+  - When t_pre is too large relative to inter-item distances, genuinely distinct items
+    are merged in the preclustering stage and cannot be separated in the final stage
+  - When noise variants have distances exceeding t_pre from their source, they seed
+    separate preclusters and may survive as spurious OTUs through the final stage
+  - The method does not address upstream contamination (chimeras, non-target sequences)
+    which must be filtered before clustering
 sources:
 - id: PMC-2909393
   title: Ironing out the wrinkles in the rare biosphere through improved OTU clustering
@@ -162,7 +180,9 @@ uses:
 breaks_obstacle:
 - complete_linkage_fragmentation
 - multiple_sequence_alignment_artifact_inflation
-depends_on: []
+depends_on:
+- id: ARXIV-0904.2853
+  span: s:013
 combines_with:
 - PMC-4927377
 provenance:

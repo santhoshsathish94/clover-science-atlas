@@ -12,143 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: CC-OA-PMC
 source_sha256: 4a6d4cc63ffd525a82293faf0b5cc22364a533f265ab62a11a20bcb3d7c7808f
-one_sentence_insight: Aligning subjects by areal features rather than cortical folds, then detecting boundaries
-  where spatial gradients co-localize across four independent modalities, yields 180 reproducible cortical
-  areas per hemisphere.
-the_trick: A two-stage alignment (MSMAll) first coarse-registers on folding, then fine-registers on myelin
-  and resting-state network maps, producing group-average surfaces sharp enough for gradient ridges to
-  mark true area borders. Candidate boundaries are placed where gradient ridges co-localize across at
-  least two independent modalities, then refined by neuroanatomists and distilled into a supervised ML
-  classifier that achieves 96.6% area detection on unseen subjects.
-counterfactual: Without areal-feature-based alignment, folding-based registration blurs group-average
-  maps because fold patterns correlate imperfectly with area locations, making gradient ridges indistinct
-  and boundary detection unreliable. Without multi-modal co-localization, single-modality gradients produce
-  spurious boundaries driven by noise or artefacts in that one signal.
+one_sentence_insight: Aligning subjects by areal features rather than cortical folds,
+  then detecting boundaries where spatial gradients co-localize across four independent
+  modalities, yields 180 reproducible cortical areas per hemisphere.
+the_trick: A two-stage alignment (MSMAll) first coarse-registers on folding, then
+  fine-registers on myelin and resting-state network maps, producing group-average
+  surfaces sharp enough for gradient ridges to mark true area borders. Candidate boundaries
+  are placed where gradient ridges co-localize across at least two independent modalities,
+  then refined by neuroanatomists and distilled into a supervised ML classifier that
+  achieves 96.6% area detection on unseen subjects.
+counterfactual: Without areal-feature-based alignment, folding-based registration
+  blurs group-average maps because fold patterns correlate imperfectly with area locations,
+  making gradient ridges indistinct and boundary detection unreliable. Without multi-modal
+  co-localization, single-modality gradients produce spurious boundaries driven by
+  noise or artefacts in that one signal.
 enabling_conditions:
-- High-quality multi-modal data from 449 subjects on a customized 3T scanner with minimal spatial smoothing
-  to preserve sharp boundaries.
-- Two independent 210-subject groups (210P for parcellation, 210V for validation) enabling cross-group
-  reproducibility checks.
-- Four independent modalities (myelin, cortical thickness, task fMRI, resting-state connectivity) whose
-  gradient ridges can be required to co-localize.
-- Expert neuroanatomist interpretation layered on top of algorithmic gradient detection to reject artefacts
-  and confirm true borders.
+- High-quality multi-modal data from 449 subjects on a customized 3T scanner with
+  minimal spatial smoothing to preserve sharp boundaries.
+- Two independent 210-subject groups (210P for parcellation, 210V for validation)
+  enabling cross-group reproducibility checks.
+- Four independent modalities (myelin, cortical thickness, task fMRI, resting-state
+  connectivity) whose gradient ridges can be required to co-localize.
+- Expert neuroanatomist interpretation layered on top of algorithmic gradient detection
+  to reject artefacts and confirm true borders.
 problem_structure:
-  objects: A cortical surface mesh (vertices connected by edges) for each hemisphere, with scalar or vector
-    feature maps defined at each vertex across multiple modalities (myelin, thickness, task fMRI, resting-state
-    connectivity).
-  unknown: A partition of every cortical vertex into one of ~180 discrete areal labels per hemisphere,
-    with boundaries placed where distinct areas meet.
-  constraints: Boundaries must co-localize across at least two independent modalities, show bilateral
-    correspondence, avoid artefact correlation, and exhibit statistically significant cross-border differences
-    (Cohen's d > 1 in 96% of borders). Folding patterns are imperfectly correlated with true area locations,
-    so alignment cannot rely on folds alone.
-  objective: Maximize cross-subject reproducibility and cross-modality agreement of areal boundaries while
-    minimizing reliance on any single modality or arbitrary algorithmic parameter.
-  regime: Finite-sample regime with 210 subjects per group; high-dimensional vertex-wise data (~180k vertices
-    per hemisphere) with multi-modal feature maps; no asymptotic guarantees, empirical validation only.
-  invariants: Areal boundaries are stable across independent subject groups (r = 0.998 for myelin, r =
-    0.994 for thickness between 210P and 210V). Each area has a reproducible multi-modal fingerprint detectable
-    by a trained classifier at 96.6% accuracy on unseen subjects.
+  objects: A cortical surface mesh (vertices connected by edges) for each hemisphere,
+    with scalar or vector feature maps defined at each vertex across multiple modalities
+    (myelin, thickness, task fMRI, resting-state connectivity).
+  unknown: A partition of every cortical vertex into one of ~180 discrete areal labels
+    per hemisphere, with boundaries placed where distinct areas meet.
+  constraints: Boundaries must co-localize across at least two independent modalities,
+    show bilateral correspondence, avoid artefact correlation, and exhibit statistically
+    significant cross-border differences (Cohen's d > 1 in 96% of borders). Folding
+    patterns are imperfectly correlated with true area locations, so alignment cannot
+    rely on folds alone.
+  objective: Maximize cross-subject reproducibility and cross-modality agreement of
+    areal boundaries while minimizing reliance on any single modality or arbitrary
+    algorithmic parameter.
+  regime: Finite-sample regime with 210 subjects per group; high-dimensional vertex-wise
+    data (~180k vertices per hemisphere) with multi-modal feature maps; no asymptotic
+    guarantees, empirical validation only.
+  invariants: Areal boundaries are stable across independent subject groups (r = 0.998
+    for myelin, r = 0.994 for thickness between 210P and 210V). Each area has a reproducible
+    multi-modal fingerprint detectable by a trained classifier at 96.6% accuracy on
+    unseen subjects.
 failed_attempts:
-- approach: Single-property parcellation relying on only one neurobiological dimension (architecture,
-    function, connectivity, or topography)
+- approach: Single-property parcellation relying on only one neurobiological dimension
+    (architecture, function, connectivity, or topography)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No single property reliably delineates all boundaries because cortical areas differ from
-    their neighbours along multiple axes simultaneously; a boundary visible in one modality may be invisible
-    or ambiguous in another, leaving many borders undetected or misidentified.
+  why_it_failed: No single property reliably delineates all boundaries because cortical
+    areas differ from their neighbours along multiple axes simultaneously; a boundary
+    visible in one modality may be invisible or ambiguous in another, leaving many
+    borders undetected or misidentified.
   span: s:004
 - approach: Classical observer-dependent post-mortem histology inspection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Visual inspection of subtle transitions in stained tissue was labor-intensive, subjective,
-    and hard to reproduce across observers, yielding estimates ranging from ~50 to ~200 areas per hemisphere
-    with no consensus.
+  why_it_failed: Visual inspection of subtle transitions in stained tissue was labor-intensive,
+    subjective, and hard to reproduce across observers, yielding estimates ranging
+    from ~50 to ~200 areas per hemisphere with no consensus.
   span: s:011
-- approach: Fully automated unsupervised clustering (e.g., resting-state functional connectivity clustering)
+- approach: Fully automated unsupervised clustering (e.g., resting-state functional
+    connectivity clustering)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Results depended heavily on algorithmic parameters like thresholds or the number of requested
-    clusters, and were never validated by neuroanatomists, making outputs unstable and untrustworthy.
+  why_it_failed: Results depended heavily on algorithmic parameters like thresholds
+    or the number of requested clusters, and were never validated by neuroanatomists,
+    making outputs unstable and untrustworthy.
   span: s:011
 - approach: Folding-based cross-subject registration for group averaging
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Folding patterns correlate imperfectly with areal locations across subjects, so folding-based
-    alignment produced blurry group-average maps that smeared true boundaries, making gradient-based boundary
-    detection unreliable.
+  why_it_failed: Folding patterns correlate imperfectly with areal locations across
+    subjects, so folding-based alignment produced blurry group-average maps that smeared
+    true boundaries, making gradient-based boundary detection unreliable.
   span: s:006
 operator_interface:
   requires:
-  - Multiple independent signal modalities defined on the same domain, each capturing a different axis
-    of variation
-  - A coarse alignment stage (e.g., geometry-based) followed by a fine alignment stage using areal-feature
-    signals to sharpen group averages
-  - Sufficient per-element signal-to-noise ratio so that spatial gradients are distinguishable from noise
+  - Multiple independent signal modalities defined on the same domain, each capturing
+    a different axis of variation
+  - A coarse alignment stage (e.g., geometry-based) followed by a fine alignment stage
+    using areal-feature signals to sharpen group averages
+  - Sufficient per-element signal-to-noise ratio so that spatial gradients are distinguishable
+    from noise
   produces:
-  - A partition of the domain into discrete regions whose boundaries are confirmed by co-localized gradient
-    ridges in at least two independent modalities
-  - A per-element probabilistic assignment (classifier output) that generalizes to unseen instances at
-    high accuracy
+  - A partition of the domain into discrete regions whose boundaries are confirmed
+    by co-localized gradient ridges in at least two independent modalities
+  - A per-element probabilistic assignment (classifier output) that generalizes to
+    unseen instances at high accuracy
   conflicts_with:
-  - When only a single modality is available, gradient-ridge coincidence cannot disambiguate true boundaries
-    from modality-specific artefacts
-  - When fine alignment is skipped and only coarse (geometry-based) alignment is used, group-average gradients
-    are blurred and boundary detection degrades
+  - When only a single modality is available, gradient-ridge coincidence cannot disambiguate
+    true boundaries from modality-specific artefacts
+  - When fine alignment is skipped and only coarse (geometry-based) alignment is used,
+    group-average gradients are blurred and boundary detection degrades
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a high-dimensional multi-signal segmentation problem to a two-stage pipeline—(1)
-    coarse-to-fine alignment using secondary signals to sharpen group averages, then (2) multi-modal gradient-ridge
-    coincidence to propose boundaries—followed by supervised classification of the resulting consensus
-    labels onto new instances.
+  abstract_form: 'Reduce a high-dimensional multi-signal segmentation problem to a
+    two-stage pipeline—(1) coarse-to-fine alignment using secondary signals to sharpen
+    group averages, then (2) multi-modal gradient-ridge coincidence to propose boundaries—followed
+    by supervised classification of the resulting consensus labels onto new instances.
 
     '
-  before_state: 'A set of instances, each described by multiple independent signal channels defined over
-    a shared domain, with no consensus partition and no reliable cross-instance alignment beyond a coarse
-    geometric registration.
+  before_state: 'A set of instances, each described by multiple independent signal
+    channels defined over a shared domain, with no consensus partition and no reliable
+    cross-instance alignment beyond a coarse geometric registration.
 
     '
-  obstacle: 'No single signal channel reliably delineates all boundaries; coarse alignment based on geometry
-    alone blurs true boundaries in group averages, making gradient ridges indistinct and boundary detection
-    unreliable.
+  obstacle: 'No single signal channel reliably delineates all boundaries; coarse alignment
+    based on geometry alone blurs true boundaries in group averages, making gradient
+    ridges indistinct and boundary detection unreliable.
 
     '
-  transformation: 'Stage 1: Two-stage registration—coarse alignment on a geometric proxy, then fine alignment
-    on areal-feature signals—to produce sharp group-average maps. Stage 2: Compute spatial gradients of
-    each modality on the group average; propose candidate boundaries where gradient ridges co-localize
-    across at least two independent modalities; refine each candidate with a human-in-the-loop interpretation
-    step. Stage 3: Train a supervised classifier on the multi-modal feature fingerprint of each consensus
-    region; apply the classifier to new instances to produce per-element probabilistic assignments.
+  transformation: 'Stage 1: Two-stage registration—coarse alignment on a geometric
+    proxy, then fine alignment on areal-feature signals—to produce sharp group-average
+    maps. Stage 2: Compute spatial gradients of each modality on the group average;
+    propose candidate boundaries where gradient ridges co-localize across at least
+    two independent modalities; refine each candidate with a human-in-the-loop interpretation
+    step. Stage 3: Train a supervised classifier on the multi-modal feature fingerprint
+    of each consensus region; apply the classifier to new instances to produce per-element
+    probabilistic assignments.
 
     '
-  invariant_exploited: 'True boundaries manifest as simultaneous gradient ridges across multiple independent
-    modalities, while spurious or noise-driven ridges appear in only one modality; the intersection of
-    multi-modal ridge sets is therefore a robust estimator of genuine boundaries.
+  invariant_exploited: 'True boundaries manifest as simultaneous gradient ridges across
+    multiple independent modalities, while spurious or noise-driven ridges appear
+    in only one modality; the intersection of multi-modal ridge sets is therefore
+    a robust estimator of genuine boundaries.
 
     '
-  cost_paid: 'Requires acquisition and storage of multiple independent signal modalities per instance;
-    requires a human expert interpretation step to validate and name candidate boundaries; the final partition
-    is a lower bound (some regions may be complexes of multiple sub-regions); classifier accuracy depends
-    on the quality of the fine-alignment stage.
+  cost_paid: 'Requires acquisition and storage of multiple independent signal modalities
+    per instance; requires a human expert interpretation step to validate and name
+    candidate boundaries; the final partition is a lower bound (some regions may be
+    complexes of multiple sub-regions); classifier accuracy depends on the quality
+    of the fine-alignment stage.
 
     '
   preconditions:
-  - At least two independent signal modalities are available on the same domain with complementary boundary
-    information
+  - At least two independent signal modalities are available on the same domain with
+    complementary boundary information
   - A coarse geometric alignment exists to initialize the fine alignment stage
-  - Per-instance signal quality is sufficient for spatial gradient computation (adequate signal-to-noise
-    ratio)
-  - A labeled training set (from the consensus group average) is available to train the downstream classifier
+  - Per-instance signal quality is sufficient for spatial gradient computation (adequate
+    signal-to-noise ratio)
+  - A labeled training set (from the consensus group average) is available to train
+    the downstream classifier
   failure_modes:
-  - If all modalities are correlated with each other, gradient-ridge coincidence degenerates to single-modality
-    detection and loses its robustness guarantee
-  - If fine alignment is omitted or fails, group-average gradients are blurred and boundary proposals
-    become unreliable
-  - If a modality suffers signal loss in certain regions, boundaries in those regions are under-detected
-    (reduced sensitivity)
-  - The consensus partition may under-segment regions that are genuinely complex, yielding a lower bound
-    on the true number of distinct regions
+  - If all modalities are correlated with each other, gradient-ridge coincidence degenerates
+    to single-modality detection and loses its robustness guarantee
+  - If fine alignment is omitted or fails, group-average gradients are blurred and
+    boundary proposals become unreliable
+  - If a modality suffers signal loss in certain regions, boundaries in those regions
+    are under-detected (reduced sensitivity)
+  - The consensus partition may under-segment regions that are genuinely complex,
+    yielding a lower bound on the true number of distinct regions
 sources:
 - id: PMC-4990127
   title: A multi-modal parcellation of human cerebral cortex
@@ -162,7 +177,19 @@ uses:
 breaks_obstacle:
 - single-modality-boundary-ambiguity
 - folding-based-registration-blur
-depends_on: []
+depends_on:
+- id: W2058317558
+  span: s:001
+- id: PMC-6576955
+  span: s:034
+- id: PMC-3493743
+  span: s:001
+- id: PMC-4461038
+  span: s:001
+- id: PMC-4121670
+  span: s:004
+- id: PMC-3758404
+  span: s:001
 combines_with: []
 provenance:
   domain_engineer:

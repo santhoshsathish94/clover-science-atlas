@@ -12,133 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 373732091ce0f55c6bb55683d5abda92b20940f8573a9d6226caa8bf3ecba2dc
-one_sentence_insight: Unbiased metagenomic sequencing of clinical fluid, combined with growth on human
-  airway epithelial cells, identified a novel betacoronavirus that all targeted PCR panels missed.
-the_trick: Instead of testing for known suspects, the team applied unbiased high-throughput sequencing
-  directly to patient bronchoalveolar-lavage RNA and inoculated clinical specimens onto differentiated
-  human airway epithelial cell cultures grown at an air–liquid interface, which mimicked real lung tissue
-  and produced cytopathic effects within 96 hours—far faster than conventional Vero E6 or Huh-7 lines
-  (6 days). This dual pipeline of unbiased sequencing plus a physiologically relevant culture system bypassed
-  the blindness of targeted panels and the slow growth of standard cell lines.
-counterfactual: Without unbiased sequencing, the 22-pathogen PCR panel returned zero hits for all three
-  patients, leaving the pathogen completely unidentified. Without human airway epithelial cell culture,
-  conventional cell lines showed no cytopathic effects until day 6, making rapid virus isolation and morphological
-  confirmation impractical.
+one_sentence_insight: Unbiased metagenomic sequencing of clinical fluid, combined
+  with growth on human airway epithelial cells, identified a novel betacoronavirus
+  that all targeted PCR panels missed.
+the_trick: Instead of testing for known suspects, the team applied unbiased high-throughput
+  sequencing directly to patient bronchoalveolar-lavage RNA and inoculated clinical
+  specimens onto differentiated human airway epithelial cell cultures grown at an
+  air–liquid interface, which mimicked real lung tissue and produced cytopathic effects
+  within 96 hours—far faster than conventional Vero E6 or Huh-7 lines (6 days). This
+  dual pipeline of unbiased sequencing plus a physiologically relevant culture system
+  bypassed the blindness of targeted panels and the slow growth of standard cell lines.
+counterfactual: Without unbiased sequencing, the 22-pathogen PCR panel returned zero
+  hits for all three patients, leaving the pathogen completely unidentified. Without
+  human airway epithelial cell culture, conventional cell lines showed no cytopathic
+  effects until day 6, making rapid virus isolation and morphological confirmation
+  impractical.
 enabling_conditions:
-- Unbiased Illumina and nanopore metagenomic sequencing requiring no prior target hypothesis
-- Well-differentiated polarized human airway epithelial cell cultures at air–liquid interface mimicking
-  in vivo mucociliary epithelium
-- Serial passage at 1:3 dilution every 48 hours enabling viral enrichment and morphological confirmation
-- Combined CLC Genomics assembly plus 5′-/3′-RACE with Sanger sequencing to close genome gaps
-- RAxML phylogenetic analysis with 1000 bootstrap replicates for rigorous taxonomic placement
+- Unbiased Illumina and nanopore metagenomic sequencing requiring no prior target
+  hypothesis
+- Well-differentiated polarized human airway epithelial cell cultures at air–liquid
+  interface mimicking in vivo mucociliary epithelium
+- Serial passage at 1:3 dilution every 48 hours enabling viral enrichment and morphological
+  confirmation
+- Combined CLC Genomics assembly plus 5′-/3′-RACE with Sanger sequencing to close
+  genome gaps
+- RAxML phylogenetic analysis with 1000 bootstrap replicates for rigorous taxonomic
+  placement
 problem_structure:
-  objects: Clinical bronchoalveolar-lavage fluid specimens containing an unknown pathogen; human airway
-    epithelial cell cultures; Vero E6 and Huh-7 cell lines; viral RNA extracts; electron micrographs;
-    whole-genome nucleotide sequences.
-  unknown: The identity, taxonomic classification, and complete genome sequence of a previously unknown
-    respiratory pathogen causing pneumonia of unknown etiology in three linked patients.
-  constraints: Targeted PCR panels are blind to any agent not on their predefined list; conventional cell
-    lines propagate the virus too slowly for early detection; only three patient specimens were available;
-    initial pan-β-CoV PCR yielded a high cycle threshold (Ct > 34) indicating low viral load in early
-    specimens.
-  objective: Identify and isolate the causative agent, obtain its complete genome, confirm it is a novel
-    species distinct from known human coronaviruses, and design diagnostic RT-PCR assays for global surveillance.
-  regime: Low-viral-load clinical specimens with a completely unknown pathogen; no pre-existing diagnostic
-    assay exists; phylogenetic novelty assessed via nucleotide identity thresholds in conserved replicase
-    domains (<90% identity to known betacoronaviruses).
-  invariants: The pathogen must belong to a known viral family (Coronaviridae) based on morphology (60–140
-    nm spherical particles with 9–12 nm corona spikes); conserved replicase domain architecture (ORF1ab)
-    is retained; genome identity to bat SARS-like CoV remains above 75% confirming lineage B membership.
+  objects: Clinical bronchoalveolar-lavage fluid specimens containing an unknown pathogen;
+    human airway epithelial cell cultures; Vero E6 and Huh-7 cell lines; viral RNA
+    extracts; electron micrographs; whole-genome nucleotide sequences.
+  unknown: The identity, taxonomic classification, and complete genome sequence of
+    a previously unknown respiratory pathogen causing pneumonia of unknown etiology
+    in three linked patients.
+  constraints: Targeted PCR panels are blind to any agent not on their predefined
+    list; conventional cell lines propagate the virus too slowly for early detection;
+    only three patient specimens were available; initial pan-β-CoV PCR yielded a high
+    cycle threshold (Ct > 34) indicating low viral load in early specimens.
+  objective: Identify and isolate the causative agent, obtain its complete genome,
+    confirm it is a novel species distinct from known human coronaviruses, and design
+    diagnostic RT-PCR assays for global surveillance.
+  regime: Low-viral-load clinical specimens with a completely unknown pathogen; no
+    pre-existing diagnostic assay exists; phylogenetic novelty assessed via nucleotide
+    identity thresholds in conserved replicase domains (<90% identity to known betacoronaviruses).
+  invariants: The pathogen must belong to a known viral family (Coronaviridae) based
+    on morphology (60–140 nm spherical particles with 9–12 nm corona spikes); conserved
+    replicase domain architecture (ORF1ab) is retained; genome identity to bat SARS-like
+    CoV remains above 75% confirming lineage B membership.
 failed_attempts:
-- approach: RespiFinderSmart22kit targeted PCR panel (18 viruses, 4 bacteria) on LightCycler 480 real-time
-    PCR system
+- approach: RespiFinderSmart22kit targeted PCR panel (18 viruses, 4 bacteria) on LightCycler
+    480 real-time PCR system
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The panel tests only for 22 predefined pathogens including four endemic human coronaviruses;
-    because 2019-nCoV was a previously unknown betacoronavirus not on any target list, all three patient
-    specimens returned no specific pathogen hits, rendering the panel completely blind to the novel agent.
+  why_it_failed: The panel tests only for 22 predefined pathogens including four endemic
+    human coronaviruses; because 2019-nCoV was a previously unknown betacoronavirus
+    not on any target list, all three patient specimens returned no specific pathogen
+    hits, rendering the panel completely blind to the novel agent.
   span: s:004
 - approach: Virus isolation and detection on conventional Vero E6 and Huh-7 cell lines
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: No specific cytopathic effects were observed on Vero E6 or Huh-7 cells until 6 days after
-    inoculation, making early detection and rapid virus propagation unreliable compared to human airway
-    epithelial cells which showed effects at 96 hours.
+  why_it_failed: No specific cytopathic effects were observed on Vero E6 or Huh-7
+    cells until 6 days after inoculation, making early detection and rapid virus propagation
+    unreliable compared to human airway epithelial cells which showed effects at 96
+    hours.
   span: s:014
 operator_interface:
   requires:
-  - A complex sample whose constituent elements are drawn from a known broad family but whose specific
-    member is unknown
-  - A negative-control panel covering all previously suspected members of that family (returns null)
-  - A propagation substrate that more faithfully recapitulates the native environment than conventional
-    alternatives
+  - A complex sample whose constituent elements are drawn from a known broad family
+    but whose specific member is unknown
+  - A negative-control panel covering all previously suspected members of that family
+    (returns null)
+  - A propagation substrate that more faithfully recapitulates the native environment
+    than conventional alternatives
   - A reference database of related known sequences for phylogenetic placement
   produces:
   - A complete or near-complete genomic sequence of the novel agent
-  - A phylogenetic placement within a known clade with quantified distance to nearest known relatives
+  - A phylogenetic placement within a known clade with quantified distance to nearest
+    known relatives
   - A species-delineation verdict (novel vs. known) via identity-threshold classification
   - A designed diagnostic assay (RT-PCR targets) derived from the assembled genome
   conflicts_with:
-  - When the novel agent cannot be propagated on any available substrate (no enrichment possible)
-  - When the reference database lacks any sufficiently related sequence for phylogenetic anchoring
-  - When the agent's genome is too divergent (>90% distance) from all known family members for contig
-    assembly to succeed
+  - When the novel agent cannot be propagated on any available substrate (no enrichment
+    possible)
+  - When the reference database lacks any sufficiently related sequence for phylogenetic
+    anchoring
+  - When the agent's genome is too divergent (>90% distance) from all known family
+    members for contig assembly to succeed
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'When a targeted detection panel exhaustively covers all known hypotheses and returns
-    null, replace hypothesis-driven testing with unbiased discovery on a substrate that more faithfully
-    recapitulates the native environment, then classify the discovered entity by phylogenetic distance
-    to known references against a species-delineation threshold.
+  abstract_form: 'When a targeted detection panel exhaustively covers all known hypotheses
+    and returns null, replace hypothesis-driven testing with unbiased discovery on
+    a substrate that more faithfully recapitulates the native environment, then classify
+    the discovered entity by phylogenetic distance to known references against a species-delineation
+    threshold.
 
     '
-  before_state: 'A sample containing an entity from a known broad family, but whose specific member is
-    unknown. A targeted panel covering all previously suspected members returns null. Conventional propagation
-    substrates yield slow or ambiguous results.
+  before_state: 'A sample containing an entity from a known broad family, but whose
+    specific member is unknown. A targeted panel covering all previously suspected
+    members returns null. Conventional propagation substrates yield slow or ambiguous
+    results.
 
     '
-  obstacle: 'Targeted detection is blind to any member outside its predefined hypothesis set; if the true
-    agent is a novel member of a known family, all targeted assays return false negatives, and the agent
-    remains undetected regardless of sample quality or assay sensitivity.
+  obstacle: 'Targeted detection is blind to any member outside its predefined hypothesis
+    set; if the true agent is a novel member of a known family, all targeted assays
+    return false negatives, and the agent remains undetected regardless of sample
+    quality or assay sensitivity.
 
     '
-  transformation: '(1) Exhaust the targeted panel to confirm null result and rule out known hypotheses.
-    (2) Apply unbiased high-throughput sequencing directly to the sample to generate raw reads without
-    any pre-filtering. (3) Propagate the entity on a substrate that more closely mimics its native environment
-    than conventional alternatives, enabling faster enrichment. (4) Assemble contigs from enriched reads
-    and perform phylogenetic placement against a reference database. (5) Classify as novel if pairwise
-    identity to all known family members falls below a species-delineation threshold while remaining above
-    a minimum plausibility floor confirming family membership.
+  transformation: '(1) Exhaust the targeted panel to confirm null result and rule
+    out known hypotheses. (2) Apply unbiased high-throughput sequencing directly to
+    the sample to generate raw reads without any pre-filtering. (3) Propagate the
+    entity on a substrate that more closely mimics its native environment than conventional
+    alternatives, enabling faster enrichment. (4) Assemble contigs from enriched reads
+    and perform phylogenetic placement against a reference database. (5) Classify
+    as novel if pairwise identity to all known family members falls below a species-delineation
+    threshold while remaining above a minimum plausibility floor confirming family
+    membership.
 
     '
-  invariant_exploited: 'Conserved genomic architecture within a known family: even a novel member retains
-    sufficient sequence identity in conserved regions (e.g., replicase domains) to enable contig assembly
-    and phylogenetic anchoring, while simultaneously diverging enough in overall identity to be distinguished
-    from all known members by a threshold criterion.
+  invariant_exploited: 'Conserved genomic architecture within a known family: even
+    a novel member retains sufficient sequence identity in conserved regions (e.g.,
+    replicase domains) to enable contig assembly and phylogenetic anchoring, while
+    simultaneously diverging enough in overall identity to be distinguished from all
+    known members by a threshold criterion.
 
     '
-  cost_paid: 'Unbiased sequencing generates orders of magnitude more raw data than targeted assays, requiring
-    substantial computational assembly and phylogenetic analysis. The propagation substrate must be prepared
-    and maintained under specialized conditions (e.g., weeks of differentiation). The pipeline requires
-    a sufficiently complete reference database; if the novel entity''s family is entirely unrepresented,
+  cost_paid: 'Unbiased sequencing generates orders of magnitude more raw data than
+    targeted assays, requiring substantial computational assembly and phylogenetic
+    analysis. The propagation substrate must be prepared and maintained under specialized
+    conditions (e.g., weeks of differentiation). The pipeline requires a sufficiently
+    complete reference database; if the novel entity''s family is entirely unrepresented,
     phylogenetic anchoring fails.
 
     '
   preconditions:
-  - The entity belongs to a known broad family with at least some related sequences in a reference database
-  - A targeted panel covering all previously suspected family members has been exhausted and returned
-    null
-  - A propagation substrate exists that more faithfully recapitulates the entity's native environment
-    than conventional alternatives
-  - Conserved genomic regions within the family are sufficient for contig assembly from unbiased reads
+  - The entity belongs to a known broad family with at least some related sequences
+    in a reference database
+  - A targeted panel covering all previously suspected family members has been exhausted
+    and returned null
+  - A propagation substrate exists that more faithfully recapitulates the entity's
+    native environment than conventional alternatives
+  - Conserved genomic regions within the family are sufficient for contig assembly
+    from unbiased reads
   failure_modes:
-  - The entity cannot be propagated on any available substrate, preventing enrichment and downstream sequencing
-  - The entity is too divergent from all known family members for contig assembly or phylogenetic anchoring
-    (identity below plausibility floor)
-  - The reference database lacks any related sequence, making phylogenetic placement impossible
-  - The entity's genomic architecture differs fundamentally from the known family, breaking the conserved-region
-    assumption
-  - Viral load in the original sample is too low for unbiased sequencing to yield sufficient reads for
-    assembly
+  - The entity cannot be propagated on any available substrate, preventing enrichment
+    and downstream sequencing
+  - The entity is too divergent from all known family members for contig assembly
+    or phylogenetic anchoring (identity below plausibility floor)
+  - The reference database lacks any related sequence, making phylogenetic placement
+    impossible
+  - The entity's genomic architecture differs fundamentally from the known family,
+    breaking the conserved-region assumption
+  - Viral load in the original sample is too low for unbiased sequencing to yield
+    sufficient reads for assembly
 sources:
 - id: W3001897055
   title: A Novel Coronavirus from Patients with Pneumonia in China, 2019
@@ -152,7 +179,19 @@ uses:
 breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent
 - slow-propagation-on-conventional-substrate
-depends_on: []
+depends_on:
+- id: PMC-3770474
+  span: s:001
+- id: PMC-4820050
+  span: s:001
+- id: PMC-7539326
+  span: s:001
+- id: W2132260239
+  span: s:001
+- id: W3003217347
+  span: s:001
+- id: PMC-3645500
+  span: s:008
 combines_with: []
 provenance:
   domain_engineer:

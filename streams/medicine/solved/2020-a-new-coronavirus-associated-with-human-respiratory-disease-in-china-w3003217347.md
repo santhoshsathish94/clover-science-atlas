@@ -12,135 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e6be0a044a5d0e1ef5b8ee5bc7e02ab0e40355ffcb730f23d0d9fdc6f1298d26
-one_sentence_insight: Unbiased deep metagenomic sequencing of a single BALF sample, without any prior
-  hypothesis about the pathogen, revealed a novel ~30 kb sarbecovirus whose spike RBD structurally resembles
-  SARS-CoV and likely binds human ACE2.
-the_trick: Instead of testing for known suspects via targeted PCR panels, the team sequenced all nucleic
-  acids in the sample indiscriminately, producing over 56 million Illumina reads, then assembled them
-  de novo with MEGAHIT to let the longest high-abundance contig (30,474 nt) reveal itself as a previously
-  unknown coronavirus. This hypothesis-free approach bypassed the fundamental limitation that you cannot
-  PCR for something you do not know exists.
-counterfactual: Without the unbiased metagenomic approach, the novel coronavirus would have remained invisible
-  to all standard multiplex assays, leaving the outbreak agent unidentified and blocking any downstream
-  phylogenetic, structural, or diagnostic work. Targeted panels returned negative for every pathogen they
-  could detect, so the disease would have persisted as an unexplained etiology.
+one_sentence_insight: Unbiased deep metagenomic sequencing of a single BALF sample,
+  without any prior hypothesis about the pathogen, revealed a novel ~30 kb sarbecovirus
+  whose spike RBD structurally resembles SARS-CoV and likely binds human ACE2.
+the_trick: Instead of testing for known suspects via targeted PCR panels, the team
+  sequenced all nucleic acids in the sample indiscriminately, producing over 56 million
+  Illumina reads, then assembled them de novo with MEGAHIT to let the longest high-abundance
+  contig (30,474 nt) reveal itself as a previously unknown coronavirus. This hypothesis-free
+  approach bypassed the fundamental limitation that you cannot PCR for something you
+  do not know exists.
+counterfactual: Without the unbiased metagenomic approach, the novel coronavirus would
+  have remained invisible to all standard multiplex assays, leaving the outbreak agent
+  unidentified and blocking any downstream phylogenetic, structural, or diagnostic
+  work. Targeted panels returned negative for every pathogen they could detect, so
+  the disease would have persisted as an unexplained etiology.
 enabling_conditions:
-- A single high-titer BALF specimen containing abundant viral nucleic acid suitable for deep sequencing
-- Availability of de novo assembly software (MEGAHIT) capable of reconstructing near-complete genomes
-  from short-read metagenomic data without a reference
-- Prior genomic knowledge of bat SARS-like coronaviruses (e.g., SL-CoVZC45) providing a phylogenetic anchor
-  for classification
-- Structural databases (PDB 2GHV, 2AJF) and homology-modelling tools (SWISS-MODEL) enabling RBD comparison
-  without experimental binding assays
-- Biosafety level 3 containment allowing safe handling and sequencing of a suspected novel respiratory
-  pathogen
+- A single high-titer BALF specimen containing abundant viral nucleic acid suitable
+  for deep sequencing
+- Availability of de novo assembly software (MEGAHIT) capable of reconstructing near-complete
+  genomes from short-read metagenomic data without a reference
+- Prior genomic knowledge of bat SARS-like coronaviruses (e.g., SL-CoVZC45) providing
+  a phylogenetic anchor for classification
+- Structural databases (PDB 2GHV, 2AJF) and homology-modelling tools (SWISS-MODEL)
+  enabling RBD comparison without experimental binding assays
+- Biosafety level 3 containment allowing safe handling and sequencing of a suspected
+  novel respiratory pathogen
 problem_structure:
-  objects: A clinical specimen (bronchoalveolar lavage fluid) containing an unknown mixture of host RNA
-    and potential pathogen nucleic acid; a library of short sequencing reads; a set of assembled contigs;
-    a phylogenetic tree of related viral genomes; a protein structural model of the spike receptor-binding
-    domain.
-  unknown: The complete nucleotide sequence and taxonomic identity of the causative agent, its phylogenetic
-    position among known coronaviruses, and whether its spike RBD can bind the human ACE2 receptor.
-  constraints: The pathogen is entirely novel, so no pre-existing primer set, probe, or reference genome
-    exists for it; the sample is a single patient specimen with a complex host-RNA background; phylogenetic
-    placement is complicated by recombination signals that can distort tree topology.
-  objective: Identify the complete genome of the unknown pathogen, classify it phylogenetically, and predict
-    its host-entry mechanism by structural comparison of the spike RBD to known SARS-CoV and bat coronavirus
-    structures.
-  regime: Single-specimen metagenomic discovery regime with ~56 million short reads and a target genome
-    of ~30 kb; the virus is expected to be a minority component in a host-RNA-dominated background, requiring
-    sufficient sequencing depth (achieved at 604× mean coverage) to isolate and assemble it.
-  invariants: 'The coronavirus genome architecture is conserved across the genus: a ~30 kb positive-sense
-    single-stranded RNA, conserved replicase gene order (nsp7, RdRp, Hel, ExoN, NendoU, O-MT), and a structural
-    gene suite (S, E, M, N); the ACE2-binding motifs at RBD positions 433–437 and 460–472 are conserved
-    in SARS-CoV and absent (deleted) in non-human-binding bat CoVs like Rp3.'
+  objects: A clinical specimen (bronchoalveolar lavage fluid) containing an unknown
+    mixture of host RNA and potential pathogen nucleic acid; a library of short sequencing
+    reads; a set of assembled contigs; a phylogenetic tree of related viral genomes;
+    a protein structural model of the spike receptor-binding domain.
+  unknown: The complete nucleotide sequence and taxonomic identity of the causative
+    agent, its phylogenetic position among known coronaviruses, and whether its spike
+    RBD can bind the human ACE2 receptor.
+  constraints: The pathogen is entirely novel, so no pre-existing primer set, probe,
+    or reference genome exists for it; the sample is a single patient specimen with
+    a complex host-RNA background; phylogenetic placement is complicated by recombination
+    signals that can distort tree topology.
+  objective: Identify the complete genome of the unknown pathogen, classify it phylogenetically,
+    and predict its host-entry mechanism by structural comparison of the spike RBD
+    to known SARS-CoV and bat coronavirus structures.
+  regime: Single-specimen metagenomic discovery regime with ~56 million short reads
+    and a target genome of ~30 kb; the virus is expected to be a minority component
+    in a host-RNA-dominated background, requiring sufficient sequencing depth (achieved
+    at 604× mean coverage) to isolate and assemble it.
+  invariants: 'The coronavirus genome architecture is conserved across the genus:
+    a ~30 kb positive-sense single-stranded RNA, conserved replicase gene order (nsp7,
+    RdRp, Hel, ExoN, NendoU, O-MT), and a structural gene suite (S, E, M, N); the
+    ACE2-binding motifs at RBD positions 433–437 and 460–472 are conserved in SARS-CoV
+    and absent (deleted) in non-human-binding bat CoVs like Rp3.'
 failed_attempts:
-- approach: Targeted real-time RT-PCR multiplex panels for influenza A, influenza B (Victoria and Yamagata
-    lineages), human adenovirus, and Chlamydia pneumoniae
+- approach: Targeted real-time RT-PCR multiplex panels for influenza A, influenza
+    B (Victoria and Yamagata lineages), human adenovirus, and Chlamydia pneumoniae
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These assays are designed to detect only pre-specified known pathogens; because WHCV
-    was entirely novel and not included in any panel, every targeted test returned negative, leaving the
-    BALF sample culture-negative by conventional diagnostics and providing no clue about the causative
-    agent.
+  why_it_failed: These assays are designed to detect only pre-specified known pathogens;
+    because WHCV was entirely novel and not included in any panel, every targeted
+    test returned negative, leaving the BALF sample culture-negative by conventional
+    diagnostics and providing no clue about the causative agent.
   span: s:010
-- approach: Hypothesis-driven search based on known animal species sold at the Wuhan seafood market
+- approach: Hypothesis-driven search based on known animal species sold at the Wuhan
+    seafood market
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The market sold a wide variety of animal species, making it impossible to narrow down
-    a single zoonotic source; no virus identical to SARS-CoV had ever been documented in bats, so even
-    informed guesses about the likely animal reservoir or viral family could not reliably guide a targeted
-    search.
+  why_it_failed: The market sold a wide variety of animal species, making it impossible
+    to narrow down a single zoonotic source; no virus identical to SARS-CoV had ever
+    been documented in bats, so even informed guesses about the likely animal reservoir
+    or viral family could not reliably guide a targeted search.
   span: s:005
 operator_interface:
   requires:
   - A complex mixture of nucleic acids from a single clinical or environmental specimen
-  - High-throughput short-read sequencing platform capable of generating tens of millions of reads
-  - De novo assembler that operates without a reference genome or targeted primer set
+  - High-throughput short-read sequencing platform capable of generating tens of millions
+    of reads
+  - De novo assembler that operates without a reference genome or targeted primer
+    set
   - At least one high-abundance novel sequence present above background noise floor
   produces:
-  - A near-complete genome contig (≥30 kb) assembled without any prior hypothesis about the agent
+  - A near-complete genome contig (≥30 kb) assembled without any prior hypothesis
+    about the agent
   - Phylogenetic placement of the novel sequence within a known clade
-  - Structural prediction of functional domains (e.g., receptor-binding motifs) via homology to known
-    relatives
+  - Structural prediction of functional domains (e.g., receptor-binding motifs) via
+    homology to known relatives
   conflicts_with:
-  - When the target sequence is present at very low abundance relative to host/background nucleic acid,
-    de novo assembly cannot distinguish it from noise
-  - When the genome is highly segmented or extremely repetitive, single longest-contig selection fails
-    to recover the full genome
+  - When the target sequence is present at very low abundance relative to host/background
+    nucleic acid, de novo assembly cannot distinguish it from noise
+  - When the genome is highly segmented or extremely repetitive, single longest-contig
+    selection fails to recover the full genome
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a hypothesis-driven targeted search over a known hypothesis space with an unbiased
-    de novo assembly of all high-abundance signals in a complex mixture, reducing the problem of identifying
-    an unknown element to the problem of finding the longest, most abundant contig in a reference-free
-    assembly graph.
+  abstract_form: 'Replace a hypothesis-driven targeted search over a known hypothesis
+    space with an unbiased de novo assembly of all high-abundance signals in a complex
+    mixture, reducing the problem of identifying an unknown element to the problem
+    of finding the longest, most abundant contig in a reference-free assembly graph.
 
     '
-  before_state: 'A complex mixture of nucleic acid fragments from a single specimen, where the target
-    element is entirely novel (absent from all pre-existing reference databases and targeted assay panels),
-    and standard hypothesis-driven detection returns uniformly negative results.
+  before_state: 'A complex mixture of nucleic acid fragments from a single specimen,
+    where the target element is entirely novel (absent from all pre-existing reference
+    databases and targeted assay panels), and standard hypothesis-driven detection
+    returns uniformly negative results.
 
     '
-  obstacle: 'Targeted detection methods require a pre-specified hypothesis space (known primer/probe sets);
-    a completely novel element is invisible to any assay not designed for it, creating an epistemic blind
-    spot where the absence of a positive result is uninformative about the absence of a pathogen.
+  obstacle: 'Targeted detection methods require a pre-specified hypothesis space (known
+    primer/probe sets); a completely novel element is invisible to any assay not designed
+    for it, creating an epistemic blind spot where the absence of a positive result
+    is uninformative about the absence of a pathogen.
 
     '
-  transformation: 'Apply unbiased deep sequencing to generate a massive read set from the entire mixture,
-    then perform de novo assembly without any reference genome, rank contigs by length and abundance,
-    and select the longest high-abundance contig as the candidate novel element—thereby reducing "identify
-    an unknown agent" to "find the dominant unexpected sequence in a reference-free assembly."
+  transformation: 'Apply unbiased deep sequencing to generate a massive read set from
+    the entire mixture, then perform de novo assembly without any reference genome,
+    rank contigs by length and abundance, and select the longest high-abundance contig
+    as the candidate novel element—thereby reducing "identify an unknown agent" to
+    "find the dominant unexpected sequence in a reference-free assembly."
 
     '
-  invariant_exploited: 'The target element, if actively replicating or present at high titer in the specimen,
-    will dominate the read distribution by abundance and length, making it the top-ranked contig regardless
-    of its taxonomic novelty; phylogenetic and structural invariants (conserved gene order, conserved
-    domain architecture) then allow placement within a known clade post hoc.
+  invariant_exploited: 'The target element, if actively replicating or present at
+    high titer in the specimen, will dominate the read distribution by abundance and
+    length, making it the top-ranked contig regardless of its taxonomic novelty; phylogenetic
+    and structural invariants (conserved gene order, conserved domain architecture)
+    then allow placement within a known clade post hoc.
 
     '
-  cost_paid: 'Very high sequencing depth (tens of millions of reads) and compute for de novo assembly;
-    no prior hypothesis means the entire read set must be processed without filtering; homology-based
-    structural predictions remain inferences, not direct experimental validations; recombination signals
-    can complicate phylogenetic placement.
+  cost_paid: 'Very high sequencing depth (tens of millions of reads) and compute for
+    de novo assembly; no prior hypothesis means the entire read set must be processed
+    without filtering; homology-based structural predictions remain inferences, not
+    direct experimental validations; recombination signals can complicate phylogenetic
+    placement.
 
     '
   preconditions:
-  - The target sequence must be present at sufficient abundance in the specimen to dominate the assembly
-    graph
-  - High-throughput short-read sequencing must be available and the specimen must yield extractable nucleic
-    acid
-  - A de novo assembler capable of producing long contigs from short reads without a reference must be
-    available
-  - At least one closely related known sequence must exist in reference databases for post-hoc phylogenetic
-    and structural annotation
+  - The target sequence must be present at sufficient abundance in the specimen to
+    dominate the assembly graph
+  - High-throughput short-read sequencing must be available and the specimen must
+    yield extractable nucleic acid
+  - A de novo assembler capable of producing long contigs from short reads without
+    a reference must be available
+  - At least one closely related known sequence must exist in reference databases
+    for post-hoc phylogenetic and structural annotation
   failure_modes:
-  - If the target is present at very low abundance relative to host or commensal background, it will not
-    assemble into a dominant contig and will be lost in noise
-  - If the genome is highly segmented (e.g., multiple RNA segments of similar length), the single-longest-contig
-    heuristic may recover only one segment
-  - If no closely related sequence exists in any database, phylogenetic placement and structural prediction
-    will fail, leaving the contig as an unannotated sequence of unknown function
-  - Extensive recombination can produce chimeric phylogenetic signals that mislead clade assignment
+  - If the target is present at very low abundance relative to host or commensal background,
+    it will not assemble into a dominant contig and will be lost in noise
+  - If the genome is highly segmented (e.g., multiple RNA segments of similar length),
+    the single-longest-contig heuristic may recover only one segment
+  - If no closely related sequence exists in any database, phylogenetic placement
+    and structural prediction will fail, leaving the contig as an unannotated sequence
+    of unknown function
+  - Extensive recombination can produce chimeric phylogenetic signals that mislead
+    clade assignment
 sources:
 - id: W3003217347
   title: A new coronavirus associated with human respiratory disease in China
@@ -155,7 +173,19 @@ uses:
 breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent
 - hypothesis-free-identification-of-unknown-high-abundance-sequence
-depends_on: []
+depends_on:
+- id: W2132260239
+  span: s:002
+- id: PMC-3544539
+  span: s:002
+- id: PMC-7745181
+  span: s:002
+- id: PMC-3128492
+  span: s:002
+- id: PMC-7787219
+  span: s:002
+- id: PMC-3146043
+  span: s:002
 combines_with:
 - W3001897055
 - PMC-7092803

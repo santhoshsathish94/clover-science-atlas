@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W3123807625
 kind: solved_problem
-title: Social Preferences, Beliefs, and the Dynamics of Free Riding in Public Goods Experiments
+title: Social Preferences, Beliefs, and the Dynamics of Free Riding in Public Goods
+  Experiments
 year: 2010
 streams:
 - economics
@@ -12,154 +13,173 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7c26773224a12882f1a1489c2212855e6267d57f4154047a18d0328db12090bf
-one_sentence_insight: Cooperation collapses in public goods games because most people are imperfect conditional
-  cooperators who want to contribute less than others, not because beliefs shift or preferences are merely
-  heterogeneous.
-the_trick: 'Fischbacher and Gächter ran two linked experiments: a P-experiment that elicited each subject''s
-  full contribution schedule across all 21 possible levels of others'' contributions, and a repeated C-experiment
-  that tracked actual behavior and beliefs period by period. By evaluating each subject''s elicited schedule
-  at their own elicited belief, they produced a point prediction of contribution and showed that actual
-  behavior is a weighted average of that prediction and perfect conditional cooperation, with coefficients
-  summing to one.'
-counterfactual: Without simultaneously measuring individual contribution schedules, belief formation dynamics,
-  and heterogeneity, it is impossible to determine which mechanism drives the decline—any single-factor
-  explanation (pure learning, pure preference heterogeneity, pure belief drift) fails to account for the
-  observed contribution patterns.
+one_sentence_insight: Cooperation collapses in public goods games because most people
+  are imperfect conditional cooperators who want to contribute less than others, not
+  because beliefs shift or preferences are merely heterogeneous.
+the_trick: 'Fischbacher and Gächter ran two linked experiments: a P-experiment that
+  elicited each subject''s full contribution schedule across all 21 possible levels
+  of others'' contributions, and a repeated C-experiment that tracked actual behavior
+  and beliefs period by period. By evaluating each subject''s elicited schedule at
+  their own elicited belief, they produced a point prediction of contribution and
+  showed that actual behavior is a weighted average of that prediction and perfect
+  conditional cooperation, with coefficients summing to one.'
+counterfactual: Without simultaneously measuring individual contribution schedules,
+  belief formation dynamics, and heterogeneity, it is impossible to determine which
+  mechanism drives the decline—any single-factor explanation (pure learning, pure
+  preference heterogeneity, pure belief drift) fails to account for the observed contribution
+  patterns.
 enabling_conditions:
-- Incentive-compatible strategy elicitation method (random draw determines payoff-relevant conditional
-  contribution)
-- Simultaneous measurement of preferences, beliefs, and realized contributions at the individual level
-- Repeated-play design with random matching to isolate dynamic effects from strategic repetition
-- Linear public good payoff structure with known marginal per capita return (0.4) enabling clean classification
-  of contribution types
+- Incentive-compatible strategy elicitation method (random draw determines payoff-relevant
+  conditional contribution)
+- Simultaneous measurement of preferences, beliefs, and realized contributions at
+  the individual level
+- Repeated-play design with random matching to isolate dynamic effects from strategic
+  repetition
+- Linear public good payoff structure with known marginal per capita return (0.4)
+  enabling clean classification of contribution types
 problem_structure:
-  objects: Individual contribution schedules (functions mapping others' average contribution to own contribution),
-    belief vectors over time, and realized contribution levels in a repeated linear public goods game
-    with groups of four and 20-token endowments.
-  unknown: The relative causal weight of three mechanisms—individual conditional-cooperation preferences,
-    belief formation dynamics, and preference heterogeneity—in driving the observed decline of contributions
-    toward zero across repeated rounds.
-  constraints: Payoff function fixes private marginal return at 0.4 and social marginal return at 1.6
-    per token, making free riding the dominant strategy in standard game theory. Belief formation must
-    satisfy a weighted-average structure with coefficients summing to one. Contribution predictions must
-    be consistent with independently elicited schedules evaluated at independently elicited beliefs.
-  objective: Identify and quantify the mechanism that explains why contributions decline systematically
-    over time despite most subjects not being purely selfish, using individual-level data linking stated
-    preferences to realized behavior.
-  regime: Finite repeated-play regime (10 rounds, random matching, groups of four) with heterogeneous
-    subjects; no asymptotic or large-group limit assumed.
-  invariants: The sum of belief-formation coefficients equals one (stable weighted average). The sum of
-    coefficients on Predicted Contribution and Belief in the contribution regression equals approximately
-    one. The coefficient on Period becomes insignificant once beliefs and predicted contributions are
-    included, indicating no independent time trend.
+  objects: Individual contribution schedules (functions mapping others' average contribution
+    to own contribution), belief vectors over time, and realized contribution levels
+    in a repeated linear public goods game with groups of four and 20-token endowments.
+  unknown: The relative causal weight of three mechanisms—individual conditional-cooperation
+    preferences, belief formation dynamics, and preference heterogeneity—in driving
+    the observed decline of contributions toward zero across repeated rounds.
+  constraints: Payoff function fixes private marginal return at 0.4 and social marginal
+    return at 1.6 per token, making free riding the dominant strategy in standard
+    game theory. Belief formation must satisfy a weighted-average structure with coefficients
+    summing to one. Contribution predictions must be consistent with independently
+    elicited schedules evaluated at independently elicited beliefs.
+  objective: Identify and quantify the mechanism that explains why contributions decline
+    systematically over time despite most subjects not being purely selfish, using
+    individual-level data linking stated preferences to realized behavior.
+  regime: Finite repeated-play regime (10 rounds, random matching, groups of four)
+    with heterogeneous subjects; no asymptotic or large-group limit assumed.
+  invariants: The sum of belief-formation coefficients equals one (stable weighted
+    average). The sum of coefficients on Predicted Contribution and Belief in the
+    contribution regression equals approximately one. The coefficient on Period becomes
+    insignificant once beliefs and predicted contributions are included, indicating
+    no independent time trend.
 failed_attempts:
-- approach: Pure learning explanation (subjects gradually discover the free-rider strategy)
+- approach: Pure learning explanation (subjects gradually discover the free-rider
+    strategy)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Andreoni (1988) showed that cooperation resumed after a restart of the game, which is
-    inconsistent with subjects having learned a fixed free-riding strategy; if learning were the driver,
-    cooperation would not recover after a reset.
+  why_it_failed: Andreoni (1988) showed that cooperation resumed after a restart of
+    the game, which is inconsistent with subjects having learned a fixed free-riding
+    strategy; if learning were the driver, cooperation would not recover after a reset.
   span: s:003
 - approach: Other-regarding preferences alone (without linking to dynamic behavior)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior studies documented preference heterogeneity but could not connect it to the dynamic
-    process of belief updating and contribution decline because nobody had systematically measured individual
-    contribution schedules and then linked them to actual repeated-play behavior.
+  why_it_failed: Prior studies documented preference heterogeneity but could not connect
+    it to the dynamic process of belief updating and contribution decline because
+    nobody had systematically measured individual contribution schedules and then
+    linked them to actual repeated-play behavior.
   span: s:005
-- approach: Disentangling preferences, beliefs, and heterogeneity without simultaneous individual-level
-    measurement
+- approach: Disentangling preferences, beliefs, and heterogeneity without simultaneous
+    individual-level measurement
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without measuring all three mechanisms—contribution preferences, belief formation, and
-    preference heterogeneity—simultaneously at the individual level, it was impossible to determine which
-    factor or combination actually caused cooperation to collapse, leaving the three explanations confounded.
+  why_it_failed: Without measuring all three mechanisms—contribution preferences,
+    belief formation, and preference heterogeneity—simultaneously at the individual
+    level, it was impossible to determine which factor or combination actually caused
+    cooperation to collapse, leaving the three explanations confounded.
   span: s:041
 operator_interface:
   requires:
-  - A population exhibiting a declining aggregate outcome over repeated interaction rounds
-  - An incentive-compatible mechanism to elicit each agent's complete conditional strategy schedule over
-    the full range of possible aggregate behaviors
-  - A repeated interaction setting with observable per-period aggregate outcomes and elicitable per-period
-    beliefs
+  - A population exhibiting a declining aggregate outcome over repeated interaction
+    rounds
+  - An incentive-compatible mechanism to elicit each agent's complete conditional
+    strategy schedule over the full range of possible aggregate behaviors
+  - A repeated interaction setting with observable per-period aggregate outcomes and
+    elicitable per-period beliefs
   produces:
-  - A decomposition of aggregate outcome dynamics into preference-driven and belief-driven components
-    with quantified relative weights
-  - A point prediction of each agent's behavior from their elicited schedule evaluated at their own elicited
-    belief
-  - A simulation framework showing how heterogeneous conditional strategies interact to drive aggregate
-    collapse
+  - A decomposition of aggregate outcome dynamics into preference-driven and belief-driven
+    components with quantified relative weights
+  - A point prediction of each agent's behavior from their elicited schedule evaluated
+    at their own elicited belief
+  - A simulation framework showing how heterogeneous conditional strategies interact
+    to drive aggregate collapse
   conflicts_with:
-  - Settings where the incentive-compatible strategy elicitation is not payoff-relevant or where strategic
-    misreporting dominates
-  - Populations where a substantial fraction of agents have unclassifiable or non-monotone strategy schedules
-  - Settings where belief formation is not well-approximated by a linear weighted average of prior belief
-    and last-period observation
+  - Settings where the incentive-compatible strategy elicitation is not payoff-relevant
+    or where strategic misreporting dominates
+  - Populations where a substantial fraction of agents have unclassifiable or non-monotone
+    strategy schedules
+  - Settings where belief formation is not well-approximated by a linear weighted
+    average of prior belief and last-period observation
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a declining aggregate outcome into two independently measured drivers—agent-specific
-    conditional strategy schedules and time-varying beliefs about others'' behavior—by eliciting each
-    agent''s complete strategy function over the full input domain, evaluating it at the agent''s own
-    belief to produce a point prediction, and regressing observed behavior on both the prediction and
+  abstract_form: 'Decompose a declining aggregate outcome into two independently measured
+    drivers—agent-specific conditional strategy schedules and time-varying beliefs
+    about others'' behavior—by eliciting each agent''s complete strategy function
+    over the full input domain, evaluating it at the agent''s own belief to produce
+    a point prediction, and regressing observed behavior on both the prediction and
     the belief to attribute the decline.
 
     '
-  before_state: 'A population of agents interacting repeatedly, exhibiting a systematic decline in aggregate
-    cooperative output over time, with multiple competing hypotheses (learning, preference heterogeneity,
-    belief updating) that are individually plausible but jointly untestable because the three candidate
-    mechanisms are confounded in observed behavior alone.
+  before_state: 'A population of agents interacting repeatedly, exhibiting a systematic
+    decline in aggregate cooperative output over time, with multiple competing hypotheses
+    (learning, preference heterogeneity, belief updating) that are individually plausible
+    but jointly untestable because the three candidate mechanisms are confounded in
+    observed behavior alone.
 
     '
-  obstacle: 'The aggregate outcome trajectory is a superposition of at least three latent processes—individual
-    conditional preferences, belief formation dynamics, and their interaction—making it impossible to
-    attribute the decline to any single mechanism from observed behavior alone; prior approaches could
-    measure at most one of these at a time.
+  obstacle: 'The aggregate outcome trajectory is a superposition of at least three
+    latent processes—individual conditional preferences, belief formation dynamics,
+    and their interaction—making it impossible to attribute the decline to any single
+    mechanism from observed behavior alone; prior approaches could measure at most
+    one of these at a time.
 
     '
-  transformation: '(1) Elicit each agent''s complete conditional strategy function s_i: R_{-i} -> R_i
-    over the full domain of possible aggregate behaviors via an incentive-compatible mechanism where a
-    random draw determines which conditional action is payoff-relevant. (2) Elicit each agent''s belief
-    b_i(t) about others'' aggregate behavior each period. (3) Compute Predicted_i(t) = s_i(b_i(t)) by
-    evaluating the elicited schedule at the elicited belief. (4) Regress actual behavior on Predicted
-    and Belief; if their coefficients sum to approximately 1 and Period becomes insignificant, the decline
-    is fully mediated through the two measured channels. (5) Model belief formation as a weighted average
-    of prior belief and last-period observation, with coefficients summing to 1, confirming a stable updating
-    process.
+  transformation: '(1) Elicit each agent''s complete conditional strategy function
+    s_i: R_{-i} -> R_i over the full domain of possible aggregate behaviors via an
+    incentive-compatible mechanism where a random draw determines which conditional
+    action is payoff-relevant. (2) Elicit each agent''s belief b_i(t) about others''
+    aggregate behavior each period. (3) Compute Predicted_i(t) = s_i(b_i(t)) by evaluating
+    the elicited schedule at the elicited belief. (4) Regress actual behavior on Predicted
+    and Belief; if their coefficients sum to approximately 1 and Period becomes insignificant,
+    the decline is fully mediated through the two measured channels. (5) Model belief
+    formation as a weighted average of prior belief and last-period observation, with
+    coefficients summing to 1, confirming a stable updating process.
 
     '
-  invariant_exploited: 'The coefficient-sum-to-one identity: both the belief formation process (coefficients
-    on prior belief and observation sum to 1) and the contribution prediction (coefficients on Predicted
-    Contribution and Belief sum to 1) reflect a convex-combination structure, meaning the system preserves
-    a weighted-average invariant at each step, allowing the two channels to be cleanly separated without
+  invariant_exploited: 'The coefficient-sum-to-one identity: both the belief formation
+    process (coefficients on prior belief and observation sum to 1) and the contribution
+    prediction (coefficients on Predicted Contribution and Belief sum to 1) reflect
+    a convex-combination structure, meaning the system preserves a weighted-average
+    invariant at each step, allowing the two channels to be cleanly separated without
     residual confounding.
 
     '
-  cost_paid: 'The incentive-compatible strategy elicitation requires each agent to report a complete function
-    (21 conditional values) rather than a single action, imposing a higher cognitive and experimental
-    cost; approximately 10 percent of agents yield unclassifiable schedules, introducing noise; the P-experiment
-    systematically understates the degree of conditional behavior observed in the actual repeated interaction,
-    requiring post-hoc correction by excluding confused subjects.
+  cost_paid: 'The incentive-compatible strategy elicitation requires each agent to
+    report a complete function (21 conditional values) rather than a single action,
+    imposing a higher cognitive and experimental cost; approximately 10 percent of
+    agents yield unclassifiable schedules, introducing noise; the P-experiment systematically
+    understates the degree of conditional behavior observed in the actual repeated
+    interaction, requiring post-hoc correction by excluding confused subjects.
 
     '
   preconditions:
-  - Each agent's conditional strategy can be elicited as a function over the full range of possible aggregate
-    behaviors via an incentive-compatible mechanism
+  - Each agent's conditional strategy can be elicited as a function over the full
+    range of possible aggregate behaviors via an incentive-compatible mechanism
   - Beliefs about others' behavior are elicitable each period with sufficient accuracy
   - The interaction is repeated with enough rounds to observe the declining trajectory
-  - The population is heterogeneous enough that at least some agents are conditional on others' behavior
-    (not purely selfish or purely unconditional)
+  - The population is heterogeneous enough that at least some agents are conditional
+    on others' behavior (not purely selfish or purely unconditional)
   failure_modes:
-  - If a large fraction of agents have non-monotone or unclassifiable strategy schedules, the point prediction
-    s_i(b_i) becomes noisy and the regression loses power
-  - If belief formation is nonlinear or involves higher-order lag structure, the linear weighted-average
-    model mis-specifies the updating process
-  - If the incentive-compatible elicitation mechanism itself alters behavior (e.g., by making conditional
-    strategies salient), the P-experiment schedule may not reflect true preferences in the C-experiment
-  - If the interaction structure changes (e.g., fixed matching instead of random), strategic repetition
-    effects confound the belief-updating channel
+  - If a large fraction of agents have non-monotone or unclassifiable strategy schedules,
+    the point prediction s_i(b_i) becomes noisy and the regression loses power
+  - If belief formation is nonlinear or involves higher-order lag structure, the linear
+    weighted-average model mis-specifies the updating process
+  - If the incentive-compatible elicitation mechanism itself alters behavior (e.g.,
+    by making conditional strategies salient), the P-experiment schedule may not reflect
+    true preferences in the C-experiment
+  - If the interaction structure changes (e.g., fixed matching instead of random),
+    strategic repetition effects confound the belief-updating channel
 sources:
 - id: W3123807625
-  title: Social Preferences, Beliefs, and the Dynamics of Free Riding in Public Goods Experiments
+  title: Social Preferences, Beliefs, and the Dynamics of Free Riding in Public Goods
+    Experiments
   url: https://doi.org/10.1257/aer.100.1.541
 solves:
 - P-social-preferences-beliefs-and-the-dynamics-of-free-ridi
@@ -170,7 +190,11 @@ uses:
 breaks_obstacle:
 - confounded-dynamics-attribution
 - unobservable-preference-heterogeneity
-depends_on: []
+depends_on:
+- id: W3123190515
+  span: s:002
+- id: W1998800754
+  span: s:002
 combines_with: []
 provenance:
   memory_snapshot_sha: 01156c06917e

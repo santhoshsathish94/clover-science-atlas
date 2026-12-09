@@ -12,144 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 8f0177f81592612de1d410397a86c6157da0cd1312c17eb4173c46b49dfbc354
-one_sentence_insight: ChimeraX unifies structure prediction, map fitting, refinement, and validation into
-  one interactive platform with shared data structures, eliminating file-format handoffs across the cryo-EM
-  model-building pipeline.
-the_trick: Rather than building a monolithic solver, ChimeraX decomposes model building into interoperable
-  stages—prediction, domain-level fitting, refinement, and scoring—each handled by a specialized tool
-  or community extension that shares common data structures and UI conventions. PAE domain decomposition
-  splits AlphaFold predictions into confidently-positioned domains that can be individually fitted into
-  density maps, sidestepping the packing errors that plague whole-model predictions.
-counterfactual: Without the integrated workflow, a researcher would need to manually export and import
-  between AlphaFold, Phenix, Rosetta, and validation tools, losing interactivity and introducing file-format
-  errors at every handoff. The lack of shared data structures means each tool operates in isolation, making
-  iterative refinement and real-time validation feedback impossible.
+one_sentence_insight: ChimeraX unifies structure prediction, map fitting, refinement,
+  and validation into one interactive platform with shared data structures, eliminating
+  file-format handoffs across the cryo-EM model-building pipeline.
+the_trick: Rather than building a monolithic solver, ChimeraX decomposes model building
+  into interoperable stages—prediction, domain-level fitting, refinement, and scoring—each
+  handled by a specialized tool or community extension that shares common data structures
+  and UI conventions. PAE domain decomposition splits AlphaFold predictions into confidently-positioned
+  domains that can be individually fitted into density maps, sidestepping the packing
+  errors that plague whole-model predictions.
+counterfactual: Without the integrated workflow, a researcher would need to manually
+  export and import between AlphaFold, Phenix, Rosetta, and validation tools, losing
+  interactivity and introducing file-format errors at every handoff. The lack of shared
+  data structures means each tool operates in isolation, making iterative refinement
+  and real-time validation feedback impossible.
 enabling_conditions:
 - Common data structures and UI conventions shared across all integrated tools
 - PAE (Predicted Aligned Error) domain decomposition enabling individual domain fitting
-- Machine-learning predictors (AlphaFold, ESMFold) accessible via unified fetch or ColabFold execution
-- Community extension framework (Toolshed) allowing third-party tools to plug into shared infrastructure
-- Fast per-residue scoring (QScore at 10 seconds per 1000 residues) enabling interactive validation loops
+- Machine-learning predictors (AlphaFold, ESMFold) accessible via unified fetch or
+  ColabFold execution
+- Community extension framework (Toolshed) allowing third-party tools to plug into
+  shared infrastructure
+- Fast per-residue scoring (QScore at 10 seconds per 1000 residues) enabling interactive
+  validation loops
 problem_structure:
-  objects: Atomic coordinate models (protein structures), cryo-EM density maps (3D volumetric grids),
-    predicted structural confidence metrics (PAE matrices), per-residue rotamer libraries, and chemical
-    component dictionaries.
-  unknown: The correct atomic coordinates of a biomolecular complex fitted into a cryo-EM density map,
-    including domain-level placement, inter-domain packing, and per-residue conformational accuracy.
-  constraints: Individual domain conformations from AlphaFold are accurate (1.7 Å C-alpha RMSD) but domain
-    packing is unreliable; map resolution varies spatially (2–4 Å typical); AlphaFold free server limits
-    sequence length to ~2000 residues with quadratic runtime scaling; ESMFold free server caps at 400
-    residues.
-  objective: Maximize the correlation between predicted atomic density (Gaussian-blurred atom positions)
-    and observed cryo-EM density while maintaining physically valid bond geometry and side-chain rotamers,
-    validated per-residue by QScore or StrudelScore.
-  regime: Intermediate-resolution cryo-EM (3–4 Å and beyond) with protein complexes of hundreds to thousands
-    of residues, where individual domains are well-predicted but multi-domain assemblies require experimental
-    density to resolve inter-domain arrangement.
-  invariants: Individual PAE domain conformations are preserved across fitting (1.7 Å C-alpha RMSD to
-    final structure); covalent bond geometry and chirality maintained by refinement; per-residue density
-    correlation scores are invariant to global placement once domains are correctly positioned.
+  objects: Atomic coordinate models (protein structures), cryo-EM density maps (3D
+    volumetric grids), predicted structural confidence metrics (PAE matrices), per-residue
+    rotamer libraries, and chemical component dictionaries.
+  unknown: The correct atomic coordinates of a biomolecular complex fitted into a
+    cryo-EM density map, including domain-level placement, inter-domain packing, and
+    per-residue conformational accuracy.
+  constraints: Individual domain conformations from AlphaFold are accurate (1.7 Å
+    C-alpha RMSD) but domain packing is unreliable; map resolution varies spatially
+    (2–4 Å typical); AlphaFold free server limits sequence length to ~2000 residues
+    with quadratic runtime scaling; ESMFold free server caps at 400 residues.
+  objective: Maximize the correlation between predicted atomic density (Gaussian-blurred
+    atom positions) and observed cryo-EM density while maintaining physically valid
+    bond geometry and side-chain rotamers, validated per-residue by QScore or StrudelScore.
+  regime: Intermediate-resolution cryo-EM (3–4 Å and beyond) with protein complexes
+    of hundreds to thousands of residues, where individual domains are well-predicted
+    but multi-domain assemblies require experimental density to resolve inter-domain
+    arrangement.
+  invariants: Individual PAE domain conformations are preserved across fitting (1.7
+    Å C-alpha RMSD to final structure); covalent bond geometry and chirality maintained
+    by refinement; per-residue density correlation scores are invariant to global
+    placement once domains are correctly positioned.
 failed_attempts:
 - approach: AlphaFold whole-model prediction for multi-domain assemblies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: AlphaFold predicts only one conformation for a multi-domain assembly and frequently misplaces
-    domain packing; for the insulin receptor it placed insulin at a real but experimentally incorrect
-    binding site, and template structures seldom changed the predicted conformation.
+  why_it_failed: AlphaFold predicts only one conformation for a multi-domain assembly
+    and frequently misplaces domain packing; for the insulin receptor it placed insulin
+    at a real but experimentally incorrect binding site, and template structures seldom
+    changed the predicted conformation.
   span: s:020
 - approach: Phenix emplace_local standalone domain fitting
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Phenix emplace_local could place individual domains accurately but required the user
-    to manually define search regions, and it operated as a standalone program with no shared data structures,
-    forcing tedious file transfers between packages.
+  why_it_failed: Phenix emplace_local could place individual domains accurately but
+    required the user to manually define search regions, and it operated as a standalone
+    program with no shared data structures, forcing tedious file transfers between
+    packages.
   span: s:027
 - approach: StrudelScore standalone per-residue validation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: StrudelScore operated as a standalone program and took several hours to score 1000 residues,
-    making interactive validation loops impractical compared to QScore which completes the same task in
-    10 seconds.
+  why_it_failed: StrudelScore operated as a standalone program and took several hours
+    to score 1000 residues, making interactive validation loops impractical compared
+    to QScore which completes the same task in 10 seconds.
   span: s:035
 - approach: Fragmented toolchain with incompatible file formats
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: AlphaFold predictions, map-fitting programs, refinement packages, and validation servers
-    each lived in separate software ecosystems with incompatible file formats and no shared data structures,
-    forcing manual export/import at every pipeline stage and losing interactivity.
+  why_it_failed: AlphaFold predictions, map-fitting programs, refinement packages,
+    and validation servers each lived in separate software ecosystems with incompatible
+    file formats and no shared data structures, forcing manual export/import at every
+    pipeline stage and losing interactivity.
   span: s:009
 operator_interface:
   requires:
-  - A decomposable composite target whose sub-units can be independently localized within a noisy observational
-    field
-  - A predicted structural model (or ensemble) with per-residue confidence annotations enabling domain
-    decomposition
-  - A shared data-structure substrate so that all pipeline stages read/write a common representation without
-    format conversion
+  - A decomposable composite target whose sub-units can be independently localized
+    within a noisy observational field
+  - A predicted structural model (or ensemble) with per-residue confidence annotations
+    enabling domain decomposition
+  - A shared data-structure substrate so that all pipeline stages read/write a common
+    representation without format conversion
   produces:
-  - A validated composite model in which each sub-unit is individually fitted, refined, and scored against
-    the observational field
-  - Per-residue fit-quality scores enabling identification of misfit regions for targeted re-refinement
+  - A validated composite model in which each sub-unit is individually fitted, refined,
+    and scored against the observational field
+  - Per-residue fit-quality scores enabling identification of misfit regions for targeted
+    re-refinement
   conflicts_with:
-  - When the composite target has no confidently-positioned sub-units (all inter-unit confidence is low),
-    domain decomposition fails and the pipeline degenerates to whole-model fitting
-  - When the observational field has highly non-uniform resolution, global scoring metrics misrank residues
-    in low-resolution regions as poor fits rather than flagging resolution artifacts
+  - When the composite target has no confidently-positioned sub-units (all inter-unit
+    confidence is low), domain decomposition fails and the pipeline degenerates to
+    whole-model fitting
+  - When the observational field has highly non-uniform resolution, global scoring
+    metrics misrank residues in low-resolution regions as poor fits rather than flagging
+    resolution artifacts
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a composite fitting problem into independently solvable sub-problems via confidence-based
-    clustering, solve each sub-problem against a shared noisy observational field using specialized solvers,
-    and unify results through a common data-structure interface that eliminates inter-stage format conversion.
+  abstract_form: 'Decompose a composite fitting problem into independently solvable
+    sub-problems via confidence-based clustering, solve each sub-problem against a
+    shared noisy observational field using specialized solvers, and unify results
+    through a common data-structure interface that eliminates inter-stage format conversion.
 
     '
-  before_state: 'A composite target with multiple sub-units of known internal structure but unknown relative
-    arrangement, a noisy observational field, and a fragmented toolchain where each stage (prediction,
-    fitting, refinement, scoring) lives in a separate software ecosystem with incompatible representations.
+  before_state: 'A composite target with multiple sub-units of known internal structure
+    but unknown relative arrangement, a noisy observational field, and a fragmented
+    toolchain where each stage (prediction, fitting, refinement, scoring) lives in
+    a separate software ecosystem with incompatible representations.
 
     '
-  obstacle: 'The predicted composite model has accurate individual sub-unit conformations but incorrect
-    relative arrangement (domain packing error), and no single existing tool can orchestrate the full
-    pipeline from predicted structure to validated model; manual file transfers between incompatible tools
-    introduce errors and destroy interactivity.
+  obstacle: 'The predicted composite model has accurate individual sub-unit conformations
+    but incorrect relative arrangement (domain packing error), and no single existing
+    tool can orchestrate the full pipeline from predicted structure to validated model;
+    manual file transfers between incompatible tools introduce errors and destroy
+    interactivity.
 
     '
-  transformation: '(1) Cluster the predicted model into sub-units using a graph-based confidence decomposition
-    that identifies sets of components confidently positioned relative to each other. (2) Fit each sub-unit
-    independently into the observational field via localized search within user-specified regions, using
-    noise-estimated dual-field inputs. (3) Refine the assembled composite via interactive or automated
-    energy minimization. (4) Score each component''s fit quality via correlation of a blurred predicted
-    density against the observed field. All stages share a common data-structure substrate.
+  transformation: '(1) Cluster the predicted model into sub-units using a graph-based
+    confidence decomposition that identifies sets of components confidently positioned
+    relative to each other. (2) Fit each sub-unit independently into the observational
+    field via localized search within user-specified regions, using noise-estimated
+    dual-field inputs. (3) Refine the assembled composite via interactive or automated
+    energy minimization. (4) Score each component''s fit quality via correlation of
+    a blurred predicted density against the observed field. All stages share a common
+    data-structure substrate.
 
     '
-  invariant_exploited: 'Sub-units of the composite target are rigid at the scale of the observational
-    field''s resolution, so each can be independently localized without knowledge of the full arrangement;
-    the confidence decomposition guarantees that intra-cluster relative positions are accurate (low RMSD),
-    reducing the search space per sub-unit from the full composite to a local region.
+  invariant_exploited: 'Sub-units of the composite target are rigid at the scale of
+    the observational field''s resolution, so each can be independently localized
+    without knowledge of the full arrangement; the confidence decomposition guarantees
+    that intra-cluster relative positions are accurate (low RMSD), reducing the search
+    space per sub-unit from the full composite to a local region.
 
     '
-  cost_paid: 'Requires a confidence metric (e.g., pairwise error estimate) to define the clustering; localized
-    search requires user-specified or heuristic search regions; scoring assumes uniform resolution across
-    the field (global Gaussian width), which misranks residues in heterogeneous-resolution regions; the
-    unified interface requires adoption of a single platform, forgoing best-of-breed tools outside the
-    ecosystem.
+  cost_paid: 'Requires a confidence metric (e.g., pairwise error estimate) to define
+    the clustering; localized search requires user-specified or heuristic search regions;
+    scoring assumes uniform resolution across the field (global Gaussian width), which
+    misranks residues in heterogeneous-resolution regions; the unified interface requires
+    adoption of a single platform, forgoing best-of-breed tools outside the ecosystem.
 
     '
   preconditions:
-  - The composite target must decompose into sub-units with high internal confidence (intra-unit relative
-    positions are accurate)
-  - A noisy observational field of sufficient quality to distinguish sub-unit placements (resolution adequate
-    for domain-level fitting)
-  - A confidence metric available for the predicted model enabling graph-based clustering into sub-units
-  - All pipeline stages must share a common data-structure substrate (no format conversion between stages)
+  - The composite target must decompose into sub-units with high internal confidence
+    (intra-unit relative positions are accurate)
+  - A noisy observational field of sufficient quality to distinguish sub-unit placements
+    (resolution adequate for domain-level fitting)
+  - A confidence metric available for the predicted model enabling graph-based clustering
+    into sub-units
+  - All pipeline stages must share a common data-structure substrate (no format conversion
+    between stages)
   failure_modes:
-  - When inter-sub-unit confidence is uniformly low, the clustering produces no meaningful decomposition
-    and the pipeline falls back to whole-model fitting with no advantage over monolithic tools
-  - When the observational field has highly non-uniform resolution, global scoring metrics systematically
-    misrank residues in low-resolution regions, conflating resolution artifacts with genuine model errors
-  - When the predicted model's sub-unit conformations themselves are inaccurate (not just the packing),
-    independent fitting propagates conformational errors into the assembled model
-  - When the composite target has too many sub-units or too few inter-sub-unit contacts, the search space
-    for relative arrangement becomes combinatorially large and localized fitting cannot resolve it
+  - When inter-sub-unit confidence is uniformly low, the clustering produces no meaningful
+    decomposition and the pipeline falls back to whole-model fitting with no advantage
+    over monolithic tools
+  - When the observational field has highly non-uniform resolution, global scoring
+    metrics systematically misrank residues in low-resolution regions, conflating
+    resolution artifacts with genuine model errors
+  - When the predicted model's sub-unit conformations themselves are inaccurate (not
+    just the packing), independent fitting propagates conformational errors into the
+    assembled model
+  - When the composite target has too many sub-units or too few inter-sub-unit contacts,
+    the search space for relative arrangement becomes combinatorially large and localized
+    fitting cannot resolve it
 sources:
 - id: PMC-10588335
   title: 'UCSF ChimeraX: Tools for structure building and analysis'
@@ -166,7 +192,19 @@ breaks_obstacle:
 - fragmented-toolchain-file-handoff
 - ml-prediction-domain-packing-error
 - slow-per-residue-validation-scoring
-depends_on: []
+depends_on:
+- id: PMC-6778852
+  span: s:012
+- id: PMC-2857523
+  span: s:012
+- id: PMC-7365738
+  span: s:012
+- id: PMC-3965103
+  span: s:012
+- id: PMC-10468394
+  span: s:012
+- id: PMC-3013737
+  span: s:012
 combines_with: []
 provenance:
   domain_engineer:

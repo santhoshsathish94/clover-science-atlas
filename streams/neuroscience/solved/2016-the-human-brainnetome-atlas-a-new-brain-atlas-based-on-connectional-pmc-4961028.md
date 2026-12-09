@@ -12,140 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: f9df724b1a180514bb4c076631c0ef8d7c4dbd5b2deb34fe9833fc2c9a52689c
-one_sentence_insight: Grouping brain voxels by their long-range connectivity fingerprints rather than
-  local cell structure yields 246 reproducible subregions that capture functionally meaningful organization.
-the_trick: Map whole-brain connectivity profiles for every voxel using probabilistic diffusion tractography,
-  then cluster voxels whose profiles are most similar via spectral clustering on cross-correlation matrices.
-  The optimal number of clusters per region is selected by split-half reproducibility (Cramer's V) and
-  interhemispheric topological consistency, producing a stable, cross-validated parcellation.
-counterfactual: Without connectivity-based parcellation, brain regions can only be divided by local microstructure
-  or arbitrary boundaries, missing the long-range connectional heterogeneity that drives functional specialization.
-  Researchers would be forced to use subject-specific data-driven parcellations, preventing a stable a
-  priori framework for structure-function studies.
+one_sentence_insight: Grouping brain voxels by their long-range connectivity fingerprints
+  rather than local cell structure yields 246 reproducible subregions that capture
+  functionally meaningful organization.
+the_trick: Map whole-brain connectivity profiles for every voxel using probabilistic
+  diffusion tractography, then cluster voxels whose profiles are most similar via
+  spectral clustering on cross-correlation matrices. The optimal number of clusters
+  per region is selected by split-half reproducibility (Cramer's V) and interhemispheric
+  topological consistency, producing a stable, cross-validated parcellation.
+counterfactual: Without connectivity-based parcellation, brain regions can only be
+  divided by local microstructure or arbitrary boundaries, missing the long-range
+  connectional heterogeneity that drives functional specialization. Researchers would
+  be forced to use subject-specific data-driven parcellations, preventing a stable
+  a priori framework for structure-function studies.
 enabling_conditions:
-- High-angular-resolution diffusion MRI from the Human Connectome Project (40 healthy adults, Q3 release)
-- Probabilistic tractography (FSL BEDPOSTX) capable of estimating fiber orientation distributions and
-  sampling thousands of streamlines per voxel
-- A coarse initial parcellation (Desikan-Killiany atlas) to define seed regions for connectivity profiling
-- Split-half reproducibility metric (Cramer's V) and interhemispheric topological distance (TpD) to objectively
-  select cluster count
-- Group-level label harmonization via Munkres assignment algorithm to produce maximum probability maps
-  across subjects
+- High-angular-resolution diffusion MRI from the Human Connectome Project (40 healthy
+  adults, Q3 release)
+- Probabilistic tractography (FSL BEDPOSTX) capable of estimating fiber orientation
+  distributions and sampling thousands of streamlines per voxel
+- A coarse initial parcellation (Desikan-Killiany atlas) to define seed regions for
+  connectivity profiling
+- Split-half reproducibility metric (Cramer's V) and interhemispheric topological
+  distance (TpD) to objectively select cluster count
+- Group-level label harmonization via Munkres assignment algorithm to produce maximum
+  probability maps across subjects
 problem_structure:
-  objects: Whole-brain voxel-level connectivity profiles (high-dimensional vectors encoding long-range
-    fiber density to all other brain regions), cross-correlation matrices between these profiles, and
-    a coarse seed parcellation defining candidate regions.
-  unknown: A partition of each seed region into K subregions (K between 2 and 12) such that voxels within
-    a subregion share similar connectivity fingerprints, plus the optimal K per region.
-  constraints: Parcellation must be reproducible across random subject splits (split-half Cramer's V),
-    topologically consistent between left and right hemispheres (TpD via cosine distance of adjacency
-    matrices), and grounded in in vivo diffusion data rather than postmortem histology.
-  objective: Maximize within-cluster connectivity similarity and between-cluster dissimilarity while maintaining
-    cross-subject reproducibility and interhemispheric topological consistency.
-  regime: Whole-brain, in vivo human MRI at ~2 mm resolution with 40-subject group-level aggregation;
-    each seed ROI contains hundreds to thousands of voxels profiled against ~1000+ target regions.
-  invariants: Connectivity profiles are symmetric in the sense that fiber pathways connect specific region
-    pairs; homologous left-right regions should exhibit similar topological adjacency structure; cluster
-    assignments must be stable under random subsampling of subjects.
+  objects: Whole-brain voxel-level connectivity profiles (high-dimensional vectors
+    encoding long-range fiber density to all other brain regions), cross-correlation
+    matrices between these profiles, and a coarse seed parcellation defining candidate
+    regions.
+  unknown: A partition of each seed region into K subregions (K between 2 and 12)
+    such that voxels within a subregion share similar connectivity fingerprints, plus
+    the optimal K per region.
+  constraints: Parcellation must be reproducible across random subject splits (split-half
+    Cramer's V), topologically consistent between left and right hemispheres (TpD
+    via cosine distance of adjacency matrices), and grounded in in vivo diffusion
+    data rather than postmortem histology.
+  objective: Maximize within-cluster connectivity similarity and between-cluster dissimilarity
+    while maintaining cross-subject reproducibility and interhemispheric topological
+    consistency.
+  regime: Whole-brain, in vivo human MRI at ~2 mm resolution with 40-subject group-level
+    aggregation; each seed ROI contains hundreds to thousands of voxels profiled against
+    ~1000+ target regions.
+  invariants: Connectivity profiles are symmetric in the sense that fiber pathways
+    connect specific region pairs; homologous left-right regions should exhibit similar
+    topological adjacency structure; cluster assignments must be stable under random
+    subsampling of subjects.
 failed_attempts:
 - approach: Postmortem cytoarchitectonic mapping (Brodmann-style histological atlases)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Histological examination captures only local microstructural heterogeneity (cell body
-    density, layering) but cannot map long-range connections, which are the second major determinant of
-    regional specialization in the brain.
+  why_it_failed: Histological examination captures only local microstructural heterogeneity
+    (cell body density, layering) but cannot map long-range connections, which are
+    the second major determinant of regional specialization in the brain.
   span: s:004
-- approach: Region-specific connectivity-based parcellation (targeting individual structures only)
+- approach: Region-specific connectivity-based parcellation (targeting individual
+    structures only)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Early connectivity-based parcellation efforts focused on specific regions rather than
-    providing a whole-brain framework, leaving most of the brain without fine-grained, data-driven subdivision.
+  why_it_failed: Early connectivity-based parcellation efforts focused on specific
+    regions rather than providing a whole-brain framework, leaving most of the brain
+    without fine-grained, data-driven subdivision.
   span: s:005
 - approach: Arbitrary or purely structural parcellation boundaries for network analysis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without connectivity-grounded boundaries, brain network analyses relied on arbitrary
-    divisions or subject-specific data-driven parcellations, preventing a stable biologically valid starting
-    point for exploring structure-function relationships across studies.
+  why_it_failed: Without connectivity-grounded boundaries, brain network analyses
+    relied on arbitrary divisions or subject-specific data-driven parcellations, preventing
+    a stable biologically valid starting point for exploring structure-function relationships
+    across studies.
   span: s:003
 operator_interface:
   requires:
-  - A set of elements (e.g., spatial units) each described by a high-dimensional profile vector encoding
-    pairwise similarity to all other elements in the system
-  - A pre-defined coarse partition (seed regions) within which fine-grained subdivision is sought
-  - A similarity or correlation metric defined over profile vectors that yields a bounded, real-valued
-    matrix
+  - A set of elements (e.g., spatial units) each described by a high-dimensional profile
+    vector encoding pairwise similarity to all other elements in the system
+  - A pre-defined coarse partition (seed regions) within which fine-grained subdivision
+    is sought
+  - A similarity or correlation metric defined over profile vectors that yields a
+    bounded, real-valued matrix
   produces:
-  - A partition of each seed region into K sub-clusters whose members share maximally similar profiles,
-    with K selected by external stability criteria (split-half reproducibility and cross-hemisphere topological
-    consistency)
-  - Group-level consensus labels harmonized across instances via optimal assignment (Munkres/Hungarian)
-    to maximize spatial overlap
-  - Per-subregion connectivity fingerprint maps (both structural and functional) characterizing each discovered
-    cluster
+  - A partition of each seed region into K sub-clusters whose members share maximally
+    similar profiles, with K selected by external stability criteria (split-half reproducibility
+    and cross-hemisphere topological consistency)
+  - Group-level consensus labels harmonized across instances via optimal assignment
+    (Munkres/Hungarian) to maximize spatial overlap
+  - Per-subregion connectivity fingerprint maps (both structural and functional) characterizing
+    each discovered cluster
   conflicts_with:
-  - When profile vectors are noisy or registration accuracy is poor, cross-correlation matrices become
-    unreliable and cluster boundaries are unstable
-  - When the true number of subregions varies widely across seed regions, a single global K range (e.g.,
-    2–12) may under- or over-partition some regions
-  - When elements within a seed region do not share a common profile-generating process (heterogeneous
-    mixture), similarity-based clustering conflates distinct organizational principles
+  - When profile vectors are noisy or registration accuracy is poor, cross-correlation
+    matrices become unreliable and cluster boundaries are unstable
+  - When the true number of subregions varies widely across seed regions, a single
+    global K range (e.g., 2–12) may under- or over-partition some regions
+  - When elements within a seed region do not share a common profile-generating process
+    (heterogeneous mixture), similarity-based clustering conflates distinct organizational
+    principles
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Partition a set of elements into K groups by computing a pairwise similarity matrix
-    from high-dimensional profile vectors, embedding via spectral (eigenvalue) decomposition of the similarity/Laplacian
-    structure, and cutting the embedded space into clusters whose count K is selected by external reproducibility
+  abstract_form: 'Partition a set of elements into K groups by computing a pairwise
+    similarity matrix from high-dimensional profile vectors, embedding via spectral
+    (eigenvalue) decomposition of the similarity/Laplacian structure, and cutting
+    the embedded space into clusters whose count K is selected by external reproducibility
     and cross-instance topological consistency metrics.
 
     '
-  before_state: 'A coarse partition of a system into seed regions, where each element within a region
-    is described by a high-dimensional profile vector (connectivity fingerprint) but no principled sub-division
-    exists; elements are treated as homogeneous despite latent heterogeneity in their profile vectors.
+  before_state: 'A coarse partition of a system into seed regions, where each element
+    within a region is described by a high-dimensional profile vector (connectivity
+    fingerprint) but no principled sub-division exists; elements are treated as homogeneous
+    despite latent heterogeneity in their profile vectors.
 
     '
-  obstacle: 'Local microstructural features are insufficient to distinguish functionally distinct subregions
-    because regional specialization is also determined by long-range interaction patterns (global connectivity),
-    which cannot be captured by local descriptors alone; no stable, reproducible criterion exists for
-    choosing the number of subregions.
+  obstacle: 'Local microstructural features are insufficient to distinguish functionally
+    distinct subregions because regional specialization is also determined by long-range
+    interaction patterns (global connectivity), which cannot be captured by local
+    descriptors alone; no stable, reproducible criterion exists for choosing the number
+    of subregions.
 
     '
-  transformation: '(1) Compute a cross-correlation (similarity) matrix over profile vectors within each
-    seed region. (2) Apply spectral clustering: embed elements using eigenvectors of the similarity-derived
-    affinity structure and partition into K clusters. (3) Select optimal K per region by evaluating split-half
-    reproducibility (e.g., Cramer''s V over random subsamples) and inter-instance topological distance
-    (cosine distance of adjacency matrices). (4) Harmonize cluster labels across instances via optimal
-    assignment (Munkres algorithm) to produce group-level consensus maps.
+  transformation: '(1) Compute a cross-correlation (similarity) matrix over profile
+    vectors within each seed region. (2) Apply spectral clustering: embed elements
+    using eigenvectors of the similarity-derived affinity structure and partition
+    into K clusters. (3) Select optimal K per region by evaluating split-half reproducibility
+    (e.g., Cramer''s V over random subsamples) and inter-instance topological distance
+    (cosine distance of adjacency matrices). (4) Harmonize cluster labels across instances
+    via optimal assignment (Munkres algorithm) to produce group-level consensus maps.
 
     '
-  invariant_exploited: 'Elements sharing similar long-range interaction profiles form a latent cluster
-    structure that is recoverable as a spectral gap (or near-block-diagonal structure) in the similarity
-    matrix; this cluster structure is invariant across instances (subjects) and across hemispheres, enabling
-    cross-instance label harmonization.
+  invariant_exploited: 'Elements sharing similar long-range interaction profiles form
+    a latent cluster structure that is recoverable as a spectral gap (or near-block-diagonal
+    structure) in the similarity matrix; this cluster structure is invariant across
+    instances (subjects) and across hemispheres, enabling cross-instance label harmonization.
 
     '
-  cost_paid: 'Requires high-quality whole-system interaction profiling (probabilistic tractography with
-    thousands of streamlines per element), which is computationally expensive and sensitive to noise;
-    the choice of K is heuristic (grid search over 2–12 with external criteria), introducing a model-selection
-    cost; group-level harmonization via Munkres assignment assumes a one-to-one correspondence between
+  cost_paid: 'Requires high-quality whole-system interaction profiling (probabilistic
+    tractography with thousands of streamlines per element), which is computationally
+    expensive and sensitive to noise; the choice of K is heuristic (grid search over
+    2–12 with external criteria), introducing a model-selection cost; group-level
+    harmonization via Munkres assignment assumes a one-to-one correspondence between
     instances, which may fail for asymmetric or atypical regions.
 
     '
   preconditions:
-  - Each element must have a sufficiently high-dimensional profile vector capturing its interaction pattern
-    with all other elements in the system
+  - Each element must have a sufficiently high-dimensional profile vector capturing
+    its interaction pattern with all other elements in the system
   - A coarse seed partition must exist to bound the search space for sub-clustering
-  - Profile vectors must be comparable across instances (e.g., registered to a common coordinate frame)
-    for group-level harmonization
-  - The similarity metric must produce a bounded, real-valued matrix suitable for spectral embedding
+  - Profile vectors must be comparable across instances (e.g., registered to a common
+    coordinate frame) for group-level harmonization
+  - The similarity metric must produce a bounded, real-valued matrix suitable for
+    spectral embedding
   failure_modes:
-  - Poor registration or noisy profile vectors degrade the similarity matrix, causing unstable or spurious
-    cluster boundaries
-  - Regions with continuous gradations of connectivity profiles (rather than discrete clusters) resist
-    clean partitioning; spectral clustering forces discrete boundaries on continuous structure
-  - The fixed K search range may be too narrow for large or highly heterogeneous seed regions, or too
-    wide for small regions, leading to over- or under-partitioning
-  - Munkres-based group harmonization assumes symmetric, one-to-one correspondence between instances;
-    asymmetric or unilateral structures may receive incorrect consensus labels
+  - Poor registration or noisy profile vectors degrade the similarity matrix, causing
+    unstable or spurious cluster boundaries
+  - Regions with continuous gradations of connectivity profiles (rather than discrete
+    clusters) resist clean partitioning; spectral clustering forces discrete boundaries
+    on continuous structure
+  - The fixed K search range may be too narrow for large or highly heterogeneous seed
+    regions, or too wide for small regions, leading to over- or under-partitioning
+  - Munkres-based group harmonization assumes symmetric, one-to-one correspondence
+    between instances; asymmetric or unilateral structures may receive incorrect consensus
+    labels
 sources:
 - id: PMC-4961028
   title: 'The Human Brainnetome Atlas: A New Brain Atlas Based on Connectional Architecture'
@@ -160,7 +184,19 @@ uses:
 breaks_obstacle:
 - arbitrary-parcellation-boundaries
 - local-microstructure-blindness-to-global-organization
-depends_on: []
+depends_on:
+- id: PMC-4461038
+  span: s:023
+- id: PMC-3758404
+  span: s:023
+- id: PMC-4019210
+  span: s:007
+- id: PMC-4214144
+  span: s:023
+- id: PMC-4230887
+  span: s:001
+- id: PMC-4990127
+  span: s:023
 combines_with: []
 provenance:
   domain_engineer:

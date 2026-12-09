@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6410571
 kind: solved_problem
-title: Increased synapse elimination by microglia in schizophrenia patient-derived models of synaptic
-  pruning
+title: Increased synapse elimination by microglia in schizophrenia patient-derived
+  models of synaptic pruning
 year: 2019
 streams:
 - neuroscience
@@ -13,153 +13,173 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5e96b9558cbd34476fc3fa0d53ef9224c697dc825e9b51c382b6b41022ef7a58
-one_sentence_insight: Schizophrenia patient-derived microglia engulf significantly more synapses than
-  healthy controls in vitro, driven by both intrinsic microglial hyperactivity and neuronal C4 risk variants,
-  but not fully explained by C4 alone.
-the_trick: The team crossed patient-derived synaptosomes (SYNs) and induced microglia-like (iMG) cells
-  in a 2×2 design—SZ-iMG + SZ-SYN, HC-iMG + SZ-SYN, SZ-iMG + HC-SYN, HC-iMG + HC-SYN—to disentangle whether
-  excessive engulfment originates from the microglial or neuronal side. This revealed that SZ-derived
-  iMG cells showed greater uptake of both SZ-derived and HC-derived synaptosomes, proving that microglial-intrinsic
-  factors independently drive excess engulfment beyond what C4 copy number alone can explain.
-counterfactual: Without the crossed design, one might attribute all excess pruning solely to C4 genetic
-  risk variants on the neuronal side; however, C4AL copy number explains only part of the effect, and
-  intrinsic microglial differences independently drive increased uptake. The crossed design was essential
-  to separate these two causal pathways.
+one_sentence_insight: Schizophrenia patient-derived microglia engulf significantly
+  more synapses than healthy controls in vitro, driven by both intrinsic microglial
+  hyperactivity and neuronal C4 risk variants, but not fully explained by C4 alone.
+the_trick: The team crossed patient-derived synaptosomes (SYNs) and induced microglia-like
+  (iMG) cells in a 2×2 design—SZ-iMG + SZ-SYN, HC-iMG + SZ-SYN, SZ-iMG + HC-SYN, HC-iMG
+  + HC-SYN—to disentangle whether excessive engulfment originates from the microglial
+  or neuronal side. This revealed that SZ-derived iMG cells showed greater uptake
+  of both SZ-derived and HC-derived synaptosomes, proving that microglial-intrinsic
+  factors independently drive excess engulfment beyond what C4 copy number alone can
+  explain.
+counterfactual: Without the crossed design, one might attribute all excess pruning
+  solely to C4 genetic risk variants on the neuronal side; however, C4AL copy number
+  explains only part of the effect, and intrinsic microglial differences independently
+  drive increased uptake. The crossed design was essential to separate these two causal
+  pathways.
 enabling_conditions:
-- Patient-derived monocytes successfully differentiated into ramified microglia-like cells expressing
-  human microglia markers (TMEM119, P2RY12, PU.1) under serum-free conditions on astrocyte-derived ECM
-- Integration-free iPSC reprogramming enabling patient-derived cortical neurons and isolation of active
-  synaptosomes from mixed neural cultures
-- pH-sensitive fluorescent dyes (pHrodo, CypHer5E) that fluoresce only in acidic post-phagocytic phagolysosomes,
-  enabling precise quantification of synapse uptake
-- Droplet digital PCR for C4A/C4B copy number quantification to genotype-complement deposition assays
-- Electronic health record cohort of 22,027 individuals enabling epidemiological validation of minocycline
-  protective association
+- Patient-derived monocytes successfully differentiated into ramified microglia-like
+  cells expressing human microglia markers (TMEM119, P2RY12, PU.1) under serum-free
+  conditions on astrocyte-derived ECM
+- Integration-free iPSC reprogramming enabling patient-derived cortical neurons and
+  isolation of active synaptosomes from mixed neural cultures
+- pH-sensitive fluorescent dyes (pHrodo, CypHer5E) that fluoresce only in acidic post-phagocytic
+  phagolysosomes, enabling precise quantification of synapse uptake
+- Droplet digital PCR for C4A/C4B copy number quantification to genotype-complement
+  deposition assays
+- Electronic health record cohort of 22,027 individuals enabling epidemiological validation
+  of minocycline protective association
 problem_structure:
-  objects: 'Two cell populations derived from the same individuals (schizophrenia patients and matched
-    healthy controls): microglia-like phagocytic cells (iMG) and synaptosome-bearing neurons (SYN). Each
-    population carries a binary genotype label (SZ or HC), forming a 2×2 crossed design. Complement proteins
-    (C4, C3) and their receptors serve as molecular mediators linking the two populations.'
-  unknown: The relative contribution of microglial-intrinsic factors versus neuronal-side complement tagging
-    (C4/C3) to the total excess synaptic engulfment observed in schizophrenia, and whether C4 risk variants
-    are sufficient or merely partial explanations.
-  constraints: Human microglia cannot be modeled in rodent systems due to transcriptomic and complement
-    biology differences. Postmortem tissue cannot establish causation. C4 locus variants are the strongest
-    genetic risk signal but their functional consequence on engulfment was untested. iPSC-derived cultures
-    do not fully recapitulate in vivo microglial signatures or spine composition.
-  objective: Quantify and decompose the excess synaptic phagocytosis in schizophrenia into microglial-intrinsic
-    and neuronal-complement-tagging components, test complement dependence via receptor blockade, and
-    validate pharmacological inhibition both in vitro and epidemiologically.
-  regime: In vitro human iPSC-derived coculture system at the interface of developmental neuroscience,
-    immunology, and psychiatric genetics; validated against a large electronic health record cohort (N=22,027)
-    with median follow-up of 3.8 years during the critical adolescent-to-early-adulthood window.
-  invariants: pH-sensitive dye fluorescence is invariant to pre-phagocytic label—it only activates in
-    acidic phagolysosomes, ensuring signal strictly reflects engulfed material. C4A/C4B genomic copy number
-    is a fixed genotype invariant across cell types from the same donor. The ramified morphology and marker
-    expression profile (P2RY12, TMEM119, C1QA) of iMG cells are stable under serum-free IL-34/GM-CSF culture
-    conditions.
+  objects: 'Two cell populations derived from the same individuals (schizophrenia
+    patients and matched healthy controls): microglia-like phagocytic cells (iMG)
+    and synaptosome-bearing neurons (SYN). Each population carries a binary genotype
+    label (SZ or HC), forming a 2×2 crossed design. Complement proteins (C4, C3) and
+    their receptors serve as molecular mediators linking the two populations.'
+  unknown: The relative contribution of microglial-intrinsic factors versus neuronal-side
+    complement tagging (C4/C3) to the total excess synaptic engulfment observed in
+    schizophrenia, and whether C4 risk variants are sufficient or merely partial explanations.
+  constraints: Human microglia cannot be modeled in rodent systems due to transcriptomic
+    and complement biology differences. Postmortem tissue cannot establish causation.
+    C4 locus variants are the strongest genetic risk signal but their functional consequence
+    on engulfment was untested. iPSC-derived cultures do not fully recapitulate in
+    vivo microglial signatures or spine composition.
+  objective: Quantify and decompose the excess synaptic phagocytosis in schizophrenia
+    into microglial-intrinsic and neuronal-complement-tagging components, test complement
+    dependence via receptor blockade, and validate pharmacological inhibition both
+    in vitro and epidemiologically.
+  regime: In vitro human iPSC-derived coculture system at the interface of developmental
+    neuroscience, immunology, and psychiatric genetics; validated against a large
+    electronic health record cohort (N=22,027) with median follow-up of 3.8 years
+    during the critical adolescent-to-early-adulthood window.
+  invariants: pH-sensitive dye fluorescence is invariant to pre-phagocytic label—it
+    only activates in acidic phagolysosomes, ensuring signal strictly reflects engulfed
+    material. C4A/C4B genomic copy number is a fixed genotype invariant across cell
+    types from the same donor. The ramified morphology and marker expression profile
+    (P2RY12, TMEM119, C1QA) of iMG cells are stable under serum-free IL-34/GM-CSF
+    culture conditions.
 failed_attempts:
 - approach: Rodent models of complement-mediated synaptic pruning
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Rodent microglia differ substantially from human microglia in transcriptomic profile
-    and complement biology, making it impossible to determine whether findings translate to human synaptic
-    pruning mechanisms or to isolate human-specific complement pathway contributions.
+  why_it_failed: Rodent microglia differ substantially from human microglia in transcriptomic
+    profile and complement biology, making it impossible to determine whether findings
+    translate to human synaptic pruning mechanisms or to isolate human-specific complement
+    pathway contributions.
   span: s:003
 - approach: Postmortem human brain studies of synapse density
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Postmortem studies could show reduced synapse density in schizophrenia cortex but could
-    not establish causation or dissect the relative contributions of microglial versus neuronal factors
-    because all tissue-level observations are confounded by disease progression, medication, and agonal
-    state.
+  why_it_failed: Postmortem studies could show reduced synapse density in schizophrenia
+    cortex but could not establish causation or dissect the relative contributions
+    of microglial versus neuronal factors because all tissue-level observations are
+    confounded by disease progression, medication, and agonal state.
   span: s:002
 - approach: Genetic association studies of C4 locus variants alone
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Genetic studies identified C4 locus variants as the strongest schizophrenia risk signal,
-    but the functional consequence of these variants on actual synaptic engulfment remained untested in
-    human systems, leaving the mechanistic link between genotype and phenotype unobserved.
+  why_it_failed: Genetic studies identified C4 locus variants as the strongest schizophrenia
+    risk signal, but the functional consequence of these variants on actual synaptic
+    engulfment remained untested in human systems, leaving the mechanistic link between
+    genotype and phenotype unobserved.
   span: s:015
 operator_interface:
   requires:
-  - Two or more distinct biological sources (e.g., patient vs. control) each providing both an effector
-    cell type and a target substrate
-  - A pH-sensitive or compartment-restricted reporter that activates only upon internalization into acidic
-    compartments
-  - Ability to selectively block or activate a specific receptor–ligand pathway on the effector side
-  - Genotype or copy-number data for candidate causal loci on both effector and target sources
+  - Two or more distinct biological sources (e.g., patient vs. control) each providing
+    both an effector cell type and a target substrate
+  - A pH-sensitive or compartment-restricted reporter that activates only upon internalization
+    into acidic compartments
+  - Ability to selectively block or activate a specific receptor–ligand pathway on
+    the effector side
+  - Genotype or copy-number data for candidate causal loci on both effector and target
+    sources
   produces:
-  - Decomposed attribution of an aggregate phenotype into effector-intrinsic vs. target-intrinsic contributions
-    via crossed-source design
+  - Decomposed attribution of an aggregate phenotype into effector-intrinsic vs. target-intrinsic
+    contributions via crossed-source design
   - Quantitative phagocytic or engulfment index per source-pair combination
   - Pharmacological dose-response curve for modulating the effector-side contribution
   - Epidemiological hazard ratio linking pharmacological modulation to clinical outcome
   conflicts_with:
-  - When effector and target sources are not independently manipulable (e.g., same donor for both), crossed
-    attribution is impossible
-  - When the reporter dye leaks signal outside the phagolysosomal compartment, quantification is confounded
-    by non-specific binding
-  - When the candidate genetic locus acts on both effector and target sides simultaneously, crossed design
-    cannot fully disentangle the two pathways
+  - When effector and target sources are not independently manipulable (e.g., same
+    donor for both), crossed attribution is impossible
+  - When the reporter dye leaks signal outside the phagolysosomal compartment, quantification
+    is confounded by non-specific binding
+  - When the candidate genetic locus acts on both effector and target sides simultaneously,
+    crossed design cannot fully disentangle the two pathways
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Cross two binary factors (effector-source × target-source) in a 2×2 design to decompose
-    an aggregate interaction phenotype into effector-intrinsic and target-intrinsic contributions, then
-    apply selective receptor blockade and pharmacological dose-response to confirm mechanistic dependence
-    and quantify each contribution independently.
+  abstract_form: 'Cross two binary factors (effector-source × target-source) in a
+    2×2 design to decompose an aggregate interaction phenotype into effector-intrinsic
+    and target-intrinsic contributions, then apply selective receptor blockade and
+    pharmacological dose-response to confirm mechanistic dependence and quantify each
+    contribution independently.
 
     '
-  before_state: 'An aggregate phenotype (excessive interaction rate) is observed between two cell populations
-    from a perturbed system versus a control system, but the relative contributions of effector-side vs.
-    target-side factors are confounded because both populations differ simultaneously between conditions.
+  before_state: 'An aggregate phenotype (excessive interaction rate) is observed between
+    two cell populations from a perturbed system versus a control system, but the
+    relative contributions of effector-side vs. target-side factors are confounded
+    because both populations differ simultaneously between conditions.
 
     '
-  obstacle: 'The two candidate causal factors (effector-intrinsic hyperactivity and target-side molecular
-    tagging) are collinear in the natural patient-vs-control comparison, making it impossible to attribute
-    the phenotype to either factor alone without an experimental design that independently varies each
-    factor.
+  obstacle: 'The two candidate causal factors (effector-intrinsic hyperactivity and
+    target-side molecular tagging) are collinear in the natural patient-vs-control
+    comparison, making it impossible to attribute the phenotype to either factor alone
+    without an experimental design that independently varies each factor.
 
     '
-  transformation: '(1) Construct a 2×2 crossed design by pairing effector cells from each source with
-    target substrates from each source, isolating the main effect of each factor. (2) Apply a selective
-    receptor antagonist to block the identified molecular pathway on the effector side, confirming pathway
-    dependence. (3) Quantify genetic variant dosage on each side independently to map which side carries
-    the genetic signal. (4) Apply a pharmacological inhibitor in dose-response to demonstrate modularity
-    of the effector-side contribution.
+  transformation: '(1) Construct a 2×2 crossed design by pairing effector cells from
+    each source with target substrates from each source, isolating the main effect
+    of each factor. (2) Apply a selective receptor antagonist to block the identified
+    molecular pathway on the effector side, confirming pathway dependence. (3) Quantify
+    genetic variant dosage on each side independently to map which side carries the
+    genetic signal. (4) Apply a pharmacological inhibitor in dose-response to demonstrate
+    modularity of the effector-side contribution.
 
     '
-  invariant_exploited: 'Additive decomposition of a two-factor interaction: when effector and target contributions
-    are approximately additive in the crossed design, each main effect can be read off independently,
-    exploiting the orthogonality of the 2×2 factorial structure.
+  invariant_exploited: 'Additive decomposition of a two-factor interaction: when effector
+    and target contributions are approximately additive in the crossed design, each
+    main effect can be read off independently, exploiting the orthogonality of the
+    2×2 factorial structure.
 
     '
-  cost_paid: 'Requires generating and characterizing four independent cell-line combinations (doubling
-    culture complexity), plus iPSC reprogramming and differentiation pipelines for each donor; pharmacological
-    and epidemiological validation introduce confounding risks (off-target drug effects, non-randomized
-    exposure).
+  cost_paid: 'Requires generating and characterizing four independent cell-line combinations
+    (doubling culture complexity), plus iPSC reprogramming and differentiation pipelines
+    for each donor; pharmacological and epidemiological validation introduce confounding
+    risks (off-target drug effects, non-randomized exposure).
 
     '
   preconditions:
-  - Two distinct biological sources (perturbed and control) each yielding both effector and target cell
-    populations
-  - A compartment-restricted reporter that activates only upon internalization (not surface binding)
-  - A known or hypothesized receptor–ligand pathway mediating the interaction, with available blocking
-    reagents
-  - Genotype or copy-number data for candidate causal loci on both effector and target genomes
+  - Two distinct biological sources (perturbed and control) each yielding both effector
+    and target cell populations
+  - A compartment-restricted reporter that activates only upon internalization (not
+    surface binding)
+  - A known or hypothesized receptor–ligand pathway mediating the interaction, with
+    available blocking reagents
+  - Genotype or copy-number data for candidate causal loci on both effector and target
+    genomes
   failure_modes:
-  - If effector and target contributions are strongly non-additive (epistatic interaction), the 2×2 main
-    effects do not cleanly decompose the phenotype
-  - If the effector cell type cannot be reliably differentiated in vitro to match the in vivo state, the
-    measured phenotype may not reflect the physiological process
-  - If the genetic locus acts on both effector and target sides, crossed design cannot fully separate
-    the two genetic contributions
-  - Pharmacological inhibition may have broad off-target effects that confound attribution to the specific
-    pathway
+  - If effector and target contributions are strongly non-additive (epistatic interaction),
+    the 2×2 main effects do not cleanly decompose the phenotype
+  - If the effector cell type cannot be reliably differentiated in vitro to match
+    the in vivo state, the measured phenotype may not reflect the physiological process
+  - If the genetic locus acts on both effector and target sides, crossed design cannot
+    fully separate the two genetic contributions
+  - Pharmacological inhibition may have broad off-target effects that confound attribution
+    to the specific pathway
 sources:
 - id: PMC-6410571
-  title: Increased synapse elimination by microglia in schizophrenia patient-derived models of synaptic
-    pruning
+  title: Increased synapse elimination by microglia in schizophrenia patient-derived
+    models of synaptic pruning
   url: https://doi.org/10.1038/s41593-018-0334-7
 solves:
 - P-increased-synapse-elimination-by-microglia-in-schizophre
@@ -167,7 +187,9 @@ uses:
 - targeted-microglial-phagocytic-perturbation
 breaks_obstacle:
 - human-microglia-in-vitro-modeling-barrier
-depends_on: []
+depends_on:
+- id: PMC-3769938
+  span: s:039
 combines_with: []
 provenance:
   memory_snapshot_sha: 7fe25dc47677

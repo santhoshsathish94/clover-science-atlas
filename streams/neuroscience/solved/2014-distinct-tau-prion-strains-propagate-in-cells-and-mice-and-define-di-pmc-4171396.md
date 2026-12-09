@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4171396
 kind: solved_problem
-title: Distinct Tau Prion Strains Propagate in Cells and Mice and Define Different Tauopathies
+title: Distinct Tau Prion Strains Propagate in Cells and Mice and Define Different
+  Tauopathies
 year: 2014
 streams:
 - neuroscience
@@ -12,150 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: dd1bef51d65f0fb064ab0c37aae9a997f37f5ee4abf0fc7e999767dfd3cc7cd6
-one_sentence_insight: Distinct tau prion strains are stably inherited through three generations of mice
-  and re-isolated in naïve cells, proving conformational encoding independent of sequence.
-the_trick: Express only the aggregation-competent tau repeat domain (aa 244–372) fused to YFP in dividing
-  HEK293 cells to avoid full-length tau toxicity, seed with fibrils, then sparsely dilute to isolate monoclonal
-  lines that each propagate a single aggregate morphology indefinitely. Passage lysate into naïve monoclonal
-  cells and into transgenic P301S mice across three generations, then re-isolate and confirm the strain
-  phenotype is reconstituted, proving cell-independent conformational encoding.
-counterfactual: Without monoclonal isolation and multi-generation in vivo passaging, one cannot distinguish
-  true prion strains from transient aggregate induction, because only stably propagating strains can explain
-  the stereotyped progression of neurodegenerative tauopathies. Prior in vitro propagation of distinct
-  tau conformers without transmission into a living organism through multiple generations left the prion
-  hypothesis unproven.
+one_sentence_insight: Distinct tau prion strains are stably inherited through three
+  generations of mice and re-isolated in naïve cells, proving conformational encoding
+  independent of sequence.
+the_trick: Express only the aggregation-competent tau repeat domain (aa 244–372) fused
+  to YFP in dividing HEK293 cells to avoid full-length tau toxicity, seed with fibrils,
+  then sparsely dilute to isolate monoclonal lines that each propagate a single aggregate
+  morphology indefinitely. Passage lysate into naïve monoclonal cells and into transgenic
+  P301S mice across three generations, then re-isolate and confirm the strain phenotype
+  is reconstituted, proving cell-independent conformational encoding.
+counterfactual: Without monoclonal isolation and multi-generation in vivo passaging,
+  one cannot distinguish true prion strains from transient aggregate induction, because
+  only stably propagating strains can explain the stereotyped progression of neurodegenerative
+  tauopathies. Prior in vitro propagation of distinct tau conformers without transmission
+  into a living organism through multiple generations left the prion hypothesis unproven.
 enabling_conditions:
-- Expression of only the tau repeat domain (aa 244–372) avoids the cytotoxicity of full-length tau in
-  dividing HEK293 cells, enabling stable monoclonal line establishment.
-- Sparse dilution of fibril-transduced polyclonal populations yields monoclonal colonies that are either
-  100% inclusion-positive or 100% inclusion-negative, demonstrating stable heritable inheritance of the
-  aggregated state.
-- Homotypic-only seeding (sequence-specific templating) ensures each strain propagates faithfully without
-  cross-contamination from other conformers.
-- Beta-sheet quaternary structure is required for inclusion formation, confirmed by proline substitutions
-  (I277P/I308P) that abolish aggregation, linking conformation to function.
-- Transgenic P301S mice provide a permissive in vivo environment where tau strains can be serially passaged
-  through multiple generations and re-isolated.
+- Expression of only the tau repeat domain (aa 244–372) avoids the cytotoxicity of
+  full-length tau in dividing HEK293 cells, enabling stable monoclonal line establishment.
+- Sparse dilution of fibril-transduced polyclonal populations yields monoclonal colonies
+  that are either 100% inclusion-positive or 100% inclusion-negative, demonstrating
+  stable heritable inheritance of the aggregated state.
+- Homotypic-only seeding (sequence-specific templating) ensures each strain propagates
+  faithfully without cross-contamination from other conformers.
+- Beta-sheet quaternary structure is required for inclusion formation, confirmed by
+  proline substitutions (I277P/I308P) that abolish aggregation, linking conformation
+  to function.
+- Transgenic P301S mice provide a permissive in vivo environment where tau strains
+  can be serially passaged through multiple generations and re-isolated.
 problem_structure:
-  objects: Tau protein repeat domain (aa 244–372) fused to YFP, existing in distinct self-templating conformational
-    strains (e.g., Clone 9, Clone 10) that differ in aggregate morphology, protease resistance, seeding
-    efficiency, and subcellular localization.
-  unknown: Whether distinct tau conformations constitute true prion strains—i.e., whether they are stably
-    transmitted through living cells and organisms across multiple generations and can be re-isolated
-    to recreate the original strain phenotype in naïve hosts.
-  constraints: Full-length tau expression is toxic to dividing cells, restricting stable line establishment.
-    Seeding is homotypic only (sequence-specific), imposing a species/isoform seeding barrier. Beta-sheet
-    quaternary structure is necessary for inclusion formation. Strain fidelity must survive passage through
-    different cellular and organismal contexts.
-  objective: Demonstrate that distinct tau conformations are bona fide prion strains by proving stable
-    multi-generation propagation in cells and mice, with re-isolation from brain recreating the original
-    strain phenotype in naïve cells.
-  regime: Cellular and whole-organism regime spanning HEK293 monoclonal lines, primary cortical neurons,
-    and transgenic P301S mice over three serial passage generations (G0–G3) plus human patient brain homogenates
-    across multiple tauopathies.
-  invariants: Inclusion morphology, limited proteolysis (pronase-resistant) fragment patterns, aggregate
-    size distribution (SDD-AGE), and seeding efficiency ratios remain unaltered across continuous cell
-    passage for six months and through three generations of mouse serial inoculation, with 11/12 clones
-    per cohort matching their parental strain after re-isolation.
+  objects: Tau protein repeat domain (aa 244–372) fused to YFP, existing in distinct
+    self-templating conformational strains (e.g., Clone 9, Clone 10) that differ in
+    aggregate morphology, protease resistance, seeding efficiency, and subcellular
+    localization.
+  unknown: Whether distinct tau conformations constitute true prion strains—i.e.,
+    whether they are stably transmitted through living cells and organisms across
+    multiple generations and can be re-isolated to recreate the original strain phenotype
+    in naïve hosts.
+  constraints: Full-length tau expression is toxic to dividing cells, restricting
+    stable line establishment. Seeding is homotypic only (sequence-specific), imposing
+    a species/isoform seeding barrier. Beta-sheet quaternary structure is necessary
+    for inclusion formation. Strain fidelity must survive passage through different
+    cellular and organismal contexts.
+  objective: Demonstrate that distinct tau conformations are bona fide prion strains
+    by proving stable multi-generation propagation in cells and mice, with re-isolation
+    from brain recreating the original strain phenotype in naïve cells.
+  regime: Cellular and whole-organism regime spanning HEK293 monoclonal lines, primary
+    cortical neurons, and transgenic P301S mice over three serial passage generations
+    (G0–G3) plus human patient brain homogenates across multiple tauopathies.
+  invariants: Inclusion morphology, limited proteolysis (pronase-resistant) fragment
+    patterns, aggregate size distribution (SDD-AGE), and seeding efficiency ratios
+    remain unaltered across continuous cell passage for six months and through three
+    generations of mouse serial inoculation, with 11/12 clones per cohort matching
+    their parental strain after re-isolation.
 failed_attempts:
 - approach: In vitro propagation of distinct tau conformers without in vivo transmission
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior studies demonstrated propagation of distinct tau conformers in cell-free systems
-    but never showed that these conformations could be transmitted into a living cell or organism, propagated
-    through multiple generations, extracted, and re-introduced to naïve hosts to replicate the same structural
-    phenotype, leaving the prion hypothesis unproven.
+  why_it_failed: Prior studies demonstrated propagation of distinct tau conformers
+    in cell-free systems but never showed that these conformations could be transmitted
+    into a living cell or organism, propagated through multiple generations, extracted,
+    and re-introduced to naïve hosts to replicate the same structural phenotype, leaving
+    the prion hypothesis unproven.
   span: s:006
 - approach: Prolonged expression of full-length tau in dividing cells
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prolonged expression of full-length tau is toxic to dividing cells, making it impossible
-    to establish stable monoclonal cell lines necessary for rigorous strain characterization and multi-generation
-    passaging experiments.
+  why_it_failed: Prolonged expression of full-length tau is toxic to dividing cells,
+    making it impossible to establish stable monoclonal cell lines necessary for rigorous
+    strain characterization and multi-generation passaging experiments.
   span: s:007
 - approach: Cross-seeding between tau species with amino acid sequence disparities
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Amino acid sequence disparities between tau from different species or isoforms impair
-    cross-seeding, creating seeding barriers that prevent detection of strains in mismatched expression
-    backgrounds and confound strain identification across biological contexts.
+  why_it_failed: Amino acid sequence disparities between tau from different species
+    or isoforms impair cross-seeding, creating seeding barriers that prevent detection
+    of strains in mismatched expression backgrounds and confound strain identification
+    across biological contexts.
   span: s:007
 operator_interface:
   requires:
-  - A self-templating substrate whose conformational state is heritable across cell divisions or host
-    generations
-  - A sparsification or clonal-dilution procedure capable of isolating single-lineage populations from
-    a mixed ensemble
+  - A self-templating substrate whose conformational state is heritable across cell
+    divisions or host generations
+  - A sparsification or clonal-dilution procedure capable of isolating single-lineage
+    populations from a mixed ensemble
   - A re-inoculation pathway from a propagated state back into a naïve reporter system
   produces:
-  - A stably inherited, re-isolatable conformational state whose phenotype is reproducible across ≥3 serial
-    passages in independent hosts
-  - A quantifiable strain-fidelity metric (proportion of re-isolated clones matching parental phenotype)
+  - A stably inherited, re-isolatable conformational state whose phenotype is reproducible
+    across ≥3 serial passages in independent hosts
+  - A quantifiable strain-fidelity metric (proportion of re-isolated clones matching
+    parental phenotype)
   conflicts_with:
-  - Substrate sequence or post-translational modification landscape differs sufficiently between donor
-    and reporter to impose a seeding barrier
-  - The self-templating state is too unstable to survive clonal isolation (lost during sparse dilution)
-  - Reporter system toxicity from the templating substrate prevents establishment of stable monoclonal
-    lines
+  - Substrate sequence or post-translational modification landscape differs sufficiently
+    between donor and reporter to impose a seeding barrier
+  - The self-templating state is too unstable to survive clonal isolation (lost during
+    sparse dilution)
+  - Reporter system toxicity from the templating substrate prevents establishment
+    of stable monoclonal lines
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: heritable_conformational_strain_isolation
-  abstract_form: 'Isolate a self-templating conformational state from a heterogeneous ensemble via monoclonal
-    sparsification, then verify its stability by serial propagation through independent hosts and re-isolation
-    into naïve reporters, confirming that the phenotype is encoded in conformation alone and not in the
-    host substrate.
+  abstract_form: 'Isolate a self-templating conformational state from a heterogeneous
+    ensemble via monoclonal sparsification, then verify its stability by serial propagation
+    through independent hosts and re-isolation into naïve reporters, confirming that
+    the phenotype is encoded in conformation alone and not in the host substrate.
 
     '
-  before_state: 'A heterogeneous population of self-templating aggregates, each potentially encoding a
-    distinct conformational state, mixed within a common substrate environment with no means to distinguish
-    stable heritable strains from transient induction events.
+  before_state: 'A heterogeneous population of self-templating aggregates, each potentially
+    encoding a distinct conformational state, mixed within a common substrate environment
+    with no means to distinguish stable heritable strains from transient induction
+    events.
 
     '
-  obstacle: 'Without monoclonal isolation and multi-generation serial passage, one cannot distinguish
-    a genuinely self-propagating conformational strain from a transient aggregate induction event; the
-    host substrate environment confounds the signal, making it impossible to determine whether the templating
-    information resides in the aggregate conformation or in the host context.
+  obstacle: 'Without monoclonal isolation and multi-generation serial passage, one
+    cannot distinguish a genuinely self-propagating conformational strain from a transient
+    aggregate induction event; the host substrate environment confounds the signal,
+    making it impossible to determine whether the templating information resides in
+    the aggregate conformation or in the host context.
 
     '
-  transformation: '(1) Sparsely dilute seeded heterogeneous aggregates to isolate monoclonal lineages,
-    each inheriting a single conformational state. (2) Characterize each lineage by a multi-dimensional
-    phenotypic fingerprint (morphology, biochemical profile, seeding kinetics, toxicity). (3) Passage
-    each lineage through ≥3 generations of independent hosts. (4) Re-isolate from the final host into
-    naïve reporters and verify phenotype concordance with the original lineage.
+  transformation: '(1) Sparsely dilute seeded heterogeneous aggregates to isolate
+    monoclonal lineages, each inheriting a single conformational state. (2) Characterize
+    each lineage by a multi-dimensional phenotypic fingerprint (morphology, biochemical
+    profile, seeding kinetics, toxicity). (3) Passage each lineage through ≥3 generations
+    of independent hosts. (4) Re-isolate from the final host into naïve reporters
+    and verify phenotype concordance with the original lineage.
 
     '
-  invariant_exploited: 'Conformational templating fidelity: the self-propagating conformational state
-    is preserved across host-substrate boundaries and serial passages at a quantifiable rate, demonstrating
-    that the information encoding the phenotype is carried by the aggregate fold rather than by the host
-    molecular environment.
+  invariant_exploited: 'Conformational templating fidelity: the self-propagating conformational
+    state is preserved across host-substrate boundaries and serial passages at a quantifiable
+    rate, demonstrating that the information encoding the phenotype is carried by
+    the aggregate fold rather than by the host molecular environment.
 
     '
-  cost_paid: 'Seeding barriers between donor and reporter substrates (e.g., sequence disparities, isoform
-    mismatches, post-translational modification differences) restrict which strains can be detected and
-    propagated; strains with low propagation fidelity are lost during clonal isolation; the reporter system
-    must tolerate the templating substrate without overt toxicity, excluding highly toxic variants.
+  cost_paid: 'Seeding barriers between donor and reporter substrates (e.g., sequence
+    disparities, isoform mismatches, post-translational modification differences)
+    restrict which strains can be detected and propagated; strains with low propagation
+    fidelity are lost during clonal isolation; the reporter system must tolerate the
+    templating substrate without overt toxicity, excluding highly toxic variants.
 
     '
   preconditions:
-  - The substrate must support self-templating aggregation (conformational state is heritable across replication
-    cycles)
-  - A viable reporter system must exist that tolerates expression of the aggregation-competent domain
-    without lethal toxicity
-  - A phenotypic fingerprint with sufficient discriminatory power must be available to distinguish distinct
-    conformational states
+  - The substrate must support self-templating aggregation (conformational state is
+    heritable across replication cycles)
+  - A viable reporter system must exist that tolerates expression of the aggregation-competent
+    domain without lethal toxicity
+  - A phenotypic fingerprint with sufficient discriminatory power must be available
+    to distinguish distinct conformational states
   - Serial passage must be possible through at least two independent host generations
   failure_modes:
-  - Seeding barrier between donor and reporter substrate prevents any strain from being detected or propagated
-  - Strain is too unstable to survive sparse dilution and is lost before monoclonal isolation can occur
-  - Reporter system toxicity from the templating substrate prevents establishment of stable monoclonal
-    lines
-  - Phenotypic fingerprint lacks resolution to distinguish genuinely distinct strains from minor variants
-    of the same strain
-  - Asymmetric seeding barrier between mutant and wild-type substrate restricts detection to only one
-    direction of cross-seeding
+  - Seeding barrier between donor and reporter substrate prevents any strain from
+    being detected or propagated
+  - Strain is too unstable to survive sparse dilution and is lost before monoclonal
+    isolation can occur
+  - Reporter system toxicity from the templating substrate prevents establishment
+    of stable monoclonal lines
+  - Phenotypic fingerprint lacks resolution to distinguish genuinely distinct strains
+    from minor variants of the same strain
+  - Asymmetric seeding barrier between mutant and wild-type substrate restricts detection
+    to only one direction of cross-seeding
 sources:
 - id: PMC-4171396
-  title: Distinct Tau Prion Strains Propagate in Cells and Mice and Define Different Tauopathies
+  title: Distinct Tau Prion Strains Propagate in Cells and Mice and Define Different
+    Tauopathies
   url: https://doi.org/10.1016/j.neuron.2014.04.047
 solves:
 - P-distinct-tau-prion-strains-propagate-in-cells-and-mice-a
@@ -164,7 +183,17 @@ uses:
 - serial-in-vivo-passage-and-re-isolation
 breaks_obstacle:
 - cannot-distinguish-stable-strain-from-transient-induction
-depends_on: []
+depends_on:
+- id: PMC-2943511
+  span: s:005
+- id: PMC-2691647
+  span: s:005
+- id: PMC-3769938
+  span: s:005
+- id: PMC-2861655
+  span: s:005
+- id: W2093353037
+  span: s:039
 combines_with: []
 provenance:
   memory_snapshot_sha: 423e5b847697

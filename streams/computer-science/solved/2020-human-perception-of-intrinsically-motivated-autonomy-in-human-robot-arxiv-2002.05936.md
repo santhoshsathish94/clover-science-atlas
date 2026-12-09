@@ -12,75 +12,87 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5ef3805d40fe87f5529be489720b1242f1af2575db93f6248985e13a9aee42d9
-one_sentence_insight: A robot driven by intrinsic motivation via predictive information maximization is
-  perceived as significantly warmer than a reactive baseline by human interaction partners.
-the_trick: The robot uses Time-local Predictive Information (TiPI) maximization to autonomously generate
-  behavior from sensorimotor contingencies, eliminating the need for teleoperation or scripted rules.
-  Two internal neural networks—one generating actions from sensor input and one predicting future states—allow
-  the robot to adaptively explore its environment, producing behavior that humans interpret as a genuine
-  social other with warmth.
-counterfactual: Without TiPI, the robot would rely on Wizard-of-Oz teleoperation or static scripts, which
-  cannot demonstrate adaptive autonomous behavior and fail to elicit the warmth perception observed in
-  the fully autonomous intrinsic-motivation condition.
+one_sentence_insight: A robot driven by intrinsic motivation via predictive information
+  maximization is perceived as significantly warmer than a reactive baseline by human
+  interaction partners.
+the_trick: The robot uses Time-local Predictive Information (TiPI) maximization to
+  autonomously generate behavior from sensorimotor contingencies, eliminating the
+  need for teleoperation or scripted rules. Two internal neural networks—one generating
+  actions from sensor input and one predicting future states—allow the robot to adaptively
+  explore its environment, producing behavior that humans interpret as a genuine social
+  other with warmth.
+counterfactual: Without TiPI, the robot would rely on Wizard-of-Oz teleoperation or
+  static scripts, which cannot demonstrate adaptive autonomous behavior and fail to
+  elicit the warmth perception observed in the fully autonomous intrinsic-motivation
+  condition.
 enabling_conditions:
-- Fully autonomous robot platform (Sphero BB8) capable of real-time sensorimotor loop execution without
-  teleoperation
-- TiPI formalism that is universal, task-independent, and computable from the agent's subjective perspective
-  without predefined semantics
-- Within-subjects user study design with post-interaction validated questionnaires measuring the Warmth
-  dimension
-- Two internal neural networks (behavior generation and future-state prediction) updated online during
-  interaction
+- Fully autonomous robot platform (Sphero BB8) capable of real-time sensorimotor loop
+  execution without teleoperation
+- TiPI formalism that is universal, task-independent, and computable from the agent's
+  subjective perspective without predefined semantics
+- Within-subjects user study design with post-interaction validated questionnaires
+  measuring the Warmth dimension
+- Two internal neural networks (behavior generation and future-state prediction) updated
+  online during interaction
 problem_structure:
-  objects: A robot's sensorimotor state trajectory (past and future sensor readings), two internal neural
-    networks mapping sensor input to actions and to predicted future states, and human perception ratings
-    on validated social-psychological dimensions (Warmth, Competence).
-  unknown: Whether intrinsically motivated autonomous behavior generation produces measurably different
-    human social perception (specifically Warmth) compared to a reactive baseline, and whether the TiPI
-    maximization mechanism can drive sufficiently rich behavior in an unconstrained HRI setting.
-  constraints: TiPI relies on a Markov assumption that holds only in exceptional cases for real-world
-    sensor processes; the approximation assumes small Gaussian noise; computational complexity limits
-    the use of agent-centric forward models; psychological constructs like fun and challenge lack consensus
-    definitions transferable to robots.
-  objective: Demonstrate that a robot maximizing predictive information (mutual information between past
-    and future sensor states) is rated as significantly warmer than a reactive baseline, establishing
-    intrinsic motivation as a viable driver of social presence in HRI.
-  regime: Small-sample within-subjects user study (N=24) in a constrained laboratory environment with
-    a single embodied robot platform; discrete or low-dimensional sensorimotor state space where TiPI
-    approximation is tractable.
-  invariants: The mutual information I(S_past; S_future) is non-negative and bounded by the marginal entropy
-    of the future state; TiPI reduces to a time-local quantity under the Markov assumption; the robot's
-    embodiment and sensorimotor contingencies remain fixed across both experimental conditions.
+  objects: A robot's sensorimotor state trajectory (past and future sensor readings),
+    two internal neural networks mapping sensor input to actions and to predicted
+    future states, and human perception ratings on validated social-psychological
+    dimensions (Warmth, Competence).
+  unknown: Whether intrinsically motivated autonomous behavior generation produces
+    measurably different human social perception (specifically Warmth) compared to
+    a reactive baseline, and whether the TiPI maximization mechanism can drive sufficiently
+    rich behavior in an unconstrained HRI setting.
+  constraints: TiPI relies on a Markov assumption that holds only in exceptional cases
+    for real-world sensor processes; the approximation assumes small Gaussian noise;
+    computational complexity limits the use of agent-centric forward models; psychological
+    constructs like fun and challenge lack consensus definitions transferable to robots.
+  objective: Demonstrate that a robot maximizing predictive information (mutual information
+    between past and future sensor states) is rated as significantly warmer than a
+    reactive baseline, establishing intrinsic motivation as a viable driver of social
+    presence in HRI.
+  regime: Small-sample within-subjects user study (N=24) in a constrained laboratory
+    environment with a single embodied robot platform; discrete or low-dimensional
+    sensorimotor state space where TiPI approximation is tractable.
+  invariants: The mutual information I(S_past; S_future) is non-negative and bounded
+    by the marginal entropy of the future state; TiPI reduces to a time-local quantity
+    under the Markov assumption; the robot's embodiment and sensorimotor contingencies
+    remain fixed across both experimental conditions.
 failed_attempts:
-- approach: Wizard-of-Oz teleoperation where a human operator controls the robot to simulate intrinsic
-    motivation
+- approach: Wizard-of-Oz teleoperation where a human operator controls the robot to
+    simulate intrinsic motivation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Teleoperation conflates human operator behavior with robot autonomy, making it impossible
-    to determine whether perceived social qualities originate from the robot's own adaptive behavior or
-    from the hidden human controller, thus confounding the measurement of true autonomous social presence.
+  why_it_failed: Teleoperation conflates human operator behavior with robot autonomy,
+    making it impossible to determine whether perceived social qualities originate
+    from the robot's own adaptive behavior or from the hidden human controller, thus
+    confounding the measurement of true autonomous social presence.
   span: s:008
-- approach: Scripted or hand-designed questions and comments to make robots appear curious
+- approach: Scripted or hand-designed questions and comments to make robots appear
+    curious
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hand-designed scripts cannot constitute true autonomy and fail to produce the adaptive,
-    context-sensitive behavior needed for genuine social engagement, as they lack any mechanism to respond
-    to novel perturbations induced by human interaction.
+  why_it_failed: Hand-designed scripts cannot constitute true autonomy and fail to
+    produce the adaptive, context-sensitive behavior needed for genuine social engagement,
+    as they lack any mechanism to respond to novel perturbations induced by human
+    interaction.
   span: s:007
-- approach: Known models of intrinsic motivation requiring agent-centric forward models or high computational
-    complexity
+- approach: Known models of intrinsic motivation requiring agent-centric forward models
+    or high computational complexity
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Existing intrinsic motivation models face computational complexity barriers or require
-    agent-centric forward models that are not easily obtainable in real robotic platforms, making them
-    infeasible for deployment in unconstrained HRI environments.
+  why_it_failed: Existing intrinsic motivation models face computational complexity
+    barriers or require agent-centric forward models that are not easily obtainable
+    in real robotic platforms, making them infeasible for deployment in unconstrained
+    HRI environments.
   span: s:010
-- approach: Direct transfer of psychological concepts like fun and challenge to robot behavior definitions
+- approach: Direct transfer of psychological concepts like fun and challenge to robot
+    behavior definitions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: There is a lack of consensus on concepts like fun and challenge in psychology, making
-    it impossible to define unambiguous computational targets for robots and introducing confounding ambiguity
-    in both design and evaluation.
+  why_it_failed: There is a lack of consensus on concepts like fun and challenge in
+    psychology, making it impossible to define unambiguous computational targets for
+    robots and introducing confounding ambiguity in both design and evaluation.
   span: s:017
 operator_interface:
   requires:
@@ -98,28 +110,30 @@ operator_interface:
   - Tasks demanding deterministic outcomes rather than exploratory adaptivity
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Maximize the mutual information between past and future observations of a dynamic system
-    to drive adaptive behavior generation without external reward signals.
+  abstract_form: 'Maximize the mutual information between past and future observations
+    of a dynamic system to drive adaptive behavior generation without external reward
+    signals.
 
     '
-  before_state: 'A reactive agent relying on static scripts or teleoperation, lacking autonomous adaptivity
-    to environmental contingencies.
+  before_state: 'A reactive agent relying on static scripts or teleoperation, lacking
+    autonomous adaptivity to environmental contingencies.
 
     '
-  obstacle: 'The inability to define sufficient execution rules for autonomous social behavior in unconstrained
-    environments, leading to reliance on human operators.
+  obstacle: 'The inability to define sufficient execution rules for autonomous social
+    behavior in unconstrained environments, leading to reliance on human operators.
 
     '
-  transformation: 'Optimize a policy to maximize Time-local Predictive Information (TiPI), approximated
-    as the difference between future entropy and conditional future entropy given past states.
+  transformation: 'Optimize a policy to maximize Time-local Predictive Information
+    (TiPI), approximated as the difference between future entropy and conditional
+    future entropy given past states.
 
     '
-  invariant_exploited: 'The information-theoretic identity that mutual information equals the reduction
-    in uncertainty about future states provided by past states.
+  invariant_exploited: 'The information-theoretic identity that mutual information
+    equals the reduction in uncertainty about future states provided by past states.
 
     '
-  cost_paid: 'Computational overhead of maintaining dual neural networks for prediction and generation;
-    approximation error from Markov assumption.
+  cost_paid: 'Computational overhead of maintaining dual neural networks for prediction
+    and generation; approximation error from Markov assumption.
 
     '
   preconditions:
@@ -144,7 +158,19 @@ uses:
 breaks_obstacle:
 - teleoperation-dependency-in-autonomous-behavior-generation
 - lack-of-consensus-on-psychological-constructs-for-robot-design
-depends_on: []
+depends_on:
+- id: ARXIV-1808.08271
+  span: s:003
+- id: ARXIV-1107.3059
+  span: s:003
+- id: ARXIV-0912.3599
+  span: s:001
+- id: W2088049833
+  span: s:003
+- id: ARXIV-1805.10611
+  span: s:001
+- id: ARXIV-2007.10976
+  span: s:003
 combines_with: []
 provenance:
   domain_engineer:

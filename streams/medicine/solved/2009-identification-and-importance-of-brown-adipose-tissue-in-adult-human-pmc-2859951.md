@@ -12,146 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9207025762c2ccbc4f6c596b5d61d2167c2abe97d8eabf4a44994f75448793f2
-one_sentence_insight: Functionally active brown adipose tissue exists in adult humans, is inversely correlated
-  with BMI, and was previously dismissed as a rodent-only phenomenon.
-the_trick: The investigators exploited the dual-modality PET–CT scan—already performed for unrelated oncologic
-  reasons—to simultaneously measure tissue density (CT Hounsfield units) and glucose metabolic activity
-  (SUV), defining a strict three-criterion threshold (>4 mm, −250 to −50 HU, SUV ≥ 2.0) that isolates
-  thermogenically active brown adipocytes from surrounding white fat. Histological confirmation via UCP1
-  immunostaining on biopsies from the same anatomical region validated the imaging criterion, converting
+one_sentence_insight: Functionally active brown adipose tissue exists in adult humans,
+  is inversely correlated with BMI, and was previously dismissed as a rodent-only
+  phenomenon.
+the_trick: The investigators exploited the dual-modality PET–CT scan—already performed
+  for unrelated oncologic reasons—to simultaneously measure tissue density (CT Hounsfield
+  units) and glucose metabolic activity (SUV), defining a strict three-criterion threshold
+  (>4 mm, −250 to −50 HU, SUV ≥ 2.0) that isolates thermogenically active brown adipocytes
+  from surrounding white fat. Histological confirmation via UCP1 immunostaining on
+  biopsies from the same anatomical region validated the imaging criterion, converting
   an incidental radiologic curiosity into a quantifiable, reproducible detection protocol.
-counterfactual: Without the dual-modality PET–CT approach and its validated histological anchor, brown
-  adipose tissue would have remained classified as a rodent and neonatal phenomenon with no adult physiologic
-  relevance, and its potential as a therapeutic target against obesity would have been overlooked entirely.
+counterfactual: Without the dual-modality PET–CT approach and its validated histological
+  anchor, brown adipose tissue would have remained classified as a rodent and neonatal
+  phenomenon with no adult physiologic relevance, and its potential as a therapeutic
+  target against obesity would have been overlooked entirely.
 enabling_conditions:
-- Widespread clinical availability of whole-body 18F-FDG PET–CT scans providing simultaneous density and
-  metabolic data
-- Availability of UCP1-specific immunohistochemical staining to histologically confirm brown adipocyte
-  identity in biopsy specimens
-- Large unselected clinical cohort (1972 patients, 3640 scans) enabling population-level prevalence estimation
-- Known pharmacology of sympathetic regulation (beta-blocker suppression, cold-induced activation) providing
-  independent functional validation
+- Widespread clinical availability of whole-body 18F-FDG PET–CT scans providing simultaneous
+  density and metabolic data
+- Availability of UCP1-specific immunohistochemical staining to histologically confirm
+  brown adipocyte identity in biopsy specimens
+- Large unselected clinical cohort (1972 patients, 3640 scans) enabling population-level
+  prevalence estimation
+- Known pharmacology of sympathetic regulation (beta-blocker suppression, cold-induced
+  activation) providing independent functional validation
 problem_structure:
-  objects: Whole-body 18F-FDG PET–CT scans yielding paired voxel-level measurements of radiotracer uptake
-    (SUV) and tissue density (Hounsfield units); biopsy specimens amenable to UCP1 immunostaining; patient-level
-    covariates (age, BMI, sex, beta-blocker use, outdoor temperature).
-  unknown: The presence, anatomical location, mass, and metabolic activity of brown adipose tissue in
-    living adult humans, and its correlation with demographic and metabolic variables.
-  constraints: Brown adipose tissue must be distinguished from white adipose tissue and other FDG-avid
-    structures using only noninvasive imaging plus limited biopsy; the tissue is expected to be small,
-    sparsely distributed, and located in an anatomical plane (ventral neck/thorax) different from the
-    rodent interscapular depot; detection depends on the tissue being in a metabolically active state
-    at scan time.
-  objective: Establish a validated, reproducible imaging criterion for brown adipose tissue detection,
-    quantify its prevalence and mass in an unselected adult population, and identify factors that modulate
-    its detectability.
-  regime: Large cross-sectional clinical cohort (n ≈ 2000) with incidental imaging; detection operates
-    in a low-prevalence regime where the signal is near the noise floor of surrounding white adipose tissue
-    uptake.
-  invariants: UCP1 expression is the defining molecular marker of brown adipocytes; sympathetic nervous
-    system regulation via beta-adrenergic receptors governs thermogenic activation; CT Hounsfield density
-    of adipose tissue remains in a narrow physical range (−250 to −50 HU) regardless of metabolic state.
+  objects: Whole-body 18F-FDG PET–CT scans yielding paired voxel-level measurements
+    of radiotracer uptake (SUV) and tissue density (Hounsfield units); biopsy specimens
+    amenable to UCP1 immunostaining; patient-level covariates (age, BMI, sex, beta-blocker
+    use, outdoor temperature).
+  unknown: The presence, anatomical location, mass, and metabolic activity of brown
+    adipose tissue in living adult humans, and its correlation with demographic and
+    metabolic variables.
+  constraints: Brown adipose tissue must be distinguished from white adipose tissue
+    and other FDG-avid structures using only noninvasive imaging plus limited biopsy;
+    the tissue is expected to be small, sparsely distributed, and located in an anatomical
+    plane (ventral neck/thorax) different from the rodent interscapular depot; detection
+    depends on the tissue being in a metabolically active state at scan time.
+  objective: Establish a validated, reproducible imaging criterion for brown adipose
+    tissue detection, quantify its prevalence and mass in an unselected adult population,
+    and identify factors that modulate its detectability.
+  regime: Large cross-sectional clinical cohort (n ≈ 2000) with incidental imaging;
+    detection operates in a low-prevalence regime where the signal is near the noise
+    floor of surrounding white adipose tissue uptake.
+  invariants: UCP1 expression is the defining molecular marker of brown adipocytes;
+    sympathetic nervous system regulation via beta-adrenergic receptors governs thermogenic
+    activation; CT Hounsfield density of adipose tissue remains in a narrow physical
+    range (−250 to −50 HU) regardless of metabolic state.
 failed_attempts:
-- approach: Reliance on animal models and neonatal human data to extrapolate brown adipose tissue physiology
-    to adults
+- approach: Reliance on animal models and neonatal human data to extrapolate brown
+    adipose tissue physiology to adults
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Rodent and newborn thermoregulatory models could not be extrapolated to adult humans
-    because the anatomical location (dorsal interscapular vs. ventral cervical–supraclavicular fascial
-    plane) and the physiological context differ fundamentally, leaving adult human brown adipose tissue
-    assumed to be nonexistent.
+  why_it_failed: Rodent and newborn thermoregulatory models could not be extrapolated
+    to adult humans because the anatomical location (dorsal interscapular vs. ventral
+    cervical–supraclavicular fascial plane) and the physiological context differ fundamentally,
+    leaving adult human brown adipose tissue assumed to be nonexistent.
   span: s:006
-- approach: Incidental observation of high FDG uptake in adipose regions on PET scans during cancer staging
+- approach: Incidental observation of high FDG uptake in adipose regions on PET scans
+    during cancer staging
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Previous radiologic studies noted areas of adipose tissue with high 18F-FDG uptake but
-    treated them as staging confounders rather than as candidate brown fat, because no validated criterion
-    distinguished brown adipocytes from reactive or artifactual FDG-avid tissue.
+  why_it_failed: Previous radiologic studies noted areas of adipose tissue with high
+    18F-FDG uptake but treated them as staging confounders rather than as candidate
+    brown fat, because no validated criterion distinguished brown adipocytes from
+    reactive or artifactual FDG-avid tissue.
   span: s:021
-- approach: Attempted correlation of PET–CT signal with UCP1 immunohistochemistry or metabolic state without
-    same-patient validation
+- approach: Attempted correlation of PET–CT signal with UCP1 immunohistochemistry
+    or metabolic state without same-patient validation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior studies could not directly correlate PET–CT-detected tissue with histological evidence
-    of UCP1 expression in the same patients, so the field lacked definitive proof that the imaging signal
-    represented genuine brown adipocytes rather than other metabolically active tissue.
+  why_it_failed: Prior studies could not directly correlate PET–CT-detected tissue
+    with histological evidence of UCP1 expression in the same patients, so the field
+    lacked definitive proof that the imaging signal represented genuine brown adipocytes
+    rather than other metabolically active tissue.
   span: s:006
 operator_interface:
   requires:
-  - A pre-existing large-scale clinical imaging dataset acquired for unrelated diagnostic purposes (incidental
-    availability)
-  - At least two complementary signal channels co-registered on the same tissue (one morphological, one
-    functional/metabolic)
-  - A histological or molecular ground-truth assay applicable to the same anatomical region to validate
-    the imaging proxy
-  - A threshold criterion separating target signal from background noise in both channels simultaneously
+  - A pre-existing large-scale clinical imaging dataset acquired for unrelated diagnostic
+    purposes (incidental availability)
+  - At least two complementary signal channels co-registered on the same tissue (one
+    morphological, one functional/metabolic)
+  - A histological or molecular ground-truth assay applicable to the same anatomical
+    region to validate the imaging proxy
+  - A threshold criterion separating target signal from background noise in both channels
+    simultaneously
   produces:
-  - Noninvasive identification and quantification of a previously undetected tissue or structure in living
-    subjects
-  - Population-level prevalence estimates and covariate-correlation maps for the detected entity
+  - Noninvasive identification and quantification of a previously undetected tissue
+    or structure in living subjects
+  - Population-level prevalence estimates and covariate-correlation maps for the detected
+    entity
   - A validated imaging criterion reusable for longitudinal or interventional tracking
   conflicts_with:
-  - When the target entity is only active under stimulation not present during incidental imaging (underestimates
-    prevalence)
-  - When no histological ground truth is available for the same anatomical region (validation gap)
-  - When the target tissue's anatomical location differs from the region biopsied for validation (spatial
-    mismatch)
+  - When the target entity is only active under stimulation not present during incidental
+    imaging (underestimates prevalence)
+  - When no histological ground truth is available for the same anatomical region
+    (validation gap)
+  - When the target tissue's anatomical location differs from the region biopsied
+    for validation (spatial mismatch)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: incidental_dual_modality_discovery
-  abstract_form: 'Mine a large, pre-existing incidental clinical dataset through two co-registered complementary
-    signal channels, apply a joint threshold criterion to isolate a previously unrecognized entity, validate
-    the imaging proxy against a molecular ground-truth assay in the same anatomical region, and then map
-    population-level prevalence and covariate dependencies of the discovered entity.
+  abstract_form: 'Mine a large, pre-existing incidental clinical dataset through two
+    co-registered complementary signal channels, apply a joint threshold criterion
+    to isolate a previously unrecognized entity, validate the imaging proxy against
+    a molecular ground-truth assay in the same anatomical region, and then map population-level
+    prevalence and covariate dependencies of the discovered entity.
 
     '
-  before_state: 'A large corpus of clinical scans exists for unrelated diagnostic purposes; a candidate
-    entity is hypothesized to exist but has never been observed in the target population; no validated
-    detection criterion exists; the entity is assumed absent or negligible.
+  before_state: 'A large corpus of clinical scans exists for unrelated diagnostic
+    purposes; a candidate entity is hypothesized to exist but has never been observed
+    in the target population; no validated detection criterion exists; the entity
+    is assumed absent or negligible.
 
     '
-  obstacle: 'The entity cannot be directly assayed without invasive procedures that are ethically or practically
-    infeasible at scale; prior single-channel observations were ambiguous and never linked to ground-truth
-    histology in the same subjects; the entity''s anatomical location differs from the canonical model
-    organism site, causing systematic search failure.
+  obstacle: 'The entity cannot be directly assayed without invasive procedures that
+    are ethically or practically infeasible at scale; prior single-channel observations
+    were ambiguous and never linked to ground-truth histology in the same subjects;
+    the entity''s anatomical location differs from the canonical model organism site,
+    causing systematic search failure.
 
     '
-  transformation: '(1) Define a multi-criterion threshold in the joint signal space (morphological density
-    AND functional metabolic uptake) that isolates the candidate entity from background. (2) Screen a
-    large unselected incidental cohort with this criterion. (3) Validate the criterion by applying an
-    orthogonal molecular assay to tissue from the same anatomical region. (4) Quantify prevalence and
-    regress against population covariates to establish epidemiological correlates.
+  transformation: '(1) Define a multi-criterion threshold in the joint signal space
+    (morphological density AND functional metabolic uptake) that isolates the candidate
+    entity from background. (2) Screen a large unselected incidental cohort with this
+    criterion. (3) Validate the criterion by applying an orthogonal molecular assay
+    to tissue from the same anatomical region. (4) Quantify prevalence and regress
+    against population covariates to establish epidemiological correlates.
 
     '
-  invariant_exploited: 'The entity possesses a distinctive joint signature in two independent signal channels
-    (adipose-range density co-localized with high metabolic uptake) that is physically coupled to its
-    known molecular function (thermogenic uncoupling), so the conjunction of both channel thresholds acts
-    as a high-specificity filter even when each channel alone is ambiguous.
+  invariant_exploited: 'The entity possesses a distinctive joint signature in two
+    independent signal channels (adipose-range density co-localized with high metabolic
+    uptake) that is physically coupled to its known molecular function (thermogenic
+    uncoupling), so the conjunction of both channel thresholds acts as a high-specificity
+    filter even when each channel alone is ambiguous.
 
     '
-  cost_paid: 'Prevalence is underestimated because only the unstimulated baseline state is captured (no
-    pharmacological or cold stimulation during incidental scans); the validation cohort is anatomically
-    matched but not the same individuals as the imaging cohort, leaving a direct per-subject imaging-to-histology
-    correlation gap; the criterion is sensitive to the specific imaging protocol and threshold choices.
+  cost_paid: 'Prevalence is underestimated because only the unstimulated baseline
+    state is captured (no pharmacological or cold stimulation during incidental scans);
+    the validation cohort is anatomically matched but not the same individuals as
+    the imaging cohort, leaving a direct per-subject imaging-to-histology correlation
+    gap; the criterion is sensitive to the specific imaging protocol and threshold
+    choices.
 
     '
   preconditions:
-  - A large incidental clinical imaging dataset with co-registered dual-channel signals exists or can
-    be assembled
-  - The candidate entity has a known molecular or functional signature that can be assayed histologically
-    in the same anatomical region
-  - The entity's signal in at least one channel is physically coupled to its defining molecular property
-    (not merely correlated)
-  - The anatomical search region is correctly specified (may differ from canonical model-organism location)
+  - A large incidental clinical imaging dataset with co-registered dual-channel signals
+    exists or can be assembled
+  - The candidate entity has a known molecular or functional signature that can be
+    assayed histologically in the same anatomical region
+  - The entity's signal in at least one channel is physically coupled to its defining
+    molecular property (not merely correlated)
+  - The anatomical search region is correctly specified (may differ from canonical
+    model-organism location)
   failure_modes:
-  - If the entity is only active under conditions absent during incidental imaging, the joint threshold
-    yields false negatives and prevalence is severely underestimated
-  - If no orthogonal molecular assay is available for the same region, the imaging criterion remains unvalidated
-    and may capture artifacts
-  - If the entity's signal in one channel overlaps with a common confound (e.g., inflammation causing
-    high uptake in adipose-density tissue), specificity collapses
-  - If the anatomical location is misidentified, the search misses the entity entirely (as happened historically
-    when only the rodent interscapular site was considered)
+  - If the entity is only active under conditions absent during incidental imaging,
+    the joint threshold yields false negatives and prevalence is severely underestimated
+  - If no orthogonal molecular assay is available for the same region, the imaging
+    criterion remains unvalidated and may capture artifacts
+  - If the entity's signal in one channel overlaps with a common confound (e.g., inflammation
+    causing high uptake in adipose-density tissue), specificity collapses
+  - If the anatomical location is misidentified, the search misses the entity entirely
+    (as happened historically when only the rodent interscapular site was considered)
 sources:
 - id: PMC-2859951
   title: Identification and Importance of Brown Adipose Tissue in Adult Humans
@@ -165,7 +186,9 @@ uses:
 breaks_obstacle:
 - invisible-tissue-assumed-absent
 - invasive-only-access-bottleneck
-depends_on: []
+depends_on:
+- id: W2132260239
+  span: s:001
 combines_with:
 - PMC-3522098
 provenance:

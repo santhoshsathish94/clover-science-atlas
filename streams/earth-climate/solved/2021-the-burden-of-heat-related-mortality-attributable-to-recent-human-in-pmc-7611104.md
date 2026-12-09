@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7611104
 kind: solved_problem
-title: The burden of heat-related mortality attributable to recent human-induced climate change
+title: The burden of heat-related mortality attributable to recent human-induced climate
+  change
 year: 2021
 streams:
 - earth-climate
@@ -12,144 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d07ef7553decbabd72d7f08c2f2cd453ae2bba453aadc537a878e8d7f1bcc4fe
-one_sentence_insight: 37.0% of warm-season heat-related deaths across 732 locations in 43 countries during
-  1991–2018 are attributable to anthropogenic climate change.
-the_trick: Pair location-specific exposure–response functions (estimated from observed temperature–mortality
-  time series via distributed-lag nonlinear models) with factual and counterfactual climate simulations
-  from DAMIP, then subtract the counterfactual mortality burden from the factual burden to isolate the
-  human-induced component. The counterfactual scenario uses climate simulations driven by natural forcings
+one_sentence_insight: 37.0% of warm-season heat-related deaths across 732 locations
+  in 43 countries during 1991–2018 are attributable to anthropogenic climate change.
+the_trick: Pair location-specific exposure–response functions (estimated from observed
+  temperature–mortality time series via distributed-lag nonlinear models) with factual
+  and counterfactual climate simulations from DAMIP, then subtract the counterfactual
+  mortality burden from the factual burden to isolate the human-induced component.
+  The counterfactual scenario uses climate simulations driven by natural forcings
   only, approximating a world without human-induced warming.
-counterfactual: Without the factual-vs-counterfactual differencing, observed heat-related deaths cannot
-  be decomposed into a natural-variability component and an anthropogenic component, leaving the human-induced
-  fraction unidentified. Epidemiological exposure–response curves alone measure total heat sensitivity
-  but cannot attribute any specific fraction of deaths to climate change.
+counterfactual: Without the factual-vs-counterfactual differencing, observed heat-related
+  deaths cannot be decomposed into a natural-variability component and an anthropogenic
+  component, leaving the human-induced fraction unidentified. Epidemiological exposure–response
+  curves alone measure total heat sensitivity but cannot attribute any specific fraction
+  of deaths to climate change.
 enabling_conditions:
-- Largest weather-and-health database ever assembled (MCC network, 732 locations, 43 countries) sufficient
-  for location-specific exposure–response estimation
-- DAMIP climate simulations from ten CMIP6 general circulation models providing matched factual (all forcings)
-  and counterfactual (natural forcings only) daily temperature series
-- Distributed-lag nonlinear model (DLNM) framework capable of capturing nonlinear and delayed heat-mortality
-  relationships across diverse local climates
-- Multivariate meta-regression with BLUP pooling to borrow statistical strength across locations with
-  small mortality counts
+- Largest weather-and-health database ever assembled (MCC network, 732 locations,
+  43 countries) sufficient for location-specific exposure–response estimation
+- DAMIP climate simulations from ten CMIP6 general circulation models providing matched
+  factual (all forcings) and counterfactual (natural forcings only) daily temperature
+  series
+- Distributed-lag nonlinear model (DLNM) framework capable of capturing nonlinear
+  and delayed heat-mortality relationships across diverse local climates
+- Multivariate meta-regression with BLUP pooling to borrow statistical strength across
+  locations with small mortality counts
 problem_structure:
-  objects: Daily temperature series and all-cause mortality counts for 732 locations; location-specific
-    exposure–response (relative risk) functions RR(T); factual and counterfactual daily temperature fields
-    from ten DAMIP/CMIP6 climate models; minimum-mortality reference temperature T_opt per location.
-  unknown: The fraction of warm-season heat-related deaths attributable to anthropogenic climate change
-    at each location and aggregated, computed as (M_factual − M_counterfactual) / total warm-season deaths.
-  constraints: Exposure–response functions must be estimated from observed data only (no experimental
-    manipulation of climate); heat effects are nonlinear with a threshold at T_opt and exhibit delayed
-    effects over a 10-day lag window; mortality counts are small in many locations requiring cross-location
-    pooling; data coverage excludes large parts of Africa and South Asia.
-  objective: Identify and quantify the attributable mortality fraction by differencing factual and counterfactual
-    mortality burdens computed through the same exposure–response function applied to two climate scenarios.
-  regime: Multi-location time-series regime spanning 1991–2018 across 43 countries with heterogeneous
-    climates; warm-season windows of four consecutive months per location; daily resolution with 10-day
-    lag structure.
-  invariants: The same exposure–response function RR(T) is applied to both factual and counterfactual
-    temperature series, ensuring the only difference in mortality burden arises from the temperature contrast
-    between scenarios; baseline mortality B and location-specific T_opt are held fixed across scenarios.
+  objects: Daily temperature series and all-cause mortality counts for 732 locations;
+    location-specific exposure–response (relative risk) functions RR(T); factual and
+    counterfactual daily temperature fields from ten DAMIP/CMIP6 climate models; minimum-mortality
+    reference temperature T_opt per location.
+  unknown: The fraction of warm-season heat-related deaths attributable to anthropogenic
+    climate change at each location and aggregated, computed as (M_factual − M_counterfactual)
+    / total warm-season deaths.
+  constraints: Exposure–response functions must be estimated from observed data only
+    (no experimental manipulation of climate); heat effects are nonlinear with a threshold
+    at T_opt and exhibit delayed effects over a 10-day lag window; mortality counts
+    are small in many locations requiring cross-location pooling; data coverage excludes
+    large parts of Africa and South Asia.
+  objective: Identify and quantify the attributable mortality fraction by differencing
+    factual and counterfactual mortality burdens computed through the same exposure–response
+    function applied to two climate scenarios.
+  regime: Multi-location time-series regime spanning 1991–2018 across 43 countries
+    with heterogeneous climates; warm-season windows of four consecutive months per
+    location; daily resolution with 10-day lag structure.
+  invariants: The same exposure–response function RR(T) is applied to both factual
+    and counterfactual temperature series, ensuring the only difference in mortality
+    burden arises from the temperature contrast between scenarios; baseline mortality
+    B and location-specific T_opt are held fixed across scenarios.
 failed_attempts:
-- approach: Small-scale climate attribution studies of health impacts concentrated mainly in Europe
+- approach: Small-scale climate attribution studies of health impacts concentrated
+    mainly in Europe
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior attribution studies of health impacts of climate change were limited to a small
-    number of locations mainly in Europe, leaving the vast majority of the world's population unquantified
-    and preventing any global or cross-climate assessment of the anthropogenic mortality burden.
+  why_it_failed: Prior attribution studies of health impacts of climate change were
+    limited to a small number of locations mainly in Europe, leaving the vast majority
+    of the world's population unquantified and preventing any global or cross-climate
+    assessment of the anthropogenic mortality burden.
   span: s:017
-- approach: Future-scenario projections of heat-related mortality under different climate pathways
+- approach: Future-scenario projections of heat-related mortality under different
+    climate pathways
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Future projections under different climate pathways could not answer the question of
-    what burden had already occurred; without a rigorous counterfactual climate scenario isolating natural
-    from anthropogenic forcings in the historical record, the already-realized human-induced mortality
-    component remained confounded with natural variability.
+  why_it_failed: Future projections under different climate pathways could not answer
+    the question of what burden had already occurred; without a rigorous counterfactual
+    climate scenario isolating natural from anthropogenic forcings in the historical
+    record, the already-realized human-induced mortality component remained confounded
+    with natural variability.
   span: s:003
-- approach: Climate detection-and-attribution studies that stopped at physical climate signals without
-    translating them into health outcomes
+- approach: Climate detection-and-attribution studies that stopped at physical climate
+    signals without translating them into health outcomes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Detection and attribution studies evaluated the contribution of anthropogenic forcings
-    to observed physical climate changes but rarely took the additional step of estimating associated
-    human health impacts, leaving a disciplinary gap between climate attribution science and epidemiological
-    exposure–response modelling.
+  why_it_failed: Detection and attribution studies evaluated the contribution of anthropogenic
+    forcings to observed physical climate changes but rarely took the additional step
+    of estimating associated human health impacts, leaving a disciplinary gap between
+    climate attribution science and epidemiological exposure–response modelling.
   span: s:004
 operator_interface:
   requires:
-  - Location-specific time-series of a driver variable and a count outcome with sufficient length to fit
-    a nonlinear exposure–response function
-  - A pair of factual and counterfactual driver trajectories from a controlled perturbation experiment
-    (e.g., forcing decomposition)
-  - A reference threshold (minimum-mortality temperature) below which the driver is assumed harmless
+  - Location-specific time-series of a driver variable and a count outcome with sufficient
+    length to fit a nonlinear exposure–response function
+  - A pair of factual and counterfactual driver trajectories from a controlled perturbation
+    experiment (e.g., forcing decomposition)
+  - A reference threshold (minimum-mortality temperature) below which the driver is
+    assumed harmless
   produces:
-  - Attributable fraction of outcome decomposed into a factual burden minus a counterfactual burden, per
-    location and aggregated
-  - Best linear unbiased predictions of location-specific exposure–response coefficients via hierarchical
-    shrinkage
+  - Attributable fraction of outcome decomposed into a factual burden minus a counterfactual
+    burden, per location and aggregated
+  - Best linear unbiased predictions of location-specific exposure–response coefficients
+    via hierarchical shrinkage
   conflicts_with:
   - Locations with very short observational records where BLUP shrinkage is unreliable
-  - Driver ranges outside the support of the fitted exposure–response function (extrapolation regime)
-  - Counterfactual scenario that does not cleanly isolate the perturbation of interest (confounded forcing
-    decomposition)
+  - Driver ranges outside the support of the fitted exposure–response function (extrapolation
+    regime)
+  - Counterfactual scenario that does not cleanly isolate the perturbation of interest
+    (confounded forcing decomposition)
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Isolate the causal contribution of a perturbation to an outcome by fitting a nonlinear
-    exposure–response function from observational time-series data, applying it to paired factual and
-    counterfactual driver trajectories, and differencing the resulting outcome burdens.
+  abstract_form: 'Isolate the causal contribution of a perturbation to an outcome
+    by fitting a nonlinear exposure–response function from observational time-series
+    data, applying it to paired factual and counterfactual driver trajectories, and
+    differencing the resulting outcome burdens.
 
     '
-  before_state: 'A system with observed time-series data linking a driver variable to a count outcome
-    across multiple sites, plus a set of simulated driver trajectories under two scenarios (one including
-    and one excluding a specific perturbation), but no direct measurement of the perturbation''s causal
-    effect on the outcome.
+  before_state: 'A system with observed time-series data linking a driver variable
+    to a count outcome across multiple sites, plus a set of simulated driver trajectories
+    under two scenarios (one including and one excluding a specific perturbation),
+    but no direct measurement of the perturbation''s causal effect on the outcome.
 
     '
-  obstacle: 'The perturbation of interest is confounded with natural variability in observational data,
-    and no randomized experiment exists; the two disciplines (physical driver attribution and outcome
-    epidemiology) operate on separate scales and data structures, preventing direct causal inference.
+  obstacle: 'The perturbation of interest is confounded with natural variability in
+    observational data, and no randomized experiment exists; the two disciplines (physical
+    driver attribution and outcome epidemiology) operate on separate scales and data
+    structures, preventing direct causal inference.
 
     '
-  transformation: '(1) Fit a distributed-lag nonlinear model (natural splines in driver × log-lag basis)
-    per site to estimate site-specific exposure–response coefficients. (2) Pool coefficients across sites
-    via multivariate meta-regression to produce BLUPs that shrink noisy site estimates toward a global
-    mean. (3) Apply each site''s BLUP function to both factual and counterfactual driver trajectories
-    to compute scenario-specific outcome burdens. (4) Subtract counterfactual from factual burden to yield
-    the attributable fraction.
+  transformation: '(1) Fit a distributed-lag nonlinear model (natural splines in driver
+    × log-lag basis) per site to estimate site-specific exposure–response coefficients.
+    (2) Pool coefficients across sites via multivariate meta-regression to produce
+    BLUPs that shrink noisy site estimates toward a global mean. (3) Apply each site''s
+    BLUP function to both factual and counterfactual driver trajectories to compute
+    scenario-specific outcome burdens. (4) Subtract counterfactual from factual burden
+    to yield the attributable fraction.
 
     '
-  invariant_exploited: 'Additive decomposition of scenario-specific burdens under a shared exposure–response
-    function: the difference M_factual − M_counterfactual isolates the perturbation effect because the
-    same RR(T) mapping is applied to both trajectories, cancelling baseline mortality and non-perturbation-driven
-    variation.
+  invariant_exploited: 'Additive decomposition of scenario-specific burdens under
+    a shared exposure–response function: the difference M_factual − M_counterfactual
+    isolates the perturbation effect because the same RR(T) mapping is applied to
+    both trajectories, cancelling baseline mortality and non-perturbation-driven variation.
 
     '
-  cost_paid: 'Requires a large multi-site observational database (732 locations) to support site-specific
-    nonlinear fitting; relies on a specific ensemble of climate model simulations (10 GCMs) whose inter-model
-    spread introduces uncertainty; BLUP shrinkage borrows strength across sites but may misrepresent sites
-    with atypical driver distributions or short records; the 10-day lag window is a fixed cutoff that
-    may truncate slow-onset effects.
+  cost_paid: 'Requires a large multi-site observational database (732 locations) to
+    support site-specific nonlinear fitting; relies on a specific ensemble of climate
+    model simulations (10 GCMs) whose inter-model spread introduces uncertainty; BLUP
+    shrinkage borrows strength across sites but may misrepresent sites with atypical
+    driver distributions or short records; the 10-day lag window is a fixed cutoff
+    that may truncate slow-onset effects.
 
     '
   preconditions:
-  - Sufficient observational time-series length per site to identify nonlinear exposure–response coefficients
-    (typically ≥ several years of daily data)
-  - Availability of paired factual and counterfactual driver simulations from a controlled forcing-decomposition
-    experiment
-  - A well-defined minimum-mortality reference threshold below which the driver is assumed to have no
-    excess effect
-  - Sites must span enough climatic diversity for the meta-regression to produce informative BLUPs
+  - Sufficient observational time-series length per site to identify nonlinear exposure–response
+    coefficients (typically ≥ several years of daily data)
+  - Availability of paired factual and counterfactual driver simulations from a controlled
+    forcing-decomposition experiment
+  - A well-defined minimum-mortality reference threshold below which the driver is
+    assumed to have no excess effect
+  - Sites must span enough climatic diversity for the meta-regression to produce informative
+    BLUPs
   failure_modes:
-  - Sites with very short data records where BLUP shrinkage dominates and site-specific signal is lost
-  - Extrapolation of the exposure–response function beyond the observed driver range (e.g., future warming
-    beyond historical variability)
-  - Counterfactual scenario that does not cleanly isolate the target perturbation (e.g., residual anthropogenic
-    signal in the natural-forcing run)
-  - Non-stationary exposure–response relationships (e.g., acclimatization or vulnerability shifts over
-    time) that violate the assumption of a time-invariant RR(T)
+  - Sites with very short data records where BLUP shrinkage dominates and site-specific
+    signal is lost
+  - Extrapolation of the exposure–response function beyond the observed driver range
+    (e.g., future warming beyond historical variability)
+  - Counterfactual scenario that does not cleanly isolate the target perturbation
+    (e.g., residual anthropogenic signal in the natural-forcing run)
+  - Non-stationary exposure–response relationships (e.g., acclimatization or vulnerability
+    shifts over time) that violate the assumption of a time-invariant RR(T)
 sources:
 - id: PMC-7611104
-  title: The burden of heat-related mortality attributable to recent human-induced climate change
+  title: The burden of heat-related mortality attributable to recent human-induced
+    climate change
   url: https://doi.org/10.1038/s41558-021-01058-x
 solves:
 - P-the-burden-of-heat-related-mortality-attributable-to-rec
@@ -160,7 +182,19 @@ uses:
 breaks_obstacle:
 - cross-discipline-attribution-to-health-outcome-gap
 - missing-rigorous-counterfactual-climate-baseline
-depends_on: []
+depends_on:
+- id: ARXIV-1411.5564
+  span: s:003
+- id: ARXIV-0904.2853
+  span: s:003
+- id: PMC-4367969
+  span: s:003
+- id: PMC-6156628
+  span: s:003
+- id: ARXIV-1911.02784
+  span: s:003
+- id: PMC-1890991
+  span: s:003
 combines_with:
 - PMC-4356534
 provenance:

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4160307
 kind: solved_problem
-title: Integrative Analysis of Complex Cancer Genomics and Clinical Profiles Using the cBioPortal
+title: Integrative Analysis of Complex Cancer Genomics and Clinical Profiles Using
+  the cBioPortal
 year: 2013
 streams:
 - biology-genetics
@@ -12,142 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d3bd0986eb34a8848856f3658f7d3ecc62509c219dca156ac9c4aead2fbe148d
-one_sentence_insight: Pre-integrating heterogeneous cancer genomics data at the gene level and serving
-  it through a unified web query interface lets non-computational researchers explore, visualize, and
-  statistically analyze multi-platform tumor profiles interactively.
-the_trick: The portal collapses all data types—mutations, copy-number alterations, mRNA/miRNA expression,
-  DNA methylation, protein and phosphoprotein abundance—into a single gene-level representation where
-  each gene-sample pair is classified as altered or not altered using standardized thresholds (discrete
-  calls for mutations/CNAs, z-score thresholds defaulting to 2 SDs for continuous data). This pre-integration
-  layer, combined with built-in statistical analyses (mutual exclusivity via odds ratio and Fisher's exact
-  test, survival via Kaplan-Meier and log-rank, protein comparisons via Student's t-test), eliminates
-  the need for users to build custom cross-platform pipelines.
-counterfactual: Without the gene-level integration layer, scientists without a computational background
-  would face an overwhelming amount of multi-platform data from projects like TCGA and ICGC, unable to
-  perform the data integration, exploration, and analytics needed to translate genomic findings into biological
-  insights or clinical applications.
+one_sentence_insight: Pre-integrating heterogeneous cancer genomics data at the gene
+  level and serving it through a unified web query interface lets non-computational
+  researchers explore, visualize, and statistically analyze multi-platform tumor profiles
+  interactively.
+the_trick: The portal collapses all data types—mutations, copy-number alterations,
+  mRNA/miRNA expression, DNA methylation, protein and phosphoprotein abundance—into
+  a single gene-level representation where each gene-sample pair is classified as
+  altered or not altered using standardized thresholds (discrete calls for mutations/CNAs,
+  z-score thresholds defaulting to 2 SDs for continuous data). This pre-integration
+  layer, combined with built-in statistical analyses (mutual exclusivity via odds
+  ratio and Fisher's exact test, survival via Kaplan-Meier and log-rank, protein comparisons
+  via Student's t-test), eliminates the need for users to build custom cross-platform
+  pipelines.
+counterfactual: Without the gene-level integration layer, scientists without a computational
+  background would face an overwhelming amount of multi-platform data from projects
+  like TCGA and ICGC, unable to perform the data integration, exploration, and analytics
+  needed to translate genomic findings into biological insights or clinical applications.
 enabling_conditions:
-- Large-scale cancer genomics projects (TCGA, ICGC) producing multi-platform data from sequencing, microarrays,
-  RPPA, and methylation arrays
-- Standardized alteration classification converting continuous data to z-scores with uniform thresholds
+- Large-scale cancer genomics projects (TCGA, ICGC) producing multi-platform data
+  from sequencing, microarrays, RPPA, and methylation arrays
+- Standardized alteration classification converting continuous data to z-scores with
+  uniform thresholds
 - Pre-computed gene-level integration across all data types for each tumor sample
-- Built-in statistical analysis modules (mutual exclusivity, survival, protein comparison) accessible
-  without custom pipelines
+- Built-in statistical analysis modules (mutual exclusivity, survival, protein comparison)
+  accessible without custom pipelines
 - Web-based interactive query interface requiring no computational expertise
 problem_structure:
-  objects: Heterogeneous genomic data types (somatic mutations, DNA copy-number alterations, mRNA/miRNA
-    expression, DNA methylation, protein/phosphoprotein abundance) measured across tumor samples from
-    multiple cancer studies, each with its own format, normalization, and analysis pipeline.
-  unknown: The map from gene alteration patterns across samples to biological insights—recurrence, mutual
-    exclusivity, co-occurrence, clinical correlation with survival outcomes—and the identification of
-    which genes are altered in which tumors across platforms.
-  constraints: Data arrive from multiple technical platforms with incompatible formats and normalization
-    schemes; each platform has distinct analysis pipelines; continuous data (expression, protein) require
-    thresholding to discrete altered/not-altered calls; mutation summaries cover only canonical RefSeq
-    isoforms; germline data are limited to specific genes (BRCA1, BRCA2) in some studies.
-  objective: Enable interactive exploration, visualization, and statistical analysis of genetic alterations
-    across genes, samples, and data types, linking alterations to clinical outcomes without specialized
-    bioinformatics expertise.
-  regime: Multi-platform, multi-study cancer genomics with tens to thousands of tumor samples per study,
-    each profiled across several genomic platforms simultaneously, in the post-TCGA era of large-scale
-    consortium data.
-  invariants: Each gene-sample pair maps to a discrete altered/not-altered state regardless of platform;
-    the 2×2 contingency table structure for mutual exclusivity (A, B, C, D counts) is invariant across
-    gene pairs; z-score normalization provides a common scale for continuous data across platforms.
+  objects: Heterogeneous genomic data types (somatic mutations, DNA copy-number alterations,
+    mRNA/miRNA expression, DNA methylation, protein/phosphoprotein abundance) measured
+    across tumor samples from multiple cancer studies, each with its own format, normalization,
+    and analysis pipeline.
+  unknown: The map from gene alteration patterns across samples to biological insights—recurrence,
+    mutual exclusivity, co-occurrence, clinical correlation with survival outcomes—and
+    the identification of which genes are altered in which tumors across platforms.
+  constraints: Data arrive from multiple technical platforms with incompatible formats
+    and normalization schemes; each platform has distinct analysis pipelines; continuous
+    data (expression, protein) require thresholding to discrete altered/not-altered
+    calls; mutation summaries cover only canonical RefSeq isoforms; germline data
+    are limited to specific genes (BRCA1, BRCA2) in some studies.
+  objective: Enable interactive exploration, visualization, and statistical analysis
+    of genetic alterations across genes, samples, and data types, linking alterations
+    to clinical outcomes without specialized bioinformatics expertise.
+  regime: Multi-platform, multi-study cancer genomics with tens to thousands of tumor
+    samples per study, each profiled across several genomic platforms simultaneously,
+    in the post-TCGA era of large-scale consortium data.
+  invariants: Each gene-sample pair maps to a discrete altered/not-altered state regardless
+    of platform; the 2×2 contingency table structure for mutual exclusivity (A, B,
+    C, D counts) is invariant across gene pairs; z-score normalization provides a
+    common scale for continuous data across platforms.
 failed_attempts:
 - approach: Manual cross-platform data integration by individual researchers
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Projects like TCGA and ICGC produced data from multiple platforms—sequencing, microarrays,
-    RPPA, methylation arrays—each with its own format, normalization, and analysis pipeline, making it
-    combinatorially complex for scientists without a computational background to combine mutation calls,
-    copy-number segments, expression z-scores, and protein abundance levels into a coherent view.
+  why_it_failed: Projects like TCGA and ICGC produced data from multiple platforms—sequencing,
+    microarrays, RPPA, methylation arrays—each with its own format, normalization,
+    and analysis pipeline, making it combinatorially complex for scientists without
+    a computational background to combine mutation calls, copy-number segments, expression
+    z-scores, and protein abundance levels into a coherent view.
   span: s:003
-- approach: Custom bioinformatics pipelines for hypothesis testing (recurrence, mutual exclusivity, clinical
-    correlation)
+- approach: Custom bioinformatics pipelines for hypothesis testing (recurrence, mutual
+    exclusivity, clinical correlation)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even when individual data types were accessible, testing hypotheses about recurrence,
-    mutual exclusivity, or clinical correlation required custom pipelines that most clinicians and biologists
-    could not build, creating a barrier that prevented the translation of genomic data into new biological
-    insights, therapies, and clinical trials.
+  why_it_failed: Even when individual data types were accessible, testing hypotheses
+    about recurrence, mutual exclusivity, or clinical correlation required custom
+    pipelines that most clinicians and biologists could not build, creating a barrier
+    that prevented the translation of genomic data into new biological insights, therapies,
+    and clinical trials.
   span: s:002
 operator_interface:
   requires:
-  - Multiple heterogeneous measurement modalities defined over a shared entity set (gene × sample)
-  - A common entity-level key (gene identifier) to align all modalities into a unified table
+  - Multiple heterogeneous measurement modalities defined over a shared entity set
+    (gene × sample)
+  - A common entity-level key (gene identifier) to align all modalities into a unified
+    table
   - Continuous modalities must admit a reference population for z-score normalization
-  - Categorical/discrete modalities must have a defined alteration call (altered vs. not altered)
-  - Sufficient sample size per gene pair for contingency-table-based statistical tests to have power
+  - Categorical/discrete modalities must have a defined alteration call (altered vs.
+    not altered)
+  - Sufficient sample size per gene pair for contingency-table-based statistical tests
+    to have power
   produces:
-  - A unified gene-level alteration matrix (binary or z-scored) spanning all input modalities
-  - Pairwise association statistics (odds ratio + Fisher exact p-value) for any gene subset
-  - Group-comparison statistics (Student's t-test) between altered and unaltered sample sets
-  - Survival curves (Kaplan-Meier) with log-rank p-values stratified by alteration status
-  - Interactive visual summaries (OncoPrint grid, pathway overlay) of alteration co-occurrence patterns
+  - A unified gene-level alteration matrix (binary or z-scored) spanning all input
+    modalities
+  - Pairwise association statistics (odds ratio + Fisher exact p-value) for any gene
+    subset
+  - Group-comparison statistics (Student's t-test) between altered and unaltered sample
+    sets
+  - Survival curves (Kaplan-Meier) with log-rank p-values stratified by alteration
+    status
+  - Interactive visual summaries (OncoPrint grid, pathway overlay) of alteration co-occurrence
+    patterns
   conflicts_with:
   - When continuous modalities lack a valid reference population for z-score normalization
-  - When sample size is too small for contingency-table tests (low power, as seen in CDK4–RB1 pair)
-  - When the entity key (gene) is ambiguous due to non-canonical isoforms excluded from the representation
-  - When modalities are not pre-aligned to the same entity set and cannot be joined at the gene level
+  - When sample size is too small for contingency-table tests (low power, as seen
+    in CDK4–RB1 pair)
+  - When the entity key (gene) is ambiguous due to non-canonical isoforms excluded
+    from the representation
+  - When modalities are not pre-aligned to the same entity set and cannot be joined
+    at the gene level
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a multi-source heterogeneous data integration and exploration problem to a single
-    unified entity-level query interface by pre-joining all modalities on a shared key, binarizing or
-    standardizing each modality via a common threshold rule, and exposing built-in statistical primitives
-    (contingency-table association, group-comparison tests, survival analysis) through a declarative query
-    layer.
+  abstract_form: 'Reduce a multi-source heterogeneous data integration and exploration
+    problem to a single unified entity-level query interface by pre-joining all modalities
+    on a shared key, binarizing or standardizing each modality via a common threshold
+    rule, and exposing built-in statistical primitives (contingency-table association,
+    group-comparison tests, survival analysis) through a declarative query layer.
 
     '
-  before_state: 'Multiple heterogeneous data modalities (discrete calls, continuous measurements, abundance
-    levels) exist in separate formats, normalization schemes, and analysis pipelines, each keyed to the
-    same entity set but inaccessible as a unified view. Researchers must manually integrate, normalize,
-    and statistically analyze cross-modal relationships.
+  before_state: 'Multiple heterogeneous data modalities (discrete calls, continuous
+    measurements, abundance levels) exist in separate formats, normalization schemes,
+    and analysis pipelines, each keyed to the same entity set but inaccessible as
+    a unified view. Researchers must manually integrate, normalize, and statistically
+    analyze cross-modal relationships.
 
     '
-  obstacle: 'The structural obstruction is not data scarcity but integration complexity: each modality
-    has its own format, normalization, and pipeline, creating a combinatorial barrier that prevents non-specialist
-    users from querying cross-modal relationships or running hypothesis tests (mutual exclusivity, survival
-    stratification, group comparison) without building custom pipelines.
+  obstacle: 'The structural obstruction is not data scarcity but integration complexity:
+    each modality has its own format, normalization, and pipeline, creating a combinatorial
+    barrier that prevents non-specialist users from querying cross-modal relationships
+    or running hypothesis tests (mutual exclusivity, survival stratification, group
+    comparison) without building custom pipelines.
 
     '
-  transformation: '(1) Pre-join all modalities at the entity level on a shared key. (2) Classify each
-    entity-modality pair as altered/not-altered using modality-appropriate thresholds (discrete calls
-    for categorical data, z-score threshold for continuous data). (3) Expose a declarative query interface
-    over the unified alteration matrix with built-in statistical primitives: 2×2 contingency-table odds
-    ratio with Fisher''s exact test for pairwise association, two-sample t-test for group comparison,
-    Kaplan-Meier with log-rank for survival stratification.
+  transformation: '(1) Pre-join all modalities at the entity level on a shared key.
+    (2) Classify each entity-modality pair as altered/not-altered using modality-appropriate
+    thresholds (discrete calls for categorical data, z-score threshold for continuous
+    data). (3) Expose a declarative query interface over the unified alteration matrix
+    with built-in statistical primitives: 2×2 contingency-table odds ratio with Fisher''s
+    exact test for pairwise association, two-sample t-test for group comparison, Kaplan-Meier
+    with log-rank for survival stratification.
 
     '
-  invariant_exploited: 'The shared entity key (gene identifier) provides a natural join condition across
-    otherwise incompatible modalities. The binary alteration classification reduces heterogeneous continuous
-    and discrete measurements to a common Boolean representation, enabling uniform contingency-table and
-    group-comparison statistics regardless of the original measurement scale.
+  invariant_exploited: 'The shared entity key (gene identifier) provides a natural
+    join condition across otherwise incompatible modalities. The binary alteration
+    classification reduces heterogeneous continuous and discrete measurements to a
+    common Boolean representation, enabling uniform contingency-table and group-comparison
+    statistics regardless of the original measurement scale.
 
     '
-  cost_paid: '(1) Z-score thresholding discards within-group variance information above/below the cutoff.
-    (2) Restriction to canonical isoforms excludes non-canonical mutations. (3) Contingency-table tests
-    lose power at small sample sizes. (4) Pre-integration requires upfront data harmonization effort per
-    study, though this is amortized across all users.
+  cost_paid: '(1) Z-score thresholding discards within-group variance information
+    above/below the cutoff. (2) Restriction to canonical isoforms excludes non-canonical
+    mutations. (3) Contingency-table tests lose power at small sample sizes. (4) Pre-integration
+    requires upfront data harmonization effort per study, though this is amortized
+    across all users.
 
     '
   preconditions:
-  - All modalities share a common entity key (gene identifier) that permits unambiguous joining
+  - All modalities share a common entity key (gene identifier) that permits unambiguous
+    joining
   - Continuous modalities have a defined reference population for z-score normalization
   - Discrete modalities have a well-defined alteration call (altered vs. not altered)
-  - Sample size per gene pair is sufficient for contingency-table statistical tests to achieve adequate
-    power
+  - Sample size per gene pair is sufficient for contingency-table statistical tests
+    to achieve adequate power
   failure_modes:
-  - When modalities cannot be aligned to a shared entity key (e.g., non-canonical isoforms, ambiguous
-    gene mappings)
-  - When continuous modalities lack a valid reference population, making z-score thresholds arbitrary
-  - When sample sizes are too small for pairwise contingency-table tests, yielding non-significant results
-    despite true biological relationships
-  - When the binary alteration threshold (e.g., 2 SD) is inappropriate for the distribution of a given
-    modality, causing false-positive or false-negative alteration calls
+  - When modalities cannot be aligned to a shared entity key (e.g., non-canonical
+    isoforms, ambiguous gene mappings)
+  - When continuous modalities lack a valid reference population, making z-score thresholds
+    arbitrary
+  - When sample sizes are too small for pairwise contingency-table tests, yielding
+    non-significant results despite true biological relationships
+  - When the binary alteration threshold (e.g., 2 SD) is inappropriate for the distribution
+    of a given modality, causing false-positive or false-negative alteration calls
 sources:
 - id: PMC-4160307
-  title: Integrative Analysis of Complex Cancer Genomics and Clinical Profiles Using the cBioPortal
+  title: Integrative Analysis of Complex Cancer Genomics and Clinical Profiles Using
+    the cBioPortal
   url: https://doi.org/10.1126/scisignal.2004088
 solves:
 - P-integrative-analysis-of-complex-cancer-genomics-and-clin
@@ -158,7 +188,19 @@ uses:
 breaks_obstacle:
 - heterogeneous-multi-platform-data-integration-barrier
 - non-computationalist-access-to-genomics-analytics
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:039
+- id: PMC-3087801
+  span: s:039
+- id: PMC-3013737
+  span: s:039
+- id: PMC-3965110
+  span: s:039
+- id: ARXIV-1204.4046
+  span: s:039
+- id: PMC-2723002
+  span: s:039
 combines_with: []
 provenance:
   domain_engineer:

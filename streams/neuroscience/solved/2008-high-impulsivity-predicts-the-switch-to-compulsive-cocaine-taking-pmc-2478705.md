@@ -12,141 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 06c0a38620e8d755b7a8975e375f4a53364b87822cf8e3801fc3175132eca7f2
-one_sentence_insight: High impulsivity, measured as premature responses in a 5-choice serial reaction-time
-  task, specifically predicts the transition from controlled to compulsive cocaine taking in rats, whereas
-  novelty-seeking predicts only the initial propensity to acquire self-administration.
-the_trick: The authors phenotyped rats on two independent behavioral axes—impulsivity (5-CSRTT premature
-  responses) and novelty reactivity (locomotor activity)—then tracked which axis predicted progression
-  to addiction-like criteria after 40 days of cocaine self-administration. This cleanly dissociated the
-  trait driving initial drug-taking (novelty reactivity) from the trait driving compulsive escalation
-  (impulsivity), something no prior design could achieve.
-counterfactual: Had the study only compared addicted versus drug-naïve subjects post-exposure, it could
-  not have established that pre-existing impulsivity antedates compulsive use rather than being a consequence
-  of protracted drug exposure. The temporal ordering of vulnerability traits versus drug-induced neuroadaptations
-  would remain irrecoverably confounded.
+one_sentence_insight: High impulsivity, measured as premature responses in a 5-choice
+  serial reaction-time task, specifically predicts the transition from controlled
+  to compulsive cocaine taking in rats, whereas novelty-seeking predicts only the
+  initial propensity to acquire self-administration.
+the_trick: The authors phenotyped rats on two independent behavioral axes—impulsivity
+  (5-CSRTT premature responses) and novelty reactivity (locomotor activity)—then tracked
+  which axis predicted progression to addiction-like criteria after 40 days of cocaine
+  self-administration. This cleanly dissociated the trait driving initial drug-taking
+  (novelty reactivity) from the trait driving compulsive escalation (impulsivity),
+  something no prior design could achieve.
+counterfactual: Had the study only compared addicted versus drug-naïve subjects post-exposure,
+  it could not have established that pre-existing impulsivity antedates compulsive
+  use rather than being a consequence of protracted drug exposure. The temporal ordering
+  of vulnerability traits versus drug-induced neuroadaptations would remain irrecoverably
+  confounded.
 enabling_conditions:
-- Independent behavioral phenotyping of impulsivity and novelty reactivity before any drug exposure
-- 5-choice serial reaction-time task providing a quantitative, validated impulsivity measure (premature
-  responses)
-- 40-day cocaine self-administration protocol allowing emergence of addiction-like criteria (motivation,
-  refraining deficit, use despite punishment)
-- Linear addiction scoring scale (0–3 criteria) analogous to the human Addiction Severity Index, validated
-  at R² = 0.99
-- Factor analysis confirming impulsivity and addiction-like behavior load on a single factor orthogonal
-  to novelty reactivity
+- Independent behavioral phenotyping of impulsivity and novelty reactivity before
+  any drug exposure
+- 5-choice serial reaction-time task providing a quantitative, validated impulsivity
+  measure (premature responses)
+- 40-day cocaine self-administration protocol allowing emergence of addiction-like
+  criteria (motivation, refraining deficit, use despite punishment)
+- Linear addiction scoring scale (0–3 criteria) analogous to the human Addiction Severity
+  Index, validated at R² = 0.99
+- Factor analysis confirming impulsivity and addiction-like behavior load on a single
+  factor orthogonal to novelty reactivity
 problem_structure:
-  objects: Two independent behavioral trait axes (impulsivity measured as premature responses in 5-CSRTT;
-    novelty reactivity measured as locomotor activity) and three addiction-like criteria (motivation,
-    inability to refrain, use despite aversive consequences) scored per subject after chronic drug self-administration.
-  unknown: Which pre-exposure behavioral trait (impulsivity vs. novelty reactivity) causally predicts
-    the transition from controlled drug-taking to compulsive, addiction-like use, and whether the predictive
-    trait antedates drug exposure.
-  constraints: The two trait axes must be empirically independent (no correlation between impulsivity
-    and novelty reactivity phenotypes). Drug exposure must follow phenotyping so that temporal ordering
-    is preserved. Addiction criteria must be measurable on a continuous or ordinal scale to permit linear
-    scoring.
-  objective: Identify which pre-exposure behavioral phenotype differentially predicts acquisition versus
-    compulsive escalation of drug self-administration, establishing a dissociation between initiation
-    and compulsion.
-  regime: Rodent model with small cohort sizes (HI n=5, LI n=6 in punishment-resistance; 23 rats total
-    for addiction scoring), chronic self-administration over 40 days, within the translational neuroscience
-    regime bridging animal behavioral phenotyping and human addiction vulnerability markers.
-  invariants: The independence of impulsivity and novelty reactivity axes is invariant across groups (HI
-    and LI rats do not differ in novelty reactivity; HR and LR rats are not impulsive). The pre-exposure
-    impulsivity of 3-criteria rats exceeds that of 0-criteria rats, confirming the trait is antecedent
-    rather than consequent.
+  objects: Two independent behavioral trait axes (impulsivity measured as premature
+    responses in 5-CSRTT; novelty reactivity measured as locomotor activity) and three
+    addiction-like criteria (motivation, inability to refrain, use despite aversive
+    consequences) scored per subject after chronic drug self-administration.
+  unknown: Which pre-exposure behavioral trait (impulsivity vs. novelty reactivity)
+    causally predicts the transition from controlled drug-taking to compulsive, addiction-like
+    use, and whether the predictive trait antedates drug exposure.
+  constraints: The two trait axes must be empirically independent (no correlation
+    between impulsivity and novelty reactivity phenotypes). Drug exposure must follow
+    phenotyping so that temporal ordering is preserved. Addiction criteria must be
+    measurable on a continuous or ordinal scale to permit linear scoring.
+  objective: Identify which pre-exposure behavioral phenotype differentially predicts
+    acquisition versus compulsive escalation of drug self-administration, establishing
+    a dissociation between initiation and compulsion.
+  regime: Rodent model with small cohort sizes (HI n=5, LI n=6 in punishment-resistance;
+    23 rats total for addiction scoring), chronic self-administration over 40 days,
+    within the translational neuroscience regime bridging animal behavioral phenotyping
+    and human addiction vulnerability markers.
+  invariants: The independence of impulsivity and novelty reactivity axes is invariant
+    across groups (HI and LI rats do not differ in novelty reactivity; HR and LR rats
+    are not impulsive). The pre-exposure impulsivity of 3-criteria rats exceeds that
+    of 0-criteria rats, confirming the trait is antecedent rather than consequent.
 failed_attempts:
-- approach: Post-hoc comparison of addicted subjects versus drug-naïve controls after years of drug exposure
-    (standard clinical investigation design).
+- approach: Post-hoc comparison of addicted subjects versus drug-naïve controls after
+    years of drug exposure (standard clinical investigation design).
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: This post-hoc design confounds pre-existing vulnerability traits with drug-induced neuroadaptations,
-    making it impossible to determine whether impulsivity pre-dates compulsive use or is a consequence
-    of protracted exposure.
+  why_it_failed: This post-hoc design confounds pre-existing vulnerability traits
+    with drug-induced neuroadaptations, making it impossible to determine whether
+    impulsivity pre-dates compulsive use or is a consequence of protracted exposure.
   span: s:011
-- approach: Treating impulsivity and sensation-seeking as a single conflated construct in behavioral phenotyping.
+- approach: Treating impulsivity and sensation-seeking as a single conflated construct
+    in behavioral phenotyping.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Conflating impulsivity and sensation-seeking as one construct made it impossible to determine
-    which specific behavioral phenotype drives which stage of addiction, leaving initiation and compulsion
-    stages indistinguishable.
+  why_it_failed: Conflating impulsivity and sensation-seeking as one construct made
+    it impossible to determine which specific behavioral phenotype drives which stage
+    of addiction, leaving initiation and compulsion stages indistinguishable.
   span: s:004
-- approach: Absence of an experimental animal paradigm that independently measures candidate traits before
-    drug exposure and tracks their differential predictive power for distinct addiction stages.
+- approach: Absence of an experimental animal paradigm that independently measures
+    candidate traits before drug exposure and tracks their differential predictive
+    power for distinct addiction stages.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without a paradigm that phenotypes traits prior to exposure and then measures stage-specific
-    outcomes, the critical observable—temporal precedence of impulsivity over compulsivity—was structurally
-    unavailable, leaving therapeutic targets for compulsivity misidentified.
+  why_it_failed: Without a paradigm that phenotypes traits prior to exposure and then
+    measures stage-specific outcomes, the critical observable—temporal precedence
+    of impulsivity over compulsivity—was structurally unavailable, leaving therapeutic
+    targets for compulsivity misidentified.
   span: s:006
 operator_interface:
   requires:
   - A measurable pre-exposure baseline phenotype on each candidate trait axis
-  - At least two candidate trait axes that are empirically orthogonal (independent factor loadings)
-  - A longitudinal exposure phase with a post-exposure outcome measure capturing the target behavior transition
-  - A composite outcome scoring function that aggregates multiple criterion dimensions into a single severity
-    index
+  - At least two candidate trait axes that are empirically orthogonal (independent
+    factor loadings)
+  - A longitudinal exposure phase with a post-exposure outcome measure capturing the
+    target behavior transition
+  - A composite outcome scoring function that aggregates multiple criterion dimensions
+    into a single severity index
   produces:
-  - A temporally ordered dissociation identifying which pre-exposure trait axis predicts which stage of
-    behavioral transition
-  - A validated composite severity score with known internal consistency (R²) and criterion-level decomposition
+  - A temporally ordered dissociation identifying which pre-exposure trait axis predicts
+    which stage of behavioral transition
+  - A validated composite severity score with known internal consistency (R²) and
+    criterion-level decomposition
   conflicts_with:
-  - When candidate trait axes are highly correlated (collinear), the dissociation is unidentifiable and
-    variance inflation obscures stage-specific prediction
-  - When the post-exposure outcome is measured only at a single timepoint without a graded severity scale,
-    stage-specific prediction cannot be resolved
+  - When candidate trait axes are highly correlated (collinear), the dissociation
+    is unidentifiable and variance inflation obscures stage-specific prediction
+  - When the post-exposure outcome is measured only at a single timepoint without
+    a graded severity scale, stage-specific prediction cannot be resolved
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: orthogonal_trait_axis_stage_dissociation
-  abstract_form: 'Measure two or more candidate predictor axes before any exposure, confirm their statistical
-    independence, then track each axis''s differential predictive power for a multi-criterion composite
-    outcome measured after exposure, thereby temporally dissociating which axis predicts which stage of
-    a behavioral transition.
+  abstract_form: 'Measure two or more candidate predictor axes before any exposure,
+    confirm their statistical independence, then track each axis''s differential predictive
+    power for a multi-criterion composite outcome measured after exposure, thereby
+    temporally dissociating which axis predicts which stage of a behavioral transition.
 
     '
-  before_state: 'A population exhibiting heterogeneous baseline scores on multiple candidate trait axes,
-    with a post-exposure outcome that is a composite of several criterion dimensions, but no temporal
-    ordering between traits and outcome stages.
+  before_state: 'A population exhibiting heterogeneous baseline scores on multiple
+    candidate trait axes, with a post-exposure outcome that is a composite of several
+    criterion dimensions, but no temporal ordering between traits and outcome stages.
 
     '
-  obstacle: 'Post-hoc comparison of exposed vs. unexposed subjects confounds pre-existing vulnerability
-    traits with exposure-induced changes, and conflated multidimensional constructs prevent identification
-    of which trait drives which stage of transition.
+  obstacle: 'Post-hoc comparison of exposed vs. unexposed subjects confounds pre-existing
+    vulnerability traits with exposure-induced changes, and conflated multidimensional
+    constructs prevent identification of which trait drives which stage of transition.
 
     '
-  transformation: '(1) Phenotype subjects on each candidate axis using an independent pre-exposure assay;
-    (2) verify axis independence via factor analysis or cross-correlation; (3) expose all subjects uniformly;
-    (4) measure a multi-criterion composite outcome post-exposure; (5) test each axis''s predictive power
-    for each outcome criterion separately, yielding a stage-specific dissociation map.
+  transformation: '(1) Phenotype subjects on each candidate axis using an independent
+    pre-exposure assay; (2) verify axis independence via factor analysis or cross-correlation;
+    (3) expose all subjects uniformly; (4) measure a multi-criterion composite outcome
+    post-exposure; (5) test each axis''s predictive power for each outcome criterion
+    separately, yielding a stage-specific dissociation map.
 
     '
-  invariant_exploited: 'Statistical independence (orthogonality) of the candidate trait axes ensures that
-    each axis''s predictive power for a given outcome criterion is not confounded by the other axis, enabling
-    clean attribution.
+  invariant_exploited: 'Statistical independence (orthogonality) of the candidate
+    trait axes ensures that each axis''s predictive power for a given outcome criterion
+    is not confounded by the other axis, enabling clean attribution.
 
     '
-  cost_paid: 'Requires two separate pre-exposure behavioral assays (increasing experimental time and subject
-    burden); moderate effect sizes (R ≈ 0.42) leave substantial unexplained variance; small subgroup sizes
-    in critical comparisons reduce statistical power; the composite outcome score assumes additive criterion
-    contributions.
+  cost_paid: 'Requires two separate pre-exposure behavioral assays (increasing experimental
+    time and subject burden); moderate effect sizes (R ≈ 0.42) leave substantial unexplained
+    variance; small subgroup sizes in critical comparisons reduce statistical power;
+    the composite outcome score assumes additive criterion contributions.
 
     '
   preconditions:
-  - At least two candidate trait axes must be measurable before any exposure to the critical variable
-  - The candidate axes must be empirically demonstrable as independent (low cross-correlation or orthogonal
-    factor loadings)
-  - The post-exposure outcome must be decomposable into multiple criterion dimensions that can be scored
-    independently
+  - At least two candidate trait axes must be measurable before any exposure to the
+    critical variable
+  - The candidate axes must be empirically demonstrable as independent (low cross-correlation
+    or orthogonal factor loadings)
+  - The post-exposure outcome must be decomposable into multiple criterion dimensions
+    that can be scored independently
   - A uniform exposure protocol must be applicable to all phenotyped subgroups
   failure_modes:
-  - If candidate trait axes are highly correlated, the dissociation is unidentifiable and the operator
-    degenerates to a single-axis prediction
-  - If the post-exposure outcome is binary (addicted vs. not) rather than graded, stage-specific prediction
-    within the outcome is lost
-  - If pre-exposure baseline is contaminated by prior exposure (e.g., sensitization), the temporal ordering
-    assumption is violated
-  - If the composite outcome score weights criteria non-additively or criteria interact, the linear scoring
-    assumption breaks down
+  - If candidate trait axes are highly correlated, the dissociation is unidentifiable
+    and the operator degenerates to a single-axis prediction
+  - If the post-exposure outcome is binary (addicted vs. not) rather than graded,
+    stage-specific prediction within the outcome is lost
+  - If pre-exposure baseline is contaminated by prior exposure (e.g., sensitization),
+    the temporal ordering assumption is violated
+  - If the composite outcome score weights criteria non-additively or criteria interact,
+    the linear scoring assumption breaks down
 sources:
 - id: PMC-2478705
   title: High Impulsivity Predicts the Switch to Compulsive Cocaine-Taking
@@ -158,7 +172,13 @@ uses:
 breaks_obstacle:
 - post-hoc-trait-outcome-confounding
 - multidimensional-construct-conflation
-depends_on: []
+depends_on:
+- id: W2058317558
+  span: s:004
+- id: PMC-6576955
+  span: s:004
+- id: W1885639605
+  span: s:004
 combines_with:
 - PMC-2947358
 provenance:

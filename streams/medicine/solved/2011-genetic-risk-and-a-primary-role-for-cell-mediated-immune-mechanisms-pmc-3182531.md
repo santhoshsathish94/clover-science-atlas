@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3182531
 kind: solved_problem
-title: Genetic risk and a primary role for cell-mediated immune mechanisms in multiple sclerosis
+title: Genetic risk and a primary role for cell-mediated immune mechanisms in multiple
+  sclerosis
 year: 2011
 streams:
 - medicine
@@ -12,72 +13,83 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cada8dbd8888f459b14c43f6d6c0312f4d7ce270ea198d3c6585c68fba6362cc
-one_sentence_insight: A massive GWAS of nearly 10,000 cases and 17,000 controls identified 29 novel MS
-  risk loci and showed that disease mechanisms center on T cell immune dysregulation rather than independent
-  neurodegeneration.
-the_trick: The team combined a large multi-population GWAS with a novel variance components method to
-  correct population structure after standard principal-component and clustering approaches both failed,
-  then applied stepwise conditional regression on imputed classical HLA alleles within the MHC to show
-  that just four mutations (one Class I, three Class II) act multiplicatively on the log-odds scale to
-  account for most MHC-attributable risk. Gene Ontology enrichment of nearest genes then revealed overwhelming
-  statistical signal for lymphocyte function and T cell activation pathways, pinpointing immune dysregulation
-  as the primary mechanism.
-counterfactual: Without the large sample size and the novel variance components correction, the modest
-  individual effects of the 29 novel loci would have remained buried under population-structure confounding
-  (λ = 1.2), and the collective immune-pathway enrichment signal would never have emerged above noise.
+one_sentence_insight: A massive GWAS of nearly 10,000 cases and 17,000 controls identified
+  29 novel MS risk loci and showed that disease mechanisms center on T cell immune
+  dysregulation rather than independent neurodegeneration.
+the_trick: The team combined a large multi-population GWAS with a novel variance components
+  method to correct population structure after standard principal-component and clustering
+  approaches both failed, then applied stepwise conditional regression on imputed
+  classical HLA alleles within the MHC to show that just four mutations (one Class
+  I, three Class II) act multiplicatively on the log-odds scale to account for most
+  MHC-attributable risk. Gene Ontology enrichment of nearest genes then revealed overwhelming
+  statistical signal for lymphocyte function and T cell activation pathways, pinpointing
+  immune dysregulation as the primary mechanism.
+counterfactual: Without the large sample size and the novel variance components correction,
+  the modest individual effects of the 29 novel loci would have remained buried under
+  population-structure confounding (λ = 1.2), and the collective immune-pathway enrichment
+  signal would never have emerged above noise.
 enabling_conditions:
-- Very large sample size (9772 cases, 17376 controls) providing sufficient power for modest-effect loci
-- Novel variance components method to correct population structure after PCA and clustering failed
-- High-specificity classical HLA allele imputation (≥0.99 specificity, ≥0.98 sensitivity) enabling stepwise
-  conditional regression within the MHC
-- Multi-population case recruitment through IMSGC spanning 15 countries with shared control infrastructure
-- Gene Ontology enrichment analysis framework to map statistical signals to biological pathways
+- Very large sample size (9772 cases, 17376 controls) providing sufficient power for
+  modest-effect loci
+- Novel variance components method to correct population structure after PCA and clustering
+  failed
+- High-specificity classical HLA allele imputation (≥0.99 specificity, ≥0.98 sensitivity)
+  enabling stepwise conditional regression within the MHC
+- Multi-population case recruitment through IMSGC spanning 15 countries with shared
+  control infrastructure
+- Gene Ontology enrichment analysis framework to map statistical signals to biological
+  pathways
 problem_structure:
-  objects: Binary case-control genotype vectors across ~441,547 autosomal SNPs from a multi-population
-    European-ancestry cohort, plus imputed classical HLA allele types at six MHC loci (A, B, C, DQA1,
-    DQB1, DRB1).
-  unknown: The set of genetic variants (SNPs and HLA alleles) that are causally associated with MS susceptibility,
-    their individual and combined effect sizes (odds ratios), and the biological pathways through which
-    they collectively operate.
-  constraints: Population structure confounding across heterogeneous sub-populations (λ must be controlled
-    near 1.0); MHC region exhibits extreme linkage disequilibrium requiring conditional analysis to disentangle
-    independent signals; all subjects are European ancestry; multiplicative model assumed on log-odds
-    scale for combined MHC effects.
-  objective: Identify all genome-wide significant risk loci (pGWAS < 1×10⁻⁴·⁵), replicate them in independent
-    cohorts, determine the minimal set of independent MHC alleles explaining risk, and map associated
-    genes to enriched biological pathways.
-  regime: Large-sample GWAS regime (N ≈ 27,000 total) where individual variant effects are modest (OR
-    ~1.1–3.1) and statistical power is the binding constraint; MHC region operates in a high-LD regime
-    requiring specialized conditional methods.
-  invariants: The multiplicative relationship among MHC risk alleles on the log-odds scale; the consistency
-    of effect direction (same allele over-represented in cases) across independent replication cohorts;
-    the genealogical mapping of causal mutations to distinct haplotype clades confirmed by GENECLUSTER.
+  objects: Binary case-control genotype vectors across ~441,547 autosomal SNPs from
+    a multi-population European-ancestry cohort, plus imputed classical HLA allele
+    types at six MHC loci (A, B, C, DQA1, DQB1, DRB1).
+  unknown: The set of genetic variants (SNPs and HLA alleles) that are causally associated
+    with MS susceptibility, their individual and combined effect sizes (odds ratios),
+    and the biological pathways through which they collectively operate.
+  constraints: Population structure confounding across heterogeneous sub-populations
+    (λ must be controlled near 1.0); MHC region exhibits extreme linkage disequilibrium
+    requiring conditional analysis to disentangle independent signals; all subjects
+    are European ancestry; multiplicative model assumed on log-odds scale for combined
+    MHC effects.
+  objective: Identify all genome-wide significant risk loci (pGWAS < 1×10⁻⁴·⁵), replicate
+    them in independent cohorts, determine the minimal set of independent MHC alleles
+    explaining risk, and map associated genes to enriched biological pathways.
+  regime: Large-sample GWAS regime (N ≈ 27,000 total) where individual variant effects
+    are modest (OR ~1.1–3.1) and statistical power is the binding constraint; MHC
+    region operates in a high-LD regime requiring specialized conditional methods.
+  invariants: The multiplicative relationship among MHC risk alleles on the log-odds
+    scale; the consistency of effect direction (same allele over-represented in cases)
+    across independent replication cohorts; the genealogical mapping of causal mutations
+    to distinct haplotype clades confirmed by GENECLUSTER.
 failed_attempts:
-- approach: Principal-component analysis (PCA) as covariates for population structure correction in non-UK
-    data
+- approach: Principal-component analysis (PCA) as covariates for population structure
+    correction in non-UK data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even using all seven top principal components as covariates, the genomic inflation factor
-    remained unacceptably high at λ = 1.2, and removing half the available cases only reduced it to 1.1,
-    indicating that PCA could not adequately capture and remove the population-structure confounding present
-    in the heterogeneous multi-population dataset.
+  why_it_failed: Even using all seven top principal components as covariates, the
+    genomic inflation factor remained unacceptably high at λ = 1.2, and removing half
+    the available cases only reduced it to 1.1, indicating that PCA could not adequately
+    capture and remove the population-structure confounding present in the heterogeneous
+    multi-population dataset.
   span: s:005
-- approach: Statistical clustering to identify subgroups of well-matched cases and controls, followed
-    by fixed-effects meta-analysis within subgroups
+- approach: Statistical clustering to identify subgroups of well-matched cases and
+    controls, followed by fixed-effects meta-analysis within subgroups
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Although clustering algorithms successfully identified subgroups of well-matched cases
-    and controls, tests within these subgroups combined via fixed-effects meta-analysis still yielded
-    unacceptably high genomic inflation (λ > 1.4) in an analysis with seven matched sub-groups, meaning
-    residual confounding persisted even after stratification.
+  why_it_failed: Although clustering algorithms successfully identified subgroups
+    of well-matched cases and controls, tests within these subgroups combined via
+    fixed-effects meta-analysis still yielded unacceptably high genomic inflation
+    (λ > 1.4) in an analysis with seven matched sub-groups, meaning residual confounding
+    persisted even after stratification.
   span: s:005
 - approach: Modestly powered GWAS (individual studies with smaller sample sizes)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Modestly powered GWAS could identify only a fraction of risk loci and had enabled more
-    than 20 additional risk loci to be identified, but the full genetic architecture remained incomplete
-    because the modest individual effects of many loci fell below the detection threshold of smaller studies,
-    requiring sample sizes beyond what individual studies could provide.
+  why_it_failed: Modestly powered GWAS could identify only a fraction of risk loci
+    and had enabled more than 20 additional risk loci to be identified, but the full
+    genetic architecture remained incomplete because the modest individual effects
+    of many loci fell below the detection threshold of smaller studies, requiring
+    sample sizes beyond what individual studies could provide.
   span: s:002
 operator_interface:
   requires:
@@ -86,14 +98,18 @@ operator_interface:
   - Annotated gene-to-variant mapping for downstream functional enrichment
   produces:
   - Set of conditionally independent risk loci with effect sizes on the log-odds scale
-  - Functional pathway enrichment ranking identifying the dominant biological mechanism class
+  - Functional pathway enrichment ranking identifying the dominant biological mechanism
+    class
   - Multiplicative risk model combining independent loci into a cumulative odds ratio
   conflicts_with:
-  - Loci whose effects are non-multiplicative (epistatic or dominant) on the log-odds scale
-  - Populations with ancestry divergence too large for variance-components correction to converge
+  - Loci whose effects are non-multiplicative (epistatic or dominant) on the log-odds
+    scale
+  - Populations with ancestry divergence too large for variance-components correction
+    to converge
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A large-scale association scan partitions a high-dimensional signal space into
+  abstract_form: 'A large-scale association scan partitions a high-dimensional signal
+    space into
 
     conditionally independent loci via stepwise regression, aggregates them into a
 
@@ -102,21 +118,25 @@ operator_card:
     identify the dominant mechanism class.
 
     '
-  before_state: 'A complex phenotype with many weakly associated genetic markers, confounded by
+  before_state: 'A complex phenotype with many weakly associated genetic markers,
+    confounded by
 
-    population structure (λ > 1), where no single locus explains a large fraction of
+    population structure (λ > 1), where no single locus explains a large fraction
+    of
 
     variance and the dominant biological pathway is unknown.
 
     '
-  obstacle: 'Standard population-structure corrections (principal components, clustering) fail to
+  obstacle: 'Standard population-structure corrections (principal components, clustering)
+    fail to
 
     control genomic inflation (λ = 1.2–1.4), and individually underpowered loci remain
 
     undetectable; the collective pathway signal is buried beneath noise and confounding.
 
     '
-  transformation: '(1) Apply a novel variance-components method to absorb residual population structure
+  transformation: '(1) Apply a novel variance-components method to absorb residual
+    population structure
 
     after PC correction; (2) scan all markers at a genome-wide threshold to extract
 
@@ -129,14 +149,16 @@ operator_card:
     enrichment via odds-ratio-based Gene Ontology analysis.
 
     '
-  invariant_exploited: 'Multiplicative additivity of log-odds across conditionally independent loci: the
+  invariant_exploited: 'Multiplicative additivity of log-odds across conditionally
+    independent loci: the
 
     combined odds ratio equals the product of individual odds ratios, enabling
 
     decomposition of a complex polygenic signal into independent scalar contributions.
 
     '
-  cost_paid: 'Very large sample size (≈10^4 cases, ≈10^4 controls) required to achieve power for
+  cost_paid: 'Very large sample size (≈10^4 cases, ≈10^4 controls) required to achieve
+    power for
 
     modest per-locus effects; multiplicative model leaves ≈80% of genetic variance
 
@@ -144,18 +166,24 @@ operator_card:
 
     '
   preconditions:
-  - Sample size sufficient to detect per-locus effects at genome-wide significance threshold
-  - Population structure correctable by variance-components or equivalent method (λ → 1)
+  - Sample size sufficient to detect per-locus effects at genome-wide significance
+    threshold
+  - Population structure correctable by variance-components or equivalent method (λ
+    → 1)
   - Independent replication cohort available with overlapping genotyping coverage
   - Functional gene annotation database available for enrichment testing
   failure_modes:
-  - Population structure too complex for variance-components correction (residual λ > 1)
-  - True epistatic (non-multiplicative) interactions between loci violate the additive log-odds model
-  - Enrichment analysis confounded by gene-length or linkage biases, producing spurious pathway signals
+  - Population structure too complex for variance-components correction (residual
+    λ > 1)
+  - True epistatic (non-multiplicative) interactions between loci violate the additive
+    log-odds model
+  - Enrichment analysis confounded by gene-length or linkage biases, producing spurious
+    pathway signals
   - Rare variants with large effects missed by common-SNP genotyping arrays
 sources:
 - id: PMC-3182531
-  title: Genetic risk and a primary role for cell-mediated immune mechanisms in multiple sclerosis
+  title: Genetic risk and a primary role for cell-mediated immune mechanisms in multiple
+    sclerosis
   url: https://doi.org/10.1038/nature10251
 solves:
 - P-genetic-risk-and-a-primary-role-for-cell-mediated-immune
@@ -166,7 +194,19 @@ uses:
 breaks_obstacle:
 - population-structure-confounding-in-genetic-association
 - targeted-panel-blindness-to-novel-agent
-depends_on: []
+depends_on:
+- id: PMC-3218848
+  span: s:009
+- id: PMC-3150044
+  span: s:009
+- id: PMC-3084507
+  span: s:009
+- id: PMC-2763564
+  span: s:009
+- id: PMC-3128492
+  span: s:016
+- id: PMC-2886201
+  span: s:016
 combines_with:
 - PMC-5972549
 provenance:

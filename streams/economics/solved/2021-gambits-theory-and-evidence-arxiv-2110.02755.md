@@ -12,134 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 36bf247d746d6200a2588820e9fb842d5f4b20e5fa9cb1534c5281d7b6824420
-one_sentence_insight: A Gambit is a policy whose Q-value is negative under optimal opponent play but positive
-  along sub-optimal continuations, making it irrational in theory yet deadly in practice.
-the_trick: Use Stockfish 14.1 to compute optimal Bellman Q-values for each Gambit position, then estimate
-  human transition probabilities from expert game databases to measure whether real players follow the
-  optimal Bellman path or deviate toward skewed, high-variance continuations. Gambits are then ranked
-  not just by initial Q-value but by the skewness and volatility of their future Q-value distributions,
+one_sentence_insight: A Gambit is a policy whose Q-value is negative under optimal
+  opponent play but positive along sub-optimal continuations, making it irrational
+  in theory yet deadly in practice.
+the_trick: Use Stockfish 14.1 to compute optimal Bellman Q-values for each Gambit
+  position, then estimate human transition probabilities from expert game databases
+  to measure whether real players follow the optimal Bellman path or deviate toward
+  skewed, high-variance continuations. Gambits are then ranked not just by initial
+  Q-value but by the skewness and volatility of their future Q-value distributions,
   capturing the Gambiteer's preference for positively skewed bets.
-counterfactual: Without engine-calibrated Q-values, one cannot formally distinguish a Gambit from a blunder;
-  the Gambiteer's willingness to sacrifice material for positive skewness in future Q-value distributions
-  would remain an unquantified behavioral curiosity rather than a measurable deviation from optimality.
+counterfactual: Without engine-calibrated Q-values, one cannot formally distinguish
+  a Gambit from a blunder; the Gambiteer's willingness to sacrifice material for positive
+  skewness in future Q-value distributions would remain an unquantified behavioral
+  curiosity rather than a measurable deviation from optimality.
 enabling_conditions:
-- Stockfish 14.1 neural-network evaluation providing near-perfect centi-pawn advantage convertible to
-  win probability for computing optimal Q-values at every state-action pair.
-- Expert game databases (Chessbase 15, LiChess 8-billion-game corpus via Maia engine) supplying realistic
-  human transition probabilities P(s*|s,a) across nine Elo-matched difficulty levels.
-- The Bellman optimality principle linking current value to probabilistically weighted future optimal
-  values, enabling a formal recursive definition of rational play.
-- The Maia engine's calibrated difficulty levels mapping to specific Elo ratings, allowing controlled
-  comparison between optimal and sub-optimal continuation paths.
+- Stockfish 14.1 neural-network evaluation providing near-perfect centi-pawn advantage
+  convertible to win probability for computing optimal Q-values at every state-action
+  pair.
+- Expert game databases (Chessbase 15, LiChess 8-billion-game corpus via Maia engine)
+  supplying realistic human transition probabilities P(s*|s,a) across nine Elo-matched
+  difficulty levels.
+- The Bellman optimality principle linking current value to probabilistically weighted
+  future optimal values, enabling a formal recursive definition of rational play.
+- The Maia engine's calibrated difficulty levels mapping to specific Elo ratings,
+  allowing controlled comparison between optimal and sub-optimal continuation paths.
 problem_structure:
-  objects: Sequential decision-making states (chess board positions), actions (moves including material
-    sacrifices), Q-value functions mapping state-action pairs to win probabilities, transition probability
-    distributions over successor states, and policy functions selecting actions per state.
-  unknown: The Q-value map Q(s,a) for each Gambit action under both optimal and sub-optimal opponent play,
-    plus the skewness and volatility of future Q-value distributions conditional on human transition probabilities.
-  constraints: Q(s,a) must satisfy the Bellman equation Q(s,a) = u(s,a) + sum over s* of P(s*|s,a) * max_a
-    Q(s*,a). A Gambit action is constrained to have Q < 0 under fully optimal opponent play but Q > 0
-    along all sub-optimal continuation paths. Human transition probabilities are estimated from observed
-    expert databases, not freely chosen.
-  objective: Formally define a Gambit as a policy with negative optimal-play Q-value but positive sub-optimal-play
-    Q-value, then empirically rank Gambits by the skewness and volatility of their future Q-value distributions
-    under realistic human transition probabilities.
-  regime: Finite-horizon sequential decision regime with discrete states (chess positions), near-deterministic
-    opponent transitions under optimal play, and stochastic transitions under sub-optimal human play estimated
-    from millions of recorded games.
-  invariants: The Bellman equation constraint holds by construction at every state-action pair. The sign
-    of Q under optimal play is invariant for a given Gambit position (always negative for true Gambits).
-    The total material sacrificed is bounded (typically one pawn), making the initial Q-value drop small
-    but structurally significant.
+  objects: Sequential decision-making states (chess board positions), actions (moves
+    including material sacrifices), Q-value functions mapping state-action pairs to
+    win probabilities, transition probability distributions over successor states,
+    and policy functions selecting actions per state.
+  unknown: The Q-value map Q(s,a) for each Gambit action under both optimal and sub-optimal
+    opponent play, plus the skewness and volatility of future Q-value distributions
+    conditional on human transition probabilities.
+  constraints: Q(s,a) must satisfy the Bellman equation Q(s,a) = u(s,a) + sum over
+    s* of P(s*|s,a) * max_a Q(s*,a). A Gambit action is constrained to have Q < 0
+    under fully optimal opponent play but Q > 0 along all sub-optimal continuation
+    paths. Human transition probabilities are estimated from observed expert databases,
+    not freely chosen.
+  objective: Formally define a Gambit as a policy with negative optimal-play Q-value
+    but positive sub-optimal-play Q-value, then empirically rank Gambits by the skewness
+    and volatility of their future Q-value distributions under realistic human transition
+    probabilities.
+  regime: Finite-horizon sequential decision regime with discrete states (chess positions),
+    near-deterministic opponent transitions under optimal play, and stochastic transitions
+    under sub-optimal human play estimated from millions of recorded games.
+  invariants: The Bellman equation constraint holds by construction at every state-action
+    pair. The sign of Q under optimal play is invariant for a given Gambit position
+    (always negative for true Gambits). The total material sacrificed is bounded (typically
+    one pawn), making the initial Q-value drop small but structurally significant.
 failed_attempts:
-- approach: Behavioral game theory anomaly cataloguing (skewness preference, loss aversion)
+- approach: Behavioral game theory anomaly cataloguing (skewness preference, loss
+    aversion)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Behavioral game theory documented anomalies like skewness preference and loss aversion,
-    but these were stylistic models in simplified settings that did not generalize to complex sequential
-    problems involving multi-move strategic sacrifices.
+  why_it_failed: Behavioral game theory documented anomalies like skewness preference
+    and loss aversion, but these were stylistic models in simplified settings that
+    did not generalize to complex sequential problems involving multi-move strategic
+    sacrifices.
   span: s:022
 - approach: Schelling's conflict theory treating Gambits as bargaining devices
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Schelling's conflict theory treated Gambits as bargaining devices but offered no computable
-    Q-value framework to measure their rationality, leaving the core question of when Gambits succeed
-    formally unanswerable.
+  why_it_failed: Schelling's conflict theory treated Gambits as bargaining devices
+    but offered no computable Q-value framework to measure their rationality, leaving
+    the core question of when Gambits succeed formally unanswerable.
   span: s:005
 - approach: Chess engine evaluation without behavioral connection
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Chess engines like Stockfish could evaluate positions with near-perfect accuracy, but
-    no one had connected engine evaluations to the behavioral question of why humans deviate from optimal
-    play, leaving the bridge between optimal Q-values and empirical human transition data unbuilt.
+  why_it_failed: Chess engines like Stockfish could evaluate positions with near-perfect
+    accuracy, but no one had connected engine evaluations to the behavioral question
+    of why humans deviate from optimal play, leaving the bridge between optimal Q-values
+    and empirical human transition data unbuilt.
   span: s:014
 operator_interface:
   requires:
-  - A sequential decision problem with a computable optimal value function (e.g., via dynamic programming
-    or a near-optimal evaluator)
-  - Empirical transition-probability data from a population exhibiting sub-optimal behavior
+  - A sequential decision problem with a computable optimal value function (e.g.,
+    via dynamic programming or a near-optimal evaluator)
+  - Empirical transition-probability data from a population exhibiting sub-optimal
+    behavior
   - A well-defined reward or outcome signal at terminal states to anchor Q-values
   produces:
   - A formal classification of actions as rational vs. irrational under optimal play
-  - A ranked set of sub-optimal actions whose Q-value distributions exhibit exploitable skewness or volatility
-  - Quantified deviation metrics (skewness, variance) of human transition probabilities from Bellman-optimal
-    paths
+  - A ranked set of sub-optimal actions whose Q-value distributions exhibit exploitable
+    skewness or volatility
+  - Quantified deviation metrics (skewness, variance) of human transition probabilities
+    from Bellman-optimal paths
   conflicts_with:
-  - Opponent population plays at or near optimal level, collapsing the Q-value gap between sub-optimal
-    and optimal actions to zero
-  - No reliable empirical transition-probability data available (e.g., novel game or unobserved strategic
-    interaction)
+  - Opponent population plays at or near optimal level, collapsing the Q-value gap
+    between sub-optimal and optimal actions to zero
+  - No reliable empirical transition-probability data available (e.g., novel game
+    or unobserved strategic interaction)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Compute optimal Q-values under a fully rational opponent model, then measure the divergence
-    between optimal and empirically observed transition probabilities to identify and rank actions that
-    are sub-optimal under rational play yet yield positively skewed Q-value distributions under bounded-rational
+  abstract_form: 'Compute optimal Q-values under a fully rational opponent model,
+    then measure the divergence between optimal and empirically observed transition
+    probabilities to identify and rank actions that are sub-optimal under rational
+    play yet yield positively skewed Q-value distributions under bounded-rational
     play.
 
     '
-  before_state: 'A sequential decision problem with a known optimal value function and an observed population
-    whose action distribution deviates from optimal play, but with no formal criterion to distinguish
-    exploitable sub-optimality from noise.
+  before_state: 'A sequential decision problem with a known optimal value function
+    and an observed population whose action distribution deviates from optimal play,
+    but with no formal criterion to distinguish exploitable sub-optimality from noise.
 
     '
-  obstacle: 'Without a computable optimal Q-value baseline, sub-optimal actions cannot be formally separated
-    from errors; without empirical transition probabilities, the gap between optimal and actual play remains
-    unmeasured, making it impossible to identify or rank actions whose value depends on opponent imperfection.
+  obstacle: 'Without a computable optimal Q-value baseline, sub-optimal actions cannot
+    be formally separated from errors; without empirical transition probabilities,
+    the gap between optimal and actual play remains unmeasured, making it impossible
+    to identify or rank actions whose value depends on opponent imperfection.
 
     '
-  transformation: '(1) Compute Q(s,a) for all candidate actions under optimal opponent play via dynamic
-    programming or a near-optimal evaluator. (2) Estimate empirical transition probabilities P(s''|s,a)
-    from observed population data. (3) Flag actions where Q < 0 under optimal play but Q > 0 under empirical
-    transitions as sub-optimal-but-exploitable. (4) Rank flagged actions by skewness and volatility of
-    their Q-value distributions under empirical transitions.
+  transformation: '(1) Compute Q(s,a) for all candidate actions under optimal opponent
+    play via dynamic programming or a near-optimal evaluator. (2) Estimate empirical
+    transition probabilities P(s''|s,a) from observed population data. (3) Flag actions
+    where Q < 0 under optimal play but Q > 0 under empirical transitions as sub-optimal-but-exploitable.
+    (4) Rank flagged actions by skewness and volatility of their Q-value distributions
+    under empirical transitions.
 
     '
-  invariant_exploited: 'The Bellman equation Q(s,a) = u(s,a) + Σ P(s''|s,a) max_a'' Q(s'',a'') decomposes
-    the value of any action into an immediate reward plus a probabilistically weighted continuation value,
-    enabling a clean separation between optimal-play value (max over continuations) and empirical-play
-    value (expectation over observed continuations).
+  invariant_exploited: 'The Bellman equation Q(s,a) = u(s,a) + Σ P(s''|s,a) max_a''
+    Q(s'',a'') decomposes the value of any action into an immediate reward plus a
+    probabilistically weighted continuation value, enabling a clean separation between
+    optimal-play value (max over continuations) and empirical-play value (expectation
+    over observed continuations).
 
     '
-  cost_paid: 'Requires a near-optimal evaluator (computationally expensive deep search or trained network)
-    to compute baseline Q-values, plus a large empirical dataset of sub-optimal trajectories to estimate
-    transition probabilities; the skewness ranking adds a higher-moment computation over the Q-value distribution.
+  cost_paid: 'Requires a near-optimal evaluator (computationally expensive deep search
+    or trained network) to compute baseline Q-values, plus a large empirical dataset
+    of sub-optimal trajectories to estimate transition probabilities; the skewness
+    ranking adds a higher-moment computation over the Q-value distribution.
 
     '
   preconditions:
-  - A sequential decision structure with well-defined states, actions, and terminal outcomes
+  - A sequential decision structure with well-defined states, actions, and terminal
+    outcomes
   - Access to a near-optimal value function or evaluator for the decision problem
-  - Sufficient empirical trajectory data from a sub-optimal population to estimate transition probabilities
-  - The sub-optimal population's deviations must be systematic (not pure noise) for the Q-value gap to
-    be meaningful
+  - Sufficient empirical trajectory data from a sub-optimal population to estimate
+    transition probabilities
+  - The sub-optimal population's deviations must be systematic (not pure noise) for
+    the Q-value gap to be meaningful
   failure_modes:
-  - When the opponent population plays at or near optimal level, the Q-value gap between sub-optimal and
-    optimal actions vanishes, eliminating the exploitable signal
-  - When empirical transition data is drawn from a narrow skill band, the estimated probabilities do not
-    generalize to other opponent levels
-  - When the Q-value distribution of a sub-optimal action has near-zero skewness, the ranking metric loses
-    discriminative power
-  - When the optimal evaluator is itself approximate or biased, the baseline Q-values are unreliable and
-    the rational/sub-optimal classification becomes noisy
+  - When the opponent population plays at or near optimal level, the Q-value gap between
+    sub-optimal and optimal actions vanishes, eliminating the exploitable signal
+  - When empirical transition data is drawn from a narrow skill band, the estimated
+    probabilities do not generalize to other opponent levels
+  - When the Q-value distribution of a sub-optimal action has near-zero skewness,
+    the ranking metric loses discriminative power
+  - When the optimal evaluator is itself approximate or biased, the baseline Q-values
+    are unreliable and the rational/sub-optimal classification becomes noisy
 sources:
 - id: ARXIV-2110.02755
   title: 'Gambits: Theory and Evidence'
@@ -153,7 +174,19 @@ uses:
 breaks_obstacle:
 - unquantifiable-strategic-sacrifice
 - missing-bridge-between-optimal-play-and-human-deviation
-depends_on: []
+depends_on:
+- id: ARXIV-2006.05192
+  span: s:022
+- id: ARXIV-2006.14243
+  span: s:022
+- id: W3111554765
+  span: s:022
+- id: W2111404192
+  span: s:022
+- id: ARXIV-2008.08991
+  span: s:022
+- id: ARXIV-2002.07147
+  span: s:022
 combines_with:
 - ARXIV-2304.01385
 provenance:

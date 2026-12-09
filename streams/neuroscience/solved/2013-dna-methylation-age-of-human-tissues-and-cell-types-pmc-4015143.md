@@ -12,129 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ebc90e7374368e22f8182e4104957593767c6f097e3a8f2c406afe44c194609e
-one_sentence_insight: Elastic net regression on 7,844 samples from 51 tissues selects 353 CpGs whose weighted
-  average predicts chronological age with correlation 0.96 and median error 3.6 years.
-the_trick: Elastic net penalized regression on a transformed version of chronological age automatically
-  selects a sparse, tissue-agnostic set of 353 CpGs from roughly 450,000 candidates, whose linear combination
-  is robust across heterogeneous tissues, cell types, and even chimpanzee samples. The sparsity constraint
-  forces the model to pick only CpGs whose methylation levels are stable against tissue-specific and batch-specific
-  noise, making the clock universal rather than tissue-dependent.
-counterfactual: Without the elastic net penalty, fitting all ~450K CpGs would overfit to tissue-specific
-  and batch-specific methylation noise, destroying cross-tissue generalizability. The sparsity constraint
-  is what makes the clock universal; removing it collapses the predictor into a tissue-specific artifact.
+one_sentence_insight: Elastic net regression on 7,844 samples from 51 tissues selects
+  353 CpGs whose weighted average predicts chronological age with correlation 0.96
+  and median error 3.6 years.
+the_trick: Elastic net penalized regression on a transformed version of chronological
+  age automatically selects a sparse, tissue-agnostic set of 353 CpGs from roughly
+  450,000 candidates, whose linear combination is robust across heterogeneous tissues,
+  cell types, and even chimpanzee samples. The sparsity constraint forces the model
+  to pick only CpGs whose methylation levels are stable against tissue-specific and
+  batch-specific noise, making the clock universal rather than tissue-dependent.
+counterfactual: Without the elastic net penalty, fitting all ~450K CpGs would overfit
+  to tissue-specific and batch-specific methylation noise, destroying cross-tissue
+  generalizability. The sparsity constraint is what makes the clock universal; removing
+  it collapses the predictor into a tissue-specific artifact.
 enabling_conditions:
-- Large multi-tissue training set of 7,844 non-cancer samples spanning 82 Illumina array datasets and
-  51 distinct tissues and cell types
-- Elastic net regularization capable of selecting CpGs robust against tissue and dataset effects while
-  capturing the age signal
-- Exclusion of cancer tissues whose profound methylation effects would confound the age signal
-- Illumina 27K and 450K array platforms providing comparable CpG-level methylation beta values across
-  datasets
+- Large multi-tissue training set of 7,844 non-cancer samples spanning 82 Illumina
+  array datasets and 51 distinct tissues and cell types
+- Elastic net regularization capable of selecting CpGs robust against tissue and dataset
+  effects while capturing the age signal
+- Exclusion of cancer tissues whose profound methylation effects would confound the
+  age signal
+- Illumina 27K and 450K array platforms providing comparable CpG-level methylation
+  beta values across datasets
 problem_structure:
-  objects: Methylation beta values (continuous values in [0,1]) at each CpG site across thousands of samples
-    from diverse tissues; a high-dimensional feature matrix of ~450K CpGs × 7,844 samples paired with
-    chronological age labels.
-  unknown: A sparse set of CpG sites and their regression coefficients forming a single linear predictor
-    that maps methylation levels to chronological age, robust across all tissues and datasets.
-  constraints: The predictor must generalize across 51 tissue types, 82 datasets, and multiple array platforms
-    without tissue-specific offsets; cancer samples are excluded; technical artifacts (batch effects,
-    chip effects, DNA storage) must not dominate the signal.
-  objective: Maximize correlation between predicted and chronological age while minimizing median absolute
-    error, subject to a sparse CpG selection enforced by elastic net penalty.
-  regime: 'Large-sample, high-dimensional regime: ~450K candidate features versus ~7,844 samples, spanning
-    multiple tissues and array platforms, requiring regularization to avoid overfitting.'
-  invariants: The selected clock CpGs are relatively invariant to tissue type and dataset identity; positively
-    correlated CpGs are enriched near Polycomb-group target genes and poised promoter chromatin states;
-    the clock tracks chronological age in non-proliferative tissue, confirming it is not a mitotic counter.
+  objects: Methylation beta values (continuous values in [0,1]) at each CpG site across
+    thousands of samples from diverse tissues; a high-dimensional feature matrix of
+    ~450K CpGs × 7,844 samples paired with chronological age labels.
+  unknown: A sparse set of CpG sites and their regression coefficients forming a single
+    linear predictor that maps methylation levels to chronological age, robust across
+    all tissues and datasets.
+  constraints: The predictor must generalize across 51 tissue types, 82 datasets,
+    and multiple array platforms without tissue-specific offsets; cancer samples are
+    excluded; technical artifacts (batch effects, chip effects, DNA storage) must
+    not dominate the signal.
+  objective: Maximize correlation between predicted and chronological age while minimizing
+    median absolute error, subject to a sparse CpG selection enforced by elastic net
+    penalty.
+  regime: 'Large-sample, high-dimensional regime: ~450K candidate features versus
+    ~7,844 samples, spanning multiple tissues and array platforms, requiring regularization
+    to avoid overfitting.'
+  invariants: The selected clock CpGs are relatively invariant to tissue type and
+    dataset identity; positively correlated CpGs are enriched near Polycomb-group
+    target genes and poised promoter chromatin states; the clock tracks chronological
+    age in non-proliferative tissue, confirming it is not a mitotic counter.
 failed_attempts:
-- approach: Single-tissue or small-CpG-set predictors built from genes or genomic regions that get hypermethylated
-    or hypomethylated with age
+- approach: Single-tissue or small-CpG-set predictors built from genes or genomic
+    regions that get hypermethylated or hypomethylated with age
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The epigenomic landscape varies markedly across tissue types and many age-related methylation
-    changes depend on tissue type, so any predictor built on a single tissue or small set of CpGs failed
-    to generalize across tissues.
+  why_it_failed: The epigenomic landscape varies markedly across tissue types and
+    many age-related methylation changes depend on tissue type, so any predictor built
+    on a single tissue or small set of CpGs failed to generalize across tissues.
   span: s:004
 - approach: Unregularized fitting of all ~450K CpGs without sparsity constraints
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Technical artifacts including variations in sample processing, DNA extraction, DNA storage
-    effects, batch effects, and chip effects compounded the difficulty, and without regularization the
-    model would overfit to these tissue and dataset-specific noise patterns rather than capturing the
-    universal age signal.
+  why_it_failed: Technical artifacts including variations in sample processing, DNA
+    extraction, DNA storage effects, batch effects, and chip effects compounded the
+    difficulty, and without regularization the model would overfit to these tissue
+    and dataset-specific noise patterns rather than capturing the universal age signal.
   span: s:019
-- approach: Earlier predictors described in prior articles using smaller CpG panels or single-tissue calibration
+- approach: Earlier predictors described in prior articles using smaller CpG panels
+    or single-tissue calibration
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier predictors were outperformed by the multi-tissue approach because they lacked
-    a regularization strategy capable of selecting CpGs whose methylation levels are robust against tissue
-    and dataset effects while still capturing the age signal.
+  why_it_failed: Earlier predictors were outperformed by the multi-tissue approach
+    because they lacked a regularization strategy capable of selecting CpGs whose
+    methylation levels are robust against tissue and dataset effects while still capturing
+    the age signal.
   span: s:028
 operator_interface:
   requires:
-  - A large heterogeneous training corpus spanning all target domains with a known continuous target variable
+  - A large heterogeneous training corpus spanning all target domains with a known
+    continuous target variable
   - Feature space dimensionality far exceeding sample count (p >> n) requiring regularization
   - Exclusion of domain-confounded subpopulations that would distort the shared signal
   produces:
-  - A sparse linear predictor (few coefficients on a high-dimensional input) that generalizes across all
-    source domains without domain-specific recalibration
-  - A continuous scalar output whose scale is calibrated to the target variable and whose residual error
-    is bounded in unbiased test data
+  - A sparse linear predictor (few coefficients on a high-dimensional input) that
+    generalizes across all source domains without domain-specific recalibration
+  - A continuous scalar output whose scale is calibrated to the target variable and
+    whose residual error is bounded in unbiased test data
   conflicts_with:
-  - Subpopulations whose feature-target relationship is qualitatively different from the training distribution
-    (e.g., non-monotonic or inverted)
-  - Domains where the target variable is not the dominant source of variance in the feature space
+  - Subpopulations whose feature-target relationship is qualitatively different from
+    the training distribution (e.g., non-monotonic or inverted)
+  - Domains where the target variable is not the dominant source of variance in the
+    feature space
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'An L1+L2-penalized linear regression on a high-dimensional feature space automatically
-    selects a sparse subset of features whose weighted combination captures a shared continuous signal
-    robust across heterogeneous subpopulations, discarding domain-specific noise dimensions.
+  abstract_form: 'An L1+L2-penalized linear regression on a high-dimensional feature
+    space automatically selects a sparse subset of features whose weighted combination
+    captures a shared continuous signal robust across heterogeneous subpopulations,
+    discarding domain-specific noise dimensions.
 
     '
-  before_state: 'A high-dimensional feature matrix (p features, n samples) pooled from many heterogeneous
-    subpopulations, each with a known continuous target variable; the signal-to-noise ratio per individual
-    feature is low and most features carry subpopulation-specific confounds.
+  before_state: 'A high-dimensional feature matrix (p features, n samples) pooled
+    from many heterogeneous subpopulations, each with a known continuous target variable;
+    the signal-to-noise ratio per individual feature is low and most features carry
+    subpopulation-specific confounds.
 
     '
-  obstacle: 'Unregularized fitting in p >> n selects features that are confounded with subpopulation identity
-    or batch artifacts rather than the shared target signal, destroying cross-domain generalizability;
-    naive per-domain models fail to transfer.
+  obstacle: 'Unregularized fitting in p >> n selects features that are confounded
+    with subpopulation identity or batch artifacts rather than the shared target signal,
+    destroying cross-domain generalizability; naive per-domain models fail to transfer.
 
     '
-  transformation: 'Apply elastic net (combined L1 and L2) penalized regression to shrink most coefficients
-    to exactly zero, retaining only a sparse set of features whose marginal association with the target
-    is robust across subpopulations; the resulting weighted linear combination defines a low-dimensional
-    projection of the feature space onto the shared signal manifold.
+  transformation: 'Apply elastic net (combined L1 and L2) penalized regression to
+    shrink most coefficients to exactly zero, retaining only a sparse set of features
+    whose marginal association with the target is robust across subpopulations; the
+    resulting weighted linear combination defines a low-dimensional projection of
+    the feature space onto the shared signal manifold.
 
     '
-  invariant_exploited: 'The target signal has a consistent linear relationship with a small subset of
-    features across all subpopulations, while confounding features vary in their relationship to the target
-    across subpopulations; the L1 penalty exploits this invariance to select only the universally predictive
-    features.
+  invariant_exploited: 'The target signal has a consistent linear relationship with
+    a small subset of features across all subpopulations, while confounding features
+    vary in their relationship to the target across subpopulations; the L1 penalty
+    exploits this invariance to select only the universally predictive features.
 
     '
-  cost_paid: 'Sparsity constraint sacrifices predictive power on domain-specific signal components; the
-    selected feature set may miss subpopulation-specific markers; regularization hyperparameters must
-    be tuned, introducing a selection bias; accuracy degrades in subpopulations whose feature-target relationship
-    deviates from the pooled average.
+  cost_paid: 'Sparsity constraint sacrifices predictive power on domain-specific signal
+    components; the selected feature set may miss subpopulation-specific markers;
+    regularization hyperparameters must be tuned, introducing a selection bias; accuracy
+    degrades in subpopulations whose feature-target relationship deviates from the
+    pooled average.
 
     '
   preconditions:
-  - The shared signal must be approximately linear in the feature space (or a monotone transform thereof)
-  - A sufficiently large and diverse training corpus must span all target subpopulations to enable robust
-    feature selection
-  - Confounded subpopulations (those with qualitatively different feature-target relationships) must be
-    identifiable and excludable from training
-  - Features must be measured on a comparable scale across subpopulations (or normalized to one)
+  - The shared signal must be approximately linear in the feature space (or a monotone
+    transform thereof)
+  - A sufficiently large and diverse training corpus must span all target subpopulations
+    to enable robust feature selection
+  - Confounded subpopulations (those with qualitatively different feature-target relationships)
+    must be identifiable and excludable from training
+  - Features must be measured on a comparable scale across subpopulations (or normalized
+    to one)
   failure_modes:
-  - Subpopulations with inverted or non-monotonic feature-target relationships produce systematically
-    biased predictions
-  - If the shared signal is nonlinear or interactive, the linear sparse projection underfits and misses
-    the true structure
-  - Extreme domain heterogeneity in feature distributions (e.g., different dynamic ranges) causes the
-    penalty to favor features that are merely high-variance rather than signal-bearing
-  - When the number of truly shared-signal features is large relative to sample size, the L1 penalty becomes
-    too aggressive and drops genuinely predictive features
+  - Subpopulations with inverted or non-monotonic feature-target relationships produce
+    systematically biased predictions
+  - If the shared signal is nonlinear or interactive, the linear sparse projection
+    underfits and misses the true structure
+  - Extreme domain heterogeneity in feature distributions (e.g., different dynamic
+    ranges) causes the penalty to favor features that are merely high-variance rather
+    than signal-bearing
+  - When the number of truly shared-signal features is large relative to sample size,
+    the L1 penalty becomes too aggressive and drops genuinely predictive features
 sources:
 - id: PMC-4015143
   title: DNA methylation age of human tissues and cell types
@@ -149,7 +169,11 @@ breaks_obstacle:
 - tissue-specific-signal-confounding
 - high-dimensional-overfitting-from-noise-features
 - batch-and-platform-artifact-contamination
-depends_on: []
+depends_on:
+- id: PMC-3254728
+  span: s:012
+- id: W1974975426
+  span: s:012
 combines_with: []
 provenance:
   domain_engineer:

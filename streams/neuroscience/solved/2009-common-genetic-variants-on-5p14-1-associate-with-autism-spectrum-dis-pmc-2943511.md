@@ -12,135 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 49c502b75d5ef4d2054bd5eee093124a677546c88f17a3d16eecaba7cbb80cec
-one_sentence_insight: Common genetic variants in a ~100 kb intergenic LD block on chromosome 5p14.1 between
-  CDH10 and CDH9 are significantly associated with autism spectrum disorders.
-the_trick: The authors combined a family-based discovery cohort (AGRE) and a case-control cohort (ACC)
-  via meta-analysis, boosting statistical power enough to reach genome-wide significance ($P = 3.4 \times
-  10^{-8}$) that neither cohort achieved alone. They then leveraged whole-genome imputation (MACH) and
-  LD block analysis to narrow a 2.2 Mb gene desert down to a ~100 kb block containing highly conserved
-  non-coding regulatory elements, and used in situ hybridization to link the locus to CDH10 expression
+one_sentence_insight: Common genetic variants in a ~100 kb intergenic LD block on
+  chromosome 5p14.1 between CDH10 and CDH9 are significantly associated with autism
+  spectrum disorders.
+the_trick: The authors combined a family-based discovery cohort (AGRE) and a case-control
+  cohort (ACC) via meta-analysis, boosting statistical power enough to reach genome-wide
+  significance ($P = 3.4 \times 10^{-8}$) that neither cohort achieved alone. They
+  then leveraged whole-genome imputation (MACH) and LD block analysis to narrow a
+  2.2 Mb gene desert down to a ~100 kb block containing highly conserved non-coding
+  regulatory elements, and used in situ hybridization to link the locus to CDH10 expression
   enriched in the frontal cortex.
-counterfactual: Without the combined meta-analysis of AGRE and ACC, neither cohort alone reached genome-wide
-  significance ($P < 5 \times 10^{-8}$), and the 5p14.1 locus would have remained undetected. The conserved
-  regulatory element and its link to frontal cortex CDH10 expression would also have remained invisible
-  without the imputation and LD refinement steps.
+counterfactual: Without the combined meta-analysis of AGRE and ACC, neither cohort
+  alone reached genome-wide significance ($P < 5 \times 10^{-8}$), and the 5p14.1
+  locus would have remained undetected. The conserved regulatory element and its link
+  to frontal cortex CDH10 expression would also have remained invisible without the
+  imputation and LD refinement steps.
 enabling_conditions:
-- Large combined sample size across independent cohorts (AGRE 3,101 subjects + ACC 1,204 cases / 6,491
-  controls) providing sufficient statistical power for meta-analysis
-- High-density genotyping (Illumina HumanHap550, >550,000 SNPs) enabling fine-mapping within the LD block
-- Whole-genome imputation via MACH using HapMap CEU phased haplotypes to densify marker coverage
-- Independent replication cohorts (CAP and CART) confirming the same direction of association
-- European-ancestry homogeneity across cohorts reducing population stratification confounds
+- Large combined sample size across independent cohorts (AGRE 3,101 subjects + ACC
+  1,204 cases / 6,491 controls) providing sufficient statistical power for meta-analysis
+- High-density genotyping (Illumina HumanHap550, >550,000 SNPs) enabling fine-mapping
+  within the LD block
+- Whole-genome imputation via MACH using HapMap CEU phased haplotypes to densify marker
+  coverage
+- Independent replication cohorts (CAP and CART) confirming the same direction of
+  association
+- European-ancestry homogeneity across cohorts reducing population stratification
+  confounds
 problem_structure:
-  objects: Biallelic SNP markers (>550,000) genotyped across the genome in case and control cohorts of
-    European ancestry, organized into linkage disequilibrium blocks reflecting haplotype co-inheritance.
-  unknown: The set of genomic loci harboring common genetic variants with allele frequencies large enough
-    to confer measurable susceptibility risk for autism spectrum disorders, and the causal regulatory
-    elements within those loci.
-  constraints: ASDs are highly heritable but genetically heterogeneous, with both rare de novo CNVs and
-    polygenic common-variant contributions. No single common variant has a large enough effect to be detected
-    in small cohorts. The locus of interest lies in a 2.2 Mb intergenic gene desert with no predicted
-    genes or transcription start sites.
-  objective: Identify genomic regions where common SNP alleles reach genome-wide statistical significance
-    ($P < 5 \times 10^{-8}$) for ASD association, replicate in independent cohorts, and map to plausible
-    functional regulatory elements.
-  regime: Large-sample GWAS regime with thousands of subjects per cohort, requiring meta-analysis to achieve
-    power for small per-allele effect sizes typical of complex polygenic traits.
-  invariants: The direction of association (risk vs. protective allele) is conserved across independent
-    cohorts (AGRE, ACC, CAP, CART). The ~100 kb LD block containing all genome-wide significant SNPs is
-    stable under imputation, indicating a single causal haplotype.
+  objects: Biallelic SNP markers (>550,000) genotyped across the genome in case and
+    control cohorts of European ancestry, organized into linkage disequilibrium blocks
+    reflecting haplotype co-inheritance.
+  unknown: The set of genomic loci harboring common genetic variants with allele frequencies
+    large enough to confer measurable susceptibility risk for autism spectrum disorders,
+    and the causal regulatory elements within those loci.
+  constraints: ASDs are highly heritable but genetically heterogeneous, with both
+    rare de novo CNVs and polygenic common-variant contributions. No single common
+    variant has a large enough effect to be detected in small cohorts. The locus of
+    interest lies in a 2.2 Mb intergenic gene desert with no predicted genes or transcription
+    start sites.
+  objective: Identify genomic regions where common SNP alleles reach genome-wide statistical
+    significance ($P < 5 \times 10^{-8}$) for ASD association, replicate in independent
+    cohorts, and map to plausible functional regulatory elements.
+  regime: Large-sample GWAS regime with thousands of subjects per cohort, requiring
+    meta-analysis to achieve power for small per-allele effect sizes typical of complex
+    polygenic traits.
+  invariants: The direction of association (risk vs. protective allele) is conserved
+    across independent cohorts (AGRE, ACC, CAP, CART). The ~100 kb LD block containing
+    all genome-wide significant SNPs is stable under imputation, indicating a single
+    causal haplotype.
 failed_attempts:
-- approach: Candidate gene studies targeting individual genes without genome-wide coverage
+- approach: Candidate gene studies targeting individual genes without genome-wide
+    coverage
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Candidate gene approaches focused on individual genes missed the broader polygenic picture
-    and could not systematically identify common susceptibility loci across the genome, leading to inconsistent
-    and non-replicable findings.
+  why_it_failed: Candidate gene approaches focused on individual genes missed the
+    broader polygenic picture and could not systematically identify common susceptibility
+    loci across the genome, leading to inconsistent and non-replicable findings.
   span: s:006
-- approach: Underpowered genome-wide association studies with small single-cohort sample sizes
+- approach: Underpowered genome-wide association studies with small single-cohort
+    sample sizes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Previous GWAS of ASDs and other neuropsychiatric disorders like bipolar disorder and
-    schizophrenia failed to identify common susceptibility alleles because sample sizes were insufficient
-    to detect the small per-allele effect sizes characteristic of genetically heterogeneous complex traits.
+  why_it_failed: Previous GWAS of ASDs and other neuropsychiatric disorders like bipolar
+    disorder and schizophrenia failed to identify common susceptibility alleles because
+    sample sizes were insufficient to detect the small per-allele effect sizes characteristic
+    of genetically heterogeneous complex traits.
   span: s:006
 - approach: Rare de novo CNV analysis as sole genetic investigation strategy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: While de novo CNVs were found in 7% of ASD families versus 1% of controls, they explained
-    only a small fraction of cases and could not account for the highly heritable polygenic background
-    of ASDs, leaving the majority of genetic risk unexplained.
+  why_it_failed: While de novo CNVs were found in 7% of ASD families versus 1% of
+    controls, they explained only a small fraction of cases and could not account
+    for the highly heritable polygenic background of ASDs, leaving the majority of
+    genetic risk unexplained.
   span: s:006
 operator_interface:
   requires:
-  - Two or more independent cohorts measuring the same phenotype with non-overlapping samples
-  - A genome-wide significance threshold (e.g., P < 5×10⁻⁸) that no single cohort can reach alone
-  - Shared variant coordinate system or successful imputation to a common reference panel
-  - At least one cohort with sufficient sample size to yield suggestive (non-null) per-variant signals
-  produces:
-  - A combined test statistic whose significance exceeds every individual cohort's contribution
-  - A refined candidate locus narrowed to a single LD block via imputation against a reference haplotype
+  - Two or more independent cohorts measuring the same phenotype with non-overlapping
+    samples
+  - A genome-wide significance threshold (e.g., P < 5×10⁻⁸) that no single cohort
+    can reach alone
+  - Shared variant coordinate system or successful imputation to a common reference
     panel
-  - Replication-confirmed association signals with consistent effect direction across independent cohorts
+  - At least one cohort with sufficient sample size to yield suggestive (non-null)
+    per-variant signals
+  produces:
+  - A combined test statistic whose significance exceeds every individual cohort's
+    contribution
+  - A refined candidate locus narrowed to a single LD block via imputation against
+    a reference haplotype panel
+  - Replication-confirmed association signals with consistent effect direction across
+    independent cohorts
   conflicts_with:
-  - Cohorts with overlapping or cryptically related samples (violates independence assumption of Fisher
-    combination)
-  - Loci where the causal variant is population-specific and absent from the reference imputation panel
-  - Heterogeneous phenotype definitions across cohorts that dilute or reverse effect direction
+  - Cohorts with overlapping or cryptically related samples (violates independence
+    assumption of Fisher combination)
+  - Loci where the causal variant is population-specific and absent from the reference
+    imputation panel
+  - Heterogeneous phenotype definitions across cohorts that dilute or reverse effect
+    direction
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Combine per-variant test statistics from multiple independent noisy observation channels
-    via a monotone aggregation function (Fisher''s method) so that the combined statistic concentrates
-    below a detection threshold that no single channel reaches, then refine the candidate set by projecting
-    onto a shared latent coordinate system (imputation against a reference panel) and validate by re-testing
+  abstract_form: 'Combine per-variant test statistics from multiple independent noisy
+    observation channels via a monotone aggregation function (Fisher''s method) so
+    that the combined statistic concentrates below a detection threshold that no single
+    channel reaches, then refine the candidate set by projecting onto a shared latent
+    coordinate system (imputation against a reference panel) and validate by re-testing
     in held-out channels.
 
     '
-  before_state: 'Multiple independent cohorts each produce per-variant P-values that are individually
-    suggestive but fail to cross a stringent genome-wide detection threshold due to limited per-cohort
-    sample size and high genetic heterogeneity.
+  before_state: 'Multiple independent cohorts each produce per-variant P-values that
+    are individually suggestive but fail to cross a stringent genome-wide detection
+    threshold due to limited per-cohort sample size and high genetic heterogeneity.
 
     '
-  obstacle: 'The signal-to-noise ratio for any single variant is too low in any one cohort to clear a
-    multiplicity-corrected threshold; the causal variant resides in a non-coding intergenic region with
-    no direct functional annotation, so candidate-gene filtering cannot isolate it.
+  obstacle: 'The signal-to-noise ratio for any single variant is too low in any one
+    cohort to clear a multiplicity-corrected threshold; the causal variant resides
+    in a non-coding intergenic region with no direct functional annotation, so candidate-gene
+    filtering cannot isolate it.
 
     '
-  transformation: '(1) Apply Fisher''s method X² = −2 Σ ln(Pᵢ) to combine independent per-cohort P-values
-    into a single χ²(2k) statistic, exploiting the independence of cohorts to achieve concentration of
-    the combined statistic below the detection threshold. (2) Impute untyped variants against a reference
-    haplotype panel to project onto a denser coordinate grid, narrowing the significant region to a single
-    LD block. (3) Re-test the narrowed candidate set in independent held-out cohorts to confirm effect-direction
-    consistency.
+  transformation: '(1) Apply Fisher''s method X² = −2 Σ ln(Pᵢ) to combine independent
+    per-cohort P-values into a single χ²(2k) statistic, exploiting the independence
+    of cohorts to achieve concentration of the combined statistic below the detection
+    threshold. (2) Impute untyped variants against a reference haplotype panel to
+    project onto a denser coordinate grid, narrowing the significant region to a single
+    LD block. (3) Re-test the narrowed candidate set in independent held-out cohorts
+    to confirm effect-direction consistency.
 
     '
-  invariant_exploited: 'Statistical independence of cohort-level test statistics: the product of uniformly
-    distributed P-values under the null concentrates predictably (χ²(2k) distribution), so the combined
-    statistic''s tail probability shrinks faster than any individual cohort''s, enabling detection of
-    effects below any single-cohort power ceiling.
+  invariant_exploited: 'Statistical independence of cohort-level test statistics:
+    the product of uniformly distributed P-values under the null concentrates predictably
+    (χ²(2k) distribution), so the combined statistic''s tail probability shrinks faster
+    than any individual cohort''s, enabling detection of effects below any single-cohort
+    power ceiling.
 
     '
-  cost_paid: 'Requires access to multiple independent cohorts with shared phenotype definitions and a
-    common variant coordinate system; Fisher''s method assumes independence and homogeneity of effect
-    direction, losing power if effects are heterogeneous or if cohorts are cryptically related; imputation
-    accuracy degrades for rare or population-specific variants absent from the reference panel.
+  cost_paid: 'Requires access to multiple independent cohorts with shared phenotype
+    definitions and a common variant coordinate system; Fisher''s method assumes independence
+    and homogeneity of effect direction, losing power if effects are heterogeneous
+    or if cohorts are cryptically related; imputation accuracy degrades for rare or
+    population-specific variants absent from the reference panel.
 
     '
   preconditions:
-  - At least two cohorts with non-overlapping, independent samples sharing a phenotype definition
-  - A common variant coordinate system (shared genotyping platform or successful imputation to a reference
-    panel)
-  - Per-cohort test statistics that are at least suggestive (not pure null) for the target locus
-  - A multiplicity-corrected detection threshold that is stringently defined (e.g., genome-wide Bonferroni)
+  - At least two cohorts with non-overlapping, independent samples sharing a phenotype
+    definition
+  - A common variant coordinate system (shared genotyping platform or successful imputation
+    to a reference panel)
+  - Per-cohort test statistics that are at least suggestive (not pure null) for the
+    target locus
+  - A multiplicity-corrected detection threshold that is stringently defined (e.g.,
+    genome-wide Bonferroni)
   failure_modes:
-  - Cryptic sample overlap between cohorts violates the independence assumption, inflating false-positive
-    rates
-  - Heterogeneous effect directions across cohorts cancel in Fisher combination, yielding a null combined
-    statistic despite true locus-level signal
-  - Imputation panel lacks the causal variant or its LD proxies, causing the refined locus to miss the
-    true signal
-  - The causal variant is population-specific and absent from the ancestry-matched cohorts, so no cohort
-    carries enough signal for Fisher combination to detect
+  - Cryptic sample overlap between cohorts violates the independence assumption, inflating
+    false-positive rates
+  - Heterogeneous effect directions across cohorts cancel in Fisher combination, yielding
+    a null combined statistic despite true locus-level signal
+  - Imputation panel lacks the causal variant or its LD proxies, causing the refined
+    locus to miss the true signal
+  - The causal variant is population-specific and absent from the ancestry-matched
+    cohorts, so no cohort carries enough signal for Fisher combination to detect
 sources:
 - id: PMC-2943511
   title: Common genetic variants on 5p14.1 associate with autism spectrum disorders
@@ -156,7 +187,15 @@ breaks_obstacle:
 - insufficient-statistical-power-in-single-cohort
 - genetic-heterogeneity-masking-common-variant-signal
 - intergenic-gene-desert-functional-opacity
-depends_on: []
+depends_on:
+- id: PMC-6569044
+  span: s:010
+- id: PMC-261882
+  span: s:007
+- id: PMC-2925224
+  span: s:007
+- id: W2093353037
+  span: s:007
 combines_with: []
 provenance:
   memory_snapshot_sha: b81205f030e0

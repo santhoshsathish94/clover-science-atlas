@@ -12,144 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 43bdd68e2c69114f8f442d20bea90b97d3ae8558da7daccf648b99e62027fbee
-one_sentence_insight: Unbiased metagenomic sequencing of clinical lung fluid, without any prior suspicion
-  of the pathogen, rapidly identified a novel coronavirus and its ACE2 entry receptor during an active
-  outbreak.
-the_trick: The team bypassed the need to know what they were looking for by sequencing everything in bronchoalveolar
-  lavage fluid, computationally subtracting the ~10 million human reads, and assembling the tiny surviving
-  fraction (1,582 reads, 87.1% viral) into a near-complete 29,891-base-pair genome. Phylogenetic comparison
-  and receptor-binding assays then immediately placed the virus in the SARSr-CoV species and confirmed
-  ACE2 as the cellular entry point.
-counterfactual: Without hypothesis-free metagenomic sequencing, identification would have depended on
-  culturing the virus or designing targeted PCR primers against known suspects—neither of which was possible
-  for a completely novel pathogen. This would have stalled pathogen recognition, diagnostic development,
-  and therapeutic design during an actively expanding epidemic.
+one_sentence_insight: Unbiased metagenomic sequencing of clinical lung fluid, without
+  any prior suspicion of the pathogen, rapidly identified a novel coronavirus and
+  its ACE2 entry receptor during an active outbreak.
+the_trick: The team bypassed the need to know what they were looking for by sequencing
+  everything in bronchoalveolar lavage fluid, computationally subtracting the ~10
+  million human reads, and assembling the tiny surviving fraction (1,582 reads, 87.1%
+  viral) into a near-complete 29,891-base-pair genome. Phylogenetic comparison and
+  receptor-binding assays then immediately placed the virus in the SARSr-CoV species
+  and confirmed ACE2 as the cellular entry point.
+counterfactual: Without hypothesis-free metagenomic sequencing, identification would
+  have depended on culturing the virus or designing targeted PCR primers against known
+  suspects—neither of which was possible for a completely novel pathogen. This would
+  have stalled pathogen recognition, diagnostic development, and therapeutic design
+  during an actively expanding epidemic.
 enabling_conditions:
-- Availability of next-generation sequencing capable of unbiased whole-sample read generation from clinical
-  material
+- Availability of next-generation sequencing capable of unbiased whole-sample read
+  generation from clinical material
 - Sufficiently large reference human genome to filter host reads computationally
-- Existing genomic databases of known SARSr-CoV sequences for post-assembly phylogenetic matching
+- Existing genomic databases of known SARSr-CoV sequences for post-assembly phylogenetic
+  matching
 - Vero E6 and Huh7 cell lines permissive enough to culture and confirm the novel virus
-- ACE2-expressing cell systems (human, bat, civet, pig, mouse) available for receptor-use validation
+- ACE2-expressing cell systems (human, bat, civet, pig, mouse) available for receptor-use
+  validation
 problem_structure:
-  objects: Clinical bronchoalveolar lavage fluid samples containing a mixture of human host nucleic acids
-    and a novel viral genome; reference viral genome databases; phylogenetic trees; cell-surface receptor
-    expression panels.
-  unknown: The complete genomic sequence of the causative pathogen, its taxonomic species placement, its
-    closest known relative, its cellular entry receptor, and a specific diagnostic detection assay.
-  constraints: No prior knowledge of the pathogen's genome exists, so targeted PCR primers cannot be designed
-    a priori. The clinical sample is overwhelmingly host-derived (99.98% human reads). The pathogen must
-    be identified under active epidemic conditions with no luxury for slow culture-based methods. Koch's
-    postulates cannot be fulfilled without animal models.
-  objective: Identify the complete viral genome, classify its species, determine its cellular receptor,
-    and produce a specific diagnostic qPCR assay—all from raw clinical material with no prior hypothesis
-    about the pathogen's identity.
-  regime: Single-patient clinical sample regime with extremely low viral read fraction (~0.014% of total
-    reads before filtering), requiring high-sensitivity de novo assembly from a small number of surviving
-    viral reads.
-  invariants: The viral genome length (~29,891 bp) and conserved replicase domain architecture are stable
-    across SARSr-CoV species. The ACE2 receptor usage is conserved across human, bat, civet, and pig orthologs
-    but not mouse. The S gene receptor-binding domain is the most variable region, making it suitable
-    for species-specific diagnostic targeting but vulnerable to mutation-driven assay failure.
+  objects: Clinical bronchoalveolar lavage fluid samples containing a mixture of human
+    host nucleic acids and a novel viral genome; reference viral genome databases;
+    phylogenetic trees; cell-surface receptor expression panels.
+  unknown: The complete genomic sequence of the causative pathogen, its taxonomic
+    species placement, its closest known relative, its cellular entry receptor, and
+    a specific diagnostic detection assay.
+  constraints: No prior knowledge of the pathogen's genome exists, so targeted PCR
+    primers cannot be designed a priori. The clinical sample is overwhelmingly host-derived
+    (99.98% human reads). The pathogen must be identified under active epidemic conditions
+    with no luxury for slow culture-based methods. Koch's postulates cannot be fulfilled
+    without animal models.
+  objective: Identify the complete viral genome, classify its species, determine its
+    cellular receptor, and produce a specific diagnostic qPCR assay—all from raw clinical
+    material with no prior hypothesis about the pathogen's identity.
+  regime: Single-patient clinical sample regime with extremely low viral read fraction
+    (~0.014% of total reads before filtering), requiring high-sensitivity de novo
+    assembly from a small number of surviving viral reads.
+  invariants: The viral genome length (~29,891 bp) and conserved replicase domain
+    architecture are stable across SARSr-CoV species. The ACE2 receptor usage is conserved
+    across human, bat, civet, and pig orthologs but not mouse. The S gene receptor-binding
+    domain is the most variable region, making it suitable for species-specific diagnostic
+    targeting but vulnerable to mutation-driven assay failure.
 failed_attempts:
 - approach: Targeted diagnostic PCR using pre-existing primers for known human coronaviruses
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Standard PCR requires prior knowledge of the target genome to design specific primers;
-    since 2019-nCoV was entirely novel, no pre-existing primer set could detect it, leaving clinicians
-    unable to confirm or characterize the pathogen.
+  why_it_failed: Standard PCR requires prior knowledge of the target genome to design
+    specific primers; since 2019-nCoV was entirely novel, no pre-existing primer set
+    could detect it, leaving clinicians unable to confirm or characterize the pathogen.
   span: s:008
 - approach: Pan-coronavirus PCR as a broad first-line screen
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Pan-CoV primers returned positive results in five of seven samples, confirming a coronavirus-related
-    agent existed, but could not distinguish 2019-nCoV from any other known or unknown coronavirus—providing
-    a positive signal without identification.
+  why_it_failed: Pan-CoV primers returned positive results in five of seven samples,
+    confirming a coronavirus-related agent existed, but could not distinguish 2019-nCoV
+    from any other known or unknown coronavirus—providing a positive signal without
+    identification.
   span: s:004
 - approach: Virus culture from clinical samples for isolation and characterization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Culturing the virus from clinical samples had not succeeded prior to this work; only
-    after the authors isolated it from BALF of patient ICU-06 in Vero E6 and Huh7 cells with cytopathogenic
-    effects observed after three days did culture become viable, meaning it could not serve as a first-line
-    identification method.
+  why_it_failed: Culturing the virus from clinical samples had not succeeded prior
+    to this work; only after the authors isolated it from BALF of patient ICU-06 in
+    Vero E6 and Huh7 cells with cytopathogenic effects observed after three days did
+    culture become viable, meaning it could not serve as a first-line identification
+    method.
   span: s:011
 operator_interface:
   requires:
-  - A mixed-signal sample containing both a dominant known background and a minority unknown signal
-  - A reference representation of the known background against which subtraction can be performed
-  - A broad-class detection or screening assay that can confirm membership in a coarse category without
-    identifying the specific target
-  - Sufficient signal-to-noise ratio after background subtraction to enable de novo reconstruction of
-    the unknown component
+  - A mixed-signal sample containing both a dominant known background and a minority
+    unknown signal
+  - A reference representation of the known background against which subtraction can
+    be performed
+  - A broad-class detection or screening assay that can confirm membership in a coarse
+    category without identifying the specific target
+  - Sufficient signal-to-noise ratio after background subtraction to enable de novo
+    reconstruction of the unknown component
   produces:
   - A reconstructed full-length representation of the previously unknown target component
-  - Phylogenetic or structural placement of the unknown within a known taxonomy via comparative similarity
-  - A validated diagnostic assay targeting the most variable region of the identified component
+  - Phylogenetic or structural placement of the unknown within a known taxonomy via
+    comparative similarity
+  - A validated diagnostic assay targeting the most variable region of the identified
+    component
   conflicts_with:
-  - When the unknown signal is too sparse relative to background after subtraction (insufficient retained
-    reads for assembly)
-  - When the unknown component shares high sequence identity with multiple known relatives, preventing
-    unambiguous classification
-  - When the target region used for diagnostic design is highly variable and subject to rapid mutation,
-    causing assay drift
+  - When the unknown signal is too sparse relative to background after subtraction
+    (insufficient retained reads for assembly)
+  - When the unknown component shares high sequence identity with multiple known relatives,
+    preventing unambiguous classification
+  - When the target region used for diagnostic design is highly variable and subject
+    to rapid mutation, causing assay drift
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce an unknown-target identification problem to a two-stage pipeline: (1) subtract
-    a known dominant background from a mixed signal via reference-based filtering to isolate a sparse
-    unknown component, then (2) reconstruct and classify the unknown by de novo assembly followed by comparative
-    similarity search against a reference database.
+  abstract_form: 'Reduce an unknown-target identification problem to a two-stage pipeline:
+    (1) subtract a known dominant background from a mixed signal via reference-based
+    filtering to isolate a sparse unknown component, then (2) reconstruct and classify
+    the unknown by de novo assembly followed by comparative similarity search against
+    a reference database.
 
     '
-  before_state: 'A mixed-signal sample dominated by a known background component, with a minority unknown
-    component whose identity, structure, and taxonomy are entirely unknown; no hypothesis about the unknown
-    exists, so targeted detection methods cannot be formulated.
+  before_state: 'A mixed-signal sample dominated by a known background component,
+    with a minority unknown component whose identity, structure, and taxonomy are
+    entirely unknown; no hypothesis about the unknown exists, so targeted detection
+    methods cannot be formulated.
 
     '
-  obstacle: 'All standard targeted detection methods require prior knowledge of the unknown''s identity
-    to design specific probes or primers; without a hypothesis, no targeted assay can be constructed,
-    creating a circular dependency between identification and detection.
+  obstacle: 'All standard targeted detection methods require prior knowledge of the
+    unknown''s identity to design specific probes or primers; without a hypothesis,
+    no targeted assay can be constructed, creating a circular dependency between identification
+    and detection.
 
     '
-  transformation: 'Apply a hypothesis-free two-stage reduction: first, filter the mixed signal against
-    a reference model of the known background to produce a residual enriched in the unknown component;
-    second, perform de novo reconstruction of the residual followed by comparative similarity analysis
-    against a curated reference set to assign taxonomic placement and identify the closest known relative.
+  transformation: 'Apply a hypothesis-free two-stage reduction: first, filter the
+    mixed signal against a reference model of the known background to produce a residual
+    enriched in the unknown component; second, perform de novo reconstruction of the
+    residual followed by comparative similarity analysis against a curated reference
+    set to assign taxonomic placement and identify the closest known relative.
 
     '
-  invariant_exploited: 'Orthogonality between the known background and the unknown signal in sequence
-    or feature space: the background component is representable by a reference model, so subtraction isolates
-    the unknown without requiring any hypothesis about its identity; additionally, conserved structural
-    motifs shared across a broad class provide a coarse-category anchor for downstream classification
+  invariant_exploited: 'Orthogonality between the known background and the unknown
+    signal in sequence or feature space: the background component is representable
+    by a reference model, so subtraction isolates the unknown without requiring any
+    hypothesis about its identity; additionally, conserved structural motifs shared
+    across a broad class provide a coarse-category anchor for downstream classification
     even when the specific identity is unknown.
 
     '
-  cost_paid: 'Massive computational overhead from processing the full mixed signal before filtering (orders
-    of magnitude more raw data than targeted methods require); loss of sensitivity to unknown components
-    present at very low abundance relative to background; dependence on the completeness and quality of
-    the background reference model for effective subtraction.
+  cost_paid: 'Massive computational overhead from processing the full mixed signal
+    before filtering (orders of magnitude more raw data than targeted methods require);
+    loss of sensitivity to unknown components present at very low abundance relative
+    to background; dependence on the completeness and quality of the background reference
+    model for effective subtraction.
 
     '
   preconditions:
-  - The known background component must be well-characterized and representable by a reference model suitable
-    for subtraction
-  - The unknown component must be present at sufficient abundance in the mixed signal to survive background
-    subtraction with enough signal for de novo reconstruction
-  - A broad-class screening assay or conserved-region database must exist to provide coarse taxonomic
-    anchoring for the unknown after reconstruction
-  - The unknown must share sufficient structural or sequence similarity with at least one known relative
-    to enable comparative classification
+  - The known background component must be well-characterized and representable by
+    a reference model suitable for subtraction
+  - The unknown component must be present at sufficient abundance in the mixed signal
+    to survive background subtraction with enough signal for de novo reconstruction
+  - A broad-class screening assay or conserved-region database must exist to provide
+    coarse taxonomic anchoring for the unknown after reconstruction
+  - The unknown must share sufficient structural or sequence similarity with at least
+    one known relative to enable comparative classification
   failure_modes:
-  - If the unknown signal is too dilute relative to background after subtraction, insufficient residual
-    signal remains for de novo reconstruction
-  - If the background reference model is incomplete or inaccurate, residual background contamination overwhelms
-    or corrupts the unknown signal
-  - If the unknown has no close known relative in the reference database, comparative classification fails
-    or produces ambiguous taxonomic placement
-  - If the unknown undergoes rapid mutation in the region used for diagnostic assay design, the derived
-    assay loses specificity or sensitivity over time
-  - If multiple unknown components coexist in the mixed signal, de novo assembly may produce chimeric
-    or fragmented reconstructions
+  - If the unknown signal is too dilute relative to background after subtraction,
+    insufficient residual signal remains for de novo reconstruction
+  - If the background reference model is incomplete or inaccurate, residual background
+    contamination overwhelms or corrupts the unknown signal
+  - If the unknown has no close known relative in the reference database, comparative
+    classification fails or produces ambiguous taxonomic placement
+  - If the unknown undergoes rapid mutation in the region used for diagnostic assay
+    design, the derived assay loses specificity or sensitivity over time
+  - If multiple unknown components coexist in the mixed signal, de novo assembly may
+    produce chimeric or fragmented reconstructions
 sources:
 - id: PMC-7095418
   title: A pneumonia outbreak associated with a new coronavirus of probable bat origin
@@ -161,7 +180,19 @@ uses:
 - problem-reduction-or-unified-interface
 breaks_obstacle:
 - hypothesis-free-unknown-target-identification
-depends_on: []
+depends_on:
+- id: PMC-7539326
+  span: s:016
+- id: W2132260239
+  span: s:016
+- id: PMC-4290021
+  span: s:023
+- id: PMC-6340744
+  span: s:016
+- id: PMC-2804874
+  span: s:016
+- id: PMC-6323986
+  span: s:023
 combines_with: []
 provenance:
   domain_engineer:

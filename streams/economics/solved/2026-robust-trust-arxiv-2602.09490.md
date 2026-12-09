@@ -12,59 +12,69 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 3ec39f5e6ed175ec87c64bdabe53e8fec4724f321f204eeb2cca93c74f71bad8
-one_sentence_insight: The robustly optimal policy for an agent consulting a potentially misaligned adviser
-  is always a trust-region strategy that clips extreme reports to a compact boundary set.
-the_trick: Instead of modeling how the adviser might be misaligned, the agent solves a zero-sum minimax
-  game against an all-powerful adversary, and the solution collapses to a single geometric object—the
-  trust region—that partitions the belief simplex into a safe interior and a project-to-boundary exterior.
-  A minimax theorem guarantees a saddle point exists, so the agent needs no commitment power beyond committing
+one_sentence_insight: The robustly optimal policy for an agent consulting a potentially
+  misaligned adviser is always a trust-region strategy that clips extreme reports
+  to a compact boundary set.
+the_trick: Instead of modeling how the adviser might be misaligned, the agent solves
+  a zero-sum minimax game against an all-powerful adversary, and the solution collapses
+  to a single geometric object—the trust region—that partitions the belief simplex
+  into a safe interior and a project-to-boundary exterior. A minimax theorem guarantees
+  a saddle point exists, so the agent needs no commitment power beyond committing
   to this trust-region strategy.
-counterfactual: Without the trust-region characterization, the agent would face an intractable optimization
-  over all possible misaligned behaviors, with no finite-dimensional or even tractable description of
-  the optimal policy. The trust-region structure reduces the problem to finding one compact set, making
-  it computationally and conceptually tractable.
+counterfactual: Without the trust-region characterization, the agent would face an
+  intractable optimization over all possible misaligned behaviors, with no finite-dimensional
+  or even tractable description of the optimal policy. The trust-region structure
+  reduces the problem to finding one compact set, making it computationally and conceptually
+  tractable.
 enabling_conditions:
 - Finite state space with full-support prior
 - Conditionally independent signals between agent and adviser given the state
 - Compact action space with continuous, uniformly integrably bounded utility
 - Known alignment probability alpha
-- Regularity condition for sharp binary-state results (unique optimal action at each interior belief)
+- Regularity condition for sharp binary-state results (unique optimal action at each
+  interior belief)
 problem_structure:
-  objects: Agent with private signal theta in Theta, adviser reporting belief m in M, state omega in Omega,
-    action space A, and a commitment strategy sigma mapping (message, signal) pairs to action distributions.
-  unknown: The robustly optimal decision rule sigma* that maximizes the agent's worst-case expected payoff
-    across all possible misaligned adviser behaviors.
-  constraints: Adviser is aligned (truthful) with known probability alpha and adversarial with probability
-    1-alpha; signals are conditionally independent given the state; the agent commits ex ante to a strategy
-    before observing any realization.
-  objective: Minimax criterion — maximize the infimum of expected utility over all adversarial misaligned
-    behaviors, equivalent to a Hurwicz alpha-max-min evaluation.
-  regime: Finite state space with a fixed prior; results sharpen under regularity (unique optimal action
-    at each interior posterior). Binary-state case yields a sharp phase transition at alpha = 1/2.
-  invariants: Every robustly optimal policy is equivalent to a trust-region strategy; the trust region
-    is a compact subset of the belief simplex containing the prior; in binary states it is a unique interval
-    that widens monotonically with alpha.
+  objects: Agent with private signal theta in Theta, adviser reporting belief m in
+    M, state omega in Omega, action space A, and a commitment strategy sigma mapping
+    (message, signal) pairs to action distributions.
+  unknown: The robustly optimal decision rule sigma* that maximizes the agent's worst-case
+    expected payoff across all possible misaligned adviser behaviors.
+  constraints: Adviser is aligned (truthful) with known probability alpha and adversarial
+    with probability 1-alpha; signals are conditionally independent given the state;
+    the agent commits ex ante to a strategy before observing any realization.
+  objective: Minimax criterion — maximize the infimum of expected utility over all
+    adversarial misaligned behaviors, equivalent to a Hurwicz alpha-max-min evaluation.
+  regime: Finite state space with a fixed prior; results sharpen under regularity
+    (unique optimal action at each interior posterior). Binary-state case yields a
+    sharp phase transition at alpha = 1/2.
+  invariants: Every robustly optimal policy is equivalent to a trust-region strategy;
+    the trust region is a compact subset of the belief simplex containing the prior;
+    in binary states it is a unique interval that widens monotonically with alpha.
 failed_attempts:
 - approach: Classical cheap-talk models with known persistent sender bias
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models assume a sender with a known, persistent bias, which yields equilibrium
-    information transmission but cannot capture the open-ended, unpredictable misalignment of AI systems
-    whose failure modes are qualitatively different from any fixed bias.
+  why_it_failed: These models assume a sender with a known, persistent bias, which
+    yields equilibrium information transmission but cannot capture the open-ended,
+    unpredictable misalignment of AI systems whose failure modes are qualitatively
+    different from any fixed bias.
   span: s:020
-- approach: Bayesian-persuasion models requiring commitment to a specific information structure
+- approach: Bayesian-persuasion models requiring commitment to a specific information
+    structure
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Bayesian-persuasion models require commitment to a specific information structure, which
-    does not fit the AI misalignment setting where adversarial behavior is unconstrained and cannot be
-    pinned to a known generative process.
+  why_it_failed: Bayesian-persuasion models require commitment to a specific information
+    structure, which does not fit the AI misalignment setting where adversarial behavior
+    is unconstrained and cannot be pinned to a known generative process.
   span: s:020
-- approach: Partially committed or partially fake sender models with known state-independent preferences
+- approach: Partially committed or partially fake sender models with known state-independent
+    preferences
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models restrict misaligned senders to known, state-independent preferences such
-    as always pushing beliefs upward, which fails to capture truly adversarial or unpredictable AI behavior
-    like hallucinations, sycophancy, and goal misgeneralization.
+  why_it_failed: These models restrict misaligned senders to known, state-independent
+    preferences such as always pushing beliefs upward, which fails to capture truly
+    adversarial or unpredictable AI behavior like hallucinations, sycophancy, and
+    goal misgeneralization.
   span: s:021
 operator_interface:
   requires:
@@ -73,48 +83,55 @@ operator_interface:
   - A known alignment probability alpha in [0,1]
   - Compact action space with continuous, uniformly integrably bounded utility
   produces:
-  - A compact trust region T subset of Delta(Omega) partitioning messages into trusted interior and projected
-    exterior
+  - A compact trust region T subset of Delta(Omega) partitioning messages into trusted
+    interior and projected exterior
   - A Bayes-optimal decision rule conditional on projected beliefs
-  - A minimax equilibrium guaranteeing the robust payoff equals the informed-adversary payoff
+  - A minimax equilibrium guaranteeing the robust payoff equals the informed-adversary
+    payoff
   conflicts_with:
   - Unknown or unbounded alignment probability alpha
   - Strategic (non-truthful) aligned behavior of the adviser
-  - Non-regular decision rules where multiple actions are optimal at the same interior belief
+  - Non-regular decision rules where multiple actions are optimal at the same interior
+    belief
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A zero-sum minimax game between a decision-maker and an unconstrained adversary collapses
-    to a single compact trust region in belief space; messages inside are accepted at face value, messages
-    outside are projected onto the region''s boundary, and the decision-maker acts Bayes-optimally on
-    the projected belief.
+  abstract_form: 'A zero-sum minimax game between a decision-maker and an unconstrained
+    adversary collapses to a single compact trust region in belief space; messages
+    inside are accepted at face value, messages outside are projected onto the region''s
+    boundary, and the decision-maker acts Bayes-optimally on the projected belief.
 
     '
-  before_state: 'A decision-maker must act under uncertainty about a state, receiving a private signal
-    and a recommendation from a source that is aligned with probability alpha and adversarial with probability
-    1-alpha, where the adversarial behavior is completely unconstrained and unknown.
+  before_state: 'A decision-maker must act under uncertainty about a state, receiving
+    a private signal and a recommendation from a source that is aligned with probability
+    alpha and adversarial with probability 1-alpha, where the adversarial behavior
+    is completely unconstrained and unknown.
 
     '
-  obstacle: 'The set of possible adversarial strategies is unbounded and qualitatively heterogeneous (no
-    parametric bias model applies), making direct worst-case optimization over all adversary behaviors
-    intractable.
+  obstacle: 'The set of possible adversarial strategies is unbounded and qualitatively
+    heterogeneous (no parametric bias model applies), making direct worst-case optimization
+    over all adversary behaviors intractable.
 
     '
-  transformation: 'Reformulate the problem as a zero-sum game; prove via a minimax theorem that a saddle
-    point exists; show that every robustly optimal strategy is equivalent to a trust-region strategy defined
-    by a compact set T in the belief simplex—interior messages are trusted, exterior messages are projected
-    onto the visible boundary of T, and the agent acts Bayes-optimally given the projected belief.
+  transformation: 'Reformulate the problem as a zero-sum game; prove via a minimax
+    theorem that a saddle point exists; show that every robustly optimal strategy
+    is equivalent to a trust-region strategy defined by a compact set T in the belief
+    simplex—interior messages are trusted, exterior messages are projected onto the
+    visible boundary of T, and the agent acts Bayes-optimally given the projected
+    belief.
 
     '
-  invariant_exploited: 'The minimax theorem guarantees that the robust payoff equals the payoff under
-    full knowledge of the adversary''s strategy, eliminating the need for commitment power; additionally,
-    any robustly optimal strategy must be defensible as optimal for some coherent belief, which forces
-    the trust-region structure.
+  invariant_exploited: 'The minimax theorem guarantees that the robust payoff equals
+    the payoff under full knowledge of the adversary''s strategy, eliminating the
+    need for commitment power; additionally, any robustly optimal strategy must be
+    defensible as optimal for some coherent belief, which forces the trust-region
+    structure.
 
     '
-  cost_paid: 'Requires knowledge of the alignment probability alpha; in binary-state settings the trust
-    region collapses to the prior when alpha < 1/2 (adviser is entirely ignored); in general multidimensional
-    settings the trust region may be non-convex, complicating computation; regularity conditions are needed
-    for uniqueness of the trust-region boundary.
+  cost_paid: 'Requires knowledge of the alignment probability alpha; in binary-state
+    settings the trust region collapses to the prior when alpha < 1/2 (adviser is
+    entirely ignored); in general multidimensional settings the trust region may be
+    non-convex, complicating computation; regularity conditions are needed for uniqueness
+    of the trust-region boundary.
 
     '
   preconditions:
@@ -125,10 +142,12 @@ operator_card:
   - Regularity (for uniqueness and monotone expansion results)
   failure_modes:
   - Alignment probability alpha is unknown or must itself be estimated
-  - The aligned mode of the adviser is strategic rather than truthful, breaking the simple mixture model
-  - Without regularity, multiple optimal actions at a given belief create ambiguity in the trust-region
-    boundary
-  - In rich multidimensional state spaces the trust region may be non-convex, requiring numerical methods
+  - The aligned mode of the adviser is strategic rather than truthful, breaking the
+    simple mixture model
+  - Without regularity, multiple optimal actions at a given belief create ambiguity
+    in the trust-region boundary
+  - In rich multidimensional state spaces the trust region may be non-convex, requiring
+    numerical methods
 sources:
 - id: ARXIV-2602.09490
   title: Robust Trust
@@ -142,7 +161,19 @@ uses:
 breaks_obstacle:
 - intractable_optimization_over_unconstrained_adversary_strategies
 - inability_to_model_open_ended_unknown_bias
-depends_on: []
+depends_on:
+- id: W3121401171
+  span: s:003
+- id: ARXIV-2006.05192
+  span: s:025
+- id: W3111554765
+  span: s:025
+- id: ARXIV-2006.04280
+  span: s:003
+- id: ARXIV-2303.10130
+  span: s:025
+- id: ARXIV-2002.07147
+  span: s:025
 combines_with:
 - ARXIV-2304.01385
 - ARXIV-2002.07147

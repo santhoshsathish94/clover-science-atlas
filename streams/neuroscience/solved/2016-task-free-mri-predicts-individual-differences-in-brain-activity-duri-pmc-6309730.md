@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6309730
 kind: solved_problem
-title: Task-free MRI predicts individual differences in brain activity during task performance
+title: Task-free MRI predicts individual differences in brain activity during task
+  performance
 year: 2016
 streams:
 - neuroscience
@@ -12,144 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5867a1fda6dc0af65515dd06c80bee069e5f598143ec070a59fd1c16fa3355d1
-one_sentence_insight: Individual differences in task-evoked brain activation patterns—including shape,
-  position, size, and topology—can be accurately predicted from a single task-free resting-state MRI scan.
-the_trick: Train a regression model to map resting-state functional connectivity features (plus a handful
-  of structural features) onto task-evoked activation maps across a training cohort, then apply the learned
-  mapping to out-of-sample subjects to predict their individual task responses. The key insight is that
-  resting-state connectivity alone carries sufficient information about each person's unique activation
-  topology, making task performance data unnecessary at prediction time.
-counterfactual: Without this approach, individual differences in task activation are treated as volatile
-  noise and discarded through averaging across subjects, losing the very signal needed to link brain structure
-  to behavior. Topological variability—where different subjects have qualitatively different activation
-  patterns—remains unpredictable and uncomparable.
+one_sentence_insight: Individual differences in task-evoked brain activation patterns—including
+  shape, position, size, and topology—can be accurately predicted from a single task-free
+  resting-state MRI scan.
+the_trick: Train a regression model to map resting-state functional connectivity features
+  (plus a handful of structural features) onto task-evoked activation maps across
+  a training cohort, then apply the learned mapping to out-of-sample subjects to predict
+  their individual task responses. The key insight is that resting-state connectivity
+  alone carries sufficient information about each person's unique activation topology,
+  making task performance data unnecessary at prediction time.
+counterfactual: Without this approach, individual differences in task activation are
+  treated as volatile noise and discarded through averaging across subjects, losing
+  the very signal needed to link brain structure to behavior. Topological variability—where
+  different subjects have qualitatively different activation patterns—remains unpredictable
+  and uncomparable.
 enabling_conditions:
-- Large-scale public database (Human Connectome Project) providing resting-state fMRI, structural MRI,
-  diffusion imaging, and task-evoked data for 98 subjects across 7 behavioral domains
-- Resting-state functional connectivity captures individual topological signatures of task activation,
-  not just gross anatomical alignment
-- Regression framework flexible enough to map high-dimensional connectivity features onto spatial activation
-  maps per task
-- Diagonal-dominance criterion in Pearson correlation matrices provides a clear validation metric for
-  prediction quality
+- Large-scale public database (Human Connectome Project) providing resting-state fMRI,
+  structural MRI, diffusion imaging, and task-evoked data for 98 subjects across 7
+  behavioral domains
+- Resting-state functional connectivity captures individual topological signatures
+  of task activation, not just gross anatomical alignment
+- Regression framework flexible enough to map high-dimensional connectivity features
+  onto spatial activation maps per task
+- Diagonal-dominance criterion in Pearson correlation matrices provides a clear validation
+  metric for prediction quality
 problem_structure:
-  objects: Brain activation maps (spatial z-score maps per task per subject), resting-state functional
-    connectivity matrices, structural MRI features, and diffusion microstructure measures, all defined
-    over a common parcellation of the cortex.
-  unknown: The full spatial layout of task-evoked brain activation for an unseen subject—including shape,
-    position, size, topology, and lateralization of activation clusters—given only task-free imaging data.
-  constraints: Predictors must come entirely from task-free data (resting-state fMRI, structural MRI,
-    diffusion imaging); no task-evoked data may be used at prediction time. Spatial registration accounts
-    for gross anatomy but cannot capture topological variability where activation patterns have no one-to-one
-    correspondence across subjects.
-  objective: Maximize per-subject prediction accuracy of task activation maps, validated by diagonal dominance
-    in the Pearson correlation matrix between actual and predicted maps across subjects.
-  regime: Finite-cohort regime (98 training subjects, 47 task maps across 7 behavioral domains) from a
-    specific population (young, healthy HCP subjects); generalizability beyond this population is untested.
-  invariants: Each subject's activation topology is an inherent, stable feature largely independent of
-    volatile behavioral factors; resting-state connectivity alone is sufficient to capture inter-individual
-    variability (removing structural features does not degrade performance).
+  objects: Brain activation maps (spatial z-score maps per task per subject), resting-state
+    functional connectivity matrices, structural MRI features, and diffusion microstructure
+    measures, all defined over a common parcellation of the cortex.
+  unknown: The full spatial layout of task-evoked brain activation for an unseen subject—including
+    shape, position, size, topology, and lateralization of activation clusters—given
+    only task-free imaging data.
+  constraints: Predictors must come entirely from task-free data (resting-state fMRI,
+    structural MRI, diffusion imaging); no task-evoked data may be used at prediction
+    time. Spatial registration accounts for gross anatomy but cannot capture topological
+    variability where activation patterns have no one-to-one correspondence across
+    subjects.
+  objective: Maximize per-subject prediction accuracy of task activation maps, validated
+    by diagonal dominance in the Pearson correlation matrix between actual and predicted
+    maps across subjects.
+  regime: Finite-cohort regime (98 training subjects, 47 task maps across 7 behavioral
+    domains) from a specific population (young, healthy HCP subjects); generalizability
+    beyond this population is untested.
+  invariants: Each subject's activation topology is an inherent, stable feature largely
+    independent of volatile behavioral factors; resting-state connectivity alone is
+    sufficient to capture inter-individual variability (removing structural features
+    does not degrade performance).
 failed_attempts:
 - approach: Spatial registration (anatomical alignment of brains to a common template)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Spatial alignment accounts for gross anatomical differences but cannot capture topological
-    variability—cases where different subjects have different patterns of activity with no obvious one-to-one
-    correspondence between subjects, making comparison or averaging of activations an open problem.
+  why_it_failed: Spatial alignment accounts for gross anatomical differences but cannot
+    capture topological variability—cases where different subjects have different
+    patterns of activity with no obvious one-to-one correspondence between subjects,
+    making comparison or averaging of activations an open problem.
   span: s:009
-- approach: Treating between-subject differences in task activation as volatile noise and averaging across
-    subjects
+- approach: Treating between-subject differences in task activation as volatile noise
+    and averaging across subjects
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Individual differences were assumed to be mainly explained by volatile factors related
-    to behavior, making them seem unpredictable from task-free data; this assumption caused the signal
-    to be discarded rather than modeled, losing the route for linking brain structure to behavior.
+  why_it_failed: Individual differences were assumed to be mainly explained by volatile
+    factors related to behavior, making them seem unpredictable from task-free data;
+    this assumption caused the signal to be discarded rather than modeled, losing
+    the route for linking brain structure to behavior.
   span: s:003
-- approach: Prior connectivity-based prediction using diffusion MRI tractography for a single task and
-    pre-defined anatomical region
+- approach: Prior connectivity-based prediction using diffusion MRI tractography for
+    a single task and pre-defined anatomical region
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work demonstrated that connectivity can predict activation for specific cognitive
-    tasks using diffusion MRI tractography, but was limited to a single task and a pre-defined anatomical
-    region, unable to capture the full spatial layout of brain activity across multiple cognitive domains.
+  why_it_failed: Prior work demonstrated that connectivity can predict activation
+    for specific cognitive tasks using diffusion MRI tractography, but was limited
+    to a single task and a pre-defined anatomical region, unable to capture the full
+    spatial layout of brain activity across multiple cognitive domains.
   span: s:015
 operator_interface:
   requires:
-  - A training cohort with paired task-free feature vectors and task-evoked activation maps
-  - Task-free features must span enough variance to encode individual differences (not just group-average
-    signal)
-  - A fixed spatial template or registration scheme to align activation maps across subjects
-  - Sufficient training-cohort size relative to predictor dimensionality to avoid overfitting
+  - A training cohort with paired task-free feature vectors and task-evoked activation
+    maps
+  - Task-free features must span enough variance to encode individual differences
+    (not just group-average signal)
+  - A fixed spatial template or registration scheme to align activation maps across
+    subjects
+  - Sufficient training-cohort size relative to predictor dimensionality to avoid
+    overfitting
   produces:
-  - Per-subject predicted activation maps from task-free data alone, with diagonal-dominant correlation
-    to actual maps
+  - Per-subject predicted activation maps from task-free data alone, with diagonal-dominant
+    correlation to actual maps
   - Captured topological and lateralization variability (not just mean-group shape)
-  - A transferable regression mapping applicable to out-of-sample subjects without task data
+  - A transferable regression mapping applicable to out-of-sample subjects without
+    task data
   conflicts_with:
-  - Test population drawn from a distribution outside the training cohort's demographic or clinical range
-  - Tasks whose activation topology is dominated by volatile, state-dependent factors uncorrelated with
-    resting-state features
+  - Test population drawn from a distribution outside the training cohort's demographic
+    or clinical range
+  - Tasks whose activation topology is dominated by volatile, state-dependent factors
+    uncorrelated with resting-state features
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Learn a regression mapping from a high-dimensional task-free feature space to a task-evoked
-    activation space across a training cohort, then apply the learned mapping to out-of-sample subjects
-    to predict their individual activation patterns without requiring task performance.
+  abstract_form: 'Learn a regression mapping from a high-dimensional task-free feature
+    space to a task-evoked activation space across a training cohort, then apply the
+    learned mapping to out-of-sample subjects to predict their individual activation
+    patterns without requiring task performance.
 
     '
-  before_state: 'A set of subjects each characterized by (a) a rich task-free feature vector (connectivity,
-    morphology, microstructure) and (b) a task-evoked activation map; the activation maps exhibit between-subject
-    variability in shape, position, size, and topology that cannot be explained by spatial alignment alone
-    and is treated as unpredictable noise.
+  before_state: 'A set of subjects each characterized by (a) a rich task-free feature
+    vector (connectivity, morphology, microstructure) and (b) a task-evoked activation
+    map; the activation maps exhibit between-subject variability in shape, position,
+    size, and topology that cannot be explained by spatial alignment alone and is
+    treated as unpredictable noise.
 
     '
-  obstacle: 'Between-subject variability in task-evoked activation is assumed to be driven by volatile,
-    task-specific factors (different cognitive strategies, transient behavioral states), making it seem
-    inherently unpredictable from task-free data; spatial registration accounts only for gross anatomical
-    differences and cannot capture topological variability where different subjects activate different
-    circuit configurations with no one-to-one correspondence.
+  obstacle: 'Between-subject variability in task-evoked activation is assumed to be
+    driven by volatile, task-specific factors (different cognitive strategies, transient
+    behavioral states), making it seem inherently unpredictable from task-free data;
+    spatial registration accounts only for gross anatomical differences and cannot
+    capture topological variability where different subjects activate different circuit
+    configurations with no one-to-one correspondence.
 
     '
-  transformation: 'Train a multivariate regression model that maps a vector of task-free predictors (resting-state
-    functional connectivity, gross morphology, microstructure) onto each subject''s task-evoked activation
-    map within a training cohort; apply the learned linear (or regularized) mapping to out-of-sample subjects''
-    task-free features to predict their individual activation maps, thereby reducing the problem of predicting
-    task-evoked activity to a problem of learning cross-modal statistical dependencies from a training
-    cohort.
+  transformation: 'Train a multivariate regression model that maps a vector of task-free
+    predictors (resting-state functional connectivity, gross morphology, microstructure)
+    onto each subject''s task-evoked activation map within a training cohort; apply
+    the learned linear (or regularized) mapping to out-of-sample subjects'' task-free
+    features to predict their individual activation maps, thereby reducing the problem
+    of predicting task-evoked activity to a problem of learning cross-modal statistical
+    dependencies from a training cohort.
 
     '
-  invariant_exploited: 'Individual differences in task-evoked activation are stable, trait-like features
-    of the individual (correlated with intrinsic resting-state connectivity architecture) rather than
-    purely volatile state-dependent noise; the resting-state functional connectivity fingerprint encodes
-    sufficient information about an individual''s task-evoked response topology to enable out-of-sample
-    prediction.
+  invariant_exploited: 'Individual differences in task-evoked activation are stable,
+    trait-like features of the individual (correlated with intrinsic resting-state
+    connectivity architecture) rather than purely volatile state-dependent noise;
+    the resting-state functional connectivity fingerprint encodes sufficient information
+    about an individual''s task-evoked response topology to enable out-of-sample prediction.
 
     '
-  cost_paid: 'Requires a large training cohort with both task-free and task-evoked data (98 subjects ×
-    47 task maps in the original work); prediction accuracy is bounded by the training cohort''s population
-    diversity; the regression is linear and may miss nonlinear interactions between predictors; generalizability
-    to populations outside the training distribution is untested.
+  cost_paid: 'Requires a large training cohort with both task-free and task-evoked
+    data (98 subjects × 47 task maps in the original work); prediction accuracy is
+    bounded by the training cohort''s population diversity; the regression is linear
+    and may miss nonlinear interactions between predictors; generalizability to populations
+    outside the training distribution is untested.
 
     '
   preconditions:
-  - A training cohort with paired task-free feature vectors and task-evoked activation maps spanning multiple
-    behavioral domains
-  - Task-free features must capture enough inter-individual variance (connectivity alone is sufficient;
-    structural features are redundant)
-  - Activation maps must be spatially registered to a common template for regression training
-  - Training cohort size must be adequate relative to predictor dimensionality (107 predictors in the
-    original work)
+  - A training cohort with paired task-free feature vectors and task-evoked activation
+    maps spanning multiple behavioral domains
+  - Task-free features must capture enough inter-individual variance (connectivity
+    alone is sufficient; structural features are redundant)
+  - Activation maps must be spatially registered to a common template for regression
+    training
+  - Training cohort size must be adequate relative to predictor dimensionality (107
+    predictors in the original work)
   failure_modes:
-  - Test subjects drawn from a population distribution outside the training cohort (e.g., different age
-    range, clinical population) where resting-state–task-evoked coupling differs
-  - Tasks whose activation is dominated by transient, state-dependent factors with no stable resting-state
-    correlate
-  - Contrast maps where the model fails to achieve diagonal dominance (e.g., GAMBLING PUNISH-REWARD in
-    the original work)
-  - Predictor set too small or too homogeneous to capture the full range of topological variability across
-    subjects
+  - Test subjects drawn from a population distribution outside the training cohort
+    (e.g., different age range, clinical population) where resting-state–task-evoked
+    coupling differs
+  - Tasks whose activation is dominated by transient, state-dependent factors with
+    no stable resting-state correlate
+  - Contrast maps where the model fails to achieve diagonal dominance (e.g., GAMBLING
+    PUNISH-REWARD in the original work)
+  - Predictor set too small or too homogeneous to capture the full range of topological
+    variability across subjects
 sources:
 - id: PMC-6309730
-  title: Task-free MRI predicts individual differences in brain activity during task performance
+  title: Task-free MRI predicts individual differences in brain activity during task
+    performance
   url: https://doi.org/10.1126/science.aad8127
 solves:
 - P-task-free-mri-predicts-individual-differences-in-brain-a
@@ -161,7 +187,19 @@ breaks_obstacle:
 - between-subject-variability-treated-as-noise
 - spatial-registration-cannot-capture-topological-variability
 - task-evoked-data-required-for-activation-prediction
-depends_on: []
+depends_on:
+- id: PMC-4121670
+  span: s:006
+- id: PMC-4513196
+  span: s:006
+- id: PMC-4737486
+  span: s:006
+- id: PMC-3943671
+  span: s:006
+- id: W2093353037
+  span: s:017
+- id: W2124940469
+  span: s:006
 combines_with: []
 provenance:
   memory_snapshot_sha: acd2629033dc

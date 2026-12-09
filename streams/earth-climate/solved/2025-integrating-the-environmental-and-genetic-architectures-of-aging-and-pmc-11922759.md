@@ -12,146 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: cf68ca63740a859a6d8dd43eba6b1c65041b6eaa1c9ef5e56f929934cf8dda14
-one_sentence_insight: Environmental exposures explain roughly 17 percentage points of mortality variation
-  beyond age and sex, dwarfing the 2–3 points added by polygenic risk scores for 22 diseases.
-the_trick: A four-stage serial-filtering pipeline—exposome-wide association study, phenome-wide sensitivity
-  analysis, proteomic aging clock cross-check, and hierarchical clustering with within-cluster multivariable
-  Cox models—systematically strips away correlated proxies and disease-confounded exposures from 164 candidates
-  down to 25 independently associated environmental drivers. The final stepwise Cox decomposition then
-  cleanly separates the additive variance explained by environment versus genetics.
-counterfactual: Without the serial-filtering pipeline, 90% of exposure pairs are significantly correlated,
-  so naive multivariable models would conflate truly causal exposures with proxies of each other (e.g.,
-  household vehicles proxying income), producing confounded and non-independent associations.
+one_sentence_insight: Environmental exposures explain roughly 17 percentage points
+  of mortality variation beyond age and sex, dwarfing the 2–3 points added by polygenic
+  risk scores for 22 diseases.
+the_trick: A four-stage serial-filtering pipeline—exposome-wide association study,
+  phenome-wide sensitivity analysis, proteomic aging clock cross-check, and hierarchical
+  clustering with within-cluster multivariable Cox models—systematically strips away
+  correlated proxies and disease-confounded exposures from 164 candidates down to
+  25 independently associated environmental drivers. The final stepwise Cox decomposition
+  then cleanly separates the additive variance explained by environment versus genetics.
+counterfactual: Without the serial-filtering pipeline, 90% of exposure pairs are significantly
+  correlated, so naive multivariable models would conflate truly causal exposures
+  with proxies of each other (e.g., household vehicles proxying income), producing
+  confounded and non-independent associations.
 enabling_conditions:
-- Large-scale cohort (492,567 UK Biobank participants) with 164 measured environmental exposures and all-cause
-  mortality follow-up
+- Large-scale cohort (492,567 UK Biobank participants) with 164 measured environmental
+  exposures and all-cause mortality follow-up
 - Independent discovery and replication subsets enabling reproducible exposure screening
-- Validated proteomic aging clock (protein-predicted age minus calendar age) available in 45,441 participants
-  to cross-check biological aging relevance
-- Polygenic risk scores for 22 major diseases computable from the same cohort for direct variance comparison
-- Hierarchical clustering algorithm capable of grouping correlated exposures into independent clusters
-  for within-cluster multivariable testing
+- Validated proteomic aging clock (protein-predicted age minus calendar age) available
+  in 45,441 participants to cross-check biological aging relevance
+- Polygenic risk scores for 22 major diseases computable from the same cohort for
+  direct variance comparison
+- Hierarchical clustering algorithm capable of grouping correlated exposures into
+  independent clusters for within-cluster multivariable testing
 problem_structure:
-  objects: 164 environmental exposure variables, all-cause mortality outcomes, 22 disease-specific polygenic
-    risk scores, a proteomic age-gap biomarker, and 25 age-related disease phenotypes, all indexed to
-    492,567 UK Biobank participants.
-  unknown: The set of environmental exposures with independent, non-confounded associations with both
-    biological aging and population-level premature mortality, and the proportion of mortality variance
-    each category (environment vs. genetics) uniquely explains.
+  objects: 164 environmental exposure variables, all-cause mortality outcomes, 22
+    disease-specific polygenic risk scores, a proteomic age-gap biomarker, and 25
+    age-related disease phenotypes, all indexed to 492,567 UK Biobank participants.
+  unknown: The set of environmental exposures with independent, non-confounded associations
+    with both biological aging and population-level premature mortality, and the proportion
+    of mortality variance each category (environment vs. genetics) uniquely explains.
   constraints: Exposures are highly intercorrelated (90% of pairs significant at Bonferroni-corrected
-    P < 0.001), creating severe multicollinearity. Exposures are measured at a single time point, so life-course
-    dynamics are unobservable. The UKB cohort is healthier and more affluent than the general population,
-    limiting generalizability.
-  objective: Identify the maximal set of independent environmental exposures and quantify their additive
-    contribution to mortality variance relative to age, sex, and polygenic risk, validated in an external
-    cohort.
-  regime: Large-population epidemiological regime (n ≈ 500K) with moderate-to-strong correlation structure
-    among predictors, single-time-point measurement, and linear association assumptions.
-  invariants: Age and sex form the irreducible baseline demographic model; the additive variance decomposition
-    identity (model R² increments are comparable across nested models) holds across the UKB and external
-    Scotland/Wales validation cohorts.
+    P < 0.001), creating severe multicollinearity. Exposures are measured at a single
+    time point, so life-course dynamics are unobservable. The UKB cohort is healthier
+    and more affluent than the general population, limiting generalizability.
+  objective: Identify the maximal set of independent environmental exposures and quantify
+    their additive contribution to mortality variance relative to age, sex, and polygenic
+    risk, validated in an external cohort.
+  regime: Large-population epidemiological regime (n ≈ 500K) with moderate-to-strong
+    correlation structure among predictors, single-time-point measurement, and linear
+    association assumptions.
+  invariants: Age and sex form the irreducible baseline demographic model; the additive
+    variance decomposition identity (model R² increments are comparable across nested
+    models) holds across the UKB and external Scotland/Wales validation cohorts.
 failed_attempts:
-- approach: Naive multivariable regression of all environmental exposures simultaneously against mortality
+- approach: Naive multivariable regression of all environmental exposures simultaneously
+    against mortality
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: With 90% of exposure pairs significantly correlated, multicollinearity made it impossible
-    to distinguish truly causal environmental drivers from proxies of each other, so coefficient estimates
-    were unstable and confounded.
+  why_it_failed: With 90% of exposure pairs significantly correlated, multicollinearity
+    made it impossible to distinguish truly causal environmental drivers from proxies
+    of each other, so coefficient estimates were unstable and confounded.
   span: s:019
-- approach: Single-exposure epidemiological studies examining small sets of environmental factors in isolation
+- approach: Single-exposure epidemiological studies examining small sets of environmental
+    factors in isolation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior studies examined only small, hand-picked sets of exposures, missing the comprehensive
-    exposome-wide picture needed to quantify the total environmental contribution relative to genetic
-    contribution for premature mortality.
+  why_it_failed: Prior studies examined only small, hand-picked sets of exposures,
+    missing the comprehensive exposome-wide picture needed to quantify the total environmental
+    contribution relative to genetic contribution for premature mortality.
   span: s:005
-- approach: Using mortality association alone as the sole criterion for exposure relevance without biological
-    aging validation
+- approach: Using mortality association alone as the sole criterion for exposure relevance
+    without biological aging validation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Many exposures associated with mortality were actually proxies for pre-existing disease
-    or for other exposures (e.g., household vehicles strongly correlated with income), so without a proteomic
-    aging clock cross-check it was impossible to distinguish exposures that merely predict death from
-    those that influence the biological aging process.
+  why_it_failed: Many exposures associated with mortality were actually proxies for
+    pre-existing disease or for other exposures (e.g., household vehicles strongly
+    correlated with income), so without a proteomic aging clock cross-check it was
+    impossible to distinguish exposures that merely predict death from those that
+    influence the biological aging process.
   span: s:015
 operator_interface:
   requires:
-  - A large candidate set of correlated predictor variables (N >> effective independent dimensions) measured
-    on a shared cohort
-  - A binary or time-to-event outcome variable with sufficient statistical power for discovery-replication
-    splitting
-  - An independent biological aging biomarker or clock to serve as a mechanistic cross-check filter
-  - A polygenic or composite risk score for a competing explanatory axis (e.g., genetics) to enable variance
-    decomposition
+  - A large candidate set of correlated predictor variables (N >> effective independent
+    dimensions) measured on a shared cohort
+  - A binary or time-to-event outcome variable with sufficient statistical power for
+    discovery-replication splitting
+  - An independent biological aging biomarker or clock to serve as a mechanistic cross-check
+    filter
+  - A polygenic or composite risk score for a competing explanatory axis (e.g., genetics)
+    to enable variance decomposition
   produces:
-  - A set of K independent predictor variables (K << N) with pairwise correlations below a Bonferroni-corrected
-    threshold
-  - A stepwise variance decomposition quantifying the incremental explanatory power of each variable category
-    over a baseline model
-  - A validated reduced model whose R² increment per category is reproducible in an external cohort
+  - A set of K independent predictor variables (K << N) with pairwise correlations
+    below a Bonferroni-corrected threshold
+  - A stepwise variance decomposition quantifying the incremental explanatory power
+    of each variable category over a baseline model
+  - A validated reduced model whose R² increment per category is reproducible in an
+    external cohort
   conflicts_with:
-  - Populations where the candidate predictor set is dominated by a single latent factor (no meaningful
-    cluster decomposition possible)
-  - Settings where the biological aging clock is unvalidated or uncorrelated with the outcome of interest
-  - Cohorts too small or too homogeneous to support discovery-replication splitting with adequate power
+  - Populations where the candidate predictor set is dominated by a single latent
+    factor (no meaningful cluster decomposition possible)
+  - Settings where the biological aging clock is unvalidated or uncorrelated with
+    the outcome of interest
+  - Cohorts too small or too homogeneous to support discovery-replication splitting
+    with adequate power
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A serial-filtering pipeline that reduces a large, highly intercorrelated candidate predictor
-    set to a small set of independently associated variables by chaining four orthogonal filters—discovery-replication
-    significance, phenotype-confounding removal, mechanistic biomarker cross-check, and hierarchical cluster
-    decomposition—then quantifies each variable category''s incremental explanatory power via stepwise
+  abstract_form: 'A serial-filtering pipeline that reduces a large, highly intercorrelated
+    candidate predictor set to a small set of independently associated variables by
+    chaining four orthogonal filters—discovery-replication significance, phenotype-confounding
+    removal, mechanistic biomarker cross-check, and hierarchical cluster decomposition—then
+    quantifies each variable category''s incremental explanatory power via stepwise
     model comparison.
 
     '
-  before_state: 'A large set of N candidate predictor variables, each significantly correlated with a
-    target outcome, but with a dense correlation structure (≈90% of pairs significant) that prevents direct
-    multivariable modeling without severe multicollinearity and confounding.
+  before_state: 'A large set of N candidate predictor variables, each significantly
+    correlated with a target outcome, but with a dense correlation structure (≈90%
+    of pairs significant) that prevents direct multivariable modeling without severe
+    multicollinearity and confounding.
 
     '
-  obstacle: 'The candidate predictors are so highly intercorrelated that naive multivariable regression
-    cannot distinguish independent signals from proxies; many apparent associations are confounded by
-    disease status, socioeconomic proxies, or other predictors, and no mechanistic filter exists to separate
-    predictors that merely correlate with the outcome from those that act through the target biological
-    pathway.
+  obstacle: 'The candidate predictors are so highly intercorrelated that naive multivariable
+    regression cannot distinguish independent signals from proxies; many apparent
+    associations are confounded by disease status, socioeconomic proxies, or other
+    predictors, and no mechanistic filter exists to separate predictors that merely
+    correlate with the outcome from those that act through the target biological pathway.
 
     '
-  transformation: 'Apply four sequential filters: (1) discovery-replication Cox models retain only predictors
-    with replicated outcome association; (2) phenome-wide regression removes predictors confounded by
-    disease or other exposures; (3) cross-sectional testing against an independent biological aging biomarker
-    retains only predictors associated with the mechanistic pathway; (4) hierarchical clustering of survivors
-    into groups followed by within-cluster multivariable models resolves residual collinearity, yielding
-    K independent predictors. Stepwise model comparison then decomposes variance explained by each predictor
-    category.
+  transformation: 'Apply four sequential filters: (1) discovery-replication Cox models
+    retain only predictors with replicated outcome association; (2) phenome-wide regression
+    removes predictors confounded by disease or other exposures; (3) cross-sectional
+    testing against an independent biological aging biomarker retains only predictors
+    associated with the mechanistic pathway; (4) hierarchical clustering of survivors
+    into groups followed by within-cluster multivariable models resolves residual
+    collinearity, yielding K independent predictors. Stepwise model comparison then
+    decomposes variance explained by each predictor category.
 
     '
-  invariant_exploited: 'The assumption that truly independent causal signals will survive all four orthogonal
-    filters simultaneously, while proxy/confounded signals will fail at least one filter; the hierarchical
-    cluster decomposition exploits the fact that within a correlation cluster, only one representative
-    predictor carries independent information.
+  invariant_exploited: 'The assumption that truly independent causal signals will
+    survive all four orthogonal filters simultaneously, while proxy/confounded signals
+    will fail at least one filter; the hierarchical cluster decomposition exploits
+    the fact that within a correlation cluster, only one representative predictor
+    carries independent information.
 
     '
-  cost_paid: 'Each filter stage discards potentially real signals (false negatives): 66% of mortality-associated
-    exposures were not associated with the biological aging clock, suggesting some true pathways are missed;
-    the single-time-point measurement discards life-course dynamics; linear-only testing misses nonlinear
-    dose-response relationships; the UKB cohort''s healthiness and affluence limits external validity.
+  cost_paid: 'Each filter stage discards potentially real signals (false negatives):
+    66% of mortality-associated exposures were not associated with the biological
+    aging clock, suggesting some true pathways are missed; the single-time-point measurement
+    discards life-course dynamics; linear-only testing misses nonlinear dose-response
+    relationships; the UKB cohort''s healthiness and affluence limits external validity.
 
     '
   preconditions:
-  - Candidate predictor set must be large enough (N >> K) that multicollinearity is a binding constraint
-  - A validated, independent biological aging biomarker or clock must exist to serve as a mechanistic
-    filter orthogonal to the outcome
-  - Discovery and replication subsets must be independently sampled from the same population with sufficient
-    power
-  - A competing explanatory axis (e.g., genetic risk score) must be quantifiable for variance decomposition
+  - Candidate predictor set must be large enough (N >> K) that multicollinearity is
+    a binding constraint
+  - A validated, independent biological aging biomarker or clock must exist to serve
+    as a mechanistic filter orthogonal to the outcome
+  - Discovery and replication subsets must be independently sampled from the same
+    population with sufficient power
+  - A competing explanatory axis (e.g., genetic risk score) must be quantifiable for
+    variance decomposition
   failure_modes:
-  - If the biological aging clock is uncorrelated with the true causal pathway, Stage 3 systematically
-    removes true signals (false-negative bias)
-  - If the candidate set is dominated by a single latent factor, hierarchical clustering collapses all
-    predictors into one cluster, yielding no decomposition
-  - If exposures are measured at a single time point, time-varying confounders and life-course accumulation
-    effects are invisible
-  - External validation fails when the external cohort lacks overlapping exposure measurements, preventing
-    replication of the full pipeline
+  - If the biological aging clock is uncorrelated with the true causal pathway, Stage
+    3 systematically removes true signals (false-negative bias)
+  - If the candidate set is dominated by a single latent factor, hierarchical clustering
+    collapses all predictors into one cluster, yielding no decomposition
+  - If exposures are measured at a single time point, time-varying confounders and
+    life-course accumulation effects are invisible
+  - External validation fails when the external cohort lacks overlapping exposure
+    measurements, preventing replication of the full pipeline
 sources:
 - id: PMC-11922759
   title: Integrating the environmental and genetic architectures of aging and mortality
@@ -164,7 +183,19 @@ uses:
 breaks_obstacle:
 - multicollinearity-among-correlated-exposures
 - proxy-confounding-of-independent-associations
-depends_on: []
+depends_on:
+- id: W3157632309
+  span: s:004
+- id: ARXIV-1607.06252
+  span: s:004
+- id: W2015053255
+  span: s:004
+- id: ARXIV-1810.03596
+  span: s:004
+- id: W2158662288
+  span: s:004
+- id: W2002570697
+  span: s:004
 combines_with:
 - PMC-5940111
 provenance:

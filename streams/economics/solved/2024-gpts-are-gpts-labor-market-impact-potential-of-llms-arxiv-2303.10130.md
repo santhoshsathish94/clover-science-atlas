@@ -12,136 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-sa
 source_sha256: 9182ea1f7e60cf45de8a0149b4c4a42a1ae8232d19cfe44befd2220406dfbe5a
-one_sentence_insight: Roughly 80% of U.S. workers face at least 10% task exposure to LLMs, with higher-income
-  jobs disproportionately affected.
-the_trick: A three-tier exposure rubric (E0/E1/E2) separates direct LLM access from LLM-powered complementary
-  software, then both experienced human annotators and GPT-4 itself classify thousands of O*NET occupational
-  tasks at scale. Three aggregate measures (α, β, ζ) with core-vs-supplemental weighting convert per-task
-  labels into occupation-level and economy-wide exposure scores.
-counterfactual: Without the rubric and GPT-4-as-annotator method, labeling 19,265 tasks across 1,016 occupations
-  would have required prohibitively expensive expert annotation alone, and prior automation-exposure measures
-  explain only 28–40% of the variation in LLM-specific exposure, leaving the majority of the signal unmeasured.
+one_sentence_insight: Roughly 80% of U.S. workers face at least 10% task exposure
+  to LLMs, with higher-income jobs disproportionately affected.
+the_trick: A three-tier exposure rubric (E0/E1/E2) separates direct LLM access from
+  LLM-powered complementary software, then both experienced human annotators and GPT-4
+  itself classify thousands of O*NET occupational tasks at scale. Three aggregate
+  measures (α, β, ζ) with core-vs-supplemental weighting convert per-task labels into
+  occupation-level and economy-wide exposure scores.
+counterfactual: Without the rubric and GPT-4-as-annotator method, labeling 19,265
+  tasks across 1,016 occupations would have required prohibitively expensive expert
+  annotation alone, and prior automation-exposure measures explain only 28–40% of
+  the variation in LLM-specific exposure, leaving the majority of the signal unmeasured.
 enabling_conditions:
-- O*NET provides a pre-existing taxonomy of 19,265 tasks and 2,087 DWAs across 1,016 occupations, crosswalked
-  to BLS wage and employment data
-- GPT-4 is capable enough to serve as its own measurement instrument, achieving high agreement with human
-  labels at the occupation level
-- The three-tier rubric with a 50% time-reduction threshold gives a concrete, interpretable decision boundary
-  for annotators and the model alike
-- Core-vs-supplemental task weighting (2:1 ratio) captures the economic significance of each task within
-  an occupation
+- O*NET provides a pre-existing taxonomy of 19,265 tasks and 2,087 DWAs across 1,016
+  occupations, crosswalked to BLS wage and employment data
+- GPT-4 is capable enough to serve as its own measurement instrument, achieving high
+  agreement with human labels at the occupation level
+- The three-tier rubric with a 50% time-reduction threshold gives a concrete, interpretable
+  decision boundary for annotators and the model alike
+- Core-vs-supplemental task weighting (2:1 ratio) captures the economic significance
+  of each task within an occupation
 problem_structure:
-  objects: 19,265 O*NET task descriptions and 2,087 Detailed Work Activities mapped to 1,016 occupations,
-    each linked to BLS wage and employment figures. Each task carries a categorical exposure label (E0,
-    E1, or E2) and a binary core/supplemental flag.
-  unknown: Occupation-level and economy-wide exposure scores (α, β, ζ) representing the fraction of weighted
-    task time potentially affected by LLMs, and the distribution of exposure across wage levels, industries,
-    and skill groups.
-  constraints: Exposure labels are ordinal (E0 < E2 < E1 in directness), core tasks must receive exactly
-    twice the weight of supplemental tasks, and all weights within an occupation must sum to one. Human
-    annotators are not occupationally diverse, introducing potential bias for unfamiliar occupations.
-  objective: Produce a validated, scalable measure of LLM task exposure per occupation that captures both
-    direct and complementary-software-mediated impact, and compare it against prior automation-exposure
-    metrics to establish whether LLMs represent a qualitatively distinct technology shock.
-  regime: Cross-sectional snapshot of the entire U.S. labor market (1,016 occupations, ~150M workers)
-    at a single point in time, with forward-looking exposure estimates that do not account for adoption
-    dynamics, regulatory barriers, or future capability changes.
-  invariants: The three-tier rubric boundaries (E0/E1/E2) and the 50% time-reduction threshold remain
-    fixed across all tasks; the core-to-supplemental weight ratio is constant at 2:1; the β measure always
-    equals α + 0.5×(ζ − α) by construction.
+  objects: 19,265 O*NET task descriptions and 2,087 Detailed Work Activities mapped
+    to 1,016 occupations, each linked to BLS wage and employment figures. Each task
+    carries a categorical exposure label (E0, E1, or E2) and a binary core/supplemental
+    flag.
+  unknown: Occupation-level and economy-wide exposure scores (α, β, ζ) representing
+    the fraction of weighted task time potentially affected by LLMs, and the distribution
+    of exposure across wage levels, industries, and skill groups.
+  constraints: Exposure labels are ordinal (E0 < E2 < E1 in directness), core tasks
+    must receive exactly twice the weight of supplemental tasks, and all weights within
+    an occupation must sum to one. Human annotators are not occupationally diverse,
+    introducing potential bias for unfamiliar occupations.
+  objective: Produce a validated, scalable measure of LLM task exposure per occupation
+    that captures both direct and complementary-software-mediated impact, and compare
+    it against prior automation-exposure metrics to establish whether LLMs represent
+    a qualitatively distinct technology shock.
+  regime: Cross-sectional snapshot of the entire U.S. labor market (1,016 occupations,
+    ~150M workers) at a single point in time, with forward-looking exposure estimates
+    that do not account for adoption dynamics, regulatory barriers, or future capability
+    changes.
+  invariants: The three-tier rubric boundaries (E0/E1/E2) and the 50% time-reduction
+    threshold remain fixed across all tasks; the core-to-supplemental weight ratio
+    is constant at 2:1; the β measure always equals α + 0.5×(ζ − α) by construction.
 failed_attempts:
 - approach: Patent-description-to-task mapping for automation exposure
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Patent-based measures were designed for robotics and traditional machine learning, capturing
-    only 60–72% of the variance in LLM exposure and leaving 28–40% unexplained because LLMs target cognitive
-    and language tasks that patent mappings never covered.
+  why_it_failed: Patent-based measures were designed for robotics and traditional
+    machine learning, capturing only 60–72% of the variance in LLM exposure and leaving
+    28–40% unexplained because LLMs target cognitive and language tasks that patent
+    mappings never covered.
   span: s:009
 - approach: AI-capability-to-O*NET-ability linking
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Linking earlier AI capabilities to O*NET abilities missed the fundamentally different
-    task profile of LLMs, which affect non-routine cognitive work rather than manual or routine tasks,
-    making the old capability taxonomy structurally blind to the new exposure surface.
+  why_it_failed: Linking earlier AI capabilities to O*NET abilities missed the fundamentally
+    different task profile of LLMs, which affect non-routine cognitive work rather
+    than manual or routine tasks, making the old capability taxonomy structurally
+    blind to the new exposure surface.
   span: s:021
 - approach: Manual expert labeling of automation potential for a subset of occupations
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Expert labeling at scale was prohibitively expensive and covered only a subset of occupations,
-    while measures of manual routineness and robotics exposure actually showed negative correlations with
-    LLM exposure, meaning prior labels pointed in the wrong direction for a large share of jobs.
+  why_it_failed: Expert labeling at scale was prohibitively expensive and covered
+    only a subset of occupations, while measures of manual routineness and robotics
+    exposure actually showed negative correlations with LLM exposure, meaning prior
+    labels pointed in the wrong direction for a large share of jobs.
   span: s:008
 operator_interface:
   requires:
-  - A decomposable task taxonomy where each unit is independently classifiable as exposed or not
-  - A calibrated binary or ternary labeling instrument (human or model) with known agreement rate
+  - A decomposable task taxonomy where each unit is independently classifiable as
+    exposed or not
+  - A calibrated binary or ternary labeling instrument (human or model) with known
+    agreement rate
   - Weighting scheme over sub-units (e.g., core vs. supplemental) that sums to one
   produces:
-  - Occupation-level continuous exposure scores in [0,1] with interpretable lower/primary/upper bounds
-  - Cross-occupation ranking of exposure with known variance decomposition against prior measures
+  - Occupation-level continuous exposure scores in [0,1] with interpretable lower/primary/upper
+    bounds
+  - Cross-occupation ranking of exposure with known variance decomposition against
+    prior measures
   conflicts_with:
-  - Tasks whose exposure depends on inter-task dependencies or tacit knowledge not captured by independent
-    labeling
-  - Domains where the labeling instrument systematically under-rates the highest-exposure tier (ceiling
-    compression)
+  - Tasks whose exposure depends on inter-task dependencies or tacit knowledge not
+    captured by independent labeling
+  - Domains where the labeling instrument systematically under-rates the highest-exposure
+    tier (ceiling compression)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a heterogeneous, unbounded-impact technology''s effect on a large decomposable
-    system to a single scalar exposure score per unit by defining a tiered classification rubric, deploying
-    a scalable (possibly self-referential) labeling instrument, and aggregating weighted sub-unit labels
-    into bounded continuous measures.
+  abstract_form: 'Reduce a heterogeneous, unbounded-impact technology''s effect on
+    a large decomposable system to a single scalar exposure score per unit by defining
+    a tiered classification rubric, deploying a scalable (possibly self-referential)
+    labeling instrument, and aggregating weighted sub-unit labels into bounded continuous
+    measures.
 
     '
-  before_state: 'A large set of decomposable units (tasks within occupations), each belonging to a heterogeneous
-    system potentially affected by a general-purpose technology, with no existing metric that captures
-    the technology''s reach across all units simultaneously. Prior metrics explain only a minority of
-    variance.
+  before_state: 'A large set of decomposable units (tasks within occupations), each
+    belonging to a heterogeneous system potentially affected by a general-purpose
+    technology, with no existing metric that captures the technology''s reach across
+    all units simultaneously. Prior metrics explain only a minority of variance.
 
     '
-  obstacle: 'The technology under study is general-purpose, spanning every domain and skill level, so
-    no single-application study bounds its reach; simultaneously, labeling thousands of units by domain
-    experts is prohibitively expensive, and prior automation-exposure measures are structurally uncorrelated
-    (or negatively correlated) with the new technology''s impact profile.
+  obstacle: 'The technology under study is general-purpose, spanning every domain
+    and skill level, so no single-application study bounds its reach; simultaneously,
+    labeling thousands of units by domain experts is prohibitively expensive, and
+    prior automation-exposure measures are structurally uncorrelated (or negatively
+    correlated) with the new technology''s impact profile.
 
     '
-  transformation: '(1) Define a three-tier ordinal rubric (E0/E1/E2) with an explicit quantitative threshold
-    (≥50% time reduction) separating tiers. (2) Deploy a dual-labeling pipeline—experienced human annotators
-    plus the technology itself as classifier—achieving scalable agreement. (3) Construct three weighted
-    aggregate measures (α, β, ζ) by assigning differential weights to sub-units (core vs. supplemental)
-    and discounting the middle tier by a fixed factor, yielding bounded [0,1] scores per unit.
+  transformation: '(1) Define a three-tier ordinal rubric (E0/E1/E2) with an explicit
+    quantitative threshold (≥50% time reduction) separating tiers. (2) Deploy a dual-labeling
+    pipeline—experienced human annotators plus the technology itself as classifier—achieving
+    scalable agreement. (3) Construct three weighted aggregate measures (α, β, ζ)
+    by assigning differential weights to sub-units (core vs. supplemental) and discounting
+    the middle tier by a fixed factor, yielding bounded [0,1] scores per unit.
 
     '
-  invariant_exploited: 'Additive separability of task-level exposure within each unit: the assumption
-    that a unit''s total exposure is the weighted sum of independently labeled sub-unit exposures, with
-    weights fixed and summing to one. This permits decomposition of a complex system into independently
-    classifiable atoms whose aggregate is interpretable.
+  invariant_exploited: 'Additive separability of task-level exposure within each unit:
+    the assumption that a unit''s total exposure is the weighted sum of independently
+    labeled sub-unit exposures, with weights fixed and summing to one. This permits
+    decomposition of a complex system into independently classifiable atoms whose
+    aggregate is interpretable.
 
     '
-  cost_paid: '(1) The additive-separability assumption ignores inter-task dependencies and tacit-skill
-    complementarities, potentially mis-estimating exposure for occupations with strong task interactions.
-    (2) The self-referential labeling instrument (LLM labeling LLM exposure) introduces a systematic downward
-    bias at the highest exposure tier. (3) The 50% time-reduction threshold is a judgment call, not a
-    derived constant, making the boundary between tiers somewhat arbitrary. (4) Exposure ≠ displacement:
+  cost_paid: '(1) The additive-separability assumption ignores inter-task dependencies
+    and tacit-skill complementarities, potentially mis-estimating exposure for occupations
+    with strong task interactions. (2) The self-referential labeling instrument (LLM
+    labeling LLM exposure) introduces a systematic downward bias at the highest exposure
+    tier. (3) The 50% time-reduction threshold is a judgment call, not a derived constant,
+    making the boundary between tiers somewhat arbitrary. (4) Exposure ≠ displacement:
     the measure captures technical feasibility, not realized labor-market outcomes.
 
     '
   preconditions:
-  - The target system must be decomposable into a finite set of independently classifiable sub-units with
-    a known taxonomy.
-  - A labeling instrument (human or automated) must achieve acceptable inter-rater agreement on the classification
-    rubric.
+  - The target system must be decomposable into a finite set of independently classifiable
+    sub-units with a known taxonomy.
+  - A labeling instrument (human or automated) must achieve acceptable inter-rater
+    agreement on the classification rubric.
   - Sub-unit weights must be definable and sum to one within each unit.
-  - The technology under study must have observable or demonstrable effects on at least a sample of sub-units
-    to calibrate the rubric.
+  - The technology under study must have observable or demonstrable effects on at
+    least a sample of sub-units to calibrate the rubric.
   failure_modes:
-  - If sub-unit exposures are strongly interdependent (non-additive), the weighted-sum aggregation systematically
-    mis-estimates unit-level exposure.
-  - If the labeling instrument has domain-specific blind spots (e.g., unfamiliar occupations), exposure
-    scores for those domains are biased toward the mean.
-  - If the technology's capabilities evolve faster than the labeling snapshot, exposure scores become
-    stale and underestimate future impact.
-  - If the classification rubric's threshold is mis-calibrated (too low or too high), the tier boundaries
-    shift and the α/β/ζ spread becomes uninformative.
+  - If sub-unit exposures are strongly interdependent (non-additive), the weighted-sum
+    aggregation systematically mis-estimates unit-level exposure.
+  - If the labeling instrument has domain-specific blind spots (e.g., unfamiliar occupations),
+    exposure scores for those domains are biased toward the mean.
+  - If the technology's capabilities evolve faster than the labeling snapshot, exposure
+    scores become stale and underestimate future impact.
+  - If the classification rubric's threshold is mis-calibrated (too low or too high),
+    the tier boundaries shift and the α/β/ζ spread becomes uninformative.
 sources:
 - id: ARXIV-2303.10130
   title: 'GPTs are GPTs: Labor market impact potential of LLMs'
@@ -156,7 +174,19 @@ breaks_obstacle:
 - prior-automation-measures-explain-only-28-40pct-variance
 - prohibitive-cost-of-expert-labeling-at-scale
 - general-purpose-technology-has-no-single-application-boundary
-depends_on: []
+depends_on:
+- id: ARXIV-2111.03611
+  span: s:007
+- id: ARXIV-2403.17515
+  span: s:038
+- id: ARXIV-2006.14243
+  span: s:038
+- id: W2145038697
+  span: s:007
+- id: PMC-6525504
+  span: s:049
+- id: PMC-6697221
+  span: s:007
 combines_with:
 - ARXIV-2411.03026
 provenance:

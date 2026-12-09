@@ -12,135 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-sa
 source_sha256: 1d0d04428693536c2155b8f0659bfe411e5a4539dfea2d04f7b14e00e76c853a
-one_sentence_insight: Scaling motion tracking with dense frame-by-frame supervision from massive motion-capture
-  data yields a generalist humanoid controller without per-task reward engineering.
-the_trick: Position physics-based motion tracking as the foundational scalable task, where every training
-  frame provides an explicit target pose that keeps the learning signal informative regardless of dataset
-  diversity. Scale three axes simultaneously—network parameters (1.2M to 42M), data volume (100M+ frames
-  from 700 hours of mocap), and compute (21k GPU hours)—while introducing a universal quantized token
-  space that unifies robot, human, and hybrid motion inputs for downstream tasks like teleoperation and
-  VLA integration.
-counterfactual: Without dense per-frame supervisory signals, adversarial imitation methods (AMP, ASE)
-  suffer mode collapse as motion dataset diversity grows because the discriminator's feedback becomes
-  less informative across a wider distribution. Task-specific reward engineering requires redesigning
-  objectives for each new behavior, making scaling to a generalist controller infeasible.
+one_sentence_insight: Scaling motion tracking with dense frame-by-frame supervision
+  from massive motion-capture data yields a generalist humanoid controller without
+  per-task reward engineering.
+the_trick: Position physics-based motion tracking as the foundational scalable task,
+  where every training frame provides an explicit target pose that keeps the learning
+  signal informative regardless of dataset diversity. Scale three axes simultaneously—network
+  parameters (1.2M to 42M), data volume (100M+ frames from 700 hours of mocap), and
+  compute (21k GPU hours)—while introducing a universal quantized token space that
+  unifies robot, human, and hybrid motion inputs for downstream tasks like teleoperation
+  and VLA integration.
+counterfactual: Without dense per-frame supervisory signals, adversarial imitation
+  methods (AMP, ASE) suffer mode collapse as motion dataset diversity grows because
+  the discriminator's feedback becomes less informative across a wider distribution.
+  Task-specific reward engineering requires redesigning objectives for each new behavior,
+  making scaling to a generalist controller infeasible.
 enabling_conditions:
-- Large-scale diverse motion-capture datasets (100M+ frames, 700 hours) providing dense frame-by-frame
-  supervision without reward engineering
-- Universal quantized token space with specialized encoders mapping robot, human, and hybrid motion inputs
-  into a shared representation
-- Real-time kinematic motion generator (inference under 5 ms on laptop, ~12 ms on Jetson Orin) enabling
-  interactive replanning every 100 ms
-- Multi-GPU distributed training infrastructure (128 GPUs over 7 days) enabling compute scaling with improved
-  optimization stability at larger batch sizes
+- Large-scale diverse motion-capture datasets (100M+ frames, 700 hours) providing
+  dense frame-by-frame supervision without reward engineering
+- Universal quantized token space with specialized encoders mapping robot, human,
+  and hybrid motion inputs into a shared representation
+- Real-time kinematic motion generator (inference under 5 ms on laptop, ~12 ms on
+  Jetson Orin) enabling interactive replanning every 100 ms
+- Multi-GPU distributed training infrastructure (128 GPUs over 7 days) enabling compute
+  scaling with improved optimization stability at larger batch sizes
 problem_structure:
-  objects: Human motion-capture trajectories (joint angle sequences over time), humanoid robot kinematic
-    state (joint positions, velocities, torques), motion clip segments (0.8–2.4 s), and quantized motion
-    tokens in a shared universal representation space.
-  unknown: A policy mapping observed motion targets and proprioceptive state to robot joint commands that
-    reproduce diverse whole-body human motions in simulation and on real hardware.
-  constraints: Physics-based simulation with contact dynamics; real-time inference latency bounds (under
-    5 ms); sim-to-real transfer gap especially at foot contact points; motion diversity spanning locomotion,
-    manipulation, and non-periodic behaviors.
-  objective: Minimize mean per-joint position error (MPJPE-L) between tracked and target motions while
-    maximizing success rate (fraction of trials completing without failure) across in-distribution and
-    out-of-distribution motion clips.
-  regime: Large-data regime with 100M+ training frames; model scaling from 1.2M to 42M parameters; compute
-    scaling from 2k to 21k GPU hours; evaluation spans test-content (OOD), test-repetition, and cross-embodiment
-    (PHUMA) distributions.
-  invariants: Each training frame's target pose provides a fixed, unambiguous supervisory signal independent
-    of dataset diversity; the kinematic structure of the humanoid (joint topology, link lengths) remains
-    constant across all motion types.
+  objects: Human motion-capture trajectories (joint angle sequences over time), humanoid
+    robot kinematic state (joint positions, velocities, torques), motion clip segments
+    (0.8–2.4 s), and quantized motion tokens in a shared universal representation
+    space.
+  unknown: A policy mapping observed motion targets and proprioceptive state to robot
+    joint commands that reproduce diverse whole-body human motions in simulation and
+    on real hardware.
+  constraints: Physics-based simulation with contact dynamics; real-time inference
+    latency bounds (under 5 ms); sim-to-real transfer gap especially at foot contact
+    points; motion diversity spanning locomotion, manipulation, and non-periodic behaviors.
+  objective: Minimize mean per-joint position error (MPJPE-L) between tracked and
+    target motions while maximizing success rate (fraction of trials completing without
+    failure) across in-distribution and out-of-distribution motion clips.
+  regime: Large-data regime with 100M+ training frames; model scaling from 1.2M to
+    42M parameters; compute scaling from 2k to 21k GPU hours; evaluation spans test-content
+    (OOD), test-repetition, and cross-embodiment (PHUMA) distributions.
+  invariants: Each training frame's target pose provides a fixed, unambiguous supervisory
+    signal independent of dataset diversity; the kinematic structure of the humanoid
+    (joint topology, link lengths) remains constant across all motion types.
 failed_attempts:
-- approach: Adversarial imitation methods (AMP, ASE, CALM) combining motion distribution matching with
-    task-specific rewards via discriminator training
+- approach: Adversarial imitation methods (AMP, ASE, CALM) combining motion distribution
+    matching with task-specific rewards via discriminator training
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The discriminator-based training signal becomes prone to mode collapse as motion dataset
-    size and diversity grow, because distinguishing real from generated motions across a wider distribution
-    makes the discriminator's feedback progressively less informative.
+  why_it_failed: The discriminator-based training signal becomes prone to mode collapse
+    as motion dataset size and diversity grow, because distinguishing real from generated
+    motions across a wider distribution makes the discriminator's feedback progressively
+    less informative.
   span: s:038
 - approach: Task-specific reward engineering for locomotion controllers (e.g., OpenHomie)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each new behavior demands a tailored reward objective that does not generalize, making
-    it impossible to scale to a versatile controller covering teleoperation, goal-directed tasks, navigation,
-    and vision-language commands.
+  why_it_failed: Each new behavior demands a tailored reward objective that does not
+    generalize, making it impossible to scale to a versatile controller covering teleoperation,
+    goal-directed tasks, navigation, and vision-language commands.
   span: s:005
-- approach: Prior motion tracking works limited to demonstrating whole-body tracking on training data
+- approach: Prior motion tracking works limited to demonstrating whole-body tracking
+    on training data
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior approaches had not demonstrated many downstream tasks beyond motion tracking or
-    navigation, and remained small neural networks (three-layer MLPs) trained on a few GPUs for single
-    tasks without scaling model capacity or data volume.
+  why_it_failed: Prior approaches had not demonstrated many downstream tasks beyond
+    motion tracking or navigation, and remained small neural networks (three-layer
+    MLPs) trained on a few GPUs for single tasks without scaling model capacity or
+    data volume.
   span: s:006
 operator_interface:
   requires:
-  - A large corpus of diverse reference trajectories with dense per-frame target supervision (no sparse
-    or reward-only signal)
-  - A shared quantized latent representation that maps heterogeneous input modalities (e.g., video, language,
-    audio, explicit pose) into a unified token space
-  - A real-time kinematic planner capable of generating short-horizon reference segments (sub-second to
-    few-second windows) at inference speed compatible with the control loop
+  - A large corpus of diverse reference trajectories with dense per-frame target supervision
+    (no sparse or reward-only signal)
+  - A shared quantized latent representation that maps heterogeneous input modalities
+    (e.g., video, language, audio, explicit pose) into a unified token space
+  - A real-time kinematic planner capable of generating short-horizon reference segments
+    (sub-second to few-second windows) at inference speed compatible with the control
+    loop
   produces:
-  - A single generalist policy that tracks arbitrary reference trajectories across the full training distribution
-    and generalizes to out-of-distribution targets, without per-task objective redesign
+  - A single generalist policy that tracks arbitrary reference trajectories across
+    the full training distribution and generalizes to out-of-distribution targets,
+    without per-task objective redesign
   - A universal token interface enabling downstream high-level planners (e.g., vision-language-action
     models) to command the policy through a shared discrete representation
   conflicts_with:
-  - Tasks requiring formal safety guarantees or energy-optimality certificates not encoded in the reference
-    trajectory distribution
-  - Regimes where reference trajectories demand contact dynamics outside the training distribution's coverage
-    (e.g., extreme dynamic motions causing loss of balance)
+  - Tasks requiring formal safety guarantees or energy-optimality certificates not
+    encoded in the reference trajectory distribution
+  - Regimes where reference trajectories demand contact dynamics outside the training
+    distribution's coverage (e.g., extreme dynamic motions causing loss of balance)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reformulate a family of heterogeneous control tasks into a single dense-supervision
-    tracking problem over a shared quantized token space, enabling simultaneous scaling of model capacity,
-    data volume, and compute without per-task objective redesign.
+  abstract_form: 'Reformulate a family of heterogeneous control tasks into a single
+    dense-supervision tracking problem over a shared quantized token space, enabling
+    simultaneous scaling of model capacity, data volume, and compute without per-task
+    objective redesign.
 
     '
-  before_state: 'A set of distinct control tasks, each requiring a bespoke objective function (reward)
-    tailored to its specific behavior; no shared supervisory signal exists across tasks; policies are
-    small, task-specific, and do not generalize.
+  before_state: 'A set of distinct control tasks, each requiring a bespoke objective
+    function (reward) tailored to its specific behavior; no shared supervisory signal
+    exists across tasks; policies are small, task-specific, and do not generalize.
 
     '
-  obstacle: 'Adversarial (discriminator-based) imitation methods suffer mode collapse as task diversity
-    grows because the discriminator''s feedback becomes uninformative over a widening distribution; task-specific
-    reward engineering does not scale because each new behavior demands a new objective.
+  obstacle: 'Adversarial (discriminator-based) imitation methods suffer mode collapse
+    as task diversity grows because the discriminator''s feedback becomes uninformative
+    over a widening distribution; task-specific reward engineering does not scale
+    because each new behavior demands a new objective.
 
     '
-  transformation: '(1) Identify a single foundational task—frame-by-frame trajectory tracking—that admits
-    dense, per-frame supervision from a large diverse corpus, eliminating the need for adversarial discrimination
-    or hand-crafted rewards. (2) Map heterogeneous input modalities (video, language, audio, explicit
-    pose) into a shared quantized token space via specialized encoders, creating a universal interface.
-    (3) Scale network parameters, training data volume, and compute jointly under this unified objective,
-    exploiting the fact that the per-frame supervisory signal remains informative regardless of dataset
-    diversity.
+  transformation: '(1) Identify a single foundational task—frame-by-frame trajectory
+    tracking—that admits dense, per-frame supervision from a large diverse corpus,
+    eliminating the need for adversarial discrimination or hand-crafted rewards. (2)
+    Map heterogeneous input modalities (video, language, audio, explicit pose) into
+    a shared quantized token space via specialized encoders, creating a universal
+    interface. (3) Scale network parameters, training data volume, and compute jointly
+    under this unified objective, exploiting the fact that the per-frame supervisory
+    signal remains informative regardless of dataset diversity.
 
     '
-  invariant_exploited: 'The per-frame target pose provides a dense, non-adversarial supervisory signal
-    whose informativeness is invariant to dataset diversity—unlike a discriminator whose gradient signal
-    degrades as the real-vs-generated boundary becomes harder to learn over a wider distribution.
+  invariant_exploited: 'The per-frame target pose provides a dense, non-adversarial
+    supervisory signal whose informativeness is invariant to dataset diversity—unlike
+    a discriminator whose gradient signal degrades as the real-vs-generated boundary
+    becomes harder to learn over a wider distribution.
 
     '
-  cost_paid: 'Large-scale compute (21k GPU-hours on 128 GPUs over 7 days); large motion-capture dataset
-    (700+ hours, 100M+ frames); quantization of the universal token space introduces a discretization
-    floor on tracking precision; the approach requires a rich reference trajectory corpus and cannot generate
-    behaviors absent from the training distribution.
+  cost_paid: 'Large-scale compute (21k GPU-hours on 128 GPUs over 7 days); large motion-capture
+    dataset (700+ hours, 100M+ frames); quantization of the universal token space
+    introduces a discretization floor on tracking precision; the approach requires
+    a rich reference trajectory corpus and cannot generate behaviors absent from the
+    training distribution.
 
     '
   preconditions:
-  - A diverse corpus of reference trajectories with dense per-frame ground-truth targets is available
-  - A shared quantized latent space can be constructed to unify heterogeneous input modalities
-  - A real-time kinematic planner can produce short-horizon reference segments fast enough for closed-loop
-    control
+  - A diverse corpus of reference trajectories with dense per-frame ground-truth targets
+    is available
+  - A shared quantized latent space can be constructed to unify heterogeneous input
+    modalities
+  - A real-time kinematic planner can produce short-horizon reference segments fast
+    enough for closed-loop control
   failure_modes:
-  - Under extreme or highly dynamic motions outside the training distribution's coverage, the tracker
-    may lose stability (e.g., balance failure)
-  - No formal safety or energy-efficiency guarantees are provided; the policy inherits only the behavioral
-    coverage of its training corpus
-  - Downstream high-level planners (e.g., VLA models) may achieve variable success rates on tasks requiring
-    precise fine-motor coordination, as demonstrated by task-level success rates ranging from 60% to 95%
+  - Under extreme or highly dynamic motions outside the training distribution's coverage,
+    the tracker may lose stability (e.g., balance failure)
+  - No formal safety or energy-efficiency guarantees are provided; the policy inherits
+    only the behavioral coverage of its training corpus
+  - Downstream high-level planners (e.g., VLA models) may achieve variable success
+    rates on tasks requiring precise fine-motor coordination, as demonstrated by task-level
+    success rates ranging from 60% to 95%
 sources:
 - id: ARXIV-2511.07820
   title: 'SONIC: Supersizing motion tracking for natural humanoid whole-body control'
@@ -154,7 +172,19 @@ uses:
 breaks_obstacle:
 - adversarial-discriminator-mode-collapse-under-diversity
 - per-task-reward-engineering-scaling-wall
-depends_on: []
+depends_on:
+- id: ARXIV-2508.08241
+  span: s:001
+- id: W2154010459
+  span: s:026
+- id: ARXIV-1107.3059
+  span: s:012
+- id: ARXIV-1009.4102
+  span: s:026
+- id: ARXIV-0912.3599
+  span: s:012
+- id: W4239510810
+  span: s:026
 combines_with: []
 provenance:
   memory_snapshot_sha: 53cade8a7b10
