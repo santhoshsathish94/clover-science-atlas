@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4432582",
+  "md_path": "streams/engineering/solved/2015-perovskite-fullerene-hybrid-materials-suppress-hysteresis-in-planar-pmc-4432582.md",
+  "md_sha256": "1bf11a8dc5d76c873888647017de532c9c190ae0a9481e73a3512a41994516c6",
+  "source_sha256": "f8c5e7bf75ec27b644f2a0f871a6bdca4ed30fa0cd2db34c0e4a0a72e955a4d4",
+  "canonical_title": "Perovskite\u2013fullerene hybrid materials suppress hysteresis in planar diodes",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:02:36.072049+00:00"
+}
