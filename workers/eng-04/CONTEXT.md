@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:58 UTC] `W2037246595` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
-- [2026-12-09 02:00 UTC] `W2181986281` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:01 UTC] `W2117709364` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:04 UTC] `ARXIV-1303.6254` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:06 UTC] `W2092583264` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +25,5 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 02:12 UTC] `W2037246595` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:13 UTC] `PMC-7219083` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=amortized_neural_inference)
 - [2026-12-09 02:14 UTC] `PMC-3429598` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 02:14 UTC] `ARXIV-2005.12667` (`rejected_triage`): eng-11 rejected (SURVEY): The document is explicitly a review paper ("the topic of this review" [s:001], "In this review, we start in Sec. II…" [s:008]). It surveys t
+- [2026-12-09 02:14 UTC] `ARXIV-1407.3493` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("we provide a detailed review on the development of optical atomic clocks"). Spans s:001–s:008 sur
