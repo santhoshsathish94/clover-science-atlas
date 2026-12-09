@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2645957",
+  "md_path": "streams/chemistry/solved/2008-the-development-of-versatile-methods-for-palladium-catalyzed-couplin-pmc-2645957.md",
+  "md_sha256": "f9bc1238168797d026495ae4ef2413e797c3bb96f5b893b2afc8447d357ab8bd",
+  "source_sha256": "f05f448429aed9511383af272fb1568718c0594b9ce23d32b8b4e0c3d88d95c2",
+  "canonical_title": "The Development of Versatile Methods for Palladium-Catalyzed Coupling Reactions of Aryl Electrophiles through the Use of P(t-Bu)3 and PCy3 as Ligands",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:50:09.527195+00:00"
+}
