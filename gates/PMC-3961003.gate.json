@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3961003",
+  "md_path": "streams/biology-genetics/solved/2013-one-step-generation-of-mice-carrying-reporter-and-conditional-allele-pmc-3961003.md",
+  "md_sha256": "f774244c1c65371e90c51430df1d0f7bee74985163535454d06731472da8c65f",
+  "source_sha256": "a6d0209884a360d5b7b152a35a9cbd31a0d4e06f00ca61448d99763693dfa972",
+  "canonical_title": "One-Step Generation of Mice Carrying Reporter and Conditional Alleles by CRISPR/Cas-Mediated Genome Engineering",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:17:21.210512+00:00"
+}
