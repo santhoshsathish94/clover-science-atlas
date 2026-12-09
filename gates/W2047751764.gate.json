@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2047751764",
+  "md_path": "streams/physics/solved/2013-habitable-zones-around-main-sequence-stars-new-estimates-w2047751764.md",
+  "md_sha256": "5efc00e2f2887fb19c156fa5a905402e4405ed34023497a32a51a629b5ef9522",
+  "source_sha256": "5855b266be36583339ad7c3408a83afcd6b279f3b4cbdfc6b71cc709b5f8b9f7",
+  "canonical_title": "HABITABLE ZONES AROUND MAIN-SEQUENCE STARS: NEW ESTIMATES",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:38:37.544526+00:00"
+}
