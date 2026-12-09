@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:21 UTC] `PMC-8951218` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a clinical practice guideline (ESHRE 2022) that synthesizes existing evidence into 109 recommendations on diagnosis and manage
 - [2026-12-09 02:25 UTC] `PMC-2856322` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large multi-center case-control association study that reports odds ratios and mutation frequencies of GBA mutations in Parki
 - [2026-12-09 02:25 UTC] `PMC-3770474` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:26 UTC] `PMC-4143591` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale open-label observational/clinical trial mapping the geographic extent and severity of artemisinin resistance acro
@@ -19,3 +18,4 @@
 - [2026-12-09 02:35 UTC] `PMC-6590673` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:35 UTC] `PMC-3622225` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:36 UTC] `PMC-10966662` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a population-based epidemiological surveillance study that estimates the national burden (incidence, recurrence, mortality) of
+- [2026-12-09 02:36 UTC] `PMC-3600618` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a cohort profile describing the design, recruitment, follow-up schedule, and resource inventory of the ALSPAC birth cohort. Spa
