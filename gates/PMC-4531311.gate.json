@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4531311",
+  "md_path": "streams/mathematics/solved/2015-how-to-develop-a-more-accurate-risk-prediction-model-when-there-are-pmc-4531311.md",
+  "md_sha256": "3c3f8c88308b9d771cf2896fc26a731ebbecf84def4f4cbeff8c73e9593bae5e",
+  "source_sha256": "3d3041166f8fbb3b714df40b208e4870c2cd9df889585e317f2ed1691302df7c",
+  "canonical_title": "How to develop a more accurate risk prediction model when there are few events",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:20:39.203934+00:00"
+}
