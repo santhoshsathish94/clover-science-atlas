@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1006.3016",
+  "md_path": "streams/materials/solved/2010-fluorographene-a-two-dimensional-counterpart-of-teflon-arxiv-1006.3016.md",
+  "md_sha256": "ffe0970c30526f9c68bf4d9d6f731f1bc036f1b65670829d1f2eca220d0ab00a",
+  "source_sha256": "2893ce321ca1c804f95eb4260cf0ab81f48816b3fa7a0aa10372b428724581c7",
+  "canonical_title": "Fluorographene: A Two\u2010Dimensional Counterpart of Teflon",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:36:55.051531+00:00"
+}
