@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7186508",
+  "md_path": "streams/mathematics/solved/2020-to-mask-or-not-to-mask-modeling-the-potential-for-face-mask-use-by-t-pmc-7186508.md",
+  "md_sha256": "aa41e02c6d927466139692152e7dd86a9f416459c93e34977d5327b2ccfb6432",
+  "source_sha256": "1c4fa33dcf8caa67b5cd37e38e0a71fdb4c55885806a4a20afccd6060990d8df",
+  "canonical_title": "To mask or not to mask: Modeling the potential for face mask use by the general public to curtail the COVID-19 pandemic",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:34:09.468566+00:00"
+}
