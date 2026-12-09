@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3177828909",
+  "md_path": "streams/biology-genetics/solved/2021-highly-accurate-protein-structure-prediction-with-alphafold-w3177828909.md",
+  "md_sha256": "fadf0ac32596792622a18222d72414ce018e67e9a8fd3a46256857c11b0cf6df",
+  "source_sha256": "4cc7e0ca558db58221f488f4c8e8f9c7c0e2808d57d8dbaec4866d6b28c2d7e8",
+  "canonical_title": "Highly accurate protein structure prediction with AlphaFold",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:35:56.605174+00:00"
+}
