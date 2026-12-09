@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1011.0765
 kind: solved_problem
-title: Multi-scale sequence correlations increase proteome structural disorder and promiscuity
+title: Multi-scale sequence correlations increase proteome structural disorder and
+  promiscuity
 year: 2010
 streams:
 - biology-genetics
@@ -12,126 +13,145 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: e38ff09a39b2bd7cac12f1e795bacf7f9fe9829f8315e0d1694e86f6859d143d
-one_sentence_insight: Protein sequences with stronger multi-scale same-amino-acid correlations are statistically
-  more prone to structural disorder and promiscuous binding.
-the_trick: The authors define a normalized correlation function η_αβ(x) that removes amino acid composition
-  bias, then show diagonal elements η_αα(x) are significantly stronger in disordered and hub proteins
-  than in ordered or peripheral ones. They prove analytically that enhanced diagonal correlations broaden
-  the interaction energy distribution P(E), which guarantees lower average free energy for promiscuous
-  binders regardless of the sign of the interaction constant.
-counterfactual: If sequence correlations were absent (η_αα(x) = 1 everywhere), the interaction energy
-  variance would scale as σ² = L·J² for all sequences equally, making every sequence statistically equivalent
-  in binding free energy with no systematic promiscuity advantage.
+one_sentence_insight: Protein sequences with stronger multi-scale same-amino-acid
+  correlations are statistically more prone to structural disorder and promiscuous
+  binding.
+the_trick: The authors define a normalized correlation function η_αβ(x) that removes
+  amino acid composition bias, then show diagonal elements η_αα(x) are significantly
+  stronger in disordered and hub proteins than in ordered or peripheral ones. They
+  prove analytically that enhanced diagonal correlations broaden the interaction energy
+  distribution P(E), which guarantees lower average free energy for promiscuous binders
+  regardless of the sign of the interaction constant.
+counterfactual: If sequence correlations were absent (η_αα(x) = 1 everywhere), the
+  interaction energy variance would scale as σ² = L·J² for all sequences equally,
+  making every sequence statistically equivalent in binding free energy with no systematic
+  promiscuity advantage.
 enabling_conditions:
-- Normalized correlation function η_αβ(x) that removes amino acid composition bias from raw positional
-  statistics
-- Analytical proof that broader interaction energy distribution P(E) always yields lower average free
-  energy F, independent of interaction sign J
-- Curated non-redundant datasets (DisProt 5.4, Y2H hub/end classifications) spanning multiple proteomes
-  to validate cross-species generality
+- Normalized correlation function η_αβ(x) that removes amino acid composition bias
+  from raw positional statistics
+- Analytical proof that broader interaction energy distribution P(E) always yields
+  lower average free energy F, independent of interaction sign J
+- Curated non-redundant datasets (DisProt 5.4, Y2H hub/end classifications) spanning
+  multiple proteomes to validate cross-species generality
 problem_structure:
-  objects: Protein primary sequences of length L over a 20-letter amino acid alphabet, treated as discrete
-    spin chains with position-dependent residue types; normalized correlation functions η_αβ(x) computed
-    across sequence pairs at separation x.
-  unknown: Whether multi-scale diagonal sequence correlations η_αα(x) predict and mechanistically explain
-    structural disorder and binding promiscuity, and how the effect scales with sequence correlation structure.
-  constraints: Sequences are non-aligned and unsuperposed (no structural alignment); amino acid composition
-    must be factored out via normalization; the analytical model uses a minimal two-letter alphabet (H,
-    P) with Gaussian interaction energy distributions; results must hold regardless of the sign of the
-    interaction constant J.
-  objective: Identify and prove that enhanced diagonal correlations η_αα(x) increase the variance σ² of
-    the interaction energy distribution, thereby lowering average free energy F and promoting promiscuous
-    binding — a thermodynamic criterion, not a structural one.
-  regime: Finite-length sequences (L ~ hundreds to thousands of residues) in the thermodynamic limit of
-    many interaction partners; Gaussian approximation for interaction energy distributions; validated
-    across eukaryotic (human, yeast) and prokaryotic (E. coli) proteomes.
-  invariants: The free energy inequality F₁ < F₂ for σ₁ > σ₂ holds for any sign of J and any amino acid
-    composition; variance scaling σ² ∝ cluster_size · L · J² is invariant to the specific interaction
-    potential form; the ratio χ_αα = Η^dis / Η^all-alpha is composition-independent by construction of
-    the normalization.
+  objects: Protein primary sequences of length L over a 20-letter amino acid alphabet,
+    treated as discrete spin chains with position-dependent residue types; normalized
+    correlation functions η_αβ(x) computed across sequence pairs at separation x.
+  unknown: Whether multi-scale diagonal sequence correlations η_αα(x) predict and
+    mechanistically explain structural disorder and binding promiscuity, and how the
+    effect scales with sequence correlation structure.
+  constraints: Sequences are non-aligned and unsuperposed (no structural alignment);
+    amino acid composition must be factored out via normalization; the analytical
+    model uses a minimal two-letter alphabet (H, P) with Gaussian interaction energy
+    distributions; results must hold regardless of the sign of the interaction constant
+    J.
+  objective: Identify and prove that enhanced diagonal correlations η_αα(x) increase
+    the variance σ² of the interaction energy distribution, thereby lowering average
+    free energy F and promoting promiscuous binding — a thermodynamic criterion, not
+    a structural one.
+  regime: Finite-length sequences (L ~ hundreds to thousands of residues) in the thermodynamic
+    limit of many interaction partners; Gaussian approximation for interaction energy
+    distributions; validated across eukaryotic (human, yeast) and prokaryotic (E.
+    coli) proteomes.
+  invariants: The free energy inequality F₁ < F₂ for σ₁ > σ₂ holds for any sign of
+    J and any amino acid composition; variance scaling σ² ∝ cluster_size · L · J²
+    is invariant to the specific interaction potential form; the ratio χ_αα = Η^dis
+    / Η^all-alpha is composition-independent by construction of the normalization.
 failed_attempts:
-- approach: Structural periodicity analysis treating sequence repeats as artifacts of alpha helices and
-    beta sheets
+- approach: Structural periodicity analysis treating sequence repeats as artifacts
+    of alpha helices and beta sheets
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Earlier studies focused on symmetrical structural elements like alpha helices and beta
-    sheets, treating periodicities as structural artifacts rather than as predictors of interaction behavior,
-    and never connected multi-scale sequence correlations to the thermodynamic propensity for promiscuous
-    binding.
+  why_it_failed: Earlier studies focused on symmetrical structural elements like alpha
+    helices and beta sheets, treating periodicities as structural artifacts rather
+    than as predictors of interaction behavior, and never connected multi-scale sequence
+    correlations to the thermodynamic propensity for promiscuous binding.
   span: s:004
-- approach: Observational correlation studies of disordered protein sequences without a biophysical model
+- approach: Observational correlation studies of disordered protein sequences without
+    a biophysical model
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: While periodicities in disordered proteins had been observed, no framework linked these
-    sequence-level patterns to the statistical mechanics of inter-sequence interaction energies, making
-    it impossible to predict why correlations matter for binding promiscuity or how the effect depends
-    on amino acid composition and interaction potential form.
+  why_it_failed: While periodicities in disordered proteins had been observed, no
+    framework linked these sequence-level patterns to the statistical mechanics of
+    inter-sequence interaction energies, making it impossible to predict why correlations
+    matter for binding promiscuity or how the effect depends on amino acid composition
+    and interaction potential form.
   span: s:013
 operator_interface:
   requires:
   - A sequence or string over a discrete alphabet with known composition frequencies
   - A pairwise interaction model parameterized by a coupling constant J (sign-agnostic)
-  - Ability to compute position-resolved pair-correlation statistics at multiple length scales
+  - Ability to compute position-resolved pair-correlation statistics at multiple length
+    scales
   produces:
   - A normalized correlation profile η_αβ(x) free of composition bias
-  - A proven lower bound on average free energy F for correlated vs. uncorrelated sequences (F_correlated
-    < F_uncorrelated)
+  - A proven lower bound on average free energy F for correlated vs. uncorrelated
+    sequences (F_correlated < F_uncorrelated)
   - A variance-scaling law σ² ∝ cluster_size × L × J² predicting promiscuity or non-specificity
   conflicts_with:
-  - Systems where sequence composition is the sole driver of interaction specificity (no residual correlation
-    signal after normalization)
-  - Regimes where folding or tertiary structure dominates binding energetics, making sequence-level pair
-    correlations insufficient predictors
+  - Systems where sequence composition is the sole driver of interaction specificity
+    (no residual correlation signal after normalization)
+  - Regimes where folding or tertiary structure dominates binding energetics, making
+    sequence-level pair correlations insufficient predictors
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Normalizing a pair-correlation function to remove marginal-distribution bias, then proving
-    that broadened variance in an interaction-energy distribution strictly lowers average free energy
-    via a Gaussian concentration inequality, regardless of coupling sign.
+  abstract_form: 'Normalizing a pair-correlation function to remove marginal-distribution
+    bias, then proving that broadened variance in an interaction-energy distribution
+    strictly lowers average free energy via a Gaussian concentration inequality, regardless
+    of coupling sign.
 
     '
-  before_state: 'A set of sequences over a discrete alphabet with known composition, where pairwise positional
-    correlations are confounded by composition bias, and no thermodynamic model connects sequence-level
-    patterns to interaction behavior.
+  before_state: 'A set of sequences over a discrete alphabet with known composition,
+    where pairwise positional correlations are confounded by composition bias, and
+    no thermodynamic model connects sequence-level patterns to interaction behavior.
 
     '
-  obstacle: 'Composition bias in raw pair-correlation statistics obscures genuine multi-scale correlations,
-    and without a statistical-mechanical model linking correlation structure to interaction-energy distributions,
-    one cannot predict whether observed correlations confer a thermodynamic advantage (e.g., promiscuity
-    or non-specificity).
+  obstacle: 'Composition bias in raw pair-correlation statistics obscures genuine
+    multi-scale correlations, and without a statistical-mechanical model linking correlation
+    structure to interaction-energy distributions, one cannot predict whether observed
+    correlations confer a thermodynamic advantage (e.g., promiscuity or non-specificity).
 
     '
-  transformation: '(1) Define η_αβ(x) = g_αβ(x) / ḡ_αβ to normalize out composition bias. (2) Compute
-    cumulative correlation ratios χ_αβ across datasets to identify sequences with enhanced diagonal correlations.
-    (3) Model interaction energy E as a sum of correlated contributions, showing that clustering of same-type
-    elements scales variance as σ² = k·L·J² (k = cluster multiplicity). (4) Apply the Gaussian free-energy
-    inequality: for two zero-mean Gaussians with σ₁ > σ₂, F₁ < F₂ unconditionally.
+  transformation: '(1) Define η_αβ(x) = g_αβ(x) / ḡ_αβ to normalize out composition
+    bias. (2) Compute cumulative correlation ratios χ_αβ across datasets to identify
+    sequences with enhanced diagonal correlations. (3) Model interaction energy E
+    as a sum of correlated contributions, showing that clustering of same-type elements
+    scales variance as σ² = k·L·J² (k = cluster multiplicity). (4) Apply the Gaussian
+    free-energy inequality: for two zero-mean Gaussians with σ₁ > σ₂, F₁ < F₂ unconditionally.
 
     '
-  invariant_exploited: 'The monotonicity of the log-mean-exp functional: for any two zero-mean Gaussian
-    distributions with variances σ₁² > σ₂², the average free energy F = −T ln⟨exp(−E/T)⟩ satisfies F₁
-    < F₂ regardless of the sign of the coupling constant J. This is a direct consequence of Jensen''s
-    inequality applied to the convex exponential.
+  invariant_exploited: 'The monotonicity of the log-mean-exp functional: for any two
+    zero-mean Gaussian distributions with variances σ₁² > σ₂², the average free energy
+    F = −T ln⟨exp(−E/T)⟩ satisfies F₁ < F₂ regardless of the sign of the coupling
+    constant J. This is a direct consequence of Jensen''s inequality applied to the
+    convex exponential.
 
     '
-  cost_paid: 'Requires a minimal two-letter toy alphabet to make the analytical variance calculation tractable;
-    real multi-letter sequences require numerical estimation of η_αβ(x) profiles. The model neglects folding
-    and tertiary structure, so it captures only sequence-level statistics and underestimates (but does
-    not overestimate) the effect.
+  cost_paid: 'Requires a minimal two-letter toy alphabet to make the analytical variance
+    calculation tractable; real multi-letter sequences require numerical estimation
+    of η_αβ(x) profiles. The model neglects folding and tertiary structure, so it
+    captures only sequence-level statistics and underestimates (but does not overestimate)
+    the effect.
 
     '
   preconditions:
-  - Sequences must be long enough (L >> 1) for Gaussian concentration of the interaction energy to hold
-  - Pairwise interaction energies must be additive over sequence positions (or over correlated clusters)
-  - Composition frequencies must be estimable to normalize the raw pair-correlation function
+  - Sequences must be long enough (L >> 1) for Gaussian concentration of the interaction
+    energy to hold
+  - Pairwise interaction energies must be additive over sequence positions (or over
+    correlated clusters)
+  - Composition frequencies must be estimable to normalize the raw pair-correlation
+    function
   failure_modes:
-  - If interactions are strongly non-additive (e.g., cooperative folding dominates), the variance-broadening
-    argument does not apply
-  - If sequence length L is too short, finite-size fluctuations overwhelm the variance-scaling signal
-  - If composition bias is so extreme that normalization amplifies noise rather than removing it, the
-    correlation profile η_αβ(x) becomes unreliable
+  - If interactions are strongly non-additive (e.g., cooperative folding dominates),
+    the variance-broadening argument does not apply
+  - If sequence length L is too short, finite-size fluctuations overwhelm the variance-scaling
+    signal
+  - If composition bias is so extreme that normalization amplifies noise rather than
+    removing it, the correlation profile η_αβ(x) becomes unreliable
 sources:
 - id: ARXIV-1011.0765
-  title: Multi-scale sequence correlations increase proteome structural disorder and promiscuity
+  title: Multi-scale sequence correlations increase proteome structural disorder and
+    promiscuity
   url: https://arxiv.org/abs/1011.0765
 solves:
 - P-multi-scale-sequence-correlations-increase-proteome-stru
@@ -142,7 +162,19 @@ uses:
 breaks_obstacle:
 - composition_bias_masks_correlation_signal
 - missing_link_between_sequence_pattern_and_binding_thermodynamics
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:034
+- id: PMC-2723002
+  span: s:034
+- id: ARXIV-1004.5048
+  span: s:034
+- id: W2168909179
+  span: s:034
+- id: PMC-3218662
+  span: s:034
+- id: W2612812586
+  span: s:034
 combines_with:
 - ARXIV-1807.08261
 provenance:

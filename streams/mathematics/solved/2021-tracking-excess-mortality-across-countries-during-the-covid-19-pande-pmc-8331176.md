@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-8331176
 kind: solved_problem
-title: Tracking excess mortality across countries during the COVID-19 pandemic with the World Mortality
-  Dataset
+title: Tracking excess mortality across countries during the COVID-19 pandemic with
+  the World Mortality Dataset
 year: 2021
 streams:
 - mathematics
@@ -13,150 +13,172 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3dff3031843ad6bd0da51255afd5e42510dd1ca3994ebf0af0e1ce4bae347dcd
-one_sentence_insight: Excess mortality—measuring all-cause deaths above a pre-pandemic baseline—reveals
-  the true pandemic death toll far more objectively than official counts distorted by testing gaps and
-  reporting policies.
-the_trick: Build a comprehensive, openly available, frequently updated global dataset of all-cause mortality
-  from 103 countries, then fit a country-specific baseline from 2015–2019 data that accounts for linear
-  trend and seasonal variation, and measure the deviation of actual 2020–2021 mortality from that baseline.
-  The key mechanism is replacing fragmented, slow, and policy-dependent official death counts with a single
-  consistent all-cause metric whose baseline is empirically derived from each country's own pre-pandemic
-  history.
-counterfactual: 'Without this approach, the true death toll remains obscured: official counts reported
-  4.2 million SARS-CoV-2 deaths globally by July 2021, but excess mortality analysis revealed at least
-  1.4 times more deaths in several countries, adding over 1 million extra deaths, with the actual number
-  likely much higher because data from more than 100 countries were unavailable.'
+one_sentence_insight: Excess mortality—measuring all-cause deaths above a pre-pandemic
+  baseline—reveals the true pandemic death toll far more objectively than official
+  counts distorted by testing gaps and reporting policies.
+the_trick: Build a comprehensive, openly available, frequently updated global dataset
+  of all-cause mortality from 103 countries, then fit a country-specific baseline
+  from 2015–2019 data that accounts for linear trend and seasonal variation, and measure
+  the deviation of actual 2020–2021 mortality from that baseline. The key mechanism
+  is replacing fragmented, slow, and policy-dependent official death counts with a
+  single consistent all-cause metric whose baseline is empirically derived from each
+  country's own pre-pandemic history.
+counterfactual: 'Without this approach, the true death toll remains obscured: official
+  counts reported 4.2 million SARS-CoV-2 deaths globally by July 2021, but excess
+  mortality analysis revealed at least 1.4 times more deaths in several countries,
+  adding over 1 million extra deaths, with the actual number likely much higher because
+  data from more than 100 countries were unavailable.'
 enabling_conditions:
-- Availability of all-cause mortality data from national statistics offices in at least 103 countries
-  from 2015 onward
-- Pre-pandemic baseline period (2015–2019) long enough to capture both linear trend and seasonal variation
-  in mortality
-- Open-access data distribution model enabling near-daily updates and adoption by major trackers (Our
-  World in Data, The Economist, Financial Times)
-- Sufficient temporal resolution (weekly for 50 countries, monthly for 51) to detect deviations from baseline
-  within the pandemic window
+- Availability of all-cause mortality data from national statistics offices in at
+  least 103 countries from 2015 onward
+- Pre-pandemic baseline period (2015–2019) long enough to capture both linear trend
+  and seasonal variation in mortality
+- Open-access data distribution model enabling near-daily updates and adoption by
+  major trackers (Our World in Data, The Economist, Financial Times)
+- Sufficient temporal resolution (weekly for 50 countries, monthly for 51) to detect
+  deviations from baseline within the pandemic window
 problem_structure:
-  objects: Country-level all-cause mortality time series (weekly, monthly, or quarterly), pre-pandemic
-    baseline functions fitted from 2015–2019 data, official reported SARS-CoV-2 death counts, and population
-    denominators for normalization.
-  unknown: The true excess death toll per country during 2020–2021, defined as the deviation of observed
-    all-cause mortality from a counterfactual baseline, and the undercount ratio relative to officially
-    reported deaths.
-  constraints: Baseline must account for both linear demographic trend and seasonal variation; data availability
-    is heterogeneous (103 of 200+ countries); recent data are preliminary and subject to upward revision;
-    confounders such as wars and heat waves must be explicitly identified and corrected; influenza suppression
+  objects: Country-level all-cause mortality time series (weekly, monthly, or quarterly),
+    pre-pandemic baseline functions fitted from 2015–2019 data, official reported
+    SARS-CoV-2 death counts, and population denominators for normalization.
+  unknown: The true excess death toll per country during 2020–2021, defined as the
+    deviation of observed all-cause mortality from a counterfactual baseline, and
+    the undercount ratio relative to officially reported deaths.
+  constraints: Baseline must account for both linear demographic trend and seasonal
+    variation; data availability is heterogeneous (103 of 200+ countries); recent
+    data are preliminary and subject to upward revision; confounders such as wars
+    and heat waves must be explicitly identified and corrected; influenza suppression
     can cause downward bias in lockdown-heavy countries.
-  objective: Produce a consistent, cross-country comparable estimate of excess mortality and undercount
-    ratios, validated by self-consistency checks and correlation with reported deaths where available.
-  regime: Global cross-country panel with heterogeneous temporal resolution, spanning 2015–2021, where
-    pre-pandemic baselines are estimated from 5 years of data and pandemic deviations are measured over
-    1–2 years.
-  invariants: Early pre-outbreak 2020 data must match the 2015–2019 baseline (self-consistency check);
-    the undercount ratio identity (excess / official) must hold; when a country revises its reporting
-    definition to be more inclusive, the undercount ratio should converge toward 1.0.
+  objective: Produce a consistent, cross-country comparable estimate of excess mortality
+    and undercount ratios, validated by self-consistency checks and correlation with
+    reported deaths where available.
+  regime: Global cross-country panel with heterogeneous temporal resolution, spanning
+    2015–2021, where pre-pandemic baselines are estimated from 5 years of data and
+    pandemic deviations are measured over 1–2 years.
+  invariants: Early pre-outbreak 2020 data must match the 2015–2019 baseline (self-consistency
+    check); the undercount ratio identity (excess / official) must hold; when a country
+    revises its reporting definition to be more inclusive, the undercount ratio should
+    converge toward 1.0.
 failed_attempts:
 - approach: EuroStat regional coverage (36 European countries only)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: EuroStat covered only 36 European countries, leaving the vast majority of the world's
-    population unobserved and making systematic cross-country comparison impossible.
+  why_it_failed: EuroStat covered only 36 European countries, leaving the vast majority
+    of the world's population unobserved and making systematic cross-country comparison
+    impossible.
   span: s:010
-- approach: Human Mortality Database STMF dataset (35 countries with complete vital registration)
+- approach: Human Mortality Database STMF dataset (35 countries with complete vital
+    registration)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The STMF dataset covered only 35 countries with complete high-quality vital registration,
-    and combined with EuroStat still covered only 44 countries globally.
+  why_it_failed: The STMF dataset covered only 35 countries with complete high-quality
+    vital registration, and combined with EuroStat still covered only 44 countries
+    globally.
   span: s:010
 - approach: UNDATA initiative for global mortality data
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: UNDATA updated very slowly, with January–June 2020 data available for only four countries,
-    making timely pandemic-era comparison infeasible.
+  why_it_failed: UNDATA updated very slowly, with January–June 2020 data available
+    for only four countries, making timely pandemic-era comparison infeasible.
   span: s:011
 - approach: EuroMOMO weekly excess mortality display for 23 European countries
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: EuroMOMO displayed weekly excess mortality for 23 European countries but did not provide
-    access to the underlying data, preventing independent analysis or extension.
+  why_it_failed: EuroMOMO displayed weekly excess mortality for 23 European countries
+    but did not provide access to the underlying data, preventing independent analysis
+    or extension.
   span: s:011
-- approach: Media-compiled excess mortality trackers (Financial Times, The Economist, New York Times)
+- approach: Media-compiled excess mortality trackers (Financial Times, The Economist,
+    New York Times)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Media datasets were infrequently updated and their future was unclear—the New York Times
-    announced in early 2021 it would stop tracking excess deaths due to staffing changes, leaving no reliable
-    open-source alternative.
+  why_it_failed: Media datasets were infrequently updated and their future was unclear—the
+    New York Times announced in early 2021 it would stop tracking excess deaths due
+    to staffing changes, leaving no reliable open-source alternative.
   span: s:012
 operator_interface:
   requires:
   - A noisy, biased, or incomplete reporting channel for the target quantity
   - A comprehensive all-cause aggregate signal that is immune to the reporting bias
-  - Sufficient pre-event historical data (>=3 periods) to fit a stable baseline with trend and seasonality
+  - Sufficient pre-event historical data (>=3 periods) to fit a stable baseline with
+    trend and seasonality
   - A common temporal grid across units for cross-unit comparability
   produces:
-  - A bias-corrected estimate of the true event count via counterfactual baseline subtraction
+  - A bias-corrected estimate of the true event count via counterfactual baseline
+    subtraction
   - A per-unit undercount ratio quantifying the severity of reporting distortion
   - A normalized cross-unit comparable metric (absolute, per-capita, or percentage-of-baseline)
   conflicts_with:
-  - When the all-cause aggregate is itself contaminated by a concurrent large-scale event (e.g., conflict,
-    natural disaster) that is not separately identified and corrected
-  - When pre-event historical data is too short or too noisy to establish a reliable baseline
-  - When the target phenomenon causes a suppression of competing causes, leading to underestimation of
-    the true event count
+  - When the all-cause aggregate is itself contaminated by a concurrent large-scale
+    event (e.g., conflict, natural disaster) that is not separately identified and
+    corrected
+  - When pre-event historical data is too short or too noisy to establish a reliable
+    baseline
+  - When the target phenomenon causes a suppression of competing causes, leading to
+    underestimation of the true event count
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a biased, incompletely-reported target signal with a comprehensive aggregate
-    signal, then subtract a historically-fitted counterfactual baseline to recover the true deviation
-    magnitude.
+  abstract_form: 'Replace a biased, incompletely-reported target signal with a comprehensive
+    aggregate signal, then subtract a historically-fitted counterfactual baseline
+    to recover the true deviation magnitude.
 
     '
-  before_state: 'A target quantity observed through a noisy, biased, or incomplete reporting channel whose
-    distortion varies across units (e.g., different testing policies, definitional thresholds, or infrastructure
-    gaps), making direct cross-unit comparison invalid.
+  before_state: 'A target quantity observed through a noisy, biased, or incomplete
+    reporting channel whose distortion varies across units (e.g., different testing
+    policies, definitional thresholds, or infrastructure gaps), making direct cross-unit
+    comparison invalid.
 
     '
-  obstacle: 'The reporting channel systematically undercounts or misclassifies events due to heterogeneous
-    thresholds, capacity constraints, or definitional differences across units, and no single pre-existing
-    unbiased measurement exists for the target quantity.
+  obstacle: 'The reporting channel systematically undercounts or misclassifies events
+    due to heterogeneous thresholds, capacity constraints, or definitional differences
+    across units, and no single pre-existing unbiased measurement exists for the target
+    quantity.
 
     '
-  transformation: '(1) Substitute the biased target signal with a comprehensive all-cause aggregate that
-    is immune to the specific reporting bias. (2) Fit a baseline model (linear trend + seasonal harmonics)
-    on pre-event historical data for each unit independently. (3) Compute the deviation of observed aggregate
-    from the fitted baseline as the bias-corrected estimate. (4) Optionally compute a ratio of corrected
+  transformation: '(1) Substitute the biased target signal with a comprehensive all-cause
+    aggregate that is immune to the specific reporting bias. (2) Fit a baseline model
+    (linear trend + seasonal harmonics) on pre-event historical data for each unit
+    independently. (3) Compute the deviation of observed aggregate from the fitted
+    baseline as the bias-corrected estimate. (4) Optionally compute a ratio of corrected
     estimate to originally-reported count to quantify reporting distortion severity.
 
     '
-  invariant_exploited: 'Additive decomposition: the all-cause aggregate equals baseline (non-event) mortality
-    plus event-attributable mortality plus confounders; the baseline is stable under the null hypothesis
-    of no event, so the residual isolates the event signal regardless of how the event was (mis)classified
-    in the biased channel.
+  invariant_exploited: 'Additive decomposition: the all-cause aggregate equals baseline
+    (non-event) mortality plus event-attributable mortality plus confounders; the
+    baseline is stable under the null hypothesis of no event, so the residual isolates
+    the event signal regardless of how the event was (mis)classified in the biased
+    channel.
 
     '
-  cost_paid: 'Requires >=3–5 years of pre-event historical data per unit to fit trend and seasonality;
-    confounding concurrent events must be identified and corrected separately; suppression of competing
-    causes (e.g., reduced non-event mortality during interventions) biases the estimate downward; data
-    availability is limited to units with reliable vital registration or equivalent aggregate reporting.
+  cost_paid: 'Requires >=3–5 years of pre-event historical data per unit to fit trend
+    and seasonality; confounding concurrent events must be identified and corrected
+    separately; suppression of competing causes (e.g., reduced non-event mortality
+    during interventions) biases the estimate downward; data availability is limited
+    to units with reliable vital registration or equivalent aggregate reporting.
 
     '
   preconditions:
-  - A comprehensive all-cause aggregate signal exists and is reported with sufficient temporal resolution
-    (weekly or monthly)
-  - Pre-event historical data spans enough cycles (>=3) to identify both trend and seasonal components
-  - The reporting bias affects only the target-specific channel, not the all-cause aggregate
-  - Concurrent large-scale confounding events are either absent or separately identifiable for correction
+  - A comprehensive all-cause aggregate signal exists and is reported with sufficient
+    temporal resolution (weekly or monthly)
+  - Pre-event historical data spans enough cycles (>=3) to identify both trend and
+    seasonal components
+  - The reporting bias affects only the target-specific channel, not the all-cause
+    aggregate
+  - Concurrent large-scale confounding events are either absent or separately identifiable
+    for correction
   failure_modes:
-  - If a concurrent large-scale event inflates the all-cause aggregate and is not corrected, the deviation
-    is overestimated (confounding contamination)
-  - If the event suppresses competing causes (e.g., lockdowns reduce non-event mortality), the deviation
-    underestimates the true event count (suppression bias)
-  - If pre-event data is too short, noisy, or structurally unstable, the fitted baseline is unreliable
-    and the deviation estimate has high variance
-  - If the all-cause aggregate itself suffers from reporting gaps or delays, the bias-corrected estimate
-    inherits those gaps
+  - If a concurrent large-scale event inflates the all-cause aggregate and is not
+    corrected, the deviation is overestimated (confounding contamination)
+  - If the event suppresses competing causes (e.g., lockdowns reduce non-event mortality),
+    the deviation underestimates the true event count (suppression bias)
+  - If pre-event data is too short, noisy, or structurally unstable, the fitted baseline
+    is unreliable and the deviation estimate has high variance
+  - If the all-cause aggregate itself suffers from reporting gaps or delays, the bias-corrected
+    estimate inherits those gaps
 sources:
 - id: PMC-8331176
-  title: Tracking excess mortality across countries during the COVID-19 pandemic with the World Mortality
-    Dataset
+  title: Tracking excess mortality across countries during the COVID-19 pandemic with
+    the World Mortality Dataset
   url: https://doi.org/10.7554/elife.69336
 solves:
 - P-tracking-excess-mortality-across-countries-during-the-co
@@ -167,7 +189,15 @@ uses:
 breaks_obstacle:
 - biased-or-incomplete-reporting-channel
 - fragmented-non-unified-data-sources
-depends_on: []
+depends_on:
+- id: W2097673562
+  span: s:010
+- id: W1993405207
+  span: s:010
+- id: ARXIV-1809.07766
+  span: s:010
+- id: W2143288831
+  span: s:010
 combines_with: []
 provenance:
   memory_snapshot_sha: a9b37a1c2c03

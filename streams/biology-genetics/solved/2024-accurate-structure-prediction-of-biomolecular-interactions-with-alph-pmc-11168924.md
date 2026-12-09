@@ -12,146 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e05cf5c1235ae05aa94b420cd309e571c583a41cc0db0be8bb598bd353197f7e
-one_sentence_insight: Replacing amino-acid-specific torsion-angle structure prediction with a diffusion
-  module on raw atom coordinates lets one model handle proteins, nucleic acids, ligands, and ions jointly.
-the_trick: The diffusion module denoises raw atomic coordinates at multiple noise levels—low noise teaches
-  local stereochemistry, high noise teaches large-scale fold—so no stereochemical loss functions or amino-acid-specific
-  frame parameterizations are needed. This lets arbitrary chemical components (ligands, ions, modified
-  residues) be handled uniformly without special-casing bonding patterns.
-counterfactual: Without the diffusion-based architecture, AF2's frame-and-torsion-angle structure module
-  would require carefully tuned stereochemical violation penalties and amino-acid-specific bonding patterns,
-  making it impractical to generalize to ligands, ions, nucleic acids, and modified residues within a
-  single model.
+one_sentence_insight: Replacing amino-acid-specific torsion-angle structure prediction
+  with a diffusion module on raw atom coordinates lets one model handle proteins,
+  nucleic acids, ligands, and ions jointly.
+the_trick: The diffusion module denoises raw atomic coordinates at multiple noise
+  levels—low noise teaches local stereochemistry, high noise teaches large-scale fold—so
+  no stereochemical loss functions or amino-acid-specific frame parameterizations
+  are needed. This lets arbitrary chemical components (ligands, ions, modified residues)
+  be handled uniformly without special-casing bonding patterns.
+counterfactual: Without the diffusion-based architecture, AF2's frame-and-torsion-angle
+  structure module would require carefully tuned stereochemical violation penalties
+  and amino-acid-specific bonding patterns, making it impractical to generalize to
+  ligands, ions, nucleic acids, and modified residues within a single model.
 enabling_conditions:
-- Simplified pairformer trunk replacing the heavier evoformer, reducing MSA processing to four blocks
-  with inexpensive pair-weighted averaging
-- Cross-distillation from AlphaFold-Multimer v.2.3 predictions to suppress hallucinated compact structures
-  in disordered regions
-- Diffusion rollout procedure during training to generate full structures for confidence-head calibration
-  (pLDDT, PAE, PDE)
-- Three-stage training with increasing crop sizes (384 → 640 → 768 tokens) and dynamic sampling probability
-  adjustments
-- Uniform tokenization of all chemical entities (polymer sequences, residue modifications, ligand SMILES)
-  without amino-acid-specific encoding
+- Simplified pairformer trunk replacing the heavier evoformer, reducing MSA processing
+  to four blocks with inexpensive pair-weighted averaging
+- Cross-distillation from AlphaFold-Multimer v.2.3 predictions to suppress hallucinated
+  compact structures in disordered regions
+- Diffusion rollout procedure during training to generate full structures for confidence-head
+  calibration (pLDDT, PAE, PDE)
+- Three-stage training with increasing crop sizes (384 → 640 → 768 tokens) and dynamic
+  sampling probability adjustments
+- Uniform tokenization of all chemical entities (polymer sequences, residue modifications,
+  ligand SMILES) without amino-acid-specific encoding
 problem_structure:
-  objects: Sets of atoms belonging to arbitrary biomolecular entities (proteins, nucleic acids, small-molecule
-    ligands, ions, modified residues), each represented as a chemical graph with element types, bonding
-    topology, and 3D coordinates.
-  unknown: The joint 3D atomic coordinates of a multi-component biomolecular complex, plus calibrated
-    per-residue and per-pair confidence measures (pLDDT, PAE, PDE).
-  constraints: Chemical plausibility (bond lengths, angles, chirality) must hold without explicit stereochemical
-    loss functions; predictions must be equivariant to rigid-body transformations; disordered regions
-    must not produce hallucinated compact folds.
-  objective: Minimize positional error of predicted atomic coordinates relative to experimentally determined
-    structures, while maximizing calibrated confidence that correlates with actual accuracy (DockQ, RMSD).
-  regime: Complexes up to ~2,000 total residues; training data spans the full chemical diversity of the
-    Protein Data Bank, with protein–ligand interaction data far scarcer than protein-only structure data.
-  invariants: Covalent bond geometry within each chemical component; relative chain topology; residue-level
-    sequence identity; pairwise spatial relationships that determine interface quality.
+  objects: Sets of atoms belonging to arbitrary biomolecular entities (proteins, nucleic
+    acids, small-molecule ligands, ions, modified residues), each represented as a
+    chemical graph with element types, bonding topology, and 3D coordinates.
+  unknown: The joint 3D atomic coordinates of a multi-component biomolecular complex,
+    plus calibrated per-residue and per-pair confidence measures (pLDDT, PAE, PDE).
+  constraints: Chemical plausibility (bond lengths, angles, chirality) must hold without
+    explicit stereochemical loss functions; predictions must be equivariant to rigid-body
+    transformations; disordered regions must not produce hallucinated compact folds.
+  objective: Minimize positional error of predicted atomic coordinates relative to
+    experimentally determined structures, while maximizing calibrated confidence that
+    correlates with actual accuracy (DockQ, RMSD).
+  regime: Complexes up to ~2,000 total residues; training data spans the full chemical
+    diversity of the Protein Data Bank, with protein–ligand interaction data far scarcer
+    than protein-only structure data.
+  invariants: Covalent bond geometry within each chemical component; relative chain
+    topology; residue-level sequence identity; pairwise spatial relationships that
+    determine interface quality.
 failed_attempts:
-- approach: AF2's frame-and-torsion-angle structure module extended to arbitrary molecular graphs
+- approach: AF2's frame-and-torsion-angle structure module extended to arbitrary molecular
+    graphs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: AF2's structure module operated on amino-acid-specific frames and side-chain torsion
-    angles, requiring carefully tuned stereochemical violation penalties; extending this to arbitrary
-    molecular graphs would demand extensive special-casing for bonding patterns and coordinate representations,
-    making a unified model impractical.
+  why_it_failed: AF2's structure module operated on amino-acid-specific frames and
+    side-chain torsion angles, requiring carefully tuned stereochemical violation
+    penalties; extending this to arbitrary molecular graphs would demand extensive
+    special-casing for bonding patterns and coordinate representations, making a unified
+    model impractical.
   span: s:010
-- approach: Separate specialized predictors for each interaction type (docking tools, nucleic-acid predictors)
+- approach: Separate specialized predictors for each interaction type (docking tools,
+    nucleic-acid predictors)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each specialized predictor handled only its narrow domain, and no single system could
-    handle the full chemical diversity present in the Protein Data Bank within one unified architecture.
+  why_it_failed: Each specialized predictor handled only its narrow domain, and no
+    single system could handle the full chemical diversity present in the Protein
+    Data Bank within one unified architecture.
   span: s:005
 - approach: Concurrent generalist deep-learning prediction methods
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Existing generalist deep-learning attempts at biomolecular complex prediction achieved
-    accuracy below physics-inspired methods, failing to reach the regime where deep learning provides
-    a clear advantage over classical approaches.
+  why_it_failed: Existing generalist deep-learning attempts at biomolecular complex
+    prediction achieved accuracy below physics-inspired methods, failing to reach
+    the regime where deep learning provides a clear advantage over classical approaches.
   span: s:005
-- approach: AF2's confidence regression from structure module output applied to diffusion training
+- approach: AF2's confidence regression from structure module output applied to diffusion
+    training
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: AF2's confidence measures relied on regressing error directly from the structure module
-    output during training, a procedure incompatible with diffusion training where only a single denoising
-    step is trained rather than a full-structure generation, leaving confidence calibration unresolvable
-    without a new mechanism.
+  why_it_failed: AF2's confidence measures relied on regressing error directly from
+    the structure module output during training, a procedure incompatible with diffusion
+    training where only a single denoising step is trained rather than a full-structure
+    generation, leaving confidence calibration unresolvable without a new mechanism.
   span: s:014
 operator_interface:
   requires:
-  - Input entities must be tokenizable into a uniform graph of atoms with typed edges (no entity-type-specific
-    encoding required)
-  - Training data must include ground-truth coordinates at sufficient density to supervise denoising at
-    multiple noise scales
-  - A secondary generative model or oracle must be available for cross-distillation to suppress hallucination
-    in unstructured regions
+  - Input entities must be tokenizable into a uniform graph of atoms with typed edges
+    (no entity-type-specific encoding required)
+  - Training data must include ground-truth coordinates at sufficient density to supervise
+    denoising at multiple noise scales
+  - A secondary generative model or oracle must be available for cross-distillation
+    to suppress hallucination in unstructured regions
   produces:
-  - Joint 3D coordinates for all input entities in a single forward pass, with calibrated per-residue
-    and per-pair confidence scores (pLDDT, PAE, PDE)
-  - Stereochemically plausible local geometry without explicit stereochemical loss terms
+  - Joint 3D coordinates for all input entities in a single forward pass, with calibrated
+    per-residue and per-pair confidence scores (pLDDT, PAE, PDE)
+  - Stereochemically plausible local geometry without explicit stereochemical loss
+    terms
   conflicts_with:
-  - Targets requiring conformational ensembles or dynamic-state sampling (produces static structures only)
-  - Systems exceeding ~2000 total residues where atom clashes and chirality violations increase
+  - Targets requiring conformational ensembles or dynamic-state sampling (produces
+    static structures only)
+  - Systems exceeding ~2000 total residues where atom clashes and chirality violations
+    increase
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a domain-specific parametric output head (tied to one entity type''s internal
-    geometry) with a generic denoising process over raw coordinates, reducing N specialized prediction
-    sub-problems into a single unified generative task parameterized only by input tokenization.
+  abstract_form: 'Replace a domain-specific parametric output head (tied to one entity
+    type''s internal geometry) with a generic denoising process over raw coordinates,
+    reducing N specialized prediction sub-problems into a single unified generative
+    task parameterized only by input tokenization.
 
     '
-  before_state: 'A prediction system whose output module is tightly coupled to one entity type''s internal
-    parameterization (e.g., torsion angles, frames), requiring hand-crafted plausibility penalties and
-    entity-specific bonding logic; extending to new entity types demands new output heads and new loss
-    terms.
+  before_state: 'A prediction system whose output module is tightly coupled to one
+    entity type''s internal parameterization (e.g., torsion angles, frames), requiring
+    hand-crafted plausibility penalties and entity-specific bonding logic; extending
+    to new entity types demands new output heads and new loss terms.
 
     '
-  obstacle: 'The output representation is structurally incompatible with arbitrary entity types—each new
-    type requires bespoke coordinate encoding, bonding patterns, and stereochemical loss functions, making
-    a single unified model intractable without exponential special-casing.
+  obstacle: 'The output representation is structurally incompatible with arbitrary
+    entity types—each new type requires bespoke coordinate encoding, bonding patterns,
+    and stereochemical loss functions, making a single unified model intractable without
+    exponential special-casing.
 
     '
-  transformation: '(1) Strip the entity-specific output parameterization and replace it with a denoising
-    module that operates on raw atom coordinates at multiple noise scales (low noise → local geometry,
-    high noise → global structure). (2) Simplify the trunk to operate only on pair and single representations,
-    removing entity-type-specific processing. (3) Introduce cross-distillation from a secondary model
-    to teach the denoiser to produce extended (non-hallucinated) outputs in uncertain regions. (4) Introduce
-    a rollout-based confidence calibration procedure compatible with stochastic generation.
+  transformation: '(1) Strip the entity-specific output parameterization and replace
+    it with a denoising module that operates on raw atom coordinates at multiple noise
+    scales (low noise → local geometry, high noise → global structure). (2) Simplify
+    the trunk to operate only on pair and single representations, removing entity-type-specific
+    processing. (3) Introduce cross-distillation from a secondary model to teach the
+    denoiser to produce extended (non-hallucinated) outputs in uncertain regions.
+    (4) Introduce a rollout-based confidence calibration procedure compatible with
+    stochastic generation.
 
     '
-  invariant_exploited: 'Local stereochemistry and global fold are learnable at different noise scales
-    of the same denoising objective; the multi-scale noise schedule implicitly factorizes the learning
-    problem so that no explicit geometric loss or symmetry constraint is needed—the denoiser discovers
-    stereochemical validity from data at low noise levels.
+  invariant_exploited: 'Local stereochemistry and global fold are learnable at different
+    noise scales of the same denoising objective; the multi-scale noise schedule implicitly
+    factorizes the learning problem so that no explicit geometric loss or symmetry
+    constraint is needed—the denoiser discovers stereochemical validity from data
+    at low noise levels.
 
     '
-  cost_paid: '(1) Inference requires iterative denoising steps (multiple forward passes per prediction)
-    rather than a single deterministic decode. (2) Confidence calibration requires an additional mini-rollout
-    during training, increasing training compute. (3) Residual chirality violations (~4.4%) and atom clashes
-    persist despite ranking penalties, indicating the denoiser does not guarantee hard geometric constraints.
-    (4) Antibody–antigen targets require up to 1000 seeds, indicating high sampling cost for difficult
-    interfaces.
+  cost_paid: '(1) Inference requires iterative denoising steps (multiple forward passes
+    per prediction) rather than a single deterministic decode. (2) Confidence calibration
+    requires an additional mini-rollout during training, increasing training compute.
+    (3) Residual chirality violations (~4.4%) and atom clashes persist despite ranking
+    penalties, indicating the denoiser does not guarantee hard geometric constraints.
+    (4) Antibody–antigen targets require up to 1000 seeds, indicating high sampling
+    cost for difficult interfaces.
 
     '
   preconditions:
-  - All input entities must be representable as a uniform token sequence with atom-level coordinate ground
-    truth available during training
-  - Sufficient training data diversity across entity types to prevent overfitting to dominant types (addressed
-    via dynamic sampling probability adjustments)
-  - A secondary predictive model must exist to provide cross-distillation targets for hallucination suppression
-    in disordered regions
+  - All input entities must be representable as a uniform token sequence with atom-level
+    coordinate ground truth available during training
+  - Sufficient training data diversity across entity types to prevent overfitting
+    to dominant types (addressed via dynamic sampling probability adjustments)
+  - A secondary predictive model must exist to provide cross-distillation targets
+    for hallucination suppression in disordered regions
   failure_modes:
-  - When training data for a specific interaction type is extremely scarce, the unified denoiser underperforms
-    specialized predictors trained on that narrow distribution
-  - For targets with multiple stable conformational states, the denoiser collapses to a single dominant
-    state, failing to represent conformational heterogeneity
-  - For very large complexes (>2000 residues), atom clashes and chirality violations increase, suggesting
-    the denoiser's implicit stereochemical prior degrades at scale
-  - Confidence calibration via rollout may be poorly calibrated for interaction types underrepresented
-    in training, leading to overconfident incorrect predictions
+  - When training data for a specific interaction type is extremely scarce, the unified
+    denoiser underperforms specialized predictors trained on that narrow distribution
+  - For targets with multiple stable conformational states, the denoiser collapses
+    to a single dominant state, failing to represent conformational heterogeneity
+  - For very large complexes (>2000 residues), atom clashes and chirality violations
+    increase, suggesting the denoiser's implicit stereochemical prior degrades at
+    scale
+  - Confidence calibration via rollout may be poorly calibrated for interaction types
+    underrepresented in training, leading to overconfident incorrect predictions
 sources:
 - id: PMC-11168924
-  title: Accurate structure prediction of biomolecular interactions with AlphaFold 3
+  title: Accurate structure prediction of biomolecular interactions with AlphaFold
+    3
   url: https://doi.org/10.1038/s41586-024-07487-w
 solves:
 - P-accurate-structure-prediction-of-biomolecular-interactio
@@ -164,7 +185,19 @@ breaks_obstacle:
 - domain-specific-representation-lock-in
 - stereochemical-plausibility-via-handcrafted-loss
 - confidence-calibration-under-stochastic-generation
-depends_on: []
+depends_on:
+- id: PMC-4383874
+  span: s:007
+- id: PMC-5210571
+  span: s:007
+- id: PMC-6778852
+  span: s:007
+- id: PMC-7365738
+  span: s:017
+- id: PMC-3965103
+  span: s:007
+- id: PMC-10468394
+  span: s:007
 combines_with: []
 provenance:
   domain_engineer:

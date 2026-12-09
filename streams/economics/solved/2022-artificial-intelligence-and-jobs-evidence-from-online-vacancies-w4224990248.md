@@ -12,156 +12,174 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: a9f2e8e5100188ea3e50f89d869857b4a33341eabc98a2b097b8c1817de41d98
-one_sentence_insight: Establishments with higher pre-2015 AI-task exposure are significantly cutting non-AI
-  hiring while posting more AI-specific vacancies, confirming real labor displacement rather than sector
-  reshuffling.
-the_trick: Build a baseline (2010–2012) establishment-level AI exposure score by weighting three independent
-  task-based indices (Felten, Webb, Brynjolfsson) against each establishment's pre-period occupational
-  vacancy shares, then regress changes in vacancy outcomes on that pre-determined exposure with progressively
-  richer fixed effects. Exclude AI-producing sectors (NAICS 51, 54) to isolate adopters, and add Webb's
-  software-exposure index as a control to prove the effect is AI-specific rather than generic digitization.
-counterfactual: Without the task-based exposure measure, one would conflate AI adoption with general digital-technology
-  exposure; controlling for Webb's software index leaves AI-exposure coefficients virtually unchanged
-  (17.47 vs. 16.87), confirming specificity. Without establishment-level online vacancy data at fine occupational
-  granularity, the rapid heterogeneous shifts in skill demand driven by AI adoption would remain invisible
-  to traditional surveys.
+one_sentence_insight: Establishments with higher pre-2015 AI-task exposure are significantly
+  cutting non-AI hiring while posting more AI-specific vacancies, confirming real
+  labor displacement rather than sector reshuffling.
+the_trick: Build a baseline (2010–2012) establishment-level AI exposure score by weighting
+  three independent task-based indices (Felten, Webb, Brynjolfsson) against each establishment's
+  pre-period occupational vacancy shares, then regress changes in vacancy outcomes
+  on that pre-determined exposure with progressively richer fixed effects. Exclude
+  AI-producing sectors (NAICS 51, 54) to isolate adopters, and add Webb's software-exposure
+  index as a control to prove the effect is AI-specific rather than generic digitization.
+counterfactual: Without the task-based exposure measure, one would conflate AI adoption
+  with general digital-technology exposure; controlling for Webb's software index
+  leaves AI-exposure coefficients virtually unchanged (17.47 vs. 16.87), confirming
+  specificity. Without establishment-level online vacancy data at fine occupational
+  granularity, the rapid heterogeneous shifts in skill demand driven by AI adoption
+  would remain invisible to traditional surveys.
 enabling_conditions:
-- Near-universe panel of online US vacancies from Burning Glass (2010 onward) with establishment identity,
-  six-digit SOC occupation codes, and skill-level text at sufficient scale
-- Three independent task-based AI exposure indices (Felten et al., Webb, Brynjolfsson et al.) computed
-  at the occupation level, enabling cross-validation
-- Pre-determined baseline occupational shares (2010–2012) that are uncorrelated with subsequent AI adoption
-  shocks, enabling quasi-experimental identification
-- Ability to exclude AI-producing sectors (NAICS 51, 54) to cleanly separate AI suppliers from AI adopters
+- Near-universe panel of online US vacancies from Burning Glass (2010 onward) with
+  establishment identity, six-digit SOC occupation codes, and skill-level text at
+  sufficient scale
+- Three independent task-based AI exposure indices (Felten et al., Webb, Brynjolfsson
+  et al.) computed at the occupation level, enabling cross-validation
+- Pre-determined baseline occupational shares (2010–2012) that are uncorrelated with
+  subsequent AI adoption shocks, enabling quasi-experimental identification
+- Ability to exclude AI-producing sectors (NAICS 51, 54) to cleanly separate AI suppliers
+  from AI adopters
 problem_structure:
-  objects: Establishments indexed by e, each with a baseline occupational mix (2010–2012 vacancy shares
-    across six-digit SOC codes), a task-based AI exposure score aggregated from three independent indices,
-    and time-varying vacancy outcomes (AI vs. non-AI postings, skill composition).
-  unknown: The causal effect β of AI exposure on changes in establishment-level hiring outcomes—specifically
-    the displacement of non-AI vacancies and reallocation of skill demand—between two time windows (2010–2012
-    vs. 2016–2018).
-  constraints: AI adoption is not randomly assigned; naive comparisons are confounded by pre-existing
-    differences in industry, firm size, and local labor markets. Exposure must be measured at the task
-    level and aggregated through occupational structure. Baseline exposure must be predetermined (pre-2015)
-    to avoid reverse causality. AI-producing sectors must be excluded to isolate adopters.
-  objective: Identify and estimate the causal displacement effect of AI on non-AI labor demand at the
-    establishment level, validated against generic digitization, and connect the empirical pattern to
-    a task-based production model where displacement and productivity effects scale proportionally to
-    exposure.
-  regime: US labor market, 2010–2018, establishment-level panel drawn from near-universe online vacancy
-    data; cross-sectional variation across commuting zones, industries, and firm sizes with within-firm
-    longitudinal comparison.
-  invariants: Baseline (2010–2012) occupational shares are fixed and pre-determined; the AI exposure score
-    is constructed solely from pre-period data and does not absorb post-period shocks. The task-based
-    production model implies displacement and productivity effects scale linearly with exposure, providing
-    a structural anchor for the reduced-form estimates.
+  objects: Establishments indexed by e, each with a baseline occupational mix (2010–2012
+    vacancy shares across six-digit SOC codes), a task-based AI exposure score aggregated
+    from three independent indices, and time-varying vacancy outcomes (AI vs. non-AI
+    postings, skill composition).
+  unknown: The causal effect β of AI exposure on changes in establishment-level hiring
+    outcomes—specifically the displacement of non-AI vacancies and reallocation of
+    skill demand—between two time windows (2010–2012 vs. 2016–2018).
+  constraints: AI adoption is not randomly assigned; naive comparisons are confounded
+    by pre-existing differences in industry, firm size, and local labor markets. Exposure
+    must be measured at the task level and aggregated through occupational structure.
+    Baseline exposure must be predetermined (pre-2015) to avoid reverse causality.
+    AI-producing sectors must be excluded to isolate adopters.
+  objective: Identify and estimate the causal displacement effect of AI on non-AI
+    labor demand at the establishment level, validated against generic digitization,
+    and connect the empirical pattern to a task-based production model where displacement
+    and productivity effects scale proportionally to exposure.
+  regime: US labor market, 2010–2018, establishment-level panel drawn from near-universe
+    online vacancy data; cross-sectional variation across commuting zones, industries,
+    and firm sizes with within-firm longitudinal comparison.
+  invariants: Baseline (2010–2012) occupational shares are fixed and pre-determined;
+    the AI exposure score is constructed solely from pre-period data and does not
+    absorb post-period shocks. The task-based production model implies displacement
+    and productivity effects scale linearly with exposure, providing a structural
+    anchor for the reduced-form estimates.
 failed_attempts:
-- approach: Industry-level automation studies (e.g., Graetz and Michaels 2019) applied to AI
+- approach: Industry-level automation studies (e.g., Graetz and Michaels 2019) applied
+    to AI
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Industry-level variation cannot isolate AI-specific effects from broader sector trends;
-    far fewer studies examined AI specifically, and industry aggregation masks the establishment-level
-    heterogeneity in occupational exposure that drives displacement.
+  why_it_failed: Industry-level variation cannot isolate AI-specific effects from
+    broader sector trends; far fewer studies examined AI specifically, and industry
+    aggregation masks the establishment-level heterogeneity in occupational exposure
+    that drives displacement.
   span: s:006
-- approach: Existing AI indices (Felten, Webb, Brynjolfsson) used without linking to establishment-level
-    hiring outcomes
+- approach: Existing AI indices (Felten, Webb, Brynjolfsson) used without linking
+    to establishment-level hiring outcomes
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Each index was computed on different assumptions about AI capabilities and had never
-    been connected to actual establishment-level hiring data, leaving a gap between theoretical task exposure
-    and observed labor-market outcomes.
+  why_it_failed: Each index was computed on different assumptions about AI capabilities
+    and had never been connected to actual establishment-level hiring data, leaving
+    a gap between theoretical task exposure and observed labor-market outcomes.
   span: s:004
-- approach: Traditional survey-based data sources for measuring AI-driven skill demand shifts
+- approach: Traditional survey-based data sources for measuring AI-driven skill demand
+    shifts
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Traditional surveys could not capture the near-universe of hiring activity at fine occupational
-    and skill granularity, missing the rapid heterogeneous shifts in skill demand that characterize AI
-    adoption in real time.
+  why_it_failed: Traditional surveys could not capture the near-universe of hiring
+    activity at fine occupational and skill granularity, missing the rapid heterogeneous
+    shifts in skill demand that characterize AI adoption in real time.
   span: s:012
-- approach: Naive comparison of AI-using vs. non-AI-using establishments without pre-determined exposure
-    controls
+- approach: Naive comparison of AI-using vs. non-AI-using establishments without pre-determined
+    exposure controls
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: AI adoption is not randomly assigned across firms, so naive comparisons are confounded
-    by pre-existing differences in industry, firm size, and local labor markets, making it impossible
-    to attribute hiring changes causally to AI exposure.
+  why_it_failed: AI adoption is not randomly assigned across firms, so naive comparisons
+    are confounded by pre-existing differences in industry, firm size, and local labor
+    markets, making it impossible to attribute hiring changes causally to AI exposure.
   span: s:016
 operator_interface:
   requires:
-  - A pre-treatment baseline period with stable unit-level composition shares (occupational, product,
-    or task mix) that can serve as predetermined weights
-  - A panel dataset linking unit identity to fine-grained activity codes at sufficient scale to compute
-    composition-weighted exposure scores
-  - At least two independent exposure indices built on different assumptions, enabling cross-validation
-    of the exposure measure
-  - Exclusion of units that produce the treatment technology, to isolate adopters from suppliers
+  - A pre-treatment baseline period with stable unit-level composition shares (occupational,
+    product, or task mix) that can serve as predetermined weights
+  - A panel dataset linking unit identity to fine-grained activity codes at sufficient
+    scale to compute composition-weighted exposure scores
+  - At least two independent exposure indices built on different assumptions, enabling
+    cross-validation of the exposure measure
+  - Exclusion of units that produce the treatment technology, to isolate adopters
+    from suppliers
   produces:
-  - A quasi-experimental treatment-intensity measure (baseline exposure score) uncorrelated with post-treatment
-    shocks conditional on fixed effects
-  - Decomposition of aggregate outcome change into displacement and productivity components proportional
-    to exposure
-  - Robustness evidence distinguishing treatment-specific effects from generic confounders via orthogonal
-    control indices
+  - A quasi-experimental treatment-intensity measure (baseline exposure score) uncorrelated
+    with post-treatment shocks conditional on fixed effects
+  - Decomposition of aggregate outcome change into displacement and productivity components
+    proportional to exposure
+  - Robustness evidence distinguishing treatment-specific effects from generic confounders
+    via orthogonal control indices
   conflicts_with:
-  - When baseline composition shares are themselves on a differential pre-trend, the predetermined-exposure
-    assumption fails and estimates are confounded by selection
-  - When the treatment index is forward-looking (captures future rather than current capability), the
-    realized-treatment link breaks and estimates lose robustness
-  - When displacement is fully offset by reallocation across units, the operator detects no aggregate-level
-    signal despite establishment-level effects
+  - When baseline composition shares are themselves on a differential pre-trend, the
+    predetermined-exposure assumption fails and estimates are confounded by selection
+  - When the treatment index is forward-looking (captures future rather than current
+    capability), the realized-treatment link breaks and estimates lose robustness
+  - When displacement is fully offset by reallocation across units, the operator detects
+    no aggregate-level signal despite establishment-level effects
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Construct a predetermined, composition-weighted treatment-intensity score from a baseline
-    period, then regress post-period outcome changes on that score with progressively richer fixed effects
-    and orthogonal nuisance controls to isolate a treatment-specific causal effect from confounded adoption.
+  abstract_form: 'Construct a predetermined, composition-weighted treatment-intensity
+    score from a baseline period, then regress post-period outcome changes on that
+    score with progressively richer fixed effects and orthogonal nuisance controls
+    to isolate a treatment-specific causal effect from confounded adoption.
 
     '
-  before_state: 'A panel of units observed at two time points, each with a known baseline composition
-    over fine-grained activity categories, and a set of candidate treatment-exposure indices computed
-    at the category level but not yet linked to unit-level outcomes. Treatment adoption is non-random
-    and confounded by unit characteristics.
+  before_state: 'A panel of units observed at two time points, each with a known baseline
+    composition over fine-grained activity categories, and a set of candidate treatment-exposure
+    indices computed at the category level but not yet linked to unit-level outcomes.
+    Treatment adoption is non-random and confounded by unit characteristics.
 
     '
-  obstacle: 'Treatment adoption is endogenous—units that adopt differ systematically in pre-existing characteristics—so
-    naive comparisons conflate treatment effects with selection. Additionally, the treatment may be confounded
-    with a broader technological shift, making it impossible to attribute effects to the specific treatment
-    without an orthogonal control.
+  obstacle: 'Treatment adoption is endogenous—units that adopt differ systematically
+    in pre-existing characteristics—so naive comparisons conflate treatment effects
+    with selection. Additionally, the treatment may be confounded with a broader technological
+    shift, making it impossible to attribute effects to the specific treatment without
+    an orthogonal control.
 
     '
-  transformation: '(1) Aggregate category-level exposure indices to unit level using baseline-period composition
-    shares as fixed weights, yielding a predetermined intensity measure. (2) Exclude units that produce
-    the treatment to isolate adopters. (3) Regress changes in outcomes on the predetermined intensity
-    with progressively richer fixed effects (industry, size, geography, unit). (4) Add an orthogonal nuisance-exposure
-    index as an additional control to verify specificity.
+  transformation: '(1) Aggregate category-level exposure indices to unit level using
+    baseline-period composition shares as fixed weights, yielding a predetermined
+    intensity measure. (2) Exclude units that produce the treatment to isolate adopters.
+    (3) Regress changes in outcomes on the predetermined intensity with progressively
+    richer fixed effects (industry, size, geography, unit). (4) Add an orthogonal
+    nuisance-exposure index as an additional control to verify specificity.
 
     '
-  invariant_exploited: 'Temporal precedence invariance: baseline-period composition shares are fixed before
-    any post-treatment shock, so the exposure score is uncorrelated with future unit-level shocks conditional
-    on fixed effects—functioning as a continuous instrumental variable whose exclusion restriction is
-    tested by the orthogonal nuisance control.
+  invariant_exploited: 'Temporal precedence invariance: baseline-period composition
+    shares are fixed before any post-treatment shock, so the exposure score is uncorrelated
+    with future unit-level shocks conditional on fixed effects—functioning as a continuous
+    instrumental variable whose exclusion restriction is tested by the orthogonal
+    nuisance control.
 
     '
-  cost_paid: 'Requires a sufficiently long and granular panel to compute stable baseline composition shares;
-    excludes treatment-producing units (reducing sample); assumes no differential pre-trends in composition
-    shares; the orthogonal nuisance control absorbs some genuine treatment variance if the two indices
-    are correlated, potentially attenuating estimates.
+  cost_paid: 'Requires a sufficiently long and granular panel to compute stable baseline
+    composition shares; excludes treatment-producing units (reducing sample); assumes
+    no differential pre-trends in composition shares; the orthogonal nuisance control
+    absorbs some genuine treatment variance if the two indices are correlated, potentially
+    attenuating estimates.
 
     '
   preconditions:
-  - Baseline period must be long enough to produce stable composition-share estimates per unit
-  - At least two independent exposure indices on different theoretical assumptions must be available for
-    cross-validation
+  - Baseline period must be long enough to produce stable composition-share estimates
+    per unit
+  - At least two independent exposure indices on different theoretical assumptions
+    must be available for cross-validation
   - Treatment-producing units must be identifiable and excludable
-  - Outcome variables must be measurable at both time points with consistent unit identity
+  - Outcome variables must be measurable at both time points with consistent unit
+    identity
   failure_modes:
-  - Units with high baseline exposure were already on differential growth trajectories before the baseline
-    period, violating the predetermined-exposure assumption
-  - The exposure index is forward-looking rather than capability-based, so it measures potential rather
-    than realized treatment and produces non-robust estimates
-  - Treatment effects are fully mediated by cross-unit reallocation, making them invisible at the aggregate
-    level despite being detectable at the unit level
-  - The orthogonal nuisance control is highly correlated with the primary exposure index, making it impossible
-    to distinguish treatment-specific from generic effects
+  - Units with high baseline exposure were already on differential growth trajectories
+    before the baseline period, violating the predetermined-exposure assumption
+  - The exposure index is forward-looking rather than capability-based, so it measures
+    potential rather than realized treatment and produces non-robust estimates
+  - Treatment effects are fully mediated by cross-unit reallocation, making them invisible
+    at the aggregate level despite being detectable at the unit level
+  - The orthogonal nuisance control is highly correlated with the primary exposure
+    index, making it impossible to distinguish treatment-specific from generic effects
 sources:
 - id: W4224990248
   title: 'Artificial Intelligence and Jobs: Evidence from Online Vacancies'
@@ -175,7 +193,19 @@ uses:
 breaks_obstacle:
 - confounded-treatment-adoption
 - aggregate-level-invisibility-of-displacement
-depends_on: []
+depends_on:
+- id: W2149530077
+  span: s:011
+- id: W2145038697
+  span: s:011
+- id: W2123627601
+  span: s:011
+- id: PMC-9605864
+  span: s:011
+- id: W2887416572
+  span: s:011
+- id: ARXIV-2110.02755
+  span: s:011
 combines_with: []
 provenance:
   memory_snapshot_sha: 00090290309b

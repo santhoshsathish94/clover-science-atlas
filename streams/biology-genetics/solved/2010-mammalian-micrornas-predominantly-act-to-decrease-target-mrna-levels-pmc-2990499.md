@@ -12,142 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1f8d53879f1824f2921947bab27203f8462f70faf5282cf295b7b75de4abb91a
-one_sentence_insight: MicroRNA repression of target genes is driven predominantly (≥84%) by mRNA destabilization
-  rather than translational repression, overturning the prevailing model.
-the_trick: Ribosome profiling captures the exact positions of translating ribosomes on mRNAs at subcodon
-  resolution, yielding ribosome-footprint counts that are directly comparable to mRNA-Seq counts at the
-  same time point. By subtracting the log2-fold change in mRNA-Seq tags from the log2-fold change in RPFs,
-  the residual isolates the translational-efficiency component, cleanly partitioning total repression
-  into mRNA-destabilization versus translational-repression fractions.
-counterfactual: Without ribosome profiling, proteomics preferentially examines highly expressed proteins
-  whose repression dynamics may differ from modestly expressed genes, and proteomic measurements integrate
-  changes over an extended period of protein synthesis, distorting the correspondence between mRNA destabilization
-  and protein decreases. This temporal smearing makes it impossible to cleanly separate mRNA-level from
-  translation-level contributions at a single steady-state snapshot.
+one_sentence_insight: MicroRNA repression of target genes is driven predominantly
+  (≥84%) by mRNA destabilization rather than translational repression, overturning
+  the prevailing model.
+the_trick: Ribosome profiling captures the exact positions of translating ribosomes
+  on mRNAs at subcodon resolution, yielding ribosome-footprint counts that are directly
+  comparable to mRNA-Seq counts at the same time point. By subtracting the log2-fold
+  change in mRNA-Seq tags from the log2-fold change in RPFs, the residual isolates
+  the translational-efficiency component, cleanly partitioning total repression into
+  mRNA-destabilization versus translational-repression fractions.
+counterfactual: Without ribosome profiling, proteomics preferentially examines highly
+  expressed proteins whose repression dynamics may differ from modestly expressed
+  genes, and proteomic measurements integrate changes over an extended period of protein
+  synthesis, distorting the correspondence between mRNA destabilization and protein
+  decreases. This temporal smearing makes it impossible to cleanly separate mRNA-level
+  from translation-level contributions at a single steady-state snapshot.
 enabling_conditions:
-- Cycloheximide arrest of translating ribosomes to freeze ribosome positions before RNase digestion
-- Subcodon-resolution RPF sequencing via Illumina high-throughput sequencing of ~30-nt footprint fragments
-- Paired mRNA-Seq and RPF quantification from the same samples enabling log2-fold-change subtraction
-- Three independent experimental systems (ectopic miR-155, ectopic miR-1, endogenous mir-223 knockout)
-  for cross-validation
-- pSILAC proteomics to identify a high-confidence subset of true targets for focused analysis
+- Cycloheximide arrest of translating ribosomes to freeze ribosome positions before
+  RNase digestion
+- Subcodon-resolution RPF sequencing via Illumina high-throughput sequencing of ~30-nt
+  footprint fragments
+- Paired mRNA-Seq and RPF quantification from the same samples enabling log2-fold-change
+  subtraction
+- Three independent experimental systems (ectopic miR-155, ectopic miR-1, endogenous
+  mir-223 knockout) for cross-validation
+- pSILAC proteomics to identify a high-confidence subset of true targets for focused
+  analysis
 problem_structure:
-  objects: Endogenous ~22-nucleotide microRNAs, their mRNA targets identified by 3'UTR seed-match sites,
-    ribosome-footprint counts (RPFs) per gene, poly(A)-selected mRNA-Seq tag counts per gene, and proteomics-measured
-    protein abundance changes.
-  unknown: The relative fraction of miRNA-mediated repression attributable to mRNA destabilization versus
-    translational repression, for both ectopic and endogenous regulatory interactions.
-  constraints: Each miRNA targets hundreds of genes; mRNA decreases are associated with poly(A)-tail shortening;
-    deadenylated transcripts in somatic cells are not translated but rapidly decapped and degraded; measurements
-    must account for temporal integration effects in proteomic data versus snapshot mRNA data.
-  objective: Quantitatively partition total miRNA-dependent repression into mRNA-level and translation-level
-    components using directly comparable, same-time-point measurements.
-  regime: Mammalian somatic cells at steady-state post-transfection or post-knockout time points (12–32
-    hours), covering thousands of genes expressed at low-to-moderate levels, with ≥100 RPFs and ≥100 mRNA-Seq
-    tags per gene for reliable quantification.
-  invariants: The 3-nucleotide periodicity of RPFs along the ORF (reflecting ribosome stepping) is conserved;
-    RPF density peaks at start and stop codons; the identity ΔTE = ΔRPF − ΔmRNA holds as a definitional
-    decomposition of translational efficiency change.
+  objects: Endogenous ~22-nucleotide microRNAs, their mRNA targets identified by 3'UTR
+    seed-match sites, ribosome-footprint counts (RPFs) per gene, poly(A)-selected
+    mRNA-Seq tag counts per gene, and proteomics-measured protein abundance changes.
+  unknown: The relative fraction of miRNA-mediated repression attributable to mRNA
+    destabilization versus translational repression, for both ectopic and endogenous
+    regulatory interactions.
+  constraints: Each miRNA targets hundreds of genes; mRNA decreases are associated
+    with poly(A)-tail shortening; deadenylated transcripts in somatic cells are not
+    translated but rapidly decapped and degraded; measurements must account for temporal
+    integration effects in proteomic data versus snapshot mRNA data.
+  objective: Quantitatively partition total miRNA-dependent repression into mRNA-level
+    and translation-level components using directly comparable, same-time-point measurements.
+  regime: Mammalian somatic cells at steady-state post-transfection or post-knockout
+    time points (12–32 hours), covering thousands of genes expressed at low-to-moderate
+    levels, with ≥100 RPFs and ≥100 mRNA-Seq tags per gene for reliable quantification.
+  invariants: The 3-nucleotide periodicity of RPFs along the ORF (reflecting ribosome
+    stepping) is conserved; RPF density peaks at start and stop codons; the identity
+    ΔTE = ΔRPF − ΔmRNA holds as a definitional decomposition of translational efficiency
+    change.
 failed_attempts:
-- approach: Proteomics-based measurement of miRNA repression (pSILAC and related high-throughput quantitative
-    proteomics)
+- approach: Proteomics-based measurement of miRNA repression (pSILAC and related high-throughput
+    quantitative proteomics)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Proteomic data measures differences integrated over an extended period of protein synthesis,
-    so if mRNA levels or miRNA activities change during that window, the correspondence between mRNA destabilization
-    and protein decreases becomes distorted, making it impossible to cleanly attribute repression to either
+  why_it_failed: Proteomic data measures differences integrated over an extended period
+    of protein synthesis, so if mRNA levels or miRNA activities change during that
+    window, the correspondence between mRNA destabilization and protein decreases
+    becomes distorted, making it impossible to cleanly attribute repression to either
     mechanism.
   span: s:005
 - approach: mRNA microarray analysis of miRNA targets
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: mRNA-array experiments revealed that miRNAs decrease target mRNA levels, but the magnitude
-    of destabilization was usually quite modest, which bolstered the lingering notion that most repression
-    occurs through translational repression and that monitoring mRNA destabilization might miss many targets
-    downregulated without detectable mRNA changes.
+  why_it_failed: mRNA-array experiments revealed that miRNAs decrease target mRNA
+    levels, but the magnitude of destabilization was usually quite modest, which bolstered
+    the lingering notion that most repression occurs through translational repression
+    and that monitoring mRNA destabilization might miss many targets downregulated
+    without detectable mRNA changes.
   span: s:004
-- approach: Attribution of mRNA-protein discrepancies to measurement noise or pre-steady-state complications
+- approach: Attribution of mRNA-protein discrepancies to measurement noise or pre-steady-state
+    complications
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Differences between protein and mRNA changes were dismissed as measurement noise or complications
-    from comparing single-time-point mRNA-array data against proteomic data integrated over extended protein
-    synthesis periods, leaving the dominant repression mechanism unresolved.
+  why_it_failed: Differences between protein and mRNA changes were dismissed as measurement
+    noise or complications from comparing single-time-point mRNA-array data against
+    proteomic data integrated over extended protein synthesis periods, leaving the
+    dominant repression mechanism unresolved.
   span: s:005
 operator_interface:
   requires:
-  - Two co-registered measurements of the same entity via distinct molecular readouts, each quantifiable
-    at single-entity resolution across a large population
-  - Ability to introduce or ablate a specific regulatory factor in a controlled system to isolate its
-    causal effect
-  - A measurable molecular intermediate whose change can be arithmetically subtracted from the total observed
-    effect to yield a residual component
+  - Two co-registered measurements of the same entity via distinct molecular readouts,
+    each quantifiable at single-entity resolution across a large population
+  - Ability to introduce or ablate a specific regulatory factor in a controlled system
+    to isolate its causal effect
+  - A measurable molecular intermediate whose change can be arithmetically subtracted
+    from the total observed effect to yield a residual component
   produces:
-  - A quantitative decomposition of total regulatory effect into two additive components (one attributable
-    to the measured intermediate, one residual), with the dominant component identified
-  - Per-entity effect fractions valid across a wide dynamic range of expression levels, not restricted
-    to highly expressed entities
+  - A quantitative decomposition of total regulatory effect into two additive components
+    (one attributable to the measured intermediate, one residual), with the dominant
+    component identified
+  - Per-entity effect fractions valid across a wide dynamic range of expression levels,
+    not restricted to highly expressed entities
   conflicts_with:
-  - When the measured intermediate is itself confounded by compartmentalization or sequestration away
-    from the regulatory machinery, the residual component may be inflated without reflecting a true alternative
-    mechanism
-  - When the regulatory factor acts on entities below the detection threshold of either readout, the decomposition
-    is undefined for those entities
+  - When the measured intermediate is itself confounded by compartmentalization or
+    sequestration away from the regulatory machinery, the residual component may be
+    inflated without reflecting a true alternative mechanism
+  - When the regulatory factor acts on entities below the detection threshold of either
+    readout, the decomposition is undefined for those entities
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Decompose a total observed effect into a component explained by a measured intermediate
-    variable and a residual component, by subtracting the intermediate''s log-scale change from the total
-    log-scale change, thereby reparameterizing the effect into two additive, independently measurable
-    parts.
+  abstract_form: 'Decompose a total observed effect into a component explained by
+    a measured intermediate variable and a residual component, by subtracting the
+    intermediate''s log-scale change from the total log-scale change, thereby reparameterizing
+    the effect into two additive, independently measurable parts.
 
     '
-  before_state: 'A regulatory factor is introduced or removed; a downstream aggregate output (e.g., product
-    abundance) is observed to decrease, but the relative contributions of two candidate mechanisms—reduced
-    production rate versus reduced molecular intermediate level—are unknown and conflated in the aggregate
-    measurement.
+  before_state: 'A regulatory factor is introduced or removed; a downstream aggregate
+    output (e.g., product abundance) is observed to decrease, but the relative contributions
+    of two candidate mechanisms—reduced production rate versus reduced molecular intermediate
+    level—are unknown and conflated in the aggregate measurement.
 
     '
-  obstacle: 'The aggregate output measurement integrates effects over an extended time window and preferentially
-    detects highly abundant entities, making it impossible to disentangle whether the output decrease
-    is driven by the measured intermediate or by an unmeasured parallel mechanism; prior single-readout
-    comparisons are distorted by temporal integration and expression-level bias.
+  obstacle: 'The aggregate output measurement integrates effects over an extended
+    time window and preferentially detects highly abundant entities, making it impossible
+    to disentangle whether the output decrease is driven by the measured intermediate
+    or by an unmeasured parallel mechanism; prior single-readout comparisons are distorted
+    by temporal integration and expression-level bias.
 
     '
-  transformation: 'Simultaneously measure two co-registered readouts of the same entity at a single time
-    point (one capturing the molecular intermediate, one capturing the aggregate output proxy), compute
-    the log-scale change in each, and define the residual as the difference between the two log-scale
-    changes; the fraction of total effect attributable to the intermediate is the ratio of the intermediate''s
+  transformation: 'Simultaneously measure two co-registered readouts of the same entity
+    at a single time point (one capturing the molecular intermediate, one capturing
+    the aggregate output proxy), compute the log-scale change in each, and define
+    the residual as the difference between the two log-scale changes; the fraction
+    of total effect attributable to the intermediate is the ratio of the intermediate''s
     log-change to the total log-change.
 
     '
-  invariant_exploited: 'Additive decomposition identity in log-space: if total output change equals intermediate
-    change plus residual change (Δoutput = Δintermediate + Δresidual), then the residual isolates the
-    component not explained by the intermediate, and the ratio Δintermediate / Δoutput gives the fractional
-    attribution—valid because both readouts are measured at the same steady-state time point, eliminating
-    temporal integration distortion.
+  invariant_exploited: 'Additive decomposition identity in log-space: if total output
+    change equals intermediate change plus residual change (Δoutput = Δintermediate
+    + Δresidual), then the residual isolates the component not explained by the intermediate,
+    and the ratio Δintermediate / Δoutput gives the fractional attribution—valid because
+    both readouts are measured at the same steady-state time point, eliminating temporal
+    integration distortion.
 
     '
-  cost_paid: 'Requires two independent high-throughput measurements per entity (increasing experimental
-    cost and requiring ≥100 reads per gene for quantification); the residual component is sensitive to
-    measurement noise in either readout, and entities below the detection threshold of either measurement
-    are excluded from the decomposition.
+  cost_paid: 'Requires two independent high-throughput measurements per entity (increasing
+    experimental cost and requiring ≥100 reads per gene for quantification); the residual
+    component is sensitive to measurement noise in either readout, and entities below
+    the detection threshold of either measurement are excluded from the decomposition.
 
     '
   preconditions:
-  - Both readouts must be quantifiable at single-entity resolution across a large population (thousands
-    of entities) with sufficient counts for reliable log-scale fold-change estimation
-  - The regulatory perturbation must be cleanly introduced or ablated so that control and treatment differ
-    only in the presence of the regulatory factor
-  - The system must be at or near steady state so that the two readouts reflect the same temporal snapshot,
-    avoiding integration-window distortion
+  - Both readouts must be quantifiable at single-entity resolution across a large
+    population (thousands of entities) with sufficient counts for reliable log-scale
+    fold-change estimation
+  - The regulatory perturbation must be cleanly introduced or ablated so that control
+    and treatment differ only in the presence of the regulatory factor
+  - The system must be at or near steady state so that the two readouts reflect the
+    same temporal snapshot, avoiding integration-window distortion
   failure_modes:
-  - If the molecular intermediate is partially sequestered in a compartment inaccessible to the regulatory
-    machinery, the measured intermediate change underestimates the true regulatory effect, inflating the
-    residual and falsely suggesting an alternative mechanism
-  - If the aggregate output readout preferentially detects only highly abundant entities (as proteomics
-    does), the decomposition is biased toward those entities and may not generalize to the full population
-  - If the regulatory factor acts through a mechanism that changes the intermediate's molecular form (e.g.,
-    poly(A)-tail shortening) without changing its total abundance, the intermediate readout may miss the
-    change entirely, collapsing the decomposition
+  - If the molecular intermediate is partially sequestered in a compartment inaccessible
+    to the regulatory machinery, the measured intermediate change underestimates the
+    true regulatory effect, inflating the residual and falsely suggesting an alternative
+    mechanism
+  - If the aggregate output readout preferentially detects only highly abundant entities
+    (as proteomics does), the decomposition is biased toward those entities and may
+    not generalize to the full population
+  - If the regulatory factor acts through a mechanism that changes the intermediate's
+    molecular form (e.g., poly(A)-tail shortening) without changing its total abundance,
+    the intermediate readout may miss the change entirely, collapsing the decomposition
 sources:
 - id: PMC-2990499
   title: Mammalian microRNAs predominantly act to decrease target mRNA levels
@@ -158,7 +179,11 @@ uses:
 - rna-programmable-target-recognition
 breaks_obstacle:
 - noisy-per-unit-variance-from-few-replicates
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:034
+- id: W2168909179
+  span: s:034
 combines_with: []
 provenance:
   memory_snapshot_sha: e6e6a188e132

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2508.08241
 kind: solved_problem
-title: 'BeyondMimic: From motion tracking to versatile humanoid control via guided diffusion'
+title: 'BeyondMimic: From motion tracking to versatile humanoid control via guided
+  diffusion'
 year: 2026
 streams:
 - computer-science
@@ -12,169 +13,195 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d512b2b50db102ce3ecac6bcf930cdef6b0d5e46ff9c608dad3ad62a1e5ac566
-one_sentence_insight: A compact three-term RL tracking recipe with principled actuation modeling scales
-  to hundreds of agile humanoid skills, and a latent diffusion layer composes them zero-shot at test time.
-the_trick: Instead of heavy domain randomization and motion-specific reward engineering, the authors carefully
-  model robot actuation from classical mechanics and minimize deployment discrepancies like delays, applying
-  randomization only to truly uncertain physical properties. This yields a single RL formulation with
-  just three regularization terms and shared hyperparameters that tracks radically diverse motions—cartwheels,
-  spin-kicks, sprinting—without per-motion tuning. A latent state-action diffusion model trained on these
-  skills then enables classifier-guided optimization toward arbitrary objectives at inference time, composing
-  skills zero-shot.
-counterfactual: Without the diffusion-based online optimization layer, the system remains a high-quality
-  motion tracker but cannot compose skills for unseen tasks—each new goal would require retraining or
-  task-specific policy optimization, reverting to the motion-specific tuning bottleneck that prior methods
-  suffered. Without the principled actuation modeling, the compact three-term RL formulation would not
-  transfer across such diverse motions, and per-motion reward tuning would be unavoidable.
+one_sentence_insight: A compact three-term RL tracking recipe with principled actuation
+  modeling scales to hundreds of agile humanoid skills, and a latent diffusion layer
+  composes them zero-shot at test time.
+the_trick: Instead of heavy domain randomization and motion-specific reward engineering,
+  the authors carefully model robot actuation from classical mechanics and minimize
+  deployment discrepancies like delays, applying randomization only to truly uncertain
+  physical properties. This yields a single RL formulation with just three regularization
+  terms and shared hyperparameters that tracks radically diverse motions—cartwheels,
+  spin-kicks, sprinting—without per-motion tuning. A latent state-action diffusion
+  model trained on these skills then enables classifier-guided optimization toward
+  arbitrary objectives at inference time, composing skills zero-shot.
+counterfactual: Without the diffusion-based online optimization layer, the system
+  remains a high-quality motion tracker but cannot compose skills for unseen tasks—each
+  new goal would require retraining or task-specific policy optimization, reverting
+  to the motion-specific tuning bottleneck that prior methods suffered. Without the
+  principled actuation modeling, the compact three-term RL formulation would not transfer
+  across such diverse motions, and per-motion reward tuning would be unavoidable.
 enabling_conditions:
-- Principled classical-mechanics actuation modeling that minimizes sim-to-real deployment discrepancies
-  (delays, friction) before applying domain randomization
-- Anchor-relative tracking transform (yaw-aligned, height-preserving) that tolerates global drift while
-  preserving motion style
-- A sufficiently diverse motion dataset (~2.5 hours of unlabeled human motion) to train a multimodal latent
-  diffusion model covering the skill repertoire
-- Shared hyperparameters and only three regularization terms, making the RL recipe scalable without motion-specific
-  tuning
+- Principled classical-mechanics actuation modeling that minimizes sim-to-real deployment
+  discrepancies (delays, friction) before applying domain randomization
+- Anchor-relative tracking transform (yaw-aligned, height-preserving) that tolerates
+  global drift while preserving motion style
+- A sufficiently diverse motion dataset (~2.5 hours of unlabeled human motion) to
+  train a multimodal latent diffusion model covering the skill repertoire
+- Shared hyperparameters and only three regularization terms, making the RL recipe
+  scalable without motion-specific tuning
 problem_structure:
-  objects: High-dimensional robot state (dozens of joints plus floating base), reference human motion
-    trajectories, latent state-action sequences, and task-specific cost functions defined on future states
-    and actions.
-  unknown: A policy mapping robot observations to joint torques that tracks diverse reference motions
-    naturally, plus a latent diffusion model whose denoising process can be guided toward arbitrary downstream
-    objectives without retraining.
-  constraints: Robot must respect physical contact dynamics, torque limits, and balance; anchor-relative
-    tracking must preserve rigid-body offsets and height; diffusion guidance must operate within a 0.64-second
-    prediction horizon; all motions share a single set of RL hyperparameters.
-  objective: Minimize motion-tracking error (pose and velocity) across hundreds of diverse skills with
-    a single RL formulation, then minimize task-specific costs via gradient-based guidance through the
-    diffusion denoising process at inference time.
-  regime: High-dimensional (dozens of DOF), contact-rich, underactuated floating-base control with sim-to-real
-    transfer; diffusion operates in a short-horizon reactive regime (~0.64 s prediction).
-  invariants: Rigid-body offset magnitudes are preserved under the anchor-relative transform; height offsets
-    relative to the anchor are invariant; the three regularization terms remain fixed across all motions;
-    the diffusion model's learned gradient fields are invariant to downstream task costs.
+  objects: High-dimensional robot state (dozens of joints plus floating base), reference
+    human motion trajectories, latent state-action sequences, and task-specific cost
+    functions defined on future states and actions.
+  unknown: A policy mapping robot observations to joint torques that tracks diverse
+    reference motions naturally, plus a latent diffusion model whose denoising process
+    can be guided toward arbitrary downstream objectives without retraining.
+  constraints: Robot must respect physical contact dynamics, torque limits, and balance;
+    anchor-relative tracking must preserve rigid-body offsets and height; diffusion
+    guidance must operate within a 0.64-second prediction horizon; all motions share
+    a single set of RL hyperparameters.
+  objective: Minimize motion-tracking error (pose and velocity) across hundreds of
+    diverse skills with a single RL formulation, then minimize task-specific costs
+    via gradient-based guidance through the diffusion denoising process at inference
+    time.
+  regime: High-dimensional (dozens of DOF), contact-rich, underactuated floating-base
+    control with sim-to-real transfer; diffusion operates in a short-horizon reactive
+    regime (~0.64 s prediction).
+  invariants: Rigid-body offset magnitudes are preserved under the anchor-relative
+    transform; height offsets relative to the anchor are invariant; the three regularization
+    terms remain fixed across all motions; the diffusion model's learned gradient
+    fields are invariant to downstream task costs.
 failed_attempts:
-- approach: Model-based hierarchical control (low-frequency planner + high-frequency tracker)
+- approach: Model-based hierarchical control (low-frequency planner + high-frequency
+    tracker)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Kinematic and dynamic surrogates imposed simplifications that yielded unnatural motions
-    and restricted the robot to a small subset of its motion range, unable to capture agile human-like
-    behaviors.
+  why_it_failed: Kinematic and dynamic surrogates imposed simplifications that yielded
+    unnatural motions and restricted the robot to a small subset of its motion range,
+    unable to capture agile human-like behaviors.
   span: s:005
-- approach: RL-based motion tracking (DeepMimic-style) with motion-specific reward tuning
+- approach: RL-based motion tracking (DeepMimic-style) with motion-specific reward
+    tuning
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each new behavior demanded redesigned hand-crafted rewards, making the approach unable
-    to scale to a large repertoire of skills without per-motion tuning.
+  why_it_failed: Each new behavior demanded redesigned hand-crafted rewards, making
+    the approach unable to scale to a large repertoire of skills without per-motion
+    tuning.
   span: s:007
 - approach: Adversarial Motion Priors for learning motion styles
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Learned motion styles were not reusable across tasks and required retraining from scratch,
-    conflating style representation with task-specific policy optimization.
+  why_it_failed: Learned motion styles were not reusable across tasks and required
+    retraining from scratch, conflating style representation with task-specific policy
+    optimization.
   span: s:007
 - approach: Hierarchical task-agnostic tracker combined with a task-level planner
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Planner-controller mismatches arose from decoupled training, creating a discontinuity
-    between the planner's assumptions and the tracker's actual behavior.
+  why_it_failed: Planner-controller mismatches arose from decoupled training, creating
+    a discontinuity between the planner's assumptions and the tracker's actual behavior.
   span: s:008
 - approach: VAE-based multi-task generative models with explicit goal conditioning
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Dependence on explicit goal conditioning during training caused poor generalization to
-    tasks with implicit or hard-to-specify objectives, producing out-of-distribution and jittery motions.
+  why_it_failed: Dependence on explicit goal conditioning during training caused poor
+    generalization to tasks with implicit or hard-to-specify objectives, producing
+    out-of-distribution and jittery motions.
   span: s:008
 operator_interface:
   requires:
-  - A high-dimensional action space with a floating base and many coupled joints (or equivalent high-DOF
-    system)
-  - A reference signal (demonstration, motion clip, or keyframe sequence) expressible in a body-centered
-    coordinate frame
-  - A differentiable or gradient-accessible cost function on future states and actions for guidance-based
-    optimization
-  - A principled low-level actuation model that minimizes deployment discrepancies (latency, unmodeled
-    dynamics)
+  - A high-dimensional action space with a floating base and many coupled joints (or
+    equivalent high-DOF system)
+  - A reference signal (demonstration, motion clip, or keyframe sequence) expressible
+    in a body-centered coordinate frame
+  - A differentiable or gradient-accessible cost function on future states and actions
+    for guidance-based optimization
+  - A principled low-level actuation model that minimizes deployment discrepancies
+    (latency, unmodeled dynamics)
   produces:
-  - A single policy capable of tracking hundreds of diverse reference motions with shared hyperparameters
-    (no per-motion tuning)
-  - A latent generative model over state-action trajectories supporting zero-shot task composition via
-    gradient guidance at inference time
-  - Anchor-relative tracking errors that remain bounded under global drift and sim-to-real mismatch
+  - A single policy capable of tracking hundreds of diverse reference motions with
+    shared hyperparameters (no per-motion tuning)
+  - A latent generative model over state-action trajectories supporting zero-shot
+    task composition via gradient guidance at inference time
+  - Anchor-relative tracking errors that remain bounded under global drift and sim-to-real
+    mismatch
   conflicts_with:
-  - Tasks requiring long-horizon lookahead beyond the diffusion prediction window (~0.64 s)
+  - Tasks requiring long-horizon lookahead beyond the diffusion prediction window
+    (~0.64 s)
   - Fine-grained objectives where guidance-weight tuning becomes unstable or insufficient
-  - Systems where proprioceptive state estimation is unreliable (errors propagate directly to generated
-    trajectories)
+  - Systems where proprioceptive state estimation is unreliable (errors propagate
+    directly to generated trajectories)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A compact, principled tracking formulation with minimal regularization and a latent
-    state-action diffusion model reduces a family of heterogeneous high-DOF control tasks to a single
-    unified interface: one policy tracks diverse reference signals without per-task tuning, and a gradient-guided
-    denoising process composes those tracked skills for arbitrary unseen objectives at inference time.
+  abstract_form: 'A compact, principled tracking formulation with minimal regularization
+    and a latent state-action diffusion model reduces a family of heterogeneous high-DOF
+    control tasks to a single unified interface: one policy tracks diverse reference
+    signals without per-task tuning, and a gradient-guided denoising process composes
+    those tracked skills for arbitrary unseen objectives at inference time.
 
     '
-  before_state: 'A high-dimensional control system (many coupled DOFs, floating base) must execute a large
-    repertoire of qualitatively distinct behaviors. Each behavior requires a separately hand-crafted reward
-    function and motion-specific hyperparameter tuning; no single policy generalizes across behaviors,
-    and composing behaviors for novel objectives demands retraining or a decoupled planner whose simplifications
+  before_state: 'A high-dimensional control system (many coupled DOFs, floating base)
+    must execute a large repertoire of qualitatively distinct behaviors. Each behavior
+    requires a separately hand-crafted reward function and motion-specific hyperparameter
+    tuning; no single policy generalizes across behaviors, and composing behaviors
+    for novel objectives demands retraining or a decoupled planner whose simplifications
     degrade output quality.
 
     '
-  obstacle: 'The search space of coordinated multi-DOF trajectories grows combinatorially with DOF count,
-    and each qualitatively new behavior introduces a distinct reward landscape that resists sharing with
-    others. Prior methods either (a) restricted the robot to a small motion subset via kinematic surrogates,
-    (b) required per-behavior reward redesign, or (c) decoupled a task-agnostic tracker from a task-level
-    planner, incurring a planner-controller mismatch that produced unnatural or unstable outputs. No existing
-    approach simultaneously achieved scalable multi-behavior learning, naturalness, and test-time task
-    versatility.
+  obstacle: 'The search space of coordinated multi-DOF trajectories grows combinatorially
+    with DOF count, and each qualitatively new behavior introduces a distinct reward
+    landscape that resists sharing with others. Prior methods either (a) restricted
+    the robot to a small motion subset via kinematic surrogates, (b) required per-behavior
+    reward redesign, or (c) decoupled a task-agnostic tracker from a task-level planner,
+    incurring a planner-controller mismatch that produced unnatural or unstable outputs.
+    No existing approach simultaneously achieved scalable multi-behavior learning,
+    naturalness, and test-time task versatility.
 
     '
-  transformation: 'Two-stage reduction. Stage 1: reformulate multi-behavior tracking as a single MDP with
-    only three physically motivated regularization terms and one shared hyperparameter set, using anchor-relative
-    coordinate tracking to absorb global drift and principled actuation modeling to minimize sim-to-real
-    gap—yielding one policy that tracks hundreds of diverse reference motions. Stage 2: train a latent
-    state-action diffusion model on the collected motion data, learning the gradient field of the multimodal
-    skill distribution; at inference, inject task-specific differentiable costs as classifier guidance
-    into the denoising process, steering generated trajectories toward arbitrary objectives without retraining.
+  transformation: 'Two-stage reduction. Stage 1: reformulate multi-behavior tracking
+    as a single MDP with only three physically motivated regularization terms and
+    one shared hyperparameter set, using anchor-relative coordinate tracking to absorb
+    global drift and principled actuation modeling to minimize sim-to-real gap—yielding
+    one policy that tracks hundreds of diverse reference motions. Stage 2: train a
+    latent state-action diffusion model on the collected motion data, learning the
+    gradient field of the multimodal skill distribution; at inference, inject task-specific
+    differentiable costs as classifier guidance into the denoising process, steering
+    generated trajectories toward arbitrary objectives without retraining.
 
     '
-  invariant_exploited: '(1) Anchor-relative invariance: tracking relative body poses in a yaw-aligned,
-    height-preserving frame makes the tracking error invariant to global translation and yaw drift, so
-    local style fidelity is preserved even when global position diverges. (2) Gradient-field composition:
-    the diffusion model encodes the data distribution as a learnable score function, so any differentiable
-    objective can be composed with the learned prior via additive gradient guidance—exploiting the linearity
-    of score addition under Gaussian perturbation kernels.
+  invariant_exploited: '(1) Anchor-relative invariance: tracking relative body poses
+    in a yaw-aligned, height-preserving frame makes the tracking error invariant to
+    global translation and yaw drift, so local style fidelity is preserved even when
+    global position diverges. (2) Gradient-field composition: the diffusion model
+    encodes the data distribution as a learnable score function, so any differentiable
+    objective can be composed with the learned prior via additive gradient guidance—exploiting
+    the linearity of score addition under Gaussian perturbation kernels.
 
     '
-  cost_paid: '(1) The anchor-relative transform discards absolute global position and orientation information,
-    so tasks requiring precise global localization (e.g., docking at an absolute coordinate) need an additional
-    global correction layer. (2) The diffusion guidance approach is limited to a short prediction horizon
-    (~0.64 s), precluding long-horizon planning that requires anticipating distant goals. (3) Guidance-weight
-    tuning is still required per task, and large weights can destabilize denoising during mode switching
-    or high-variance states. (4) Training the diffusion model on hundreds of diverse motions requires
-    substantial compute and a large, diverse motion dataset (~2.5 hours of human motion).
+  cost_paid: '(1) The anchor-relative transform discards absolute global position
+    and orientation information, so tasks requiring precise global localization (e.g.,
+    docking at an absolute coordinate) need an additional global correction layer.
+    (2) The diffusion guidance approach is limited to a short prediction horizon (~0.64
+    s), precluding long-horizon planning that requires anticipating distant goals.
+    (3) Guidance-weight tuning is still required per task, and large weights can destabilize
+    denoising during mode switching or high-variance states. (4) Training the diffusion
+    model on hundreds of diverse motions requires substantial compute and a large,
+    diverse motion dataset (~2.5 hours of human motion).
 
     '
   preconditions:
-  - A reference motion dataset spanning the desired behavioral repertoire (diverse enough to cover the
-    skill space)
-  - A principled low-level actuation model that accurately captures system dynamics and minimizes deployment
-    latency
-  - A differentiable or gradient-accessible task cost function for guidance-based inference-time optimization
-  - Reliable proprioceptive state estimation (errors propagate directly through the diffusion model)
+  - A reference motion dataset spanning the desired behavioral repertoire (diverse
+    enough to cover the skill space)
+  - A principled low-level actuation model that accurately captures system dynamics
+    and minimizes deployment latency
+  - A differentiable or gradient-accessible task cost function for guidance-based
+    inference-time optimization
+  - Reliable proprioceptive state estimation (errors propagate directly through the
+    diffusion model)
   failure_modes:
-  - Long-horizon tasks requiring anticipation of distant goals beyond the diffusion prediction window
-    fail because the guidance gradient has no lookahead beyond ~0.64 s
-  - Fine-grained or highly constrained objectives cause guidance-weight instability, leading to stumbling
-    or mode-switching failures at motion boundaries
-  - Poor state estimation corrupts the diffusion model's conditioning, degrading all downstream trajectory
-    generation
-  - History-conditioned predictions can trap the model in repetitive motion patterns; increasing guidance
-    weights to escape repetition can destabilize denoising
+  - Long-horizon tasks requiring anticipation of distant goals beyond the diffusion
+    prediction window fail because the guidance gradient has no lookahead beyond ~0.64
+    s
+  - Fine-grained or highly constrained objectives cause guidance-weight instability,
+    leading to stumbling or mode-switching failures at motion boundaries
+  - Poor state estimation corrupts the diffusion model's conditioning, degrading all
+    downstream trajectory generation
+  - History-conditioned predictions can trap the model in repetitive motion patterns;
+    increasing guidance weights to escape repetition can destabilize denoising
 sources:
 - id: ARXIV-2508.08241
-  title: 'BeyondMimic: From motion tracking to versatile humanoid control via guided diffusion'
+  title: 'BeyondMimic: From motion tracking to versatile humanoid control via guided
+    diffusion'
   url: https://doi.org/10.1126/scirobotics.adx8924
 solves:
 - P-beyondmimic-from-motion-tracking-to-versatile-humanoid-c
@@ -188,7 +215,19 @@ breaks_obstacle:
 - motion-specific-reward-tuning-scalability
 - decoupled-planner-controller-mismatch
 - zero-shot-task-composition-without-retraining
-depends_on: []
+depends_on:
+- id: W3043971245
+  span: s:038
+- id: ARXIV-2101.08158
+  span: s:038
+- id: ARXIV-2310.02559
+  span: s:013
+- id: W2154010459
+  span: s:004
+- id: W2095705004
+  span: s:004
+- id: ARXIV-1806.06237
+  span: s:038
 combines_with:
 - ARXIV-2310.17832
 provenance:

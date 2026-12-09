@@ -12,152 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 5e739aed2e0bbc210b92f6641ee88f02be3ef3032cac18f7549c3f58c2a0f7ff
-one_sentence_insight: Single-base-resolution bisulfite sequencing reveals that nearly a quarter of all
-  DNA methylation in human embryonic stem cells occurs in non-CG contexts, overturning the assumption
-  that mammalian methylation is almost exclusively CG.
-the_trick: Sodium bisulfite selectively converts unmethylated cytosine to uracil while leaving methylcytosine
-  intact, creating a sequence-level chemical distinction that high-throughput sequencing can read at single-base
-  resolution across the entire genome. By applying this MethylC-Seq protocol at sufficient depth (14–15×
-  per strand) to two distinct human cell lines, the method captured every methylated cytosine without
-  restriction-enzyme bias or complexity reduction, exposing non-CG methylation and partially methylated
-  domains invisible to prior techniques.
-counterfactual: Without single-base resolution, prior genome-wide studies were limited by low resolution,
-  sequence-specific bias from restriction enzymes, or complexity reduction that analyzed only a tiny fraction
-  of the genome, making it impossible to detect abundant non-CG methylation or partially methylated domains.
-  The field's assumption that mammalian methylation is almost exclusively CG would have persisted indefinitely.
+one_sentence_insight: Single-base-resolution bisulfite sequencing reveals that nearly
+  a quarter of all DNA methylation in human embryonic stem cells occurs in non-CG
+  contexts, overturning the assumption that mammalian methylation is almost exclusively
+  CG.
+the_trick: Sodium bisulfite selectively converts unmethylated cytosine to uracil while
+  leaving methylcytosine intact, creating a sequence-level chemical distinction that
+  high-throughput sequencing can read at single-base resolution across the entire
+  genome. By applying this MethylC-Seq protocol at sufficient depth (14–15× per strand)
+  to two distinct human cell lines, the method captured every methylated cytosine
+  without restriction-enzyme bias or complexity reduction, exposing non-CG methylation
+  and partially methylated domains invisible to prior techniques.
+counterfactual: Without single-base resolution, prior genome-wide studies were limited
+  by low resolution, sequence-specific bias from restriction enzymes, or complexity
+  reduction that analyzed only a tiny fraction of the genome, making it impossible
+  to detect abundant non-CG methylation or partially methylated domains. The field's
+  assumption that mammalian methylation is almost exclusively CG would have persisted
+  indefinitely.
 enabling_conditions:
-- Sodium bisulfite chemistry that differentially converts unmethylated versus methylated cytosine
-- High-throughput sequencing capable of generating over one billion uniquely aligned reads per sample
-- Sufficient sequencing depth (14–15× per strand) to cover over 86% of both strands of the 3.08 Gb human
-  genome
+- Sodium bisulfite chemistry that differentially converts unmethylated versus methylated
+  cytosine
+- High-throughput sequencing capable of generating over one billion uniquely aligned
+  reads per sample
+- Sufficient sequencing depth (14–15× per strand) to cover over 86% of both strands
+  of the 3.08 Gb human genome
 - Availability of a complete human reference genome (hg18) for unambiguous read alignment
-- Comparison of two distinct cell types (pluripotent H1 and differentiated IMR90) to reveal cell-type-specific
-  epigenomic differences
+- Comparison of two distinct cell types (pluripotent H1 and differentiated IMR90)
+  to reveal cell-type-specific epigenomic differences
 problem_structure:
-  objects: Cytosine bases across the 3.08 Gb human reference genome, each existing in one of three CG-context
-    or two non-CG contexts (CHG, CHH where H = A, C, or T), with a binary methylation state (methylated
-    or unmethylated) per strand per position.
-  unknown: The complete map of methylated cytosines at single-base resolution across the entire genome
-    in each cell type, including the proportion in each sequence context (CG, CHG, CHH), the methylation
-    level at each site, strand symmetry, and genomic distribution relative to genes, enhancers, and protein-binding
-    sites.
-  constraints: Methylcytosine must be distinguished from unmethylated cytosine without amplification bias;
-    bisulfite conversion must be near-complete for unmethylated cytosine while preserving methylcytosine;
-    sequencing depth must be sufficient to call methylation at 1% false-discovery rate across 94% of genomic
-    cytosines; strand-specific information must be retained to detect asymmetry.
-  objective: Generate comprehensive, unbiased, single-base-resolution methylation maps and identify all
-    methylation contexts, genomic distributions, and cell-type-specific differences, thereby establishing
-    the true landscape of mammalian DNA methylation.
-  regime: Whole-genome scale (3.08 Gb reference, ~28 million cytosines per strand) at moderate sequencing
-    depth (14–15× per strand), requiring statistical calling at 1% FDR across tens of millions of positions
-    simultaneously.
-  invariants: CG methylation is expected to be symmetric across strands (both strands methylated at palindromic
-    CG sites); total cytosine count in the reference is fixed; bisulfite conversion chemistry is context-independent
-    (acts on all unmethylated cytosines equally); the human reference sequence provides a fixed coordinate
-    system for cross-sample comparison.
+  objects: Cytosine bases across the 3.08 Gb human reference genome, each existing
+    in one of three CG-context or two non-CG contexts (CHG, CHH where H = A, C, or
+    T), with a binary methylation state (methylated or unmethylated) per strand per
+    position.
+  unknown: The complete map of methylated cytosines at single-base resolution across
+    the entire genome in each cell type, including the proportion in each sequence
+    context (CG, CHG, CHH), the methylation level at each site, strand symmetry, and
+    genomic distribution relative to genes, enhancers, and protein-binding sites.
+  constraints: Methylcytosine must be distinguished from unmethylated cytosine without
+    amplification bias; bisulfite conversion must be near-complete for unmethylated
+    cytosine while preserving methylcytosine; sequencing depth must be sufficient
+    to call methylation at 1% false-discovery rate across 94% of genomic cytosines;
+    strand-specific information must be retained to detect asymmetry.
+  objective: Generate comprehensive, unbiased, single-base-resolution methylation
+    maps and identify all methylation contexts, genomic distributions, and cell-type-specific
+    differences, thereby establishing the true landscape of mammalian DNA methylation.
+  regime: Whole-genome scale (3.08 Gb reference, ~28 million cytosines per strand)
+    at moderate sequencing depth (14–15× per strand), requiring statistical calling
+    at 1% FDR across tens of millions of positions simultaneously.
+  invariants: CG methylation is expected to be symmetric across strands (both strands
+    methylated at palindromic CG sites); total cytosine count in the reference is
+    fixed; bisulfite conversion chemistry is context-independent (acts on all unmethylated
+    cytosines equally); the human reference sequence provides a fixed coordinate system
+    for cross-sample comparison.
 failed_attempts:
-- approach: Restriction enzyme-based methylation assays (e.g., methylation-sensitive restriction enzyme
-    digestion followed by hybridization or PCR)
+- approach: Restriction enzyme-based methylation assays (e.g., methylation-sensitive
+    restriction enzyme digestion followed by hybridization or PCR)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods relied on restriction enzymes whose recognition sites are sequence-specific,
-    introducing systematic bias that could only detect methylation at a subset of cytosines located within
-    specific restriction sites, leaving the vast majority of genomic cytosines unexamined.
+  why_it_failed: These methods relied on restriction enzymes whose recognition sites
+    are sequence-specific, introducing systematic bias that could only detect methylation
+    at a subset of cytosines located within specific restriction sites, leaving the
+    vast majority of genomic cytosines unexamined.
   span: s:004
-- approach: Complexity reduction approaches (e.g., MeDIP-seq, reduced-representation bisulfite sequencing)
-    that enrich or sample only a fraction of the genome
+- approach: Complexity reduction approaches (e.g., MeDIP-seq, reduced-representation
+    bisulfite sequencing) that enrich or sample only a fraction of the genome
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches analyzed only a very small fraction of the genome, making it impossible
-    to generate a comprehensive map or to discover unexpected patterns such as non-CG methylation or partially
-    methylated domains that could occur anywhere in the genome.
+  why_it_failed: These approaches analyzed only a very small fraction of the genome,
+    making it impossible to generate a comprehensive map or to discover unexpected
+    patterns such as non-CG methylation or partially methylated domains that could
+    occur anywhere in the genome.
   span: s:004
-- approach: Low-resolution genome-wide methylation profiling (e.g., methylation microarrays or low-coverage
-    assays)
+- approach: Low-resolution genome-wide methylation profiling (e.g., methylation microarrays
+    or low-coverage assays)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Low resolution could not identify individual methylated cytosines at single-base precision,
-    preventing detection of context-specific methylation patterns (CG vs CHG vs CHH), strand asymmetry,
-    and fine-scale genomic distribution of methylation.
+  why_it_failed: Low resolution could not identify individual methylated cytosines
+    at single-base precision, preventing detection of context-specific methylation
+    patterns (CG vs CHG vs CHH), strand asymmetry, and fine-scale genomic distribution
+    of methylation.
   span: s:004
 operator_interface:
   requires:
-  - A molecular target bearing a chemically distinguishable modification state (methylated vs unmethylated
-    form of the same base)
-  - A chemical or physical reagent that selectively transforms one state while leaving the other intact
-  - High-throughput sequencing capable of resolving individual nucleotide positions at sufficient genome
-    coverage depth
-  - A reference sequence to align converted reads and infer original modification states
+  - A molecular target bearing a chemically distinguishable modification state (methylated
+    vs unmethylated form of the same base)
+  - A chemical or physical reagent that selectively transforms one state while leaving
+    the other intact
+  - High-throughput sequencing capable of resolving individual nucleotide positions
+    at sufficient genome coverage depth
+  - A reference sequence to align converted reads and infer original modification
+    states
   produces:
-  - Per-position, per-strand binary or fractional modification calls across >86% of a multi-gigabase reference
-    at single-nucleotide resolution
-  - Context-resolved (e.g., trinucleotide-context) modification profiles revealing previously undetected
-    modification classes
+  - Per-position, per-strand binary or fractional modification calls across >86% of
+    a multi-gigabase reference at single-nucleotide resolution
+  - Context-resolved (e.g., trinucleotide-context) modification profiles revealing
+    previously undetected modification classes
   - Strand-asymmetry and partially-modified-domain maps at genome scale
   conflicts_with:
-  - Samples where the chemical conversion step causes excessive nucleic acid degradation for the required
-    sequencing depth
-  - Genomic regions with extreme sequence composition bias that prevent unique read alignment
-  - Targets whose modification state does not produce a differential chemical reactivity distinguishable
-    by the chosen conversion reagent
+  - Samples where the chemical conversion step causes excessive nucleic acid degradation
+    for the required sequencing depth
+  - Genomic regions with extreme sequence composition bias that prevent unique read
+    alignment
+  - Targets whose modification state does not produce a differential chemical reactivity
+    distinguishable by the chosen conversion reagent
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: selective_chemical_state_conversion
-  abstract_form: 'Apply a selective chemical transformation that converts one molecular state into a detectable
-    surrogate while preserving another state, then read out the transformed state at single-unit resolution
-    to infer the original state distribution across an entire system.
+  abstract_form: 'Apply a selective chemical transformation that converts one molecular
+    state into a detectable surrogate while preserving another state, then read out
+    the transformed state at single-unit resolution to infer the original state distribution
+    across an entire system.
 
     '
-  before_state: 'A large molecular system in which each element carries one of two or more distinguishable
-    modification states, but no existing readout can comprehensively survey all elements at single-element
-    resolution without sequence-specific bias or complexity reduction.
+  before_state: 'A large molecular system in which each element carries one of two
+    or more distinguishable modification states, but no existing readout can comprehensively
+    survey all elements at single-element resolution without sequence-specific bias
+    or complexity reduction.
 
     '
-  obstacle: 'Prior profiling methods impose a trade-off between resolution and coverage: either they examine
-    individual elements at high resolution but cannot scale to genome-wide surveys, or they scale but
-    sacrifice single-element resolution, introduce sequence-specific bias, or analyze only a small fraction
-    of the system—rendering rare or unexpected states invisible.
+  obstacle: 'Prior profiling methods impose a trade-off between resolution and coverage:
+    either they examine individual elements at high resolution but cannot scale to
+    genome-wide surveys, or they scale but sacrifice single-element resolution, introduce
+    sequence-specific bias, or analyze only a small fraction of the system—rendering
+    rare or unexpected states invisible.
 
     '
-  transformation: '(1) Treat the entire molecular ensemble with a chemical reagent that selectively converts
-    unmodified elements into a chemically distinct form while leaving modified elements intact. (2) Sequence
-    the entire converted ensemble at high throughput, aligning reads to a reference. (3) At each reference
-    position, compare the observed base identity to the reference to infer whether the original element
-    was in the modified or unmodified state, yielding a per-position, per-strand modification map.
+  transformation: '(1) Treat the entire molecular ensemble with a chemical reagent
+    that selectively converts unmodified elements into a chemically distinct form
+    while leaving modified elements intact. (2) Sequence the entire converted ensemble
+    at high throughput, aligning reads to a reference. (3) At each reference position,
+    compare the observed base identity to the reference to infer whether the original
+    element was in the modified or unmodified state, yielding a per-position, per-strand
+    modification map.
 
     '
-  invariant_exploited: 'A differential chemical reactivity invariant: the modification state of a specific
-    molecular moiety alters its chemical susceptibility to a reagent (e.g., methylation confers resistance
-    to bisulfite-mediated deamination), creating a binary chemical signature that survives the conversion
-    step and is readable after amplification and sequencing.
+  invariant_exploited: 'A differential chemical reactivity invariant: the modification
+    state of a specific molecular moiety alters its chemical susceptibility to a reagent
+    (e.g., methylation confers resistance to bisulfite-mediated deamination), creating
+    a binary chemical signature that survives the conversion step and is readable
+    after amplification and sequencing.
 
     '
-  cost_paid: '(1) Chemical conversion causes partial nucleic acid degradation, requiring substantially
-    higher input material and deeper sequencing to achieve adequate genome coverage. (2) Incomplete conversion
-    rates introduce false-positive modification calls, requiring statistical filtering (e.g., 1% FDR).
-    (3) Bisulfite-converted reads have reduced sequence complexity (three-letter alphabet), complicating
-    unique alignment. (4) Very high sequencing depth (tens of billions of reads) is needed for genome-wide
-    single-base coverage.
+  cost_paid: '(1) Chemical conversion causes partial nucleic acid degradation, requiring
+    substantially higher input material and deeper sequencing to achieve adequate
+    genome coverage. (2) Incomplete conversion rates introduce false-positive modification
+    calls, requiring statistical filtering (e.g., 1% FDR). (3) Bisulfite-converted
+    reads have reduced sequence complexity (three-letter alphabet), complicating unique
+    alignment. (4) Very high sequencing depth (tens of billions of reads) is needed
+    for genome-wide single-base coverage.
 
     '
   preconditions:
-  - The target modification must confer differential chemical reactivity to a selective conversion reagent
-    (one state converts, the other does not)
+  - The target modification must confer differential chemical reactivity to a selective
+    conversion reagent (one state converts, the other does not)
   - A complete reference sequence must be available for alignment of converted reads
-  - Sufficient sequencing throughput must be available to achieve genome-wide coverage at single-element
-    resolution
-  - The conversion chemistry must be compatible with downstream sequencing library preparation
+  - Sufficient sequencing throughput must be available to achieve genome-wide coverage
+    at single-element resolution
+  - The conversion chemistry must be compatible with downstream sequencing library
+    preparation
   failure_modes:
-  - Incomplete chemical conversion produces false-positive calls (unmodified elements misidentified as
-    modified)
-  - Excessive conversion-induced degradation limits achievable coverage depth, creating gaps in the modification
-    map
-  - Asymmetric or non-canonical modification states (e.g., hemi-modified sites) may be inconsistently
-    detected across strands, complicating interpretation
-  - Sequence contexts with extreme composition bias prevent unique read alignment, creating blind spots
-    in coverage
-  - The chemical reagent may have off-target reactivity with other molecular species, producing spurious
-    conversion signals
+  - Incomplete chemical conversion produces false-positive calls (unmodified elements
+    misidentified as modified)
+  - Excessive conversion-induced degradation limits achievable coverage depth, creating
+    gaps in the modification map
+  - Asymmetric or non-canonical modification states (e.g., hemi-modified sites) may
+    be inconsistently detected across strands, complicating interpretation
+  - Sequence contexts with extreme composition bias prevent unique read alignment,
+    creating blind spots in coverage
+  - The chemical reagent may have off-target reactivity with other molecular species,
+    producing spurious conversion signals
 sources:
 - id: PMC-2857523
   title: Human DNA methylomes at base resolution show widespread epigenomic differences
@@ -170,7 +193,19 @@ uses:
 breaks_obstacle:
 - noisy-per-unit-variance-from-few-replicates
 - low-resolution-genome-wide-profiling
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:024
+- id: PMC-2672624
+  span: s:028
+- id: ARXIV-0812.3910
+  span: s:037
+- id: W2168909179
+  span: s:028
+- id: PMC-2687075
+  span: s:024
+- id: PMC-126239
+  span: s:024
 combines_with:
 - PMC-3757088
 provenance:

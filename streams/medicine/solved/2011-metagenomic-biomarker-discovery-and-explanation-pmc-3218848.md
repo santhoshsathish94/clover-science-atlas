@@ -12,145 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: cf8b67722e252f9abbe54f468079707a68ad31130bd68b93d1ba37c2103b9dea
-one_sentence_insight: LEfSe discovers metagenomic biomarkers by chaining statistical significance, biological
-  consistency, and effect-size ranking into a three-stage filter that eliminates false positives.
-the_trick: 'LEfSe applies a sequential triple filter: a non-parametric factorial Kruskal-Wallis test detects
-  features with statistically significant differential abundance across classes, then pairwise Wilcoxon
-  tests verify that the direction of difference is consistent across all subclass comparisons, and finally
-  a linear discriminant analysis model ranks surviving features by effect size. This layered design separates
-  statistical significance from biological relevance, requiring both a significant p-value and directional
-  consistency before a feature earns biomarker status.'
-counterfactual: Without the biological consistency step, LEfSe degenerates to a plain Kruskal-Wallis test
-  with roughly 2.5% false positive rate, admitting features whose apparent differences are driven by a
-  single subclass or inconsistent direction. The full three-stage filter reduces false positives below
-  0.5% by rejecting any feature that fails even one cross-subclass comparison.
+one_sentence_insight: LEfSe discovers metagenomic biomarkers by chaining statistical
+  significance, biological consistency, and effect-size ranking into a three-stage
+  filter that eliminates false positives.
+the_trick: 'LEfSe applies a sequential triple filter: a non-parametric factorial Kruskal-Wallis
+  test detects features with statistically significant differential abundance across
+  classes, then pairwise Wilcoxon tests verify that the direction of difference is
+  consistent across all subclass comparisons, and finally a linear discriminant analysis
+  model ranks surviving features by effect size. This layered design separates statistical
+  significance from biological relevance, requiring both a significant p-value and
+  directional consistency before a feature earns biomarker status.'
+counterfactual: Without the biological consistency step, LEfSe degenerates to a plain
+  Kruskal-Wallis test with roughly 2.5% false positive rate, admitting features whose
+  apparent differences are driven by a single subclass or inconsistent direction.
+  The full three-stage filter reduces false positives below 0.5% by rejecting any
+  feature that fails even one cross-subclass comparison.
 enabling_conditions:
-- Non-parametric statistical tests (Kruskal-Wallis, Wilcoxon) that do not assume normal distribution of
-  microbial relative abundances
-- Availability of subclass labels (e.g., population subgroups, subject identifiers) to enable biological
-  consistency verification
-- High-dimensional feature space (features >> samples) where multiple-testing-aware filtering is essential
-- Distributions within each class are identically shaped with possible differences in medians, satisfying
-  the non-parametric test assumption
+- Non-parametric statistical tests (Kruskal-Wallis, Wilcoxon) that do not assume normal
+  distribution of microbial relative abundances
+- Availability of subclass labels (e.g., population subgroups, subject identifiers)
+  to enable biological consistency verification
+- High-dimensional feature space (features >> samples) where multiple-testing-aware
+  filtering is essential
+- Distributions within each class are identically shaped with possible differences
+  in medians, satisfying the non-parametric test assumption
 problem_structure:
-  objects: A matrix of n features (organisms, genes, or metabolic pathways) measured across m metagenomic
-    samples, where each sample carries a primary class label and optionally a subclass label and subject
-    identifier.
-  unknown: The subset of features whose abundance distributions differ significantly and consistently
-    between biological classes, ranked by effect size magnitude.
-  constraints: Features far outnumber samples (high-dimensional regime). Relative abundance data violates
-    normality assumptions. Inter-subject variability is extremely high, even among twins. Rare taxa form
-    long tails. Distributions must be identically shaped within classes for non-parametric tests to be
-    valid.
+  objects: A matrix of n features (organisms, genes, or metabolic pathways) measured
+    across m metagenomic samples, where each sample carries a primary class label
+    and optionally a subclass label and subject identifier.
+  unknown: The subset of features whose abundance distributions differ significantly
+    and consistently between biological classes, ranked by effect size magnitude.
+  constraints: Features far outnumber samples (high-dimensional regime). Relative
+    abundance data violates normality assumptions. Inter-subject variability is extremely
+    high, even among twins. Rare taxa form long tails. Distributions must be identically
+    shaped within classes for non-parametric tests to be valid.
   objective: Identify features that truly explain differences between microbial communities—statistically
-    significant, biologically consistent across all subclass comparisons, and ranked by discriminant effect
-    size—rather than features that merely show uneven distributions.
-  regime: High-dimensional, low-sample-size regime typical of metagenomics (thousands of features, tens
-    to hundreds of samples), with heavy-tailed and zero-inflated abundance distributions.
-  invariants: The direction of differential abundance must be consistent across all cross-class subclass
-    pairwise comparisons for a feature to pass the biological consistency filter. The non-parametric tests
-    are invariant to monotonic transformations of the abundance data.
+    significant, biologically consistent across all subclass comparisons, and ranked
+    by discriminant effect size—rather than features that merely show uneven distributions.
+  regime: High-dimensional, low-sample-size regime typical of metagenomics (thousands
+    of features, tens to hundreds of samples), with heavy-tailed and zero-inflated
+    abundance distributions.
+  invariants: The direction of differential abundance must be consistent across all
+    cross-class subclass pairwise comparisons for a feature to pass the biological
+    consistency filter. The non-parametric tests are invariant to monotonic transformations
+    of the abundance data.
 failed_attempts:
 - approach: MEGAN and STAMP pairwise comparison tools
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These tools could only compare single pairs of metagenomes at a time, making them unable
-    to analyze multiple biological classes simultaneously or detect features that discriminate across
-    more than two groups.
+  why_it_failed: These tools could only compare single pairs of metagenomes at a time,
+    making them unable to analyze multiple biological classes simultaneously or detect
+    features that discriminate across more than two groups.
   span: s:005
 - approach: UniFrac phylogenetic distance comparison
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: UniFrac compared metagenome sets only at strictly taxonomic levels using phylogenetic
-    distance, limiting its ability to identify specific functional or gene-level biomarkers that explain
-    community differences.
+  why_it_failed: UniFrac compared metagenome sets only at strictly taxonomic levels
+    using phylogenetic distance, limiting its ability to identify specific functional
+    or gene-level biomarkers that explain community differences.
   span: s:005
-- approach: Standard statistical tests (t-tests) via MG-RAST, ShotgunFunctionalizeR, mothur, METAREP
+- approach: Standard statistical tests (t-tests) via MG-RAST, ShotgunFunctionalizeR,
+    mothur, METAREP
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These tools applied standard statistical tests without incorporating biological context
-    or subclass structure, so they could identify features with uneven distributions but could not distinguish
-    statistically significant differences from biologically meaningful and consistent ones.
+  why_it_failed: These tools applied standard statistical tests without incorporating
+    biological context or subclass structure, so they could identify features with
+    uneven distributions but could not distinguish statistically significant differences
+    from biologically meaningful and consistent ones.
   span: s:005
 - approach: Unsupervised cluster analysis (PCA / PCoA-based ecological community methods)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These approaches successfully detected groups of related samples but failed to incorporate
-    prior knowledge of phenotypes or environmental conditions, and they generally did not identify the
-    specific biological features driving the observed differences between groups.
+  why_it_failed: These approaches successfully detected groups of related samples
+    but failed to incorporate prior knowledge of phenotypes or environmental conditions,
+    and they generally did not identify the specific biological features driving the
+    observed differences between groups.
   span: s:005
 operator_interface:
   requires:
   - A feature × sample matrix with each sample assigned to a primary class label
   - Optional subclass labels within each primary class for consistency testing
-  - Features whose distributions are identically shaped across classes (differing only in location/median)
+  - Features whose distributions are identically shaped across classes (differing
+    only in location/median)
   - Sufficient sample size per subclass to yield non-degenerate rank tests
   produces:
-  - A ranked subset of features passing both statistical significance and directional consistency, ordered
-    by discriminant effect size
-  - A binary accept/reject decision per feature with explicit false-positive suppression guarantee
+  - A ranked subset of features passing both statistical significance and directional
+    consistency, ordered by discriminant effect size
+  - A binary accept/reject decision per feature with explicit false-positive suppression
+    guarantee
   conflicts_with:
-  - Features whose true signal varies in direction across subclasses (consistency filter rejects them)
-  - Distributions with differing shapes (not merely shifted medians) across classes, violating the rank-test
-    assumption
-  - Regimes where high sensitivity (low false-negative rate) is prioritized over false-positive control
+  - Features whose true signal varies in direction across subclasses (consistency
+    filter rejects them)
+  - Distributions with differing shapes (not merely shifted medians) across classes,
+    violating the rank-test assumption
+  - Regimes where high sensitivity (low false-negative rate) is prioritized over false-positive
+    control
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A sequential multi-stage filter that first applies a non-parametric omnibus rank test
-    to detect distributional differences across groups, then enforces directional consistency across all
-    pairwise subclass comparisons, and finally ranks surviving candidates by a discriminant projection
-    score—converting a noisy high-dimensional detection problem into a cascade of progressively stricter
-    acceptance criteria.
+  abstract_form: 'A sequential multi-stage filter that first applies a non-parametric
+    omnibus rank test to detect distributional differences across groups, then enforces
+    directional consistency across all pairwise subclass comparisons, and finally
+    ranks surviving candidates by a discriminant projection score—converting a noisy
+    high-dimensional detection problem into a cascade of progressively stricter acceptance
+    criteria.
 
     '
-  before_state: 'A high-dimensional feature matrix (n features × m samples) where each sample carries
-    a primary class label and optional subclass labels; the distribution of each feature across classes
-    is unknown, and the set of truly discriminative features is indistinguishable from noise without further
-    processing.
+  before_state: 'A high-dimensional feature matrix (n features × m samples) where
+    each sample carries a primary class label and optional subclass labels; the distribution
+    of each feature across classes is unknown, and the set of truly discriminative
+    features is indistinguishable from noise without further processing.
 
     '
-  obstacle: 'Standard single-test approaches conflate statistical significance with practical relevance:
-    in high-dimensional noisy data, many features exhibit marginally significant distributional differences
-    that are either directionally inconsistent across known subgroups or too small to be meaningful, producing
-    an unacceptably high false-positive rate (~2.5% at α = 0.05) and no principled ranking of biological
+  obstacle: 'Standard single-test approaches conflate statistical significance with
+    practical relevance: in high-dimensional noisy data, many features exhibit marginally
+    significant distributional differences that are either directionally inconsistent
+    across known subgroups or too small to be meaningful, producing an unacceptably
+    high false-positive rate (~2.5% at α = 0.05) and no principled ranking of biological
     or practical importance.
 
     '
-  transformation: 'Apply three cascading filters: (1) factorial Kruskal-Wallis rank-sum test per feature
-    against the class factor (with subclass as stratification), discarding features that fail to reject
-    the null at α; (2) exhaustive pairwise Wilcoxon tests across all subclass pairs from different classes,
-    retaining only features where every comparison rejects the null AND the sign of the difference is
-    consistent; (3) fit a linear discriminant model on the surviving feature subset and rank features
+  transformation: 'Apply three cascading filters: (1) factorial Kruskal-Wallis rank-sum
+    test per feature against the class factor (with subclass as stratification), discarding
+    features that fail to reject the null at α; (2) exhaustive pairwise Wilcoxon tests
+    across all subclass pairs from different classes, retaining only features where
+    every comparison rejects the null AND the sign of the difference is consistent;
+    (3) fit a linear discriminant model on the surviving feature subset and rank features
     by their LDA scores (effect size magnitude).
 
     '
-  invariant_exploited: 'Directional consistency across all subclass pairs acts as a structural invariant:
-    a truly discriminative feature must shift in the same direction regardless of which subclass pair
-    is compared, exploiting the assumption that genuine group-level effects are coherent across known
-    sub-populations rather than artifacts of subgroup heterogeneity.
+  invariant_exploited: 'Directional consistency across all subclass pairs acts as
+    a structural invariant: a truly discriminative feature must shift in the same
+    direction regardless of which subclass pair is compared, exploiting the assumption
+    that genuine group-level effects are coherent across known sub-populations rather
+    than artifacts of subgroup heterogeneity.
 
     '
-  cost_paid: 'Increased false-negative rate due to the strict all-subclasses consistency requirement;
-    computational cost of O(n × k²) pairwise rank tests where k is the number of subclasses; reliance
-    on the assumption of identically shaped distributions (differing only in median), which excludes features
-    with variance or shape differences across classes.
+  cost_paid: 'Increased false-negative rate due to the strict all-subclasses consistency
+    requirement; computational cost of O(n × k²) pairwise rank tests where k is the
+    number of subclasses; reliance on the assumption of identically shaped distributions
+    (differing only in median), which excludes features with variance or shape differences
+    across classes.
 
     '
   preconditions:
-  - Each feature's distribution across classes must be identically shaped (location-shift model), not
-    merely having different means
-  - Subclass labels must be available and biologically meaningful for the consistency filter to operate
-  - Sample sizes per subclass must be large enough for rank-based tests to achieve non-trivial power
-  - The number of features may far exceed the number of samples (high-dimensional regime is handled)
+  - Each feature's distribution across classes must be identically shaped (location-shift
+    model), not merely having different means
+  - Subclass labels must be available and biologically meaningful for the consistency
+    filter to operate
+  - Sample sizes per subclass must be large enough for rank-based tests to achieve
+    non-trivial power
+  - The number of features may far exceed the number of samples (high-dimensional
+    regime is handled)
   failure_modes:
-  - A genuinely discriminative feature whose direction of change reverses in one subclass pair is rejected
-    (false negative from over-conservatism)
-  - Features with class-difference in distribution shape (variance, skewness) rather than location violate
-    the rank-test assumption and yield unreliable p-values
-  - When subclass structure is absent or poorly defined, the consistency filter degenerates to a single
-    pairwise test, reverting to the false-positive rate of the base rank test alone
-  - The LDA ranking step assumes approximately Gaussian class-conditional distributions in the feature
-    space of survivors, which may not hold for sparse or heavily skewed data
+  - A genuinely discriminative feature whose direction of change reverses in one subclass
+    pair is rejected (false negative from over-conservatism)
+  - Features with class-difference in distribution shape (variance, skewness) rather
+    than location violate the rank-test assumption and yield unreliable p-values
+  - When subclass structure is absent or poorly defined, the consistency filter degenerates
+    to a single pairwise test, reverting to the false-positive rate of the base rank
+    test alone
+  - The LDA ranking step assumes approximately Gaussian class-conditional distributions
+    in the feature space of survivors, which may not hold for sparse or heavily skewed
+    data
 sources:
 - id: PMC-3218848
   title: Metagenomic biomarker discovery and explanation
@@ -165,7 +188,19 @@ breaks_obstacle:
 - high-dimensional-noise-false-positive-inflation
 - statistical-significance-without-biological-relevance
 - inability-to-incorporate-prior-group-structure
-depends_on: []
+depends_on:
+- id: PMC-3084507
+  span: s:011
+- id: PMC-3128492
+  span: s:048
+- id: PMC-2820389
+  span: s:011
+- id: PMC-2852313
+  span: s:014
+- id: PMC-2206446
+  span: s:014
+- id: PMC-3836256
+  span: s:011
 combines_with: []
 provenance:
   domain_engineer:

@@ -12,134 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 25b804ce99cfd992023e9bce08bb68cc48a8d4327948d321311552aac98bb9f5
-one_sentence_insight: Once-daily oral tenofovir-based PrEP reduced HIV-1 acquisition by 67–75% in heterosexual
-  serodiscordant couples when delivered alongside a comprehensive prevention package.
-the_trick: The trial wrapped the drug inside a full prevention bundle—couples counseling, free condoms,
-  STI screening, and circumcision referral—so the measured pharmacological effect was additive to, not
-  confounded by, behavioral risk reduction. Intensive monthly adherence support achieved 92.1% drug coverage,
-  ensuring the biological signal of tenofovir was not drowned out by non-adherence noise that had sabotaged
+one_sentence_insight: Once-daily oral tenofovir-based PrEP reduced HIV-1 acquisition
+  by 67–75% in heterosexual serodiscordant couples when delivered alongside a comprehensive
+  prevention package.
+the_trick: The trial wrapped the drug inside a full prevention bundle—couples counseling,
+  free condoms, STI screening, and circumcision referral—so the measured pharmacological
+  effect was additive to, not confounded by, behavioral risk reduction. Intensive
+  monthly adherence support achieved 92.1% drug coverage, ensuring the biological
+  signal of tenofovir was not drowned out by non-adherence noise that had sabotaged
   prior trials.
-counterfactual: Without the surrounding prevention package, baseline HIV incidence would likely have exceeded
-  the 2.75 per 100 person-years the designers anticipated, making the planned sample size insufficient
-  to detect the drug effect at adequate power. Without high measured adherence, the pharmacological signal
-  would have been diluted by non-adherence, replicating the inconclusive results of earlier oral PrEP
+counterfactual: Without the surrounding prevention package, baseline HIV incidence
+  would likely have exceeded the 2.75 per 100 person-years the designers anticipated,
+  making the planned sample size insufficient to detect the drug effect at adequate
+  power. Without high measured adherence, the pharmacological signal would have been
+  diluted by non-adherence, replicating the inconclusive results of earlier oral PrEP
   trials.
 enabling_conditions:
-- Enrollment restricted to known serodiscordant couples with an HIV-positive, ART-naive source partner,
-  guaranteeing ongoing exposure risk without treatment-as-prevention confounding
-- Monthly visit schedule with 30-day drug supply, pill counts, and individualized adherence counseling
-  achieving 92.1% drug coverage and 82% tenofovir detection
-- Comprehensive prevention package (counseling, condoms, STI treatment, circumcision referral) provided
-  to all arms as a behavioral floor
-- DSMB-monitored pre-specified stopping boundaries allowing early placebo discontinuation without inflating
-  type I error
-- Double-blind, three-arm randomized design with fixed-size block randomization stratified by site
+- Enrollment restricted to known serodiscordant couples with an HIV-positive, ART-naive
+  source partner, guaranteeing ongoing exposure risk without treatment-as-prevention
+  confounding
+- Monthly visit schedule with 30-day drug supply, pill counts, and individualized
+  adherence counseling achieving 92.1% drug coverage and 82% tenofovir detection
+- Comprehensive prevention package (counseling, condoms, STI treatment, circumcision
+  referral) provided to all arms as a behavioral floor
+- DSMB-monitored pre-specified stopping boundaries allowing early placebo discontinuation
+  without inflating type I error
+- Double-blind, three-arm randomized design with fixed-size block randomization stratified
+  by site
 problem_structure:
-  objects: HIV-1 serodiscordant couples (one infected, one uninfected partner) enrolled in a three-arm
-    randomized controlled trial; each arm defined by a daily oral regimen (TDF 300 mg, FTC/TDF 200/300
-    mg, or placebo) taken by the seronegative partner.
-  unknown: The relative risk reduction in HIV-1 acquisition incidence attributable to each antiretroviral
-    regimen compared to placebo, measured as incident infections per 100 person-years over follow-up.
-  constraints: Source partner must be HIV-positive and not yet on ART (no treatment-as-prevention confound);
-    participants must be in a stable serodiscordant partnership; pregnant and breastfeeding women excluded;
-    all couples receive identical behavioral prevention services regardless of arm assignment.
-  objective: Demonstrate a statistically significant reduction in HIV-1 incidence in either active arm
-    versus placebo, with pre-specified power to detect a 60% decrease at 80% power given 191 endpoints
-    per comparison.
-  regime: Phase III, median 23-month follow-up, 4758 couples across sub-Saharan African sites, with anticipated
-    baseline incidence of 2.75 per 100 person-years and high ongoing exposure risk from an untreated infected
-    partner.
-  invariants: All arms receive identical behavioral prevention (counseling, condoms, STI services); randomization
-    is double-blind and stratified by site; the HIV-positive partner remains ART-naive throughout; drug
-    supply and visit schedule are identical across arms.
+  objects: HIV-1 serodiscordant couples (one infected, one uninfected partner) enrolled
+    in a three-arm randomized controlled trial; each arm defined by a daily oral regimen
+    (TDF 300 mg, FTC/TDF 200/300 mg, or placebo) taken by the seronegative partner.
+  unknown: The relative risk reduction in HIV-1 acquisition incidence attributable
+    to each antiretroviral regimen compared to placebo, measured as incident infections
+    per 100 person-years over follow-up.
+  constraints: Source partner must be HIV-positive and not yet on ART (no treatment-as-prevention
+    confound); participants must be in a stable serodiscordant partnership; pregnant
+    and breastfeeding women excluded; all couples receive identical behavioral prevention
+    services regardless of arm assignment.
+  objective: Demonstrate a statistically significant reduction in HIV-1 incidence
+    in either active arm versus placebo, with pre-specified power to detect a 60%
+    decrease at 80% power given 191 endpoints per comparison.
+  regime: Phase III, median 23-month follow-up, 4758 couples across sub-Saharan African
+    sites, with anticipated baseline incidence of 2.75 per 100 person-years and high
+    ongoing exposure risk from an untreated infected partner.
+  invariants: All arms receive identical behavioral prevention (counseling, condoms,
+    STI services); randomization is double-blind and stratified by site; the HIV-positive
+    partner remains ART-naive throughout; drug supply and visit schedule are identical
+    across arms.
 failed_attempts:
-- approach: Prior oral PrEP trials among African women using daily TDF without intensive adherence support
+- approach: Prior oral PrEP trials among African women using daily TDF without intensive
+    adherence support
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Vaginal drug concentrations from oral TDF were highly sensitive to non-adherence, sexually
-    transmitted infections and other cofactors may have increased susceptibility in young women, and acute
-    infection with high viral loads in source partners may have overwhelmed drug protection, making it
-    impossible to isolate the pharmacological effect from behavioral and biological confounders.
+  why_it_failed: Vaginal drug concentrations from oral TDF were highly sensitive to
+    non-adherence, sexually transmitted infections and other cofactors may have increased
+    susceptibility in young women, and acute infection with high viral loads in source
+    partners may have overwhelmed drug protection, making it impossible to isolate
+    the pharmacological effect from behavioral and biological confounders.
   span: s:027
-- approach: iPrEx trial among men who have sex with men using FTC/TDF with standard adherence monitoring
+- approach: iPrEx trial among men who have sex with men using FTC/TDF with standard
+    adherence monitoring
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The trial showed only 44% overall protection, but adherence-stratified analysis revealed
-    73% protection at ≥90% pill-count adherence and 92% protection with detectable tenofovir in blood,
-    demonstrating that low adherence—not drug failure—was the primary bottleneck obscuring the true pharmacological
-    efficacy.
+  why_it_failed: The trial showed only 44% overall protection, but adherence-stratified
+    analysis revealed 73% protection at ≥90% pill-count adherence and 92% protection
+    with detectable tenofovir in blood, demonstrating that low adherence—not drug
+    failure—was the primary bottleneck obscuring the true pharmacological efficacy.
   span: s:028
 operator_interface:
   requires:
   - A target population with identifiable, sustained exposure risk from a known source
-  - A pharmacological agent with a measurable concentration threshold for protective efficacy
-  - A trial infrastructure capable of sustaining >=90% adherence (monthly visits, pill counts, counseling)
-  - A comprehensive background intervention package to serve as a common floor across arms
+  - A pharmacological agent with a measurable concentration threshold for protective
+    efficacy
+  - A trial infrastructure capable of sustaining >=90% adherence (monthly visits,
+    pill counts, counseling)
+  - A comprehensive background intervention package to serve as a common floor across
+    arms
   - Pre-specified stopping boundaries and independent DSMB oversight
   produces:
-  - A statistically rigorous relative risk reduction estimate for the pharmacological intervention, additive
-    to background prevention
-  - Adherence-efficacy dose-response coupling confirming the pharmacological mechanism as the causal pathway
+  - A statistically rigorous relative risk reduction estimate for the pharmacological
+    intervention, additive to background prevention
+  - Adherence-efficacy dose-response coupling confirming the pharmacological mechanism
+    as the causal pathway
   - Safety and resistance profile under high-adherence conditions
   conflicts_with:
   - Populations where adherence cannot be reliably measured or sustained above ~50%
   - Settings where the source partner's infection status is unknown or unstable
   - Subpopulations excluded by enrollment criteria (e.g., pregnant/breastfeeding individuals)
-  - Contexts where background incidence is so low that the trial cannot achieve adequate power
+  - Contexts where background incidence is so low that the trial cannot achieve adequate
+    power
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'A randomized, blinded, placebo-controlled intervention isolates the causal effect of
-    a pharmacological agent on a binary outcome by embedding it within a comprehensive background intervention
-    package, maximizing adherence to ensure the measured effect reflects the agent''s true efficacy rather
-    than non-adherence noise.
+  abstract_form: 'A randomized, blinded, placebo-controlled intervention isolates
+    the causal effect of a pharmacological agent on a binary outcome by embedding
+    it within a comprehensive background intervention package, maximizing adherence
+    to ensure the measured effect reflects the agent''s true efficacy rather than
+    non-adherence noise.
 
     '
-  before_state: 'A population with sustained exposure risk to a preventable outcome, where prior attempts
-    to demonstrate pharmacological efficacy failed due to confounding by low adherence, unmeasured behavioral
-    risk reduction, and inability to distinguish drug failure from non-compliance.
+  before_state: 'A population with sustained exposure risk to a preventable outcome,
+    where prior attempts to demonstrate pharmacological efficacy failed due to confounding
+    by low adherence, unmeasured behavioral risk reduction, and inability to distinguish
+    drug failure from non-compliance.
 
     '
-  obstacle: 'The pharmacological signal is diluted by heterogeneous adherence levels across subjects,
-    making the population-average efficacy estimate uninformative about the drug''s true mechanism; simultaneously,
-    a comprehensive background intervention package confounds the incremental drug effect unless explicitly
-    controlled for.
+  obstacle: 'The pharmacological signal is diluted by heterogeneous adherence levels
+    across subjects, making the population-average efficacy estimate uninformative
+    about the drug''s true mechanism; simultaneously, a comprehensive background intervention
+    package confounds the incremental drug effect unless explicitly controlled for.
 
     '
-  transformation: '(1) Randomize subjects 1:1:1 to active agent, alternative formulation, or placebo within
-    a fully blinded design. (2) Embed all arms in an identical comprehensive background intervention to
-    serve as a common floor, ensuring the measured effect is incremental. (3) Maximize adherence through
-    structured follow-up (monthly visits, pill counts, counseling) to achieve >=90% drug coverage. (4)
-    Use pre-specified DSMB-monitored stopping boundaries to allow early termination without type-I error
-    inflation. (5) Confirm the causal mechanism via adherence-stratified analysis showing dose-response
-    coupling between drug concentration and outcome reduction.
+  transformation: '(1) Randomize subjects 1:1:1 to active agent, alternative formulation,
+    or placebo within a fully blinded design. (2) Embed all arms in an identical comprehensive
+    background intervention to serve as a common floor, ensuring the measured effect
+    is incremental. (3) Maximize adherence through structured follow-up (monthly visits,
+    pill counts, counseling) to achieve >=90% drug coverage. (4) Use pre-specified
+    DSMB-monitored stopping boundaries to allow early termination without type-I error
+    inflation. (5) Confirm the causal mechanism via adherence-stratified analysis
+    showing dose-response coupling between drug concentration and outcome reduction.
 
     '
-  invariant_exploited: 'The monotone dose-response relationship between measured drug concentration and
-    protective efficacy serves as an internal instrumental-variable-like check: subjects with detectable
-    drug levels show high protection while those without show minimal protection, confirming that the
-    pharmacological pathway—not confounders—is the causal mechanism.
+  invariant_exploited: 'The monotone dose-response relationship between measured drug
+    concentration and protective efficacy serves as an internal instrumental-variable-like
+    check: subjects with detectable drug levels show high protection while those without
+    show minimal protection, confirming that the pharmacological pathway—not confounders—is
+    the causal mechanism.
 
     '
-  cost_paid: 'Intensive trial infrastructure (monthly visits, pill counts, counseling, DSMB oversight)
-    required to sustain >=90% adherence; exclusion of certain subpopulations (e.g., pregnant/breastfeeding
-    individuals) limits generalizability; the comprehensive background package raises the floor of care,
-    potentially reducing the measured absolute effect size relative to a bare-control design.
+  cost_paid: 'Intensive trial infrastructure (monthly visits, pill counts, counseling,
+    DSMB oversight) required to sustain >=90% adherence; exclusion of certain subpopulations
+    (e.g., pregnant/breastfeeding individuals) limits generalizability; the comprehensive
+    background package raises the floor of care, potentially reducing the measured
+    absolute effect size relative to a bare-control design.
 
     '
   preconditions:
   - Target population has identifiable, sustained exposure risk from a known source
-  - Pharmacological agent has a measurable concentration threshold below which protection is lost
+  - Pharmacological agent has a measurable concentration threshold below which protection
+    is lost
   - Trial infrastructure can sustain >=90% adherence across randomized arms
   - A comprehensive background intervention can be uniformly applied to all arms
-  - Pre-specified stopping boundaries and independent monitoring committee are in place
+  - Pre-specified stopping boundaries and independent monitoring committee are in
+    place
   failure_modes:
-  - Adherence drops below ~50%, collapsing the pharmacological signal into noise indistinguishable from
-    placebo
-  - Source-partner infection status is unknown or unstable, breaking the exposure-risk assumption
-  - Subpopulations excluded by enrollment criteria (e.g., pregnant/breastfeeding) remain unserved
-  - High background incidence from outside-partner transmission overwhelms the within-pair protective
-    effect
-  - Initiation during undetected acute infection selects for drug resistance rather than providing protection
+  - Adherence drops below ~50%, collapsing the pharmacological signal into noise indistinguishable
+    from placebo
+  - Source-partner infection status is unknown or unstable, breaking the exposure-risk
+    assumption
+  - Subpopulations excluded by enrollment criteria (e.g., pregnant/breastfeeding)
+    remain unserved
+  - High background incidence from outside-partner transmission overwhelms the within-pair
+    protective effect
+  - Initiation during undetected acute infection selects for drug resistance rather
+    than providing protection
 sources:
 - id: PMC-3770474
   title: Antiretroviral Prophylaxis for HIV Prevention in Heterosexual Men and Women
@@ -158,10 +184,20 @@ breaks_obstacle:
 depends_on:
 - id: PMC-3079639
   span: s:028
-  reason: Span s:028 explicitly cites the iPrEx trial (PMC-3079639) among MSM showing 44% overall protection
-    with adherence-stratified analysis revealing 73% at >=90% adherence and 92% with detectable tenofovir,
-    establishing the adherence-efficacy coupling that this trial replicated and extended to heterosexual
-    couples.
+  reason: Span s:028 explicitly cites the iPrEx trial (PMC-3079639) among MSM showing
+    44% overall protection with adherence-stratified analysis revealing 73% at >=90%
+    adherence and 92% with detectable tenofovir, establishing the adherence-efficacy
+    coupling that this trial replicated and extended to heterosexual couples.
+- id: PMC-3372918
+  span: s:006
+- id: PMC-2928471
+  span: s:006
+- id: PMC-3544539
+  span: s:006
+- id: PMC-2804874
+  span: s:006
+- id: PMC-3200068
+  span: s:006
 combines_with:
 - PMC-3200068
 provenance:

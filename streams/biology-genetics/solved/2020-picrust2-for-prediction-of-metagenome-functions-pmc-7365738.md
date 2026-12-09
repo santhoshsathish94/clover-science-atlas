@@ -12,130 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 51ebf0319b8cbd1610bfd0657fe7b4a17831f6703bdeb5a5680265e2c8107207
-one_sentence_insight: PICRUSt2 replaces rigid closed-reference OTU matching with phylogenetic placement
-  of any ASV into a 20,000-genome reference tree, enabling gene family prediction for virtually all input
-  sequences.
-the_trick: By decoupling input sequences from a fixed reference OTU set and instead placing them onto
-  a phylogeny via HMMER, EPA-ng, and GAPPA, PICRUSt2 retains nearly all input ASVs regardless of whether
-  they match a known reference. The expanded genome database (41,926 vs. 2,011 genomes) and updated gene
-  family catalog (10,543 vs. 6,909 KOs) leverage phylogenetic proximity rather than exact sequence identity
+one_sentence_insight: PICRUSt2 replaces rigid closed-reference OTU matching with phylogenetic
+  placement of any ASV into a 20,000-genome reference tree, enabling gene family prediction
+  for virtually all input sequences.
+the_trick: By decoupling input sequences from a fixed reference OTU set and instead
+  placing them onto a phylogeny via HMMER, EPA-ng, and GAPPA, PICRUSt2 retains nearly
+  all input ASVs regardless of whether they match a known reference. The expanded
+  genome database (41,926 vs. 2,011 genomes) and updated gene family catalog (10,543
+  vs. 6,909 KOs) leverage phylogenetic proximity rather than exact sequence identity
   to infer gene content.
-counterfactual: Without phylogenetic placement, PICRUSt1's closed-reference OTU-picking against Greengenes
-  excluded many study sequences entirely, and its database lacked thousands of recently added gene families,
-  capping total KOs at 6,909 versus 10,543 in PICRUSt2.
+counterfactual: Without phylogenetic placement, PICRUSt1's closed-reference OTU-picking
+  against Greengenes excluded many study sequences entirely, and its database lacked
+  thousands of recently added gene families, capping total KOs at 6,909 versus 10,543
+  in PICRUSt2.
 enabling_conditions:
-- Phylogenetic placement tools (HMMER, EPA-ng, GAPPA) that accept arbitrary ASV sequences without requiring
-  reference membership
-- Expanded IMG genome database with 41,926 bacterial and archaeal genomes covering 64 phyla
+- Phylogenetic placement tools (HMMER, EPA-ng, GAPPA) that accept arbitrary ASV sequences
+  without requiring reference membership
+- Expanded IMG genome database with 41,926 bacterial and archaeal genomes covering
+  64 phyla
 - Updated KEGG ortholog database containing 10,543 gene families
-- Structured pathway mappings replacing bag-of-genes approach for conservative pathway abundance inference
+- Structured pathway mappings replacing bag-of-genes approach for conservative pathway
+  abundance inference
 - 16S rRNA gene copy number correction to normalize predicted gene abundances
 problem_structure:
-  objects: ASV sequences with relative abundances, a reference phylogenetic tree of 20,000 genomes with
-    known gene family copy numbers, and a KEGG ortholog gene family catalog.
-  unknown: Predicted metagenome abundance vector over gene families (KOs) and pathway abundances for a
-    microbial community, inferred solely from 16S rRNA marker gene data.
-  constraints: Input sequences need not match any reference OTU; predictions are constrained by phylogenetic
-    proximity to reference genomes; 16S rRNA gene copy number variation must be corrected; pathway mappings
-    must be structured rather than bag-of-genes.
-  objective: Maximize Spearman correlation between predicted and shotgun-metagenomics-observed gene family
-    abundances while retaining maximum input ASV coverage.
-  regime: Amplicon-based community profiling where shotgun metagenomics is infeasible due to host contamination
-    or low biomass; reference database spans 64 phyla with 41,926 genomes.
-  invariants: Predicted metagenome abundance equals the sum over ASVs of (relative abundance × raw gene
-    copy number / 16S rRNA gene copy number); phylogenetic placement preserves tree topology for reference
-    genomes while inserting novel ASVs at optimal branch positions.
+  objects: ASV sequences with relative abundances, a reference phylogenetic tree of
+    20,000 genomes with known gene family copy numbers, and a KEGG ortholog gene family
+    catalog.
+  unknown: Predicted metagenome abundance vector over gene families (KOs) and pathway
+    abundances for a microbial community, inferred solely from 16S rRNA marker gene
+    data.
+  constraints: Input sequences need not match any reference OTU; predictions are constrained
+    by phylogenetic proximity to reference genomes; 16S rRNA gene copy number variation
+    must be corrected; pathway mappings must be structured rather than bag-of-genes.
+  objective: Maximize Spearman correlation between predicted and shotgun-metagenomics-observed
+    gene family abundances while retaining maximum input ASV coverage.
+  regime: Amplicon-based community profiling where shotgun metagenomics is infeasible
+    due to host contamination or low biomass; reference database spans 64 phyla with
+    41,926 genomes.
+  invariants: Predicted metagenome abundance equals the sum over ASVs of (relative
+    abundance × raw gene copy number / 16S rRNA gene copy number); phylogenetic placement
+    preserves tree topology for reference genomes while inserting novel ASVs at optimal
+    branch positions.
 failed_attempts:
-- approach: Closed-reference OTU-picking against Greengenes database (PICRUSt1 default workflow)
+- approach: Closed-reference OTU-picking against Greengenes database (PICRUSt1 default
+    workflow)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Standard workflows required closed-reference OTU-picking against Greengenes, which meant
-    any sequence not matching a known reference OTU was simply excluded from downstream prediction, making
-    PICRUSt1 incompatible with newer ASV-based denoising methods.
+  why_it_failed: Standard workflows required closed-reference OTU-picking against
+    Greengenes, which meant any sequence not matching a known reference OTU was simply
+    excluded from downstream prediction, making PICRUSt1 incompatible with newer ASV-based
+    denoising methods.
   span: s:004
-- approach: Stale reference genome database with only 2,011 IMG genomes and 6,909 KEGG orthologs
+- approach: Stale reference genome database with only 2,011 IMG genomes and 6,909
+    KEGG orthologs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The bacterial reference databases used by PICRUSt1 had not been updated since 2013 and
-    lacked thousands of recently added gene families, underrepresenting taxonomic diversity with only
-    39 phyla at the phylum level.
+  why_it_failed: The bacterial reference databases used by PICRUSt1 had not been updated
+    since 2013 and lacked thousands of recently added gene families, underrepresenting
+    taxonomic diversity with only 39 phyla at the phylum level.
   span: s:008
 - approach: Bag-of-genes approach to pathway abundance inference
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The bag-of-genes approach to pathway abundance inference was less conservative and less
-    accurate than structured pathway mappings, leading to inflated and unreliable pathway-level predictions.
+  why_it_failed: The bag-of-genes approach to pathway abundance inference was less
+    conservative and less accurate than structured pathway mappings, leading to inflated
+    and unreliable pathway-level predictions.
   span: s:007
 operator_interface:
   requires:
-  - Input sequences must be alignable to a conserved marker-gene reference phylogeny (i.e., share a homologous
-    locus with reference genomes)
-  - A sufficiently dense reference phylogeny with annotated gene copy numbers must exist for the target
-    clade
+  - Input sequences must be alignable to a conserved marker-gene reference phylogeny
+    (i.e., share a homologous locus with reference genomes)
+  - A sufficiently dense reference phylogeny with annotated gene copy numbers must
+    exist for the target clade
   - Input sequences must carry abundance or frequency weights for downstream aggregation
   produces:
-  - Per-element predicted gene-family copy-number vector corrected by marker-gene copy number
-  - Aggregated predicted functional abundance profile (sum of abundance × corrected copy number)
+  - Per-element predicted gene-family copy-number vector corrected by marker-gene
+    copy number
+  - Aggregated predicted functional abundance profile (sum of abundance × corrected
+    copy number)
   - Binary phenotype-presence predictions for each reference-annotated trait
   conflicts_with:
-  - Input sequences from lineages with no phylogenetic neighbors in the reference tree (novel deep branches)
-  - Environments where functional diversity is driven by strain-level variation not captured by 16S phylogeny
-  - Datasets requiring sample-specific functional resolution when dataset-level structure dominates the
-    prediction signal
+  - Input sequences from lineages with no phylogenetic neighbors in the reference
+    tree (novel deep branches)
+  - Environments where functional diversity is driven by strain-level variation not
+    captured by 16S phylogeny
+  - Datasets requiring sample-specific functional resolution when dataset-level structure
+    dominates the prediction signal
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a functional-composition inference problem to a phylogenetic-proximity lookup
-    by placing arbitrary input elements onto a dense annotated reference tree, then inferring hidden traits
-    via nearest-neighbor transfer on the tree topology, thereby unifying previously incompatible input
-    formats (closed-reference OTUs vs. denoised ASVs) under a single placement-based pipeline.
+  abstract_form: 'Reduce a functional-composition inference problem to a phylogenetic-proximity
+    lookup by placing arbitrary input elements onto a dense annotated reference tree,
+    then inferring hidden traits via nearest-neighbor transfer on the tree topology,
+    thereby unifying previously incompatible input formats (closed-reference OTUs
+    vs. denoised ASVs) under a single placement-based pipeline.
 
     '
-  before_state: 'A set of input sequences with abundance weights, a fixed reference set of OTUs, and a
-    target functional annotation space. Input sequences that do not exactly match a reference OTU are
-    discarded; the reference database is small and stale, leaving many functional categories unannotated.
+  before_state: 'A set of input sequences with abundance weights, a fixed reference
+    set of OTUs, and a target functional annotation space. Input sequences that do
+    not exactly match a reference OTU are discarded; the reference database is small
+    and stale, leaving many functional categories unannotated.
 
     '
-  obstacle: 'Closed-reference matching acts as a hard filter: any input element outside the reference
-    OTU set is excluded entirely, and the reference database''s limited size and staleness caps the reachable
-    functional annotation space, creating a coverage bottleneck that cannot be resolved by better matching
-    alone.
+  obstacle: 'Closed-reference matching acts as a hard filter: any input element outside
+    the reference OTU set is excluded entirely, and the reference database''s limited
+    size and staleness caps the reachable functional annotation space, creating a
+    coverage bottleneck that cannot be resolved by better matching alone.
 
     '
-  transformation: 'Replace the hard closed-reference filter with a soft phylogenetic placement step (HMMER
-    → EPA-ng → GAPPA) that maps every input element to a position on a large annotated reference tree,
-    then apply hidden-state prediction (trait transfer by phylogenetic proximity) to infer gene copy numbers,
-    followed by marker-gene copy-number normalization and multiplicative aggregation into a predicted
-    functional profile.
+  transformation: 'Replace the hard closed-reference filter with a soft phylogenetic
+    placement step (HMMER → EPA-ng → GAPPA) that maps every input element to a position
+    on a large annotated reference tree, then apply hidden-state prediction (trait
+    transfer by phylogenetic proximity) to infer gene copy numbers, followed by marker-gene
+    copy-number normalization and multiplicative aggregation into a predicted functional
+    profile.
 
     '
-  invariant_exploited: 'Phylogenetic proximity as a proxy for functional similarity: closely related lineages
-    on the reference tree tend to share gene-family content, so tree-position-based interpolation is a
-    valid estimator even when exact sequence identity is absent.
+  invariant_exploited: 'Phylogenetic proximity as a proxy for functional similarity:
+    closely related lineages on the reference tree tend to share gene-family content,
+    so tree-position-based interpolation is a valid estimator even when exact sequence
+    identity is absent.
 
     '
-  cost_paid: '(1) Phylogenetic placement is an approximation—placement accuracy degrades for deeply divergent
-    or highly novel lineages. (2) The prediction is bounded by the reference database''s taxonomic and
-    functional coverage; functions absent from the reference remain invisible. (3) Dataset-level functional
-    structure dominates over sample-specific resolution (shuffled-ASV control captures most correlation
-    signal), so per-sample predictive precision is inherently limited. (4) Marker-gene copy-number correction
-    assumes uniform per-genome copy number, introducing bias for genomes with variable copy numbers.
+  cost_paid: '(1) Phylogenetic placement is an approximation—placement accuracy degrades
+    for deeply divergent or highly novel lineages. (2) The prediction is bounded by
+    the reference database''s taxonomic and functional coverage; functions absent
+    from the reference remain invisible. (3) Dataset-level functional structure dominates
+    over sample-specific resolution (shuffled-ASV control captures most correlation
+    signal), so per-sample predictive precision is inherently limited. (4) Marker-gene
+    copy-number correction assumes uniform per-genome copy number, introducing bias
+    for genomes with variable copy numbers.
 
     '
   preconditions:
-  - Input sequences must share a conserved marker locus with the reference phylogeny (homology assumption)
-  - Reference tree must be dense enough that most input elements have close phylogenetic neighbors with
-    annotated traits
+  - Input sequences must share a conserved marker locus with the reference phylogeny
+    (homology assumption)
+  - Reference tree must be dense enough that most input elements have close phylogenetic
+    neighbors with annotated traits
   - Functional traits of interest must be represented in the reference genome annotations
   - Input abundances must be quantitative (relative or absolute) for meaningful aggregation
   failure_modes:
-  - Novel lineages with no close relatives in the reference tree receive unreliable or extrapolated trait
-    predictions
-  - Strain-level functional differences (e.g., pathogenicity islands, antibiotic resistance) are invisible
-    to marker-gene phylogeny
-  - When the reference database lacks the relevant functional categories, predictions are silently incomplete
-    with no coverage warning
-  - If dataset-level compositional structure dominates (low within-dataset variance), sample-specific
-    predictions degrade toward the dataset mean
+  - Novel lineages with no close relatives in the reference tree receive unreliable
+    or extrapolated trait predictions
+  - Strain-level functional differences (e.g., pathogenicity islands, antibiotic resistance)
+    are invisible to marker-gene phylogeny
+  - When the reference database lacks the relevant functional categories, predictions
+    are silently incomplete with no coverage warning
+  - If dataset-level compositional structure dominates (low within-dataset variance),
+    sample-specific predictions degrade toward the dataset mean
 sources:
 - id: PMC-7365738
   title: PICRUSt2 for prediction of metagenome functions
@@ -149,7 +172,19 @@ uses:
 breaks_obstacle:
 - closed-reference-exclusion-of-unmatched-sequences
 - stale-reference-database-coverage-gap
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:010
+- id: PMC-2990499
+  span: s:010
+- id: ARXIV-1011.0765
+  span: s:010
+- id: ARXIV-1111.2998
+  span: s:010
+- id: PMC-3329765
+  span: s:022
+- id: PMC-3795411
+  span: s:010
 combines_with: []
 provenance:
   memory_snapshot_sha: 5267dabc9a63

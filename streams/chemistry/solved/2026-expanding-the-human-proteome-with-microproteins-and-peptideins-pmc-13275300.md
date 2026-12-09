@@ -12,157 +12,181 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: a290ae0ac5715b68e45cf99a36dad35b52e5972346e6203d1de3f996b0b23b8b
-one_sentence_insight: About 25% of 7,264 unannotated open reading frames produce detectable peptides,
-  revealing a vast hidden proteome invisible to conventional annotation pipelines.
-the_trick: The team combined three orthogonal evidence channels—tryptic proteomics, HLA immunopeptidomics,
-  and Ribo-seq—into a tier-based classification framework, exploiting the fact that HLA class-I molecules
-  naturally present peptides from intracellular proteins and thus provide a complementary detection route
-  for small microproteins that trypsin systematically misses. A new evolutionary metric, ORBL, measures
-  conservation of reading-frame openness across species without requiring amino acid sequence conservation,
-  and a provisional annotation category called "peptidein" replaces the binary protein/not-protein decision
-  with graded evidence tiers.
-counterfactual: Without HLA immunopeptidomics, only 183 ncORFs (about 2.5%) would have been detected via
-  conventional tryptic digestion alone, because small microproteins yield too few unique peptides to meet
-  standard verification thresholds. Without ORBL, the evolutionary constraint signal for most ncORFs would
-  remain invisible, since PhyloCSF flagged only 2.0% of ncORFs despite widespread ORF-level conservation.
+one_sentence_insight: About 25% of 7,264 unannotated open reading frames produce detectable
+  peptides, revealing a vast hidden proteome invisible to conventional annotation
+  pipelines.
+the_trick: The team combined three orthogonal evidence channels—tryptic proteomics,
+  HLA immunopeptidomics, and Ribo-seq—into a tier-based classification framework,
+  exploiting the fact that HLA class-I molecules naturally present peptides from intracellular
+  proteins and thus provide a complementary detection route for small microproteins
+  that trypsin systematically misses. A new evolutionary metric, ORBL, measures conservation
+  of reading-frame openness across species without requiring amino acid sequence conservation,
+  and a provisional annotation category called "peptidein" replaces the binary protein/not-protein
+  decision with graded evidence tiers.
+counterfactual: Without HLA immunopeptidomics, only 183 ncORFs (about 2.5%) would
+  have been detected via conventional tryptic digestion alone, because small microproteins
+  yield too few unique peptides to meet standard verification thresholds. Without
+  ORBL, the evolutionary constraint signal for most ncORFs would remain invisible,
+  since PhyloCSF flagged only 2.0% of ncORFs despite widespread ORF-level conservation.
 enabling_conditions:
-- Massive orthogonal proteomics datasets (3.5 billion non-HLA and 240 million HLA MS/MS spectra) available
-  through PeptideAtlas builds
-- HLA class-I immunopeptidomics as a complementary detection channel that bypasses trypsin's size bias
-  against short proteins
-- A new evolutionary constraint metric (ORBL) that detects reading-frame conservation independent of amino
-  acid sequence conservation
-- A tier-based annotation framework allowing progressive, provisional classification rather than a binary
-  protein/not-protein decision
-- CRISPR-Cas9 functional genomics across 8 cell lines to identify pan-essential ncORFs and promote candidates
-  to full gene status
+- Massive orthogonal proteomics datasets (3.5 billion non-HLA and 240 million HLA
+  MS/MS spectra) available through PeptideAtlas builds
+- HLA class-I immunopeptidomics as a complementary detection channel that bypasses
+  trypsin's size bias against short proteins
+- A new evolutionary constraint metric (ORBL) that detects reading-frame conservation
+  independent of amino acid sequence conservation
+- A tier-based annotation framework allowing progressive, provisional classification
+  rather than a binary protein/not-protein decision
+- CRISPR-Cas9 functional genomics across 8 cell lines to identify pan-essential ncORFs
+  and promote candidates to full gene status
 problem_structure:
-  objects: 7,264 non-canonical open reading frames (ncORFs) from GENCODE, each encoding a potential microprotein;
-    95,520 proteomics experiments; 240 million HLA MS/MS spectra; multi-species genome alignments for
-    evolutionary constraint scoring.
-  unknown: Which subset of ncORFs produce stable, functional microproteins that should be annotated as
-    protein-coding genes versus transcriptional noise, and what evidence tier each belongs to.
-  constraints: HUPO-HPP verification requires two distinct uniquely mapping peptides of length ≥9 residues
-    and minimum protein coverage of 18 residues; decoy-estimated FDR must stay below 0.1% at the protein
-    level; small proteins under 50 amino acids systematically fail these thresholds due to insufficient
-    tryptic peptide generation.
-  objective: Maximize the number of ncORFs with confirmed translation evidence while maintaining rigorous
-    false-discovery control, and assign each confirmed ncORF to an appropriate evidence tier (1A, 1B,
-    2A, 2B) reflecting confidence in protein-coding status.
-  regime: Large-scale population proteomics regime with tens of thousands of mass-spectrometry experiments,
-    multi-species comparative genomics, and genome-wide CRISPR screening—operating at the intersection
-    of detection-limited mass spectrometry and evolutionary conservation analysis.
-  invariants: Reading-frame openness (start codon, stop codon, frame continuity) is conserved across species
-    for functional ncORFs even when amino acid sequence is not; HLA class-I presentation reflects intracellular
-    protein sourcing and is independent of trypsin digestion bias; synthetic peptide spectral matching
-    provides an invariant ground-truth check for MS identifications.
+  objects: 7,264 non-canonical open reading frames (ncORFs) from GENCODE, each encoding
+    a potential microprotein; 95,520 proteomics experiments; 240 million HLA MS/MS
+    spectra; multi-species genome alignments for evolutionary constraint scoring.
+  unknown: Which subset of ncORFs produce stable, functional microproteins that should
+    be annotated as protein-coding genes versus transcriptional noise, and what evidence
+    tier each belongs to.
+  constraints: HUPO-HPP verification requires two distinct uniquely mapping peptides
+    of length ≥9 residues and minimum protein coverage of 18 residues; decoy-estimated
+    FDR must stay below 0.1% at the protein level; small proteins under 50 amino acids
+    systematically fail these thresholds due to insufficient tryptic peptide generation.
+  objective: Maximize the number of ncORFs with confirmed translation evidence while
+    maintaining rigorous false-discovery control, and assign each confirmed ncORF
+    to an appropriate evidence tier (1A, 1B, 2A, 2B) reflecting confidence in protein-coding
+    status.
+  regime: Large-scale population proteomics regime with tens of thousands of mass-spectrometry
+    experiments, multi-species comparative genomics, and genome-wide CRISPR screening—operating
+    at the intersection of detection-limited mass spectrometry and evolutionary conservation
+    analysis.
+  invariants: Reading-frame openness (start codon, stop codon, frame continuity) is
+    conserved across species for functional ncORFs even when amino acid sequence is
+    not; HLA class-I presentation reflects intracellular protein sourcing and is independent
+    of trypsin digestion bias; synthetic peptide spectral matching provides an invariant
+    ground-truth check for MS identifications.
 failed_attempts:
-- approach: Conventional tryptic proteomics alone (standard trypsin digestion of 95,520 proteomics experiments)
+- approach: Conventional tryptic proteomics alone (standard trypsin digestion of 95,520
+    proteomics experiments)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Only 484 peptides passed FDR thresholds and mapped to just 183 out of 7,264 ncORFs (about
-    2.5%), because small microproteins are systematically under-sampled by trypsin—only 2 out of 36 known
-    proteins under 50 amino acids (5.6%) satisfied HUPO-HPP verification benchmarks requiring two distinct
-    uniquely mapping peptides of length ≥9 residues.
+  why_it_failed: Only 484 peptides passed FDR thresholds and mapped to just 183 out
+    of 7,264 ncORFs (about 2.5%), because small microproteins are systematically under-sampled
+    by trypsin—only 2 out of 36 known proteins under 50 amino acids (5.6%) satisfied
+    HUPO-HPP verification benchmarks requiring two distinct uniquely mapping peptides
+    of length ≥9 residues.
   span: s:012
 - approach: PhyloCSF evolutionary constraint scoring for ncORF conservation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Only 143 of 7,264 ncORFs (2.0%) had a PhyloCSF score above 10, because PhyloCSF measures
-    amino acid sequence conservation rather than reading-frame openness, and many functional ncORFs conserve
-    their ORF structure without conserving the encoded amino acid sequence.
+  why_it_failed: Only 143 of 7,264 ncORFs (2.0%) had a PhyloCSF score above 10, because
+    PhyloCSF measures amino acid sequence conservation rather than reading-frame openness,
+    and many functional ncORFs conserve their ORF structure without conserving the
+    encoded amino acid sequence.
   span: s:027
-- approach: Single-peptide-level proteomics identification without manual spectral validation
+- approach: Single-peptide-level proteomics identification without manual spectral
+    validation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Of the 183 ncORFs initially flagged, only 30 out of 42 with two unique peptides and 36
-    out of 141 with a single verified peptide survived manual MS spectral and Ribo-seq validation, demonstrating
-    a high false-positive rate when relying on single-peptide evidence without orthogonal confirmation.
+  why_it_failed: Of the 183 ncORFs initially flagged, only 30 out of 42 with two unique
+    peptides and 36 out of 141 with a single verified peptide survived manual MS spectral
+    and Ribo-seq validation, demonstrating a high false-positive rate when relying
+    on single-peptide evidence without orthogonal confirmation.
   span: s:013
 operator_interface:
   requires:
-  - A target set of candidate elements (N items) that are under-detected by at least one observation channel
-    due to a systematic size/complexity bias
-  - At least two observation channels with complementary, non-overlapping detection biases (i.e., each
-    channel detects a different subset of the target set)
-  - A null model or matched control distribution for calibrating a structural conservation score against
-    chance
-  - A tiered evidence threshold framework with pre-specified quality criteria per tier
+  - A target set of candidate elements (N items) that are under-detected by at least
+    one observation channel due to a systematic size/complexity bias
+  - At least two observation channels with complementary, non-overlapping detection
+    biases (i.e., each channel detects a different subset of the target set)
+  - A null model or matched control distribution for calibrating a structural conservation
+    score against chance
+  - A tiered evidence threshold framework with pre-specified quality criteria per
+    tier
   produces:
-  - Expanded detection coverage of the target set (from ~2.5% to ~25% in this instance) by union of complementary
-    channels
-  - A graded annotation (tier assignment) rather than binary classification, preserving uncertainty for
-    borderline candidates
+  - Expanded detection coverage of the target set (from ~2.5% to ~25% in this instance)
+    by union of complementary channels
+  - A graded annotation (tier assignment) rather than binary classification, preserving
+    uncertainty for borderline candidates
   - A conservation score that is orthogonal to sequence-level metrics, capturing structural/positional
     constraint independently
   conflicts_with:
-  - When only a single observation channel is available, the size-bias obstruction is not resolved and
-    detection remains systematically incomplete
-  - When the null model for the conservation score is poorly matched (e.g., wrong biotype or length distribution),
-    the binomial significance test loses calibration and false-positive rates inflate
-  - When candidate elements lack any structural conservation signal (e.g., no reading-frame openness across
-    species), the conservation score provides no discriminative power and cannot substitute for direct
-    detection evidence
+  - When only a single observation channel is available, the size-bias obstruction
+    is not resolved and detection remains systematically incomplete
+  - When the null model for the conservation score is poorly matched (e.g., wrong
+    biotype or length distribution), the binomial significance test loses calibration
+    and false-positive rates inflate
+  - When candidate elements lack any structural conservation signal (e.g., no reading-frame
+    openness across species), the conservation score provides no discriminative power
+    and cannot substitute for direct detection evidence
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Fuse multiple observation channels with complementary detection biases into a unified
-    evidence pool, then apply a structural conservation metric calibrated against a matched null distribution
-    to assign graded (tiered) classifications rather than binary labels, thereby expanding detection coverage
-    and resolving uncertainty gaps in a systematically under-sampled candidate set.
+  abstract_form: 'Fuse multiple observation channels with complementary detection
+    biases into a unified evidence pool, then apply a structural conservation metric
+    calibrated against a matched null distribution to assign graded (tiered) classifications
+    rather than binary labels, thereby expanding detection coverage and resolving
+    uncertainty gaps in a systematically under-sampled candidate set.
 
     '
-  before_state: 'A large candidate set (N items) where a single observation channel detects only a small,
-    biased subset (~2.5%) due to a systematic size/complexity bias; existing binary classification criteria
-    are too strict for borderline candidates, and existing conservation metrics fail to capture structural
-    constraint for the undetected majority.
+  before_state: 'A large candidate set (N items) where a single observation channel
+    detects only a small, biased subset (~2.5%) due to a systematic size/complexity
+    bias; existing binary classification criteria are too strict for borderline candidates,
+    and existing conservation metrics fail to capture structural constraint for the
+    undetected majority.
 
     '
-  obstacle: 'Single-channel detection bias: the primary observation channel has a systematic sensitivity
-    deficit against a specific subclass (small/short items), yielding only ~2.5% detection. Existing conservation
-    metrics are orthogonal to the relevant structural feature (frame openness), capturing only ~2% of
-    candidates. Binary classification forces premature commitment on uncertain candidates, discarding
+  obstacle: 'Single-channel detection bias: the primary observation channel has a
+    systematic sensitivity deficit against a specific subclass (small/short items),
+    yielding only ~2.5% detection. Existing conservation metrics are orthogonal to
+    the relevant structural feature (frame openness), capturing only ~2% of candidates.
+    Binary classification forces premature commitment on uncertain candidates, discarding
     information.
 
     '
-  transformation: '(1) Introduce K additional observation channels whose detection biases are complementary
-    to the primary channel, expanding the union detection set. (2) Construct a structural conservation
-    score that measures preservation of a specific structural invariant (e.g., frame openness) across
-    a comparative axis, normalized against a matched null distribution of non-functional controls of the
-    same class. (3) Replace binary classification with a tiered evidence framework where each tier corresponds
-    to a pre-specified combination of detection-channel evidence, conservation-score threshold, and manual
-    validation, enabling progressive annotation.
+  transformation: '(1) Introduce K additional observation channels whose detection
+    biases are complementary to the primary channel, expanding the union detection
+    set. (2) Construct a structural conservation score that measures preservation
+    of a specific structural invariant (e.g., frame openness) across a comparative
+    axis, normalized against a matched null distribution of non-functional controls
+    of the same class. (3) Replace binary classification with a tiered evidence framework
+    where each tier corresponds to a pre-specified combination of detection-channel
+    evidence, conservation-score threshold, and manual validation, enabling progressive
+    annotation.
 
     '
-  invariant_exploited: 'Complementarity of detection biases across channels: each channel''s blind spots
-    are non-overlapping, so the union strictly dominates any single channel. Additionally, the structural
-    invariant (frame openness) is conserved under purifying selection independently of sequence-level
-    conservation, making it an orthogonal discriminant that captures constraint invisible to sequence-based
+  invariant_exploited: 'Complementarity of detection biases across channels: each
+    channel''s blind spots are non-overlapping, so the union strictly dominates any
+    single channel. Additionally, the structural invariant (frame openness) is conserved
+    under purifying selection independently of sequence-level conservation, making
+    it an orthogonal discriminant that captures constraint invisible to sequence-based
     metrics.
 
     '
-  cost_paid: 'Computational cost of integrating K heterogeneous datasets (each requiring independent quality
-    control, FDR calibration, and manual inspection). Statistical cost of multiple testing across tiers.
-    The tiered framework introduces provisional classifications that may require future re-evaluation
-    as evidence accumulates. The conservation score requires a well-matched null distribution; mis-specification
+  cost_paid: 'Computational cost of integrating K heterogeneous datasets (each requiring
+    independent quality control, FDR calibration, and manual inspection). Statistical
+    cost of multiple testing across tiers. The tiered framework introduces provisional
+    classifications that may require future re-evaluation as evidence accumulates.
+    The conservation score requires a well-matched null distribution; mis-specification
     inflates false-positive rates.
 
     '
   preconditions:
-  - At least two observation channels with demonstrably complementary (non-overlapping) detection biases
-    exist or can be constructed
-  - A matched null distribution (non-functional controls of the same structural class and size) is available
-    for calibrating the conservation score
+  - At least two observation channels with demonstrably complementary (non-overlapping)
+    detection biases exist or can be constructed
+  - A matched null distribution (non-functional controls of the same structural class
+    and size) is available for calibrating the conservation score
   - Pre-specified, quantitative evidence thresholds exist for each annotation tier
-  - Manual inspection capacity exists for validating a subset of candidates (ground-truth anchoring)
+  - Manual inspection capacity exists for validating a subset of candidates (ground-truth
+    anchoring)
   failure_modes:
-  - If all available channels share the same systematic bias (e.g., all are size-sensitive), the union
-    provides no expansion and the detection deficit persists
-  - If the null distribution for the conservation score is poorly matched (wrong class, wrong size bin),
-    the calibrated score loses discriminative power and the binomial significance test becomes miscalibrated
-  - If the structural invariant is not under selection (e.g., neutral drift), the conservation score cannot
-    distinguish functional from non-functional candidates, collapsing to noise
-  - Tier boundaries may be arbitrary in edge cases, leading to inconsistent classification of borderline
-    candidates across studies
+  - If all available channels share the same systematic bias (e.g., all are size-sensitive),
+    the union provides no expansion and the detection deficit persists
+  - If the null distribution for the conservation score is poorly matched (wrong class,
+    wrong size bin), the calibrated score loses discriminative power and the binomial
+    significance test becomes miscalibrated
+  - If the structural invariant is not under selection (e.g., neutral drift), the
+    conservation score cannot distinguish functional from non-functional candidates,
+    collapsing to noise
+  - Tier boundaries may be arbitrary in edge cases, leading to inconsistent classification
+    of borderline candidates across studies
 sources:
 - id: PMC-13275300
   title: Expanding the human proteome with microproteins and peptideins
@@ -176,7 +200,19 @@ uses:
 breaks_obstacle:
 - single-channel-detection-size-bias
 - binary-classification-uncertainty-gap
-depends_on: []
+depends_on:
+- id: PMC-3651910
+  span: s:004
+- id: PMC-4506746
+  span: s:004
+- id: PMC-6323926
+  span: s:004
+- id: PMC-8728291
+  span: s:007
+- id: PMC-7319900
+  span: s:007
+- id: PMC-9270362
+  span: s:007
 combines_with: []
 provenance:
   memory_snapshot_sha: 8e60630911ba

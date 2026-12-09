@@ -12,141 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a3a1dcf9600b0fed9ba4f86902087ea6fca29cb621ce1686f239bc1920077bdf
-one_sentence_insight: AlphaCode solves competitive programming by generating a massive pool of candidate
-  programs, filtering them against visible tests, and clustering survivors to submit maximally diverse
-  solutions.
-the_trick: Instead of relying on a single model pass, AlphaCode generates a very large number of candidate
-  programs per problem, uses the problem's own example tests as a cheap correctness filter, then clusters
-  the survivors by behaviour so the limited submission budget of 10 is spent on maximally distinct candidates.
-  This massive-sample-then-filter-and-cluster pipeline is paired with a large pre-trained transformer
-  fine-tuned on a rigorously curated competitive-programming dataset with mutation-based test cases that
-  cut false-positive rates from 62% to 4%.
-counterfactual: Without the large-scale sampling and filtering step, the system collapses to a single-pass
-  generator whose solve rate is far lower, since many design decisions were made specifically to facilitate
-  efficient and effective sampling. The paper explicitly states that this process greatly improves problem
-  solve rate, implying that removing it would eliminate the primary mechanism driving competitive-programming
+one_sentence_insight: AlphaCode solves competitive programming by generating a massive
+  pool of candidate programs, filtering them against visible tests, and clustering
+  survivors to submit maximally diverse solutions.
+the_trick: Instead of relying on a single model pass, AlphaCode generates a very large
+  number of candidate programs per problem, uses the problem's own example tests as
+  a cheap correctness filter, then clusters the survivors by behaviour so the limited
+  submission budget of 10 is spent on maximally distinct candidates. This massive-sample-then-filter-and-cluster
+  pipeline is paired with a large pre-trained transformer fine-tuned on a rigorously
+  curated competitive-programming dataset with mutation-based test cases that cut
+  false-positive rates from 62% to 4%.
+counterfactual: Without the large-scale sampling and filtering step, the system collapses
+  to a single-pass generator whose solve rate is far lower, since many design decisions
+  were made specifically to facilitate efficient and effective sampling. The paper
+  explicitly states that this process greatly improves problem solve rate, implying
+  that removing it would eliminate the primary mechanism driving competitive-programming
   performance.
 enabling_conditions:
-- A large encoder-decoder transformer (up to 41B parameters) pre-trained on 715.1 GB of GitHub code and
-  fine-tuned on a curated competitive-programming dataset with strict temporal split.
-- Availability of visible example tests per problem to serve as a cheap, low-cost correctness filter before
-  expensive hidden-test evaluation.
-- Multi-query attention architecture that reduces memory and cache costs during sampling, enabling the
-  large batch sizes required for massive-sample generation.
-- A curated dataset (CodeContests) with mutation-based generated test cases that reduced false-positive
-  rate from 62% to 4%, providing a reliable evaluation signal.
-- Asymmetric encoder-decoder architecture with a deep-capacity encoder (1536 tokens) for long problem
-  descriptions and a shorter decoder context (768 tokens) for code generation.
+- A large encoder-decoder transformer (up to 41B parameters) pre-trained on 715.1
+  GB of GitHub code and fine-tuned on a curated competitive-programming dataset with
+  strict temporal split.
+- Availability of visible example tests per problem to serve as a cheap, low-cost
+  correctness filter before expensive hidden-test evaluation.
+- Multi-query attention architecture that reduces memory and cache costs during sampling,
+  enabling the large batch sizes required for massive-sample generation.
+- A curated dataset (CodeContests) with mutation-based generated test cases that reduced
+  false-positive rate from 62% to 4%, providing a reliable evaluation signal.
+- Asymmetric encoder-decoder architecture with a deep-capacity encoder (1536 tokens)
+  for long problem descriptions and a shorter decoder context (768 tokens) for code
+  generation.
 problem_structure:
-  objects: Competitive programming problems consisting of a natural-language description, visible example
-    tests, and hidden test cases; candidate programs expressed in C++, Python, or Java; a large pre-trained
-    transformer model mapping problem descriptions to program distributions.
-  unknown: A complete, correct program that passes all hidden test cases within strict time and memory
-    limits for an unseen algorithmic challenge described in natural language.
-  constraints: Programs must execute within tight time and memory limits; only 10 submissions per problem
-    are allowed; the search space of possible programs is enormous and the reward signal is extremely
-    sparse — single-character edits can completely change behaviour; correct solutions can look dramatically
-    different from each other.
-  objective: Maximize the fraction of problems solved (n@k metric) when generating k samples per problem
-    and submitting at most n against hidden tests, mirroring real competition rules with a penalty for
-    incorrect submissions.
-  regime: Competitive-programming regime with long natural-language problem descriptions (on average twice
-    as long as solutions), requiring genuine algorithmic reasoning rather than direct translation of specifications
-    into code.
-  invariants: The identity pass@k = k@k holds by definition — when all k samples are submitted, the metric
-    reduces to whether any sample passes; the temporal split between training and evaluation data is preserved
-    to prevent data leakage; the model does not duplicate training code but relies on natural-language
-    descriptions to create original solutions.
+  objects: Competitive programming problems consisting of a natural-language description,
+    visible example tests, and hidden test cases; candidate programs expressed in
+    C++, Python, or Java; a large pre-trained transformer model mapping problem descriptions
+    to program distributions.
+  unknown: A complete, correct program that passes all hidden test cases within strict
+    time and memory limits for an unseen algorithmic challenge described in natural
+    language.
+  constraints: Programs must execute within tight time and memory limits; only 10
+    submissions per problem are allowed; the search space of possible programs is
+    enormous and the reward signal is extremely sparse — single-character edits can
+    completely change behaviour; correct solutions can look dramatically different
+    from each other.
+  objective: Maximize the fraction of problems solved (n@k metric) when generating
+    k samples per problem and submitting at most n against hidden tests, mirroring
+    real competition rules with a penalty for incorrect submissions.
+  regime: Competitive-programming regime with long natural-language problem descriptions
+    (on average twice as long as solutions), requiring genuine algorithmic reasoning
+    rather than direct translation of specifications into code.
+  invariants: The identity pass@k = k@k holds by definition — when all k samples are
+    submitted, the metric reduces to whether any sample passes; the temporal split
+    between training and evaluation data is preserved to prevent data leakage; the
+    model does not duplicate training code but relies on natural-language descriptions
+    to create original solutions.
 failed_attempts:
-- approach: Earlier large transformer models (e.g., Codex) applied to competitive programming
+- approach: Earlier large transformer models (e.g., Codex) applied to competitive
+    programming
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior large transformer models could solve simple programming tasks but performed poorly
-    on complex, unseen problems requiring problem-solving skills beyond translating instructions into
-    code, as they lacked the capacity for genuine algorithmic reasoning demanded by competitive programming.
+  why_it_failed: Prior large transformer models could solve simple programming tasks
+    but performed poorly on complex, unseen problems requiring problem-solving skills
+    beyond translating instructions into code, as they lacked the capacity for genuine
+    algorithmic reasoning demanded by competitive programming.
   span: s:002
 - approach: Early program-synthesis work on competitive programming
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Early program-synthesis approaches achieved only low single-digit solve rates and could
-    not reliably solve the vast majority of problems, as the enormous search space of possible programs
-    combined with a very sparse reward signal made exhaustive or guided search intractable.
+  why_it_failed: Early program-synthesis approaches achieved only low single-digit
+    solve rates and could not reliably solve the vast majority of problems, as the
+    enormous search space of possible programs combined with a very sparse reward
+    signal made exhaustive or guided search intractable.
   span: s:007
-- approach: Existing evaluation datasets (APPS, HumanEval) for measuring code-generation progress
+- approach: Existing evaluation datasets (APPS, HumanEval) for measuring code-generation
+    progress
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Existing datasets suffered from extremely high false-positive rates — 30% or more programs
-    that passed all visible tests were actually incorrect — making their metrics unreliable and preventing
-    researchers from knowing whether a model was genuinely improving or just exploiting thin test coverage.
+  why_it_failed: Existing datasets suffered from extremely high false-positive rates
+    — 30% or more programs that passed all visible tests were actually incorrect —
+    making their metrics unreliable and preventing researchers from knowing whether
+    a model was genuinely improving or just exploiting thin test coverage.
   span: s:007
 operator_interface:
   requires:
-  - A generative model capable of producing a large, diverse pool of candidate outputs from a natural-language
-    or structured specification
-  - A cheap, reliable oracle (visible example tests) that can filter obviously incorrect candidates at
-    low cost
-  - A diversity metric or behavioural distance over the candidate space to enable clustering
-  - A hard submission or selection budget (k ≤ N) that forces prioritisation of distinct candidates
+  - A generative model capable of producing a large, diverse pool of candidate outputs
+    from a natural-language or structured specification
+  - A cheap, reliable oracle (visible example tests) that can filter obviously incorrect
+    candidates at low cost
+  - A diversity metric or behavioural distance over the candidate space to enable
+    clustering
+  - A hard submission or selection budget (k ≤ N) that forces prioritisation of distinct
+    candidates
   produces:
-  - A small, maximally diverse set of high-confidence candidates selected from a massive sample pool
-  - A reliable evaluation signal when combined with mutation-based test augmentation (false-positive rate
-    reduced from 62% to 4%)
+  - A small, maximally diverse set of high-confidence candidates selected from a massive
+    sample pool
+  - A reliable evaluation signal when combined with mutation-based test augmentation
+    (false-positive rate reduced from 62% to 4%)
   conflicts_with:
-  - Problems where visible example tests are too thin to discriminate correct from incorrect candidates
-    (filtering becomes uninformative)
-  - Domains where the candidate space is so large that even massive sampling cannot cover the solution
-    manifold within compute budget
-  - Tasks requiring a single deterministic output rather than a diverse candidate set
+  - Problems where visible example tests are too thin to discriminate correct from
+    incorrect candidates (filtering becomes uninformative)
+  - Domains where the candidate space is so large that even massive sampling cannot
+    cover the solution manifold within compute budget
+  - Tasks requiring a single deterministic output rather than a diverse candidate
+    set
 operator_card:
   operator_class: evolutionary_or_program_search
-  abstract_form: 'Generate a massive candidate pool from a learned distribution, filter against a cheap
-    partial oracle, then cluster survivors by behavioural distance to select a maximally diverse subset
-    under a hard budget constraint.
+  abstract_form: 'Generate a massive candidate pool from a learned distribution, filter
+    against a cheap partial oracle, then cluster survivors by behavioural distance
+    to select a maximally diverse subset under a hard budget constraint.
 
     '
-  before_state: 'A learned generative model produces candidates from a distribution over a vast, structured
-    search space; the reward signal is sparse and expensive to evaluate, and the submission budget is
-    far smaller than the sample pool.
+  before_state: 'A learned generative model produces candidates from a distribution
+    over a vast, structured search space; the reward signal is sparse and expensive
+    to evaluate, and the submission budget is far smaller than the sample pool.
 
     '
-  obstacle: 'The search space is enormous and the reward signal is sparse — single-character edits can
-    completely change behaviour, correct solutions can look dramatically different, and evaluating whether
-    a partial candidate is useful is itself costly. A single-pass generator collapses to a low solve rate
-    because the model''s top-probability output is rarely the correct one.
+  obstacle: 'The search space is enormous and the reward signal is sparse — single-character
+    edits can completely change behaviour, correct solutions can look dramatically
+    different, and evaluating whether a partial candidate is useful is itself costly.
+    A single-pass generator collapses to a low solve rate because the model''s top-probability
+    output is rarely the correct one.
 
     '
-  transformation: '(1) Sample a very large number of candidates from the learned model. (2) Filter candidates
-    through a cheap, partial oracle (visible example tests), discarding obviously incorrect ones. (3)
-    Cluster the survivors by behavioural similarity so that the final budget-constrained selection is
-    maximally diverse, spending each submission slot on a distinct candidate strategy.
+  transformation: '(1) Sample a very large number of candidates from the learned model.
+    (2) Filter candidates through a cheap, partial oracle (visible example tests),
+    discarding obviously incorrect ones. (3) Cluster the survivors by behavioural
+    similarity so that the final budget-constrained selection is maximally diverse,
+    spending each submission slot on a distinct candidate strategy.
 
     '
-  invariant_exploited: 'The identity pass@k = k@k: when all k samples are submitted, the metric reduces
-    to "did any sample pass?", making the expected solve rate a monotone function of sample count and
-    per-sample quality. Diversity clustering maximises the effective number of independent trials within
-    the fixed budget.
+  invariant_exploited: 'The identity pass@k = k@k: when all k samples are submitted,
+    the metric reduces to "did any sample pass?", making the expected solve rate a
+    monotone function of sample count and per-sample quality. Diversity clustering
+    maximises the effective number of independent trials within the fixed budget.
 
     '
-  cost_paid: 'Massive compute for large-scale generation (orders of magnitude more inference than single-pass),
-    plus the overhead of executing candidates against example tests and computing behavioural distances
-    for clustering. Multi-query attention is used to reduce memory/cache costs during sampling.
+  cost_paid: 'Massive compute for large-scale generation (orders of magnitude more
+    inference than single-pass), plus the overhead of executing candidates against
+    example tests and computing behavioural distances for clustering. Multi-query
+    attention is used to reduce memory/cache costs during sampling.
 
     '
   preconditions:
-  - A pre-trained generative model with sufficient capacity to represent the target solution distribution
-  - A set of visible example tests that provides a cheap but non-trivial filtering signal (not so thin
-    that most incorrect candidates pass)
-  - A well-defined behavioural distance or equivalence relation over candidates for clustering
+  - A pre-trained generative model with sufficient capacity to represent the target
+    solution distribution
+  - A set of visible example tests that provides a cheap but non-trivial filtering
+    signal (not so thin that most incorrect candidates pass)
+  - A well-defined behavioural distance or equivalence relation over candidates for
+    clustering
   - A hard budget on the number of final submissions (k ≤ total samples)
   failure_modes:
-  - When visible example tests are too sparse, the filter admits many false positives and the clustering
-    step operates on a contaminated pool, degrading selection quality
-  - When the solution manifold is extremely narrow (one correct algorithm with no diversity), clustering
-    wastes budget on artificial diversity
-  - When the generative model's distribution is poorly calibrated, massive sampling amplifies systematic
-    errors rather than covering the solution space
-  - When compute budget is insufficient for the required sample count, the expected solve rate drops sharply
-    because pass@k scales with k
+  - When visible example tests are too sparse, the filter admits many false positives
+    and the clustering step operates on a contaminated pool, degrading selection quality
+  - When the solution manifold is extremely narrow (one correct algorithm with no
+    diversity), clustering wastes budget on artificial diversity
+  - When the generative model's distribution is poorly calibrated, massive sampling
+    amplifies systematic errors rather than covering the solution space
+  - When compute budget is insufficient for the required sample count, the expected
+    solve rate drops sharply because pass@k scales with k
 sources:
 - id: ARXIV-2203.07814
   title: Competition-level code generation with AlphaCode
@@ -162,7 +184,19 @@ breaks_obstacle:
 - sparse-reward-hard-search-space
 - thin-test-coverage-false-positives
 - limited-submission-budget-wasted-on-duplicates
-depends_on: []
+depends_on:
+- id: ARXIV-1411.4038
+  span: s:035
+- id: ARXIV-1803.09010
+  span: s:032
+- id: ARXIV-2010.00064
+  span: s:033
+- id: PMC-6420413
+  span: s:032
+- id: ARXIV-0706.4138
+  span: s:033
+- id: ARXIV-1910.03751
+  span: s:032
 combines_with:
 - ARXIV-1910.03751
 provenance:

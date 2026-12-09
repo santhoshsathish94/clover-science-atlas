@@ -12,156 +12,180 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 8e61ad4b825b576c68fe0430597da45a1c394503b729631300b49c4f41d3f60f
-one_sentence_insight: The senescence-associated secretome is not a fixed list but a highly heterogeneous,
-  context-dependent collection of thousands of proteins whose composition varies dramatically by senescence
-  inducer and cell type.
-the_trick: Replace biased, low-throughput antibody arrays and transcript-level screens with a comprehensive
-  data-independent acquisition (DIA) mass-spectrometry proteomic workflow that captures both soluble and
-  exosome/EV secretomes across multiple senescence inducers and cell types. DIA eliminates stochastic
-  peptide sampling bias by acquiring quantitative MS1 and MS2 data for all peptides in every sample, yielding
-  an unbiased, quantitative atlas of thousands of secreted proteins simultaneously.
-counterfactual: Had the authors relied on traditional data-dependent acquisition (DDA) mass spectrometry,
-  stochastic peptide MS2 sampling biases would have caused systematic under-detection of lower-abundance
-  SASP proteins, truncating the atlas and obscuring the true overlap with plasma aging markers. The resulting
-  incomplete map would have left biomarker development stalled by the same coverage gap that plagued antibody-array
+one_sentence_insight: The senescence-associated secretome is not a fixed list but
+  a highly heterogeneous, context-dependent collection of thousands of proteins whose
+  composition varies dramatically by senescence inducer and cell type.
+the_trick: Replace biased, low-throughput antibody arrays and transcript-level screens
+  with a comprehensive data-independent acquisition (DIA) mass-spectrometry proteomic
+  workflow that captures both soluble and exosome/EV secretomes across multiple senescence
+  inducers and cell types. DIA eliminates stochastic peptide sampling bias by acquiring
+  quantitative MS1 and MS2 data for all peptides in every sample, yielding an unbiased,
+  quantitative atlas of thousands of secreted proteins simultaneously.
+counterfactual: Had the authors relied on traditional data-dependent acquisition (DDA)
+  mass spectrometry, stochastic peptide MS2 sampling biases would have caused systematic
+  under-detection of lower-abundance SASP proteins, truncating the atlas and obscuring
+  the true overlap with plasma aging markers. The resulting incomplete map would have
+  left biomarker development stalled by the same coverage gap that plagued antibody-array
   approaches.
 enabling_conditions:
-- Multiple distinct senescence inducers (IR, RAS, ATV) applied to parallel cell types (fibroblasts and
-  epithelial cells) to map heterogeneity rather than assume universality
-- DIA mass-spectrometry on SCIEX TripleTOF 6600 providing unbiased, reproducible quantitative coverage
-  of all peptides without stochastic MS2 sampling
-- Separate isolation and analysis of both soluble secreted proteins and exosome/EV fractions to capture
-  the full secretome
-- Spectronaut Pulsar for label-free quantification combined with pathway/network enrichment tools (ClueGO,
-  Cytoscape) for biological interpretation
-- Public, continuously updated SASP Atlas database (www.SASPAtlas.com) enabling community cross-referencing
-  and expansion
+- Multiple distinct senescence inducers (IR, RAS, ATV) applied to parallel cell types
+  (fibroblasts and epithelial cells) to map heterogeneity rather than assume universality
+- DIA mass-spectrometry on SCIEX TripleTOF 6600 providing unbiased, reproducible quantitative
+  coverage of all peptides without stochastic MS2 sampling
+- Separate isolation and analysis of both soluble secreted proteins and exosome/EV
+  fractions to capture the full secretome
+- Spectronaut Pulsar for label-free quantification combined with pathway/network enrichment
+  tools (ClueGO, Cytoscape) for biological interpretation
+- Public, continuously updated SASP Atlas database (www.SASPAtlas.com) enabling community
+  cross-referencing and expansion
 problem_structure:
-  objects: Conditioned media from senescent and quiescent primary human cells, fractionated into soluble
-    secreted proteins and exosome/EV populations; each fraction is a complex mixture of thousands of proteins
-    whose abundances vary by senescence inducer, cell type, and temporal stage.
-  unknown: The complete, quantitative set of proteins secreted by senescent cells under each inducer-cell-type
-    combination, and the overlap between this secretome and known plasma aging biomarkers.
-  constraints: Protein secretion is regulated post-transcriptionally, so mRNA-level screens miss a large
-    fraction of the secretome (548–644 proteins unreported at RNA level). Antibody arrays are restricted
-    to pre-selected targets. DDA mass spectrometry stochastically samples peptides, biasing detection
-    toward high-abundance species. Fold-change comparisons across cell types are confounded by baseline
-    differences in total protein secretion.
-  objective: Produce a comprehensive, quantitative, context-resolved proteomic map of the SASP across
-    multiple inducers and cell types, identify which known plasma aging biomarkers are senescence-secreted,
-    and provide a continuously updated public atlas for biomarker development.
-  regime: Complex-mixture proteomics at near-proteome scale (hundreds to thousands of proteins per condition),
-    requiring simultaneous detection across a dynamic range spanning low-femtomolar to high-microgram
-    concentrations in conditioned media.
-  invariants: A small core sSASP (common to all inducers) exists but represents only a fraction of the
-    total secretome; certain top biomarkers (GDF15, SERPINE1, MMP1, STC1) are consistently elevated across
-    inducers and validated by orthogonal methods (western blot, qRT-PCR); the total number of known plasma
-    aging markers (217) is fixed, enabling exact percentage cross-referencing.
+  objects: Conditioned media from senescent and quiescent primary human cells, fractionated
+    into soluble secreted proteins and exosome/EV populations; each fraction is a
+    complex mixture of thousands of proteins whose abundances vary by senescence inducer,
+    cell type, and temporal stage.
+  unknown: The complete, quantitative set of proteins secreted by senescent cells
+    under each inducer-cell-type combination, and the overlap between this secretome
+    and known plasma aging biomarkers.
+  constraints: Protein secretion is regulated post-transcriptionally, so mRNA-level
+    screens miss a large fraction of the secretome (548–644 proteins unreported at
+    RNA level). Antibody arrays are restricted to pre-selected targets. DDA mass spectrometry
+    stochastically samples peptides, biasing detection toward high-abundance species.
+    Fold-change comparisons across cell types are confounded by baseline differences
+    in total protein secretion.
+  objective: Produce a comprehensive, quantitative, context-resolved proteomic map
+    of the SASP across multiple inducers and cell types, identify which known plasma
+    aging biomarkers are senescence-secreted, and provide a continuously updated public
+    atlas for biomarker development.
+  regime: Complex-mixture proteomics at near-proteome scale (hundreds to thousands
+    of proteins per condition), requiring simultaneous detection across a dynamic
+    range spanning low-femtomolar to high-microgram concentrations in conditioned
+    media.
+  invariants: A small core sSASP (common to all inducers) exists but represents only
+    a fraction of the total secretome; certain top biomarkers (GDF15, SERPINE1, MMP1,
+    STC1) are consistently elevated across inducers and validated by orthogonal methods
+    (western blot, qRT-PCR); the total number of known plasma aging markers (217)
+    is fixed, enabling exact percentage cross-referencing.
 failed_attempts:
 - approach: Antibody arrays targeting pre-selected SASP proteins
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Antibody arrays can only detect proteins already selected as targets on the array, inherently
-    biasing results toward known or expected factors and missing the vast majority of the secretome that
-    was never on the chip.
+  why_it_failed: Antibody arrays can only detect proteins already selected as targets
+    on the array, inherently biasing results toward known or expected factors and
+    missing the vast majority of the secretome that was never on the chip.
   span: s:014
 - approach: Transcriptomic (mRNA-level) analysis of senescent cells
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Many SASP proteins are regulated post-transcriptionally or secreted without corresponding
-    mRNA changes; a meta-analysis found over 1,000 upregulated genes, yet the proteomic study identified
-    548, 644, and 143 proteins in IR, RAS, and core sSASP respectively that were previously unreported
-    at the RNA level, demonstrating a massive blind spot.
+  why_it_failed: Many SASP proteins are regulated post-transcriptionally or secreted
+    without corresponding mRNA changes; a meta-analysis found over 1,000 upregulated
+    genes, yet the proteomic study identified 548, 644, and 143 proteins in IR, RAS,
+    and core sSASP respectively that were previously unreported at the RNA level,
+    demonstrating a massive blind spot.
   span: s:015
 - approach: Data-dependent acquisition (DDA) mass spectrometry for secretome profiling
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: DDA stochastically selects peptides for MS2 fragmentation, causing systematic under-detection
-    of lower-abundance SASP proteins and poor reproducibility across complex secretomes, which truncates
-    the atlas and obscures true overlap with plasma aging markers.
+  why_it_failed: DDA stochastically selects peptides for MS2 fragmentation, causing
+    systematic under-detection of lower-abundance SASP proteins and poor reproducibility
+    across complex secretomes, which truncates the atlas and obscures true overlap
+    with plasma aging markers.
   span: s:013
 operator_interface:
   requires:
-  - A target phenomenon whose observable set is unknown and potentially heterogeneous across inducing
-    conditions
-  - A deterministic, non-stochastic acquisition channel capable of measuring all elements in a sample
-    simultaneously
-  - Multiple distinct perturbation conditions and multiple distinct substrate types to enable cross-condition
-    intersection analysis
-  - A quantitative (not merely qualitative) measurement scale enabling fold-change and overlap computation
+  - A target phenomenon whose observable set is unknown and potentially heterogeneous
+    across inducing conditions
+  - A deterministic, non-stochastic acquisition channel capable of measuring all elements
+    in a sample simultaneously
+  - Multiple distinct perturbation conditions and multiple distinct substrate types
+    to enable cross-condition intersection analysis
+  - A quantitative (not merely qualitative) measurement scale enabling fold-change
+    and overlap computation
   produces:
-  - A comprehensive, unbiased quantitative atlas of the observable set under each condition
-  - Pairwise and higher-order intersection sets quantifying shared vs. condition-specific elements
-  - A ranked subset of atlas elements that overlap with an independent external reference set, enabling
-    biomarker or feature prioritization
+  - A comprehensive, unbiased quantitative atlas of the observable set under each
+    condition
+  - Pairwise and higher-order intersection sets quantifying shared vs. condition-specific
+    elements
+  - A ranked subset of atlas elements that overlap with an independent external reference
+    set, enabling biomarker or feature prioritization
   conflicts_with:
-  - When the observable set is homogeneous across all conditions (intersection analysis yields trivially
-    full overlap, wasting the multi-condition design)
-  - When total protein or analyte abundance differs systematically between substrate types, confounding
-    direct fold-change comparisons across conditions
+  - When the observable set is homogeneous across all conditions (intersection analysis
+    yields trivially full overlap, wasting the multi-condition design)
+  - When total protein or analyte abundance differs systematically between substrate
+    types, confounding direct fold-change comparisons across conditions
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: unbiased_atlas_enumeration_with_cross_condition_intersection
-  abstract_form: 'Replace a biased, low-throughput, pre-targeted measurement strategy with a comprehensive
-    unbiased acquisition method applied across a factorial grid of inducing conditions and substrate types,
-    then compute pairwise intersections to separate a conserved core from condition-specific periphery.
+  abstract_form: 'Replace a biased, low-throughput, pre-targeted measurement strategy
+    with a comprehensive unbiased acquisition method applied across a factorial grid
+    of inducing conditions and substrate types, then compute pairwise intersections
+    to separate a conserved core from condition-specific periphery.
 
     '
-  before_state: 'A target phenomenon is characterized by a small, pre-selected set of known features measured
-    through a biased channel (e.g., antibody panels limited to known targets, or transcript-level proxies
-    that miss post-transcriptional regulation). The full observable set is unknown, and its composition
-    is assumed to be uniform across conditions.
+  before_state: 'A target phenomenon is characterized by a small, pre-selected set
+    of known features measured through a biased channel (e.g., antibody panels limited
+    to known targets, or transcript-level proxies that miss post-transcriptional regulation).
+    The full observable set is unknown, and its composition is assumed to be uniform
+    across conditions.
 
     '
-  obstacle: 'Two compounding biases: (1) stochastic or pre-targeted sampling systematically under-detects
-    lower-abundance or previously uncharacterized elements, truncating the observable set; (2) single-condition
-    measurement conflates condition-specific features with universal ones, preventing identification of
-    a conserved core versus a heterogeneous periphery.
+  obstacle: 'Two compounding biases: (1) stochastic or pre-targeted sampling systematically
+    under-detects lower-abundance or previously uncharacterized elements, truncating
+    the observable set; (2) single-condition measurement conflates condition-specific
+    features with universal ones, preventing identification of a conserved core versus
+    a heterogeneous periphery.
 
     '
-  transformation: '(a) Replace the biased acquisition channel with a deterministic, comprehensive measurement
-    method that captures all elements in each sample without stochastic selection bias. (b) Apply this
-    method across a factorial design of M distinct inducing conditions × N distinct substrate types, yielding
-    M×N quantitative profiles. (c) Compute pairwise and higher-order intersections across conditions and
-    substrate types to partition the observable set into a conserved core (intersection of all conditions)
-    and condition-specific periphery. (d) Cross-reference the atlas against an independent external reference
-    set to identify overlapping elements for prioritization.
+  transformation: '(a) Replace the biased acquisition channel with a deterministic,
+    comprehensive measurement method that captures all elements in each sample without
+    stochastic selection bias. (b) Apply this method across a factorial design of
+    M distinct inducing conditions × N distinct substrate types, yielding M×N quantitative
+    profiles. (c) Compute pairwise and higher-order intersections across conditions
+    and substrate types to partition the observable set into a conserved core (intersection
+    of all conditions) and condition-specific periphery. (d) Cross-reference the atlas
+    against an independent external reference set to identify overlapping elements
+    for prioritization.
 
     '
-  invariant_exploited: 'Set-theoretic intersection invariance: elements present in the intersection of
-    all condition-specific observable sets are invariant to the choice of inducing condition, providing
-    a robust core independent of any single perturbation context.
+  invariant_exploited: 'Set-theoretic intersection invariance: elements present in
+    the intersection of all condition-specific observable sets are invariant to the
+    choice of inducing condition, providing a robust core independent of any single
+    perturbation context.
 
     '
-  cost_paid: 'M×N experimental conditions must be run and measured, scaling cost linearly in both the
-    number of inducing conditions and substrate types. Cross-substrate-type fold-change comparisons are
-    confounded when total secreted or emitted abundance differs systematically between substrate types.
-    The atlas is inherently incomplete—it covers only the conditions and substrate types tested—and must
-    be continuously expanded.
+  cost_paid: 'M×N experimental conditions must be run and measured, scaling cost linearly
+    in both the number of inducing conditions and substrate types. Cross-substrate-type
+    fold-change comparisons are confounded when total secreted or emitted abundance
+    differs systematically between substrate types. The atlas is inherently incomplete—it
+    covers only the conditions and substrate types tested—and must be continuously
+    expanded.
 
     '
   preconditions:
-  - A deterministic, comprehensive acquisition method exists that measures all elements in a sample without
-    stochastic or pre-targeted selection bias
-  - Multiple distinct inducing conditions are available that produce the phenomenon through mechanistically
-    different pathways
-  - Multiple distinct substrate types (cell types, tissue types, or system classes) are available to test
-    generalizability
-  - An independent external reference set (e.g., known biomarkers, known features) exists for cross-referencing
-    and prioritization
+  - A deterministic, comprehensive acquisition method exists that measures all elements
+    in a sample without stochastic or pre-targeted selection bias
+  - Multiple distinct inducing conditions are available that produce the phenomenon
+    through mechanistically different pathways
+  - Multiple distinct substrate types (cell types, tissue types, or system classes)
+    are available to test generalizability
+  - An independent external reference set (e.g., known biomarkers, known features)
+    exists for cross-referencing and prioritization
   failure_modes:
-  - If the phenomenon is genuinely homogeneous across all conditions, the multi-condition factorial design
-    yields trivially full intersection and wastes resources without revealing condition-specific structure
-  - If substrate types differ systematically in total output abundance, direct fold-change comparisons
-    across substrate types are confounded by a global scaling factor rather than reflecting true compositional
-    differences
-  - If the number of inducing conditions or substrate types is too small, the intersection-based core/periphery
-    partition is statistically underpowered and may overestimate or underestimate the true conserved core
-  - If the unbiased acquisition method still has a detection floor, elements below that floor remain invisible,
-    and the atlas is comprehensive only down to that threshold
+  - If the phenomenon is genuinely homogeneous across all conditions, the multi-condition
+    factorial design yields trivially full intersection and wastes resources without
+    revealing condition-specific structure
+  - If substrate types differ systematically in total output abundance, direct fold-change
+    comparisons across substrate types are confounded by a global scaling factor rather
+    than reflecting true compositional differences
+  - If the number of inducing conditions or substrate types is too small, the intersection-based
+    core/periphery partition is statistically underpowered and may overestimate or
+    underestimate the true conserved core
+  - If the unbiased acquisition method still has a detection floor, elements below
+    that floor remain invisible, and the atlas is comprehensive only down to that
+    threshold
 sources:
 - id: PMC-6964821
-  title: A proteomic atlas of senescence-associated secretomes for aging biomarker development
+  title: A proteomic atlas of senescence-associated secretomes for aging biomarker
+    development
   url: https://doi.org/10.1371/journal.pbio.3000599
 solves:
 - P-a-proteomic-atlas-of-senescence-associated-secretomes-fo
@@ -173,7 +197,19 @@ breaks_obstacle:
 - stochastic-sampling-coverage-bias
 - a-priori-target-selection-bias
 - single-condition-generalization-assumption
-depends_on: []
+depends_on:
+- id: PMC-4423787
+  span: s:012
+- id: PMC-2719288
+  span: s:012
+- id: ARXIV-1011.0765
+  span: s:012
+- id: PMC-3087801
+  span: s:012
+- id: PMC-3471149
+  span: s:012
+- id: PMC-4383874
+  span: s:012
 combines_with: []
 provenance:
   memory_snapshot_sha: c65e85c3d209

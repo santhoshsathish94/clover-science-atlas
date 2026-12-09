@@ -2,8 +2,9 @@
 schema_version: '2.1'
 id: PMC-4544753
 kind: solved_problem
-title: 'Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation
-  of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology'
+title: 'Standards and guidelines for the interpretation of sequence variants: a joint
+  consensus recommendation of the American College of Medical Genetics and Genomics
+  and the Association for Molecular Pathology'
 year: 2015
 streams:
 - biology-genetics
@@ -13,162 +14,185 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9fe629470e8f51715b4a2699db4fcc2595a166487bc9dbb8366f4d517d9b0d0c
-one_sentence_insight: A five-tier variant classification system with weighted qualitative evidence criteria
-  replaced the ambiguous mutation-versus-polymorphism binary, enabling reproducible clinical variant interpretation.
-the_trick: The workgroup designed two parallel evidence tables—one for pathogenic and one for benign classifications—where
-  each criterion carries a qualitative weight (very strong, strong, moderate, supporting) rather than
-  a numeric point value, and a deterministic lookup table maps criterion combinations to one of five classification
-  tiers. This avoids false quantitative precision while still producing reproducible, auditable classifications
-  across laboratories.
-counterfactual: Without the qualitative weighting scheme, a point-based system would imply a level of
-  quantitative understanding of each evidence criterion that is not scientifically supported, and the
-  inherent complexity of integrating heterogeneous genetic evidence would be lost to spurious arithmetic
-  precision.
+one_sentence_insight: A five-tier variant classification system with weighted qualitative
+  evidence criteria replaced the ambiguous mutation-versus-polymorphism binary, enabling
+  reproducible clinical variant interpretation.
+the_trick: The workgroup designed two parallel evidence tables—one for pathogenic
+  and one for benign classifications—where each criterion carries a qualitative weight
+  (very strong, strong, moderate, supporting) rather than a numeric point value, and
+  a deterministic lookup table maps criterion combinations to one of five classification
+  tiers. This avoids false quantitative precision while still producing reproducible,
+  auditable classifications across laboratories.
+counterfactual: Without the qualitative weighting scheme, a point-based system would
+  imply a level of quantitative understanding of each evidence criterion that is not
+  scientifically supported, and the inherent complexity of integrating heterogeneous
+  genetic evidence would be lost to spurious arithmetic precision.
 enabling_conditions:
-- Standardized HGVS nomenclature with defined sequence reference prefixes (g., c., p., m.) and ATG as
-  position 1
-- Availability of population frequency databases (e.g., gnomAD) with verified curation methods and genome
-  build compliance
-- Consensus governance by a multi-stakeholder workgroup (ACMG and AMP) validated through surveys of over
-  100 laboratories and open workshops
-- Deterministic scoring rules (Table 5) that map criterion combinations to classification tiers without
-  requiring numeric point arithmetic
-- Requirement that every pathogenicity assertion be reported with respect to a specific condition and
-  inheritance pattern
+- Standardized HGVS nomenclature with defined sequence reference prefixes (g., c.,
+  p., m.) and ATG as position 1
+- Availability of population frequency databases (e.g., gnomAD) with verified curation
+  methods and genome build compliance
+- Consensus governance by a multi-stakeholder workgroup (ACMG and AMP) validated through
+  surveys of over 100 laboratories and open workshops
+- Deterministic scoring rules (Table 5) that map criterion combinations to classification
+  tiers without requiring numeric point arithmetic
+- Requirement that every pathogenicity assertion be reported with respect to a specific
+  condition and inheritance pattern
 problem_structure:
-  objects: Sequence variants (single nucleotide changes, insertions, deletions, nonsense, missense) observed
-    in human genes, each associated with heterogeneous evidence from population databases, functional
-    assays, segregation data, case-control studies, and in-silico predictions.
-  unknown: A single classification tier (pathogenic, likely pathogenic, uncertain significance, likely
-    benign, or benign) for each variant with respect to a specified condition and inheritance pattern.
-  constraints: Evidence sources are heterogeneous and non-commensurable (frequency data, functional assays,
-    segregation, computational predictions); population databases may contain pathogenic variants and
-    lack phenotypic depth; in-silico tools are only 65–80% accurate with low specificity; disease databases
-    may contain incorrectly classified variants including claims published without primary evidence review.
-  objective: Assign each variant to exactly one of five classification tiers in a reproducible manner
-    across laboratories, ensuring that all assertions of pathogenicity are condition-specific and evidence-grounded.
-  regime: Clinical molecular diagnostics operating at scale due to next-generation sequencing, spanning
-    genotyping, single genes, gene panels, exomes, genomes, and transcriptomes, applied to Mendelian (not
-    complex or somatic) disorders.
-  invariants: Each variant receives exactly one classification tier; pathogenicity is always reported
-    relative to a specific condition and inheritance pattern; the same combination of evidence criteria
-    always maps to the same classification tier regardless of which laboratory applies the rules.
+  objects: Sequence variants (single nucleotide changes, insertions, deletions, nonsense,
+    missense) observed in human genes, each associated with heterogeneous evidence
+    from population databases, functional assays, segregation data, case-control studies,
+    and in-silico predictions.
+  unknown: A single classification tier (pathogenic, likely pathogenic, uncertain
+    significance, likely benign, or benign) for each variant with respect to a specified
+    condition and inheritance pattern.
+  constraints: Evidence sources are heterogeneous and non-commensurable (frequency
+    data, functional assays, segregation, computational predictions); population databases
+    may contain pathogenic variants and lack phenotypic depth; in-silico tools are
+    only 65–80% accurate with low specificity; disease databases may contain incorrectly
+    classified variants including claims published without primary evidence review.
+  objective: Assign each variant to exactly one of five classification tiers in a
+    reproducible manner across laboratories, ensuring that all assertions of pathogenicity
+    are condition-specific and evidence-grounded.
+  regime: Clinical molecular diagnostics operating at scale due to next-generation
+    sequencing, spanning genotyping, single genes, gene panels, exomes, genomes, and
+    transcriptomes, applied to Mendelian (not complex or somatic) disorders.
+  invariants: Each variant receives exactly one classification tier; pathogenicity
+    is always reported relative to a specific condition and inheritance pattern; the
+    same combination of evidence criteria always maps to the same classification tier
+    regardless of which laboratory applies the rules.
 failed_attempts:
-- approach: Original ACMG guidance (pre-2015) providing categories and an algorithm without defined terms
-    or detailed classification criteria
+- approach: Original ACMG guidance (pre-2015) providing categories and an algorithm
+    without defined terms or detailed classification criteria
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The original guidance offered interpretative categories and an algorithm but lacked defined
-    terms and detailed variant classification criteria, leaving laboratories to apply inconsistent standards
-    and producing non-reproducible classifications across labs.
+  why_it_failed: The original guidance offered interpretative categories and an algorithm
+    but lacked defined terms and detailed variant classification criteria, leaving
+    laboratories to apply inconsistent standards and producing non-reproducible classifications
+    across labs.
   span: s:003
-- approach: Disease-specific guidelines (e.g., breast cancer, colon cancer, cystic fibrosis) applied as
-    a universal framework
+- approach: Disease-specific guidelines (e.g., breast cancer, colon cancer, cystic
+    fibrosis) applied as a universal framework
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing disease-specific guidelines were useful in their specific clinical settings
-    but could not be generalized to all Mendelian genes across different laboratory contexts, leaving
-    a gap for the vast majority of genes lacking dedicated guidelines.
+  why_it_failed: Existing disease-specific guidelines were useful in their specific
+    clinical settings but could not be generalized to all Mendelian genes across different
+    laboratory contexts, leaving a gap for the vast majority of genes lacking dedicated
+    guidelines.
   span: s:007
 - approach: Point-based numeric scoring system for combining evidence criteria
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Assigning specific numeric points to each criterion implied a quantitative level of understanding
-    of each criterion that was not scientifically supported and failed to account for the complexity of
-    interpreting heterogeneous genetic evidence.
+  why_it_failed: Assigning specific numeric points to each criterion implied a quantitative
+    level of understanding of each criterion that was not scientifically supported
+    and failed to account for the complexity of interpreting heterogeneous genetic
+    evidence.
   span: s:006
 - approach: Reliance on population frequency databases as definitive evidence of benignity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Population databases contained pathogenic variants and lacked extensive functional or
-    phenotypic information, making them unreliable as sole evidence sources for classifying variants as
-    benign.
+  why_it_failed: Population databases contained pathogenic variants and lacked extensive
+    functional or phenotypic information, making them unreliable as sole evidence
+    sources for classifying variants as benign.
   span: s:014
-- approach: Reliance on disease databases containing previously published variant classifications
+- approach: Reliance on disease databases containing previously published variant
+    classifications
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Disease databases often contained incorrectly classified variants, including claims published
-    in peer-reviewed literature without primary evidence review, propagating errors through the classification
-    pipeline.
+  why_it_failed: Disease databases often contained incorrectly classified variants,
+    including claims published in peer-reviewed literature without primary evidence
+    review, propagating errors through the classification pipeline.
   span: s:015
 - approach: In-silico prediction tools as primary evidence for missense variant pathogenicity
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In-silico prediction tools for missense variants were only 65–80% accurate with low specificity,
-    over-predicting deleterious effects and making them unsuitable as sole evidence for clinical assertions.
+  why_it_failed: In-silico prediction tools for missense variants were only 65–80%
+    accurate with low specificity, over-predicting deleterious effects and making
+    them unsuitable as sole evidence for clinical assertions.
   span: s:021
 operator_interface:
   requires:
-  - A set of heterogeneous evidence items each independently assessable and assignable to a qualitative
-    weight tier
-  - A finite, enumerable set of classification tiers with a deterministic combination rule
+  - A set of heterogeneous evidence items each independently assessable and assignable
+    to a qualitative weight tier
+  - A finite, enumerable set of classification tiers with a deterministic combination
+    rule
   - A standardized naming/nomenclature system for unambiguous item identification
   produces:
-  - A single reproducible classification tier from any combination of weighted evidence items
+  - A single reproducible classification tier from any combination of weighted evidence
+    items
   - Cross-laboratory reproducibility of classification decisions
   - An explicit uncertain category for cases where evidence is insufficient
   conflicts_with:
   - Domains requiring continuous quantitative scoring rather than discrete tier assignment
-  - Contexts where evidence items are not independently assessable or where inter-criteria correlations
-    are strong
+  - Contexts where evidence items are not independently assessable or where inter-criteria
+    correlations are strong
   - Systems where the set of classification tiers is infinite or continuously ordered
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace an ambiguous binary classification with a finite ordered set of tiers, map heterogeneous
-    qualitative evidence items to weighted tiers, and combine them via a deterministic lookup table to
-    yield a single reproducible classification.
+  abstract_form: 'Replace an ambiguous binary classification with a finite ordered
+    set of tiers, map heterogeneous qualitative evidence items to weighted tiers,
+    and combine them via a deterministic lookup table to yield a single reproducible
+    classification.
 
     '
-  before_state: 'A heterogeneous body of evidence items (population frequency, functional assays, segregation
-    data, computational predictions) must be synthesized into a single classification decision, but the
-    existing framework offers only a binary label (harmful vs. harmless) with no defined terms, no weighting
-    scheme, and no combination rules, leading to inconsistent and irreproducible decisions across independent
-    assessors.
+  before_state: 'A heterogeneous body of evidence items (population frequency, functional
+    assays, segregation data, computational predictions) must be synthesized into
+    a single classification decision, but the existing framework offers only a binary
+    label (harmful vs. harmless) with no defined terms, no weighting scheme, and no
+    combination rules, leading to inconsistent and irreproducible decisions across
+    independent assessors.
 
     '
-  obstacle: 'Assigning arbitrary numeric point values to each evidence criterion implies a level of quantitative
-    understanding not scientifically supported, while a purely qualitative binary label cannot capture
-    gradations of evidence strength or produce reproducible decisions across independent assessors.
+  obstacle: 'Assigning arbitrary numeric point values to each evidence criterion implies
+    a level of quantitative understanding not scientifically supported, while a purely
+    qualitative binary label cannot capture gradations of evidence strength or produce
+    reproducible decisions across independent assessors.
 
     '
-  transformation: '(1) Replace the binary label with a finite ordered set of five classification tiers.
-    (2) Assign each evidence item a qualitative weight tier (e.g., very strong, strong, moderate, supporting)
-    rather than a numeric score. (3) Define a deterministic lookup table mapping every admissible combination
-    of weight tiers to exactly one classification tier, eliminating assessor discretion in the final combination
-    step.
+  transformation: '(1) Replace the binary label with a finite ordered set of five
+    classification tiers. (2) Assign each evidence item a qualitative weight tier
+    (e.g., very strong, strong, moderate, supporting) rather than a numeric score.
+    (3) Define a deterministic lookup table mapping every admissible combination of
+    weight tiers to exactly one classification tier, eliminating assessor discretion
+    in the final combination step.
 
     '
-  invariant_exploited: 'Monotonicity of evidence strength: stronger evidence in any single dimension should
-    never decrease the classification tier, and the combination rule must be monotone with respect to
-    the total order on tiers. The qualitative weighting preserves ordinal relationships without requiring
-    cardinal arithmetic.
+  invariant_exploited: 'Monotonicity of evidence strength: stronger evidence in any
+    single dimension should never decrease the classification tier, and the combination
+    rule must be monotone with respect to the total order on tiers. The qualitative
+    weighting preserves ordinal relationships without requiring cardinal arithmetic.
 
     '
-  cost_paid: 'A larger proportion of items fall into the uncertain/intermediate tier because the system
-    is intentionally more stringent than prior practice; the system requires ongoing curation as evidence
-    quality and domain knowledge evolve; it does not produce a continuous confidence score.
+  cost_paid: 'A larger proportion of items fall into the uncertain/intermediate tier
+    because the system is intentionally more stringent than prior practice; the system
+    requires ongoing curation as evidence quality and domain knowledge evolve; it
+    does not produce a continuous confidence score.
 
     '
   preconditions:
-  - Evidence items must be independently assessable and assignable to one of the predefined qualitative
-    weight tiers
-  - A standardized nomenclature must exist so that each evidence item is unambiguously identified across
-    assessors
-  - The domain must admit a finite, enumerable set of classification tiers (not a continuous scale)
+  - Evidence items must be independently assessable and assignable to one of the predefined
+    qualitative weight tiers
+  - A standardized nomenclature must exist so that each evidence item is unambiguously
+    identified across assessors
+  - The domain must admit a finite, enumerable set of classification tiers (not a
+    continuous scale)
   - Evidence sources must be vetted for independence and known contamination
   failure_modes:
-  - When evidence items are highly correlated (e.g., multiple computational predictors of the same variant),
-    the system over-counts independent support, inflating the classification tier
-  - When the domain is too complex for a finite tier set (e.g., polygenic or multifactorial contexts),
-    the discrete tiers lose resolution and the classification becomes uninformative
-  - When a critical evidence type is missing from the predefined criteria table, the system defaults to
-    uncertain even when strong domain-specific evidence exists outside the table
-  - When the underlying scientific understanding of a criterion's weight changes over time, the static
-    lookup table becomes stale and requires periodic recalibration
+  - When evidence items are highly correlated (e.g., multiple computational predictors
+    of the same variant), the system over-counts independent support, inflating the
+    classification tier
+  - When the domain is too complex for a finite tier set (e.g., polygenic or multifactorial
+    contexts), the discrete tiers lose resolution and the classification becomes uninformative
+  - When a critical evidence type is missing from the predefined criteria table, the
+    system defaults to uncertain even when strong domain-specific evidence exists
+    outside the table
+  - When the underlying scientific understanding of a criterion's weight changes over
+    time, the static lookup table becomes stale and requires periodic recalibration
 sources:
 - id: PMC-4544753
-  title: 'Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation
-    of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology'
+  title: 'Standards and guidelines for the interpretation of sequence variants: a
+    joint consensus recommendation of the American College of Medical Genetics and
+    Genomics and the Association for Molecular Pathology'
   url: https://doi.org/10.1038/gim.2015.30
 solves:
 - P-standards-and-guidelines-for-the-interpretation-of-seque
@@ -180,7 +204,19 @@ breaks_obstacle:
 - binary-mutation-vs-polymorphism-ambiguity
 - inconsistent-laboratory-interpretation-standards
 - false-quantitative-precision-of-point-systems
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:011
+- id: ARXIV-1011.0765
+  span: s:011
+- id: ARXIV-1111.2998
+  span: s:011
+- id: PMC-3795411
+  span: s:011
+- id: PMC-4271533
+  span: s:011
+- id: PMC-4383874
+  span: s:011
 combines_with:
 - PMC-3329765
 provenance:

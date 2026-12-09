@@ -12,135 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 5719780ab9149b767da36c5d1f86cf5432f01b5023d2eedf453a14b6de08706b
-one_sentence_insight: Med-PaLM 2 shows that combining a stronger base model, medical fine-tuning, ensemble
-  refinement, and retrieval grounding produces long-form medical answers physicians prefer over physicians
-  on most clinical axes.
-the_trick: Ensemble refinement generates multiple candidate reasoning chains and selects the best one,
-  turning a single-shot answer into a best-of-many search over reasoning paths. Chain of retrieval then
-  decomposes a hard question into sequential sub-queries, grounding each intermediate claim in retrieved
-  sources before proceeding to the next step. Together these two prompting strategies bridge the gap from
-  multiple-choice benchmark accuracy to nuanced, factually grounded long-form clinical answers.
-counterfactual: Without ensemble refinement and chain of retrieval, the model reverts to Med-PaLM-level
-  long-form quality, which still fell short of physician answers on key clinical axes and could not ground
-  claims in evidence for difficult research-level questions.
+one_sentence_insight: Med-PaLM 2 shows that combining a stronger base model, medical
+  fine-tuning, ensemble refinement, and retrieval grounding produces long-form medical
+  answers physicians prefer over physicians on most clinical axes.
+the_trick: Ensemble refinement generates multiple candidate reasoning chains and selects
+  the best one, turning a single-shot answer into a best-of-many search over reasoning
+  paths. Chain of retrieval then decomposes a hard question into sequential sub-queries,
+  grounding each intermediate claim in retrieved sources before proceeding to the
+  next step. Together these two prompting strategies bridge the gap from multiple-choice
+  benchmark accuracy to nuanced, factually grounded long-form clinical answers.
+counterfactual: Without ensemble refinement and chain of retrieval, the model reverts
+  to Med-PaLM-level long-form quality, which still fell short of physician answers
+  on key clinical axes and could not ground claims in evidence for difficult research-level
+  questions.
 enabling_conditions:
-- A sufficiently capable base LLM (PaLM 2) providing strong general reasoning before domain adaptation
-- Targeted medical instruction fine-tuning that aligns the model for long-form generation, not just multiple-choice
-  selection
-- A retrieval corpus or search tool accessible at inference time to ground claims in verifiable sources
-- An evaluation framework rich enough to detect quality differences (pairwise ranking, adversarial sets,
-  bedside consultation pilot)
+- A sufficiently capable base LLM (PaLM 2) providing strong general reasoning before
+  domain adaptation
+- Targeted medical instruction fine-tuning that aligns the model for long-form generation,
+  not just multiple-choice selection
+- A retrieval corpus or search tool accessible at inference time to ground claims
+  in verifiable sources
+- An evaluation framework rich enough to detect quality differences (pairwise ranking,
+  adversarial sets, bedside consultation pilot)
 problem_structure:
-  objects: Medical questions (multiple-choice and open-ended), long-form natural-language answers, physician
-    reference answers, retrieved evidence passages, and multiple candidate reasoning chains over a medical
-    knowledge base.
-  unknown: A mapping from arbitrary medical questions to long-form answers that are factually accurate,
-    clinically useful, safe, and aligned with human expert expectations across multiple quality axes.
-  constraints: Answers must be grounded in verifiable medical evidence, avoid hallucinated or irrelevant
-    information, match safety-critical expectations, and perform consistently across diverse question
-    types (consumer, adversarial, specialist). Training-data overlap with benchmarks must be minimal to
-    confirm genuine capability.
-  objective: Maximize physician-preferred answer quality across nine clinical axes (accuracy, reasoning,
-    safety, relevance, etc.) relative to physician-written reference answers, while maintaining high multiple-choice
-    benchmark accuracy.
-  regime: Large-scale pretrained LLM regime with domain-specific fine-tuning; evaluation spans thousands
-    of questions across consumer, adversarial, and specialist distributions with pairwise human ranking.
-  invariants: Medical factual correctness is invariant across reasoning strategies; the quality gap between
-    model and physician answers is the quantity of interest, not raw knowledge recall. Benchmark accuracy
-    and human-preference quality are tracked as complementary but distinct invariants.
+  objects: Medical questions (multiple-choice and open-ended), long-form natural-language
+    answers, physician reference answers, retrieved evidence passages, and multiple
+    candidate reasoning chains over a medical knowledge base.
+  unknown: A mapping from arbitrary medical questions to long-form answers that are
+    factually accurate, clinically useful, safe, and aligned with human expert expectations
+    across multiple quality axes.
+  constraints: Answers must be grounded in verifiable medical evidence, avoid hallucinated
+    or irrelevant information, match safety-critical expectations, and perform consistently
+    across diverse question types (consumer, adversarial, specialist). Training-data
+    overlap with benchmarks must be minimal to confirm genuine capability.
+  objective: Maximize physician-preferred answer quality across nine clinical axes
+    (accuracy, reasoning, safety, relevance, etc.) relative to physician-written reference
+    answers, while maintaining high multiple-choice benchmark accuracy.
+  regime: Large-scale pretrained LLM regime with domain-specific fine-tuning; evaluation
+    spans thousands of questions across consumer, adversarial, and specialist distributions
+    with pairwise human ranking.
+  invariants: Medical factual correctness is invariant across reasoning strategies;
+    the quality gap between model and physician answers is the quantity of interest,
+    not raw knowledge recall. Benchmark accuracy and human-preference quality are
+    tracked as complementary but distinct invariants.
 failed_attempts:
-- approach: Smaller domain-specific language models (BioLinkBert, PubMedBERT, BioGPT) trained on biomedical
-    corpora
+- approach: Smaller domain-specific language models (BioLinkBert, PubMedBERT, BioGPT)
+    trained on biomedical corpora
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models achieved steady but incremental benchmark improvements because their limited
-    capacity could not generate the nuanced, long-form, clinically useful answers required for real-world
-    medical workflows, regardless of domain-specific pretraining.
+  why_it_failed: These models achieved steady but incremental benchmark improvements
+    because their limited capacity could not generate the nuanced, long-form, clinically
+    useful answers required for real-world medical workflows, regardless of domain-specific
+    pretraining.
   span: s:004
 - approach: Med-PaLM (Flan-PaLM with medical fine-tuning) for long-form medical QA
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Med-PaLM achieved strong multiple-choice performance but its long-form answers still
-    required substantial work on alignment—ensuring factual, safe outputs matching human expectations—and
-    human evaluation revealed key shortfalls compared to physician answers in generation quality and clinical
-    utility.
+  why_it_failed: Med-PaLM achieved strong multiple-choice performance but its long-form
+    answers still required substantial work on alignment—ensuring factual, safe outputs
+    matching human expectations—and human evaluation revealed key shortfalls compared
+    to physician answers in generation quality and clinical utility.
   span: s:008
-- approach: Existing multiple-choice benchmarks (MedQA, etc.) as sole evaluation for medical QA capability
+- approach: Existing multiple-choice benchmarks (MedQA, etc.) as sole evaluation for
+    medical QA capability
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Benchmarks measured encoded knowledge but could not capture a model's ability to produce
-    nuanced long-form answers typical of real-world workflows, and independent rating studies were underpowered
-    to detect meaningful differences between Med-PaLM and physician answers.
+  why_it_failed: Benchmarks measured encoded knowledge but could not capture a model's
+    ability to produce nuanced long-form answers typical of real-world workflows,
+    and independent rating studies were underpowered to detect meaningful differences
+    between Med-PaLM and physician answers.
   span: s:026
 operator_interface:
   requires:
   - A base LLM with sufficient general reasoning capacity before domain fine-tuning
-  - Domain-specific instruction-tuning data aligned to long-form generation (not just classification)
+  - Domain-specific instruction-tuning data aligned to long-form generation (not just
+    classification)
   - A retrieval corpus or search tool accessible at inference time for grounding
-  - A multi-axis evaluation rubric or human-rater panel for quality assessment beyond single-metric benchmarks
+  - A multi-axis evaluation rubric or human-rater panel for quality assessment beyond
+    single-metric benchmarks
   produces:
-  - Long-form answers rated comparable or preferred over domain-expert answers on most quality axes
+  - Long-form answers rated comparable or preferred over domain-expert answers on
+    most quality axes
   - Step-by-step grounded reasoning chains with traceable source attribution
-  - Multi-dimensional quality profile (factual, safe, clinically useful, etc.) rather than single-score
-    benchmark accuracy
+  - Multi-dimensional quality profile (factual, safe, clinically useful, etc.) rather
+    than single-score benchmark accuracy
   conflicts_with:
-  - Tasks requiring multi-turn interactive dialogue or active information acquisition (not assessed)
-  - Domains where answer length is a confound for quality ratings (longer answers may inflate perceived
-    quality)
-  - Settings where specialist-level precision is required (specialist answers still preferred ~60% of
-    the time)
+  - Tasks requiring multi-turn interactive dialogue or active information acquisition
+    (not assessed)
+  - Domains where answer length is a confound for quality ratings (longer answers
+    may inflate perceived quality)
+  - Settings where specialist-level precision is required (specialist answers still
+    preferred ~60% of the time)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A multi-component pipeline (upgraded base model + domain fine-tuning + multi-candidate
-    generation with best-of-N selection + stepwise retrieval grounding) is unified into a single interface
-    that reduces the open-ended generation problem to a search-and-select problem over reasoning chains,
-    evaluated through a multi-axis human preference framework rather than a single benchmark metric.
+  abstract_form: 'A multi-component pipeline (upgraded base model + domain fine-tuning
+    + multi-candidate generation with best-of-N selection + stepwise retrieval grounding)
+    is unified into a single interface that reduces the open-ended generation problem
+    to a search-and-select problem over reasoning chains, evaluated through a multi-axis
+    human preference framework rather than a single benchmark metric.
 
     '
-  before_state: 'A domain-adapted generative model produces fluent but potentially ungrounded, misaligned
-    long-form outputs; evaluation is limited to single-metric benchmarks (e.g., multiple-choice accuracy)
-    that do not capture practical utility, safety, or nuanced quality across multiple dimensions.
+  before_state: 'A domain-adapted generative model produces fluent but potentially
+    ungrounded, misaligned long-form outputs; evaluation is limited to single-metric
+    benchmarks (e.g., multiple-choice accuracy) that do not capture practical utility,
+    safety, or nuanced quality across multiple dimensions.
 
     '
-  obstacle: 'The gap between benchmark-measured knowledge encoding and real-world long-form answer quality:
-    the model can answer multiple-choice questions but cannot reliably produce grounded, safe, clinically
-    useful free-text answers, and existing evaluation cannot detect or measure this gap.
+  obstacle: 'The gap between benchmark-measured knowledge encoding and real-world
+    long-form answer quality: the model can answer multiple-choice questions but cannot
+    reliably produce grounded, safe, clinically useful free-text answers, and existing
+    evaluation cannot detect or measure this gap.
 
     '
-  transformation: '(1) Upgrade the base model to increase raw reasoning capacity; (2) apply domain-specific
-    instruction fine-tuning to align generation format and content; (3) generate multiple candidate reasoning
-    chains and select the best (ensemble refinement); (4) interleave stepwise retrieval to ground each
-    claim in external sources (chain of retrieval); (5) evaluate via pairwise human ranking on multiple
-    quality axes rather than a single benchmark score.
+  transformation: '(1) Upgrade the base model to increase raw reasoning capacity;
+    (2) apply domain-specific instruction fine-tuning to align generation format and
+    content; (3) generate multiple candidate reasoning chains and select the best
+    (ensemble refinement); (4) interleave stepwise retrieval to ground each claim
+    in external sources (chain of retrieval); (5) evaluate via pairwise human ranking
+    on multiple quality axes rather than a single benchmark score.
 
     '
-  invariant_exploited: 'The assumption that among multiple independently generated reasoning chains, a
-    selection criterion can identify the chain closest to the desired output distribution—exploiting variance
-    across samples as a resource rather than noise. Additionally, the assumption that grounding each reasoning
-    step in retrieved evidence constrains the output to the space of verifiable claims.
+  invariant_exploited: 'The assumption that among multiple independently generated
+    reasoning chains, a selection criterion can identify the chain closest to the
+    desired output distribution—exploiting variance across samples as a resource rather
+    than noise. Additionally, the assumption that grounding each reasoning step in
+    retrieved evidence constrains the output to the space of verifiable claims.
 
     '
-  cost_paid: 'Inference cost scales linearly with the number of candidate chains generated (ensemble refinement);
-    retrieval adds latency and dependency on an external corpus; the multi-axis evaluation framework requires
-    human raters and is not a formally validated instrument; answer length inflation may confound quality
-    assessment.
+  cost_paid: 'Inference cost scales linearly with the number of candidate chains generated
+    (ensemble refinement); retrieval adds latency and dependency on an external corpus;
+    the multi-axis evaluation framework requires human raters and is not a formally
+    validated instrument; answer length inflation may confound quality assessment.
 
     '
   preconditions:
-  - A sufficiently capable base model whose general reasoning can be improved by domain fine-tuning
+  - A sufficiently capable base model whose general reasoning can be improved by domain
+    fine-tuning
   - Availability of a domain-specific instruction-tuning corpus for long-form generation
   - An accessible retrieval corpus or search tool for grounding claims
-  - A multi-dimensional evaluation rubric or human-rater panel capable of detecting quality differences
+  - A multi-dimensional evaluation rubric or human-rater panel capable of detecting
+    quality differences
   failure_modes:
-  - When the base model lacks sufficient general reasoning capacity, domain fine-tuning alone cannot close
-    the long-form alignment gap
-  - When the retrieval corpus is incomplete or noisy, stepwise grounding may introduce rather than reduce
-    errors
-  - When answer length systematically differs from expert answers, quality ratings may be confounded by
-    verbosity
-  - When specialist-level precision is required, the unified pipeline still underperforms domain specialists
-  - When the evaluation rubric is not validated, multi-axis preference rankings may not reflect true quality
-    differences
+  - When the base model lacks sufficient general reasoning capacity, domain fine-tuning
+    alone cannot close the long-form alignment gap
+  - When the retrieval corpus is incomplete or noisy, stepwise grounding may introduce
+    rather than reduce errors
+  - When answer length systematically differs from expert answers, quality ratings
+    may be confounded by verbosity
+  - When specialist-level precision is required, the unified pipeline still underperforms
+    domain specialists
+  - When the evaluation rubric is not validated, multi-axis preference rankings may
+    not reflect true quality differences
 sources:
 - id: PMC-11922739
   title: Toward expert-level medical question answering with large language models
@@ -157,7 +179,15 @@ breaks_obstacle:
 - long-form-answer-alignment-gap
 - ungrounded-claim-generation
 - benchmark-to-real-world-evaluation-gap
-depends_on: []
+depends_on:
+- id: PMC-3084507
+  span: s:016
+- id: PMC-4493418
+  span: s:016
+- id: PMC-6719291
+  span: s:016
+- id: PMC-7703786
+  span: s:016
 combines_with:
 - PMC-10396962
 provenance:

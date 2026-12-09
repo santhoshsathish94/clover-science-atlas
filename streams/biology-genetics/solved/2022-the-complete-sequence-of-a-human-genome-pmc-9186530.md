@@ -12,159 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: eb9d54bbba0b2cf4eb1d7a90829867b3383f8a7dddf8a02387b89f416f1f62e2
-one_sentence_insight: Using a nearly homozygous cell line and combining short high-accuracy reads with
-  ultra-long reads unlocked the last 8% of the human genome, including centromeres and entire chromosome
-  arms.
-the_trick: The key mechanism was selecting CHM13, a cell line whose two chromosome copies are virtually
-  identical, which collapses the assembly graph from a tangled web of allelic bubbles into a single unambiguous
-  path through repetitive regions. On this homozygous substrate, high-accuracy 20 kbp reads built a precise
-  string graph that distinguished subtly diverged repeat copies, while ultra-long reads exceeding 100
-  kbp spanned entire satellite arrays that the shorter reads could not bridge, resolving the remaining
-  graph tangles.
-counterfactual: Without homozygosity, every heterozygous variant site would create a branching bubble
-  in the assembly graph, making it impossible to tell whether a graph branch represents a true repeat
-  copy or a difference between the two parental haplotypes—especially inside centromeric satellite arrays
-  where repeat units differ by only a few bases. The string graph would become riddled with unresolvable
-  tangles precisely in the regions that defeated BAC-based assembly for twenty years.
+one_sentence_insight: Using a nearly homozygous cell line and combining short high-accuracy
+  reads with ultra-long reads unlocked the last 8% of the human genome, including
+  centromeres and entire chromosome arms.
+the_trick: The key mechanism was selecting CHM13, a cell line whose two chromosome
+  copies are virtually identical, which collapses the assembly graph from a tangled
+  web of allelic bubbles into a single unambiguous path through repetitive regions.
+  On this homozygous substrate, high-accuracy 20 kbp reads built a precise string
+  graph that distinguished subtly diverged repeat copies, while ultra-long reads exceeding
+  100 kbp spanned entire satellite arrays that the shorter reads could not bridge,
+  resolving the remaining graph tangles.
+counterfactual: Without homozygosity, every heterozygous variant site would create
+  a branching bubble in the assembly graph, making it impossible to tell whether a
+  graph branch represents a true repeat copy or a difference between the two parental
+  haplotypes—especially inside centromeric satellite arrays where repeat units differ
+  by only a few bases. The string graph would become riddled with unresolvable tangles
+  precisely in the regions that defeated BAC-based assembly for twenty years.
 enabling_conditions:
-- Availability of CHM13, a complete hydatidiform mole cell line with near-uniform homozygosity (only a
-  few thousand heterozygous variants genome-wide)
-- PacBio HiFi reads providing 20 kbp length at 0.1% error rate, sufficient to distinguish subtly diverged
-  repeat copies
-- Oxford Nanopore ultra-long reads exceeding 100 kbp, capable of spanning entire centromeric satellite
-  arrays
-- Specialized rDNA assembly pipeline using sparse de Bruijn graphs with ONT-guided walks and HiFi polishing
-  for the five near-identical rDNA arrays
+- Availability of CHM13, a complete hydatidiform mole cell line with near-uniform
+  homozygosity (only a few thousand heterozygous variants genome-wide)
+- PacBio HiFi reads providing 20 kbp length at 0.1% error rate, sufficient to distinguish
+  subtly diverged repeat copies
+- Oxford Nanopore ultra-long reads exceeding 100 kbp, capable of spanning entire centromeric
+  satellite arrays
+- Specialized rDNA assembly pipeline using sparse de Bruijn graphs with ONT-guided
+  walks and HiFi polishing for the five near-identical rDNA arrays
 problem_structure:
-  objects: A 3.055 billion base-pair linear genome decomposed into reads (short high-accuracy fragments
-    and ultra-long low-accuracy spans), a bidirected string graph encoding exact overlaps between compressed
-    reads, satellite repeat arrays of 45 kbp near-identical units, and segmental duplications of multi-megabase
-    near-identical blocks.
-  unknown: The complete, gapless nucleotide sequence of every region of the human genome, including centromeric
-    alpha satellite arrays, acrocentric short arms, rDNA arrays, and recent segmental duplications that
-    were previously represented as gaps or artificial decoy models.
-  constraints: Repetitive sequences (satellite arrays, segmental duplications, rDNA) create near-identical
-    copies that are indistinguishable by short reads alone; heterozygosity introduces allelic bubbles
-    that confound graph topology; ONT error rates above 5% prevent reliable discrimination of repeat variants;
-    BAC cloning underrepresents repetitive sequences; structural polymorphisms on gap flanks make some
-    gaps unsolvable by any ordering method.
-  objective: Produce a single contiguous, gapless haploid assembly with consensus accuracy exceeding one
-    error per 10 Mbp, resolving all previously missing 8% of the genome including centromeres, acrocentric
-    arms, and rDNA arrays.
-  regime: Whole-genome scale (3 Gbp) with repetitive elements spanning kilobases to megabases; read lengths
-    spanning two orders of magnitude (20 kbp HiFi to >100 kbp ONT); homozygous diploid organism where
-    heterozygosity is negligible.
-  invariants: The homozygous genome has a single true haplotype, so any correctly assembled path through
-    the string graph must correspond to the one true sequence; coverage depth and node multiplicity in
-    the graph are conserved quantities that constrain valid traversals; telomeric and centromeric higher-order
-    repeat structures are conserved across chromosome copies.
+  objects: A 3.055 billion base-pair linear genome decomposed into reads (short high-accuracy
+    fragments and ultra-long low-accuracy spans), a bidirected string graph encoding
+    exact overlaps between compressed reads, satellite repeat arrays of 45 kbp near-identical
+    units, and segmental duplications of multi-megabase near-identical blocks.
+  unknown: The complete, gapless nucleotide sequence of every region of the human
+    genome, including centromeric alpha satellite arrays, acrocentric short arms,
+    rDNA arrays, and recent segmental duplications that were previously represented
+    as gaps or artificial decoy models.
+  constraints: Repetitive sequences (satellite arrays, segmental duplications, rDNA)
+    create near-identical copies that are indistinguishable by short reads alone;
+    heterozygosity introduces allelic bubbles that confound graph topology; ONT error
+    rates above 5% prevent reliable discrimination of repeat variants; BAC cloning
+    underrepresents repetitive sequences; structural polymorphisms on gap flanks make
+    some gaps unsolvable by any ordering method.
+  objective: Produce a single contiguous, gapless haploid assembly with consensus
+    accuracy exceeding one error per 10 Mbp, resolving all previously missing 8% of
+    the genome including centromeres, acrocentric arms, and rDNA arrays.
+  regime: Whole-genome scale (3 Gbp) with repetitive elements spanning kilobases to
+    megabases; read lengths spanning two orders of magnitude (20 kbp HiFi to >100
+    kbp ONT); homozygous diploid organism where heterozygosity is negligible.
+  invariants: The homozygous genome has a single true haplotype, so any correctly
+    assembled path through the string graph must correspond to the one true sequence;
+    coverage depth and node multiplicity in the graph are conserved quantities that
+    constrain valid traversals; telomeric and centromeric higher-order repeat structures
+    are conserved across chromosome copies.
 failed_attempts:
 - approach: BAC-based hierarchical shotgun sequencing (original GRC assembly)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Limitations of BAC cloning led to systematic underrepresentation of repetitive sequences,
-    and the opportunistic assembly of BACs derived from multiple individuals produced a mosaic of haplotypes;
-    several assembly gaps were unsolvable because incompatible structural polymorphisms existed on their
-    flanking sequences.
+  why_it_failed: Limitations of BAC cloning led to systematic underrepresentation
+    of repetitive sequences, and the opportunistic assembly of BACs derived from multiple
+    individuals produced a mosaic of haplotypes; several assembly gaps were unsolvable
+    because incompatible structural polymorphisms existed on their flanking sequences.
   span: s:004
 - approach: Oxford Nanopore long-read shotgun sequencing alone
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Oxford Nanopore's high error rate exceeding 5% posed fundamental challenges for assembling
-    long, near-identical repeat arrays, because the sequencing errors were comparable in magnitude to
-    the genuine sequence differences between adjacent repeat copies, making it impossible to reliably
-    distinguish true variants from noise.
+  why_it_failed: Oxford Nanopore's high error rate exceeding 5% posed fundamental
+    challenges for assembling long, near-identical repeat arrays, because the sequencing
+    errors were comparable in magnitude to the genuine sequence differences between
+    adjacent repeat copies, making it impossible to reliably distinguish true variants
+    from noise.
   span: s:006
 - approach: PacBio HiFi reads alone for full genome assembly
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: While HiFi reads excelled at differentiating subtly diverged repeat copies due to their
-    0.1% error rate, their 20 kbp read lengths were too short to span the largest satellite arrays on
-    their own, leaving centromeric and rDNA regions unresolved in the string graph.
+  why_it_failed: While HiFi reads excelled at differentiating subtly diverged repeat
+    copies due to their 0.1% error rate, their 20 kbp read lengths were too short
+    to span the largest satellite arrays on their own, leaving centromeric and rDNA
+    regions unresolved in the string graph.
   span: s:006
 - approach: Standard string graph construction applied to rDNA arrays
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The rDNA arrays consist of 45 kbp near-identical repeats arranged in tandem arrays averaging
-    315 copies per diploid genome, which could not be resolved by standard string graph construction because
-    the near-identity of adjacent units made individual repeat copies indistinguishable within the graph
-    topology.
+  why_it_failed: The rDNA arrays consist of 45 kbp near-identical repeats arranged
+    in tandem arrays averaging 315 copies per diploid genome, which could not be resolved
+    by standard string graph construction because the near-identity of adjacent units
+    made individual repeat copies indistinguishable within the graph topology.
   span: s:014
 operator_interface:
   requires:
-  - A substrate whose two allelic copies are (near-)identical, eliminating heterozygous ambiguity in repetitive
-    regions
-  - At least two read technologies with complementary (length, error-rate) profiles such that one resolves
-    local accuracy and the other spans global repeats
-  - A graph-based assembly framework capable of incorporating reads of heterogeneous length and error
-    profiles into a single topology
+  - A substrate whose two allelic copies are (near-)identical, eliminating heterozygous
+    ambiguity in repetitive regions
+  - At least two read technologies with complementary (length, error-rate) profiles
+    such that one resolves local accuracy and the other spans global repeats
+  - A graph-based assembly framework capable of incorporating reads of heterogeneous
+    length and error profiles into a single topology
   produces:
-  - A gapless linear assembly of the full input domain with near-zero unresolved ambiguity in repetitive
-    regions
-  - Per-region confidence annotations derived from multi-technology coverage uniformity checks
+  - A gapless linear assembly of the full input domain with near-zero unresolved ambiguity
+    in repetitive regions
+  - Per-region confidence annotations derived from multi-technology coverage uniformity
+    checks
   conflicts_with:
-  - Substrates with high heterozygosity, where allelic variation creates spurious graph branches indistinguishable
-    from repeat-copy divergence
-  - Domains where the longest repeat unit exceeds the maximum read length of all available technologies,
-    leaving unresolvable tangles
+  - Substrates with high heterozygosity, where allelic variation creates spurious
+    graph branches indistinguishable from repeat-copy divergence
+  - Domains where the longest repeat unit exceeds the maximum read length of all available
+    technologies, leaving unresolvable tangles
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a globally ambiguous reconstruction problem by (1) selecting a substrate that
-    eliminates one source of ambiguity (allelic heterozygosity), (2) building a high-resolution local
-    graph from short-but-accurate observations, and (3) resolving remaining global tangles with long-but-noisier
-    observations that span the ambiguous regions, then partitioning a specialized sub-problem (near-identical
-    tandem repeats) into a separate decomposition with its own graph representation and polishing pipeline.
+  abstract_form: 'Decompose a globally ambiguous reconstruction problem by (1) selecting
+    a substrate that eliminates one source of ambiguity (allelic heterozygosity),
+    (2) building a high-resolution local graph from short-but-accurate observations,
+    and (3) resolving remaining global tangles with long-but-noisier observations
+    that span the ambiguous regions, then partitioning a specialized sub-problem (near-identical
+    tandem repeats) into a separate decomposition with its own graph representation
+    and polishing pipeline.
 
     '
-  before_state: 'A domain with large-scale near-identical repeated structures that defeat single-technology
-    reconstruction: short accurate observations cannot span the repeats, long noisy observations cannot
-    distinguish subtly diverged copies, and allelic heterogeneity creates additional spurious ambiguity
-    in the assembly graph.
+  before_state: 'A domain with large-scale near-identical repeated structures that
+    defeat single-technology reconstruction: short accurate observations cannot span
+    the repeats, long noisy observations cannot distinguish subtly diverged copies,
+    and allelic heterogeneity creates additional spurious ambiguity in the assembly
+    graph.
 
     '
-  obstacle: 'Repetitive structures whose inter-copy divergence is smaller than the error rate of any single
-    read technology, compounded by allelic heterozygosity that makes it impossible to distinguish true
-    repeat copies from allelic variants in a graph-based reconstruction.
+  obstacle: 'Repetitive structures whose inter-copy divergence is smaller than the
+    error rate of any single read technology, compounded by allelic heterozygosity
+    that makes it impossible to distinguish true repeat copies from allelic variants
+    in a graph-based reconstruction.
 
     '
-  transformation: '(1) Select a substrate with near-complete homozygosity to collapse allelic ambiguity
-    to a single path per locus. (2) Compress and error-correct short accurate reads, then build a high-resolution
-    string graph using only exact overlaps, yielding near-linear components. (3) Align long noisy reads
-    to the graph to resolve tangles that short reads cannot span. (4) Partition tandem-repeat arrays into
-    a separate sub-problem: construct a sparse de Bruijn graph from long reads, segment into monomer units,
-    cluster into morphs, and polish with short accurate reads. (5) Validate by mapping all independent
-    data types back to the assembly and checking coverage uniformity.
+  transformation: '(1) Select a substrate with near-complete homozygosity to collapse
+    allelic ambiguity to a single path per locus. (2) Compress and error-correct short
+    accurate reads, then build a high-resolution string graph using only exact overlaps,
+    yielding near-linear components. (3) Align long noisy reads to the graph to resolve
+    tangles that short reads cannot span. (4) Partition tandem-repeat arrays into
+    a separate sub-problem: construct a sparse de Bruijn graph from long reads, segment
+    into monomer units, cluster into morphs, and polish with short accurate reads.
+    (5) Validate by mapping all independent data types back to the assembly and checking
+    coverage uniformity.
 
     '
-  invariant_exploited: 'Homozygosity guarantees that every genomic locus maps to exactly one haplotype,
-    so any branching in the assembly graph must arise from genuine structural repetition rather than allelic
-    variation—reducing the graph from a tangled haplotype-mixture to a single-path topology where repeat
-    resolution is the sole remaining challenge.
+  invariant_exploited: 'Homozygosity guarantees that every genomic locus maps to exactly
+    one haplotype, so any branching in the assembly graph must arise from genuine
+    structural repetition rather than allelic variation—reducing the graph from a
+    tangled haplotype-mixture to a single-path topology where repeat resolution is
+    the sole remaining challenge.
 
     '
-  cost_paid: 'Requires a naturally or artificially homozygous substrate (excluding most real populations
-    and any organism with high heterozygosity); requires two distinct sequencing technologies with complementary
-    length-error trade-offs; manual curation effort for residual graph tangles; specialized separate pipeline
-    for tandem-repeat arrays; loss of diploid haplotype information (assembly represents one haploid genome
-    only).
+  cost_paid: 'Requires a naturally or artificially homozygous substrate (excluding
+    most real populations and any organism with high heterozygosity); requires two
+    distinct sequencing technologies with complementary length-error trade-offs; manual
+    curation effort for residual graph tangles; specialized separate pipeline for
+    tandem-repeat arrays; loss of diploid haplotype information (assembly represents
+    one haploid genome only).
 
     '
   preconditions:
-  - A substrate with near-uniform homozygosity (or a method to achieve it) so that allelic variation does
-    not confound repeat resolution
-  - At least two read technologies whose (read-length, error-rate) profiles are complementary such that
-    their union spans all repeat lengths at sufficient accuracy
-  - A graph-based assembly framework that supports iterative simplification and manual resolution of tangles
-  - Sufficient coverage depth from both technologies to distinguish true overlaps from sequencing errors
+  - A substrate with near-uniform homozygosity (or a method to achieve it) so that
+    allelic variation does not confound repeat resolution
+  - At least two read technologies whose (read-length, error-rate) profiles are complementary
+    such that their union spans all repeat lengths at sufficient accuracy
+  - A graph-based assembly framework that supports iterative simplification and manual
+    resolution of tangles
+  - Sufficient coverage depth from both technologies to distinguish true overlaps
+    from sequencing errors
   failure_modes:
-  - High heterozygosity in the substrate creates spurious graph branches at every variant site, making
-    it impossible to distinguish allelic differences from repeat-copy divergence
-  - If the longest tandem repeat exceeds the maximum read length of all available technologies, the repeat
-    array remains unresolved even with homozygosity
-  - Regions of low coverage from either technology accumulate uncorrected errors, producing localized
-    accuracy degradation
-  - Substrates with aneuploidy or large structural polymorphisms violate the single-path assumption and
-    reintroduce graph complexity
+  - High heterozygosity in the substrate creates spurious graph branches at every
+    variant site, making it impossible to distinguish allelic differences from repeat-copy
+    divergence
+  - If the longest tandem repeat exceeds the maximum read length of all available
+    technologies, the repeat array remains unresolved even with homozygosity
+  - Regions of low coverage from either technology accumulate uncorrected errors,
+    producing localized accuracy degradation
+  - Substrates with aneuploidy or large structural polymorphisms violate the single-path
+    assumption and reintroduce graph complexity
 sources:
 - id: PMC-9186530
   title: The complete sequence of a human genome
@@ -179,14 +198,22 @@ breaks_obstacle:
 depends_on:
 - id: W2168909179
   span: s:004
-  reason: Span s:004 explicitly describes the BAC-based GRC assembly whose gaps (underrepresentation of
-    repetitive sequences, mosaic haplotypes from multiple individuals, incompatible structural polymorphisms)
-    are the obstacle this paper overcomes.
+  reason: Span s:004 explicitly describes the BAC-based GRC assembly whose gaps (underrepresentation
+    of repetitive sequences, mosaic haplotypes from multiple individuals, incompatible
+    structural polymorphisms) are the obstacle this paper overcomes.
 - id: W2612812586
   span: s:004
-  reason: Span s:004 explicitly references the limitations of prior long-read and BAC-based approaches
-    that left 8% of the genome unfinished, which this paper's combined HiFi + ultra-long-read strategy
-    on a homozygous substrate resolves.
+  reason: Span s:004 explicitly references the limitations of prior long-read and
+    BAC-based approaches that left 8% of the genome unfinished, which this paper's
+    combined HiFi + ultra-long-read strategy on a homozygous substrate resolves.
+- id: PMC-2719288
+  span: s:004
+- id: ARXIV-1011.0765
+  span: s:004
+- id: ARXIV-1111.2998
+  span: s:004
+- id: PMC-3795411
+  span: s:004
 combines_with: []
 provenance:
   memory_snapshot_sha: e6e6a188e132

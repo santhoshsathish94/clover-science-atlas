@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6054510
 kind: solved_problem
-title: Molecularly selective nanoporous membrane-based wearable organic electrochemical device for noninvasive
-  cortisol sensing
+title: Molecularly selective nanoporous membrane-based wearable organic electrochemical
+  device for noninvasive cortisol sensing
 year: 2018
 streams:
 - chemistry
@@ -13,161 +13,185 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 0b30be310d271402e6bb798f89f17da0be9af37a62666cd1f64ea64973c6041b
-one_sentence_insight: A molecularly imprinted polymer nanoporous membrane on a flexible organic electrochemical
-  transistor enables selective, noninvasive cortisol detection from sweat.
-the_trick: Copolymerizing methacrylic acid and EDMA cross-linker around cortisol molecules as a template,
-  then eluting the template, leaves behind nanopores complementary in size, shape, and functional-group
-  arrangement to cortisol—creating an artificial molecular memory with binding affinities approaching
-  antibody-antigen systems but without biological fragility. Embedding this MIP into a plasticized PVC
-  membrane interposed between the gate electrode and the PEDOT:PSS channel ensures that only cortisol-specific
-  binding modulates ion flux to the transistor, converting molecular recognition into a measurable drain-current
-  change.
-counterfactual: Without the MIP membrane, any polymer deposited directly onto the PEDOT:PSS channel suffers
-  selectivity loss because molecules diffuse uncontrolled to the transducer surface; a nonimprinted control
-  polymer (NIP) fails to respond to cortisol concentration changes at all. Physical-proxy sensors (perspiration
-  rate, temperature, heart rate) cannot distinguish cortisol from other sweat components or physiological
-  confounders.
+one_sentence_insight: A molecularly imprinted polymer nanoporous membrane on a flexible
+  organic electrochemical transistor enables selective, noninvasive cortisol detection
+  from sweat.
+the_trick: Copolymerizing methacrylic acid and EDMA cross-linker around cortisol molecules
+  as a template, then eluting the template, leaves behind nanopores complementary
+  in size, shape, and functional-group arrangement to cortisol—creating an artificial
+  molecular memory with binding affinities approaching antibody-antigen systems but
+  without biological fragility. Embedding this MIP into a plasticized PVC membrane
+  interposed between the gate electrode and the PEDOT:PSS channel ensures that only
+  cortisol-specific binding modulates ion flux to the transistor, converting molecular
+  recognition into a measurable drain-current change.
+counterfactual: Without the MIP membrane, any polymer deposited directly onto the
+  PEDOT:PSS channel suffers selectivity loss because molecules diffuse uncontrolled
+  to the transducer surface; a nonimprinted control polymer (NIP) fails to respond
+  to cortisol concentration changes at all. Physical-proxy sensors (perspiration rate,
+  temperature, heart rate) cannot distinguish cortisol from other sweat components
+  or physiological confounders.
 enabling_conditions:
-- Cortisol-imprinted nanopores (≤10 nm) with complementary size, shape, and functional-group geometry
-  to cortisol, synthesized via bulk polymerization with MAA/EDMA/AIBN under UV at 4°C
-- Plasticized PVC matrix entrapping the MIP to form an ionic-barrier membrane that gates ion transport
-  to the PEDOT:PSS channel
-- Flexible SEBS elastomer substrate sustaining 1000 bending cycles at 90° with ≤5% performance loss
-- Laser-patterned 20-μm-wide microcapillary channels on medical-grade tape for passive, immediate sweat
-  acquisition with minimal delay
+- Cortisol-imprinted nanopores (≤10 nm) with complementary size, shape, and functional-group
+  geometry to cortisol, synthesized via bulk polymerization with MAA/EDMA/AIBN under
+  UV at 4°C
+- Plasticized PVC matrix entrapping the MIP to form an ionic-barrier membrane that
+  gates ion transport to the PEDOT:PSS channel
+- Flexible SEBS elastomer substrate sustaining 1000 bending cycles at 90° with ≤5%
+  performance loss
+- Laser-patterned 20-μm-wide microcapillary channels on medical-grade tape for passive,
+  immediate sweat acquisition with minimal delay
 - Low operating voltage (V_G = 0.2 V vs. Ag/AgCl) enabling safe on-body measurement
 problem_structure:
-  objects: A cortisol template molecule (neutral at physiological pH, MW ~360 Da), a functional monomer
-    (methacrylic acid), a cross-linker (EDMA), a radical initiator (AIBN), a plasticized PVC membrane
-    matrix, a PEDOT:PSS organic electrochemical transistor channel, Ag/AgCl planar gate electrode, and
-    a laser-patterned microfluidic sweat-collection interface on flexible SEBS substrate.
-  unknown: The drain-current change (ΔI_SD) as a function of cortisol concentration in sweat (0.02–0.5
-    μM range), specifically the calibration slope and its selectivity ratio relative to structural analogs
-    (progesterone, cortisone, testosterone) and to a nonimprinted control polymer.
-  constraints: Cortisol is uncharged at physiological pH, preventing direct electrochemical detection
-    by ionic-gating OECTs. Structural analogs (progesterone, cortisone, testosterone) share similar steric
-    profiles and must be excluded. Sweat output is low, requiring passive capillary acquisition. The device
-    must remain mechanically compliant on curved skin under bending and stretching.
-  objective: Maximize the sensing factor (ratio of MIP calibration slope to NIP calibration slope) while
-    maintaining selectivity against structural analogs, sub-second response time, mechanical durability
-    over 1000 bending cycles, and correlation with standard ELISA on human volunteers.
-  regime: Physiological sweat cortisol concentrations (0.02–0.5 μM), near-body temperature and humidity,
-    flexible-substrate mechanical deformation up to 40% stretching, and low-voltage (0.2 V) electrochemical
-    gating.
-  invariants: The nanopore geometry (size, shape, functional-group complementarity) imprinted from the
-    cortisol template is conserved after template elution. The PEDOT:PSS bulk-doping transduction mechanism
-    remains linear over the physiological concentration range. The Ag/AgCl reference potential is stable
-    across measurements.
+  objects: A cortisol template molecule (neutral at physiological pH, MW ~360 Da),
+    a functional monomer (methacrylic acid), a cross-linker (EDMA), a radical initiator
+    (AIBN), a plasticized PVC membrane matrix, a PEDOT:PSS organic electrochemical
+    transistor channel, Ag/AgCl planar gate electrode, and a laser-patterned microfluidic
+    sweat-collection interface on flexible SEBS substrate.
+  unknown: The drain-current change (ΔI_SD) as a function of cortisol concentration
+    in sweat (0.02–0.5 μM range), specifically the calibration slope and its selectivity
+    ratio relative to structural analogs (progesterone, cortisone, testosterone) and
+    to a nonimprinted control polymer.
+  constraints: Cortisol is uncharged at physiological pH, preventing direct electrochemical
+    detection by ionic-gating OECTs. Structural analogs (progesterone, cortisone,
+    testosterone) share similar steric profiles and must be excluded. Sweat output
+    is low, requiring passive capillary acquisition. The device must remain mechanically
+    compliant on curved skin under bending and stretching.
+  objective: Maximize the sensing factor (ratio of MIP calibration slope to NIP calibration
+    slope) while maintaining selectivity against structural analogs, sub-second response
+    time, mechanical durability over 1000 bending cycles, and correlation with standard
+    ELISA on human volunteers.
+  regime: Physiological sweat cortisol concentrations (0.02–0.5 μM), near-body temperature
+    and humidity, flexible-substrate mechanical deformation up to 40% stretching,
+    and low-voltage (0.2 V) electrochemical gating.
+  invariants: The nanopore geometry (size, shape, functional-group complementarity)
+    imprinted from the cortisol template is conserved after template elution. The
+    PEDOT:PSS bulk-doping transduction mechanism remains linear over the physiological
+    concentration range. The Ag/AgCl reference potential is stable across measurements.
 failed_attempts:
-- approach: Physical-proxy stress sensors measuring skin perspiration rate, conductivity, heart rate,
-    or temperature instead of direct cortisol detection
+- approach: Physical-proxy stress sensors measuring skin perspiration rate, conductivity,
+    heart rate, or temperature instead of direct cortisol detection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Physical proxies cannot distinguish cortisol from other sweat components or physiological
-    confounders such as ambient temperature, exercise-induced sweating rate, or skin conductivity changes
-    unrelated to stress hormone levels.
+  why_it_failed: Physical proxies cannot distinguish cortisol from other sweat components
+    or physiological confounders such as ambient temperature, exercise-induced sweating
+    rate, or skin conductivity changes unrelated to stress hormone levels.
   span: s:004
 - approach: Antibody-based molecular recognition integrated into electronic biosensors
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Real antibodies are intrinsically fragile, denature at variable temperatures, and are
-    difficult to integrate into electronic devices for continuous on-body use, making reliable long-term
-    monitoring impossible.
+  why_it_failed: Real antibodies are intrinsically fragile, denature at variable temperatures,
+    and are difficult to integrate into electronic devices for continuous on-body
+    use, making reliable long-term monitoring impossible.
   span: s:010
-- approach: Direct deposition of a recognition polymer onto the PEDOT:PSS channel without a molecularly
-    selective membrane
+- approach: Direct deposition of a recognition polymer onto the PEDOT:PSS channel
+    without a molecularly selective membrane
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without an intervening selective membrane, molecules diffuse uncontrolled to the transducer
-    surface, causing complete selectivity loss; a nonimprinted control polymer deposited this way fails
-    to respond to cortisol concentration changes at all.
+  why_it_failed: Without an intervening selective membrane, molecules diffuse uncontrolled
+    to the transducer surface, causing complete selectivity loss; a nonimprinted control
+    polymer deposited this way fails to respond to cortisol concentration changes
+    at all.
   span: s:017
 - approach: Simple hole-punch method for sweat acquisition at the sensor interface
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The simple hole-punch method required 6 minutes before generating any signal due to slow
-    passive sweat accumulation, dramatically underperforming the laser-patterned microcapillary channel
-    array which delivered sweat immediately and remained stable over 10 minutes.
+  why_it_failed: The simple hole-punch method required 6 minutes before generating
+    any signal due to slow passive sweat accumulation, dramatically underperforming
+    the laser-patterned microcapillary channel array which delivered sweat immediately
+    and remained stable over 10 minutes.
   span: s:028
 operator_interface:
   requires:
-  - A target analyte with a distinguishable steric/shape signature relative to structural analogs in the
-    sample matrix
-  - A transducer whose output signal is modulated by ion flux through an interposed selective barrier
-    layer
-  - A functional monomer and cross-linker capable of co-assembling around the template under polymerization
-    conditions that preserve template-monomer non-covalent interactions
-  - A sample-acquisition pathway delivering analyte to the recognition layer with controlled residence
-    time and minimal contamination
+  - A target analyte with a distinguishable steric/shape signature relative to structural
+    analogs in the sample matrix
+  - A transducer whose output signal is modulated by ion flux through an interposed
+    selective barrier layer
+  - A functional monomer and cross-linker capable of co-assembling around the template
+    under polymerization conditions that preserve template-monomer non-covalent interactions
+  - A sample-acquisition pathway delivering analyte to the recognition layer with
+    controlled residence time and minimal contamination
   produces:
-  - A recognition layer with sub-cavity geometry complementary to the template, yielding a sensing factor
-    (selectivity ratio) quantifiably exceeding the non-imprinted control
-  - A transduction signal whose calibration slope scales linearly with analyte concentration in the physiological
-    range, with demonstrated reversibility across concentration cycling
+  - A recognition layer with sub-cavity geometry complementary to the template, yielding
+    a sensing factor (selectivity ratio) quantifiably exceeding the non-imprinted
+    control
+  - A transduction signal whose calibration slope scales linearly with analyte concentration
+    in the physiological range, with demonstrated reversibility across concentration
+    cycling
   conflicts_with:
-  - Analyte concentrations exceeding the binding-site saturation capacity of the imprinted polymer, causing
-    super-linear calibration drift
-  - Structural analogs with steric dimensions nearly identical to the template, causing competitive binding
-    and selectivity collapse
-  - Mechanical deformation beyond the elastic limit of the substrate, causing irreversible loss of recognition-layer
-    integrity and signal dropout
+  - Analyte concentrations exceeding the binding-site saturation capacity of the imprinted
+    polymer, causing super-linear calibration drift
+  - Structural analogs with steric dimensions nearly identical to the template, causing
+    competitive binding and selectivity collapse
+  - Mechanical deformation beyond the elastic limit of the substrate, causing irreversible
+    loss of recognition-layer integrity and signal dropout
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A template-directed polymerization creates a complementary-shaped cavity in a cross-linked
-    matrix; after template removal, the cavity selectively rebinds its molecular imprint over structural
-    analogs, converting a non-selective transducer interface into a shape-selective recognition layer
-    whose signal scales with target concentration.
+  abstract_form: 'A template-directed polymerization creates a complementary-shaped
+    cavity in a cross-linked matrix; after template removal, the cavity selectively
+    rebinds its molecular imprint over structural analogs, converting a non-selective
+    transducer interface into a shape-selective recognition layer whose signal scales
+    with target concentration.
 
     '
-  before_state: 'A transducer surface exposed to a mixture of molecular species with no differential binding
-    affinity; all species diffuse to the surface with equal probability, producing a non-selective aggregate
-    signal indistinguishable from background.
+  before_state: 'A transducer surface exposed to a mixture of molecular species with
+    no differential binding affinity; all species diffuse to the surface with equal
+    probability, producing a non-selective aggregate signal indistinguishable from
+    background.
 
     '
-  obstacle: 'The target analyte is structurally similar to competing species in the sample matrix and
-    may lack a direct electroactive signature, so any unmodified transducer surface conflates target signal
-    with analog interference and baseline drift, yielding zero selectivity.
+  obstacle: 'The target analyte is structurally similar to competing species in the
+    sample matrix and may lack a direct electroactive signature, so any unmodified
+    transducer surface conflates target signal with analog interference and baseline
+    drift, yielding zero selectivity.
 
     '
-  transformation: 'Copolymerize a functional monomer and a cross-linker around the target template under
-    conditions preserving non-covalent template-monomer interactions; then selectively elute the template,
-    leaving behind sub-nanometer-to-nanometer cavities whose size, shape, and functional-group arrangement
-    are complementary to the template. Embed this imprinted polymer into a barrier matrix interposed between
-    the sample and the transducer, so that only the imprinted species can reach the transducer surface
-    at a rate proportional to its concentration.
+  transformation: 'Copolymerize a functional monomer and a cross-linker around the
+    target template under conditions preserving non-covalent template-monomer interactions;
+    then selectively elute the template, leaving behind sub-nanometer-to-nanometer
+    cavities whose size, shape, and functional-group arrangement are complementary
+    to the template. Embed this imprinted polymer into a barrier matrix interposed
+    between the sample and the transducer, so that only the imprinted species can
+    reach the transducer surface at a rate proportional to its concentration.
 
     '
-  invariant_exploited: 'Geometric and chemical complementarity: the cavity''s steric dimensions and functional-group
-    spatial arrangement are an exact negative imprint of the template, creating a lock-and-key binding
-    affinity that discriminates against analogs differing in any single steric or electronic dimension.
+  invariant_exploited: 'Geometric and chemical complementarity: the cavity''s steric
+    dimensions and functional-group spatial arrangement are an exact negative imprint
+    of the template, creating a lock-and-key binding affinity that discriminates against
+    analogs differing in any single steric or electronic dimension.
 
     '
-  cost_paid: 'The selective barrier layer increases gate-channel impedance, reducing peak transconductance
-    by a factor of ~3 relative to the bare transducer; imprinting requires a multi-step synthesis (polymerization,
-    grinding, template elution) with formulation optimization; the sensing factor is finite (10.1 in the
-    optimal case), not infinite, so high-concentration analogs can still cause partial cross-binding.
+  cost_paid: 'The selective barrier layer increases gate-channel impedance, reducing
+    peak transconductance by a factor of ~3 relative to the bare transducer; imprinting
+    requires a multi-step synthesis (polymerization, grinding, template elution) with
+    formulation optimization; the sensing factor is finite (10.1 in the optimal case),
+    not infinite, so high-concentration analogs can still cause partial cross-binding.
 
     '
   preconditions:
-  - The target analyte must be distinguishable from analogs by at least one steric or electronic dimension
-    that the polymerization conditions can resolve into cavity complementarity
-  - The transducer must produce a measurable output change in response to ion-flux modulation through
-    the recognition layer
-  - Polymerization conditions (temperature, solvent, monomer ratio) must preserve non-covalent template-monomer
-    interactions long enough for ordered pre-assembly before cross-linking locks the structure
+  - The target analyte must be distinguishable from analogs by at least one steric
+    or electronic dimension that the polymerization conditions can resolve into cavity
+    complementarity
+  - The transducer must produce a measurable output change in response to ion-flux
+    modulation through the recognition layer
+  - Polymerization conditions (temperature, solvent, monomer ratio) must preserve
+    non-covalent template-monomer interactions long enough for ordered pre-assembly
+    before cross-linking locks the structure
   failure_modes:
-  - If the cross-linker ratio is too low, cavities collapse after template elution and selectivity is
-    lost; if too high, cavity accessibility is blocked and sensitivity drops
-  - If a competing analog has near-identical steric dimensions and functional-group distribution, it occupies
-    the cavity and produces a false-positive signal indistinguishable from the target
-  - If the barrier matrix degrades mechanically (cracking, delamination), the recognition layer loses
-    contact with the transducer and the device fails catastrophically rather than degrading gracefully
-  - At analyte concentrations far exceeding the binding-site density, the calibration curve saturates
-    and the linear sensing regime is lost
+  - If the cross-linker ratio is too low, cavities collapse after template elution
+    and selectivity is lost; if too high, cavity accessibility is blocked and sensitivity
+    drops
+  - If a competing analog has near-identical steric dimensions and functional-group
+    distribution, it occupies the cavity and produces a false-positive signal indistinguishable
+    from the target
+  - If the barrier matrix degrades mechanically (cracking, delamination), the recognition
+    layer loses contact with the transducer and the device fails catastrophically
+    rather than degrading gracefully
+  - At analyte concentrations far exceeding the binding-site density, the calibration
+    curve saturates and the linear sensing regime is lost
 sources:
 - id: PMC-6054510
-  title: Molecularly selective nanoporous membrane-based wearable organic electrochemical device for noninvasive
-    cortisol sensing
+  title: Molecularly selective nanoporous membrane-based wearable organic electrochemical
+    device for noninvasive cortisol sensing
   url: https://doi.org/10.1126/sciadv.aar2904
 solves:
 - P-molecularly-selective-nanoporous-membrane-based-wearable
@@ -179,7 +203,19 @@ breaks_obstacle:
 - non-selective-molecular-diffusion-to-transducer
 - biological-receptor-fragility-in-electronic-device
 - non-electroactive-analyte-undetectable-by-ionic-gating
-depends_on: []
+depends_on:
+- id: PMC-3983127
+  span: s:043
+- id: ARXIV-1410.1329
+  span: s:043
+- id: W1978890358
+  span: s:043
+- id: PMC-2846291
+  span: s:043
+- id: PMC-3307943
+  span: s:043
+- id: W1983899252
+  span: s:043
 combines_with: []
 provenance:
   memory_snapshot_sha: df71392bc604

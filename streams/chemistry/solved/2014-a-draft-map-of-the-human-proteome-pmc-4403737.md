@@ -12,146 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: aeadb07b560613d8d3b983b46ef17db4868a22e0fe85c6a190925d2b9d21af1e
-one_sentence_insight: Searching unmatched mass-spectrometry spectra against six-frame genome translations
-  uncovered 808 novel protein annotations invisible to existing databases.
-the_trick: The team took roughly 16 million MS/MS spectra that failed to match any known protein in RefSeq
-  and re-searched them against six custom databases built from six-frame translations of the entire human
-  genome, pseudogenes, and non-coding RNAs. This proteogenomic rescue turned discarded noise into a discovery
-  engine, revealing translated pseudogenes, novel open reading frames, and exon extensions that no pre-existing
-  database could contain.
-counterfactual: Without the proteogenomic rescue, the study would have been limited to confirming already-annotated
-  RefSeq proteins, missing 140 translated pseudogenes, 44 novel ORFs, and 110 gene or exon extension events.
-  The ~16 million unmatched spectra would have remained uninterpreted noise rather than a source of new
-  gene catalog entries.
+one_sentence_insight: Searching unmatched mass-spectrometry spectra against six-frame
+  genome translations uncovered 808 novel protein annotations invisible to existing
+  databases.
+the_trick: The team took roughly 16 million MS/MS spectra that failed to match any
+  known protein in RefSeq and re-searched them against six custom databases built
+  from six-frame translations of the entire human genome, pseudogenes, and non-coding
+  RNAs. This proteogenomic rescue turned discarded noise into a discovery engine,
+  revealing translated pseudogenes, novel open reading frames, and exon extensions
+  that no pre-existing database could contain.
+counterfactual: Without the proteogenomic rescue, the study would have been limited
+  to confirming already-annotated RefSeq proteins, missing 140 translated pseudogenes,
+  44 novel ORFs, and 110 gene or exon extension events. The ~16 million unmatched
+  spectra would have remained uninterpreted noise rather than a source of new gene
+  catalog entries.
 enabling_conditions:
-- High-resolution Fourier transform mass spectrometry (LTQ-Orbitrap Elite/Velos) achieving 60,000–120,000
-  resolving power at 400 m/z with ~260 ppb median mass error
-- Deep breadth-first sampling of 30 histologically normal human tissues and cell types pooled from three
-  donors each
-- Availability of the complete human genome sequence to construct six-frame translation databases
-- Strict false-discovery-rate control (q < 0.01) with decoy database validation to keep novel identifications
-  reliable
-- Synthetic peptide validation pipeline confirming fragmentation patterns of novel identifications
+- High-resolution Fourier transform mass spectrometry (LTQ-Orbitrap Elite/Velos) achieving
+  60,000–120,000 resolving power at 400 m/z with ~260 ppb median mass error
+- Deep breadth-first sampling of 30 histologically normal human tissues and cell types
+  pooled from three donors each
+- Availability of the complete human genome sequence to construct six-frame translation
+  databases
+- Strict false-discovery-rate control (q < 0.01) with decoy database validation to
+  keep novel identifications reliable
+- Synthetic peptide validation pipeline confirming fragmentation patterns of novel
+  identifications
 problem_structure:
-  objects: Tandem mass spectra (MS/MS fragmentation patterns of tryptic peptides), protein sequence databases
-    (RefSeq annotations), six-frame genomic translations, pseudogene and non-coding RNA translations,
-    and tissue-specific peptide expression profiles.
-  unknown: The complete set of proteins expressed across 30 human tissue types, including novel coding
-    regions, alternative start sites, translated pseudogenes, and exon extensions not present in any existing
-    annotation database.
-  constraints: Peptide identification is bounded by database completeness — only peptides matching entries
-    in the search database can be identified. Trypsin digestion limits peptide length and missed cleavages
-    (max two). False discovery rate must be held below 1% to prevent spurious novel annotations. Mass
-    accuracy is bounded by instrument resolution (~260 ppb median).
-  objective: Maximize the fraction of annotated protein-coding genes detected with direct experimental
-    evidence while discovering novel coding annotations, all at controlled false-discovery rate.
-  regime: 'Whole-proteome scale: ~25 million tandem mass spectra from >2,000 LC-MS/MS runs across 30 tissue
-    types, operating at the detection limit of high-resolution mass spectrometry for low-abundance and
-    tissue-specific proteins.'
-  invariants: Each identified peptide maps to a unique genomic locus. The human genome sequence is fixed
-    and complete. Tryptic digestion chemistry and carbamidomethylation modification are deterministic.
-    The six-frame translation of any genomic region is a fixed, computable object.
+  objects: Tandem mass spectra (MS/MS fragmentation patterns of tryptic peptides),
+    protein sequence databases (RefSeq annotations), six-frame genomic translations,
+    pseudogene and non-coding RNA translations, and tissue-specific peptide expression
+    profiles.
+  unknown: The complete set of proteins expressed across 30 human tissue types, including
+    novel coding regions, alternative start sites, translated pseudogenes, and exon
+    extensions not present in any existing annotation database.
+  constraints: Peptide identification is bounded by database completeness — only peptides
+    matching entries in the search database can be identified. Trypsin digestion limits
+    peptide length and missed cleavages (max two). False discovery rate must be held
+    below 1% to prevent spurious novel annotations. Mass accuracy is bounded by instrument
+    resolution (~260 ppb median).
+  objective: Maximize the fraction of annotated protein-coding genes detected with
+    direct experimental evidence while discovering novel coding annotations, all at
+    controlled false-discovery rate.
+  regime: 'Whole-proteome scale: ~25 million tandem mass spectra from >2,000 LC-MS/MS
+    runs across 30 tissue types, operating at the detection limit of high-resolution
+    mass spectrometry for low-abundance and tissue-specific proteins.'
+  invariants: Each identified peptide maps to a unique genomic locus. The human genome
+    sequence is fixed and complete. Tryptic digestion chemistry and carbamidomethylation
+    modification are deterministic. The six-frame translation of any genomic region
+    is a fixed, computable object.
 failed_attempts:
-- approach: Database-dependent peptide identification using predefined protein sequence databases (RefSeq)
+- approach: Database-dependent peptide identification using predefined protein sequence
+    databases (RefSeq)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Any peptide not matching an annotated protein in RefSeq was discarded as noise, making
-    proteins encoded by unannotated coding regions, pseudogenes, or non-coding RNA translations fundamentally
-    invisible to the search.
+  why_it_failed: Any peptide not matching an annotated protein in RefSeq was discarded
+    as noise, making proteins encoded by unannotated coding regions, pseudogenes,
+    or non-coding RNA translations fundamentally invisible to the search.
   span: s:003
-- approach: Computational gene prediction for identifying protein-coding potential without direct protein
-    measurement
+- approach: Computational gene prediction for identifying protein-coding potential
+    without direct protein measurement
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Gene prediction algorithms did not routinely incorporate direct detection or measurement
-    of proteins and peptides, so predicted coding regions could not be experimentally confirmed and translational
-    start sites remained computationally guessed rather than observed.
+  why_it_failed: Gene prediction algorithms did not routinely incorporate direct detection
+    or measurement of proteins and peptides, so predicted coding regions could not
+    be experimentally confirmed and translational start sites remained computationally
+    guessed rather than observed.
   span: s:017
-- approach: Computational prediction of translational start sites (initiation AUG codons)
+- approach: Computational prediction of translational start sites (initiation AUG
+    codons)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Initiation AUG codons were predicted computationally and the optimal Kozak consensus
-    sequence occurred in only half of human genes, making start-site annotation imprecise and prone to
-    errors in gene boundaries and extensions.
+  why_it_failed: Initiation AUG codons were predicted computationally and the optimal
+    Kozak consensus sequence occurred in only half of human genes, making start-site
+    annotation imprecise and prone to errors in gene boundaries and extensions.
   span: s:023
 operator_interface:
   requires:
-  - A large set of raw observational signals (spectra) that were previously discarded because they failed
-    to match any entry in a predefined reference database
-  - A complete generative hypothesis space (six-frame translations of the full genome) that can be enumerated
-    and searched exhaustively
-  - A strict false-discovery-rate control mechanism (decoy database validation) to prevent overfitting
-    when searching against a vastly expanded hypothesis space
-  - Independent synthetic validation channel (synthesized peptides matched against observed fragmentation
-    patterns) to confirm novel identifications
+  - A large set of raw observational signals (spectra) that were previously discarded
+    because they failed to match any entry in a predefined reference database
+  - A complete generative hypothesis space (six-frame translations of the full genome)
+    that can be enumerated and searched exhaustively
+  - A strict false-discovery-rate control mechanism (decoy database validation) to
+    prevent overfitting when searching against a vastly expanded hypothesis space
+  - Independent synthetic validation channel (synthesized peptides matched against
+    observed fragmentation patterns) to confirm novel identifications
   produces:
-  - A substantially expanded reference catalog (from ~20K to ~21K+ gene products) with novel annotations
-    including translated pseudogenes, novel ORFs, and exon extensions
-  - Quantitative expression profiles across 30 tissue types for each identified gene product via spectral
-    counting
-  - A validated set of novel peptide sequences not present in any prior database, each confirmed by synthetic
-    peptide fragmentation matching
+  - A substantially expanded reference catalog (from ~20K to ~21K+ gene products)
+    with novel annotations including translated pseudogenes, novel ORFs, and exon
+    extensions
+  - Quantitative expression profiles across 30 tissue types for each identified gene
+    product via spectral counting
+  - A validated set of novel peptide sequences not present in any prior database,
+    each confirmed by synthetic peptide fragmentation matching
   conflicts_with:
-  - When the hypothesis space is so large that even at 1% FDR the number of false positives exceeds acceptable
-    bounds for downstream curation
-  - When target signals are too low-abundance to generate sufficient spectral counts for statistically
-    reliable identification above noise
-  - When the generative hypothesis space (genome translation) does not encompass the true signal-generating
-    process (e.g., extensive post-translational modifications or non-canonical amino acids)
+  - When the hypothesis space is so large that even at 1% FDR the number of false
+    positives exceeds acceptable bounds for downstream curation
+  - When target signals are too low-abundance to generate sufficient spectral counts
+    for statistically reliable identification above noise
+  - When the generative hypothesis space (genome translation) does not encompass the
+    true signal-generating process (e.g., extensive post-translational modifications
+    or non-canonical amino acids)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a discovery problem (unknown signal identification) to a search problem against
-    an exhaustively enumerated hypothesis space derived from a complete generative model, then validate
-    each novel identification through an independent synthetic reproduction channel.
+  abstract_form: 'Reduce a discovery problem (unknown signal identification) to a
+    search problem against an exhaustively enumerated hypothesis space derived from
+    a complete generative model, then validate each novel identification through an
+    independent synthetic reproduction channel.
 
     '
-  before_state: 'A large set of raw observational signals exists, but identification is gated by a predefined
-    reference database. Signals that do not match any database entry are discarded as noise, creating
-    systematic blind spots proportional to the incompleteness of the reference.
+  before_state: 'A large set of raw observational signals exists, but identification
+    is gated by a predefined reference database. Signals that do not match any database
+    entry are discarded as noise, creating systematic blind spots proportional to
+    the incompleteness of the reference.
 
     '
-  obstacle: 'Circular dependency: the reference database is built from computational predictions, and
-    signal identification relies on that same incomplete database. Any entity absent from the database
-    is structurally invisible, regardless of signal strength. ~16 million signals were unmatched and discarded.
+  obstacle: 'Circular dependency: the reference database is built from computational
+    predictions, and signal identification relies on that same incomplete database.
+    Any entity absent from the database is structurally invisible, regardless of signal
+    strength. ~16 million signals were unmatched and discarded.
 
     '
-  transformation: 'Replace the incomplete predefined reference with an exhaustive generative hypothesis
-    space (all possible six-frame translations of the complete underlying code), search all previously
-    unmatched signals against this expanded space under strict FDR control with decoy validation, then
-    manually curate and synthetically validate each novel identification to separate true discoveries
+  transformation: 'Replace the incomplete predefined reference with an exhaustive
+    generative hypothesis space (all possible six-frame translations of the complete
+    underlying code), search all previously unmatched signals against this expanded
+    space under strict FDR control with decoy validation, then manually curate and
+    synthetically validate each novel identification to separate true discoveries
     from false positives.
 
     '
-  invariant_exploited: 'Completeness of the generative hypothesis space: the full set of possible translations
-    of the underlying code is finite and enumerable, guaranteeing that any genuinely existing entity will
-    be representable in at least one frame. The decoy database provides a calibrated null distribution
-    enabling rigorous FDR control even over the vastly expanded search space.
+  invariant_exploited: 'Completeness of the generative hypothesis space: the full
+    set of possible translations of the underlying code is finite and enumerable,
+    guaranteeing that any genuinely existing entity will be representable in at least
+    one frame. The decoy database provides a calibrated null distribution enabling
+    rigorous FDR control even over the vastly expanded search space.
 
     '
-  cost_paid: 'Computational cost of searching ~16 million spectra against six custom databases (including
-    a six-frame genome translation ~3× larger than the original reference). Manual curation cost for each
-    novel annotation via genome browser inspection. Synthetic peptide validation cost (98 peptides synthesized
-    and tested). Residual false-positive risk from the six-frame approach requiring post-hoc filtering.
+  cost_paid: 'Computational cost of searching ~16 million spectra against six custom
+    databases (including a six-frame genome translation ~3× larger than the original
+    reference). Manual curation cost for each novel annotation via genome browser
+    inspection. Synthetic peptide validation cost (98 peptides synthesized and tested).
+    Residual false-positive risk from the six-frame approach requiring post-hoc filtering.
 
     '
   preconditions:
-  - A complete, finite generative hypothesis space exists and can be exhaustively enumerated (e.g., full
-    genome sequence available for six-frame translation)
-  - Raw observational signals are preserved (not discarded) even when they fail to match the predefined
-    reference, enabling retrospective rescue
-  - A statistical framework (decoy database + FDR threshold) exists to control false discovery rates over
-    the expanded hypothesis space
-  - An independent validation channel (synthetic reproduction) is available to confirm novel identifications
-    beyond statistical filtering
+  - A complete, finite generative hypothesis space exists and can be exhaustively
+    enumerated (e.g., full genome sequence available for six-frame translation)
+  - Raw observational signals are preserved (not discarded) even when they fail to
+    match the predefined reference, enabling retrospective rescue
+  - A statistical framework (decoy database + FDR threshold) exists to control false
+    discovery rates over the expanded hypothesis space
+  - An independent validation channel (synthetic reproduction) is available to confirm
+    novel identifications beyond statistical filtering
   failure_modes:
-  - If the generative hypothesis space is incomplete (e.g., missing post-translational modifications,
-    non-canonical processing), novel entities outside the hypothesis space remain invisible
-  - If signal abundance is too low, even a perfect hypothesis space cannot yield statistically reliable
-    identifications above noise
-  - If the expanded hypothesis space is too large relative to signal count, FDR control becomes too conservative
-    and true positives are lost, or too lenient and false positives dominate
-  - If no independent validation channel exists, novel identifications remain unconfirmed and cannot be
-    distinguished from systematic artifacts of the expanded search
+  - If the generative hypothesis space is incomplete (e.g., missing post-translational
+    modifications, non-canonical processing), novel entities outside the hypothesis
+    space remain invisible
+  - If signal abundance is too low, even a perfect hypothesis space cannot yield statistically
+    reliable identifications above noise
+  - If the expanded hypothesis space is too large relative to signal count, FDR control
+    becomes too conservative and true positives are lost, or too lenient and false
+    positives dominate
+  - If no independent validation channel exists, novel identifications remain unconfirmed
+    and cannot be distinguished from systematic artifacts of the expanded search
 sources:
 - id: PMC-4403737
   title: A draft map of the human proteome
@@ -167,7 +189,19 @@ breaks_obstacle:
 - predefined-database-blindness
 - circular-annotation-dependency
 - unmatched-signal-discarded-as-noise
-depends_on: []
+depends_on:
+- id: PMC-2765544
+  span: s:024
+- id: PMC-2864795
+  span: s:043
+- id: PMC-3651910
+  span: s:024
+- id: ARXIV-1410.1329
+  span: s:024
+- id: PMC-4159666
+  span: s:015
+- id: W1983899252
+  span: s:024
 combines_with: []
 provenance:
   memory_snapshot_sha: e4b46453e5b9

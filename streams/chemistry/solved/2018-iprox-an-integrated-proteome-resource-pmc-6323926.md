@@ -12,146 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: f7ddab15692f818bec4be439f8a9e5ae6ae624891aaf0eefecadcf1cd61c7f59
-one_sentence_insight: iProX solves proteomics big-data sharing by decoupling centralized metadata search
-  from distributed raw-data storage across a hyper-converged four-site architecture.
-the_trick: The platform separates metadata centralization (via ProteomeCentral with standardized ontologies)
-  from raw-data distribution (residing in geographically dispersed repositories), so no single site must
-  store or serve all petabytes. High-speed Aspera-based transfer with resumable sessions handles individual
-  files exceeding 140 GB, while hyper-converged virtualization integrates compute, storage, and networking
-  into a scale-out resource pool that replicates data to three offsite backups within 24 hours.
-counterfactual: Without distributed storage and hyper-converged virtualization, the 46 TB across 417 datasets—with
-  individual experiments exceeding 100 GB—would overwhelm any single-site infrastructure, making long-term
-  secure public sharing infeasible. Without Aspera's resumable high-speed protocol, uploading multi-gigabyte
-  raw MS files over standard web protocols would be impractical and error-prone.
+one_sentence_insight: iProX solves proteomics big-data sharing by decoupling centralized
+  metadata search from distributed raw-data storage across a hyper-converged four-site
+  architecture.
+the_trick: The platform separates metadata centralization (via ProteomeCentral with
+  standardized ontologies) from raw-data distribution (residing in geographically
+  dispersed repositories), so no single site must store or serve all petabytes. High-speed
+  Aspera-based transfer with resumable sessions handles individual files exceeding
+  140 GB, while hyper-converged virtualization integrates compute, storage, and networking
+  into a scale-out resource pool that replicates data to three offsite backups within
+  24 hours.
+counterfactual: Without distributed storage and hyper-converged virtualization, the
+  46 TB across 417 datasets—with individual experiments exceeding 100 GB—would overwhelm
+  any single-site infrastructure, making long-term secure public sharing infeasible.
+  Without Aspera's resumable high-speed protocol, uploading multi-gigabyte raw MS
+  files over standard web protocols would be impractical and error-prone.
 enabling_conditions:
-- Hyper-converged infrastructure integrating server, storage, and network virtualization into a unified
-  scale-out resource pool
-- Aspera-based high-speed transfer protocol supporting resumable uploads with virtually no file-size restriction
-- Four-site geographic distribution (Beijing main plus three offsite backups) with 24-hour replication
-  and global load-balanced downloads
-- Standardized metadata collection using controlled vocabularies from Ontology Lookup Service (OLS)
-- Dual submission workflows (Complete and Partial) accommodating both standard and non-standard data formats
-- ProteomeXchange consortium guidelines providing a shared framework for metadata exchange and identifier
-  assignment
+- Hyper-converged infrastructure integrating server, storage, and network virtualization
+  into a unified scale-out resource pool
+- Aspera-based high-speed transfer protocol supporting resumable uploads with virtually
+  no file-size restriction
+- Four-site geographic distribution (Beijing main plus three offsite backups) with
+  24-hour replication and global load-balanced downloads
+- Standardized metadata collection using controlled vocabularies from Ontology Lookup
+  Service (OLS)
+- Dual submission workflows (Complete and Partial) accommodating both standard and
+  non-standard data formats
+- ProteomeXchange consortium guidelines providing a shared framework for metadata
+  exchange and identifier assignment
 problem_structure:
-  objects: Raw mass-spectrometry proteomics datasets (individual files up to 142 GB, experiments up to
-    hundreds of GB), standardized metadata records with ontology-annotated terms, and submission workflows
-    linking data to public/private access controls.
-  unknown: The optimal architecture for centralized metadata indexing combined with distributed raw-data
-    storage that scales to petabyte volumes while guaranteeing data security, high availability, and searchable
-    reuse.
-  constraints: Individual proteomics experiments generate hundreds of MS files totaling tens to hundreds
-    of GB; network bandwidth at typical lab sites (~45 Mbps) limits upload throughput; data must be replicated
-    across geographically separated sites within 24 hours; metadata must conform to PX consortium controlled
-    vocabularies; private datasets carry fixed sharing-window validity periods.
-  objective: Maximize the volume of proteomics data that can be securely stored, efficiently transferred,
-    reliably replicated, and effectively searched and reused by the global research community.
-  regime: Petabyte-scale data accumulation regime where individual datasets exceed 100 GB and total repository
-    volume reaches tens of terabytes, far beyond single-site storage and standard-protocol transfer capabilities.
-  invariants: Every dataset receives both an iProX identifier (IPX) and a PX identifier (PXD); metadata
-    is always centrally indexed regardless of where raw data resides; all four deployment sites provide
-    simultaneous download service; datasets are locked upon submission and curator-verified within 24
-    hours.
+  objects: Raw mass-spectrometry proteomics datasets (individual files up to 142 GB,
+    experiments up to hundreds of GB), standardized metadata records with ontology-annotated
+    terms, and submission workflows linking data to public/private access controls.
+  unknown: The optimal architecture for centralized metadata indexing combined with
+    distributed raw-data storage that scales to petabyte volumes while guaranteeing
+    data security, high availability, and searchable reuse.
+  constraints: Individual proteomics experiments generate hundreds of MS files totaling
+    tens to hundreds of GB; network bandwidth at typical lab sites (~45 Mbps) limits
+    upload throughput; data must be replicated across geographically separated sites
+    within 24 hours; metadata must conform to PX consortium controlled vocabularies;
+    private datasets carry fixed sharing-window validity periods.
+  objective: Maximize the volume of proteomics data that can be securely stored, efficiently
+    transferred, reliably replicated, and effectively searched and reused by the global
+    research community.
+  regime: Petabyte-scale data accumulation regime where individual datasets exceed
+    100 GB and total repository volume reaches tens of terabytes, far beyond single-site
+    storage and standard-protocol transfer capabilities.
+  invariants: Every dataset receives both an iProX identifier (IPX) and a PX identifier
+    (PXD); metadata is always centrally indexed regardless of where raw data resides;
+    all four deployment sites provide simultaneous download service; datasets are
+    locked upon submission and curator-verified within 24 hours.
 failed_attempts:
-- approach: Single-site centralized data repository (e.g., early PRIDE, MassIVE, jPOST architectures)
+- approach: Single-site centralized data repository (e.g., early PRIDE, MassIVE, jPOST
+    architectures)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: A single-site architecture could not guarantee long-term data security or high availability
-    as data volumes grew; any hardware failure or network outage would disrupt service and risk data loss,
-    and the sheer scale of data creation exposed infrastructure limitations that a monolithic deployment
-    could not absorb.
+  why_it_failed: A single-site architecture could not guarantee long-term data security
+    or high availability as data volumes grew; any hardware failure or network outage
+    would disrupt service and risk data loss, and the sheer scale of data creation
+    exposed infrastructure limitations that a monolithic deployment could not absorb.
   span: s:020
 - approach: Standard web-protocol upload for large raw MS data files
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Uploading very large files (e.g., 142.1 GB single files) over standard web protocols
-    was impractical, and no existing system provided reliable, resumable, high-speed transfer for the
-    multi-gigabyte files common in proteomics, causing transfers to fail or stall at scale.
+  why_it_failed: Uploading very large files (e.g., 142.1 GB single files) over standard
+    web protocols was impractical, and no existing system provided reliable, resumable,
+    high-speed transfer for the multi-gigabyte files common in proteomics, causing
+    transfers to fail or stall at scale.
   span: s:017
-- approach: Fragmented repository landscape with separate platforms for different data types (PRIDE/MassIVE/jPOST
-    for tandem MS, PASSEL/Panorama Public for targeted proteomics)
+- approach: Fragmented repository landscape with separate platforms for different
+    data types (PRIDE/MassIVE/jPOST for tandem MS, PASSEL/Panorama Public for targeted
+    proteomics)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The existing repositories primarily supported tandem MS data submission while targeted
-    proteomics data went to separate platforms, leaving a fragmented landscape with no unified system
-    for comprehensive proteomics data sharing and standardized metadata search.
+  why_it_failed: The existing repositories primarily supported tandem MS data submission
+    while targeted proteomics data went to separate platforms, leaving a fragmented
+    landscape with no unified system for comprehensive proteomics data sharing and
+    standardized metadata search.
   span: s:005
 - approach: Non-standardized metadata collection without controlled vocabularies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without standardized metadata collection using controlled vocabularies and ontologies,
-    searching and reusing published proteomic datasets remained difficult because queries with particular
-    terms would not reliably retrieve all relevant data across heterogeneous submissions.
+  why_it_failed: Without standardized metadata collection using controlled vocabularies
+    and ontologies, searching and reusing published proteomic datasets remained difficult
+    because queries with particular terms would not reliably retrieve all relevant
+    data across heterogeneous submissions.
   span: s:015
 operator_interface:
   requires:
-  - A heterogeneous collection of large binary artifacts (each potentially exceeding single-node storage
-    or bandwidth limits) that must be made publicly searchable and retrievable
+  - A heterogeneous collection of large binary artifacts (each potentially exceeding
+    single-node storage or bandwidth limits) that must be made publicly searchable
+    and retrievable
   - A standardized controlled-vocabulary metadata schema to enable cross-dataset querying
-  - A distributed multi-site deployment topology with replication bandwidth sufficient for 24-hour synchronization
+  - A distributed multi-site deployment topology with replication bandwidth sufficient
+    for 24-hour synchronization
   produces:
-  - A unified queryable metadata index over globally distributed raw-data stores, with dual-identifier
-    assignment (local + consortium) for cross-repository interoperability
-  - Guaranteed high-availability read access via global load balancing across N geographically dispersed
-    sites
-  - Resumable, protocol-optimized transfer of arbitrarily large files without single-site bandwidth saturation
+  - A unified queryable metadata index over globally distributed raw-data stores,
+    with dual-identifier assignment (local + consortium) for cross-repository interoperability
+  - Guaranteed high-availability read access via global load balancing across N geographically
+    dispersed sites
+  - Resumable, protocol-optimized transfer of arbitrarily large files without single-site
+    bandwidth saturation
   conflicts_with:
-  - Single-site infrastructure where any hardware or network failure causes total service disruption
-  - Submission workflows requiring real-time interactive analysis of raw data (the platform is archival,
-    not computational)
-  - Data formats outside the consortium-standard schema, which degrade to download-only partial submission
-    with no browsable metadata
+  - Single-site infrastructure where any hardware or network failure causes total
+    service disruption
+  - Submission workflows requiring real-time interactive analysis of raw data (the
+    platform is archival, not computational)
+  - Data formats outside the consortium-standard schema, which degrade to download-only
+    partial submission with no browsable metadata
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a heterogeneous large-scale data-sharing problem to a two-tier architecture that
-    decouples centralized metadata indexing from distributed raw-data storage, connected by a standardized
-    controlled-vocabulary interface and a high-throughput resumable transfer protocol, with multi-site
-    replication ensuring availability.
+  abstract_form: 'Reduce a heterogeneous large-scale data-sharing problem to a two-tier
+    architecture that decouples centralized metadata indexing from distributed raw-data
+    storage, connected by a standardized controlled-vocabulary interface and a high-throughput
+    resumable transfer protocol, with multi-site replication ensuring availability.
 
     '
-  before_state: 'A growing collection of very large data artifacts (individual items ranging from gigabytes
-    to hundreds of gigabytes, total volume in tens of terabytes) produced by heterogeneous sources, with
-    no unified submission workflow, fragmented metadata across incompatible schemas, and no infrastructure
-    capable of sustained high-volume transfer or fault-tolerant long-term storage.
+  before_state: 'A growing collection of very large data artifacts (individual items
+    ranging from gigabytes to hundreds of gigabytes, total volume in tens of terabytes)
+    produced by heterogeneous sources, with no unified submission workflow, fragmented
+    metadata across incompatible schemas, and no infrastructure capable of sustained
+    high-volume transfer or fault-tolerant long-term storage.
 
     '
-  obstacle: 'Single-site infrastructure cannot absorb the aggregate volume or guarantee availability under
-    hardware/network failure; standard web transfer protocols cannot sustainably move multi-gigabyte files;
-    and heterogeneous metadata schemas prevent cross-dataset discovery and reuse.
+  obstacle: 'Single-site infrastructure cannot absorb the aggregate volume or guarantee
+    availability under hardware/network failure; standard web transfer protocols cannot
+    sustainably move multi-gigabyte files; and heterogeneous metadata schemas prevent
+    cross-dataset discovery and reuse.
 
     '
-  transformation: '(1) Integrate compute, storage, and network virtualization into a hyper-converged distributed
-    resource pool (scale-out design). (2) Decouple metadata centralization (controlled-vocabulary index
-    with ontology-anchored queries) from raw-data distribution (multi-site replicated stores). (3) Insert
-    a protocol-optimized high-speed transfer layer (resumable, bandwidth-adaptive) between submitters
-    and the distributed store. (4) Apply a dual-submission workflow (complete vs. partial) with automated
-    curation and dual-identifier assignment to unify heterogeneous inputs under one interface.
+  transformation: '(1) Integrate compute, storage, and network virtualization into
+    a hyper-converged distributed resource pool (scale-out design). (2) Decouple metadata
+    centralization (controlled-vocabulary index with ontology-anchored queries) from
+    raw-data distribution (multi-site replicated stores). (3) Insert a protocol-optimized
+    high-speed transfer layer (resumable, bandwidth-adaptive) between submitters and
+    the distributed store. (4) Apply a dual-submission workflow (complete vs. partial)
+    with automated curation and dual-identifier assignment to unify heterogeneous
+    inputs under one interface.
 
     '
-  invariant_exploited: 'Separability of metadata (small, structured, queryable) from raw payload (large,
-    unstructured, archival): the metadata index is O(vocabulary × dataset) while raw data is O(volume),
-    so centralizing only the metadata tier keeps the queryable layer tractable while distributing the
-    volume tier horizontally.
+  invariant_exploited: 'Separability of metadata (small, structured, queryable) from
+    raw payload (large, unstructured, archival): the metadata index is O(vocabulary
+    × dataset) while raw data is O(volume), so centralizing only the metadata tier
+    keeps the queryable layer tractable while distributing the volume tier horizontally.
 
     '
-  cost_paid: '24-hour replication latency for new data across all backup sites; mandatory conformance
-    to consortium-standard file formats for full browsability (non-conforming data degrades to download-only);
-    fixed-duration validity windows for private sharing URLs; single primary submission site remains a
-    write-side single point of failure despite distributed read-side redundancy.
+  cost_paid: '24-hour replication latency for new data across all backup sites; mandatory
+    conformance to consortium-standard file formats for full browsability (non-conforming
+    data degrades to download-only); fixed-duration validity windows for private sharing
+    URLs; single primary submission site remains a write-side single point of failure
+    despite distributed read-side redundancy.
 
     '
   preconditions:
-  - Existence of a consortium-level metadata standard with controlled vocabularies and ontologies (e.g.,
-    community-curated term sets)
-  - Network infrastructure supporting high-throughput, resumable, bandwidth-adaptive file transfer protocols
+  - Existence of a consortium-level metadata standard with controlled vocabularies
+    and ontologies (e.g., community-curated term sets)
+  - Network infrastructure supporting high-throughput, resumable, bandwidth-adaptive
+    file transfer protocols
   - Multi-site deployment with sufficient inter-site bandwidth for 24-hour full replication
-  - A hyper-converged or equivalently elastic infrastructure capable of horizontal scale-out
+  - A hyper-converged or equivalently elastic infrastructure capable of horizontal
+    scale-out
   failure_modes:
-  - Resource pool reaches expansion limit, degrading performance under continued volume growth
-  - Primary submission site failure blocks all new submissions despite distributed backup read availability
-  - Private sharing URL expiration before peer review completion causes access loss for intended recipients
-  - Non-standard data formats bypass metadata indexing, creating undiscoverable data silos within the
-    platform
+  - Resource pool reaches expansion limit, degrading performance under continued volume
+    growth
+  - Primary submission site failure blocks all new submissions despite distributed
+    backup read availability
+  - Private sharing URL expiration before peer review completion causes access loss
+    for intended recipients
+  - Non-standard data formats bypass metadata indexing, creating undiscoverable data
+    silos within the platform
 sources:
 - id: PMC-6323926
   title: 'iProX: an integrated proteome resource'
@@ -164,7 +193,19 @@ breaks_obstacle:
 - single-site-infrastructure-overload
 - large-file-transfer-bottleneck
 - metadata-fragmentation-across-repositories
-depends_on: []
+depends_on:
+- id: ARXIV-1812.10647
+  span: s:004
+- id: ARXIV-0706.0687
+  span: s:015
+- id: W1969360633
+  span: s:003
+- id: PMC-4506746
+  span: s:015
+- id: PMC-5431875
+  span: s:015
+- id: PMC-4159666
+  span: s:003
 combines_with:
 - PMC-5210571
 provenance:

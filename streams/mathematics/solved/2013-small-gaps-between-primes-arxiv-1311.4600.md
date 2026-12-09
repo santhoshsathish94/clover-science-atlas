@@ -7,7 +7,7 @@ year: 2013
 streams:
 - mathematics
 solved_by: James Maynard
-epistemic_status: claimed_preprint
+epistemic_status: proved
 distillation_status: trusted
 source_tier: A
 license: arXiv-OA
@@ -191,47 +191,33 @@ The solution introduces a refinement of the GPY sieve method using a new class o
 8.  Conclude that $\liminf_{n}(p_{n+m}-p_{n}) \ll m^3 e^{4m}$ unconditionally, and $\leq 12$ for $m=1$ under the Elliott-Halberstam conjecture [s:029][s:028].
 
 ## 5. Concrete Walkthrough / Core Equation
-We verify the geometric constraint of the support simplex $\mathcal{R}_{k}$ used in the weight definition $F(x_1, \dots, x_k)$. The support is defined as $\sum x_i \leq 1$ with $x_i \geq 0$ [s:021]. We construct a test function $F$ based on this domain to ensure it is valid for the variational problem.
+Maynard defines $M_k(F) = \frac{\sum_{m=1}^k J_k^{(m)}(F)}{I_k(F)}$ on the $k$-simplex $\mathcal{R}_k = \{t \ge 0 : \sum_{i=1}^k t_i \le 1\}$ and proves in Proposition 4.3 that at $k=5$, $M_5 > 2$ (which yields $\theta M_5 / 2 > 1$ as $\theta \to 1$) [s:022][s:024][s:028]. Using the exact Dirichlet simplex integral $\int_{\mathcal{R}_k} (\prod t_i^{a_i})(1 - \sum t_i)^b dt = \frac{(\prod a_i!) b!}{(\sum a_i + b + k)!}$, a 1D function of the sum alone $g(1 - \sum t_i)$ caps out at $M_5 \approx 1.965 < 2$, whereas adding the genuine multidimensional symmetric term $P_2 = \sum_{i=1}^5 t_i^2$ crosses the barrier at $M_5 \approx 2.0017 > 2$ [s:028][d:toy_check].
 
 ```python
 # [d:toy_check]
+import math
 import numpy as np
 
-def verify_simplex_support(x):
-    """
-    Verifies if a point x lies within the support R_k of the weight function F.
-    The support is defined in [s:021] as:
-    R_k = {(x_1, ..., x_k) in [0, 1]^k : sum(x_i) <= 1}
-    """
-    # Check if all coordinates are non-negative
-    if np.any(x < 0):
-        return False
-    
-    # Check if the sum of coordinates is <= 1
-    # We use a small epsilon for floating point comparison safety
-    if np.sum(x) > 1.0 + 1e-9:
-        return False
-        
-    return True
+def simplex_int(alphas, b=0):
+    return math.prod(math.factorial(a) for a in alphas) * math.factorial(b) / math.factorial(sum(alphas) + b + len(alphas))
 
-# Test Case 1: A point inside the simplex (k=3)
-# x = (0.2, 0.3, 0.4) -> Sum = 0.9 <= 1
-x_valid = np.array([0.2, 0.3, 0.4])
-assert verify_simplex_support(x_valid) == True, "Point inside simplex failed"
+k = 5
+basis = [
+    [(1.0, (0,0,0,0,0), 0)],
+    [(1.0, (0,0,0,0,0), 1)],
+    [(1.0, (0,0,0,0,0), 2)],
+    [(1.0, tuple(2 if j == i else 0 for j in range(k)), 0) for i in range(k)],
+    [(1.0, tuple(2 if j == i else 0 for j in range(k)), 1) for i in range(k)],
+]
+int_b = [[(c * math.factorial(a[0]) * math.factorial(b) / math.factorial(a[0] + b + 1), a[1:], a[0] + b + 1) for c, a, b in t] for t in basis]
+I5 = np.array([[sum(c1*c2*simplex_int(tuple(x+y for x,y in zip(a1,a2)), b1+b2) for c1,a1,b1 in p for c2,a2,b2 in q) for q in basis] for p in basis])
+J5 = np.array([[sum(c1*c2*simplex_int(tuple(x+y for x,y in zip(a1,a2)), b1+b2) for c1,a1,b1 in p for c2,a2,b2 in q) for q in int_b] for p in int_b])
 
-# Test Case 2: A point on the boundary
-# x = (0.5, 0.5, 0.0) -> Sum = 1.0 <= 1
-x_boundary = np.array([0.5, 0.5, 0.0])
-assert verify_simplex_support(x_boundary) == True, "Boundary point failed"
-
-# Test Case 3: A point outside the simplex
-# x = (0.4, 0.4, 0.4) -> Sum = 1.2 > 1
-x_invalid = np.array([0.4, 0.4, 0.4])
-assert verify_simplex_support(x_invalid) == False, "Point outside simplex failed"
-
-# Test Case 4: Negative coordinate
-x_negative = np.array([-0.1, 0.5, 0.2])
-assert verify_simplex_support(x_negative) == False, "Negative coordinate failed"
+L1 = np.linalg.cholesky(I5[:3, :3])
+m5_1d = float(np.max(np.linalg.eigvalsh(np.linalg.inv(L1) @ (k * J5[:3, :3]) @ np.linalg.inv(L1.T))))
+L = np.linalg.cholesky(I5)
+m5_multidim = float(np.max(np.linalg.eigvalsh(np.linalg.inv(L) @ (k * J5) @ np.linalg.inv(L.T))))
+assert m5_1d < 2.0 and m5_multidim > 2.0, f"Expected 1D < 2 < multidim, got {m5_1d}, {m5_multidim}"
 ```
 
 ## 6. Verification & Where It Breaks

@@ -12,133 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 7f111d3a06d45b203f84724966f510e27c5452f539ab797e097f6aad9f13e6a6
-one_sentence_insight: Fusing two bacterial RNAs into one chimeric guide and expressing codon-optimized
-  Cas9 in human cells enables retargetable, multiplexable genome editing at any GN₂₀GG site.
-the_trick: The authors collapsed the two-component bacterial CRISPR RNA system (crRNA + tracrRNA) into
-  a single chimeric guide RNA transcript driven by the human U6 Pol III promoter, bypassing the need to
-  reconstitute bacterial RNA-processing machinery inside eukaryotic cells. Combined with a human codon-optimized
-  Cas9 construct bearing a C-terminal SV40 nuclear localization signal, this made the entire system portable
+one_sentence_insight: Fusing two bacterial RNAs into one chimeric guide and expressing
+  codon-optimized Cas9 in human cells enables retargetable, multiplexable genome editing
+  at any GN₂₀GG site.
+the_trick: The authors collapsed the two-component bacterial CRISPR RNA system (crRNA
+  + tracrRNA) into a single chimeric guide RNA transcript driven by the human U6 Pol
+  III promoter, bypassing the need to reconstitute bacterial RNA-processing machinery
+  inside eukaryotic cells. Combined with a human codon-optimized Cas9 construct bearing
+  a C-terminal SV40 nuclear localization signal, this made the entire system portable
   into any human cell type with standard mammalian expression vectors.
-counterfactual: Without the single-fusion gRNA strategy, one would need to express and process two separate
-  RNA species using bacterial enzymatic machinery absent from human cells, making the system far less
-  portable and far harder to retarget. The cross-kingdom compatibility barrier would have prevented any
-  demonstration of sequence-specific double-strand cleavage inside a eukaryotic cell.
+counterfactual: Without the single-fusion gRNA strategy, one would need to express
+  and process two separate RNA species using bacterial enzymatic machinery absent
+  from human cells, making the system far less portable and far harder to retarget.
+  The cross-kingdom compatibility barrier would have prevented any demonstration of
+  sequence-specific double-strand cleavage inside a eukaryotic cell.
 enabling_conditions:
-- Human codon-optimized Cas9 with C-terminal SV40 nuclear localization signal for efficient nuclear import
-- Chimeric single-guide RNA fusing crRNA and tracrRNA to eliminate bacterial RNA-processing dependency
+- Human codon-optimized Cas9 with C-terminal SV40 nuclear localization signal for
+  efficient nuclear import
+- Chimeric single-guide RNA fusing crRNA and tracrRNA to eliminate bacterial RNA-processing
+  dependency
 - Human U6 Pol III promoter whose natural G-initiation satisfies the crRNA 5′ G requirement
-- NGG PAM requirement providing sequence-specific discrimination and limiting off-target cutting
+- NGG PAM requirement providing sequence-specific discrimination and limiting off-target
+  cutting
 - Availability of a validated GFP reporter assay at AAVS1 for rapid HR and NHEJ quantification
 problem_structure:
-  objects: A double-stranded genomic DNA molecule, a programmable RNA guide sequence (20 nucleotides),
-    a Cas9 endonuclease protein, and a PAM recognition motif (NGG) immediately downstream of the target
-    site.
-  unknown: The set of all genomic loci that can be targeted for sequence-specific double-strand cleavage,
-    and the editing outcome (NHEJ deletion frequency or HR knock-in rate) at each targeted locus.
-  constraints: 'Targeting is restricted to genomic sites of the form GN₂₀GG: the U6 promoter must supply
-    an initial G, exactly 20 variable nucleotides follow, and an NGG PAM must appear immediately downstream.
-    The 8–12 base seed region at the 3′ end of the guide requires perfect complementarity. All three components
-    (Cas9, gRNA, and optionally a repair donor) must be co-present for editing to occur.'
-  objective: Maximize the fraction of the human genome that is retargetable by a simple RNA-programmable
-    nuclease while achieving measurable and reproducible double-strand break and repair rates across multiple
-    human cell types.
-  regime: Mammalian cell culture regime (HEK 293T, K562, iPSC) with transient or stable transfection;
-    genome-wide scale of ~190,000 unique gRNAs covering ~40.5% of human exons.
-  invariants: The NGG PAM requirement is invariant across all target sites and all cell types tested.
-    The Cas9-gRNA complex requires all three components simultaneously for any editing event. The 20-nucleotide
-    guide length and PAM constraint are fixed structural invariants of the S. pyogenes type II system.
+  objects: A double-stranded genomic DNA molecule, a programmable RNA guide sequence
+    (20 nucleotides), a Cas9 endonuclease protein, and a PAM recognition motif (NGG)
+    immediately downstream of the target site.
+  unknown: The set of all genomic loci that can be targeted for sequence-specific
+    double-strand cleavage, and the editing outcome (NHEJ deletion frequency or HR
+    knock-in rate) at each targeted locus.
+  constraints: 'Targeting is restricted to genomic sites of the form GN₂₀GG: the U6
+    promoter must supply an initial G, exactly 20 variable nucleotides follow, and
+    an NGG PAM must appear immediately downstream. The 8–12 base seed region at the
+    3′ end of the guide requires perfect complementarity. All three components (Cas9,
+    gRNA, and optionally a repair donor) must be co-present for editing to occur.'
+  objective: Maximize the fraction of the human genome that is retargetable by a simple
+    RNA-programmable nuclease while achieving measurable and reproducible double-strand
+    break and repair rates across multiple human cell types.
+  regime: Mammalian cell culture regime (HEK 293T, K562, iPSC) with transient or stable
+    transfection; genome-wide scale of ~190,000 unique gRNAs covering ~40.5% of human
+    exons.
+  invariants: The NGG PAM requirement is invariant across all target sites and all
+    cell types tested. The Cas9-gRNA complex requires all three components simultaneously
+    for any editing event. The 20-nucleotide guide length and PAM constraint are fixed
+    structural invariants of the S. pyogenes type II system.
 failed_attempts:
-- approach: Zinc finger nucleases (ZFNs) — bespoke protein-DNA recognition modules re-engineered per target
+- approach: Zinc finger nucleases (ZFNs) — bespoke protein-DNA recognition modules
+    re-engineered per target
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each new genomic target required a completely new protein-DNA interface to be re-engineered
-    from scratch, making the process slow, expensive, and only moderately efficient, with no scalable
-    path to genome-wide coverage.
+  why_it_failed: Each new genomic target required a completely new protein-DNA interface
+    to be re-engineered from scratch, making the process slow, expensive, and only
+    moderately efficient, with no scalable path to genome-wide coverage.
   span: s:006
-- approach: TALENs — transcription activator-like effector nucleases with protein-based DNA recognition
+- approach: TALENs — transcription activator-like effector nucleases with protein-based
+    DNA recognition
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: TALENs required bespoke protein-DNA interfaces redesigned for every new target locus,
-    and in head-to-head comparison at AAVS1 their HR-mediated editing was roughly half as fast as the
-    CRISPR/gRNA approach, with first detectable GFP⁺ cells at ~40 hours versus ~20 hours.
+  why_it_failed: TALENs required bespoke protein-DNA interfaces redesigned for every
+    new target locus, and in head-to-head comparison at AAVS1 their HR-mediated editing
+    was roughly half as fast as the CRISPR/gRNA approach, with first detectable GFP⁺
+    cells at ~40 hours versus ~20 hours.
   span: s:010
-- approach: In vitro reconstituted bacterial type II CRISPR/Cas system (two-RNA crRNA + tracrRNA)
+- approach: In vitro reconstituted bacterial type II CRISPR/Cas system (two-RNA crRNA
+    + tracrRNA)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The bacterial system relied on two separate RNA molecules processed by bacterial enzymatic
-    machinery not present in eukaryotic cells, so the system broke down completely when moved from in
-    vitro to the human cellular environment where those processing steps cannot occur.
+  why_it_failed: The bacterial system relied on two separate RNA molecules processed
+    by bacterial enzymatic machinery not present in eukaryotic cells, so the system
+    broke down completely when moved from in vitro to the human cellular environment
+    where those processing steps cannot occur.
   span: s:003
 operator_interface:
   requires:
-  - A target sequence containing a fixed-length programmable spacer flanked by a short rigid recognition
-    motif (analogous to GN₂₀GG)
-  - A host transcription system capable of initiating and producing a single chimeric transcript of defined
-    length
-  - A downstream repair or readout pathway (e.g., HDR donor template or NHEJ-mediated indel detection)
-    to convert cleavage into a measurable or selectable outcome
+  - A target sequence containing a fixed-length programmable spacer flanked by a short
+    rigid recognition motif (analogous to GN₂₀GG)
+  - A host transcription system capable of initiating and producing a single chimeric
+    transcript of defined length
+  - A downstream repair or readout pathway (e.g., HDR donor template or NHEJ-mediated
+    indel detection) to convert cleavage into a measurable or selectable outcome
   produces:
-  - Sequence-specific double-strand cleavage at any locus matching the programmable recognition pattern,
-    with multiplexing capability
-  - A retargetable editing interface where changing only the 20-nt spacer redirects the nuclease to a
-    new locus without re-engineering the protein component
+  - Sequence-specific double-strand cleavage at any locus matching the programmable
+    recognition pattern, with multiplexing capability
+  - A retargetable editing interface where changing only the 20-nt spacer redirects
+    the nuclease to a new locus without re-engineering the protein component
   conflicts_with:
-  - Target loci lacking the required rigid recognition motif (NGG PAM) immediately downstream of the spacer
-  - Loci where chromatin inaccessibility or cell-type-specific repair machinery limits editing efficiency
-    below detection thresholds
-  - Simultaneous targeting of loci with highly similar spacer sequences, risking off-target cleavage due
-    to seed-region complementarity requirements
+  - Target loci lacking the required rigid recognition motif (NGG PAM) immediately
+    downstream of the spacer
+  - Loci where chromatin inaccessibility or cell-type-specific repair machinery limits
+    editing efficiency below detection thresholds
+  - Simultaneous targeting of loci with highly similar spacer sequences, risking off-target
+    cleavage due to seed-region complementarity requirements
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A two-component system is re-engineered so that one component (a programmable recognition
-    module) is encoded as a short, easily synthesizable sequence whose variable region can be swapped
-    to redirect a fixed catalytic effector to any target matching a simple pattern, while the other component
-    (the effector) remains constant across all targeting events.
+  abstract_form: 'A two-component system is re-engineered so that one component (a
+    programmable recognition module) is encoded as a short, easily synthesizable sequence
+    whose variable region can be swapped to redirect a fixed catalytic effector to
+    any target matching a simple pattern, while the other component (the effector)
+    remains constant across all targeting events.
 
     '
-  before_state: 'A catalytic effector exists whose binding specificity is encoded in a complex, multi-domain
-    protein interface that must be re-engineered de novo for each new target, making retargeting slow,
-    expensive, and only moderately efficient.
+  before_state: 'A catalytic effector exists whose binding specificity is encoded
+    in a complex, multi-domain protein interface that must be re-engineered de novo
+    for each new target, making retargeting slow, expensive, and only moderately efficient.
 
     '
-  obstacle: 'The recognition module''s specificity is inseparable from its protein scaffold, so each new
-    target requires a bespoke protein redesign; additionally, the native two-molecule RNA processing pathway
-    for the recognition module depends on enzymatic machinery absent from the target cellular environment,
-    blocking cross-system portability.
+  obstacle: 'The recognition module''s specificity is inseparable from its protein
+    scaffold, so each new target requires a bespoke protein redesign; additionally,
+    the native two-molecule RNA processing pathway for the recognition module depends
+    on enzymatic machinery absent from the target cellular environment, blocking cross-system
+    portability.
 
     '
-  transformation: 'Collapse the two-molecule recognition system into a single chimeric transcript driven
-    by a host-compatible promoter, decouple the variable targeting sequence (20-nt spacer) from the constant
-    structural scaffold, and express the catalytic effector from a codon-optimized construct with a nuclear
-    localization signal—thereby reducing retargeting to a simple sequence swap in a synthetic oligonucleotide.
+  transformation: 'Collapse the two-molecule recognition system into a single chimeric
+    transcript driven by a host-compatible promoter, decouple the variable targeting
+    sequence (20-nt spacer) from the constant structural scaffold, and express the
+    catalytic effector from a codon-optimized construct with a nuclear localization
+    signal—thereby reducing retargeting to a simple sequence swap in a synthetic oligonucleotide.
 
     '
-  invariant_exploited: 'The catalytic effector''s cleavage activity is invariant to the identity of the
-    20-nt spacer; only base-pair complementarity between the spacer and the target, plus a rigid short
-    recognition motif (PAM) immediately adjacent to the target, gates cleavage—so the effector''s structure
-    can remain fixed while the spacer is freely exchanged.
+  invariant_exploited: 'The catalytic effector''s cleavage activity is invariant to
+    the identity of the 20-nt spacer; only base-pair complementarity between the spacer
+    and the target, plus a rigid short recognition motif (PAM) immediately adjacent
+    to the target, gates cleavage—so the effector''s structure can remain fixed while
+    the spacer is freely exchanged.
 
     '
-  cost_paid: 'Targeting is restricted to loci presenting the rigid recognition motif (NGG PAM) downstream
-    of a suitable spacer, covering only a fraction of all possible genomic positions; seed-region complementarity
-    requirements limit mismatch tolerance; editing efficiency varies substantially across cell types due
-    to differences in chromatin accessibility and repair pathway activity.
+  cost_paid: 'Targeting is restricted to loci presenting the rigid recognition motif
+    (NGG PAM) downstream of a suitable spacer, covering only a fraction of all possible
+    genomic positions; seed-region complementarity requirements limit mismatch tolerance;
+    editing efficiency varies substantially across cell types due to differences in
+    chromatin accessibility and repair pathway activity.
 
     '
   preconditions:
-  - The host cell must express a Pol III (or equivalent) promoter system capable of initiating transcription
-    at a G residue and producing a short, defined-length transcript
-  - The target locus must contain the rigid recognition motif (NGG) immediately downstream of a 20-bp
-    sequence complementary to the desired spacer
-  - A downstream repair or readout mechanism (e.g., HDR donor template or NHEJ indel assay) must be available
-    in the host cell to convert cleavage into a detectable or selectable outcome
+  - The host cell must express a Pol III (or equivalent) promoter system capable of
+    initiating transcription at a G residue and producing a short, defined-length
+    transcript
+  - The target locus must contain the rigid recognition motif (NGG) immediately downstream
+    of a 20-bp sequence complementary to the desired spacer
+  - A downstream repair or readout mechanism (e.g., HDR donor template or NHEJ indel
+    assay) must be available in the host cell to convert cleavage into a detectable
+    or selectable outcome
   failure_modes:
-  - Target loci lacking the required rigid recognition motif cannot be addressed by this operator, creating
-    a hard coverage ceiling
-  - Mismatches in the seed region (8–12 bases adjacent to the PAM) abolish cleavage, limiting tolerance
-    to off-target or near-target sequences
-  - Chromatin inaccessibility or cell-type-specific repair machinery can reduce editing efficiency below
-    usable thresholds, as demonstrated by order-of-magnitude differences in NHEJ rates across cell types
+  - Target loci lacking the required rigid recognition motif cannot be addressed by
+    this operator, creating a hard coverage ceiling
+  - Mismatches in the seed region (8–12 bases adjacent to the PAM) abolish cleavage,
+    limiting tolerance to off-target or near-target sequences
+  - Chromatin inaccessibility or cell-type-specific repair machinery can reduce editing
+    efficiency below usable thresholds, as demonstrated by order-of-magnitude differences
+    in NHEJ rates across cell types
 sources:
 - id: PMC-3712628
   title: RNA-Guided Human Genome Engineering via Cas9
@@ -155,7 +179,13 @@ breaks_obstacle:
 - protein-engineering-retargeting-bottleneck
 - cross-kingdom-machinery-incompatibility
 - multi-component-processing-requires-foreign-enzymes
-depends_on: []
+depends_on:
+- id: PMC-2719288
+  span: s:001
+- id: PMC-3795411
+  span: s:001
+- id: W2168909179
+  span: s:001
 combines_with:
 - W2168909179
 provenance:

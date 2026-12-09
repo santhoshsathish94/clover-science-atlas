@@ -12,105 +12,119 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: eb739c11fd5005a10f985fb3942200b59e88298bbd816bd68c2b6f4e68e26087
-one_sentence_insight: Nearly 80% of the world's population lives where threats to human water security
-  or river biodiversity exceed the 75th percentile, and 65% of continental discharge habitats are moderately
-  to highly threatened.
-the_trick: Route 23 distinct geospatial stressor drivers downstream through digital river networks so
-  that upstream contributions accumulate and compound, then apply two separate expert-derived weighting
-  matrices—one for human water security, one for biodiversity—to produce cumulative Incident Threat indices.
-  This dual-lens, directionally routed design captures spatial legacy effects that local-only assessments
+one_sentence_insight: Nearly 80% of the world's population lives where threats to
+  human water security or river biodiversity exceed the 75th percentile, and 65% of
+  continental discharge habitats are moderately to highly threatened.
+the_trick: Route 23 distinct geospatial stressor drivers downstream through digital
+  river networks so that upstream contributions accumulate and compound, then apply
+  two separate expert-derived weighting matrices—one for human water security, one
+  for biodiversity—to produce cumulative Incident Threat indices. This dual-lens,
+  directionally routed design captures spatial legacy effects that local-only assessments
   miss entirely.
-counterfactual: Without downstream routing, local stressor loads would never accumulate along river corridors,
-  making the compounding of pollution, watershed disturbance, and flow regulation from headwaters to ocean
-  invisible at global scale. Without the two-tiered weighting, a single lens would conflate human and
-  ecological priorities, hiding the divergent management strategies each perspective demands.
+counterfactual: Without downstream routing, local stressor loads would never accumulate
+  along river corridors, making the compounding of pollution, watershed disturbance,
+  and flow regulation from headwaters to ocean invisible at global scale. Without
+  the two-tiered weighting, a single lens would conflate human and ecological priorities,
+  hiding the divergent management strategies each perspective demands.
 enabling_conditions:
-- Global digital river network data enabling directional downstream routing of stressor loads
-- 23 geospatial stressor drivers compiled under four coherent themes (Watershed Disturbance, Pollution,
-  Water Resource Development, Biotic Factors)
-- Cumulative density function standardisation placing all drivers on a comparable 0–1 scale across heterogeneous
-  inputs
-- Expert-derived two-tiered relative weight matrices available for both human water security and biodiversity
-  perspectives
-- Five additional investment drivers capturing water-related capital and engineering offsets for the Adjusted
-  HWS Threat map
+- Global digital river network data enabling directional downstream routing of stressor
+  loads
+- 23 geospatial stressor drivers compiled under four coherent themes (Watershed Disturbance,
+  Pollution, Water Resource Development, Biotic Factors)
+- Cumulative density function standardisation placing all drivers on a comparable
+  0–1 scale across heterogeneous inputs
+- Expert-derived two-tiered relative weight matrices available for both human water
+  security and biodiversity perspectives
+- Five additional investment drivers capturing water-related capital and engineering
+  offsets for the Adjusted HWS Threat map
 problem_structure:
-  objects: A global grid of river-network cells, each carrying 23 standardised stressor-driver scores
-    (0–1) across four thematic categories, connected by a directed river-network topology that defines
-    upstream-to-downstream flow paths.
-  unknown: Two cumulative Incident Threat index maps (one for human water security, one for biodiversity)
-    assigning each river-network cell a composite threat score reflecting routed, weighted, multi-stressor
-    burden.
-  constraints: Stressor contributions must propagate directionally along river networks (no upstream propagation).
-    Each driver is standardised to [0,1] via global cumulative density ranking. Weights are two-tiered
-    (within-theme then across-theme) and differ between the human and biodiversity perspectives. The Investment
-    Benefits Factor applies only to the HWS lens due to data gaps on conservation investment.
-  objective: Produce spatially explicit, globally comparable cumulative threat indices that simultaneously
-    capture multi-stressor compounding, directional river-network routing, and dual human-versus-ecological
-    weighting—enabling identification of the most threatened river reaches worldwide.
-  regime: Global-scale geospatial analysis over continental river networks at coarse grid resolution,
-    with stressor data drawn from heterogeneous global datasets standardised to a common scale; no temporal
-    dynamics or future projections are modelled.
-  invariants: Threat scores are monotonically non-decreasing in the number and intensity of upstream contributors
-    (given positive weights and dilution factor ≤ 1). Standardised driver scores are bounded to [0,1].
-    The two-tiered weight structure preserves relative ordering within each theme regardless of cross-theme
-    weight choices.
+  objects: A global grid of river-network cells, each carrying 23 standardised stressor-driver
+    scores (0–1) across four thematic categories, connected by a directed river-network
+    topology that defines upstream-to-downstream flow paths.
+  unknown: Two cumulative Incident Threat index maps (one for human water security,
+    one for biodiversity) assigning each river-network cell a composite threat score
+    reflecting routed, weighted, multi-stressor burden.
+  constraints: Stressor contributions must propagate directionally along river networks
+    (no upstream propagation). Each driver is standardised to [0,1] via global cumulative
+    density ranking. Weights are two-tiered (within-theme then across-theme) and differ
+    between the human and biodiversity perspectives. The Investment Benefits Factor
+    applies only to the HWS lens due to data gaps on conservation investment.
+  objective: Produce spatially explicit, globally comparable cumulative threat indices
+    that simultaneously capture multi-stressor compounding, directional river-network
+    routing, and dual human-versus-ecological weighting—enabling identification of
+    the most threatened river reaches worldwide.
+  regime: Global-scale geospatial analysis over continental river networks at coarse
+    grid resolution, with stressor data drawn from heterogeneous global datasets standardised
+    to a common scale; no temporal dynamics or future projections are modelled.
+  invariants: Threat scores are monotonically non-decreasing in the number and intensity
+    of upstream contributors (given positive weights and dilution factor ≤ 1). Standardised
+    driver scores are bounded to [0,1]. The two-tiered weight structure preserves
+    relative ordering within each theme regardless of cross-theme weight choices.
 failed_attempts:
-- approach: Fragmented global water-resource assessments treating water issues separately across human
-    development, ecosystem services, and combined frameworks
+- approach: Fragmented global water-resource assessments treating water issues separately
+    across human development, ecosystem services, and combined frameworks
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Water issues appeared in assessments of human development, ecosystem services, and their
-    combination, but were never united under one spatial framework, leaving no single map that simultaneously
-    captured threats to both human water security and river biodiversity.
+  why_it_failed: Water issues appeared in assessments of human development, ecosystem
+    services, and their combination, but were never united under one spatial framework,
+    leaving no single map that simultaneously captured threats to both human water
+    security and river biodiversity.
   span: s:003
-- approach: Single-stressor-class threat assessments considering only pollution or only one stressor category
+- approach: Single-stressor-class threat assessments considering only pollution or
+    only one stressor category
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous threat assessments considered only pollution or only single stressor classes,
-    missing the cumulative and spatially routed nature of multi-stressor impacts that compound along river
-    corridors.
+  why_it_failed: Previous threat assessments considered only pollution or only single
+    stressor classes, missing the cumulative and spatially routed nature of multi-stressor
+    impacts that compound along river corridors.
   span: s:007
 - approach: Local-only stressor mapping without downstream routing through river networks
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Earlier studies ignored spatial legacy effects—how stressors applied upstream propagate
-    and compound downstream through river networks—making cumulative downstream threat invisible at global
-    scale.
+  why_it_failed: Earlier studies ignored spatial legacy effects—how stressors applied
+    upstream propagate and compound downstream through river networks—making cumulative
+    downstream threat invisible at global scale.
   span: s:004
-- approach: Marine multi-stressor mapping (Halpern et al.) applied without freshwater-specific directional
-    routing
+- approach: Marine multi-stressor mapping (Halpern et al.) applied without freshwater-specific
+    directional routing
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The marine systems work of Halpern et al. demonstrated multi-stressor mapping for oceans
-    but had no freshwater analogue that accounted for directional flow through river networks, which is
-    the defining structural feature of riverine threat accumulation.
+  why_it_failed: The marine systems work of Halpern et al. demonstrated multi-stressor
+    mapping for oceans but had no freshwater analogue that accounted for directional
+    flow through river networks, which is the defining structural feature of riverine
+    threat accumulation.
   span: s:005
-- approach: Single-weighting-matrix framework unable to distinguish human versus ecological threat priorities
+- approach: Single-weighting-matrix framework unable to distinguish human versus ecological
+    threat priorities
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a way to weight stressors differently for human versus ecological perspectives,
-    no single framework could reveal the divergent management priorities those two lenses demand, conflating
-    what matters for people with what matters for biodiversity.
+  why_it_failed: Without a way to weight stressors differently for human versus ecological
+    perspectives, no single framework could reveal the divergent management priorities
+    those two lenses demand, conflating what matters for people with what matters
+    for biodiversity.
   span: s:005
 operator_interface:
   requires:
   - A directed acyclic graph (or tree) encoding flow topology between nodes
   - Per-node scalar or vector stressor measurements standardised to [0, 1]
-  - A two-tiered weight matrix (within-group then across-group) reflecting the target perspective
-  - '{''Optional'': ''a secondary set of offset drivers for investment-adjustment correction''}'
+  - A two-tiered weight matrix (within-group then across-group) reflecting the target
+    perspective
+  - '{''Optional'': ''a secondary set of offset drivers for investment-adjustment
+    correction''}'
   produces:
-  - Per-node cumulative threat indices that encode spatially routed, multi-stressor, perspective-weighted
-    scores
-  - Divergent index maps when two distinct weight matrices are applied to the same routed stressor field
+  - Per-node cumulative threat indices that encode spatially routed, multi-stressor,
+    perspective-weighted scores
+  - Divergent index maps when two distinct weight matrices are applied to the same
+    routed stressor field
   conflicts_with:
   - Cyclic or undirected graph topologies where flow direction is undefined
-  - Systems where stressor interactions are strongly non-additive (synergistic or antagonistic coupling
-    not captured by weighted sums)
+  - Systems where stressor interactions are strongly non-additive (synergistic or
+    antagonistic coupling not captured by weighted sums)
   - Domains requiring causal attribution rather than spatial correlation
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a multi-factor threat field into standardised sub-drivers, route them
+  abstract_form: 'Decompose a multi-factor threat field into standardised sub-drivers,
+    route them
 
     along a directed network topology to accumulate spatially propagated contributions,
 
@@ -119,45 +133,53 @@ operator_card:
     divergent cumulative indices from a single routed stressor field.
 
     '
-  before_state: 'A set of N stressor drivers measured at M nodes on a directed network, with no
+  before_state: 'A set of N stressor drivers measured at M nodes on a directed network,
+    with no
 
     mechanism to propagate upstream contributions downstream or to weight drivers
 
     differently for distinct evaluation perspectives.
 
     '
-  obstacle: 'Local stressor measurements at individual nodes cannot reveal cumulative impacts
+  obstacle: 'Local stressor measurements at individual nodes cannot reveal cumulative
+    impacts
 
-    because upstream contributions are invisible without directional routing, and a
+    because upstream contributions are invisible without directional routing, and
+    a
 
     single uniform weighting cannot simultaneously serve multiple evaluation perspectives
 
     that assign different relative importance to the same stressors.
 
     '
-  transformation: '(1) Standardise each driver to [0,1] via cumulative density function ranking across
+  transformation: '(1) Standardise each driver to [0,1] via cumulative density function
+    ranking across
 
     all nodes. (2) Route standardised loads along directed edges, accumulating upstream
 
-    contributions with a dilution/decay factor at each hop. (3) Apply a two-tiered weight
+    contributions with a dilution/decay factor at each hop. (3) Apply a two-tiered
+    weight
 
     matrix—first within each driver theme, then across themes—to the routed cumulative
 
     loads, yielding a perspective-specific Incident Threat index per node. (4) Optionally
 
-    apply a secondary offset factor derived from a disjoint set of beneficial drivers to
+    apply a secondary offset factor derived from a disjoint set of beneficial drivers
+    to
 
     produce an adjusted index.
 
     '
-  invariant_exploited: 'The directed acyclic topology of the network guarantees that each node''s cumulative
+  invariant_exploited: 'The directed acyclic topology of the network guarantees that
+    each node''s cumulative
 
     score depends only on its upstream sub-graph, enabling a single-pass recursive
 
     computation (dynamic programming on DAGs) without revisiting nodes.
 
     '
-  cost_paid: 'Expert elicitation to construct the two-tiered weight matrices (subjective, not
+  cost_paid: 'Expert elicitation to construct the two-tiered weight matrices (subjective,
+    not
 
     empirically calibrated); loss of causal interpretability (indices are spatial
 
@@ -169,19 +191,20 @@ operator_card:
 
     '
   preconditions:
-  - A directed network topology (river network, supply chain, dependency graph) with unambiguous flow
-    direction
+  - A directed network topology (river network, supply chain, dependency graph) with
+    unambiguous flow direction
   - Stressor drivers that are approximately additive at each node before weighting
   - Sufficient spatial coverage of driver measurements to compute global CDF ranks
-  - Expert panels available to supply relative weight matrices for each evaluation perspective
+  - Expert panels available to supply relative weight matrices for each evaluation
+    perspective
   failure_modes:
-  - Non-additive stressor interactions (synergy, threshold effects) are invisible to the weighted-sum
-    recombination
+  - Non-additive stressor interactions (synergy, threshold effects) are invisible
+    to the weighted-sum recombination
   - Cyclic network topologies break the single-pass recursive routing assumption
-  - Weight matrices derived from expert opinion introduce unquantified subjectivity that can reverse rankings
-    when experts disagree
-  - The offset adjustment is only as reliable as the completeness of the beneficial-driver dataset; missing
-    data silently under-corrects
+  - Weight matrices derived from expert opinion introduce unquantified subjectivity
+    that can reverse rankings when experts disagree
+  - The offset adjustment is only as reliable as the completeness of the beneficial-driver
+    dataset; missing data silently under-corrects
 sources:
 - id: W2015053255
   title: Global threats to human water security and river biodiversity
@@ -197,7 +220,19 @@ breaks_obstacle:
 - fragmented-single-stressor-assessment
 - missing-spatial-legacy-routing
 - no-unified-multi-perspective-framework
-depends_on: []
+depends_on:
+- id: W2158662288
+  span: s:001
+- id: W2113154377
+  span: s:009
+- id: W2002570697
+  span: s:001
+- id: W2883478268
+  span: s:001
+- id: PMC-2837382
+  span: s:001
+- id: W2006165291
+  span: s:001
 combines_with:
 - ARXIV-1311.6349
 provenance:
