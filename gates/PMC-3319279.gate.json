@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3319279",
+  "md_path": "streams/neuroscience/solved/2012-young-dentate-granule-cells-mediate-pattern-separation-whereas-old-g-pmc-3319279.md",
+  "md_sha256": "3b1777122960ce0d05880efdbcbab7a20087903248769cb6474d4b696a315477",
+  "source_sha256": "1bcb1ba17675fe2239a32fd6bc47230b70450ec6296270a973784bf04c40ec7e",
+  "canonical_title": "Young Dentate Granule Cells Mediate Pattern Separation, whereas Old Granule Cells Facilitate Pattern Completion",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:53:07.785345+00:00"
+}
