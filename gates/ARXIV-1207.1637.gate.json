@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1207.1637",
+  "md_path": "streams/physics/solved/2012-hybrid-circuit-cavity-quantum-electrodynamics-with-a-micromechanical-arxiv-1207.1637.md",
+  "md_sha256": "227058675a12ec1a5d8f1c82756565ba5f3f9d3f9deb3cbecbf5d1e033d7793e",
+  "source_sha256": "23862314274e9aa099be56b9dbfb5110ff648c13c8367a4ed0de26609797cf13",
+  "canonical_title": "Hybrid circuit cavity quantum electrodynamics with a micromechanical resonator",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:52:19.006731+00:00"
+}

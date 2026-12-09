@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:35 UTC] `ARXIV-2301.03712` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 23:41 UTC] `ARXIV-2302.02685` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:44 UTC] `ARXIV-2305.12215` (`rejected_triage`): eng-11 rejected (SURVEY): These spans are a transcript of lecture notes (s:001) providing an introductory overview of Loop Quantum Gravity. The content covers motivat
 - [2026-12-08 23:51 UTC] `ARXIV-2205.03309` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
@@ -19,3 +18,4 @@
 - [2026-12-09 00:37 UTC] `ARXIV-1204.3692` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=interferometric_differential_sensing)
 - [2026-12-09 00:41 UTC] `ARXIV-1205.1257` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 00:49 UTC] `ARXIV-1207.6885` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 00:52 UTC] `ARXIV-1207.1637` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
