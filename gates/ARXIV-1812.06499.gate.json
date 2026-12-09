@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1812.06499",
+  "md_path": "streams/ai-solved-science/solved/2019-hover-net-simultaneous-segmentation-and-classification-of-nuclei-in-arxiv-1812.06499.md",
+  "md_sha256": "baf9666c4cfe410d0761ca2b2f348561a5f090ece2fda30dd508c6bd3712ab2f",
+  "source_sha256": "77043bf4c1551e799dfe35b6bfd7ee2208568849b3925e90329790ea3d088897",
+  "canonical_title": "Hover-Net: Simultaneous segmentation and classification of nuclei in multi-tissue histology images",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:46:50.184643+00:00"
+}
