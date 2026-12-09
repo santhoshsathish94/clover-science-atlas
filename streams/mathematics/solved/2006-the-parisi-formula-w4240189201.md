@@ -12,134 +12,129 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: aff845afd4f451b80313a41adf70f16794452119cd75afd5faa6b7aa4cda69fe
-one_sentence_insight: The free energy of the Sherrington-Kirkpatrick spin glass equals the infimum of
-  a Parisi functional over discrete overlap sequences, confirming a 20-year-old prediction.
-the_trick: Talagrand restricted attention to the subsystem of spin-configuration pairs sharing a fixed
-  overlap value R_{1,2} = u, rather than analyzing two full independent replicas. This restriction eliminates
-  the problematic cross-terms between replicas that had wrong signs, making the interpolation bound closable
-  via a quadratic penalty in (u − q_r)² that forces overlap concentration near the predicted value.
-counterfactual: Without restricting to fixed overlap, the interaction terms between two independent replicas
-  produce wrong-sign contributions that prevent closing the interpolation bound, leaving the proof incomplete
-  even at high temperature.
+one_sentence_insight: The free energy of the Sherrington-Kirkpatrick spin glass equals the Parisi variational
+  formula, proven by restricting a two-replica interpolation to fixed overlap subsystems.
+the_trick: Instead of interpolating between two full replicas of the spin system, restrict attention to
+  the subsystem of configuration pairs sharing a fixed overlap value R_{1,2} = u. This restriction eliminates
+  the problematic cross-terms between replicas that have "the wrong sign," allowing the interpolation
+  argument to close and reach the full parameter space of the Parisi functional.
+counterfactual: Without restricting to fixed overlap, the interaction terms between two replicas tend
+  to have the wrong sign, preventing the interpolation bound from closing and making the Guerra scheme
+  unable to reach the full parameter space needed for the lower bound.
 enabling_conditions:
-- The Hamiltonian satisfies the overlap condition |1/N E[H_N(σ¹)H_N(σ²)] − ξ(R_{1,2})| ≤ c(N) with c(N)
-  → 0.
-- The function ξ is three times continuously differentiable, symmetric (ξ(x) = ξ(−x)), with ξ(0) = 0 and
-  ξ''(x) > 0 for x > 0.
-- Gaussian integration by parts is available to compute φ'(t) and drive the interpolation scheme.
-- The Parisi functional P_k(m,q) is well-defined via recursive Gaussian expectations over discrete overlap
-  sequences.
+- The interaction function xi must be convex (xi''(x) >= 0) so the convexity inequality bounding phi'(t)
+  holds.
+- The interpolation parameter t_0 can be taken arbitrarily close to 1, allowing the lower bound to extend
+  to the full interval [0,1].
+- Concentration of measure on the overlap distribution forces overlap values to cluster near the Parisi
+  parameters q_r.
 problem_structure:
-  objects: A system of N Ising spins σ_i ∈ {−1,+1} with random Gaussian couplings g_{ij}, an external
-    field h, and a Hamiltonian H_N(σ) = −(β/√N) Σ_{i<j} g_{ij} σ_i σ_j. Replica configurations σ¹, σ²
-    with overlap R_{1,2} = (1/N) Σ_i σ¹_i σ²_i. Discrete sequences of overlap parameters m_ℓ and q_ℓ defining
-    the Parisi functional.
-  unknown: The asymptotic free energy (1/N) E log Σ_σ exp(H_N(σ) + h Σ_i σ_i) as N → ∞, specifically proving
-    it equals inf P(ξ,h) over all discrete Parisi sequences.
-  constraints: The couplings g_{ij} are i.i.d. standard Gaussians. The function ξ must be convex (ξ''
-    > 0), symmetric, and thrice differentiable. The overlap condition must hold with error c(N) → 0. The
-    interpolation parameter t ∈ [0,1] controls the coupling strength.
-  objective: Prove that the free energy equals the infimum of the Parisi functional P(ξ,h) = inf P_k(m,q)
-    over all k ≥ 1 and valid discrete sequences, establishing both upper and lower bounds simultaneously.
-  regime: Thermodynamic limit N → ∞ for the Sherrington-Kirkpatrick model at arbitrary temperature (any
-    β > 0), with the most interesting regime being low temperature where the infimum is not attained by
-    any finite discrete sequence.
-  invariants: The overlap distribution R_{1,2} concentrates near the predicted values q_ℓ. The interpolated
-    free energy φ(t) satisfies a differential inequality driven by Gaussian integration by parts. The
-    function θ(q) = qξ'(q) − ξ(q) encodes the interpolation weights and is determined entirely by ξ.
+  objects: N Ising spins sigma_i in {-1,+1} with a random Gaussian Hamiltonian H_N, the overlap R_{1,2}
+    between two spin configurations, recursively defined auxiliary free energies F_{ell,t}, and sequences
+    of overlap parameters (m_ell, q_ell).
+  unknown: The asymptotic free energy (1/N) E log sum_sigma exp(H_N(sigma) + h sum_i sigma_i) as N approaches
+    infinity, and whether it equals the infimum of the Parisi functional P(xi, h).
+  constraints: The couplings g_{ij} are i.i.d. standard Gaussians; the interaction function xi must be
+    convex and three-times continuously differentiable; the overlap parameters must satisfy 0 = m_0 <=
+    m_1 <= ... <= m_k = 1 and 0 = q_0 <= q_1 <= ... <= q_{k+1} = 1.
+  objective: Prove that the free energy converges to the infimum of the Parisi functional, establishing
+    both an upper bound (via Guerra interpolation) and a matching lower bound (via fixed-overlap two-replica
+    analysis).
+  regime: Thermodynamic limit N to infinity for the Sherrington-Kirkpatrick model with generic convex
+    interaction function xi and external field h.
+  invariants: The overlap distribution R_{1,2} concentrates near the Parisi parameters q_r; the interpolated
+    free energy phi(t) satisfies a differential inequality (psi(t) - phi(t))' <= K(psi(t) - phi(t)) that
+    controls the gap between upper and lower bounds.
 failed_attempts:
 - approach: Guerra's interpolation scheme applied to two full replicas without overlap restriction
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The cross-terms between two independent replica systems produced wrong-sign contributions
-    that scaled unfavorably, preventing the interpolation bound from closing even at high temperature.
-  span: s:005
-- approach: Guerra and Toninelli's simplified interpolation approach
+  why_it_failed: When attempting to use Guerra's scheme for two replicas, the cross-terms between the
+    two copies of the system tend to have the wrong sign, preventing the interpolation argument from closing
+    and making it impossible to reach the full parameter space of the Parisi formula.
+  span: s:018
+- approach: Guerra-Toninelli interpolation scheme for the upper bound alone
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The approach was more straightforward but still failed to reach the entire high-temperature
-    region, leaving a gap in the proof that Talagrand's fixed-overlap restriction was needed to close.
-  span: s:005
-- approach: Guerra's upper bound alone without matching lower bound
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Guerra's scheme provided an upper bound φ(1) ≤ P_k(m,q) + c(N) via convexity and integration
-    by parts, but proving the matching lower bound required demonstrating that the optimal m,q sequences
-    actually achieve the minimum, which the scheme alone could not deliver.
-  span: s:009
+  why_it_failed: Guerra's interpolation scheme provided an upper bound matching the Parisi formula, but
+    proving the matching lower bound required a fundamentally different approach; the author's earlier
+    work improved the Guerra-Toninelli result but still failed to reach the entire high-temperature region.
+  span: s:008
 operator_interface:
   requires:
-  - A convex interaction function ξ with ξ(0)=0, ξ''>0 on (0,∞), and three-times continuous differentiability
-  - A family of configurations admitting a well-defined pairwise overlap statistic R_{1,2} ∈ [0,1]
-  - Gaussian (or sub-Gaussian) coupling variables amenable to integration-by-parts differentiation
-  - A candidate variational functional P(ξ,h) conjectured as the infimum of the free energy
+  - A convex interaction function ξ with sufficient regularity (C³) and ξ''(x) > 0 on the relevant domain
+  - A recursive variational functional P_k(m,q) defined over discrete sequences of overlap parameters
+  - A Gaussian integration-by-parts identity (or equivalent) enabling interpolation derivative computation
+  - A concentration-of-measure inequality applicable to the overlap distribution
   produces:
-  - A rigorous lower bound φ(1) ≥ P(ξ,h) matching the upper bound from interpolation, closing the variational
-    formula
-  - '{''Overlap concentration'': ''R_{1,2} concentrates near the predicted breakpoint q_r with quadratic
-    penalty (u−q_r)²/K''}'
-  - A differential inequality (ψ−φ)' ≤ K(ψ−φ) + Lε₁ + c(N) closable by Gronwall's lemma
+  - A tight variational formula expressing the asymptotic free energy as an infimum over discrete parameter
+    sequences
+  - An upper bound via convexity of ξ and a matching lower bound via fixed-overlap replica restriction
+  - Exponential suppression of configurations whose overlap deviates from the predicted optimal value
+    q_r
   conflicts_with:
-  - Systems where the overlap R_{1,2} does not concentrate (e.g., above a de Almeida-Thouless instability
-    line in non-mean-field geometries)
-  - Interaction functions ξ that are not convex or lack sufficient smoothness (ξ''(x) ≤ 0 for some x >
-    0)
-  - Models where cross-replica terms cannot be controlled even after overlap restriction (e.g., non-Gaussian
-    couplings violating integration-by-parts)
+  - Non-convex ξ (ξ''(x) ≤ 0 on part of the domain) breaks the convexity inequality closing the upper
+    bound
+  - Insufficient smoothness of ξ (not C³) invalidates the Gaussian integration-by-parts step
+  - Systems where the overlap distribution does not concentrate (e.g., finite-N corrections dominating)
+    prevent the lower-bound contradiction argument
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Prove that a conjectured variational infimum equals the true free energy by establishing
-    a matching lower bound via a two-replica interpolation restricted to fixed overlap slices, converting
-    a global minimization problem into a family of localized concentration estimates closed by a Gronwall-type
-    differential inequality.
+  abstract_form: 'A tight variational bound on a complex many-body free energy is established by sandwiching
+    it between an upper bound derived from convexity of an interaction kernel along an interpolation path
+    and a lower bound obtained by restricting a two-replica analysis to subsystems with fixed pairwise
+    overlap, eliminating problematic cross-terms.
 
     '
-  before_state: 'A conjectured variational formula P(ξ,h) = inf P_k(m,q) for the asymptotic free energy
-    of a disordered system, with an upper bound already established via interpolation but no matching
-    lower bound; the gap φ(1) − P(ξ,h) remains uncontrolled.
+  before_state: 'A many-body system with random couplings whose asymptotic free energy is conjectured
+    to equal a recursive variational formula over discrete overlap parameters, but for which only an upper
+    bound (via interpolation) is available; the matching lower bound is blocked because a direct two-replica
+    interpolation produces cross-terms with the wrong sign.
 
     '
-  obstacle: 'Direct interpolation between two full replicas produces cross-terms with wrong signs that
-    prevent closing the bound; the interaction between independent copies generates unresolvable contributions
-    even at high temperature, leaving the lower bound unprovable by standard interpolation alone.
+  obstacle: 'In a standard two-replica interpolation scheme, the interaction cross-terms between the two
+    copies tend to have the wrong sign, preventing the interpolation argument from closing and yielding
+    only an upper bound on the free energy rather than a tight characterization.
 
     '
-  transformation: 'Restrict the two-replica system to the subsystem of configuration pairs sharing a fixed
-    overlap value R_{1,2} = u, define a recursive interpolation J_{ℓ,t,u} with halved parameters n_ℓ =
-    m_ℓ/2 below a breakpoint r and n_ℓ = m_ℓ above it, derive a quadratic penalty (u − q_r)²/K forcing
-    overlap concentration, and close via the differential inequality (ψ − φ)'' ≤ K(ψ − φ) + Lε₁ + c(N)
-    with Gronwall''s lemma.
+  transformation: '(1) Construct an interpolation path parameterized by t ∈ [0,1] connecting the full
+    interacting system to a non-interacting reference, and use Gaussian integration by parts plus convexity
+    of the interaction kernel to derive an upper bound on the interpolated free energy. (2) For the lower
+    bound, construct a two-replica system but restrict the configuration sum to pairs sharing a fixed
+    overlap value u, which eliminates the wrong-sign cross-terms; prove a quadratic bound showing exponential
+    suppression of overlaps far from the predicted optimum, then combine with a differential inequality
+    to close the bound.
 
     '
-  invariant_exploited: 'The overlap R_{1,2} between two replicas is a scalar statistic that, when conditioned
-    upon, decouples the problematic cross-terms: within a fixed-overlap slice the interaction structure
-    becomes tractable, and the convexity of ξ ensures the interpolation derivative φ''(t) retains a sign
-    structure amenable to integration by parts.
+  invariant_exploited: 'Convexity of the interaction kernel ξ ensures the interpolation derivative φ''(t)
+    is bounded above by a convexity inequality, yielding a tight upper bound. The fixed-overlap restriction
+    exploits the fact that within a fixed-overlap subsystem, the two replicas'' contributions decouple
+    in a way that avoids the wrong-sign cross-terms, and concentration of measure forces the overlap distribution
+    to concentrate near the predicted optimum.
 
     '
-  cost_paid: 'The proof requires restricting to t ≤ t₀ < 1 (not t = 1 directly), introducing a constant
-    K that likely scales as L/(1−t₀)² (explicit dependence unproven), and paying a vanishing error c(N)
-    → 0 from the overlap condition; the argument does not establish ultrametricity or solve the chaos
-    problem.
+  cost_paid: 'The proof requires introducing a recursive hierarchy of auxiliary variables (parameterized
+    by discrete sequences of overlap breakpoints), a two-replica interpolation with a restricted summation
+    domain, and a concentration-of-measure argument; the resulting bound holds only in the thermodynamic
+    limit (N → ∞) and requires the interaction kernel to be sufficiently smooth and convex.
 
     '
   preconditions:
-  - The interaction function ξ must be convex (ξ''(x) > 0 for x > 0), symmetric (ξ(x) = ξ(−x)), three-times
-    continuously differentiable, with ξ(0) = 0
-  - The Hamiltonian must satisfy the overlap condition |N⁻¹ E[H(σ₁)H(σ₂)] − ξ(R₁₂)| ≤ c(N) with c(N) →
-    0
-  - Coupling variables must be Gaussian (or satisfy conditions enabling Gaussian integration by parts)
-  - A discrete sequence of overlap breakpoints (m_ℓ, q_ℓ) must be given as a candidate minimizer of the
-    variational functional
+  - The interaction kernel ξ must be convex (ξ''(x) > 0) and three times continuously differentiable on
+    the relevant domain
+  - The coupling distribution must be Gaussian (or satisfy conditions enabling integration by parts)
+  - A concentration-of-measure inequality must hold for the overlap distribution of the system
+  - The variational functional must be well-defined over a discrete grid of overlap parameters that can
+    approximate the continuous infimum
   failure_modes:
-  - If ξ is not convex, the interpolation derivative φ'(t) loses its sign structure and the upper bound
-    argument fails
-  - If the overlap does not concentrate (no quadratic penalty), the differential inequality cannot be
-    closed and the lower bound remains open
-  - The method does not extend to systems where the overlap R_{1,2} is not a well-defined scalar or where
-    multiple overlap scales interact non-trivially
-  - The proof does not establish ultrametricity of the state space or resolve the chaos problem, which
-    remain open even for the mean-field model
+  - Non-convex interaction kernel (ξ''(x) ≤ 0 on part of the domain) causes the convexity inequality to
+    fail, breaking the upper bound
+  - Insufficient smoothness of ξ (not C³) invalidates the Gaussian integration-by-parts step in the interpolation
+    derivative
+  - Finite-size effects dominate, preventing overlap concentration and breaking the lower-bound contradiction
+    argument
+  - Deeper structural predictions (ultrametricity, chaos) remain unproven even after the free energy formula
+    is established
 sources:
 - id: W4240189201
   title: The Parisi formula
@@ -147,109 +142,98 @@ sources:
 solves:
 - P-the-parisi-formula
 uses:
-- guerra-interpolation-scheme
-- overlap-restriction-concentration
+- guerra-interpolation-upper-bound
+- overlap-restricted-replica-slicing
 breaks_obstacle:
-- wrong-sign-cross-terms-in-replica-interpolation
-- missing-lower-bound-for-variational-free-energy
+- wrong-sign-cross-terms-in-two-replica-interpolation
+- missing-lower-bound-for-parisi-functional
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: d1694e09dd81
+  memory_snapshot_sha: e52d136c1ba7
   domain_engineer:
     role: eng-00
-    exec_on: eng-01
+    exec_on: eng-00
     box: BoxA
-    port: '19001'
-    tok_s: 52.82
+    port: '19000'
+    tok_s: 44.99
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-08
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-10
+    box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-11
+    exec_on: eng-09
     box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
+    exec_on: eng-18
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-17
+    exec_on: eng-16
     box: BoxE
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The free energy of the Sherrington-Kirkpatrick spin glass model equals the infimum of a Parisi functional $P(\xi,h)$ over all discrete sequences of overlap parameters, confirming a prediction made over 20 years earlier [s:001].
-- **The Trick:** Rather than analyzing two full replicas of the system, restrict attention to the subsystem of configuration pairs sharing a fixed overlap value $R_{1,2}=u$, which eliminates the problematic cross-terms that arise when comparing two independent replicas [s:005].
-- **Counterfactual:** Without restricting to fixed overlap, the interaction terms between two replicas produce wrong-sign contributions that prevent closing the interpolation bound, leaving the proof incomplete even at high temperature [s:018].
+- **One-Sentence Insight:** The free energy of the Sherrington-Kirkpatrick spin glass model equals the Parisi functional $P(\xi,h)$, defined as an infimum over discrete sequences of overlap parameters, confirming Parisi's celebrated prediction from theoretical physics [s:001].
+- **The Trick:** Rather than analyzing two full replicas of the system, restrict attention to the subsystem of configuration pairs sharing a fixed overlap value $R_{1,2}=u$, which eliminates the problematic cross-terms that arise in standard two-replica interpolation [s:005].
+- **Counterfactual:** Without restricting to fixed overlap, the interaction terms between two replicas have "the wrong sign" and prevent closing the interpolation bound, making the Guerra scheme fail to reach the full parameter space [s:018].
 
 ## 1. What Was the Problem?
-
-The Sherrington-Kirkpatrick model describes a spin glass with Hamiltonian $H_N(\sigma) = -\frac{\beta}{\sqrt{N}}\sum_{i<j} g_{ij}\sigma_i\sigma_j$ where spins $\sigma_i \in \{-1,+1\}$ and couplings $g_{ij}$ are i.i.d. standard Gaussians [s:001]. The central open problem was computing the asymptotic free energy $\frac{1}{N}\mathbb{E}\log\sum_\sigma \exp(H_N(\sigma) + h\sum_i \sigma_i)$ as $N\to\infty$ [s:008]. Parisi predicted this equals $P(\xi,h) = \inf P_k(m,q)$, where the infimum runs over all integers $k\geq 1$ and sequences $0=m_0\leq m_1\leq\cdots\leq m_k=1$, $0=q_0\leq q_1\leq\cdots\leq q_{k+1}=1$ [s:003]. The functional $P_k(m,q)$ involves a recursive expectation structure $X_\ell = \mathbb{E}_\ell X_{\ell+1}$ when $m_\ell=0$, and $X_\ell = \frac{1}{m_\ell}\log\mathbb{E}_\ell\exp(m_\ell X_{\ell+1})$ otherwise [s:003]. For the SK model specifically, $\xi(x) = \beta x^2/2$ [s:004].
+The SK model describes a system of $N$ spins $\sigma_i \in \{-1,+1\}$ with a random Hamiltonian $H_N(\sigma) = -\frac{\beta}{\sqrt{N}}\sum_{i<j} g_{ij}\sigma_i\sigma_j$, where $g_{ij}$ are i.i.d. standard Gaussians [s:001]. Parisi predicted in the late 1970s that the asymptotic free energy is given by a variational formula involving an infimum over sequences of parameters $(m,q)$, now called the Parisi formula [s:001]. The formula involves a recursive structure: given sequences $0=m_0 \leq m_1 \leq \cdots \leq m_k=1$ and $0=q_0 \leq q_1 \leq \cdots \leq q_{k+1}=1$, one defines auxiliary variables $X_\ell$ recursively through Gaussian expectations, then computes $P_k(m,q)$ as a specific functional of these quantities [s:003]. The central mathematical problem was to prove rigorously that $\frac{1}{N}\mathbb{E}\log\sum_\sigma \exp(H_N(\sigma)+h\sum_i \sigma_i)$ converges to this infimum as $N\to\infty$ [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-Guerra's interpolation scheme provided an upper bound matching $P_k(m,q)$ by interpolating between $t=0$ (no interaction) and $t=1$ (full Hamiltonian) [s:008]. The upper bound $\phi(1) \leq P_k(m,q) + c(N)$ follows from convexity of $\xi$ and integration by parts [s:008]. However, proving the matching lower bound required showing $\phi(1) \geq P(\xi,h)$, which demands demonstrating that the optimal $m,q$ sequences actually achieve the minimum [s:009]. Previous attempts using Guerra's scheme for two full replicas encountered intractable technical problems—the cross-terms between two independent systems had wrong signs that prevented closing the bound [s:005]. Even Guerra and Toninelli's more straightforward approach failed to reach the entire high-temperature region [s:005]. The critical observation was that difficulties largely disappear when considering the subsystem of pairs with given overlap rather than two complete replicas [s:005].
+Guerra's interpolation scheme provided an upper bound on the free energy by interpolating between the full interacting system and a non-interacting reference system [s:008]. This bound matched the Parisi formula, but proving the matching lower bound required a fundamentally different approach [s:008]. The author's earlier work improved Guerra-Toninelli's result but still failed to reach the entire high-temperature region [s:005]. The critical observation was that when attempting to use Guerra's scheme for two replicas, the difficulties largely disappear if one considers instead the subsystem of pairs with a given overlap, rather than the full two-replica system [s:005]. Without this restriction, the cross-terms between the two copies of the system "tend to have the wrong sign" and prevent the interpolation argument from closing [s:018].
 
 ## 3. What Solution Worked
-
-Talagrand proved the lower bound by introducing a two-replica system restricted to fixed overlap $R_{1,2}=u$, defining $J_{\ell,t,u}$ recursively with modified parameters $n_\ell = m_\ell/2$ for $\ell < r$ and $n_\ell = m_\ell$ for $\ell \geq r$ [s:011]. The key estimate is Theorem 2.4: for $t \leq t_0 < 1$, one has $\Psi(t,u) \leq 2\psi(t) - \frac{(u-q_r)^2}{K} + 2c(N)$ where $\psi(t)$ is the linear interpolation of the free energy [s:011]. This quadratic penalty in $(u-q_r)^2$ forces the overlap to concentrate near $q_r$ with high probability [s:010]. Proposition 2.3 converts this into a bound showing $\mu_r(\{(σ_1,σ_2); (R_{1,2}-q_r)^2 \geq K(\psi(t)-\phi(t))+\varepsilon_1\}) \leq \varepsilon_1$ [s:010]. The proof then uses a differential inequality $(\psi(t)-\phi(t))' \leq K(\psi(t)-\phi(t)) + L\varepsilon_1 + c(N)$ and Gronwall's lemma to conclude $\phi(1) \geq P(\xi,h) - L(1-t_0)$ for any $t_0 < 1$ [s:010].
+The proof combines two main ingredients: an upper bound via Guerra's interpolation and a lower bound via a refined two-replica analysis restricted to fixed overlap [s:008]. The upper bound follows from Theorem 2.1 (Guerra's identity), which expresses $\phi'(t)$ in terms of overlap expectations, combined with the convexity of $\xi$ to show $\phi(1) \leq P_k(m,q) + c(N)$ [s:008]. The lower bound requires Theorem 2.4, which establishes that for $t \leq t_0 < 1$, the quantity $\Psi(t,u)$ (the free energy restricted to overlap $u$) satisfies $\Psi(t,u) \leq 2\psi(t) - \frac{(u-q_r)^2}{K} + 2c(N)$, where $\psi(t)$ is the linear interpolation of the Parisi functional [s:011]. The key structural insight is that $t_0$ can be taken arbitrarily close to 1, allowing the bound to extend to the full interval $[0,1]$ [s:009].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. **Define the interpolated free energy** $\phi(t) = \frac{1}{N}\mathbb{E}F_{1,t}$ where $F_{\ell,t}$ builds recursively through Gaussian expectations with variance parameter $t$ [s:007].
-
-2. **Compute $\phi'(t)$ via integration by parts** using Gaussian integration by parts formula $\mathbb{E}h_iF(h) = \sum_j \mathbb{E}(h_ih_j)\mathbb{E}\frac{\partial F}{\partial x_j}(h)$ [s:014].
-
-3. **Establish Guerra's identity** showing $\phi'(t) = -\frac{1}{2}\sum_{\ell=1}^k m_\ell(\theta(q_{\ell+1})-\theta(q_\ell)) + \text{positive terms involving } \mu_\ell(\xi(R_{1,2})-R_{1,2}\xi'(q_\ell)+\theta(q_\ell))$ [s:017].
-
-4. **Introduce two-replica system** with Hamiltonian $H_v(\sigma_1,\sigma_2)$ coupling through shared Gaussian variables $y_p^1, y_p^2$ that are correlated ($y_p^1 = \eta y_p^2$) for $p < \tau$ and independent for $p \geq \tau$ [s:017].
-
-5. **Restrict to fixed overlap** $R_{1,2}=u$ by defining $J_{k+1,t,u} = \log\sum_{R_{1,2}=u}\exp H_t(\sigma_1,\sigma_2)$ and building $J_{\ell,t,u}$ recursively [s:011].
-
-6. **Prove Theorem 3.1** showing $\eta'(v) \leq -t(\sum_{\ell<\tau}n_\ell(\theta(\rho_{\ell+1})-\theta(\rho_\ell)) + \sum_{\ell\geq\tau}n_\ell(\theta(\rho_{\ell+1})-\theta(\rho_\ell))) + 4c(N)$ where the restriction to fixed overlap makes cross-terms controllable [s:018].
-
-7. **Derive quadratic concentration** showing the overlap $R_{1,2}$ concentrates near $q_r$ with error controlled by $(\psi(t)-\phi(t))$, enabling the differential inequality that closes the proof [s:010].
+1. Define the interpolated free energy $\phi(t) = \frac{1}{N}\mathbb{E}F_{1,t}$ where $F_{\ell,t}$ are recursively defined through Gaussian expectations with variance parameter $t$ [s:007].
+2. Apply Guerra's identity (Theorem 2.1) to compute $\phi'(t)$ using integration by parts for Gaussian variables, expressing it in terms of overlap distributions $\mu_\ell$ [s:014].
+3. Use the convexity inequality $\xi(x) - x\xi'(q) + \theta(q) \geq 0$ to bound $\phi'(t)$ and integrate, obtaining the upper bound $\phi(1) \leq P_k(m,q) + c(N)$ [s:008].
+4. For the lower bound, construct a two-replica system with Hamiltonian $H_v(\sigma_1,\sigma_2)$ that interpolates between $v=0$ (no coupling) and $v=1$ (full coupling) [s:017].
+5. Restrict the summation to pairs with fixed overlap $R_{1,2}=u$, defining $J_{\ell,t,u}$ recursively with modified parameters $n_\ell = m_\ell/2$ for $\ell < r$ and $n_\ell = m_\ell$ for $\ell \geq r$ [s:011].
+6. Prove Theorem 3.1: the derivative $\eta'(v)$ satisfies a bound where terms with $\ell < \tau$ (where replicas are correlated) contribute twice as much as terms with $\ell \geq \tau$ (where replicas are independent) [s:018].
+7. Use Theorem 2.4 to show that if $\mathbb{E}J_{1,u} \leq \mathbb{E}J_1 - \varepsilon_2 N$, then concentration of measure forces a contradiction, establishing the overlap concentration bound (2.20) [s:012].
+8. Combine the overlap concentration with the differential inequality $(\psi(t)-\phi(t))' \leq K(\psi(t)-\phi(t))$ to conclude $\phi(1) \geq P(\xi,h) - L(1-t_0)$, and since $t_0$ is arbitrary, the lower bound follows [s:010].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-Consider a minimal case with $k=1$, $m_0=0$, $m_1=1$, $q_0=0$, $q_1=0.5$, $q_2=1$, and $\xi(x) = x^2/2$ (corresponding to $\beta=1$). The function $\theta(q) = q\xi'(q) - \xi(q) = q^2 - q^2/2 = q^2/2$ [d:toy_check]. The Parisi functional becomes $P_1(m,q) = \log 2 + X_0 - \frac{1}{2}m_1(\theta(q_2)-\theta(q_1))$ where $X_0 = \mathbb{E}_0 X_1$ involves nested Gaussian expectations [d:toy_check]. For this discrete case, $X_1$ depends on the external field $h$ through $X_1 = \frac{1}{m_1}\log\mathbb{E}\exp(m_1 X_2)$ with $X_2$ encoding the field contribution [d:toy_check]. The key identity to verify is that $\theta(q) = q^2/2$ for $\xi(x)=x^2/2$, which determines the interpolation weights in Guerra's bound [d:toy_check].
+Consider a minimal case with $k=1$, $m_0=0$, $m_1=1$, $q_0=0$, $q_1=q$, $q_2=1$, and $\xi(x) = \beta x^2/2$ (the SK model). The Parisi functional becomes $P_1(q) = \log 2 + X_0 - \frac{1}{2}(\theta(1) - \theta(q))$ where $\theta(q) = q\xi'(q) - \xi(q) = \beta q^2/2$ [d:toy_check]. For $\beta=1$ and $q=0.5$, we compute $\theta(1) = 0.5$ and $\theta(0.5) = 0.125$, so the correction term is $-\frac{1}{2}(0.5 - 0.125) = -0.1875$ [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Verify theta(q) = q*xi'(q) - xi(q) for xi(x) = x^2/2
+# SK model: xi(x) = beta * x^2 / 2
+beta = 1.0
+q = 0.5
+
+# Compute theta(q) = q * xi'(q) - xi(q)
 def xi(x):
-    return x**2 / 2
+    return beta * x**2 / 2
 
 def xi_prime(x):
-    return x
+    return beta * x
 
-def theta(q):
-    return q * xi_prime(q) - xi(q)
+def theta(x):
+    return x * xi_prime(x) - xi(x)
 
-# Test at q = 0.5
-q_test = 0.5
-theta_computed = theta(q_test)
-theta_expected = q_test**2 / 2  # Should equal q^2/2
+# Parisi correction term for k=1
+correction = -0.5 * (theta(1.0) - theta(q))
 
-assert np.isclose(theta_computed, theta_expected), f"theta({q_test}) = {theta_computed}, expected {theta_expected}"
-assert np.isclose(theta_computed, 0.125), f"theta(0.5) should be 0.125"
-
-# Verify theta(0) = 0 and theta(1) = 0.5
-assert np.isclose(theta(0), 0), "theta(0) should be 0"
-assert np.isclose(theta(1), 0.5), "theta(1) should be 0.5"
+# Verify: theta(1) = 0.5, theta(0.5) = 0.125, correction = -0.1875
+assert abs(theta(1.0) - 0.5) < 1e-10
+assert abs(theta(0.5) - 0.125) < 1e-10
+assert abs(correction - (-0.1875)) < 1e-10
 ```
 
 ## 6. Verification & Where It Breaks
-
-The proof establishes the Parisi formula for Hamiltonians satisfying the overlap condition $\left|\frac{1}{N}\mathbb{E}H_N(\sigma_1)H_N(\sigma_2) - \xi(R_{1,2})\right| \leq c(N)$ with $c(N) \to 0$ [s:002]. The method requires $\xi$ to be three times continuously differentiable with $\xi(0)=0$, $\xi(x)=\xi(-x)$, and $\xi''(x)>0$ for $x>0$ [s:002]. The result holds for any temperature, but the most interesting regime is when the infimum in $P(\xi,h)$ is not attained, which is expected for the SK model when $\beta$ is large enough [s:004]. The proof does not establish ultrametricity or solve the chaos problem—these remain open conjectures even for the SK model [s:006]. The constant $K$ in Theorem 2.4 likely depends on $t_0$ as $K = L/(1-t_0)^2$, which would give a rate of convergence, but this explicit dependence was not proven [s:011]. Extensions to spherical models and general spin values were obtained subsequently [s:006].
+The proof is verified through the interpolation scheme's consistency: the upper bound from Guerra's identity and the lower bound from the fixed-overlap analysis must meet exactly at $P(\xi,h)$ [s:010]. The critical verification is Theorem 2.4, which establishes the quadratic bound $\Psi(t,u) \leq 2\psi(t) - \frac{(u-q_r)^2}{K} + 2c(N)$, showing that configurations with overlap far from $q_r$ are exponentially suppressed [s:011]. The method breaks down when $\xi$ is not three times continuously differentiable or when $\xi''(x) \leq 0$ for some $x > 0$, as the convexity inequality (2.11) fails [s:002]. The author notes that many fundamental predictions of Parisi theory—ultrametricity and the chaos problem—remain unproven even for the SK model, indicating the proof resolves the free energy formula but not the deeper structural questions [s:006].

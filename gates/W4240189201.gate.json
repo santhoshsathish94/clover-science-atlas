@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W4240189201",
   "md_path": "streams/mathematics/solved/2006-the-parisi-formula-w4240189201.md",
-  "md_sha256": "ce7bd2e7ec1ef852b25d04d1bbdac55d7e5e74351f3928c463c358defbc19ef5",
+  "md_sha256": "be94a32fc5b0e60e3752f1997adbe5d8e9b886bef1c4c4f056e42156c206b9ed",
   "source_sha256": "aff845afd4f451b80313a41adf70f16794452119cd75afd5faa6b7aa4cda69fe",
   "canonical_title": "The Parisi formula",
   "canonical_year": 2006,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:14:30.777874+00:00"
+  "verified_at": "2026-12-09T08:43:45.536758+00:00"
 }
