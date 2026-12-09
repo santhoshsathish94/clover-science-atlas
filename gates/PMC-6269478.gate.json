@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6269478",
+  "md_path": "streams/biology-genetics/solved/2018-high-throughput-ani-analysis-of-90k-prokaryotic-genomes-reveals-clea-pmc-6269478.md",
+  "md_sha256": "629b4a41fc9e51d7b5f2203d7b5dc606ae3cbec440b84bd2ed6c01f50332f5cb",
+  "source_sha256": "f93f7f45d5d7e0455b644f4bfb349c3ed4c0d2769a526e4a888f93e516f7010d",
+  "canonical_title": "High throughput ANI analysis of 90K prokaryotic genomes reveals clear species boundaries",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:21:15.037170+00:00"
+}
