@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-Span s:001 identifies it as an overview ("Concept
-- [2026-12-09 03:10 UTC] `ARXIV-1908.07919` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:11 UTC] `ARXIV-1812.08008` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:11 UTC] `ARXIV-2404.00971` (`rejected_triage`): eng-11 rejected (SURVEY): The paper conducts a thematic analysis of 3,120 LLM-generated code samples to establish a taxonomy of code hallucinations (3 primary categor
 - [2026-12-09 03:12 UTC] `W1980911747` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is explicitly a comparative benchmark study ("a snapshot of the state of the art in affine covariant region detectors, and compare
@@ -27,3 +25,5 @@ Span s:001 identifies it as an overview ("Concept
 - [2026-12-09 03:18 UTC] `ARXIV-0909.4061` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
 - [2026-12-09 03:21 UTC] `W2926701059` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 03:23 UTC] `PMC-3325791` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
+- [2026-12-09 03:23 UTC] `W2260783129` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive survey of NFV state-of-the-art and open research challenges. Span s:004 states "this paper presents
+- [2026-12-09 03:24 UTC] `ARXIV-1803.08494` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
