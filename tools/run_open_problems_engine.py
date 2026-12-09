@@ -668,12 +668,16 @@ def arena_worker_loop(fleet: OpenFleet, arena: str, slot_idx: int, stop_ev: thre
             atlas_block = ""
             recalled_ids: list[str] = []
             if recent:
-                last_obs = str(recent[0][4])
-                q_txt = f"{prob['title']} {last_obs[:320]}"
-                pack = MEM.build_shared_engineer_pack(q_txt, ARENA_TO_STREAM[arena], "arxiv_html")
-                recalled_ids = [str(h["id"]) for h in (pack.get("hits") or [])[:4]]
-                if pack.get("hits"):
-                    atlas_block = "\n".join(f"- [{h['id']}] {h.get('title','')}: {h.get('the_trick','')[:180]}" for h in (pack.get("hits") or [])[:3])
+                # Query Atlas strictly on the clean scientific problem title (NEVER pass compiler/Python traceback text into literature search!)
+                rec = MEM.recall(prob["title"], top_k=6)
+                stream_target = ARENA_TO_STREAM[arena]
+                good_hits = [
+                    h for h in (rec.get("hits") or [])
+                    if stream_target in (h.get("streams") or []) and int(h.get("shared_specific_stems", 0)) >= 2
+                ][:3]
+                recalled_ids = [str(h["id"]) for h in good_hits]
+                if good_hits:
+                    atlas_block = "\n".join(f"- [{h['id']}] {h.get('title','')}: {h.get('one_sentence_insight','')[:180]}" for h in good_hits)
 
             t0 = time.perf_counter()
             prompt = build_cycle_prompt(prob, recent, best_witness, atlas_block)
