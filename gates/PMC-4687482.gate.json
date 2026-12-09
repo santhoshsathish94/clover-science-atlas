@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4687482",
+  "md_path": "streams/chemistry/solved/2015-synthesis-of-many-different-types-of-organic-small-molecules-using-o-pmc-4687482.md",
+  "md_sha256": "972b3676d1428d664f226abbedc0c00549ead3e027eeef796f400bdf2fb7a861",
+  "source_sha256": "1c0391de227454fc98adf8179118f7b4d4c72f27977dd0961db9062c7469e25a",
+  "canonical_title": "Synthesis of many different types of organic small molecules using one automated process",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:59:33.831564+00:00"
+}
