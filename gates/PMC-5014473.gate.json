@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5014473",
+  "md_path": "streams/biology-genetics/solved/2015-rdp4-detection-and-analysis-of-recombination-patterns-in-virus-genom-pmc-5014473.md",
+  "md_sha256": "c92886f7c7d6667a7a5318d5c9b5e45039a30aed6e442257e24898a7a50d9ac6",
+  "source_sha256": "0654a6563c1dc5b6d9ab826d4e412ef509203a5081f1dda5afbe8ac91ad93a9e",
+  "canonical_title": "RDP4: Detection and analysis of recombination patterns in virus genomes",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:18:52.802552+00:00"
+}
