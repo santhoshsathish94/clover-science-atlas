@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4646826",
   "md_path": "streams/engineering/solved/2015-three-dimensional-printing-of-complex-biological-structures-by-freef-pmc-4646826.md",
-  "md_sha256": "53c75103033b65d61db158f0b87587ca54be5df0dd4272495e3ae3551352d7fb",
+  "md_sha256": "0709d54c073d6e0e667dc87025d41bfa5b7a20a03714c80036726169ba813bc8",
   "source_sha256": "920ae49d7b8a248e08ce0710bba9abe28234c1d2aa44d2d9d4aae3555e63bd67",
   "canonical_title": "Three-dimensional printing of complex biological structures by freeform reversible embedding of suspended hydrogels",
   "canonical_year": 2015,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:32:21.514502+00:00"
+  "verified_at": "2026-12-09T06:58:19.386916+00:00"
 }
