@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2002.10072",
+  "md_path": "streams/engineering/solved/2020-reconfigurable-intelligent-surface-assisted-multiuser-miso-systems-e-arxiv-2002.10072.md",
+  "md_sha256": "47422746cc1745a5ccab8f9ba64d6c217366daba7c95a6f00326812e87f9ed68",
+  "source_sha256": "eea3768cd367f3187a10e3eec8a61fa03d81dae60dc1c94ef94f202db2f2b72f",
+  "canonical_title": "Reconfigurable Intelligent Surface Assisted Multiuser MISO Systems Exploiting Deep Reinforcement Learning",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:27:55.707729+00:00"
+}
