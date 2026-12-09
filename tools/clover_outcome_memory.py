@@ -1,92 +1,24 @@
 #!/usr/bin/env python3
-"""Clover Cycle Outcome-Triad Memory (`What Was Attempted` + `What Worked` + `What Did Not Work`).
-
-Stores append-only empirical attempts (`r=0` drafts, `r=1/r=2` repairs, passes AND failures/quarantines)
-in `/mnt/nvme1/atlas-graph/engineer_outcomes.sqlite3` and mirrors atomically (`tmp` -> `os.replace`)
-to `/dev/shm/clover-memory/engineer_outcomes.sqlite3` so readers NEVER see partial writes!
-"""
+"""Clover Cycle Outcome-Triad Memory (`What Was Attempted` x `What Worked` x `What Did Not Work`) on PostgreSQL 16 MVCC."""
 from __future__ import annotations
 
 import ast
 import datetime as dt
 import json
-import os
 import re
-import shutil
-import sqlite3
-import threading
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path("/opt/clover-atlas/repo")
-NVME_OUTCOMES_DB = Path("/mnt/nvme1/atlas-graph/engineer_outcomes.sqlite3")
-SHM_OUTCOMES_DB = Path("/dev/shm/clover-memory/engineer_outcomes.sqlite3")
-GATE_VERSION = "v2.2"
-_WRITE_LOCK = threading.Lock()
+import pg_atlas as PG
 
+REPO_ROOT = Path("/opt/clover-atlas/repo")
+GATE_VERSION = "v2.2-pg"
 CODE_BLOCK_RE = re.compile(r"```python\s*\n(.*?)```", re.DOTALL)
 SPAN_TAG_RE = re.compile(r"\[(?:s:\d{3}|d:[a-zA-Z0-9_:-]+)\]")
 
 
-def _atomic_mirror_to_shm() -> None:
-    if not NVME_OUTCOMES_DB.is_file():
-        return
-    SHM_OUTCOMES_DB.parent.mkdir(parents=True, exist_ok=True)
-    tmp = SHM_OUTCOMES_DB.with_name(f"engineer_outcomes.sqlite3.tmp.{os.getpid()}.{threading.get_ident()}")
-    src = sqlite3.connect(f"file:{NVME_OUTCOMES_DB}?mode=ro", uri=True)
-    dst = sqlite3.connect(str(tmp))
-    src.backup(dst)
-    dst.close()
-    src.close()
-    os.replace(tmp, SHM_OUTCOMES_DB)
-
-
-def _active_read_db() -> Path:
-    return SHM_OUTCOMES_DB if SHM_OUTCOMES_DB.is_file() else NVME_OUTCOMES_DB
-
-
 def ensure_schema() -> None:
-    NVME_OUTCOMES_DB.parent.mkdir(parents=True, exist_ok=True)
-    with _WRITE_LOCK:
-        c = sqlite3.connect(str(NVME_OUTCOMES_DB))
-        c.executescript("""
-            PRAGMA journal_mode=WAL;
-            CREATE TABLE IF NOT EXISTS attempts (
-                attempt_id INTEGER PRIMARY KEY AUTOINCREMENT,
-                paper_id TEXT NOT NULL,
-                stage TEXT NOT NULL,
-                engineer TEXT NOT NULL,
-                round INTEGER NOT NULL,
-                source_kind TEXT NOT NULL,
-                stream TEXT NOT NULL,
-                errors_before_json TEXT NOT NULL,
-                errors_after_json TEXT NOT NULL,
-                strategy_id TEXT NOT NULL,
-                signature_json TEXT NOT NULL,
-                attempt_excerpt TEXT NOT NULL,
-                outcome TEXT NOT NULL,
-                gate_version TEXT NOT NULL,
-                memory_arm TEXT NOT NULL,
-                ts TEXT NOT NULL
-            );
-            CREATE TABLE IF NOT EXISTS strategy_stats (
-                context_key TEXT NOT NULL,
-                strategy_id TEXT NOT NULL,
-                attempt_label TEXT NOT NULL,
-                attempts_n INTEGER NOT NULL DEFAULT 0,
-                worked_n INTEGER NOT NULL DEFAULT 0,
-                failed_n INTEGER NOT NULL DEFAULT 0,
-                beta_rate REAL NOT NULL DEFAULT 0.5,
-                worked_example TEXT NOT NULL DEFAULT '',
-                failed_example TEXT NOT NULL DEFAULT '',
-                updated_at TEXT NOT NULL,
-                PRIMARY KEY (context_key, strategy_id)
-            );
-            CREATE INDEX IF NOT EXISTS idx_stats_ctx ON strategy_stats(context_key);
-        """)
-        c.close()
-        if not SHM_OUTCOMES_DB.is_file():
-            _atomic_mirror_to_shm()
+    return
 
 
 def inspect_python_attempt(md_body: str) -> tuple[str, str, dict[str, Any], str]:
@@ -222,107 +154,83 @@ def inspect_repair_transition(prev_body: str, new_body: str, errors_before: list
     return transitions
 
 
-def _upsert_stat(c: sqlite3.Connection, ctx: str, sid: str, label: str, worked: bool, excerpt: str, now_s: str) -> None:
-    row = c.execute("SELECT attempts_n, worked_n, failed_n, worked_example, failed_example FROM strategy_stats WHERE context_key=? AND strategy_id=?", (ctx, sid)).fetchone()
-    if not row:
-        an, wn, fn = 1, (1 if worked else 0), (0 if worked else 1)
-        wex = excerpt[:180] if worked else ""
-        fex = "" if worked else excerpt[:180]
-    else:
-        an = row[0] + 1
-        wn = row[1] + (1 if worked else 0)
-        fn = row[2] + (0 if worked else 1)
-        wex = row[3] or (excerpt[:180] if worked else "")
-        fex = row[4] or ("" if worked else excerpt[:180])
-    beta = round((wn + 1.0) / (an + 2.0), 4)
-    c.execute("""
-        INSERT INTO strategy_stats VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(context_key, strategy_id) DO UPDATE SET
-            attempt_label=excluded.attempt_label,
-            attempts_n=excluded.attempts_n,
-            worked_n=excluded.worked_n,
-            failed_n=excluded.failed_n,
-            beta_rate=excluded.beta_rate,
-            worked_example=excluded.worked_example,
-            failed_example=excluded.failed_example,
-            updated_at=excluded.updated_at
-    """, (ctx, sid, label, an, wn, fn, beta, wex, fex, now_s))
+
+def _upsert_stat_pg(cur: Any, ctx: str, sid: str, label: str, worked: bool, excerpt: str) -> None:
+    w_inc = 1 if worked else 0
+    f_inc = 0 if worked else 1
+    wex = excerpt[:180] if worked else ""
+    fex = "" if worked else excerpt[:180]
+    cur.execute("""
+        INSERT INTO strategy_stats (context_key, strategy_id, attempt_label, attempts_n, worked_n, failed_n, beta_rate, worked_example, failed_example, updated_at)
+        VALUES (%s, %s, %s, 1, %s, %s, (%s + 1.0) / 3.0, %s, %s, now())
+        ON CONFLICT (context_key, strategy_id) DO UPDATE SET
+            attempt_label = EXCLUDED.attempt_label,
+            attempts_n = strategy_stats.attempts_n + 1,
+            worked_n = strategy_stats.worked_n + %s,
+            failed_n = strategy_stats.failed_n + %s,
+            beta_rate = ROUND(((strategy_stats.worked_n + %s + 1.0) / (strategy_stats.attempts_n + 3.0))::numeric, 4)::double precision,
+            worked_example = CASE WHEN strategy_stats.worked_example = '' THEN EXCLUDED.worked_example ELSE strategy_stats.worked_example END,
+            failed_example = CASE WHEN strategy_stats.failed_example = '' THEN EXCLUDED.failed_example ELSE strategy_stats.failed_example END,
+            updated_at = now()
+    """, (ctx, sid, label, w_inc, f_inc, w_inc, wex, fex, w_inc, f_inc, w_inc))
 
 
 def record_round_outcome(
-    paper_id: str,
-    stage: str,
-    engineer: str,
-    round_idx: int,
-    source_kind: str,
-    stream: str,
-    md_body: str,
-    op_obj: dict[str, Any],
-    errors_before: list[str],
-    errors_after: list[str],
-    passed: bool,
-    memory_arm: str,
-    prev_body: str = "",
+    paper_id: str, stage: str, engineer: str, round_idx: int, source_kind: str, stream: str,
+    md_body: str, op_obj: dict[str, Any], errors_before: list[str], errors_after: list[str],
+    passed: bool, memory_arm: str, prev_body: str = "",
 ) -> None:
-    """Record EVERY attempt (`r=0`, `r=1`, `r=2` — both WORKED and DID_NOT_WORK) and mirror atomically to `/dev/shm`!"""
-    ensure_schema()
-    now_s = dt.datetime.now(dt.timezone.utc).isoformat()
     op_card = (op_obj or {}).get("operator_card") or {}
     op_cls = str(op_card.get("operator_class") or "")
     aspects = inspect_prose_and_operator(md_body, op_cls, op_card.get("dimension_preserving"), op_card.get("bijective"), errors_after)
     repairs = inspect_repair_transition(prev_body, md_body, errors_before, errors_after) if (round_idx > 0 and prev_body) else []
+    primary_sid = aspects[0][1] if aspects else "draft_attempt"
+    primary_ex = aspects[0][4] if aspects else ""
 
-    with _WRITE_LOCK:
-        c = sqlite3.connect(str(NVME_OUTCOMES_DB))
-        primary_sid = aspects[0][1] if aspects else "draft_attempt"
-        primary_ex = aspects[0][4] if aspects else ""
-        c.execute("""
+    with PG.rw_conn() as conn:
+        cur = conn.cursor()
+        cur.execute("""
             INSERT INTO attempts (paper_id, stage, engineer, round, source_kind, stream, errors_before_json, errors_after_json,
                                   strategy_id, signature_json, attempt_excerpt, outcome, gate_version, memory_arm, ts)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,now())
         """, (
             paper_id, stage, engineer, round_idx, source_kind, stream,
             json.dumps(errors_before[:5]), json.dumps(errors_after[:5]),
             primary_sid, json.dumps({a[0]: a[3] for a in aspects}),
             primary_ex[:260], "WORKED" if passed else "DID_NOT_WORK",
-            GATE_VERSION, memory_arm, now_s,
+            GATE_VERSION, memory_arm,
         ))
         if round_idx == 0:
             for asp, sid, lbl, _, ex, asp_ok in aspects:
                 ctx = f"{asp}:{source_kind}" if asp != "op" else f"op:{stream}"
-                _upsert_stat(c, ctx, sid, lbl, asp_ok, ex, now_s)
+                _upsert_stat_pg(cur, ctx, sid, lbl, asp_ok, ex)
         for r_ctx, r_sid, r_lbl, r_ex, r_ok in repairs:
-            _upsert_stat(c, r_ctx, r_sid, r_lbl, r_ok, r_ex, now_s)
-        c.commit()
-        c.close()
-        _atomic_mirror_to_shm()
+            _upsert_stat_pg(cur, r_ctx, r_sid, r_lbl, r_ok, r_ex)
+        conn.commit()
 
 
 def format_r0_outcome_triad(stream: str, source_kind: str, min_n: int = 5) -> str:
-    """Return <=150-token empirical Clover Outcome Triad (`Attempted -> Worked vs Did Not Work`, `n >= 5`) for `r=0`!"""
-    db = _active_read_db()
-    if not db.is_file():
-        return ""
-    c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
     ctxs = [f"py:{source_kind}", f"cite:{source_kind}", f"num:{source_kind}", f"op:{stream}"]
     worked_lines, failed_lines = [], []
-    for ctx in ctxs:
-        rows = c.execute("""
-            SELECT attempt_label, attempts_n, worked_n, failed_n, beta_rate, failed_example
-            FROM strategy_stats WHERE context_key=? AND attempts_n >= ?
-            ORDER BY beta_rate DESC
-        """, (ctx, min_n)).fetchall()
-        if not rows:
-            continue
-        best = rows[0]
-        if best[2] > 0 and best[4] >= 0.75:
-            worked_lines.append(f"  + WORKED ({best[2]}/{best[1]}, {int(round(best[4]*100))}%): {best[0]}")
-        bad_cands = sorted([r for r in rows[1:] if r[3] >= 3 and r[4] <= best[4] - 0.10], key=lambda x: (-x[3], x[4]))
-        if bad_cands:
-            worst = bad_cands[0]
-            ex_s = f" [e.g. `{worst[5][:75]}`]" if worst[5] else ""
-            failed_lines.append(f"  - DID NOT WORK ({worst[3]}/{worst[1]} failed, {int(round((worst[3]/worst[1])*100))}% fail): {worst[0]}{ex_s}")
-    c.close()
+    with PG.ro_conn() as conn:
+        cur = conn.cursor()
+        for ctx in ctxs:
+            cur.execute("""
+                SELECT attempt_label, attempts_n, worked_n, failed_n, beta_rate, failed_example
+                FROM strategy_stats WHERE context_key = %s AND attempts_n >= %s
+                ORDER BY beta_rate DESC
+            """, (ctx, min_n))
+            rows = cur.fetchall()
+            if not rows:
+                continue
+            best = rows[0]
+            if best[2] > 0 and best[4] >= 0.75:
+                worked_lines.append(f"  + WORKED ({best[2]}/{best[1]}, {int(round(best[4]*100))}%): {best[0]}")
+            bad_cands = sorted([r for r in rows[1:] if r[3] >= 3 and r[4] <= best[4] - 0.10], key=lambda x: (-x[3], x[4]))
+            if bad_cands:
+                worst = bad_cands[0]
+                ex_s = f" [e.g. `{worst[5][:75]}`]" if worst[5] else ""
+                failed_lines.append(f"  - DID NOT WORK ({worst[3]}/{worst[1]} failed, {int(round((worst[3]/worst[1])*100))}% fail): {worst[0]}{ex_s}")
     if not worked_lines and not failed_lines:
         return ""
     out = [f"EMPIRICAL TEAM OUTCOME MEMORY (`{source_kind}` / `{stream}`, min n>={min_n}):"]
@@ -331,105 +239,23 @@ def format_r0_outcome_triad(stream: str, source_kind: str, min_n: int = 5) -> st
     return "\n".join(out)
 
 
-def format_repair_outcome_triad(current_errors: list[str], min_n: int = 3) -> str:
-    """For `r >= 1` Stage-5B revision: show which repair attempts WORKED vs DID NOT WORK on these exact error codes!"""
-    db = _active_read_db()
-    if not db.is_file() or not current_errors:
+def format_repair_outcome_triad(current_errors: list[str], min_n: int = 2) -> str:
+    if not current_errors:
         return ""
-    c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
-    lines = []
-    seen = set()
-    for raw_e in current_errors[:3]:
-        eb = raw_e.split(":")[0]
-        if eb in seen:
-            continue
-        seen.add(eb)
-        rows = c.execute("""
-            SELECT attempt_label, attempts_n, worked_n, failed_n, beta_rate
-            FROM strategy_stats WHERE context_key=? AND attempts_n >= ?
-            ORDER BY beta_rate DESC
-        """, (f"repair:{eb}", min_n)).fetchall()
-        for lbl, an, wn, fn, br in rows[:2]:
-            tag = "WORKED" if br >= 0.6 else "DID NOT WORK"
-            lines.append(f"  * [{eb}] {tag} ({wn}/{an} passed, {fn}/{an} failed): {lbl}")
-    c.close()
+    lines, seen = [], set()
+    with PG.ro_conn() as conn:
+        cur = conn.cursor()
+        for raw_e in current_errors[:3]:
+            eb = raw_e.split(":")[0]
+            if eb in seen:
+                continue
+            seen.add(eb)
+            cur.execute("""
+                SELECT attempt_label, attempts_n, worked_n, failed_n, beta_rate
+                FROM strategy_stats WHERE context_key = %s AND attempts_n >= %s
+                ORDER BY beta_rate DESC LIMIT 2
+            """, (f"repair:{eb}", min_n))
+            for lbl, an, wn, fn, br in cur.fetchall():
+                tag = "WORKED" if br >= 0.6 else "DID NOT WORK"
+                lines.append(f"  * [{eb}] {tag} ({wn}/{an} passed, {fn}/{an} failed): {lbl}")
     return ("EMPIRICAL STAGE-5B REPAIR OUTCOMES FROM PRIOR ATTEMPTS:\n" + "\n".join(lines)) if lines else ""
-
-
-def bootstrap_from_real_corpus() -> dict[str, Any]:
-    """Mine real `attempts` & `strategy_stats` from existing sealed `streams/*/*.md` + `quarantine/*.md` on disk!"""
-    ensure_schema()
-    with _WRITE_LOCK:
-        c = sqlite3.connect(str(NVME_OUTCOMES_DB))
-        existing = c.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
-        c.close()
-    if existing > 50:
-        return {"already_bootstrapped": existing}
-
-    import yaml
-    n_trusted, n_quar = 0, 0
-    # 1. Real passed papers on main
-    for mp in sorted((REPO_ROOT / "streams").rglob("*.md")):
-        if mp.name == "CONTEXT.md":
-            continue
-        raw = mp.read_text(encoding="utf-8", errors="replace")
-        if not raw.startswith("---\n"):
-            continue
-        parts = raw.split("\n---\n", 1)
-        if len(parts) != 2:
-            continue
-        try:
-            fm = yaml.safe_load(parts[0][4:]) or {}
-        except Exception:
-            continue
-        body = parts[1]
-        pid = str(fm.get("id") or mp.stem)
-        stream = mp.parent.name
-        sk = "ncbi_bioc" if pid.startswith("PMC-") else ("arxiv_html" if pid.startswith("ARXIV-") else "oa_pdf")
-        record_round_outcome(
-            paper_id=pid, stage="bootstrap_trusted", engineer="corpus", round_idx=0,
-            source_kind=sk, stream=stream, md_body=body, op_obj=fm,
-            errors_before=[], errors_after=[], passed=True, memory_arm="historical",
-        )
-        n_trusted += 1
-
-    # 2. Real failed/quarantined attempts (`quarantine/*.md` + `*.errors.json`, excluding obsolete pre-v2.1 false positives)
-    obsolete_codes = {"auditor_faithfulness_below_4", "critic_clarity_below_4"}
-    for ep in sorted((REPO_ROOT / "quarantine").glob("*.errors.json")):
-        pid = ep.name.replace(".errors.json", "")
-        mp = REPO_ROOT / "quarantine" / f"{pid}.md"
-        if not mp.is_file():
-            continue
-        try:
-            er = json.loads(ep.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        errs = list(er.get("errors") or [])
-        if not errs:
-            continue
-        raw = mp.read_text(encoding="utf-8", errors="replace")
-        parts = raw.split("\n---\n", 1) if raw.startswith("---\n") else ["", raw]
-        try:
-            fm = yaml.safe_load(parts[0][4:]) if len(parts) == 2 else {}
-        except Exception:
-            fm = {}
-        streams = (fm or {}).get("streams") or ["physics"]
-        stream = streams[0] if isinstance(streams, list) and streams else "physics"
-        sk = "ncbi_bioc" if pid.startswith("PMC-") else ("arxiv_html" if pid.startswith("ARXIV-") else "oa_pdf")
-        record_round_outcome(
-            paper_id=pid, stage="bootstrap_quarantine", engineer="corpus", round_idx=0,
-            source_kind=sk, stream=stream, md_body=parts[-1], op_obj=fm or {},
-            errors_before=[], errors_after=errs, passed=False, memory_arm="historical",
-        )
-        n_quar += 1
-
-    return {"bootstrapped_trusted": n_trusted, "bootstrapped_quarantined": n_quar}
-
-
-if __name__ == "__main__":
-    res = bootstrap_from_real_corpus()
-    print("BOOTSTRAP:", res)
-    print("\n--- SAMPLE r=0 OUTCOME TRIAD (oa_pdf / physics) ---")
-    print(format_r0_outcome_triad("physics", "oa_pdf", min_n=5))
-    print("\n--- SAMPLE r=0 OUTCOME TRIAD (arxiv_html / mathematics) ---")
-    print(format_r0_outcome_triad("mathematics", "arxiv_html", min_n=5))

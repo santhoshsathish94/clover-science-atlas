@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sqlite3
+import pg_atlas as PG
 import subprocess
 import sys
 from collections import defaultdict
@@ -68,12 +69,7 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
     out_dir.mkdir(parents=True, exist_ok=True)
     gates_dir = repo_root / "gates"
     head_sha = subprocess.check_output(["git", "-C", str(repo_root), "rev-parse", "HEAD"], text=True).strip()
-    tmp_db = out_dir / "science_graph.tmp.sqlite3"
-    final_db = out_dir / "science_graph.sqlite3"
-    if tmp_db.exists():
-        tmp_db.unlink()
-
-    conn = sqlite3.connect(str(tmp_db))
+    conn = sqlite3.connect(":memory:")
     conn.executescript("""
         PRAGMA page_size = 4096;
         CREATE TABLE nodes (
@@ -459,19 +455,44 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
     n_edges = conn.execute("SELECT COUNT(*) FROM edges").fetchone()[0]
     n_failed = conn.execute("SELECT COUNT(*) FROM failed_attempts").fetchone()[0]
     n_hyps = conn.execute("SELECT COUNT(*) FROM hypotheses WHERE status != 'pruned_low_signal'").fetchone()[0]
+
+    # Sync incrementally into PostgreSQL 16 (`INSERT ... ON CONFLICT DO UPDATE` — NO TRUNCATE, zero reader lock!)
+    PG.init_pg_schema()
+    node_rows = conn.execute("SELECT id,kind,title,year,streams_json,solved_by,epistemic_status,distillation_status,license,source_sha256,path,one_sentence_insight,summary,operator_json FROM nodes").fetchall()
+    ps_rows   = conn.execute("SELECT problem_id,stream,objects,unknown,constraints,objective,regime,invariants FROM problem_structures").fetchall()
+    ed_rows   = conn.execute("SELECT src,rel,dst,meta_json FROM edges").fetchall()
+    fa_rows   = conn.execute("SELECT id,problem_id,stream,approach,operator_class,failure_class,why_it_failed,span FROM failed_attempts").fetchall()
+    oi_rows   = conn.execute("SELECT problem_id,stream,operator_class,requires_json,produces_json,conflicts_with_json FROM operator_interfaces").fetchall()
+    hy_rows   = conn.execute("SELECT id,title,source_ids_json,streams_json,operator_class,structural_alignment_json,slot_match_score,prediction,test_protocol,test_result_json,prior_art_json,triviality_assessment,status FROM hypotheses WHERE status != 'pruned_low_signal'").fetchall()
+    ts_rows   = conn.execute("SELECT id,hypothesis_id,exit_code,stdout,executed_at FROM tests").fetchall()
+    gr_rows   = conn.execute("SELECT id,md_sha256,source_sha256,epistemic_status,auditor_score,critic_score,sympy_checks_passed,verified_at FROM gate_records").fetchall()
     conn.close()
 
-    if final_db.exists():
-        final_db.unlink()
-    tmp_db.rename(final_db)
-    shm_dir = Path("/dev/shm/clover-memory")
-    shm_dir.mkdir(parents=True, exist_ok=True)
-    shm_tmp = shm_dir / f"science_graph.{os.getpid()}.tmp.sqlite3"
-    __import__("shutil").copy2(final_db, shm_tmp)
-    shm_tmp.replace(shm_dir / "science_graph.sqlite3")
+    with PG.rw_conn() as pg:
+        cur = pg.cursor()
+        for tbl, cols, pk_cols, rows_data in [
+            ("nodes", ["id","kind","title","year","streams_json","solved_by","epistemic_status","distillation_status","license","source_sha256","path","one_sentence_insight","summary","operator_json"], ["id"], node_rows),
+            ("problem_structures", ["problem_id","stream","objects","unknown","constraints","objective","regime","invariants"], ["problem_id"], ps_rows),
+            ("edges", ["src","rel","dst","meta_json"], ["src","rel","dst"], ed_rows),
+            ("failed_attempts", ["id","problem_id","stream","approach","operator_class","failure_class","why_it_failed","span"], ["id"], fa_rows),
+            ("operator_interfaces", ["problem_id","stream","operator_class","requires_json","produces_json","conflicts_with_json"], ["problem_id"], oi_rows),
+            ("hypotheses", ["id","title","source_ids_json","streams_json","operator_class","structural_alignment_json","slot_match_score","prediction","test_protocol","test_result_json","prior_art_json","triviality_assessment","status"], ["id"], hy_rows),
+            ("tests", ["id","hypothesis_id","exit_code","stdout","executed_at"], ["id"], ts_rows),
+            ("gate_records", ["id","md_sha256","source_sha256","epistemic_status","auditor_score","critic_score","sympy_checks_passed","verified_at"], ["id"], gr_rows),
+        ]:
+            phs = ",".join(["%s"] * len(cols))
+            upd = ",".join(f"{c}=EXCLUDED.{c}" for c in cols if c not in pk_cols)
+            sql = f"INSERT INTO {tbl} ({','.join(cols)}) VALUES ({phs}) ON CONFLICT ({','.join(pk_cols)}) " + (f"DO UPDATE SET {upd}" if upd else "DO NOTHING")
+            if rows_data:
+                cur.executemany(sql, rows_data)
+            if len(pk_cols) == 1 and rows_data:
+                cur.execute(f"DELETE FROM {tbl} WHERE {pk_cols[0]} != ALL(%s)", ([r[0] for r in rows_data],))
+        pg.commit()
 
+    graph_digest = hashlib.sha256(json.dumps([r[0] for r in sorted(gr_rows)]).encode("utf-8")).hexdigest()
     manifest = {
         "schema_version": SCHEMA["schema_version"],
+        "backend": "postgresql-16-mvcc",
         "git_main_sha": head_sha,
         "trusted_distilled_files": n_trusted,
         "rejected_unsealed_files": len(rejected_files),
@@ -479,7 +500,7 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
         "total_graph_edges": n_edges,
         "failed_attempts_indexed": n_failed,
         "hypotheses_tracked": n_hyps,
-        "sqlite_sha256": hashlib.sha256(final_db.read_bytes()).hexdigest(),
+        "graph_gate_sha256": graph_digest,
     }
     (out_dir / "manifest.build.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return manifest

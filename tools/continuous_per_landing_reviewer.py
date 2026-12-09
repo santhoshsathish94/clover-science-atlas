@@ -21,7 +21,8 @@ import json
 import os
 import re
 import resource
-import sqlite3
+import pg_atlas as PG
+import macro_pattern_cycle as MACRO
 import subprocess
 import sys
 import tempfile

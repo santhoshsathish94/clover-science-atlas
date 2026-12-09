@@ -16,7 +16,8 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
-import sqlite3
+import pg_atlas as PG
+from psycopg.rows import dict_row
 import subprocess
 import sys
 from pathlib import Path
@@ -33,8 +34,9 @@ def _toks(s: str) -> set[str]:
 
 
 def query_8step_for_problem(problem_description: str, top_k: int = 5, db_path: Path = DB_PATH) -> dict[str, Any]:
-    conn = sqlite3.connect(str(db_path))
-    conn.row_factory = sqlite3.Row
+    _cm = PG.ro_conn()
+    conn = _cm.__enter__()
+    conn.row_factory = dict_row
     q_words = _toks(problem_description)
 
     # Step 1 & 2: Match against `problem_structures` across all streams by structural shape
@@ -95,7 +97,7 @@ def query_8step_for_problem(problem_description: str, top_k: int = 5, db_path: P
                     "matched_interface_tokens": sorted(bridge)[:8],
                 })
 
-    conn.close()
+    _cm.__exit__(None, None, None)
     return {
         "step1_query_tokens": sorted(q_words),
         "step2_similar_problem_structures": similar,

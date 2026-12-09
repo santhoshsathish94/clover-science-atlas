@@ -24,7 +24,6 @@ import hashlib
 import json
 import os
 import re
-import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -45,7 +44,9 @@ import verify_trusted_gate as VG
 import compile_science_graph as CG
 import clover_discovery_engine as DE
 import atlas_shm_memory as MEM
+import pg_atlas as PG
 import clover_outcome_memory as OUTCOME
+import macro_pattern_cycle as MACRO
 
 QUEUE_DB = Path("/mnt/nvme1/atlas-sources/queue.sqlite3")
 ITEMS_DIR = Path("/mnt/nvme1/atlas-sources/items")
@@ -297,38 +298,23 @@ def append_per_work_growth(state: TeamState, dom_eid: str, stream: str, item_id:
     return
 
 
-def claim_next_stream_item(state: TeamState, stream: str) -> tuple[str, dict[str, Any], dict[str, Any]] | None:
-    """Atomically claim the next ready item in `stream` that passes Pillar-1 Canonical Identity pre-check!"""
-    while not state.stop_event.is_set():
-        with state.db_lock:
-            conn = sqlite3.connect(str(QUEUE_DB))
-            prio = PRIORITY_LANDMARKS.get(stream, [])
-            picked_row = None
-            for pid in prio:
-                r = conn.execute("SELECT id, solved_by FROM tasks WHERE id=? AND stream=? AND status='ready'", (pid, stream)).fetchone()
-                if r:
-                    picked_row = r
-                    break
-            if not picked_row:
-                picked_row = conn.execute(
-                    "SELECT id, solved_by FROM tasks WHERE stream=? AND status IN ('ready', 'ready_salvage') AND n_spans >= 12 ORDER BY CASE WHEN status='ready' THEN 0 ELSE 1 END, field_pct DESC, n_spans DESC LIMIT 1",
-                    (stream,),
-                ).fetchone()
-            if not picked_row:
-                conn.close()
-                return None
-            tid, solved_by = picked_row
-            conn.execute("UPDATE tasks SET status='in_progress' WHERE id=?", (tid,))
-            conn.commit()
-            conn.close()
+def _pg_set_task_status(tid: str, new_status: str) -> None:
+    with PG.rw_conn() as conn:
+        conn.cursor().execute("UPDATE tasks SET status=%s, lease_until=NULL, updated_at=now() WHERE id=%s", (new_status, tid))
+        conn.commit()
 
+
+def claim_next_stream_item(state: TeamState, stream: str) -> tuple[str, dict[str, Any], dict[str, Any]] | None:
+    """Atomically claim the next ready item in `stream` via PostgreSQL `FOR UPDATE SKIP LOCKED` + lease!"""
+    while not state.stop_event.is_set():
+        prio = list(PRIORITY_LANDMARKS.get(stream, []))
+        picked = PG.claim_task_skip_locked(stream, worker_tag=threading.current_thread().name, priority_ids=prio, lease_minutes=14)
+        if not picked:
+            return None
+        tid, solved_by = picked
         sp_file = ITEMS_DIR / f"{tid}.json"
         if not sp_file.is_file():
-            with state.db_lock:
-                conn = sqlite3.connect(str(QUEUE_DB))
-                conn.execute("UPDATE tasks SET status='missing_file' WHERE id=?", (tid,))
-                conn.commit()
-                conn.close()
+            _pg_set_task_status(tid, "missing_file")
             continue
 
         item_data = json.loads(sp_file.read_text(encoding="utf-8"))
@@ -339,11 +325,7 @@ def claim_next_stream_item(state: TeamState, stream: str) -> tuple[str, dict[str
             canon = {"fetched": False}
 
         if not canon.get("fetched") or canon.get("is_retracted") or len(spans) < 10:
-            with state.db_lock:
-                conn = sqlite3.connect(str(QUEUE_DB))
-                conn.execute("UPDATE tasks SET status='quarantined_identity' WHERE id=?", (tid,))
-                conn.commit()
-                conn.close()
+            _pg_set_task_status(tid, "quarantined_identity")
             state.counters["quarantined_pre_identity"] += 1
             continue
 
@@ -353,11 +335,7 @@ def claim_next_stream_item(state: TeamState, stream: str) -> tuple[str, dict[str
         hd_w = {w for w in VG.WORD_RE.findall(head_text) if w not in VG.STOPWORDS}
         hit = max((len(ct_w & hd_w) / max(1, len(ct_w))) if ct_w else 0.0, (len(ab_w & hd_w) / max(1, len(ab_w))) if ab_w else 0.0)
         if hit < 0.40:
-            with state.db_lock:
-                conn = sqlite3.connect(str(QUEUE_DB))
-                conn.execute("UPDATE tasks SET status='quarantined_span_mismatch' WHERE id=?", (tid,))
-                conn.commit()
-                conn.close()
+            _pg_set_task_status(tid, "quarantined_span_mismatch")
             state.counters["quarantined_span_mismatch"] += 1
             continue
 
@@ -540,11 +518,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
     )
     tri, m_tri = call_yaml_role(state, "eng-11", tri_prompt, session_id=f"v21_tri_{tid}", max_tokens=500, pool_candidates=["eng-11", "eng-09", "eng-17"] + list(state.fleet.eng_info.keys()))
     if not tri.get("accept") or str(tri.get("contribution_type") or "").upper() in V0.SCHEMA["rejected_contribution_types"]:
-        with state.db_lock:
-            conn = sqlite3.connect(str(QUEUE_DB))
-            conn.execute("UPDATE tasks SET status='rejected_triage' WHERE id=?", (tid,))
-            conn.commit()
-            conn.close()
+        _pg_set_task_status(tid, "rejected_triage")
         state.counters["rejected_triage"] += 1
         append_per_work_growth(state, dom_eid, stream, tid, "rejected_triage", f"eng-11 rejected ({tri.get('contribution_type')}): {str(tri.get('reason',''))[:140]}")
         state.log_landing({"id": tid, "stream": stream, "status": "rejected_triage", "reason": tri.get("reason")})
@@ -865,11 +839,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
                 f"feat({stream}): promote 4-pillar trusted {tid} ({canon['canonical_title'][:54]})\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
             )
             print(f"[PROMOTED ✅] {stream:18s} | {tid:16s} | arm={ab_arm[:9]} | main@{main_sha[:8]} | trusted_files={manifest['trusted_distilled_files']} | nodes={manifest['total_graph_nodes']}", flush=True)
-            with state.db_lock:
-                conn = sqlite3.connect(str(QUEUE_DB))
-                conn.execute("UPDATE tasks SET status='trusted' WHERE id=?", (tid,))
-                conn.commit()
-                conn.close()
+            _pg_set_task_status(tid, "trusted")
             with state.telemetry_lock:
                 state.counters["trusted"] += 1
                 state.eng_metrics[dom_eid]["completed_items"] += 1
@@ -943,11 +913,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
     q_path.parent.mkdir(parents=True, exist_ok=True)
     q_path.write_text(staged_md, encoding="utf-8")
     (REPO_ROOT / "quarantine" / f"{tid}.errors.json").write_text(json.dumps(gate_res, indent=2), encoding="utf-8")
-    with state.db_lock:
-        conn = sqlite3.connect(str(QUEUE_DB))
-        conn.execute("UPDATE tasks SET status='quarantined_gate' WHERE id=?", (tid,))
-        conn.commit()
-        conn.close()
+    _pg_set_task_status(tid, "quarantined_gate")
     state.counters["quarantined_gate"] += 1
     append_per_work_growth(state, dom_eid, stream, tid, "quarantined", f"Quarantined on {gate_res.get('errors',[])[:3]} — avoid ungrounded glosses/untagged lines!")
     state.log_landing({
@@ -968,11 +934,7 @@ def stream_worker_loop(state: TeamState, stream: str, dom_eid: str) -> None:
         try:
             process_one_item(state, stream, dom_eid, tid, item_data, canon)
         except Exception as exc:
-            with state.db_lock:
-                conn = sqlite3.connect(str(QUEUE_DB))
-                conn.execute("UPDATE tasks SET status='error_retryable' WHERE id=?", (tid,))
-                conn.commit()
-                conn.close()
+            _pg_set_task_status(tid, "error_retryable")
             state.counters["errors"] += 1
             state.log_landing({"id": tid, "stream": stream, "status": "error", "dom_eid": dom_eid, "error": str(exc)[:300]})
 
@@ -985,26 +947,30 @@ def discovery_scout_loop(state: TeamState) -> None:
             state.last_scout_at_trusted = cur_t
             try:
                 DE.run_builtin_hypothesis_tests()
-                _gdb = MEM.SHM_DB if MEM.SHM_DB.is_file() else (GRAPH_DIR / "science_graph.sqlite3")
-                conn = sqlite3.connect(f"file:{_gdb}?mode=ro", uri=True, timeout=15.0)
-                rows = conn.execute("SELECT id, title, streams_json, one_sentence_insight, operator_json FROM nodes WHERE kind='solved_problem' ORDER BY rowid DESC LIMIT 24").fetchall()
-                hyps = conn.execute("SELECT id, title, slot_match_score, status FROM hypotheses ORDER BY slot_match_score DESC LIMIT 12").fetchall()
-                conn.close()
+                with PG.ro_conn() as conn:
+                    cur = conn.cursor()
+                    rows = cur.execute("SELECT id, title, streams_json, one_sentence_insight, operator_json FROM nodes WHERE kind='solved_problem' ORDER BY id DESC LIMIT 24").fetchall()
+                    hyps = cur.execute("SELECT id, title, slot_match_score, status FROM hypotheses WHERE status != 'pruned_low_signal' ORDER BY slot_match_score DESC LIMIT 12").fetchall()
                 cards_summary = "\n".join(
-                    f"- {r[0]} {r[2]}: {r[3]} | op={json.loads(r[4]).get('operator_class')} | inv={str(json.loads(r[4]).get('invariant_exploited'))[:120]}"
+                    f"- {r[0]} {r[2]}: {r[3]} | op={json.loads(r[4] or '{}').get('operator_class')} | inv={str(json.loads(r[4] or '{}').get('invariant_exploited'))[:120]}"
                     for r in rows
                 )
+                macro_ctx = MACRO.format_scout_macro_context()
                 prompt = (
+                    (f"{macro_ctx}\n\n" if macro_ctx else "") +
                     f"Trusted Atlas Snapshot ({cur_t} verified solved breakthroughs):\n{cards_summary}\n\n"
                     f"Current Candidate/Tested Hypotheses:\n{json.dumps(hyps, indent=2)}\n\n"
-                    "Propose up to 2 rigorous cross-stream `candidate_analogy` hypotheses ONLY where all 5 operator slots align (explicitly reject false surface analogies!), "
-                    "and specify a concrete `sympy`/`numpy` falsification test for each in Markdown."
+                    "Propose up to 2 rigorous cross-stream `candidate_analogy` hypotheses ONLY where all 5 operator slots align (explicitly reject false surface analogies and NEVER repeat any `[math_falsified]` analogy listed above!). "
+                    "For EACH hypothesis, include ONE self-contained ```python\n# [d:xstream_test]\nimport numpy as np\n...\nassert ...\n``` falsification script using ONLY `numpy`/`sympy`/stdlib (NO `scipy`!) that tests both the invariant AND where it breaks."
                 )
-                scout_md, _ = call_role(state, "eng-19", [{"role": "user", "content": prompt}], session_id=f"scout_{cur_t}", max_tokens=1800, pool_candidates=["eng-19"])
+                scout_md, _ = call_role(state, "eng-19", [{"role": "user", "content": prompt}], session_id=f"scout_{cur_t}", max_tokens=1900, pool_candidates=["eng-19"])
                 out_p = REPO_ROOT / "patterns" / "candidates" / f"scout-snapshot-{cur_t:04d}.md"
                 out_p.parent.mkdir(parents=True, exist_ok=True)
                 with state.git_lock:
                     out_p.write_text(scout_md + "\n", encoding="utf-8")
+                # Close the Macro Clover Cycle immediately: execute sandbox falsification & record Outcome -> PostgreSQL Growth!
+                pid_s, rung_s, ev_s = MACRO.evaluate_scout_snapshot(out_p)
+                print(f"[MACRO CYCLE] {pid_s} -> rung={rung_s} ({ev_s[:100]})", flush=True)
                 state.counters["scout_snapshots"] += 1
                 state.write_status_snapshot()
             except Exception as exc:
@@ -1051,12 +1017,8 @@ def run_live_planted_canary_check(state: TeamState, tag: str = "startup") -> Non
 
 
 def check_operator_concentration() -> dict[str, Any]:
-    db = MEM.SHM_DB if MEM.SHM_DB.is_file() else (GRAPH_DIR / "science_graph.sqlite3")
-    if not db.is_file():
-        return {}
-    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=15.0)
-    rows = conn.execute("SELECT operator_json FROM nodes WHERE kind='solved_problem'").fetchall()
-    conn.close()
+    with PG.ro_conn() as conn:
+        rows = conn.cursor().execute("SELECT operator_json FROM nodes WHERE kind='solved_problem'").fetchall()
     total = len(rows)
     if total < 12:
         return {"total_trusted": total, "alerts": []}
@@ -1073,10 +1035,9 @@ def main() -> None:
     args = ap.parse_args()
 
     # Recover any stale in_progress items from interrupted run
-    conn_init = sqlite3.connect(str(QUEUE_DB))
-    conn_init.execute("UPDATE tasks SET status='ready' WHERE status='in_progress'")
-    conn_init.commit()
-    conn_init.close()
+    with PG.rw_conn() as conn_init:
+        conn_init.cursor().execute("UPDATE tasks SET status='ready', lease_until=NULL WHERE status='in_progress'")
+        conn_init.commit()
 
     fleet = P.FleetManager()
     fleet.setup_tunnels_and_keys()
@@ -1089,15 +1050,14 @@ def main() -> None:
     def fair_work_stealing_loop(worker_idx: int) -> None:
         while not state.stop_event.is_set():
             # Pick stream with fewest (trusted + in_progress) that still has ready items (so physics & lagging streams go first!)
-            with state.db_lock:
-                conn = sqlite3.connect(str(QUEUE_DB))
-                rows = conn.execute("""
+            with PG.ro_conn() as conn:
+                rows = conn.cursor().execute("""
                     SELECT stream,
                            SUM(CASE WHEN status IN ('trusted','in_progress') THEN 1 ELSE 0 END) AS active_or_done,
                            SUM(CASE WHEN status IN ('ready','ready_salvage') THEN 1 ELSE 0 END) AS rdy
-                    FROM tasks GROUP BY stream HAVING rdy > 0 ORDER BY active_or_done ASC, rdy DESC
+                    FROM tasks GROUP BY stream HAVING SUM(CASE WHEN status IN ('ready','ready_salvage') THEN 1 ELSE 0 END) > 0
+                    ORDER BY active_or_done ASC, rdy DESC
                 """).fetchall()
-                conn.close()
             if not rows:
                 time.sleep(4)
                 continue
@@ -1111,11 +1071,7 @@ def main() -> None:
             try:
                 process_one_item(state, chosen_stream, dom_eid, tid, item_data, canon)
             except Exception as exc:
-                with state.db_lock:
-                    conn = sqlite3.connect(str(QUEUE_DB))
-                    conn.execute("UPDATE tasks SET status='error_retryable' WHERE id=?", (tid,))
-                    conn.commit()
-                    conn.close()
+                _pg_set_task_status(tid, "error_retryable")
                 state.counters["errors"] += 1
                 state.log_landing({"id": tid, "stream": chosen_stream, "status": "error", "dom_eid": dom_eid, "error": str(exc)[:300]})
 
@@ -1156,10 +1112,8 @@ def main() -> None:
 
     try:
         while not state.stop_event.is_set():
-            with state.db_lock:
-                conn = sqlite3.connect(str(QUEUE_DB))
-                rem = conn.execute("SELECT COUNT(*) FROM tasks WHERE status IN ('ready', 'ready_salvage', 'in_progress')").fetchone()[0]
-                conn.close()
+            with PG.ro_conn() as conn:
+                rem = conn.cursor().execute("SELECT COUNT(*) FROM tasks WHERE status IN ('ready', 'ready_salvage', 'in_progress')").fetchone()[0]
             if rem == 0:
                 print("[async-team] Queue exhausted!", flush=True)
                 break

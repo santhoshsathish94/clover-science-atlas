@@ -24,7 +24,7 @@ import io
 import json
 import queue
 import re
-import sqlite3
+import pg_atlas as PG
 import sys
 import threading
 import time
@@ -77,17 +77,7 @@ DB_LOCK = threading.Lock()
 def ensure_schema() -> None:
     ITEMS_DIR.mkdir(parents=True, exist_ok=True)
     CANON_DIR.mkdir(parents=True, exist_ok=True)
-    with DB_LOCK:
-        c = sqlite3.connect(str(QUEUE_DB))
-        cols = {r[1] for r in c.execute("PRAGMA table_info(tasks)").fetchall()}
-        if "selection_tier" not in cols:
-            c.execute("ALTER TABLE tasks ADD COLUMN selection_tier TEXT DEFAULT 'exploratory_valid'")
-        if "fwci" not in cols:
-            c.execute("ALTER TABLE tasks ADD COLUMN fwci REAL DEFAULT 0.0")
-        if "field_pct" not in cols:
-            c.execute("ALTER TABLE tasks ADD COLUMN field_pct REAL DEFAULT 0.0")
-        c.commit()
-        c.close()
+    PG.init_pg_schema()
 
 
 def _chunk_paragraphs_to_spans(paras: list[str], max_spans: int = 52) -> list[dict[str, Any]]:
@@ -270,12 +260,10 @@ class RankedHarvester:
         self._load_seen()
 
     def _load_seen(self) -> None:
-        with DB_LOCK:
-            c = sqlite3.connect(str(QUEUE_DB))
-            for iid, ttl in c.execute("SELECT id, title FROM tasks"):
+        with PG.ro_conn() as conn:
+            for iid, ttl in conn.cursor().execute("SELECT id, title FROM tasks").fetchall():
                 self.seen_ids.add(str(iid))
                 self.seen_titles.add(re.sub(r"[^a-z0-9]+", " ", str(ttl or "").lower()).strip()[:68])
-            c.close()
 
     def _enqueue_verified(self, cand: dict[str, Any], spans: list[dict[str, Any]], source_url: str, source_tier: str) -> bool:
         iid = cand["id"]
@@ -306,14 +294,12 @@ class RankedHarvester:
         }
         (ITEMS_DIR / f"{iid}.json").write_text(json.dumps(item_obj, ensure_ascii=False), encoding="utf-8")
 
-        with DB_LOCK:
-            c = sqlite3.connect(str(QUEUE_DB))
-            c.execute(
-                "INSERT OR IGNORE INTO tasks (id, stream, title, year, solved_by, source_tier, source_url, n_spans, depth, status, selection_tier, fwci, field_pct) VALUES (?,?,?,?,?,?,?,?,0,'ready',?,?,?)",
+        with PG.rw_conn() as conn:
+            conn.cursor().execute(
+                "INSERT INTO tasks (id, stream, title, year, solved_by, source_tier, source_url, n_spans, depth, status, selection_tier, fwci, field_pct) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,0,'ready',%s,%s,%s) ON CONFLICT (id) DO NOTHING",
                 (iid, cand["stream"], title, cand["year"], cand["solved_by"], source_tier, source_url, len(spans), cand["selection_tier"], cand["fwci"], cand["field_pct"]),
             )
-            c.commit()
-            c.close()
+            conn.commit()
         print(f"[+READY {cand['stream']:18s}] {iid:16s} ({cand['selection_tier']}, pct={cand['field_pct']:.3f}, spans={len(spans)}) {title[:52]}", flush=True)
         return True
 
@@ -356,10 +342,8 @@ class RankedHarvester:
             time.sleep(0.25)
 
     def discover_for_stream(self, stream: str) -> int:
-        with DB_LOCK:
-            c = sqlite3.connect(str(QUEUE_DB))
-            cur_rdy = c.execute("SELECT COUNT(*) FROM tasks WHERE stream=? AND status='ready'", (stream,)).fetchone()[0]
-            c.close()
+        with PG.ro_conn() as conn:
+            cur_rdy = conn.cursor().execute("SELECT COUNT(*) FROM tasks WHERE stream=%s AND status='ready'", (stream,)).fetchone()[0]
         if cur_rdy >= self.target_per_stream:
             return 0
 
@@ -462,10 +446,8 @@ class RankedHarvester:
 
         while True:
             # Always refill lowest-ready streams first (medicine & neuroscience first!)
-            with DB_LOCK:
-                c = sqlite3.connect(str(QUEUE_DB))
-                rdy_map = dict(c.execute("SELECT stream, COUNT(*) FROM tasks WHERE status='ready' GROUP BY stream").fetchall())
-                c.close()
+            with PG.ro_conn() as conn:
+                rdy_map = dict(conn.cursor().execute("SELECT stream, COUNT(*) FROM tasks WHERE status='ready' GROUP BY stream").fetchall())
             ordered_streams = sorted(STREAM_OA_FILTERS.keys(), key=lambda s: rdy_map.get(s, 0))
             added_any = 0
             for st in ordered_streams:

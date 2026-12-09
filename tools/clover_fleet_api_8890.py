@@ -14,7 +14,7 @@ from __future__ import annotations
 import concurrent.futures
 import hashlib
 import json
-import sqlite3
+import pg_atlas as PG
 import subprocess
 import sys
 import threading
@@ -247,11 +247,9 @@ class FleetCoordinator:
         }
 
     def fleet_metrics_snapshot(self) -> dict[str, Any]:
-        q_stats = {}
-        if QUEUE_DB.is_file():
-            c = sqlite3.connect(f"file:{QUEUE_DB}?mode=ro", uri=True)
-            q_stats = dict(c.execute("SELECT status, COUNT(*) FROM tasks GROUP BY status").fetchall())
-            c.close()
+        with PG.ro_conn() as conn:
+            q_stats = dict(conn.cursor().execute("SELECT status, COUNT(*) FROM tasks GROUP BY status").fetchall())
+            macro_stats = dict(conn.cursor().execute("SELECT epistemic_rung, COUNT(*) FROM macro_pattern_outcomes GROUP BY epistemic_rung").fetchall())
 
         manifest = {}
         mf = GRAPH_DIR / "manifest.build.json"
@@ -303,7 +301,8 @@ class FleetCoordinator:
             },
             "queue_counts": q_stats,
             "trusted_graph_manifest": manifest,
-            "shm_memory_bytes": MEM.SHM_DB.stat().st_size if MEM.SHM_DB.is_file() else 0,
+            "database_backend": "postgresql-16-mvcc-16gb-ram",
+            "macro_pattern_rungs": macro_stats,
             "recent_25_trusted_wall_s": {
                 "count": len(recent_walls),
                 "p50_s": recent_walls[len(recent_walls) // 2] if recent_walls else None,
@@ -398,9 +397,8 @@ class FleetHandler(BaseHTTPRequestHandler):
                 if nm == "fleet_status":
                     out = FLEET.fleet_metrics_snapshot()
                 elif nm == "queue_status":
-                    c = sqlite3.connect(f"file:{QUEUE_DB}?mode=ro", uri=True)
-                    rows = c.execute("SELECT stream, status, COUNT(*) FROM tasks GROUP BY stream, status ORDER BY stream").fetchall()
-                    c.close()
+                    with PG.ro_conn() as conn:
+                        rows = conn.cursor().execute("SELECT stream, status, COUNT(*) FROM tasks GROUP BY stream, status ORDER BY stream").fetchall()
                     out = {"rows": rows}
                 elif nm == "memory_recall":
                     out = MEM.recall(str(args.get("query") or ""), top_k=int(args.get("top_k") or 5))
