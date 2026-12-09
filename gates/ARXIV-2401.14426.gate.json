@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2401.14426",
+  "md_path": "streams/ai-solved-science/solved/2024-m-3-tn-multi-gate-mixture-of-experts-based-multi-valued-treatment-ne-arxiv-2401.14426.md",
+  "md_sha256": "9371c7eefbe5eba9cc471c8c601baa13a601e40aa54ef218d67e444f7c515c73",
+  "source_sha256": "63f079ccb75bd0d1cb8d48540d61b546b7f5cd7497c05de550a701eb2fe9021b",
+  "canonical_title": "M$^3$TN: Multi-gate Mixture-of-Experts based Multi-valued Treatment Network for Uplift Modeling",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:31:33.012574+00:00"
+}
