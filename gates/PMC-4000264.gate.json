@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4000264",
+  "md_path": "streams/neuroscience/solved/2014-the-hippocampal-ca2-region-is-essential-for-social-memory-pmc-4000264.md",
+  "md_sha256": "488037444e52b68dc94f3098922422109f02439517b73c210a77d8ca2dd59552",
+  "source_sha256": "cdd4526d5c483812ba73b2bd09a470d659b820d83482025bb0900a3363b3dfc0",
+  "canonical_title": "The hippocampal CA2 region is essential for social memory",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:16:43.849754+00:00"
+}
