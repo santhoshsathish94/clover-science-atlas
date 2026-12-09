@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:48 UTC] `PMC-3046611` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a clinician-facing summary of the IOM's 2011 Dietary Reference Intake (DRI) report for calcium and vitamin D. It does not pres
 - [2026-12-09 02:50 UTC] `PMC-4126516` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.38', 'ungrounded_number_in_claim:0.37'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:54 UTC] `PMC-3930146` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:54 UTC] `PMC-4117366` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper revises and refines standardized clinical course descriptors (phenotypes) for multiple sclerosis. It does not present a solved pro
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 03:04 UTC] `PMC-2944770` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports null results from a randomized controlled trial (PLCO) on prostate-cancer screening mortality. It does not introduce a new
 - [2026-12-09 03:04 UTC] `PMC-5687509` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive genomic characterization of 412 muscle-invasive bladder cancers using multiple TCGA platforms. It rep
 - [2026-12-09 03:04 UTC] `PMC-7477893` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a consensus-based clinical practice guideline update (AASLD). It synthesizes existing evidence into risk-factor screening reco
+- [2026-12-09 03:07 UTC] `PMC-9021021` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=empirical_bayes_shrinkage)

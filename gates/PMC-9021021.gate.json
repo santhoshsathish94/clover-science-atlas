@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9021021",
+  "md_path": "streams/medicine/solved/2022-brain-charts-for-the-human-lifespan-pmc-9021021.md",
+  "md_sha256": "6a72f75ae2e0ff731b2f5e5282bb965135591cef5c2f548d2256261032eee551",
+  "source_sha256": "6c294741a8f88138f5208f6bb13552ecc8200b605922c81465c6a1e4764e744a",
+  "canonical_title": "Brain charts for the human lifespan",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:07:15.624690+00:00"
+}
