@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1104.2068",
+  "md_path": "streams/physics/solved/2011-graphene-plasmonics-a-platform-for-strong-light-matter-interactions-arxiv-1104.2068.md",
+  "md_sha256": "f3f3917852a697f2365d357daab1df7c64dcef513ab6a2e28cb9f7e55c53e632",
+  "source_sha256": "3cbc2bf2c6e1c979c2cda41ea093e917ae90670d1bec8c8d70f40bf10fb2d760",
+  "canonical_title": "Graphene Plasmonics: A Platform for Strong Light\u2013Matter Interactions",
+  "canonical_year": 2011,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:26:34.033509+00:00"
+}
