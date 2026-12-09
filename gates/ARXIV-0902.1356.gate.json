@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0902.1356",
   "md_path": "streams/physics/solved/2008-a-topological-dirac-insulator-in-a-quantum-spin-hall-phase-arxiv-0902.1356.md",
-  "md_sha256": "115e3c3c80a7c3b5c6864bbbea6cd3719cbf16da7462379a189ac9f190543838",
+  "md_sha256": "e77621463bbe2fa50c465408bf0344816c0259bf176c91995b230aacca3c15b7",
   "source_sha256": "f4e6dede5db4b55fb4bebd2b47406bd1a0ef0cedbecefa4f4bfeafceeb476272",
   "canonical_title": "A topological Dirac insulator in a quantum spin Hall phase",
   "canonical_year": 2008,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 4,
-  "critic_score": 5,
+  "auditor_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:40:10.820004+00:00"
+  "verified_at": "2026-12-09T06:07:40.462254+00:00"
 }
