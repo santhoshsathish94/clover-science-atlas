@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4403737",
   "md_path": "streams/chemistry/solved/2014-a-draft-map-of-the-human-proteome-pmc-4403737.md",
-  "md_sha256": "6c9376bf0dfe22fc81bc9bf3f9d7743dfb5d3b8bc7638ea63724b9bd6ce3daf1",
+  "md_sha256": "05d3d51f00ba4e863297323c02dd3034cfeafe4c90787b4ac2192983cda6d8da",
   "source_sha256": "aeadb07b560613d8d3b983b46ef17db4868a22e0fe85c6a190925d2b9d21af1e",
   "canonical_title": "A draft map of the human proteome",
   "canonical_year": 2014,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:38:37.723359+00:00"
+  "verified_at": "2026-12-09T04:32:17.463470+00:00"
 }
