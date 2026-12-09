@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3439143",
   "md_path": "streams/chemistry/solved/2011-collective-synthesis-of-natural-products-by-means-of-organocascade-c-pmc-3439143.md",
-  "md_sha256": "7e491e8a277989aa48073fdd125c6ddf1698933e58825c5eae168c9e850719b6",
+  "md_sha256": "a358e96c30bb264b1b13306e4af82034d50560ae665414fa88ae35e44341d689",
   "source_sha256": "9d611abfc932d1d2503c3b456160938a8e5523be47c22ccec074689b5b078704",
   "canonical_title": "Collective synthesis of natural products by means of organocascade catalysis",
   "canonical_year": 2011,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:33:28.117730+00:00"
+  "verified_at": "2026-12-09T07:00:03.306805+00:00"
 }
