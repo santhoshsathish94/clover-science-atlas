@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0908.3513",
+  "md_path": "streams/physics/solved/2009-observation-of-a-large-gap-topological-insulator-class-with-a-single-arxiv-0908.3513.md",
+  "md_sha256": "6da4241c8a5d55b61d97ac08d9061642076060ac5b9dcc3e69350f1412f563dd",
+  "source_sha256": "0a191e99989bd6b2710566f70f914cb74aa35bed694b825ffd6233fc7afa3200",
+  "canonical_title": "Observation of a large-gap topological-insulator class with a single Dirac cone on the surface",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:49:08.661163+00:00"
+}

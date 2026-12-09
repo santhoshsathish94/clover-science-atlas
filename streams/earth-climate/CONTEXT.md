@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-frequency and intensity, compiles a meta-analysis of
-- [2026-12-09 02:38 UTC] `W3190581971` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:40 UTC] `PMC-7175860` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a broad descriptive survey/review of the early SARS-CoV-2 pandemic. Spans s:002–s:008 provide epidemiological statistics (case
 - [2026-12-09 02:40 UTC] `W2106963750` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:40 UTC] `W2915336810` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is an annual data compilation and reconciliation exercise: it aggregates fossil CO₂ emissions, land-use change emissions, atmosphe
@@ -19,3 +17,5 @@ frequency and intensity, compiles a meta-analysis of
 - [2026-12-09 02:45 UTC] `W2158662288` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:48 UTC] `PMC-5437046` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 02:48 UTC] `W2485420366` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 02:49 UTC] `PMC-9368568` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of grey literature (reports, policy documents, news) examining the impacts of the Russia-Ukraine war on glo
+- [2026-12-09 02:49 UTC] `PMC-10447232` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper proposes a four-layer typology (worldviews, broad values, specific values, value indicators) for classifying nature's values. This
