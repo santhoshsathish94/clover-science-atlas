@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4412347",
+  "md_path": "streams/neuroscience/solved/2013-the-importance-of-mixed-selectivity-in-complex-cognitive-tasks-pmc-4412347.md",
+  "md_sha256": "7cece7ed0ed5149c818b842a499d46444518ea74222fa6bf5f833cf8af77499c",
+  "source_sha256": "17b8b9e314d5e71ff80b5b5f79002dd831863f0be9e4d7107f923b20de77fac3",
+  "canonical_title": "The importance of mixed selectivity in complex cognitive tasks",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:43:05.381630+00:00"
+}
