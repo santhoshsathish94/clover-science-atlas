@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2061513338",
+  "md_path": "streams/earth-climate/solved/2011-global-seabird-response-to-forage-fish-depletion-one-third-for-the-b-w2061513338.md",
+  "md_sha256": "0c0e08b78687cf553352bf656b631dab8f2a3ffea178baed48b10a0c9fcf2534",
+  "source_sha256": "90f64f9c7afa41cde2eb3fb7c637915eb87739017bf4d7a391109fc60799eacf",
+  "canonical_title": "Global Seabird Response to Forage Fish Depletion\u2014One-Third for the Birds",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:26:10.391806+00:00"
+}
