@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:35 UTC] `PMC-6590673` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:35 UTC] `PMC-3622225` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:36 UTC] `PMC-10966662` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a population-based epidemiological surveillance study that estimates the national burden (incidence, recurrence, mortality) of
 - [2026-12-09 02:36 UTC] `PMC-3600618` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a cohort profile describing the design, recruitment, follow-up schedule, and resource inventory of the ALSPAC birth cohort. Spa
@@ -19,3 +18,4 @@
 - [2026-12-09 02:42 UTC] `PMC-3377163` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): This paper is a consensus-definition / naming-convention document, not a solved problem, discovery, mechanism, or method. The Rome 2009 meet
 - [2026-12-09 02:44 UTC] `PMC-4836193` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 12, in <module>\nAssertionError: Expected r ≈ 0.70, got 0.9487'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:46 UTC] `PMC-8436782` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.71', 'ungrounded_number_in_claim:14.4', 'ungrounded_number_in_claim:11.1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 02:47 UTC] `PMC-4043401` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This document is a clinical practice guideline (consensus recommendations) produced by a multidisciplinary expert panel, not a solved proble

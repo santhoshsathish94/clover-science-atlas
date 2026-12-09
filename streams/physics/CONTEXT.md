@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:23 UTC] `ARXIV-1605.08829` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
-- [2026-12-09 02:25 UTC] `PMC-11864966` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
 - [2026-12-09 02:26 UTC] `PMC-7219083` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=amortized_neural_inference)
 - [2026-12-09 02:28 UTC] `ARXIV-1007.2241` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
 - [2026-12-09 02:29 UTC] `W2148539882` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
@@ -19,3 +17,5 @@
 - [2026-12-09 02:43 UTC] `W2131939969` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly titled "an experimental survey" and its abstract states "We present an experimental review of the nature of the pseu
 - [2026-12-09 02:44 UTC] `ARXIV-1207.2929` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("In this review we summarize theoretical progress…", s:001) that integrates and contrasts existing approac
 - [2026-12-09 02:46 UTC] `ARXIV-1502.07376` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:47 UTC] `ARXIV-1705.01111` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article. Span s:002 states "The theoretical foundations of these phases, their proposed realizations in sol
+- [2026-12-09 02:47 UTC] `ARXIV-1007.5331` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "Colloquium" (review article) that "gives an overview of recent theoretical and experimental progress" [s:002]. It

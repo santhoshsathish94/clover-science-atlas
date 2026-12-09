@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4224990248",
+  "md_path": "streams/economics/solved/2022-artificial-intelligence-and-jobs-evidence-from-online-vacancies-w4224990248.md",
+  "md_sha256": "5acdaca2b4d2399876c16a2dadf0f5d50a958a2b99213299222c9094e045a5f6",
+  "source_sha256": "a9f2e8e5100188ea3e50f89d869857b4a33341eabc98a2b097b8c1817de41d98",
+  "canonical_title": "Artificial Intelligence and Jobs: Evidence from Online Vacancies",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:47:46.000651+00:00"
+}
