@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0811.2197",
+  "md_path": "streams/physics/solved/2009-galileon-as-a-local-modification-of-gravity-arxiv-0811.2197.md",
+  "md_sha256": "8b733ebfd747f6af6e6bf7f4be4413c6b65dbd589dd3c9fa1cda880bb96289a7",
+  "source_sha256": "84154ede8c9c3ef2e99cf50c5341f6eb098a94d416bd731f473e088a2b743dac",
+  "canonical_title": "Galileon as a local modification of gravity",
+  "canonical_year": 2009,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:31:11.013256+00:00"
+}
