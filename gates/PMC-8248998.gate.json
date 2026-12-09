@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8248998",
+  "md_path": "streams/medicine/solved/2021-score2-risk-prediction-algorithms-new-models-to-estimate-10-year-ris-pmc-8248998.md",
+  "md_sha256": "8989b401e28dfe04a52265e538fef346421eec2c18cf04e1ba05eb32e9002b1b",
+  "source_sha256": "a37e66cfd297be50aa2325254cb050c44ccde6cdb02c81b8180857ea95667b58",
+  "canonical_title": "SCORE2 risk prediction algorithms: new models to estimate 10-year risk of cardiovascular disease in Europe",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:39:56.129126+00:00"
+}
