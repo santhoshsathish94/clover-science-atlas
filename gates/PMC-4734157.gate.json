@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4734157",
+  "md_path": "streams/medicine/solved/2015-radiomics-images-are-more-than-pictures-they-are-data-pmc-4734157.md",
+  "md_sha256": "53a54f6bf23f57b3537c3c71fed51236166933e40b99c6959c37a339d90c3ea8",
+  "source_sha256": "fbd50b3c90f784f5b49c2dfbb60a1f6ac47acb0a37b20c45c5af990100ff382c",
+  "canonical_title": "Radiomics: Images Are More than Pictures, They Are Data",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:47:20.004667+00:00"
+}
