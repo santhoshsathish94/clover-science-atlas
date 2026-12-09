@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1812.08008",
   "md_path": "streams/computer-science/solved/2019-openpose-realtime-multi-person-2d-pose-estimation-using-part-affinit-arxiv-1812.08008.md",
-  "md_sha256": "3787cfb25680f4024b30dc5fe29e460fe017803268c3017d4dddfe1fc613fa7b",
+  "md_sha256": "2fba198f91c6fcd0268d350b6c5fb640043cfe652b3f7afef82df7e51ee03ff6",
   "source_sha256": "ff09ea3d56e685022064d9a2d3f103f0b8d7cd04ffcb805ddf76be1988785493",
   "canonical_title": "OpenPose: Realtime Multi-Person 2D Pose Estimation Using Part Affinity Fields",
   "canonical_year": 2019,

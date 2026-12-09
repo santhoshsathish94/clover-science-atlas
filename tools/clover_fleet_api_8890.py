@@ -36,7 +36,7 @@ GRAPH_DIR = Path("/mnt/nvme1/atlas-graph")
 FLEET_BOXES = [
     {"box": "BoxA", "host": "151.237.25.16",  "ssh_port": 22887, "lb_local": 18790, "worker_base": 19000},
     {"box": "BoxB", "host": "151.237.25.16",  "ssh_port": 26971, "lb_local": 18791, "worker_base": 19004},
-    {"box": "BoxC", "host": "38.34.175.110",  "ssh_port": 13377, "lb_local": 18792, "worker_base": 19008},
+    {"box": "BoxC", "host": "137.175.22.196", "ssh_port": 19751, "lb_local": 18792, "worker_base": 19008},
     {"box": "BoxD", "host": "151.237.25.16",  "ssh_port": 27101, "lb_local": 18793, "worker_base": 19012},
     {"box": "BoxE", "host": "70.53.222.28",   "ssh_port": 53142, "lb_local": 18794, "worker_base": 19016},
 ]
@@ -47,6 +47,7 @@ class FleetCoordinator:
         self._lb_tunnels: dict[str, subprocess.Popen] = {}
         self._lock = threading.Lock()
         self.box_health: dict[str, dict[str, Any]] = {b["box"]: {"ok": False, "inflight": 0} for b in FLEET_BOXES}
+        self.disconnect_strikes: dict[str, int] = {b["box"]: 0 for b in FLEET_BOXES}
         self.total_dispatched = 0
         self.total_batched_items = 0
         self.total_clubbed_saved = 0
@@ -89,11 +90,14 @@ class FleetCoordinator:
                         "inflight": d.get("total_inflight", 0),
                         "clubbed_hits": d.get("clubbed_hits", 0),
                         "batched_requests": d.get("batched_requests", 0),
+                        "host": f"{b['host']}:{b['ssh_port']}",
+                        "disconnect_strikes": self.disconnect_strikes.get(bname, 0),
                     }
                     continue
             except Exception:
                 pass
-            self.box_health[bname] = {"ok": False, "lb_port": b["lb_local"], "inflight": 99}
+            self.disconnect_strikes[bname] = self.disconnect_strikes.get(bname, 0) + 1
+            self.box_health[bname] = {"ok": False, "host": f"{b['host']}:{b['ssh_port']}", "lb_port": b["lb_local"], "inflight": 99, "disconnect_strikes": self.disconnect_strikes[bname], "evict_recommended": self.disconnect_strikes[bname] >= 5}
 
     def _refresh_worker_ledgers(self) -> None:
         ports = [b["worker_base"] + g for b in FLEET_BOXES for g in range(4)]

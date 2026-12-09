@@ -30,7 +30,7 @@ SSH_KEY = "/opt/clover-atlas/gpu_fleet_ed25519"
 BOXES = [
     {"box": "BoxA", "host": "151.237.25.16", "ssh_port": 22887, "base_eng": 0,  "local_port_base": 19000},
     {"box": "BoxB", "host": "151.237.25.16", "ssh_port": 26971, "base_eng": 4,  "local_port_base": 19004},
-    {"box": "BoxC", "host": "38.34.175.110", "ssh_port": 13377, "base_eng": 8,  "local_port_base": 19008},
+    {"box": "BoxC", "host": "137.175.22.196", "ssh_port": 19751, "base_eng": 8,  "local_port_base": 19008},
     {"box": "BoxD", "host": "151.237.25.16", "ssh_port": 27101, "base_eng": 12, "local_port_base": 19012},
     {"box": "BoxE", "host": "70.53.222.28",  "ssh_port": 53142, "base_eng": 16, "local_port_base": 19016},
 ]
