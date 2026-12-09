@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1004.2931",
+  "md_path": "streams/economics/solved/2011-the-online-laboratory-conducting-experiments-in-a-real-labor-market-arxiv-1004.2931.md",
+  "md_sha256": "c2d6d90782b752df982e97f1f07d4aea3f18010d582293175f23cf89d3fa8765",
+  "source_sha256": "74e2ff6a1effd687bb79d69532477199eaf7b40d6e010b6acb64091dea1b43ba",
+  "canonical_title": "The online laboratory: conducting experiments in a real labor market",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T05:51:53.802327+00:00"
+}
