@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3933429",
+  "md_path": "streams/materials/solved/2014-size-dependent-cytotoxicity-of-silver-nanoparticles-in-human-lung-ce-pmc-3933429.md",
+  "md_sha256": "718787800f0e2c6e101507ab2814ef3d24eccb212cbe4ef27d26aa5cf547cb00",
+  "source_sha256": "bed56e2149e3588b07fb471967fdd788c43f8cde2cfff450f8e5d80963352eef",
+  "canonical_title": "Size-dependent cytotoxicity of silver nanoparticles in human lung cells: the role of cellular uptake, agglomeration and Ag release",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:52:53.743980+00:00"
+}
