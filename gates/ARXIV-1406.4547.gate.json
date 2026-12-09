@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1406.4547",
+  "md_path": "streams/computer-science/solved/2014-higher-order-cis-codes-arxiv-1406.4547.md",
+  "md_sha256": "304f36e13b0a03b87ac13f8f05a4efa72dd07c420ecd87edfb65606692563e4d",
+  "source_sha256": "29efcfa656df384048bf88c81d03a9733d9bf337243b24759f49a6c9c716d72e",
+  "canonical_title": "Higher-order CIS codes",
+  "canonical_year": 2014,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:55:52.327082+00:00"
+}
