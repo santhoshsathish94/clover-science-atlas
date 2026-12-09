@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:34 UTC] `ARXIV-1905.13180` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 00:39 UTC] `ARXIV-1806.03781` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 00:49 UTC] `ARXIV-1810.10255` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 00:51 UTC] `ARXIV-1605.03651` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 42, in <module>\n  File "/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 463, in solve\n    r = gufunc(a, b,'] — avoid u
@@ -19,3 +18,4 @@
 - [2026-12-09 01:33 UTC] `ARXIV-1311.5220` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
 - [2026-12-09 02:00 UTC] `ARXIV-1612.07640` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("A Survey", "review and summarize the emerging research work") that catalogs existing deep learning archit
 - [2026-12-09 02:00 UTC] `ARXIV-1803.00680` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a comprehensive tutorial" (s:002) that surveys applications, challenges, and open problems of UAV
+- [2026-12-09 02:01 UTC] `ARXIV-1105.1186` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=probabilistic_method_or_concentration)
