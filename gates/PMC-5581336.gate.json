@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5581336",
+  "md_path": "streams/engineering/solved/2017-rechargeable-aqueous-zinc-manganese-dioxide-batteries-with-high-ener-pmc-5581336.md",
+  "md_sha256": "ecd2d687cb54778eb7421ac48291aab81e165e0965bc4617e6bb187933a4c195",
+  "source_sha256": "1a54077d6560f5828cee4a3ade44c1590966717de9a8f07473261c9c399ad5ee",
+  "canonical_title": "Rechargeable aqueous zinc-manganese dioxide batteries with high energy and power densities",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:41:39.539153+00:00"
+}
